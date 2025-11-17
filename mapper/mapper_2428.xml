@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoctrackingdb.mapper.DocumentsToBeDestroyedMapper">
+  <select id="getEmployeeIdsInvolvedInDestruction_0a5bd000-8a7b-44bf-9fb4-7076f95c957d" resultType="java.lang.Integer">
+    SELECT Destroyed_by_Employee_ID 
+    FROM Documents_to_be_destroyed 
+    UNION 
+    SELECT Destruction_Authorised_by_Employee_ID 
+    FROM Documents_to_be_destroyed
+  </select>
+</mapper>

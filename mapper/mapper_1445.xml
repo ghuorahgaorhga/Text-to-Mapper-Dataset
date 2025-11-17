@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.movie1.mapper.MovieMapper">
+    
+    <select id="countMoviesBeforeYear_73578334-fc6b-49ca-aa71-60fb8e194dbd" parameterType="java.lang.Integer" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM Movie WHERE YEAR &lt; #{year}
+    </select>
+    
+</mapper>

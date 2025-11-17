@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.boat1.mapper.BoatsMapper">
+    <select id="findSailorsReservedRedAndBlueBoats_aacb0ee1-9168-4074-8d76-02894101c621" parameterType="java.util.Map" resultType="java.lang.Integer">
+        SELECT DISTINCT T2.sid 
+        FROM Boats AS T1 
+        JOIN Reserves AS T2 
+        ON  T1.bid = T2.bid 
+        WHERE T1.color = #{color1} 
+        INTERSECT 
+        SELECT DISTINCT T2.sid 
+        FROM Boats AS T1 
+        JOIN Reserves AS T2 
+        ON  T1.bid = T2.bid 
+        WHERE T1.color = #{color2}
+    </select>
+</mapper>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dogkennels.mapper">
+    <resultMap id="listOwnerDogPairsMap_4e66e971-a1d0-4270-bffb-03a5f552d2ad" type="com.dogkennels.entity.OwnersEntity">
+        <result column="first_name" property="firstName"/>
+        <collection ofType="com.dogkennels.entity.DogsEntity" property="dogsList">
+            <result column="name" property="name"/>
+        </collection>
+    </resultMap>
+    <select id="listOwnerDogPairs_503ab2df-f0b0-4def-8971-d2138628040f" resultMap="listOwnerDogPairsMap_4e66e971-a1d0-4270-bffb-03a5f552d2ad">
+        SELECT T1.first_name, T2.name 
+        FROM Owners AS T1 
+        JOIN Dogs AS T2 
+        ON T1.owner_id = T2.owner_id
+    </select>
+</mapper>

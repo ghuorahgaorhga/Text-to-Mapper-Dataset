@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.singcontest.mapper.SongsMapper">
+    <select id="countUnperformedSongs_495da40a-d18b-4597-9ab6-129d426dfe73" resultType="java.lang.Integer">
+        SELECT count(*) 
+        FROM songs 
+        WHERE id NOT IN (
+            SELECT songs_id FROM performance_score
+        )
+    </select>
+</mapper>

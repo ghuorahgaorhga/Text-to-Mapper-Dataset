@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hr1.mapper.EmployeesMapper">
+    <resultMap id="getEmployeesInSalaryRangeMap_7565c443-c057-42c8-afb2-eafd29857ae1" type="com.hr1.entity.EmployeesEntity">
+        <id column="EMPLOYEE_ID" property="employeeId"/>
+        <result column="FIRST_NAME" property="firstName"/>
+        <result column="LAST_NAME" property="lastName"/>
+        <result column="EMAIL" property="email"/>
+        <result column="PHONE_NUMBER" property="phoneNumber"/>
+        <result column="HIRE_DATE" property="hireDate"/>
+        <result column="JOB_ID" property="jobId"/>
+        <result column="SALARY" property="salary"/>
+        <result column="COMMISSION_PCT" property="commissionPct"/>
+        <result column="MANAGER_ID" property="managerId"/>
+        <result column="DEPARTMENT_ID" property="departmentId"/>
+    </resultMap>
+
+
+    <select id="getEmployeesInSalaryRange_b8a2f686-0c91-47d4-8c4e-c0965816938d" parameterType="java.lang.Integer" resultMap="getEmployeesInSalaryRangeMap_7565c443-c057-42c8-afb2-eafd29857ae1">
+    SELECT * FROM employees
+    WHERE salary BETWEEN (SELECT MIN(salary) FROM employees) AND #{maxSalary}
+  </select>
+    
+
+</mapper>

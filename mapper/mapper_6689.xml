@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandorders.mapper.CustomerOrdersEntityMapper">
+    <resultMap id="OrderWithCustomerAddressResultMap_c5d7b0cd-7e6c-4bbc-b48d-fd9655fb4b7f" type="com.customersandorders.entity.CustomerOrdersEntity">
+        <id column="order_id" property="orderId"/>
+        <result column="order_date" property="orderDate"/>
+        <result column="order_status_code" property="orderStatusCode"/>
+        <association javaType="com.customersandorders.entity.CustomersEntity" property="customersEntity">
+            <id column="cust_id" property="customerId"/>
+            <result column="cust_name" property="customerName"/>
+            <result column="cust_email" property="customerEmail"/>
+            <association javaType="com.customersandorders.entity.AddressesEntity" property="addressesEntity">
+                 <id column="addr_id" property="addressId"/>
+                 <result column="addr_details" property="addressDetails"/>
+            </association>
+        </association>
+    </resultMap>
+
+    <select id="findOrdersWithCustomerAndAddressByStatus_fad81c0f-9c36-4200-9be5-bb0c9c9e6e9f" parameterType="java.lang.String" resultMap="OrderWithCustomerAddressResultMap_c5d7b0cd-7e6c-4bbc-b48d-fd9655fb4b7f">
+        SELECT
+            co.order_id, co.order_date, co.order_status_code,
+            c.customer_id AS cust_id, c.customer_name AS cust_name, c.customer_email AS cust_email,
+            a.address_id AS addr_id, a.address_details AS addr_details
+        FROM Customer_Orders co
+        JOIN Customers c ON co.customer_id = c.customer_id
+        JOIN Addresses a ON c.address_id = a.address_id
+        WHERE co.order_status_code = #{orderStatusCode}
+    </select>
+</mapper>

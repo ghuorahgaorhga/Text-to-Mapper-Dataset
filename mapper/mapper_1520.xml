@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.inn1.mapper.RoomsMapper">
+    <select id="getSumOfKingBeds_e589f47d-4356-4e36-96c3-63825f8cd361" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT sum(beds) 
+        FROM Rooms 
+        WHERE bedtype = #{bedType}
+    </select>
+</mapper>

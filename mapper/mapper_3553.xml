@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="SchoolMapper">
+    <select id="selectSchoolTypesWithTwoSchools_4827af61-2ce4-4689-bd1a-81d1e45a5e4b" resultType="java.lang.String">
+        SELECT TYPE FROM school
+        GROUP BY TYPE
+        HAVING count(*) = 2
+    </select>
+</mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bikeracing.mapper.CyclistMapper">
+    <select id="countDistinctHeat_dbee67f8-d8bd-4fa8-a407-cfbcdf704fa1" resultType="java.lang.Integer">
+        SELECT count(DISTINCT heat) FROM cyclist
+    </select>
+</mapper>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.book1.mapper.ClientMapper">
+    <select id="getDistinctClientNames_09f80dbb-d5c4-4f12-ada6-3445f682abdc" resultType="java.lang.String">
+        SELECT DISTINCT T1.name 
+        FROM Client AS T1 
+        JOIN Orders AS T2 ON T1.idClient = T2.idClient
+    </select>
+</mapper>

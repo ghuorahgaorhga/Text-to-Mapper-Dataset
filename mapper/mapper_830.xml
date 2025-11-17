@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college2.mapper.InstructorMapper">
+    
+    
+    <select id="findBySalaryBelowAvgByDept_506574b0-892c-4b1f-9e1a-48dbe79c46af" resultMap="findBySalaryBelowAvgByDeptMap_4d0c682f-d013-448a-979f-2fdfd13c06f5">
+        SELECT name, salary 
+        FROM instructor 
+        WHERE salary &lt; (SELECT AVG(salary) FROM instructor WHERE dept_name = #{deptName})
+    </select>
+    
+
+    <resultMap id="findBySalaryBelowAvgByDeptMap_4d0c682f-d013-448a-979f-2fdfd13c06f5" type="com.college2.entity.InstructorEntity">
+        <result column="name" property="name"/>
+        <result column="salary" property="salary"/>
+    </resultMap>
+</mapper>

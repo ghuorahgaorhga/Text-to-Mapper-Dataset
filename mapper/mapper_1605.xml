@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.election.mapper.ElectionMapper">
+    
+    
+    <select id="selectDelegateAndCommittee_a4138792-2682-4567-a857-b9ef2332bc0e" resultMap="selectDelegateAndCommitteeMap_f1119121-bb53-491e-8494-8d5fd63df107">
+        SELECT Delegate, Committee FROM election
+    </select>
+    
+
+    <resultMap id="selectDelegateAndCommitteeMap_f1119121-bb53-491e-8494-8d5fd63df107" type="com.election.entity.ElectionEntity">
+        <result column="delegate" property="delegate"/>
+        <result column="committee" property="committee"/>
+    </resultMap>
+</mapper>

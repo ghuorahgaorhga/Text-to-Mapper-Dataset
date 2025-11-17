@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.store1.mapper.InvoicesEntityMapper">
+    <resultMap id="FullInvoiceDetailsMap_aa57c54b-e4b6-4ece-9271-19b429b11a43" type="com.store1.entity.InvoicesEntity">
+        <id column="invoice_id" property="id"/>
+        <result column="invoice_date" property="invoiceDate"/>
+        <result column="billing_address" property="billingAddress"/>
+        <result column="total" property="total"/>
+        <association javaType="com.store1.entity.CustomersEntity" property="customersEntity">
+            <id column="customer_id" property="id"/>
+            <result column="customer_fname" property="firstName"/>
+            <result column="customer_lname" property="lastName"/>
+            <result column="customer_email" property="email"/>
+        </association>
+        <collection ofType="com.store1.entity.InvoiceLinesEntity" property="invoiceLinesList">
+            <id column="line_id" property="id"/>
+            <result column="line_unit_price" property="unitPrice"/>
+            <result column="line_quantity" property="quantity"/>
+            <association javaType="com.store1.entity.TracksEntity" property="tracksEntity">
+                <id column="track_id" property="id"/>
+                <result column="track_name" property="name"/>
+                <result column="track_composer" property="composer"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="getInvoiceDetailsById_7cde2da5-9c6e-4471-82e2-2d98264b1bb6" parameterType="java.lang.Integer" resultMap="FullInvoiceDetailsMap_aa57c54b-e4b6-4ece-9271-19b429b11a43">
+        SELECT
+            i.id as invoice_id, i.invoice_date, i.billing_address, i.total,
+            c.id as customer_id, c.first_name as customer_fname, c.last_name as customer_lname, c.email as customer_email,
+            il.id as line_id, il.unit_price as line_unit_price, il.quantity as line_quantity,
+            t.id as track_id, t.name as track_name, t.composer as track_composer
+        FROM invoices i
+        JOIN customers c on i.customer_id = c.id
+        JOIN invoice_lines il on i.id = il.invoice_id
+        JOIN tracks t on il.track_id = t.id
+        WHERE i.id = #{id}
+    </select>
+</mapper>

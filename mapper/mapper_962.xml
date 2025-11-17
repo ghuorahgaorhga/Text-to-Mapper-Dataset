@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.epinions1.mapper.UseracctMapper">
+  <select id="countUsers_e68a99e5-d3df-4b33-a14b-f6389cdcacfd" resultType="java.lang.Integer">
+    SELECT count(*) FROM useracct
+  </select>
+</mapper>

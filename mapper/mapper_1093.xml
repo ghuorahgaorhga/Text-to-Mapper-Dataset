@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.schoolfinance.mapper.SchoolMapper">
+	
+    
+	<select id="selectCountyStatistics_c79fd069-8446-4f57-a889-31f15bc12d00" resultMap="selectCountyStatisticsMap_0dc67454-dd6e-4eac-9e1d-b04e283f58ea">
+        SELECT county, count(*), sum(enrollment)
+        FROM school
+        GROUP BY county
+    </select>
+	
+
+	<resultMap id="selectCountyStatisticsMap_0dc67454-dd6e-4eac-9e1d-b04e283f58ea" type="java.util.Map">
+		<result column="county" property="county"/>
+		<result column="count(*)" property="numberOfSchools"/>
+		<result column="sum(enrollment)" property="totalEnrollment"/>
+	</resultMap>
+</mapper>

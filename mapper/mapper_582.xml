@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.phone1.mapper.ScreenModeMapper">
+    <select id="findCommonScreenModePixels_2e4be4fb-3c6c-4a3b-bbbe-cdd904a979fe" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT t1.pixels FROM screen_mode AS t1
+        JOIN phone AS t2 ON t1.Graphics_mode = t2.screen_mode
+        WHERE t2.Accreditation_type = #{accreditationType1}
+        INTERSECT
+        SELECT t1.pixels FROM screen_mode AS t1
+        JOIN phone AS t2 ON t1.Graphics_mode  = t2.screen_mode
+        WHERE t2.Accreditation_type = #{accreditationType2}
+    </select>
+</mapper>

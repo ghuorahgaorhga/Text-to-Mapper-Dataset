@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.browserweb.mapper.WebClientAcceleratorMapper">
+    
+    
+    <select id="getWebClientAccelerators_8ffd243c-9007-4a94-b648-28f3adac9a53" parameterType="java.lang.String" resultMap="getWebClientAcceleratorsMap_953713b5-9480-4de1-8709-5f6a16fc6a88">
+        SELECT name , operating_system FROM web_client_accelerator WHERE CONNECTION != #{connection}
+    </select>
+    
+
+    <resultMap id="getWebClientAcceleratorsMap_953713b5-9480-4de1-8709-5f6a16fc6a88" type="com.browserweb.entity.WebClientAcceleratorEntity">
+        <result column="name" property="name"/>
+        <result column="operating_system" property="operatingSystem"/>
+    </resultMap>
+</mapper>

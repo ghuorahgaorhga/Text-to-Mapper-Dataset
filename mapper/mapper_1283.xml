@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.company1.mapper.EmployeeMapper">
+    
+    
+    <select id="selectAllEmployeesOrderByBdate_4dcd1eaa-b51a-4797-b60d-2d166415bf96" resultMap="selectAllEmployeesOrderByBdateMap_4f375d4c-f3c5-4f8b-bef8-b684293e1a07">
+        SELECT fname, lname, address
+        FROM employee
+        ORDER BY Bdate
+    </select>
+    
+
+    <resultMap id="selectAllEmployeesOrderByBdateMap_4f375d4c-f3c5-4f8b-bef8-b684293e1a07" type="com.company1.entity.EmployeeEntity">
+        <result column="fname" property="fname"/>
+        <result column="lname" property="lname"/>
+        <result column="address" property="address"/>
+    </resultMap>
+</mapper>

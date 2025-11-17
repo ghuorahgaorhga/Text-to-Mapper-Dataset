@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.proteininstitute.mapper.InstitutionMapper">
+  <select id="countProteinsInLargeBuildings_0fe3efa6-02c3-42c0-a819-d9c42e2fd21a" parameterType="java.lang.Integer" resultType="java.lang.Integer">
+   SELECT count(*) 
+    FROM institution AS T1 
+    JOIN protein AS T2 ON T1.institution_id = T2.institution_id 
+    JOIN building AS T3 ON T3.building_id = T1.building_id 
+    WHERE T3.floors &gt;= #{floorsThreshold}
+  </select>
+</mapper>

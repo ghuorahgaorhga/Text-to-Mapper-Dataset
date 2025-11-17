@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.farm.mapper.CityMapper">
+    <select id="getOfficialNameByPopulation_9661ca8a-2efb-44e0-9af9-7246a9207fd1" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT Official_Name FROM city WHERE Population  &gt;  #{minPopulation} OR Population  &lt;  #{maxPopulation}
+    </select>
+</mapper>

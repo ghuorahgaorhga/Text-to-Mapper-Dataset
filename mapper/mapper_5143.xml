@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.districtspokesman.mapper.DistrictMapper">
+    <select id="countDistrictsWithoutSpokesman_077d1191-fe1c-489f-84cc-b00e6a1df031" resultType="java.lang.Integer">
+        SELECT count(*)
+        FROM district
+        WHERE district_id NOT IN (
+            SELECT district_id FROM spokesman_district
+        )
+    </select>
+</mapper>

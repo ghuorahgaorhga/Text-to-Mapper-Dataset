@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wedding.mapper.WeddingMapper">
+
+    <resultMap id="selectWeddingParticipantsMap_c9167c00-4c0b-410e-99aa-2b425a59524c" type="com.wedding.entity.WeddingEntity">
+        <association javaType="com.wedding.entity.PeopleEntity" property="malePeopleEntity">
+            <result column="maleName" property="name"/>
+        </association>
+        <association javaType="com.wedding.entity.PeopleEntity" property="femalePeopleEntity">
+            <result column="femaleName" property="name"/>
+        </association>
+    </resultMap>
+    <select id="selectWeddingParticipants_f3436ed0-97bd-4e02-a376-ceda74b98b54" parameterType="java.lang.Integer" resultMap="selectWeddingParticipantsMap_c9167c00-4c0b-410e-99aa-2b425a59524c">
+        SELECT T2.name as maleName, T3.name as femaleName 
+        FROM wedding AS T1 
+        JOIN people AS T2 ON T1.male_id = T2.people_id 
+        JOIN people AS T3 ON T1.female_id = T3.people_id 
+        WHERE T1.year &gt; #{year}
+    </select>
+</mapper>

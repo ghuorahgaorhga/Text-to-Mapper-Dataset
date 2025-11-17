@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.studenttranscriptstracking.mapper.DegreeProgramsMapper">
+    
+    
+    <select id="findMostEnrolledProgram_d9867ed1-b6b8-40f5-8fbc-3db54af50e64" resultMap="findMostEnrolledProgramMap_386d9896-bb84-4dcb-87e3-6c8c86a6fda5">
+        SELECT T1.degree_program_id, T1.degree_summary_name
+        FROM Degree_Programs AS T1
+        JOIN Student_Enrolment AS T2 ON T1.degree_program_id = T2.degree_program_id
+        GROUP BY T1.degree_program_id 
+        ORDER BY COUNT(*) DESC
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="findMostEnrolledProgramMap_386d9896-bb84-4dcb-87e3-6c8c86a6fda5" type="com.studenttranscriptstracking.entity.DegreeProgramsEntity">
+        <result column="degree_program_id" property="degreeProgramId"/>
+        <result column="degree_summary_name" property="degreeSummaryName"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.programshare.mapper.ProgramMapper">
+    
+  
+    <select id="listProgramDetails_203ffa8d-3cb6-46f1-8aa4-2b7f3dad4388" resultMap="listProgramDetailsMap_99a0f1b2-db7e-4d8c-9527-582ca15a64bd">
+    SELECT name, origin, OWNER
+    FROM program
+  </select>
+    
+
+    <resultMap id="listProgramDetailsMap_99a0f1b2-db7e-4d8c-9527-582ca15a64bd" type="com.programshare.entity.ProgramEntity">
+        <result column="name" property="name"/>
+        <result column="origin" property="origin"/>
+        <result column="OWNER" property="owner"/>
+    </resultMap>
+</mapper>

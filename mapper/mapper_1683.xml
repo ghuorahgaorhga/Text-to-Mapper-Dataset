@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customerdeliveries.mapper.CustomersMapper">
+    <select id="getMostFrequentPaymentMethod_a91960a1-2ead-417a-8813-0fa7aa7f90b4" resultType="java.lang.String">
+        SELECT payment_method 
+        FROM Customers 
+        GROUP BY payment_method 
+        ORDER BY count(*) DESC 
+        LIMIT 1
+    </select>
+</mapper>

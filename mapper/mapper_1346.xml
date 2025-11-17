@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.machinerepair.mapper.TechnicianMapper">
+    <select id="getMaxTechnicianTeam_ef43d232-cfb8-4f15-b41a-414f5a508d31" resultType="java.lang.String">
+        SELECT Team FROM technician
+        GROUP BY Team
+        ORDER BY COUNT(*) DESC
+        LIMIT 1
+    </select>
+</mapper>

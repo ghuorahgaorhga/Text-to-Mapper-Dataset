@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.inn1.mapper.RoomsMapper">
+    
+  
+    <select id="selectRoomsByBedTypes_c50f4f80-bbbb-40fa-a69c-d3c0a7826b56" parameterType="java.util.ArrayList" resultType="java.lang.String">
+    SELECT roomName FROM Rooms
+    <where>
+        <foreach close=")" collection="list" item="item" open="bedType IN (" separator=",">
+            #{item}
+        </foreach>
+    </where>
+  </select>
+
+</mapper>

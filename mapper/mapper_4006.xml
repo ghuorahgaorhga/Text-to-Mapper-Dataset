@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.car1.mapper.CountriesMapper">
+    
+    
+    <select id="selectCountriesByConditions_5fbe4de5-952c-4006-abf6-65ac2600aaf4" parameterType="java.lang.String" resultMap="selectCountriesByConditionsMap_49498dd4-8e39-4c2f-889f-227bcb2b9658">
+        SELECT t1.countryid, t1.countryname
+        FROM countries AS t1
+        JOIN car_makers AS t2 ON t1.countryid = t2.country
+        GROUP BY t1.countryid
+        HAVING COUNT(*) &gt; 3
+        UNION
+        SELECT t1.countryid, t1.countryname
+        FROM countries AS t1
+        JOIN car_makers AS t2 ON t1.countryid = t2.country
+        JOIN model_list AS t3 ON t2.id = t3.maker
+        WHERE t3.model = #{model}
+    </select>
+    
+
+    <resultMap id="selectCountriesByConditionsMap_49498dd4-8e39-4c2f-889f-227bcb2b9658" type="com.car1.entity.CountriesEntity">
+        <result column="countryid" property="countryId"/>
+        <result column="countryname" property="countryName"/>
+    </resultMap>
+</mapper>

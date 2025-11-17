@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.clubleader.mapper.MemberMapper">
+    <select id="selectNationsWithAtLeastTwoMembers_8dfc285d-7269-472d-a497-7170f657dab7" resultType="java.lang.String">
+        SELECT Nationality 
+        FROM member 
+        GROUP BY Nationality 
+        HAVING COUNT(*) &gt;= 2
+    </select>
+</mapper>

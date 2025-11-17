@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.universityrank.mapper.UniversityMapper">
+  <select id="selectConferenceWithLeastEnrollment_da36a0e7-74b9-4688-880d-cb0e21dcbeae" resultType="java.lang.String">
+    SELECT home_conference 
+    FROM University 
+    GROUP BY home_conference 
+    ORDER BY sum(enrollment) 
+    LIMIT 1
+  </select>
+</mapper>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wine1.mapper.WineMapper">
+    <select id="findAppelationsAfterYearNotInArea_d9bbda69-9b62-44ff-a8fe-de56f9bebe8b" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT Appelation FROM WINE 
+        WHERE YEAR  &gt;  #{year} 
+        EXCEPT 
+        SELECT Appelation FROM APPELLATIONS 
+        WHERE Area =  #{area}
+    </select>
+</mapper>

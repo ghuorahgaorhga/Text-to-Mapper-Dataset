@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trainstation.mapper.TrainStationMapper">
+  <resultMap id="getTrainAndStationNamesMap_efd76825-dfff-447c-aeb5-fbedd1ef3e17" type="com.trainstation.entity.StationEntity">
+   <result column="stationName" property="name"/>
+    <collection ofType="com.trainstation.entity.TrainEntity" property="trainList">
+      <result column="trainName" property="name"/>
+    </collection>
+  </resultMap>
+
+  <select id="getTrainAndStationNames_30422b25-5fed-4ece-a7af-1ab040d6bd58" resultMap="getTrainAndStationNamesMap_efd76825-dfff-447c-aeb5-fbedd1ef3e17">
+    SELECT T2.name as stationName, T3.name as trainName 
+    FROM train_station AS T1 
+    JOIN station AS T2 ON T1.station_id = T2.station_id 
+    JOIN train AS T3 ON T3.train_id = T1.train_id
+  </select>
+</mapper>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flightcompany.mapper.FlightEntityMapper">
+    <resultMap id="FlightWithAirportResultMap_d6a0efd9-f20b-4dd7-bb2d-9fc68a9c4fcc" type="com.flightcompany.entity.FlightEntity">
+        <id column="flight_id" property="id"/>
+        <result column="Vehicle_Flight_number" property="vehicleFlightNumber"/>
+        <result column="Altitude" property="altitude"/>
+        <association javaType="com.flightcompany.entity.AirportEntity" property="airportEntity">
+            <id column="airport_id" property="id"/>
+            <result column="airport_city" property="city"/>
+            <result column="airport_name" property="name"/>
+        </association>
+    </resultMap>
+
+    <select id="findFlightsByCitiesAndMinAltitude_36f52a66-3752-4fcd-a13c-1f8aa7c8f39a" parameterType="map" resultMap="FlightWithAirportResultMap_d6a0efd9-f20b-4dd7-bb2d-9fc68a9c4fcc">
+        SELECT
+            f.id as flight_id,
+            f.Vehicle_Flight_number,
+            f.Altitude,
+            a.id as airport_id,
+            a.City as airport_city,
+            a.name as airport_name
+        FROM
+            flight f
+        JOIN
+            airport a ON f.airport_id = a.id
+        <where>
+            <if test="cities != null and !cities.isEmpty()">
+                a.City IN
+                <foreach close=")" collection="cities" item="city" open="(" separator=",">
+                    #{city}
+                </foreach>
+            </if>
+            <if test="minAltitude != null">
+                AND f.Altitude &gt; #{minAltitude}
+            </if>
+        </where>
+    </select>
+</mapper>

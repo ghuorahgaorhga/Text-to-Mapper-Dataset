@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.culturecompany.mapper.BookClubMapper">
+	
+
+  
+	<select id="getPublishersAndBookCount_e981bc88-0505-482c-aa91-3a02d3dbf818" resultMap="getPublishersAndBookCountMap_a466471a-3c74-4346-b3c5-c803d407c76f">
+    SELECT publisher, count(*) 
+    FROM book_club 
+    GROUP BY publisher
+  </select>
+	
+
+
+	<resultMap id="getPublishersAndBookCountMap_a466471a-3c74-4346-b3c5-c803d407c76f" type="java.util.Map">
+		<result column="publisher" property="publisher"/>
+		<result column="count(*)" property="bookCount"/>
+	</resultMap>
+</mapper>

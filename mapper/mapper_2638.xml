@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customerscampaignsecommerce.mapper.CustomersMapper">
+    
+
+  
+    <select id="selectCustomersByOutcomeCode_3d6c32ee-4a3e-4a23-ba46-cda984fbe000" parameterType="java.lang.String" resultMap="selectCustomersByOutcomeCodeMap_767ccdcd-11b1-43dc-85a8-da76097b0e2e">
+    SELECT T1.customer_name , T1.customer_phone
+    FROM customers AS T1
+    JOIN mailshot_customers AS T2
+    ON T1.customer_id = T2.customer_id
+    WHERE T2.outcome_code = #{outcomeCode}
+  </select>
+    
+
+
+    <resultMap id="selectCustomersByOutcomeCodeMap_767ccdcd-11b1-43dc-85a8-da76097b0e2e" type="com.customerscampaignsecommerce.entity.CustomersEntity">
+        <result column="customer_name" property="customerName"/>
+        <result column="customer_phone" property="customerPhone"/>
+    </resultMap>
+</mapper>

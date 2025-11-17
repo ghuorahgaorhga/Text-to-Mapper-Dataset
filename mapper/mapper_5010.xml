@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.headphonestore.mapper.StoreMapper">
+	
+    
+	<select id="findStoreWithMostHeadphones_51f9e87d-2e6e-4a00-a88f-18398ace38d8" resultMap="findStoreWithMostHeadphonesMap_b6c64644-b1ff-4337-a86c-830534617978">
+        SELECT t1.name, sum(t2.quantity)
+        FROM store AS t1
+        JOIN stock AS t2 ON t1.store_id = t2.store_id
+        GROUP BY t2.store_id
+        ORDER BY sum(t2.quantity) DESC
+        LIMIT 1
+    </select>
+	
+
+	<resultMap id="findStoreWithMostHeadphonesMap_b6c64644-b1ff-4337-a86c-830534617978" type="java.util.Map">
+		<result column="name" property="name"/>
+		<result column="sum(t2.quantity)" property="sumQuantity"/>
+	</resultMap>
+</mapper>

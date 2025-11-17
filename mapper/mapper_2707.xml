@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.departmentstore.mapper.CustomersMapper">
+    
+  
+    <select id="selectCustomersByAddress_a803e280-7935-4369-b7f8-42f20a71dd45" parameterType="java.lang.String" resultMap="selectCustomersByAddressMap_9d99f14f-2ae3-4690-982e-ed3e658f2daa">
+    SELECT customer_name, customer_id
+    FROM customers
+    WHERE customer_address LIKE '%' || #{address} || '%'
+  </select>
+    
+
+    <resultMap id="selectCustomersByAddressMap_9d99f14f-2ae3-4690-982e-ed3e658f2daa" type="com.departmentstore.entity.CustomersEntity">
+        <result column="customer_name" property="customerName"/>
+        <result column="customer_id" property="customerId"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customerdeliveries.mapper.OrderDeliveriesEntityMapper">
+    <resultMap id="DeliveryDetailsResultMap_2e9db2a6-9596-44c5-a3d2-052aed09bdf6" type="com.customerdeliveries.entity.OrderDeliveriesEntity">
+        <result column="delivery_status_code" property="deliveryStatusCode"/>
+        <result column="delivery_date" property="deliveryDate"/>
+        <association javaType="com.customerdeliveries.entity.TrucksEntity" property="trucksEntity">
+            <id column="truck_id" property="truckId"/>
+            <result column="truck_licence_number" property="truckLicenceNumber"/>
+        </association>
+        <association javaType="com.customerdeliveries.entity.EmployeesEntity" property="employeesEntity">
+            <id column="employee_id" property="employeeId"/>
+            <result column="employee_name" property="employeeName"/>
+        </association>
+        <association javaType="com.customerdeliveries.entity.ActualOrdersEntity" property="actualOrdersEntity">
+            <id column="actual_order_id" property="actualOrderId"/>
+            <association javaType="com.customerdeliveries.entity.RegularOrdersEntity" property="regularOrdersEntity">
+                <association javaType="com.customerdeliveries.entity.CustomersEntity" property="customersEntity">
+                     <id column="customer_id" property="customerId"/>
+                     <result column="customer_name" property="customerName"/>
+                </association>
+            </association>
+        </association>
+    </resultMap>
+
+    <select id="findActiveDeliveriesByRoute_756b1309-20ed-441d-8d97-0782c1caf6dd" parameterType="map" resultMap="DeliveryDetailsResultMap_2e9db2a6-9596-44c5-a3d2-052aed09bdf6">
+        SELECT 
+            od.delivery_status_code, od.delivery_date,
+            t.truck_id, t.truck_licence_number,
+            e.employee_id, e.employee_name,
+            ao.actual_order_id,
+            c.customer_id, c.customer_name
+        FROM Order_Deliveries od
+        JOIN Delivery_Route_Locations drl ON od.location_code = drl.location_code
+        JOIN Delivery_Routes dr ON drl.route_id = dr.route_id
+        JOIN Trucks t ON od.truck_id = t.truck_id
+        JOIN Employees e ON od.driver_employee_id = e.employee_id
+        JOIN Actual_Orders ao ON od.actual_order_id = ao.actual_order_id
+        JOIN Regular_Orders ro ON ao.regular_order_id = ro.regular_order_id
+        JOIN Customers c ON ro.distributer_id = c.customer_id
+        <where>
+            <if test="routeName != null and routeName != ''">
+                dr.route_name = #{routeName}
+            </if>
+            <if test="statuses != null and !statuses.isEmpty()">
+                AND od.delivery_status_code IN
+                <foreach close=")" collection="statuses" item="status" open="(" separator=",">
+                    #{status}
+                </foreach>
+            </if>
+        </where>
+    </select>
+</mapper>

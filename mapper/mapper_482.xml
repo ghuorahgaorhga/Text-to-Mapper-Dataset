@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chinook1.mapper.AlbumMapper">
+    
+  
+    <select id="selectArtistsWithAtLeastThreeAlbums_f9b0a777-7489-49a7-9be3-7c7bd484ddfd" resultMap="selectArtistsWithAtLeastThreeAlbumsMap_5a0b8770-f826-46fb-8cb4-42de900fa20c">
+    SELECT T2.Name , T1.ArtistId 
+    FROM ALBUM AS T1 
+    JOIN ARTIST AS T2 ON T1.ArtistId = T2.ArtistID 
+    GROUP BY T1.ArtistId 
+    HAVING COUNT(*) &gt;= 3 
+    ORDER BY T2.Name
+  </select>
+    
+
+    <resultMap id="selectArtistsWithAtLeastThreeAlbumsMap_5a0b8770-f826-46fb-8cb4-42de900fa20c" type="com.chinook1.entity.ArtistEntity">
+        <result column="Name" property="name"/>
+        <result column="ArtistId" property="artistId"/>
+    </resultMap>
+</mapper>

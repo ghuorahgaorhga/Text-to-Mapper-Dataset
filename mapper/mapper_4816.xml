@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.restaurantbills.mapper.CustomerMapper">
+    <select id="selectCustomerNamesOrderedByMembershipLevel_b6234fce-3020-470a-b09d-0017c7f162fd" resultType="java.lang.String">
+        SELECT Name FROM customer ORDER BY Level_of_Membership ASC
+    </select>
+</mapper>

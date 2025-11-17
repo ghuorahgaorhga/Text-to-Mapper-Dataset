@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.realestaterentals.mapper.UsersMapper">
+    <select id="countBuyerSearches_5f26b15e-6556-42ad-8d41-f22cf55c1764" parameterType="java.lang.Integer" resultType="java.lang.Integer">
+        SELECT count(*)
+        FROM Users AS T1
+        JOIN User_Searches AS T2 ON T1.user_id = T2.user_id
+        WHERE T1.is_buyer = #{isBuyer}
+    </select>
+</mapper>

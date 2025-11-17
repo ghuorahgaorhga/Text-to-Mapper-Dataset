@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bakery1.mapper.ReceiptsMapper">
+    <select id="findFrequentCustomers_a2b90ec1-fbf4-4beb-8854-9d149432fc72" parameterType="java.lang.Integer" resultType="java.lang.Integer">
+        SELECT CustomerId 
+        FROM receipts 
+        GROUP BY CustomerId 
+        HAVING count(*) &gt;= #{minimumVisits}
+    </select>
+</mapper>

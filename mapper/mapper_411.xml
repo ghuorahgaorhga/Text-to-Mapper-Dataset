@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.racetrack.mapper.TrackEntityMapper">
+    
+  
+    <select id="selectAllTracks_f4f4084c-1196-4d91-8507-ab092621d1d5" resultMap="selectAllTracksMap_9025d3fd-b8c3-4326-9b66-003b92acd88b">
+    SELECT name, location FROM track
+  </select>
+    
+
+    <resultMap id="selectAllTracksMap_9025d3fd-b8c3-4326-9b66-003b92acd88b" type="com.racetrack.entity.TrackEntity">
+        <result column="name" property="name"/>
+        <result column="location" property="location"/>
+    </resultMap>
+</mapper>

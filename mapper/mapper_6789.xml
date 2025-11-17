@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vehiclerent.mapper.CustomersEntityMapper">
+    <resultMap id="CustomerResultMap_4395916e-c9e7-4693-a0f1-d1e2edcd7fb3" type="com.vehiclerent.entity.CustomersEntity">
+        <id column="id" property="id"/>
+        <result column="name" property="name"/>
+        <result column="age" property="age"/>
+        <result column="membership_credit" property="membershipCredit"/>
+    </resultMap>
+
+    <select id="findCustomersByStatusAndCredit_b4f9c82a-0b78-4ffc-ad1a-85449e107767" parameterType="map" resultMap="CustomerResultMap_4395916e-c9e7-4693-a0f1-d1e2edcd7fb3">
+        SELECT id, name, age, membership_credit FROM Customers
+        <where>
+            <choose>
+                <when test="status == 'premium'">
+                    membership_credit &gt;= 1000
+                </when>
+                <when test="status == 'standard'">
+                    membership_credit &gt; 100 AND membership_credit &lt; 1000
+                </when>
+                <otherwise>
+                    membership_credit &lt;= 100
+                </otherwise>
+            </choose>
+            <if test="minAge != null">
+                AND age &gt;= #{minAge}
+            </if>
+        </where>
+    </select>
+</mapper>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.musical.mapper.ActorMapper">
+  <select id="selectActorsByMusicalName_f29aa1b3-d35e-4d24-bd41-42ebe9887c7f" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT T1.Name 
+    FROM actor AS T1 
+    JOIN musical AS T2 
+    ON T1.Musical_ID = T2.Musical_ID 
+    WHERE T2.Name = #{musicalName}
+  </select>
+</mapper>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.car1.mapper.CarsDataMapper">
+    <select id="selectAverageEdisplByModel_1d0b6054-33d9-4307-ac38-686b697f9562" parameterType="java.lang.String" resultType="java.lang.Double">
+        SELECT AVG(T2.edispl)
+        FROM CAR_NAMES AS T1
+        JOIN CARS_DATA AS T2 ON T1.MakeId = T2.Id
+        WHERE T1.Model = #{model}
+    </select>
+</mapper>

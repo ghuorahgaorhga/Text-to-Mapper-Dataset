@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.racetrack.mapper.RaceMapper">
+    <resultMap id="RaceWithTrackResultMap_ea1b5943-b04a-4e64-8768-158315500df6" type="com.racetrack.entity.RaceEntity">
+        <id column="race_id" property="raceId"/>
+        <result column="race_name" property="name"/>
+        <result column="race_class" property="clazz"/>
+        <association javaType="com.racetrack.entity.TrackEntity" property="trackEntity">
+            <id column="track_id" property="trackId"/>
+            <result column="track_name" property="name"/>
+            <result column="track_location" property="location"/>
+        </association>
+    </resultMap>
+
+    <select id="findRacesByOptionalCriteria_2f2170b3-13e4-48d2-8cd7-5cfe778b8e0b" parameterType="map" resultMap="RaceWithTrackResultMap_ea1b5943-b04a-4e64-8768-158315500df6">
+        SELECT
+            r.Race_ID as race_id,
+            r.Name as race_name,
+            r.Class as race_class,
+            t.Track_ID as track_id,
+            t.Name as track_name,
+            t.Location as track_location
+        FROM
+            race r
+        JOIN
+            track t ON r.Track_ID = t.Track_ID
+        <where>
+            <if test="trackLocation != null and trackLocation != ''">
+                t.Location = #{trackLocation}
+            </if>
+            <if test="raceClass != null and raceClass != ''">
+                AND r.Class = #{raceClass}
+            </if>
+        </where>
+    </select>
+</mapper>

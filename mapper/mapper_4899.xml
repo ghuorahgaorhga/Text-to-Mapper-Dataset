@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.singcontest.mapper.StagePresenceMapper">
+  <select id="getDistinctStagePresenceByLanguage_74e2d532-e5c9-4929-bbaa-c992a0baa9f5" parameterType="java.lang.String" resultType="java.lang.Double">
+    SELECT DISTINCT T2.stage_presence 
+    FROM songs AS T1 
+    JOIN performance_score AS T2 
+    ON T1.id = T2.songs_id 
+    WHERE T1.language = #{language}
+  </select>
+</mapper>

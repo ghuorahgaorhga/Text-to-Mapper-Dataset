@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.phone1.mapper.PhoneMapper">
+    <select id="findAccreditationLevelWithMoreThanThree_2041804e-2dea-4163-bc30-49aec4aceb8a" resultType="java.lang.String">
+        SELECT Accreditation_level
+        FROM phone
+        GROUP BY Accreditation_level
+        HAVING count(*) &gt; 3
+    </select>
+</mapper>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.aircraft.mapper.AircraftMapper">
+    <select id="selectNonWinningAircraft_09578ec1-f5b8-4b29-8930-62b887f4c526" resultType="java.lang.String">
+        SELECT Aircraft
+        FROM aircraft
+        WHERE Aircraft_ID NOT IN (
+            SELECT Winning_Aircraft
+            FROM MATCH
+        )
+    </select>
+</mapper>

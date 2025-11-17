@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.world1.mapper.CountryMapper">
+    
+    
+    <select id="getLargestSurfaceAreaCountryInfo_2537c861-987a-45c4-ab60-c997f7ba1cfc" resultMap="getLargestSurfaceAreaCountryInfoMap_7049d4e0-40a1-46cc-84c5-1eb84a591ec0">
+        SELECT Name, population, HeadOfState 
+        FROM country 
+        ORDER BY SurfaceArea DESC 
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="getLargestSurfaceAreaCountryInfoMap_7049d4e0-40a1-46cc-84c5-1eb84a591ec0" type="com.world1.entity.CountryEntity">
+        <result column="Name" property="name"/>
+        <result column="population" property="population"/>
+        <result column="HeadOfState" property="headOfState"/>
+    </resultMap>
+</mapper>

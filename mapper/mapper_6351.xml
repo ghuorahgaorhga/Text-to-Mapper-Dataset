@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.climbing.mapper.ClimberMapper">
+    <resultMap id="ClimberWithMountainResultMap_749ba093-dd8b-451c-99d0-7f4bb80cd728" type="com.climbing.entity.ClimberEntity">
+        <id column="climber_id" property="climberId"/>
+        <result column="climber_name" property="name"/>
+        <result column="climber_country" property="country"/>
+        <result column="climber_time" property="time"/>
+        <result column="climber_points" property="points"/>
+        <association javaType="com.climbing.entity.MountainEntity" property="mountainEntity">
+            <id column="mountain_id" property="mountainId"/>
+            <result column="mountain_name" property="name"/>
+            <result column="mountain_height" property="height"/>
+            <result column="mountain_range" property="range"/>
+        </association>
+    </resultMap>
+
+    <select id="findClimbersWithMountainInfo_0cf5ce73-dc25-4b24-84d6-4e03d6a770f9" parameterType="map" resultMap="ClimberWithMountainResultMap_749ba093-dd8b-451c-99d0-7f4bb80cd728">
+        SELECT
+            c.Climber_ID as climber_id,
+            c.Name as climber_name,
+            c.Country as climber_country,
+            c.Time as climber_time,
+            c.Points as climber_points,
+            m.Mountain_ID as mountain_id,
+            m.Name as mountain_name,
+            m.Height as mountain_height,
+            m.Range as mountain_range
+        FROM
+            climber c
+        JOIN
+            mountain m ON c.Mountain_ID = m.Mountain_ID
+        <where>
+            <if test="country != null and country != ''">
+                c.Country = #{country}
+            </if>
+            <if test="minPoints != null">
+                AND c.Points &gt;= #{minPoints}
+            </if>
+        </where>
+        ORDER BY c.Points DESC
+    </select>
+</mapper>

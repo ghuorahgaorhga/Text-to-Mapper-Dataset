@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hospital1.mapper.ProcedureMapper">
+    <select id="getAverageProcedureCostByPhysicianName_58a0aece-7ced-4fba-b60f-a63753a95f03" parameterType="java.lang.String" resultType="java.lang.Double">
+        SELECT avg(T3.cost) 
+        FROM physician AS T1 
+        JOIN trained_in AS T2 ON T1.employeeid  =  T2.physician 
+        JOIN procedures AS T3 ON T3.code  =  T2.treatment 
+        WHERE T1.name  =  #{physicianName}
+    </select>
+</mapper>

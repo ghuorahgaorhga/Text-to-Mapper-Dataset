@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.onlineexams.mapper.StudentAnswersMapper">
+    <select id="selectDistinctStudentAnswerText_e313866e-c56d-4cb8-bf32-03ba9ca23d55" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT DISTINCT Student_Answer_Text
+        FROM Student_Answers
+        WHERE Comments = #{comments}
+    </select>
+</mapper>

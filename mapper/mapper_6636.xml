@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bookreview.mapper.ReviewEntityMapper">
+    <resultMap id="ReviewWithBookResultMap_7ca859ce-676e-41b6-8da2-231fde4a8df5" type="com.bookreview.entity.ReviewEntity">
+        <id column="review_id" property="reviewId"/>
+        <result column="review_rating" property="rating"/>
+        <result column="review_rank" property="rank"/>
+        <association javaType="com.bookreview.entity.BookEntity" property="bookEntity">
+            <id column="book_id" property="bookId"/>
+            <result column="book_title" property="title"/>
+            <result column="book_release" property="release"/>
+        </association>
+    </resultMap>
+
+    <select id="findReviewsByBookTitles_fc635163-c439-481e-a65a-79c65b865921" parameterType="java.util.List" resultMap="ReviewWithBookResultMap_7ca859ce-676e-41b6-8da2-231fde4a8df5">
+        SELECT 
+            r.Review_ID as review_id,
+            r.Rating as review_rating,
+            r.Rank as review_rank,
+            b.Book_ID as book_id,
+            b.Title as book_title,
+            b.Release as book_release
+        FROM 
+            review r
+        JOIN 
+            book b ON r.Book_ID = b.Book_ID
+        WHERE b.Title IN
+        <foreach close=")" collection="list" item="title" open="(" separator=",">
+            #{title}
+        </foreach>
+    </select>
+</mapper>

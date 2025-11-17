@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.activity1.mapper.ActivityMapper">
+    <resultMap id="ActivityWithParticipantsResultMap_67d5c156-c3a0-4c5e-a8c6-06971e447a67" type="com.activity1.entity.ActivityEntity">
+        <id column="act_id" property="actid"/>
+        <result column="act_name" property="activityName"/>
+        <collection ofType="com.activity1.entity.StudentEntity" property="studentList">
+            <id column="s_stu_id" property="stuID"/>
+            <result column="s_lname" property="lname"/>
+            <result column="s_fname" property="fname"/>
+            <result column="s_age" property="age"/>
+        </collection>
+        <collection ofType="com.activity1.entity.FacultyEntity" property="facultyList">
+            <id column="f_fac_id" property="facID"/>
+            <result column="f_lname" property="lname"/>
+            <result column="f_fname" property="fname"/>
+            <result column="f_rank" property="rank"/>
+        </collection>
+    </resultMap>
+
+    <select id="findActivityWithParticipantsByName_f810a332-a7f7-4e9a-9d4f-41fe6524cd72" parameterType="java.lang.String" resultMap="ActivityWithParticipantsResultMap_67d5c156-c3a0-4c5e-a8c6-06971e447a67">
+        SELECT
+            a.actid AS act_id,
+            a.activity_name AS act_name,
+            s.StuID AS s_stu_id,
+            s.LName AS s_lname,
+            s.Fname AS s_fname,
+            s.Age AS s_age,
+            f.FacID AS f_fac_id,
+            f.Lname AS f_lname,
+            f.Fname AS f_fname,
+            f.Rank AS f_rank
+        FROM Activity a
+        LEFT JOIN Participates_in pi ON a.actid = pi.actid
+        LEFT JOIN Student s ON pi.stuid = s.StuID
+        LEFT JOIN Faculty_Participates_in fpi ON a.actid = fpi.actid
+        LEFT JOIN Faculty f ON fpi.FacID = f.FacID
+        <where>
+            <if test="_parameter != null and _parameter != ''">
+                a.activity_name = #{value}
+            </if>
+        </where>
+    </select>
+</mapper>

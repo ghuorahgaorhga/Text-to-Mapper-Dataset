@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackingorders.mapper.ShipmentsEntityMapper">
+    <resultMap id="ShipmentWithOrderAndCustomerMap_a92c82e0-b95b-4439-a13b-1ad2eade6b1c" type="com.trackingorders.entity.ShipmentsEntity">
+        <id column="s_shipment_id" property="shipmentId"/>
+        <result column="s_tracking_number" property="shipmentTrackingNumber"/>
+        <result column="s_shipment_date" property="shipmentDate"/>
+        <association javaType="com.trackingorders.entity.OrdersEntity" property="ordersEntity">
+            <id column="o_order_id" property="orderId"/>
+            <result column="o_order_status" property="orderStatus"/>
+            <association javaType="com.trackingorders.entity.CustomersEntity" property="customersEntity">
+                <id column="c_customer_id" property="customerId"/>
+                <result column="c_customer_name" property="customerName"/>
+            </association>
+        </association>
+    </resultMap>
+
+    <select id="findShipmentsByFlexibleCriteria_fc19a0fd-9b2d-479a-aa5c-b666ebc49da7" parameterType="map" resultMap="ShipmentWithOrderAndCustomerMap_a92c82e0-b95b-4439-a13b-1ad2eade6b1c">
+        SELECT
+            s.shipment_id as s_shipment_id,
+            s.shipment_tracking_number as s_tracking_number,
+            s.shipment_date as s_shipment_date,
+            o.order_id as o_order_id,
+            o.order_status as o_order_status,
+            c.customer_id as c_customer_id,
+            c.customer_name as c_customer_name
+        FROM Shipments s
+        JOIN Orders o ON s.order_id = o.order_id
+        JOIN Customers c ON o.customer_id = c.customer_id
+        <where>
+            <choose>
+                <when test="searchMode == 'trackingNumber' and trackingNumber != null and trackingNumber != ''">
+                    s.shipment_tracking_number = #{trackingNumber}
+                </when>
+                <when test="searchMode == 'customer' and customerName != null and customerName != ''">
+                    c.customer_name = #{customerName}
+                </when>
+                <otherwise>
+                    -- Default condition to prevent fetching all records if no valid mode is matched
+                    1 = 0
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

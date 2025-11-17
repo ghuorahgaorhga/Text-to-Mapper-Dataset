@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.manufacturer.mapper.FurnitureMapper">
+    <resultMap id="FurnitureWithManufacturerResultMap_58a831f1-e779-4da0-9fdd-d2b1a9c0a56a" type="com.manufacturer.entity.FurnitureEntity">
+        <id column="f_furniture_id" property="furnitureId"/>
+        <result column="f_name" property="name"/>
+        <result column="f_market_rate" property="marketRate"/>
+        <association javaType="com.manufacturer.entity.FurnitureManufacteEntity" property="furnitureManufacteEntity">
+            <result column="fm_price_in_dollar" property="priceInDollar"/>
+            <association javaType="com.manufacturer.entity.ManufacturerEntity" property="manufacturerEntity">
+                <id column="m_manufacturer_id" property="manufacturerId"/>
+                <result column="m_name" property="name"/>
+                <result column="m_open_year" property="openYear"/>
+            </association>
+        </association>
+    </resultMap>
+
+    <select id="findFurnitureByMarketRateRange_191b0d40-3bec-483c-b429-b8a415d51761" parameterType="map" resultMap="FurnitureWithManufacturerResultMap_58a831f1-e779-4da0-9fdd-d2b1a9c0a56a">
+        SELECT
+            f.Furniture_ID as f_furniture_id,
+            f.Name as f_name,
+            f.Market_Rate as f_market_rate,
+            fm.Price_in_Dollar as fm_price_in_dollar,
+            m.Manufacturer_ID as m_manufacturer_id,
+            m.Name as m_name,
+            m.Open_Year as m_open_year
+        FROM
+            furniture f
+        JOIN
+            furniture_manufacte fm ON f.Furniture_ID = fm.Furniture_ID
+        JOIN
+            manufacturer m ON fm.Manufacturer_ID = m.Manufacturer_ID
+        <where>
+            <if test="rateFloor != null">
+                f.Market_Rate &gt;= #{rateFloor}
+            </if>
+            <if test="rateCeiling != null">
+                AND f.Market_Rate &lt;= #{rateCeiling}
+            </if>
+        </where>
+    </select>
+</mapper>

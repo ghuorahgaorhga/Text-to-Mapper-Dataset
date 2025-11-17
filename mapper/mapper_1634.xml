@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.newsreport.mapper.JournalistMapper">
+    
+    
+    <select id="getJournalistsByNationalities_a35cd331-09dd-4151-91c1-a632833e129c" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT Name FROM journalist WHERE Nationality = #{nationality1} OR Nationality = #{nationality2}
+    </select>
+    
+
+</mapper>

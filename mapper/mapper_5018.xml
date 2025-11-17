@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.aan1.mapper.PaperMapper">
+    <select id="countPapersByVenueAndYear_0b6f4211-7fd9-4e3c-9f91-8529ab5003f0" parameterType="com.aan1.entity.PaperEntity" resultType="java.lang.Integer">
+        SELECT count(*) FROM Paper WHERE venue = #{venue} AND year = #{year}
+    </select>
+</mapper>

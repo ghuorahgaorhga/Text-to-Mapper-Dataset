@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credramaworkshopgroups.mapper.OrderItemsMapper">
+    <select id="getOrderDetailsByProductPrice_831b0c3e-e42c-4220-a336-3456a0292ede" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT T1.Other_Item_Details
+        FROM ORDER_ITEMS AS T1
+        JOIN Products AS T2 ON T1.Product_ID = T2.Product_ID
+        WHERE T2.Product_price &gt; #{productPrice}
+    </select>
+</mapper>

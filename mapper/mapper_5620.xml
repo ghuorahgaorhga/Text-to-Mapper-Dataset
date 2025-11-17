@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.advertisingagencies.mapper.ClientsMapper">
+    
+    
+    <select id="getClientsBySicCode_0769c146-068b-4fc2-a969-281f2232e684" parameterType="java.lang.String" resultMap="getClientsBySicCodeMap_eefa6b3b-d82f-4315-b88b-6c5b89b7acd4">
+        SELECT client_id, client_details
+        FROM Clients
+        WHERE sic_code = #{sicCode}
+    </select>
+    
+
+    <resultMap id="getClientsBySicCodeMap_eefa6b3b-d82f-4315-b88b-6c5b89b7acd4" type="com.advertisingagencies.entity.ClientsEntity">
+        <result column="client_id" property="clientId"/>
+        <result column="client_details" property="clientDetails"/>
+    </resultMap>
+</mapper>

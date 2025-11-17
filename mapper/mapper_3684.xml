@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wine1.mapper.WineMapper">
+
+    <select id="selectAveragePriceWithoutSonoma_8ddec988-b174-4e1a-b6c4-7a0d5c3438d2" parameterType="java.lang.String" resultType="java.lang.Double">
+        SELECT AVG(price) 
+        FROM wine 
+        WHERE Appelation NOT IN (
+            SELECT T1.Appelation 
+            FROM APPELLATIONS AS T1 
+            JOIN WINE AS T2 
+            ON T1.Appelation = T2.Appelation 
+            WHERE T1.County = #{county}
+        )
+    </select>
+
+</mapper>

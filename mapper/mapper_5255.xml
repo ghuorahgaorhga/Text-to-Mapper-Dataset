@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.realestaterentals.mapper.UsersMapper">
+    <select id="getUserWithMostProperties_302c394d-ec51-4881-b13c-9a3f35dc64f3" resultType="java.lang.String">
+        SELECT T1.first_name
+        FROM Users AS T1
+        JOIN Properties AS T2 ON T2.owner_user_id = T1.User_id
+        GROUP BY T1.User_id
+        ORDER BY count(*) DESC
+        LIMIT 1
+    </select>
+</mapper>

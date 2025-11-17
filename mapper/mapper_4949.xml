@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.address1.mapper.DirectDistanceMapper">
+	
+  
+	<select id="getSumOfDistancesByCityCode_5e9e380a-1af6-47bd-a684-8fa0cb8d3680" resultMap="getSumOfDistancesByCityCodeMap_ac675073-aca7-4b74-a703-5735c89aea60">
+    SELECT city1_code, sum(distance)
+    FROM Direct_distance 
+    GROUP BY city1_code
+  </select>
+	
+
+	<resultMap id="getSumOfDistancesByCityCodeMap_ac675073-aca7-4b74-a703-5735c89aea60" type="java.util.Map">
+		<result column="city1_code" property="city1Code"/>
+		<result column="sum(distance)" property="totalDistance"/>
+	</resultMap>
+</mapper>

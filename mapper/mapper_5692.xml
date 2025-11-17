@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.localgovtinalabama.mapper.DataMapper">
+    <resultMap id="ServiceWithFilteredEventsMap_a77c87e0-8434-4e50-863b-afe228f23fd7" type="com.localgovtinalabama.entity.ServicesEntity">
+        <id column="s_id" property="serviceId"/>
+        <result column="s_type_code" property="serviceTypeCode"/>
+        <collection ofType="com.localgovtinalabama.entity.EventsEntity" property="eventsList">
+            <id column="e_id" property="eventId"/>
+            <result column="s_id" property="serviceId"/>
+            <result column="e_details" property="eventDetails"/>
+        </collection>
+    </resultMap>
+    <select id="findServicesByComplexCriteria_c20db103-1a26-4092-8210-4efc4e6e3810" parameterType="map" resultMap="ServiceWithFilteredEventsMap_a77c87e0-8434-4e50-863b-afe228f23fd7">
+        SELECT DISTINCT
+            s.Service_ID as s_id,
+            s.Service_Type_Code as s_type_code,
+            e.Event_ID as e_id,
+            e.Event_Details as e_details
+        FROM
+            Services s
+        LEFT JOIN
+            Events e ON s.Service_ID = e.Service_ID
+        JOIN
+            Participants_in_Events pie ON e.Event_ID = pie.Event_ID
+        JOIN
+            Participants p ON pie.Participant_ID = p.Participant_ID
+        <where>
+            <if test="serviceTypeCode != null and serviceTypeCode != ''">
+                s.Service_Type_Code = #{serviceTypeCode}
+            </if>
+            <if test="participantDetails != null and participantDetails != ''">
+                AND p.Participant_Details = #{participantDetails}
+            </if>
+        </where>
+    </select>
+</mapper>

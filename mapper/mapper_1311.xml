@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.formula1.mapper.DriversMapper">
+    
+    
+    <select id="selectDriversByNationality_eec46241-55a1-499a-b5d7-f4b085f59af7" parameterType="java.lang.String" resultMap="selectDriversByNationalityMap_d1cf284f-ac94-4d19-921a-10b8b71d026f">
+        SELECT forename, surname 
+        FROM drivers 
+        WHERE nationality = #{nationality}
+    </select>
+    
+
+    <resultMap id="selectDriversByNationalityMap_d1cf284f-ac94-4d19-921a-10b8b71d026f" type="com.formula1.entity.DriversEntity">
+        <result column="forename" property="forename"/>
+        <result column="surname" property="surname"/>
+    </resultMap>
+</mapper>

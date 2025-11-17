@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bikeracing.mapper.BikeMapper">
+    
+    
+    <select id="listBikesByAscendingPrice_29c0c39f-a6c5-447c-a9de-1b69d64b6350" resultMap="listBikesByAscendingPriceMap_5a4e0fdd-9f08-4ab6-ae95-90624118f0ee">
+        SELECT product_name, weight
+        FROM bike
+        ORDER BY price ASC
+    </select>
+    
+
+    <resultMap id="listBikesByAscendingPriceMap_5a4e0fdd-9f08-4ab6-ae95-90624118f0ee" type="com.bikeracing.entity.BikeEntity">
+        <result column="product_name" property="productName"/>
+        <result column="weight" property="weight"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer3.mapper.ClubMapper">
+    <select id="getMostCommonManufacturer_0640f9ad-b0ff-4146-811b-7b5cd975d4e2" resultType="java.lang.String">
+        SELECT Manufacturer
+        FROM club
+        GROUP BY Manufacturer
+        ORDER BY COUNT(*) DESC
+        LIMIT 1
+    </select>
+</mapper>

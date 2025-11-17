@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.geo.mapper.CityEntityMapper">
+    <resultMap id="CityWithStateAndBordersResultMap_00e2531e-e1a8-4fef-84fd-982e1ecfd0bf" type="com.geo.entity.CityEntity">
+        <id column="city_name" property="cityName"/>
+        <result column="city_population" property="population"/>
+        <association javaType="com.geo.entity.StateEntity" property="stateEntity">
+            <id column="state_name" property="stateName"/>
+            <result column="state_population" property="population"/>
+            <result column="state_area" property="area"/>
+            <collection column="state_name" ofType="com.geo.entity.StateEntity" property="stateList" select="com.geo.mapper.StateEntityMapper.findBorderingStates"/>
+        </association>
+    </resultMap>
+
+    <select id="findCityWithStateAndBorders_17b506ad-c24e-4c73-9397-69da9b751277" parameterType="java.lang.String" resultMap="CityWithStateAndBordersResultMap_00e2531e-e1a8-4fef-84fd-982e1ecfd0bf">
+        SELECT
+            c.city_name,
+            c.population AS city_population,
+            s.state_name,
+            s.population AS state_population,
+            s.area AS state_area
+        FROM
+            city c
+        JOIN
+            state s ON c.state_name = s.state_name
+        WHERE
+            c.city_name = #{cityName}
+    </select>
+
+    <select id="findBorderingStates_5984989f-49c7-4747-a436-22a1d3973620" parameterType="java.lang.String" resultType="com.geo.entity.StateEntity">
+        SELECT
+            s.state_name, s.population, s.area
+        FROM
+            state s
+        JOIN
+            border_info b ON s.state_name = b.border
+        WHERE
+            b.state_name = #{stateName}
+    </select>
+</mapper>

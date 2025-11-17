@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.carroadrace.mapper.DriverMapper">
+	
+    
+	<select id="selectDriversAndRaceCount_323066e0-15a7-41b4-99c5-a4c6b411833e" resultMap="selectDriversAndRaceCountMap_d15e6c23-4450-4be5-a8c7-8711c0e84399">
+        SELECT T1.Driver_Name, COUNT(*)
+        FROM driver AS T1
+        JOIN race AS T2 ON T1.Driver_ID = T2.Driver_ID
+        GROUP BY T1.Driver_ID
+    </select>
+	
+
+	<resultMap id="selectDriversAndRaceCountMap_d15e6c23-4450-4be5-a8c7-8711c0e84399" type="java.util.Map">
+		<result column="Driver_Name" property="driverName"/>
+		<result column="COUNT(*)" property="raceCount"/>
+	</resultMap>
+</mapper>

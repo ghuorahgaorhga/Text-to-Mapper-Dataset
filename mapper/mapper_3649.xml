@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wine1.entity.WineMapper">
+    
+  
+    <select id="listNamesAndScores_13ec2b12-2ca7-41a6-9c5c-ee542e78374e" resultMap="listNamesAndScoresMap_84b21983-c115-4427-9277-7d597373859b">
+    SELECT Name ,  Score FROM WINE
+  </select>
+    
+
+    <resultMap id="listNamesAndScoresMap_84b21983-c115-4427-9277-7d597373859b" type="com.wine1.entity.WineEntity">
+        <result column="Name" property="name"/>
+        <result column="Score" property="score"/>
+    </resultMap>
+</mapper>

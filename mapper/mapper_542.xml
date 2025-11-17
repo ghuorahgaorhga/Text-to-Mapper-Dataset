@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.universitybasketball.mapper.UniversityMapper">
+    <select id="getAverageEnrollmentBefore1850_da7e1d42-179c-46e1-a76f-b160a5e1c53a" parameterType="java.lang.Integer" resultType="java.lang.Double">
+        SELECT avg(enrollment)
+        FROM university
+        WHERE founded &lt; #{year}
+    </select>
+</mapper>

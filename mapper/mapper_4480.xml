@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer3.mapper.ClubMapper">
+    <select id="selectClubNamesByAverageEarnings_a15a1e23-19d2-4d8e-82de-5baa1801f262" resultType="java.lang.String">
+        SELECT T1.Name 
+        FROM club AS T1 
+        JOIN player AS T2 ON T1.Club_ID = T2.Club_ID 
+        GROUP BY T1.Club_ID 
+        ORDER BY avg(T2.Earnings) DESC
+    </select>
+</mapper>

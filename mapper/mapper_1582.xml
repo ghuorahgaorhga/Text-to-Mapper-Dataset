@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.stormrecord.mapper.StormMapper">
+	
+  
+	<select id="getAverageAndMaxDamage_9ca55955-dfb6-4a23-9126-7712270a77d0" parameterType="java.lang.Integer" resultMap="getAverageAndMaxDamageMap_b3f81fc0-db10-4d47-93f0-b1ec980f7adf">
+    SELECT avg(damage_millions_USD) ,  max(damage_millions_USD)
+    FROM storm
+    WHERE max_speed &gt; #{maxSpeed}
+  </select>
+	
+
+	<resultMap id="getAverageAndMaxDamageMap_b3f81fc0-db10-4d47-93f0-b1ec980f7adf" type="java.util.Map">
+		<result column="avg(damage_millions_USD)" property="avgDamage"/>
+		<result column="max(damage_millions_USD)" property="maxDamage"/>
+	</resultMap>
+</mapper>

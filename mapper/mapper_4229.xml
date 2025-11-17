@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tvshow.mapper.CartoonMapper">
+    <select id="selectAllCartoonTitles_1af601eb-2ed4-49b5-b83c-6d9fda39dfbc" resultType="java.lang.String">
+        SELECT Title FROM Cartoon ORDER BY title
+    </select>
+</mapper>

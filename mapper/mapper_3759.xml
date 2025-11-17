@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.activity1.mapper.FacultyMapper">
+    
+    
+    <select id="selectAllFaculty_9241995a-f167-4185-bc9e-ab46a2177dc9" resultMap="selectAllFacultyMap_6f901600-936d-4bf4-b052-7a2e42419c20">
+        SELECT rank, Fname, Lname FROM Faculty
+    </select>
+    
+
+    <resultMap id="selectAllFacultyMap_6f901600-936d-4bf4-b052-7a2e42419c20" type="com.activity1.entity.FacultyEntity">
+        <result column="rank" property="rank"/>
+        <result column="Fname" property="fname"/>
+        <result column="Lname" property="lname"/>
+    </resultMap>
+</mapper>

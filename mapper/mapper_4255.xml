@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tvshow.mapper.TvChannelMapper">
+    
+
+  
+    <select id="findSeriesByDirectors_5c6e056d-2f5c-4f25-8f08-1f977079d0be" parameterType="java.util.Map" resultMap="findSeriesByDirectorsMap_5f5982ec-e51a-4f2b-81ad-a708f2c44bef">
+    SELECT T1.series_name, T1.country
+    FROM TV_Channel AS T1
+    JOIN cartoon AS T2 ON T1.id = T2.Channel
+    WHERE T2.directed_by = #{director1}
+    INTERSECT
+    SELECT T1.series_name, T1.country
+    FROM TV_Channel AS T1
+    JOIN cartoon AS T2 ON T1.id = T2.Channel
+    WHERE T2.directed_by = #{director2}
+  </select>
+    
+
+
+    <resultMap id="findSeriesByDirectorsMap_5f5982ec-e51a-4f2b-81ad-a708f2c44bef" type="com.tvshow.entity.TvChannelEntity">
+        <result column="series_name" property="seriesName"/>
+        <result column="country" property="country"/>
+    </resultMap>
+</mapper>

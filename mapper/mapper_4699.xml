@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vehiclerent.mapper.VehiclesMapper">
+    <select id="selectMostCommonPowertrain_b2eae3d3-5af2-40b0-8347-a482e241e952" resultType="java.lang.String">
+        SELECT type_of_powertrain
+        FROM vehicles
+        GROUP BY type_of_powertrain
+        ORDER BY count(*) DESC
+        LIMIT 1
+    </select>
+</mapper>

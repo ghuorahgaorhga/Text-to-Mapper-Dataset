@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.formula1.mapper.CircuitsMapper">
+    
+    
+    <select id="findCircuitsByCountry_a83fed8d-c71d-45cc-8873-497bbddef7a8" parameterType="java.util.Map" resultMap="findCircuitsByCountryMap_1fc50782-1643-441c-9a7d-ea1040a0b6ca">
+        SELECT circuitId, location
+        FROM circuits 
+        WHERE country = #{country1} OR country = #{country2}
+    </select>
+    
+
+    <resultMap id="findCircuitsByCountryMap_1fc50782-1643-441c-9a7d-ea1040a0b6ca" type="com.formula1.entity.CircuitsEntity">
+        <result column="circuitId" property="circuitId"/>
+        <result column="location" property="location"/>
+    </resultMap>
+</mapper>

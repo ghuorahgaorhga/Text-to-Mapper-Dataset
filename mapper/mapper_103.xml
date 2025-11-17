@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bike1.mapper.WeatherMapper">
+    
+    
+    <select id="selectTop5CloudCover_1604a52e-92eb-4104-adc6-0da911db8a71" resultMap="selectTop5CloudCoverMap_eb6173c3-1c68-4749-9749-220586a360a6">
+        SELECT date, cloud_cover
+        FROM weather
+        ORDER BY cloud_cover DESC
+        LIMIT 5
+    </select>
+    
+
+    <resultMap id="selectTop5CloudCoverMap_eb6173c3-1c68-4749-9749-220586a360a6" type="com.bike1.entity.WeatherEntity">
+        <result column="date" property="date"/>
+        <result column="cloud_cover" property="cloudCover"/>
+    </resultMap>
+</mapper>

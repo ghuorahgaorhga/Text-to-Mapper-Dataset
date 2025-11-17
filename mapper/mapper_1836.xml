@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.assetsmaintenance.mapper.AssetsMapper">
+    
+    
+    <select id="selectAssetsWithPartsAndFaults_782c5ea3-77df-43f2-9e0a-b929b7613f0c" resultMap="selectAssetsWithPartsAndFaultsMap_9193ecf4-746a-4df1-a62d-e404ae1b7bdb">
+        SELECT T1.asset_id, T1.asset_details
+        FROM Assets AS T1
+        JOIN Asset_Parts AS T2 ON T1.asset_id = T2.asset_id
+        GROUP BY T1.asset_id
+        HAVING count(*) = 2
+        INTERSECT
+        SELECT T1.asset_id, T1.asset_details
+        FROM Assets AS T1
+        JOIN Fault_Log AS T2 ON T1.asset_id = T2.asset_id
+        GROUP BY T1.asset_id
+        HAVING count(*) &lt; 2
+    </select>
+    
+
+    <resultMap id="selectAssetsWithPartsAndFaultsMap_9193ecf4-746a-4df1-a62d-e404ae1b7bdb" type="com.assetsmaintenance.entity.AssetsEntity">
+        <result column="asset_id" property="assetId"/>
+        <result column="asset_details" property="assetDetails"/>
+    </resultMap>
+</mapper>

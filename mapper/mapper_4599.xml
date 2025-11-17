@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.onlineexams.mapper.ValidAnswersMapper">
+    <select id="getMostCommonValidAnswerText_e9877169-b773-43c6-b4b7-8323197104be" resultType="java.lang.String">
+        SELECT Valid_Answer_Text 
+        FROM Valid_Answers 
+        GROUP BY Valid_Answer_Text 
+        ORDER BY COUNT(*) DESC 
+        LIMIT 1
+    </select>
+</mapper>

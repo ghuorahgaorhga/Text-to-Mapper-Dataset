@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.culturecompany.mapper.MovieMapper">
+	
+    
+	<select id="getMovieBudgetStats_cb57dca3-df2f-43b4-a951-b8c8d5b4ae87" parameterType="java.lang.Integer" resultMap="getMovieBudgetStatsMap_4eade3a0-16f4-40ca-b24f-d5a0f6c73c5b">
+        SELECT avg(budget_million), max(budget_million), min(budget_million)
+        FROM movie
+        WHERE YEAR  &lt;  #{year}
+    </select>
+	
+
+	<resultMap id="getMovieBudgetStatsMap_4eade3a0-16f4-40ca-b24f-d5a0f6c73c5b" type="java.util.Map">
+		<result column="avg(budget_million)" property="avgBudget"/>
+		<result column="max(budget_million)" property="maxBudget"/>
+		<result column="min(budget_million)" property="minBudget"/>
+	</resultMap>
+</mapper>

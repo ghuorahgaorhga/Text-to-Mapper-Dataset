@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.formula1.mapper.ConstructorStandingsMapper">
+	
+    
+	<select id="getConstructorRaceCount_fafa7a4d-0622-488d-bd1e-88a3a67a1c9b" resultMap="getConstructorRaceCountMap_097dbc6a-bc43-42dc-a994-c6079926dd78">
+        SELECT count(*), constructorid
+        FROM constructorStandings
+        GROUP BY constructorid
+    </select>
+	
+
+	<resultMap id="getConstructorRaceCountMap_097dbc6a-bc43-42dc-a994-c6079926dd78" type="java.util.Map">
+		<result column="count(*)" property="raceCount"/>
+		<result column="constructorid" property="constructorid"/>
+	</resultMap>
+</mapper>

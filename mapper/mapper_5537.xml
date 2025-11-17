@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.videogame.mapper.GameMapper">
+    <select id="getAverageUnitsSoldByPosition_687a65c9-471a-46e2-be0b-5e3cbd5b8b85" parameterType="java.lang.String" resultType="java.lang.Double">
+        SELECT AVG(T1.units_sold_millions)
+        FROM game AS T1
+        JOIN game_player AS T2 ON T1.game_id = T2.game_id
+        JOIN player AS T3 ON T2.player_id = T3.player_id
+        WHERE T3.position = #{position}
+    </select>
+</mapper>

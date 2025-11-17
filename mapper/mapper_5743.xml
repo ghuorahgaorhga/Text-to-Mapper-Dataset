@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.coffeeshop.mapper.MemberMapper">
+    <resultMap id="MemberWithParticipationsResultMap_f199acdc-9796-4186-9919-494ca64d27d4" type="com.coffeeshop.entity.MemberEntity">
+        <id column="m_Member_ID" property="memberId"/>
+        <result column="m_Name" property="name"/>
+        <result column="m_Membership_card" property="membershipCard"/>
+        <result column="m_Age" property="age"/>
+        <collection ofType="com.coffeeshop.entity.HappyHourMemberEntity" property="happyHourMemberList">
+            <result column="hhm_HH_ID" property="hHId"/>
+            <result column="hhm_Member_ID" property="memberId"/>
+            <result column="hhm_Total_amount" property="totalAmount"/>
+        </collection>
+    </resultMap>
+    <select id="findMembersByNames_376edd3d-c3be-4be1-89c0-66cd9e6acdc9" parameterType="map" resultMap="MemberWithParticipationsResultMap_f199acdc-9796-4186-9919-494ca64d27d4">
+        SELECT
+            m.Member_ID as m_Member_ID,
+            m.Name as m_Name,
+            m.Membership_card as m_Membership_card,
+            m.Age as m_Age,
+            hhm.HH_ID as hhm_HH_ID,
+            hhm.Member_ID as hhm_Member_ID,
+            hhm.Total_amount as hhm_Total_amount
+        FROM
+            member m
+        LEFT JOIN
+            happy_hour_member hhm ON m.Member_ID = hhm.Member_ID
+        <where>
+            m.Name IN
+            <foreach close=")" collection="memberNames" item="name" open="(" separator=",">
+                #{name}
+            </foreach>
+        </where>
+    </select>
+</mapper>

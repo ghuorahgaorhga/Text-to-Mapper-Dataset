@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoctemplatemgt.mapper.ParagraphsMapper">
+    <select id="listDocumentIdsWithAtLeastTwoParagraphs_98dff191-4023-4609-8147-18337dcee301" resultType="java.lang.Integer">
+        SELECT document_id FROM Paragraphs
+        GROUP BY document_id
+        HAVING count(*) &gt;= 2
+    </select>
+</mapper>

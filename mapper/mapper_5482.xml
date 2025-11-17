@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.movie2.mapper.MovieMapper">
+    <select id="findTheaterNamesByRating_b827d605-2d69-4fa8-a5eb-c63512cdee12" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT T2.name 
+        FROM movies AS T1 
+        JOIN movietheaters AS T2 
+        ON T1.code = T2.movie 
+        WHERE T1.rating = #{rating}
+    </select>
+</mapper>

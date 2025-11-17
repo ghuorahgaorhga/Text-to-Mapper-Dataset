@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandproductscontacts.mapper.AddressesMapper">
+  <select id="selectDistinctCities_4d864c25-ec5e-4ec5-8889-72e6ed95692b" resultType="java.lang.String">
+    SELECT DISTINCT city FROM addresses
+  </select>
+</mapper>

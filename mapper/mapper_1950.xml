@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college1.mapper.ClassMapper">
+    <resultMap id="selectInstructorsAndCoursesMap_47eb9c2e-2461-4322-aeeb-c92de696bcfb" type="com.college1.entity.ClassEntity">
+        <result column="crs_code" property="crsCode"/>
+        <association javaType="com.college1.entity.EmployeeEntity" property="employeeEntity">
+            <result column="emp_name" property="empName"/>
+        </association>
+    </resultMap>
+    <select id="selectInstructorsAndCourses_80e1727c-ed91-44d5-8a24-80bd8a126774" resultMap="selectInstructorsAndCoursesMap_47eb9c2e-2461-4322-aeeb-c92de696bcfb">
+        SELECT T2.emp_fname ,  T1.crs_code 
+        FROM CLASS AS T1 
+        JOIN employee AS T2 ON T1.prof_num  =  T2.emp_num
+    </select>
+</mapper>

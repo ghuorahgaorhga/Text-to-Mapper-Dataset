@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dogkennels.mapper.DogsEntityMapper">
+    <resultMap id="DetailedDogResultMap_e348dcea-4a4e-457f-883f-835dc63e98c4" type="com.dogkennels.entity.DogsEntity">
+        <id column="dog_id" property="dogId"/>
+        <result column="dog_name" property="name"/>
+        <result column="age" property="age"/>
+        <result column="gender" property="gender"/>
+        <association javaType="com.dogkennels.entity.OwnersEntity" property="ownersEntity">
+            <id column="owner_id" property="ownerId"/>
+            <result column="owner_first_name" property="firstName"/>
+            <result column="owner_last_name" property="lastName"/>
+        </association>
+        <association javaType="com.dogkennels.entity.BreedsEntity" property="breedsEntity">
+            <id column="breed_code" property="breedCode"/>
+            <result column="breed_name" property="breedName"/>
+        </association>
+    </resultMap>
+
+    <select id="findDogsByBreedCodes_629a7f64-d759-46af-accf-be6f8c676b8e" parameterType="map" resultMap="DetailedDogResultMap_e348dcea-4a4e-457f-883f-835dc63e98c4">
+        SELECT
+            d.dog_id, d.name as dog_name, d.age, d.gender,
+            o.owner_id, o.first_name as owner_first_name, o.last_name as owner_last_name,
+            b.breed_code, b.breed_name
+        FROM
+            Dogs d
+        JOIN Owners o ON d.owner_id = o.owner_id
+        JOIN Breeds b ON d.breed_code = b.breed_code
+        WHERE d.breed_code IN
+        <foreach close=")" collection="breedCodes" item="code" open="(" separator=",">
+            #{code}
+        </foreach>
+    </select>
+</mapper>

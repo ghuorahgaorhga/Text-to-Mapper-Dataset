@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.academic.mapper.PublicationMapper">
+    <resultMap id="PublicationWithConferenceMap_98ac7db5-8d8a-4768-8c6f-c9eb8a83a1d0" type="com.academic.entity.PublicationEntity">
+        <id column="pub_id" property="pid"/>
+        <result column="pub_title" property="title"/>
+        <result column="pub_year" property="year"/>
+        <association javaType="com.academic.entity.ConferenceEntity" property="conferenceEntity">
+            <id column="conf_id" property="cid"/>
+            <result column="conf_name" property="name"/>
+        </association>
+    </resultMap>
+
+    <select id="searchPublications_c38e2d71-8e28-41cc-8f2b-40065c9682b4" parameterType="map" resultMap="PublicationWithConferenceMap_98ac7db5-8d8a-4768-8c6f-c9eb8a83a1d0">
+        SELECT
+            p.pid as pub_id, p.title as pub_title, p.year as pub_year,
+            c.cid as conf_id, c.name as conf_name
+        FROM publication p
+        LEFT JOIN conference c ON p.cid = c.cid
+        <where>
+            <choose>
+                <when test="searchTerm != null and searchTerm != ''">
+                    (p.title LIKE #{searchTerm} OR p.abstract LIKE #{searchTerm})
+                </when>
+                <when test="year != null">
+                    p.year = #{year}
+                </when>
+                <otherwise>
+                    1 = 1 
+                </otherwise>
+            </choose>
+            <if test="minCitations != null">
+                AND p.citation_num &gt; #{minCitations}
+            </if>
+        </where>
+        ORDER BY p.citation_num DESC
+        LIMIT 20
+    </select>
+</mapper>

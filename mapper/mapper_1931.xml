@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college1.mapper.DepartmentMapper">
+    
+  
+    <select id="getDepartmentWithMostPhD_af560887-048f-4458-a1b5-08200493d83a" parameterType="java.lang.String" resultMap="getDepartmentWithMostPhDMap_49b65452-0e53-466c-849e-40b98855febd">
+    SELECT T2.dept_name ,  T1.dept_code
+    FROM professor AS T1
+    JOIN department AS T2 ON T1.dept_code = T2.dept_code
+    WHERE T1.prof_high_degree = #{prof_high_degree}
+    GROUP BY T1.dept_code
+    ORDER BY count(*) DESC
+    LIMIT 1
+  </select>
+    
+
+    <resultMap id="getDepartmentWithMostPhDMap_49b65452-0e53-466c-849e-40b98855febd" type="com.college1.entity.DepartmentEntity">
+        <result column="dept_name" property="deptName"/>
+        <result column="dept_code" property="deptCode"/>
+    </resultMap>
+</mapper>

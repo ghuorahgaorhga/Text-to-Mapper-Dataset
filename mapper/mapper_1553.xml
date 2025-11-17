@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.localgovtmdm.mapper.RentArrearsMapper">
+    
+  
+    <select id="getRentingArrearsTaxIds_364f93e6-b21a-418b-95c7-e0417a3dd324" parameterType="java.lang.String" resultType="java.lang.Integer">
+    SELECT T1.council_tax_id 
+    FROM Rent_Arrears AS T1 
+    JOIN CMI_Cross_References AS T2 
+    ON T1.cmi_cross_ref_id = T2.cmi_cross_ref_id 
+    JOIN Customer_Master_Index AS T3 
+    ON T3.master_customer_id = T2.master_customer_id 
+    WHERE T3.cmi_details != #{cmiDetails}
+  </select>
+
+</mapper>

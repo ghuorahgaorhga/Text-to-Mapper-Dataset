@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.proteininstitute.mapper.ProteinMapper">
+    <resultMap id="ProteinFullDetailsResultMap_a0c13e84-1d0a-4363-a086-3ec2052764a6" type="com.proteininstitute.entity.ProteinEntity">
+        <id column="p_accession" property="accessionNumber"/>
+        <result column="p_name" property="proteinName"/>
+        <result column="p_common_name" property="commonName"/>
+        <result column="p_seq_len" property="sequenceLength"/>
+        <association javaType="com.proteininstitute.entity.InstitutionEntity" property="institutionEntity">
+            <id column="i_id" property="institutionId"/>
+            <result column="i_name" property="institution"/>
+            <association javaType="com.proteininstitute.entity.BuildingEntity" property="buildingEntity">
+                <id column="b_id" property="buildingId"/>
+                <result column="b_name" property="name"/>
+            </association>
+        </association>
+    </resultMap>
+
+    <select id="findProteinWithDetails_5e9020d2-9238-420d-bfd0-71e25438d5f9" parameterType="map" resultMap="ProteinFullDetailsResultMap_a0c13e84-1d0a-4363-a086-3ec2052764a6">
+        SELECT
+            p.accession_number as p_accession,
+            p.protein_name as p_name,
+            p.common_name as p_common_name,
+            p.sequence_length as p_seq_len,
+            i.Institution_id as i_id,
+            i.Institution as i_name,
+            b.building_id as b_id,
+            b.Name as b_name
+        FROM
+            protein p
+        JOIN
+            Institution i ON p.Institution_id = i.Institution_id
+        JOIN
+            building b ON i.building_id = b.building_id
+        <where>
+            <if test="commonName != null">
+                p.common_name = #{commonName}
+            </if>
+            <if test="proteinName != null">
+                AND p.protein_name LIKE '%' || #{proteinName} || '%'
+            </if>
+        </where>
+        <choose>
+            <when test="orderBy == 'sequenceLength'">
+                ORDER BY p.sequence_length DESC
+            </when>
+            <otherwise>
+                ORDER BY p.protein_name ASC
+            </otherwise>
+        </choose>
+    </select>
+</mapper>

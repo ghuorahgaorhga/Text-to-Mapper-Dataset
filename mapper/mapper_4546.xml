@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bbcchannels.mapper.DirectorMapper">
+    <select id="findDirectorsByAgeRange_7b2c3679-588e-4836-bcc3-8c957178ae98" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT name FROM director WHERE age BETWEEN #{ageMin} AND #{ageMax}
+    </select>
+</mapper>

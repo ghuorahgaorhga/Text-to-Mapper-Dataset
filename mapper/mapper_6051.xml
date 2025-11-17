@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customerdeliveries.mapper.EmployeesEntityMapper">
+    <resultMap id="EmployeeResultMap_2b79ab5a-e5a1-41fb-99e3-78247ca70dff" type="com.customerdeliveries.entity.EmployeesEntity">
+        <id column="employee_id" property="employeeId"/>
+        <result column="employee_name" property="employeeName"/>
+        <result column="employee_phone" property="employeePhone"/>
+        <result column="employee_address_id" property="employeeAddressId"/>
+    </resultMap>
+
+    <select id="findEmployeesByNames_77a3250f-c841-4161-bd32-eaaf7c7f3e28" parameterType="java.util.List" resultMap="EmployeeResultMap_2b79ab5a-e5a1-41fb-99e3-78247ca70dff">
+        SELECT
+            employee_id, employee_name, employee_phone, employee_address_id
+        FROM
+            Employees
+        WHERE
+            employee_name IN
+        <foreach close=")" collection="list" item="name" open="(" separator=",">
+            #{name}
+        </foreach>
+    </select>
+</mapper>

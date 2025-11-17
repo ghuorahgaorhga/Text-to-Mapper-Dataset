@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.districtspokesman.mapper.DistrictMapper">
+    
+    
+    <select id="selectSmallestPopulationDistrict_4c12b929-d0bd-4e89-9ef3-f6452e5437e5" resultMap="selectSmallestPopulationDistrictMap_64a1d44d-0273-4b85-a6ca-2640c29c802a">
+        SELECT area_km, government_website
+        FROM district
+        ORDER BY population
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="selectSmallestPopulationDistrictMap_64a1d44d-0273-4b85-a6ca-2640c29c802a" type="com.districtspokesman.entity.DistrictEntity">
+        <result column="area_km" property="areaKm"/>
+        <result column="government_website" property="governmentWebsite"/>
+    </resultMap>
+</mapper>

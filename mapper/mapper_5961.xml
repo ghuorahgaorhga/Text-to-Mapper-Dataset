@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackinggrantsforresearch.mapper.ProjectsMapper">
+    <resultMap id="projectWithDetailsResultMap_5a449e9e-8c52-40c8-8458-39ac79fe56e3" type="com.trackinggrantsforresearch.entity.ProjectsEntity">
+        <id column="proj_id" property="projectId"/>
+        <result column="proj_details" property="projectDetails"/>
+        <association javaType="com.trackinggrantsforresearch.entity.OrganisationsEntity" property="organisationsEntity">
+            <id column="org_id" property="organisationId"/>
+            <result column="org_type" property="organisationType"/>
+            <result column="org_details" property="organisationDetails"/>
+        </association>
+        <collection ofType="com.trackinggrantsforresearch.entity.ProjectStaffEntity" property="projectStaffList">
+            <result column="staff_id" property="staffId"/>
+            <result column="role_code" property="roleCode"/>
+            <result column="date_from" property="dateFrom"/>
+            <result column="date_to" property="dateTo"/>
+        </collection>
+    </resultMap>
+
+    <select id="findProjectWithDetailsById_0225d1ba-376a-4aa9-8574-3b5527c4796a" parameterType="java.lang.Integer" resultMap="projectWithDetailsResultMap_5a449e9e-8c52-40c8-8458-39ac79fe56e3">
+        SELECT
+            p.project_id as proj_id,
+            p.project_details as proj_details,
+            o.organisation_id as org_id,
+            o.organisation_type as org_type,
+            o.organisation_details as org_details,
+            ps.staff_id,
+            ps.role_code,
+            ps.date_from,
+            ps.date_to
+        FROM
+            Projects p
+        JOIN
+            Organisations o ON p.organisation_id = o.organisation_id
+        LEFT JOIN
+            Project_Staff ps ON p.project_id = ps.project_id
+        WHERE
+            p.project_id = #{projectId}
+    </select>
+</mapper>

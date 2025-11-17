@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.restaurant1.mapper.VisitsRestaurantMapper">
+    
+    
+    <select id="selectVisitTimeByStudentAndRestaurant_810d2800-7cd3-4ff4-8263-223186d88ede" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT TIME 
+        FROM Student 
+        JOIN Visits_Restaurant ON Student.StuID = Visits_Restaurant.StuID 
+        JOIN Restaurant ON Visits_Restaurant.ResID = Restaurant.ResID 
+        WHERE Student.Fname = #{firstName} 
+        AND Student.Lname = #{lastName} 
+        AND Restaurant.ResName = #{restaurantName}
+    </select>
+</mapper>

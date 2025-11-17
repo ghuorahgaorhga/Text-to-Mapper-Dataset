@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bookreview.mapper.BookMapper">
+    <select id="countBooksWithoutReviews_a75b67a2-1b27-4d15-81eb-f795fb3a2a8d" resultType="java.lang.Integer">
+        SELECT count(*) FROM book WHERE Book_ID NOT IN (SELECT Book_ID FROM review)
+    </select>
+</mapper>

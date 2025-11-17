@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music1.mapper.ArtistMapper">
+    
+  
+  
+    <select id="getTopThreeArtists_74ccddba-46a1-449c-ad07-08b7ee232ed3" resultMap="getTopThreeArtistsMap_e392a719-2749-4331-95ef-423b4d6d83c2">
+    SELECT T1.artist_name ,  T1.country 
+    FROM artist AS T1 
+    JOIN song AS T2 ON T1.artist_name = T2.artist_name 
+    ORDER BY T2.rating DESC 
+    LIMIT 3
+  </select>
+    
+
+
+    <resultMap id="getTopThreeArtistsMap_e392a719-2749-4331-95ef-423b4d6d83c2" type="com.music1.entity.ArtistEntity">
+        <result column="artist_name" property="artistName"/>
+        <result column="country" property="country"/>
+    </resultMap>
+</mapper>

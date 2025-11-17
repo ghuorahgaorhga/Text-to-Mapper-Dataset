@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customerscampaignsecommerce.mapper.CustomerOrdersMapper">
+    
+    
+    <select id="selectShippingChargesAndCustomerId_e5b7c710-9ad9-47bf-b89c-a02510d0681b" parameterType="java.util.Map" resultMap="selectShippingChargesAndCustomerIdMap_076b18e1-a6bd-4e71-98ab-76ab4161271c">
+        SELECT order_shipping_charges ,  customer_id 
+        FROM customer_orders 
+        WHERE order_status_code = #{orderStatusCode1} 
+        OR order_status_code = #{orderStatusCode2}
+    </select>
+    
+
+    <resultMap id="selectShippingChargesAndCustomerIdMap_076b18e1-a6bd-4e71-98ab-76ab4161271c" type="com.customerscampaignsecommerce.entity.CustomerOrdersEntity">
+        <result column="order_shipping_charges" property="orderShippingCharges"/>
+        <result column="customer_id" property="customerId"/>
+    </resultMap>
+</mapper>

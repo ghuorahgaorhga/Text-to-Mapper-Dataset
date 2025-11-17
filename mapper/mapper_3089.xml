@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.productsgencharacteristics.mapper.ProductsMapper">
+    
+  
+    <select id="selectProductNamesAndBuyingPrices_4b75cbdf-1d26-4034-a827-3b44b9f1608d" resultMap="selectProductNamesAndBuyingPricesMap_cc458a6f-baf0-4d7f-990b-f3b6e3c941bd">
+    SELECT
+      product_name,
+      typical_buying_price
+    FROM products
+  </select>
+    
+
+    <resultMap id="selectProductNamesAndBuyingPricesMap_cc458a6f-baf0-4d7f-990b-f3b6e3c941bd" type="com.productsgencharacteristics.entity.ProductsEntity">
+        <result column="product_name" property="productName"/>
+        <result column="typical_buying_price" property="typicalBuyingPrice"/>
+    </resultMap>
+</mapper>

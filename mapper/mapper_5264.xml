@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.realestaterentals.mapper.AddressesMapper">
+    <select id="getZipCodesOfActivePropertyOwners_d081cfbd-6407-4271-b5c8-ed571bdcb593" resultType="java.lang.String">
+        SELECT T1.zip_postcode
+        FROM Addresses AS T1
+        JOIN Properties AS T2 ON T1.address_id = T2.property_address_id
+        WHERE T2.owner_user_id NOT IN (
+            SELECT owner_user_id
+            FROM Properties
+            GROUP BY owner_user_id
+            HAVING count(*) &lt;= 2
+        )
+    </select>
+</mapper>

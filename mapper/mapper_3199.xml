@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dorm.mapper.DormMapper">
+	
+    
+	<select id="findAverageAndTotalCapacityByGender_16b30714-ad2e-4a92-af85-c2ba58d9b632" parameterType="java.lang.String" resultMap="findAverageAndTotalCapacityByGenderMap_808396a2-9c4e-4efe-be7f-33c4978ef0fc">
+        SELECT avg(student_capacity), sum(student_capacity)
+        FROM dorm
+        WHERE gender = #{gender}
+    </select>
+	
+
+	<resultMap id="findAverageAndTotalCapacityByGenderMap_808396a2-9c4e-4efe-be7f-33c4978ef0fc" type="java.util.Map">
+		<result column="avg(student_capacity)" property="avgCapacity"/>
+		<result column="sum(student_capacity)" property="totalCapacity"/>
+	</resultMap>
+</mapper>

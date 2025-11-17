@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.singcontest.mapper.SongsMapper">
+    <select id="selectSongsByNameSubstring_e55a9798-aa23-4543-befb-1bbd7fa27a4e" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT name FROM songs WHERE name LIKE '%' || #{nameSubstring} || '%'
+    </select>
+</mapper>

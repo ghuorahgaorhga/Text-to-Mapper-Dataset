@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.carracing.mapper.DriverMapper">
+  <select id="countDriversByPoints_c1f20640-8689-48c2-bf3e-5e7d407f56af" parameterType="java.lang.Integer" resultType="java.lang.Integer">
+    SELECT count(*) FROM driver WHERE Points &lt; #{points}
+  </select>
+</mapper>

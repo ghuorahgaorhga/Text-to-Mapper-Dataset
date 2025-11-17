@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.countypublicsafety.mapper.CountyPublicSafetyMapper">
+    <select id="selectCountyWithLargestPopulation_72ea9790-1883-4006-b1d5-4ff84c68cbf0" resultType="java.lang.String">
+        SELECT Name 
+        FROM county_public_safety 
+        ORDER BY Population DESC 
+        LIMIT 1
+    </select>
+</mapper>

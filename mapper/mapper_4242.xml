@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tvshow.mapper.TvChannelMapper">
+    <select id="selectCartoonTitlesBySeriesName_4abb40a2-c7ab-40af-985b-fca2f44e7504" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT T2.Title 
+        FROM TV_Channel AS T1 
+        JOIN Cartoon AS T2 ON T1.id = T2.Channel 
+        WHERE T1.series_name = #{seriesName}
+    </select>
+</mapper>

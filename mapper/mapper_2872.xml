@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.device.mapper.StockMapper">
+    <select id="selectShopWithLargestQuantity_e583e73e-b5da-4a4e-9735-8324a34b5e35" resultType="java.lang.String">
+        SELECT T2.Shop_Name 
+        FROM stock AS T1 
+        JOIN shop AS T2 
+        ON T1.Shop_ID  =  T2.Shop_ID 
+        GROUP BY T1.Shop_ID 
+        ORDER BY SUM(T1.quantity) DESC 
+        LIMIT 1
+    </select>
+</mapper>

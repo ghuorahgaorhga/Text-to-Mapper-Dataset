@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.loan1.mapper.CustomerMapper">
+    <select id="selectNonSavingCustomers_ce8694af-0ed3-4c62-b62f-98192dde89ef" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT cust_name
+        FROM customer
+        EXCEPT
+        SELECT cust_name
+        FROM customer
+        WHERE acc_type = #{accType}
+    </select>
+</mapper>

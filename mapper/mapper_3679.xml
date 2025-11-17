@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wine1.mapper.WineMapper">
+  <select id="selectExpensiveWines_6999f773-699e-4b9d-bc79-f204f820df54" parameterType="java.lang.Integer" resultType="java.lang.String">
+    SELECT Name 
+    FROM WINE 
+    WHERE Price &gt; (SELECT max(Price) FROM WINE WHERE YEAR = #{year})
+  </select>
+</mapper>

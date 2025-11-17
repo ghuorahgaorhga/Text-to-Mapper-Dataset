@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoctrackingdb.mapper.RefCalendarMapper">
+    <select id="countCalendarItems_fcd452be-82b2-4c5b-8202-037480a6cca6" resultType="java.lang.Integer">
+        SELECT count(*) FROM Ref_calendar
+    </select>
+</mapper>

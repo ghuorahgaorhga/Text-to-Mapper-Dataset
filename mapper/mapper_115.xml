@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bike1.dao.StationTripMapper">
+    <select id="getTripCount_1271541d-40d8-45bf-84d0-f7dc5826c4d4" parameterType="java.util.Map" resultType="java.lang.Integer">
+        SELECT count(*) 
+        FROM station AS T1
+        JOIN trip AS T2 ON T1.id = T2.start_station_id
+        JOIN station AS T3 ON T3.id = T2.end_station_id
+        JOIN trip AS T4 ON T2.id = T4.id 
+        WHERE T1.city = #{startCity} AND T3.city = #{endCity}
+    </select>
+</mapper>

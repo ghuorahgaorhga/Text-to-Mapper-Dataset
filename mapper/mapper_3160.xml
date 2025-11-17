@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.railway.mapper.ManagerMapper">
+    <select id="getAverageAge_4ad923fc-52e7-4005-b647-f8bc339bdc6e" resultType="java.lang.Double">
+        SELECT avg(Age) FROM manager
+    </select>
+</mapper>

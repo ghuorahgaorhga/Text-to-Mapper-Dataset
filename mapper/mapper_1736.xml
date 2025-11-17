@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sakila1.mapper.CategoryMapper">
+
+  <select id="selectGenreByFilmTitle_d2861c54-e808-4f21-b7b2-8e95708fa67a" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT T1.name
+    FROM category AS T1
+    JOIN film_category AS T2 ON T1.category_id = T2.category_id
+    JOIN film AS T3 ON T2.film_id = T3.film_id
+    WHERE T3.title = #{title}
+  </select>
+
+</mapper>

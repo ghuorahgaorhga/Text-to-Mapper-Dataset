@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college2.mapper.ClassroomMapper">
+	
+    
+	<select id="countRoomsByCapacity_3877decd-684e-49b4-a11b-44f74c5a5c92" parameterType="java.lang.Double" resultMap="countRoomsByCapacityMap_ae60e90a-912d-44ae-8c41-9e73a06507f6">
+        SELECT count(*), building
+        FROM classroom 
+        WHERE capacity &gt; #{capacity} 
+        GROUP BY building
+    </select>
+	
+
+	<resultMap id="countRoomsByCapacityMap_ae60e90a-912d-44ae-8c41-9e73a06507f6" type="java.util.Map">
+		<result column="count(*)" property="roomCount"/>
+		<result column="building" property="building"/>
+	</resultMap>
+</mapper>

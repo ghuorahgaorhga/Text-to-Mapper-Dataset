@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackinggrantsforresearch.mapper.ProjectStaffMapper">
+
+  <select id="countProjectStaffByRoleOrDate_2d8a2f90-4c2f-4640-bee1-e95d5309ffd5" parameterType="java.util.Map" resultType="java.lang.Integer">
+    SELECT count(*)
+    FROM Project_Staff
+    WHERE role_code = #{roleCode} OR date_from &lt; #{dateFrom}
+  </select>
+
+</mapper>

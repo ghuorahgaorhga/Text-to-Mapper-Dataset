@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.localgovtmdm.mapper.CustomerMasterIndexMapper">
+    <resultMap id="Customer360ViewResultMap_e4d499e2-34eb-4bfc-ade7-a02517b32e2d" type="com.localgovtmdm.entity.CustomerMasterIndexEntity">
+        <id column="cmi_master_customer_id" property="masterCustomerId"/>
+        <result column="cmi_cmi_details" property="cmiDetails"/>
+        <collection ofType="com.localgovtmdm.entity.CmiCrossReferencesEntity" property="cmiCrossReferencesList" resultMap="CrossReferenceWithServiceDetailsResultMap_ef64d1df-0a62-41cc-be06-63b425605928"/>
+    </resultMap>
+
+    <resultMap id="CrossReferenceWithServiceDetailsResultMap_ef64d1df-0a62-41cc-be06-63b425605928" type="com.localgovtmdm.entity.CmiCrossReferencesEntity">
+        <id column="ccr_cmi_cross_ref_id" property="cmiCrossRefId"/>
+        <result column="cmi_master_customer_id" property="masterCustomerId"/>
+        <result column="ccr_source_system_code" property="sourceSystemCode"/>
+        <association property="businessRatesEntity" resultMap="businessRatesResult_5c663f09-55a9-4f95-b56c-52d8092c1b6b"/>
+        <association property="councilTaxEntity" resultMap="councilTaxResult_1ee92215-1517-4105-993d-808e400a2bfd"/>
+        <association property="parkingFinesEntity" resultMap="parkingFinesResult_66d81917-0df8-4691-a2fd-a52961f16115"/>
+    </resultMap>
+
+    <resultMap id="businessRatesResult_5c663f09-55a9-4f95-b56c-52d8092c1b6b" type="com.localgovtmdm.entity.BusinessRatesEntity">
+        <id column="br_business_rates_id" property="businessRatesId"/>
+    </resultMap>
+    <resultMap id="councilTaxResult_1ee92215-1517-4105-993d-808e400a2bfd" type="com.localgovtmdm.entity.CouncilTaxEntity">
+        <id column="ct_council_tax_id" property="councilTaxId"/>
+    </resultMap>
+    <resultMap id="parkingFinesResult_66d81917-0df8-4691-a2fd-a52961f16115" type="com.localgovtmdm.entity.ParkingFinesEntity">
+        <id column="pf_council_tax_id" property="councilTaxId"/>
+    </resultMap>
+
+    <select id="findCustomerWithAllServicesById_03613969-7f9d-4f1a-9070-0e0ed360e698" parameterType="java.lang.Integer" resultMap="Customer360ViewResultMap_e4d499e2-34eb-4bfc-ade7-a02517b32e2d">
+        SELECT
+            cmi.master_customer_id as cmi_master_customer_id,
+            cmi.cmi_details as cmi_cmi_details,
+            ccr.cmi_cross_ref_id as ccr_cmi_cross_ref_id,
+            ccr.source_system_code as ccr_source_system_code,
+            br.business_rates_id as br_business_rates_id,
+            ct.council_tax_id as ct_council_tax_id,
+            pf.council_tax_id as pf_council_tax_id
+        FROM
+            Customer_Master_Index cmi
+        JOIN
+            CMI_Cross_References ccr ON cmi.master_customer_id = ccr.master_customer_id
+        LEFT JOIN
+            Business_Rates br ON ccr.cmi_cross_ref_id = br.cmi_cross_ref_id
+        LEFT JOIN
+            Council_Tax ct ON ccr.cmi_cross_ref_id = ct.cmi_cross_ref_id
+        LEFT JOIN
+            Parking_Fines pf ON ccr.cmi_cross_ref_id = pf.cmi_cross_ref_id
+        WHERE
+            cmi.master_customer_id = #{masterCustomerId}
+    </select>
+</mapper>

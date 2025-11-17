@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.restaurant1.mapper.VisitsRestaurantMapper">
+    <resultMap id="visitWithStudentAndRestaurantResultMap_19362abe-3f67-40c5-bb11-0131ab33ad56" type="com.restaurant1.entity.VisitsRestaurantEntity">
+        <result column="v_time" property="time"/>
+        <result column="v_spent" property="spent"/>
+        <association javaType="com.restaurant1.entity.StudentEntity" property="studentEntity">
+            <id column="s_stu_id" property="stuID"/>
+            <result column="s_lname" property="lname"/>
+            <result column="s_fname" property="fname"/>
+            <result column="s_age" property="age"/>
+        </association>
+        <association javaType="com.restaurant1.entity.RestaurantEntity" property="restaurantEntity">
+            <id column="r_res_id" property="resID"/>
+            <result column="r_res_name" property="resName"/>
+        </association>
+    </resultMap>
+
+    <select id="findVisitsByRestaurant_ef957756-1b31-4887-bf6a-8f59cfb1162c" parameterType="map" resultMap="visitWithStudentAndRestaurantResultMap_19362abe-3f67-40c5-bb11-0131ab33ad56">
+        SELECT 
+            v.Time as v_time, 
+            v.Spent as v_spent,
+            s.StuID as s_stu_id, 
+            s.LName as s_lname, 
+            s.Fname as s_fname, 
+            s.Age as s_age,
+            r.ResID as r_res_id,
+            r.ResName as r_res_name
+        FROM Visits_Restaurant v
+        JOIN Student s ON v.StuID = s.StuID
+        JOIN Restaurant r ON v.ResID = r.ResID
+        <where>
+            <if test="resName != null and resName != ''">
+                r.ResName = #{resName}
+            </if>
+            <if test="afterTime != null">
+                AND v.Time &gt; #{afterTime}
+            </if>
+        </where>
+        ORDER BY v.Time DESC
+    </select>
+</mapper>

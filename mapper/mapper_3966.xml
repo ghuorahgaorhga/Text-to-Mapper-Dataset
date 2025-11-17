@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.car1.mapper.ModelListMapper">
+	
+    
+	<select id="countModelsByMaker_81de3e90-05c5-483e-ba8d-72585225a153" resultMap="countModelsByMakerMap_0310829d-9051-4b40-adb4-5df2a736da55">
+        SELECT COUNT(*), t2.fullName 
+        FROM model_list AS t1 
+        JOIN car_makers AS t2 ON t1.maker = t2.id 
+        GROUP BY t2.id
+    </select>
+	
+
+	<resultMap id="countModelsByMakerMap_0310829d-9051-4b40-adb4-5df2a736da55" type="java.util.Map">
+		<result column="COUNT(*)" property="modelCount"/>
+		<result column="fullName" property="makerFullName"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.stationweather.mapper.TrainMapper">
+    
+    
+    <select id="findTrainsByLocalAuthority_ec3e5261-cd9b-42f5-8934-b4df31309442" parameterType="java.lang.String" resultMap="findTrainsByLocalAuthorityMap_bf4d7840-b9a5-4a8d-8418-c81f52e96ac3">
+        SELECT t3.name, t3.time
+        FROM station AS t1
+        JOIN route AS t2 ON t1.id = t2.station_id
+        JOIN train AS t3 ON t2.train_id = t3.id
+        WHERE t1.local_authority = #{localAuthority}
+    </select>
+    
+
+    <resultMap id="findTrainsByLocalAuthorityMap_bf4d7840-b9a5-4a8d-8418-c81f52e96ac3" type="com.stationweather.entity.TrainEntity">
+        <result column="name" property="name"/>
+        <result column="time" property="time"/>
+    </resultMap>
+</mapper>

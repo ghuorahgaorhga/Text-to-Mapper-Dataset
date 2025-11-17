@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.manufactory1.dao.ManufacturersMapper">
+    <select id="findFounderByCompanyNameStartingWith_d5016f18-3afa-4e8c-833e-7bc61957f67e" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT founder FROM manufacturers WHERE name LIKE #{prefix}
+    </select>
+</mapper>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trainstation.mapper.StationMapper">
+    <select id="selectLocationsWithSingleStation_81d4d99a-b40a-4458-9cfc-5ae661423885" resultType="java.lang.String">
+        SELECT LOCATION
+        FROM station
+        GROUP BY LOCATION
+        HAVING count(*) = 1
+    </select>
+</mapper>

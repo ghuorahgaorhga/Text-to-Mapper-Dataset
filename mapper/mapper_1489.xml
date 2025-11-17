@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.movie1.mapper.MovieMapper">
+    <select id="selectMoviesByDirectorOrYear_c7087130-e36d-41c7-abc6-9e5cafd9b13b" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT title 
+        FROM Movie 
+        WHERE director = #{director} OR year &lt; #{year}
+    </select>
+</mapper>

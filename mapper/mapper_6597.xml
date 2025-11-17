@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.art1.mapper.ArtistsEntityMapper">
+    <resultMap id="ArtistWithWorksResultMap_d0113921-1a0c-4a59-8941-f0b6a6b2feeb" type="com.art1.entity.ArtistsEntity">
+        <id column="artistID" property="artistID"/>
+        <result column="lname" property="lname"/>
+        <result column="fname" property="fname"/>
+        <result column="birthYear" property="birthYear"/>
+        <result column="deathYear" property="deathYear"/>
+        <collection column="artistID" ofType="com.art1.entity.PaintingsEntity" property="paintingsList" select="selectPaintingsForArtist_bd699a40-c3c2-438d-9357-e5b1c2da5209"/>
+        <collection column="artistID" ofType="com.art1.entity.SculpturesEntity" property="sculpturesList" select="selectSculpturesForArtist_89a79bb1-edce-4c5f-92e8-d7c8a0ac7287"/>
+    </resultMap>
+
+    <select id="findArtistWithWorksById_04c6ab3c-d93e-49b2-839a-c92116412254" parameterType="int" resultMap="ArtistWithWorksResultMap_d0113921-1a0c-4a59-8941-f0b6a6b2feeb">
+        SELECT
+            artistID, lname, fname, birthYear, deathYear
+        FROM
+            Artists
+        WHERE
+            artistID = #{artistID}
+    </select>
+
+    <select id="selectPaintingsForArtist_bd699a40-c3c2-438d-9357-e5b1c2da5209" parameterType="int" resultType="com.art1.entity.PaintingsEntity">
+        SELECT
+            paintingID, title, year, medium
+        FROM
+            Paintings
+        WHERE
+            painterID = #{artistID}
+    </select>
+
+    <select id="selectSculpturesForArtist_89a79bb1-edce-4c5f-92e8-d7c8a0ac7287" parameterType="int" resultType="com.art1.entity.SculpturesEntity">
+        SELECT
+            sculptureID, title, year, medium
+        FROM
+            Sculptures
+        WHERE
+            sculptorID = #{artistID}
+    </select>
+</mapper>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bodybuilder.mapper.BodyBuilderMapper">
+    <select id="selectAvgTotalScore_f1c2a060-d6e5-4a12-88c4-e43dc3795f3a" parameterType="java.lang.Double" resultType="java.lang.Double">
+        SELECT avg(T1.Total)
+        FROM body_builder AS T1
+        JOIN people AS T2 ON T1.People_ID  =  T2.People_ID
+        WHERE T2.Height &gt; #{height}
+    </select>
+</mapper>

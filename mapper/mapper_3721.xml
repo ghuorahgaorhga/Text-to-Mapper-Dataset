@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.drivingschool.mapper.LessonsMapper">
+    <select id="sumLessonTimeByCustomerName_3b00b20d-85ab-432f-a44a-4bef3c3cb7fc" parameterType="com.drivingschool.entity.CustomersEntity" resultType="java.lang.Double">
+        SELECT sum(T1.lesson_time)
+        FROM Lessons AS T1
+        JOIN Customers AS T2 ON T1.customer_id = T2.customer_id
+        WHERE T2.first_name = #{firstName} AND T2.last_name = #{lastName}
+    </select>
+</mapper>

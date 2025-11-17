@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocandcollections.mapper.DocumentSubsetsMapper">
+    <select id="listDocumentSubsetNames_015260cb-6243-415c-951a-e609396db6f3" resultType="java.lang.String">
+        SELECT Document_Subset_Name FROM Document_Subsets;
+    </select>
+</mapper>

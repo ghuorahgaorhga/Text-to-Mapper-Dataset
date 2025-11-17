@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pilot1.mapper.PilotskillsMapper">
+    <select id="countDistinctPilotsByLocation_ffee7a53-b962-4304-bef1-22b765ea8256" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT COUNT(DISTINCT T1.pilot_name)
+        FROM pilotskills AS T1
+        JOIN hangar AS T2 ON T1.plane_name = T2.plane_name
+        WHERE T2.location = #{location}
+    </select>
+</mapper>

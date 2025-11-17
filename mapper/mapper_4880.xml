@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocandcollections.mapper.CollectionsMapper">
+    <select id="selectCollectionNamesByOwner_5c45e1a0-d94c-41d4-b0f2-c65aed3aadea" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT t1.collection_name
+        FROM collections AS t1
+        JOIN documents_in_collections AS t2 ON t1.collection_id = t2.collection_id
+        JOIN document_objects AS t3 ON t2.document_object_id = t3.document_object_id
+        WHERE t3.owner = #{owner}
+    </select>
+</mapper>

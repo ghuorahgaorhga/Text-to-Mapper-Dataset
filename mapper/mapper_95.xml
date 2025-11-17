@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bike1.mapper.StationMapper">
+    <select id="getQualifiedStations_d30353c2-e4c5-43ac-8dac-6d864d4689ff" parameterType="java.util.Map" resultType="java.lang.Integer">
+        SELECT id 
+        FROM station 
+        WHERE lat &gt; #{lat} 
+        EXCEPT 
+        SELECT station_id 
+        FROM status 
+        GROUP BY station_id 
+        HAVING min(bikes_available) &lt; #{minBikesAvailable}
+    </select>
+</mapper>

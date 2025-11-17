@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gymnast.mapper.GymnastMapper">
+    <select id="selectMostCommonHometown_b2b4c647-008e-442f-9a98-a742ee324431" resultType="java.lang.String">
+        SELECT T2.Hometown
+        FROM gymnast AS T1
+        JOIN people AS T2 ON T1.Gymnast_ID  =  T2.People_ID
+        GROUP BY T2.Hometown
+        ORDER BY COUNT(*) DESC
+        LIMIT 1
+    </select>
+</mapper>

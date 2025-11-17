@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.aircraft.mapper.AirportMapper">
+	
+    
+	<select id="getMaxMinTransitPassengers_a6a66e06-51d7-468b-80e8-26757fad00db" resultMap="getMaxMinTransitPassengersMap_9dcbdee4-883c-48cf-b5a2-7a5b5f01f1bf">
+        SELECT MAX(Transit_Passengers),
+               MIN(Transit_Passengers)
+        FROM airport
+    </select>
+	
+
+	<resultMap id="getMaxMinTransitPassengersMap_9dcbdee4-883c-48cf-b5a2-7a5b5f01f1bf" type="java.util.Map">
+		<result column="MAX(Transit_Passengers)" property="maxTransitPassengers"/>
+		<result column="MIN(Transit_Passengers)" property="minTransitPassengers"/>
+	</resultMap>
+</mapper>

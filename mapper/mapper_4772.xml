@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.book1.mapper.ClientMapper">
+
+  <select id="selectClientWithMostOrders_aabe9b5c-76e3-4e08-b4b0-9bac1bb24393" resultType="java.lang.String">
+    SELECT T2.name 
+    FROM Orders AS T1 
+    JOIN Client AS T2 
+    ON T1.idClient = T2.idClient 
+    GROUP BY T1.idClient 
+    ORDER BY count(*) DESC 
+    LIMIT 1
+  </select>
+
+</mapper>

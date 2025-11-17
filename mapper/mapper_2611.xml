@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.entertainmentawards.mapper.ArtworkMapper">
+  <select id="listArtworks_f1c2366c-d959-477e-9157-82f343d83722" resultType="java.lang.String">
+    SELECT Name FROM artwork ORDER BY Name ASC
+  </select>
+</mapper>

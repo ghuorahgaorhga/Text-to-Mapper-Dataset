@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocsandepenses.mapper.AccountsMapper">
+    
+  
+    <select id="getStatementWithMostAccounts_05ac6a6e-676b-4235-b2da-0c488e80e7c5" resultMap="getStatementWithMostAccountsMap_493b899a-7609-4cbb-9675-7e539fa09e6b">
+    SELECT T1.statement_id ,  T2.statement_details
+    FROM Accounts AS T1
+    JOIN Statements AS T2 ON T1.statement_id  =  T2.statement_id
+    GROUP BY T1.statement_id
+    ORDER BY count(*) DESC
+    LIMIT 1
+  </select>
+    
+
+    <resultMap id="getStatementWithMostAccountsMap_493b899a-7609-4cbb-9675-7e539fa09e6b" type="com.credocsandepenses.entity.StatementsEntity">
+        <result column="statement_id" property="statementId"/>
+        <result column="statement_details" property="statementDetails"/>
+    </resultMap>
+</mapper>

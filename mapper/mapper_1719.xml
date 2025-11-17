@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sakila1.mapper.ActorMapper">
+    
+  
+    <select id="getMostPopularFullName_a173b2da-8147-4eda-91c6-4c041a062d9e" resultMap="getMostPopularFullNameMap_d7272d9e-6fd2-407a-b31b-aed5a68640de">
+    SELECT first_name, last_name 
+    FROM actor 
+    GROUP BY first_name, last_name 
+    ORDER BY COUNT(*) DESC 
+    LIMIT 1
+  </select>
+    
+
+    <resultMap id="getMostPopularFullNameMap_d7272d9e-6fd2-407a-b31b-aed5a68640de" type="com.sakila1.entity.ActorEntity">
+        <result column="first_name" property="firstName"/>
+        <result column="last_name" property="lastName"/>
+    </resultMap>
+</mapper>

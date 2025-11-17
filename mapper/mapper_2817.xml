@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer2.mapper.TryoutMapper">
+  <select id="countGoalies_6d4b1eda-0f85-4cbf-b6ae-b99ca27b03ad" parameterType="java.lang.String" resultType="java.lang.Integer">
+    SELECT count(*) FROM tryout WHERE pPos = #{pPos}
+  </select>
+</mapper>

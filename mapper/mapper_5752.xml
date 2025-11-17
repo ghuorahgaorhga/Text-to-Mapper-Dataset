@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.formula1.mapper.DriversEntityMapper">
+    <resultMap id="DriverWithResultsMap_3f893468-710c-4898-a8bf-16f5956cf273" type="com.formula1.entity.DriversEntity">
+        <id column="d_driverId" property="driverId"/>
+        <result column="d_driverRef" property="driverRef"/>
+        <result column="d_forename" property="forename"/>
+        <result column="d_surname" property="surname"/>
+        <result column="d_nationality" property="nationality"/>
+        <collection ofType="com.formula1.entity.ResultsEntity" property="resultsList">
+            <id column="r_resultId" property="resultId"/>
+            <result column="r_raceId" property="raceId"/>
+            <result column="r_points" property="points"/>
+            <result column="r_positionText" property="positionText"/>
+        </collection>
+    </resultMap>
+
+    <select id="findDriversWithResults_4c826865-114e-48b6-bdf4-23306fee0b9a" parameterType="map" resultMap="DriverWithResultsMap_3f893468-710c-4898-a8bf-16f5956cf273">
+        SELECT 
+            d.driverId as d_driverId, 
+            d.driverRef as d_driverRef, 
+            d.forename as d_forename, 
+            d.surname as d_surname, 
+            d.nationality as d_nationality,
+            r.resultId as r_resultId, 
+            r.raceId as r_raceId, 
+            r.points as r_points, 
+            r.positionText as r_positionText
+        FROM drivers d
+        LEFT JOIN results r ON d.driverId = r.driverId
+        <where>
+            <if test="nationality != null and nationality != ''">
+                d.nationality = #{nationality}
+            </if>
+            <if test="namePart != null and namePart != ''">
+                AND (d.forename LIKE '%' || #{namePart} || '%' OR d.surname LIKE '%' || #{namePart} || '%')
+            </if>
+        </where>
+        ORDER BY d.surname, d.forename, r.raceId
+    </select>
+</mapper>

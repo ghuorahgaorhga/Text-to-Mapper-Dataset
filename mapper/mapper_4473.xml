@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer3.mapper.PlayerMapper">
+    <select id="selectPlayerNamesOrderByWinsCount_32e45c6c-33e3-457f-bf93-dc67552a71dd" resultType="java.lang.String">
+        SELECT Name FROM player ORDER BY Wins_count ASC
+    </select>
+</mapper>

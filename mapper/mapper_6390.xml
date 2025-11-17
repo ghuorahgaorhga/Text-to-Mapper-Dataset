@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight4.mapper.RoutesEntityMapper">
+    <resultMap id="RouteResultMap_8549d82a-b2c9-4b76-96f8-9a83d0c8356b" type="com.flight4.entity.RoutesEntity">
+        <id column="rid" property="rid"/>
+        <result column="dst_ap" property="dstAp"/>
+        <result column="src_ap" property="srcAp"/>
+        <result column="airline" property="airline"/>
+    </resultMap>
+
+    <select id="findRoutesBySearchType_e84d7dcf-c7f2-4f4e-a1dc-8173e916e9b5" parameterType="map" resultMap="RouteResultMap_8549d82a-b2c9-4b76-96f8-9a83d0c8356b">
+        SELECT r.rid, r.dst_ap, r.src_ap, r.airline FROM routes r
+        <choose>
+            <when test="searchType == 'airline'">
+                JOIN airlines al ON r.alid = al.alid WHERE al.iata = #{value}
+            </when>
+            <when test="searchType == 'source'">
+                WHERE r.src_ap = #{value}
+            </when>
+            <otherwise>
+                WHERE r.dst_ap = #{value}
+            </otherwise>
+        </choose>
+    </select>
+</mapper>

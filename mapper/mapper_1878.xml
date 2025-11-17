@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.stationweather.mapper.StationMapper">
+    
+    
+    <select id="getStationWithHighestAvgTemp_8268624a-2bec-4056-867c-bd37c92cc7f9" resultMap="getStationWithHighestAvgTempMap_d0de29b7-6dfc-43c8-8233-462ac0a08845">
+        SELECT t2.id ,t2.local_authority
+        FROM weekly_weather AS t1
+        JOIN station AS t2 ON t1.station_id  =  t2.id
+        GROUP BY t1.station_id
+        ORDER BY avg(high_temperature) DESC
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="getStationWithHighestAvgTempMap_d0de29b7-6dfc-43c8-8233-462ac0a08845" type="com.stationweather.entity.StationEntity">
+        <result column="id" property="id"/>
+        <result column="local_authority" property="localAuthority"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gymnast.mapper.GymnastMapper">
+    <select id="countGymnasts_c33b7366-fb1d-4ed3-82f2-ceeb5f415c7b" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM gymnast
+    </select>
+</mapper>

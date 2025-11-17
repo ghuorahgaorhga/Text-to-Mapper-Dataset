@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.insurancepolicies.mapper.CustomerPoliciesMapper">
+    <resultMap id="PolicyWithClaimsMap_0ab0c6e8-6a6e-4090-a5f7-29c123baa59b" type="com.insurancepolicies.entity.CustomerPoliciesEntity">
+        <id column="pol_id" property="policyId"/>
+        <result column="pol_type_code" property="policyTypeCode"/>
+        <result column="pol_start_date" property="startDate"/>
+        <association javaType="com.insurancepolicies.entity.CustomersEntity" property="customersEntity">
+            <id column="cust_id" property="customerId"/>
+            <result column="cust_details" property="customerDetails"/>
+        </association>
+        <collection ofType="com.insurancepolicies.entity.ClaimsEntity" property="claimsList">
+            <id column="claim_id" property="claimId"/>
+            <result column="claim_date" property="dateClaimMade"/>
+            <result column="claim_amount" property="amountClaimed"/>
+        </collection>
+    </resultMap>
+
+    <select id="findPoliciesInListWithDetails_8a592c4b-28e0-4d06-b961-3787dc8ea82f" parameterType="java.util.List" resultMap="PolicyWithClaimsMap_0ab0c6e8-6a6e-4090-a5f7-29c123baa59b">
+        SELECT
+            cp.Policy_ID as pol_id,
+            cp.Policy_Type_Code as pol_type_code,
+            cp.Start_Date as pol_start_date,
+            c.Customer_ID as cust_id,
+            c.Customer_Details as cust_details,
+            cl.Claim_ID as claim_id,
+            cl.Date_Claim_Made as claim_date,
+            cl.Amount_Claimed as claim_amount
+        FROM
+            Customer_Policies cp
+        LEFT JOIN
+            Customers c ON cp.Customer_ID = c.Customer_ID
+        LEFT JOIN
+            Claims cl ON cp.Policy_ID = cl.Policy_ID
+        WHERE
+            cp.Policy_ID IN
+        <foreach close=")" collection="list" item="policyId" open="(" separator=",">
+            #{policyId}
+        </foreach>
+    </select>
+</mapper>

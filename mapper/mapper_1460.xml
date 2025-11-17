@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.movie1.mapper.MovieMapper">
+    <select id="getMoviesAfterSpielberg_0d9f3fe8-5035-480e-90c1-72156b793269" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT title
+        FROM Movie
+        WHERE YEAR &gt; (SELECT max(YEAR) FROM Movie WHERE director = #{director})
+    </select>
+</mapper>

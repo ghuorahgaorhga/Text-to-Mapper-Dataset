@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.candidatepoll.mapper.PeopleMapper">
+    <select id="listFemaleCandidatesOrderedByName_c9e7f297-ce82-4ccd-96b3-10842a49ee05" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT t1.name 
+        FROM people AS t1 
+        JOIN candidate AS t2 
+        ON t1.people_id = t2.people_id 
+        WHERE t1.sex = #{sex} 
+        ORDER BY t1.name
+    </select>
+</mapper>

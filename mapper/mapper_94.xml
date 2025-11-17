@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bike1.mapper.WeatherMapper">
+
+	<select id="getDateWithoutFogAndRain_2e9cd42a-917c-416f-aca9-bce7aca56167" parameterType="java.util.Map" resultType="java.lang.String">
+		SELECT date
+		FROM weather
+		WHERE zip_code = #{zipCode}
+		<if test="excludedEvents != null and excludedEvents.size() &gt; 0">
+			AND EVENTS NOT IN
+			<foreach close=")" collection="excludedEvents" item="event" open="(" separator=",">
+				#{event}
+			</foreach>
+		</if>
+	</select>
+
+</mapper>

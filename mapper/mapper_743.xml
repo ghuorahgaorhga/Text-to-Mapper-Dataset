@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer1.mapper.PlayerAttributesMapper">
+	
+    
+	<select id="countPreferredFootWithHighRating_0357828b-d9e5-497f-b672-d0e3bfdd93c1" parameterType="java.lang.Double" resultMap="countPreferredFootWithHighRatingMap_cd91c62e-63df-4e23-a180-2ba1209c1ba7">
+        SELECT preferred_foot, count(*)
+        FROM Player_Attributes 
+        WHERE overall_rating &gt; #{overallRating} 
+        GROUP BY preferred_foot
+    </select>
+	
+
+	<resultMap id="countPreferredFootWithHighRatingMap_cd91c62e-63df-4e23-a180-2ba1209c1ba7" type="java.util.Map">
+		<result column="preferred_foot" property="preferredFoot"/>
+		<result column="count(*)" property="playerCount"/>
+	</resultMap>
+</mapper>

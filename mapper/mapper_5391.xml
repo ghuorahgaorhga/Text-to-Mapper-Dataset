@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.institutionsports.mapper.InstitutionMapper">
+	
+    
+	<select id="getAffiliationsAndCount_9d78791d-01f5-4a53-b2bd-740d957a0b12" resultMap="getAffiliationsAndCountMap_71bb2516-8f3a-42e3-8fba-ec06d057431c">
+        SELECT Affiliation, COUNT(*)
+        FROM institution
+        GROUP BY Affiliation
+    </select>
+	
+
+	<resultMap id="getAffiliationsAndCountMap_71bb2516-8f3a-42e3-8fba-ec06d057431c" type="java.util.Map">
+		<result column="Affiliation" property="affiliation"/>
+		<result column="COUNT(*)" property="institutionCount"/>
+	</resultMap>
+</mapper>

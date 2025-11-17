@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bookpress.mapper.BookMapper">
+	
+  
+	<select id="findNumberOfBooksForEachSeries_60531301-7940-4a3b-bd28-74ca60d04762" resultMap="findNumberOfBooksForEachSeriesMap_b8d754da-1d4e-482f-8399-f9d2f1b9bf54">
+    SELECT count(*), book_series
+    FROM book 
+    GROUP BY book_series
+  </select>
+	
+
+	<resultMap id="findNumberOfBooksForEachSeriesMap_b8d754da-1d4e-482f-8399-f9d2f1b9bf54" type="java.util.Map">
+		<result column="count(*)" property="bookCount"/>
+		<result column="book_series" property="bookSeries"/>
+	</resultMap>
+</mapper>

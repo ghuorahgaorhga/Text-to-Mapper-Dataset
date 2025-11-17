@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.game1.mapper.StudentMapper">
+    <select id="getMaleStudentsNotPlayingFootball_8df6332b-45db-4a52-aedb-da62d350965e" parameterType="java.util.Map" resultType="java.lang.Integer">
+        SELECT StuID FROM Student WHERE sex = #{sex}
+        EXCEPT
+        SELECT StuID FROM Sportsinfo WHERE sportName = #{sportName}
+    </select>
+</mapper>

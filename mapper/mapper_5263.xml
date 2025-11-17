@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.realestaterentals.mapper.UserSearchesMapper">
+    
+  
+    <select id="getAllUserSearches_693e120e-064c-45cb-b7d2-25b3ffea89d6" resultMap="getAllUserSearchesMap_1ca1a8d2-872a-4bad-bd75-00bb2cd2daec">
+    SELECT search_datetime, search_string 
+    FROM User_Searches 
+    ORDER BY search_string DESC
+  </select>
+    
+
+    <resultMap id="getAllUserSearchesMap_1ca1a8d2-872a-4bad-bd75-00bb2cd2daec" type="com.realestaterentals.entity.UserSearchesEntity">
+        <result column="search_datetime" property="searchDatetime"/>
+        <result column="search_string" property="searchString"/>
+    </resultMap>
+</mapper>

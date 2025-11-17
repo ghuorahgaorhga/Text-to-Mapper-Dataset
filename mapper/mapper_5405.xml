@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.warehouse1.mapper.BoxesMapper">
+    <select id="findHighestContentValue_049cb98c-f685-46ec-b414-442e743f5e60" resultType="java.lang.String">
+        SELECT CONTENTS FROM boxes ORDER BY value DESC LIMIT 1
+    </select>
+</mapper>

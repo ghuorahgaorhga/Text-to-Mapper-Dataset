@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college2.mapper.InstructorMapper">
+    <select id="findInstructorsWhoDidNotTeachInSpring_5d3967fe-0dbd-4d04-8258-744d76c71d95" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT name FROM instructor WHERE id NOT IN (SELECT id FROM teaches WHERE semester = #{semester})
+    </select>
+</mapper>

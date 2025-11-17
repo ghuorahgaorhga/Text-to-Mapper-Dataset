@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.localgovtandlot.mapper.OrganizationsEntityMapper">
+    <resultMap id="OrganizationWithServicesResultMap_4ab9c3b3-4bc1-409c-8670-78cea6b362ee" type="com.localgovtandlot.entity.OrganizationsEntity">
+        <id column="o_organization_id" property="organizationId"/>
+        <result column="o_organization_details" property="organizationDetails"/>
+        <collection ofType="com.localgovtandlot.entity.ServicesEntity" property="servicesList">
+            <id column="s_service_id" property="serviceId"/>
+            <result column="s_service_type_code" property="serviceTypeCode"/>
+            <result column="s_service_details" property="serviceDetails"/>
+        </collection>
+    </resultMap>
+
+    <select id="findOrganizationsWithServicesByIds_dc480131-1e0c-4150-b5e0-02bfc894e9b0" parameterType="java.util.List" resultMap="OrganizationWithServicesResultMap_4ab9c3b3-4bc1-409c-8670-78cea6b362ee">
+        SELECT
+            o.organization_id as o_organization_id,
+            o.organization_details as o_organization_details,
+            s.service_id as s_service_id,
+            s.service_type_code as s_service_type_code,
+            s.service_details as s_service_details
+        FROM
+            Organizations o
+        LEFT JOIN
+            Services s ON o.organization_id = s.organization_id
+        WHERE
+            o.organization_id IN
+        <foreach close=")" collection="list" item="id" open="(" separator=",">
+            #{id}
+        </foreach>
+    </select>
+</mapper>

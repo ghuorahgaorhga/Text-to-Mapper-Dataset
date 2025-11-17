@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandinvoices.mapper.AccountsMapper">
+    
+    
+    <select id="selectCustomersWithAtLeastTwoAccounts_f699de5c-249a-4425-8d45-60e1306d5415" resultMap="selectCustomersWithAtLeastTwoAccountsMap_031ec1e9-08e9-451e-be8e-e1bdb648b13e">
+        SELECT T2.customer_first_name, T1.customer_id
+        FROM Accounts AS T1
+        JOIN Customers AS T2 ON T1.customer_id = T2.customer_id
+        GROUP BY T1.customer_id
+        HAVING count(*) &gt;= 2
+    </select>
+    
+
+    <resultMap id="selectCustomersWithAtLeastTwoAccountsMap_031ec1e9-08e9-451e-be8e-e1bdb648b13e" type="com.customersandinvoices.entity.CustomersEntity">
+        <result column="customer_first_name" property="customerFirstName"/>
+        <result column="customer_id" property="customerId"/>
+    </resultMap>
+</mapper>

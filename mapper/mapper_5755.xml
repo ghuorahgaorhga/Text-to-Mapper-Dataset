@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.phone1.mapper.ScreenModeEntityMapper">
+    <resultMap id="ScreenModeResultMap_0938270c-2f91-4880-bf2b-b5bc624edca7" type="com.phone1.entity.ScreenModeEntity">
+        <id column="Graphics_mode" property="graphicsMode"/>
+        <result column="Char_cells" property="charCells"/>
+        <result column="Pixels" property="pixels"/>
+        <result column="Hardware_colours" property="hardwareColours"/>
+        <result column="used_kb" property="usedKb"/>
+        <result column="map" property="map"/>
+        <result column="Type" property="type"/>
+    </resultMap>
+
+    <select id="findScreenModesByPixelsBatch_a9e98404-b443-422e-841f-165b8ef708c2" parameterType="java.util.List" resultMap="ScreenModeResultMap_0938270c-2f91-4880-bf2b-b5bc624edca7">
+        SELECT
+            Graphics_mode, Char_cells, Pixels, Hardware_colours, used_kb, map, Type
+        FROM
+            screen_mode
+        WHERE
+            Pixels IN
+        <foreach close=")" collection="list" item="pixelValue" open="(" separator=",">
+            #{pixelValue}
+        </foreach>
+    </select>
+</mapper>

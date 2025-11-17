@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tvshow.mapper.CartoonMapper">
+	
+  
+	<select id="countCartoonsByDirector_2b8dce55-60d7-44ed-b908-222fb817cf07" resultMap="countCartoonsByDirectorMap_962c833d-2979-4b19-89cc-22779d7d0f82">
+    SELECT count(*), Directed_by FROM cartoon GROUP BY Directed_by
+  </select>
+	
+
+	<resultMap id="countCartoonsByDirectorMap_962c833d-2979-4b19-89cc-22779d7d0f82" type="java.util.Map">
+		<result column="count(*)" property="cartoonCount"/>
+		<result column="Directed_by" property="directedBy"/>
+	</resultMap>
+</mapper>

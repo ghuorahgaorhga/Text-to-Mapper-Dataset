@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.allergy1.mapper.StudentMapper">
+    <select id="countStudentsWithoutAllergies_b033aa31-263a-47f3-a407-67a0672bca79" parameterType="java.util.Map" resultType="java.lang.Integer">
+        SELECT count(*)
+        FROM Student
+        WHERE age &gt; #{age} 
+        AND StuID NOT IN (
+            SELECT StuID
+            FROM Has_allergy AS T1
+            JOIN Allergy_Type AS T2 ON T1.Allergy = T2.Allergy
+            WHERE T2.allergytype = #{allergyType1} OR T2.allergytype = #{allergyType2}
+        )
+    </select>
+</mapper>

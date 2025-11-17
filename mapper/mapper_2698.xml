@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.departmentstore.mapper.DepartmentMapper">
+    
+    
+    <select id="getDeptStoreIdAndName_b1b85313-4308-4f5a-a12f-027e8696604d" parameterType="java.util.Map" resultMap="getDeptStoreIdAndNameMap_b757cb57-bc43-4d86-a4fa-f5a9849b3181">
+        SELECT T2.dept_store_id ,  T2.store_name
+        FROM departments AS T1 
+        JOIN department_stores AS T2 
+        ON T1.dept_store_id  =  T2.dept_store_id 
+        WHERE T1.department_name  =  #{country1}
+        INTERSECT
+        SELECT T2.dept_store_id ,  T2.store_name
+        FROM departments AS T1 
+        JOIN department_stores AS T2 
+        ON T1.dept_store_id  =  T2.dept_store_id 
+        WHERE T1.department_name  =  #{country2}
+    </select>
+    
+
+    <resultMap id="getDeptStoreIdAndNameMap_b757cb57-bc43-4d86-a4fa-f5a9849b3181" type="com.departmentstore.entity.DepartmentStoresEntity">
+        <result column="dept_store_id" property="deptStoreId"/>
+        <result column="store_name" property="storeName"/>
+    </resultMap>
+</mapper>

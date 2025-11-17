@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.videogame.mapper.GameMapper">
+    <resultMap id="listGameTitlesAndPlatformsMap_c21e9c2a-7a69-4777-9843-aeebefc5aa8f" type="com.videogame.entity.GameEntity">
+        <result column="Title" property="title"/>
+        <association javaType="com.videogame.entity.PlatformEntity" property="platformEntity">
+            <result column="Platform_name" property="platformName"/>
+        </association>
+    </resultMap>
+    <select id="listGameTitlesAndPlatforms_4bf407e2-4079-4e72-af78-bb25bc11a317" resultMap="listGameTitlesAndPlatformsMap_c21e9c2a-7a69-4777-9843-aeebefc5aa8f">
+        SELECT T1.Title, T2.Platform_name 
+        FROM game AS T1 
+        JOIN platform AS T2 ON T1.Platform_ID = T2.Platform_ID
+    </select>
+</mapper>

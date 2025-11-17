@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college3.mapper.CourseMapper">
+    
+    
+    <select id="findInstructorByCourseName_52e10e8a-9901-484c-9d65-81a8ecd7790c" parameterType="java.lang.String" resultMap="findInstructorByCourseNameMap_bcf4d102-2b72-4457-9e8a-82a17ebc3bd0">
+        SELECT T2.Fname, T2.Lname 
+        FROM COURSE AS T1 
+        JOIN FACULTY AS T2 ON T1.Instructor = T2.FacID 
+        WHERE T1.CName = #{courseName}
+    </select>
+    
+
+    <resultMap id="findInstructorByCourseNameMap_bcf4d102-2b72-4457-9e8a-82a17ebc3bd0" type="com.college3.entity.FacultyEntity">
+        <result column="Fname" property="fname"/>
+        <result column="Lname" property="lname"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.carroadrace.mapper.DriverMapper">
+    <select id="listDriverNamesDescendingOrder_d999b245-ce88-4c85-94dd-f719abdf1c88" resultType="java.lang.String">
+        SELECT Driver_Name FROM driver ORDER BY Driver_Name DESC
+    </select>
+</mapper>

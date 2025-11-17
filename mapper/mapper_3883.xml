@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.architecture.mapper.MillMapper">
+    <select id="findDistinctMillNames_c2b5d0b0-492b-4b2d-b4c6-718f19f26435" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT DISTINCT T1.name 
+        FROM mill AS T1 
+        JOIN architect AS T2 ON T1.architect_id = T2.id 
+        JOIN bridge AS T3 ON T3.architect_id = T2.id 
+        WHERE T3.length_meters &gt; #{minLengthMeters}
+    </select>
+</mapper>

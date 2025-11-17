@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.egovernment.mapper.PartyFormsMapper">
+    <resultMap id="PartyFormWithDetailsResultMap_aadbafcc-02ed-462f-a710-ca72e3f95f67" type="com.egovernment.entity.PartyFormsEntity">
+        <id column="party_id" property="partyId"/>
+        <id column="form_id" property="formId"/>
+        <result column="form_status_code" property="formStatusCode"/>
+        <result column="date_completion_started" property="dateCompletionStarted"/>
+        <association javaType="com.egovernment.entity.FormsEntity" property="formsEntity">
+            <id column="form_id" property="formId"/>
+            <result column="form_name" property="formName"/>
+            <result column="form_number" property="formNumber"/>
+            <result column="form_type_code" property="formTypeCode"/>
+        </association>
+    </resultMap>
+
+    <select id="findFormsForPartyWithStatusChoice_416d2026-9109-4825-a405-529461a5c286" parameterType="map" resultMap="PartyFormWithDetailsResultMap_aadbafcc-02ed-462f-a710-ca72e3f95f67">
+        SELECT
+            pf.party_id,
+            pf.form_id,
+            pf.form_status_code,
+            pf.date_completion_started,
+            f.form_name,
+            f.form_number,
+            f.form_type_code
+        FROM Party_Forms pf
+        JOIN Forms f ON pf.form_id = f.form_id
+        WHERE pf.party_id = #{partyId}
+        <choose>
+            <when test="formStatusCode != null and formStatusCode != ''">
+                AND pf.form_status_code = #{formStatusCode}
+            </when>
+            <otherwise>
+                AND pf.form_status_code != 'Completed'
+            </otherwise>
+        </choose>
+    </select>
+</mapper>

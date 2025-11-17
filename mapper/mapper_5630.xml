@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.advertisingagencies.mapper.InvoiceMapper">
+    <resultMap id="getInvoiceDetailsMap_2ff8c14a-e902-4123-8df9-71aa8e224159" type="com.advertisingagencies.entity.InvoicesEntity">
+        <result column="invoice_status" property="invoiceStatus"/>
+        <result column="invoice_details" property="invoiceDetails"/>
+        <association javaType="com.advertisingagencies.entity.ClientsEntity" property="clientsEntity">
+            <result column="client_id" property="clientId"/>
+            <result column="client_details" property="clientDetails"/>
+            <association javaType="com.advertisingagencies.entity.AgenciesEntity" property="agenciesEntity">
+                <result column="agency_id" property="agencyId"/>
+                <result column="agency_details" property="agencyDetails"/>
+            </association>
+        </association>
+    </resultMap>
+    <select id="getInvoiceDetails_5887adc5-0652-4332-bf43-cf1301055001" resultMap="getInvoiceDetailsMap_2ff8c14a-e902-4123-8df9-71aa8e224159">
+        SELECT T1.invoice_status,
+               T1.invoice_details,
+               T2.client_id,
+               T2.client_details,
+               T3.agency_id,
+               T3.agency_details
+        FROM Invoices AS T1
+        JOIN Clients AS T2 ON T1.client_id = T2.client_id
+        JOIN Agencies AS T3 ON T2.agency_id = T3.agency_id
+    </select>
+</mapper>

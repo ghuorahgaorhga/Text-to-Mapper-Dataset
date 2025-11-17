@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.departmentstore.mapper.StaffMapper">
+
+    <resultMap id="getLatestStaffAssignmentMap_2b99d925-6084-47ea-a109-b625e4b67795" type="com.departmentstore.entity.StaffDepartmentAssignmentsEntity">
+        <result column="job_title_code" property="jobTitleCode"/>
+        <association javaType="com.departmentstore.entity.StaffEntity" property="staffEntity">
+            <result column="staff_name" property="staffName"/>
+        </association>
+    </resultMap>
+
+    <select id="getLatestStaffAssignment_6ddff27f-2485-42b2-bb8d-ce2081c48bc6" resultMap="getLatestStaffAssignmentMap_2b99d925-6084-47ea-a109-b625e4b67795">
+        SELECT T1.staff_name, T2.job_title_code 
+        FROM staff AS T1 
+        JOIN staff_department_assignments AS T2 
+        ON T1.staff_id = T2.staff_id 
+        ORDER BY T2.date_assigned_to DESC 
+        LIMIT 1
+    </select>
+
+</mapper>

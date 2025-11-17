@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.icfp1.mapper.InstMapper">
+    <resultMap id="InstWithNestedAuthorsAndPapers_3f3a72f5-c660-44eb-b902-175ad6c656ef" type="com.icfp1.entity.InstEntity">
+        <id column="inst_id" property="instID"/>
+        <result column="inst_name" property="name"/>
+        <result column="inst_country" property="country"/>
+        <collection ofType="com.icfp1.entity.AuthorshipEntity" property="authorshipList">
+            <id column="author_id" property="authID"/>
+            <id column="paper_id" property="paperID"/>
+            <association javaType="com.icfp1.entity.AuthorsEntity" property="authorsEntity">
+                 <id column="author_id" property="authID"/>
+                 <result column="author_lname" property="lname"/>
+                 <result column="author_fname" property="fname"/>
+            </association>
+            <association javaType="com.icfp1.entity.PapersEntity" property="papersEntity">
+                 <id column="paper_id" property="paperID"/>
+                 <result column="paper_title" property="title"/>
+            </association>
+        </collection>
+    </resultMap>
+    <select id="findInstWithAuthorsAndPapersByCountry_c30793ee-0826-4444-8b10-4a8bdf51ab3f" parameterType="java.lang.String" resultMap="InstWithNestedAuthorsAndPapers_3f3a72f5-c660-44eb-b902-175ad6c656ef">
+        SELECT
+            i.instID as inst_id,
+            i.name as inst_name,
+            i.country as inst_country,
+            a.authID as author_id,
+            a.lname as author_lname,
+            a.fname as author_fname,
+            p.paperID as paper_id,
+            p.title as paper_title
+        FROM Inst i
+        LEFT JOIN Authorship au ON i.instID = au.instID
+        LEFT JOIN Authors a ON au.authID = a.authID
+        LEFT JOIN Papers p ON au.paperID = p.paperID
+        WHERE i.country = #{country}
+        ORDER BY i.name, a.lname, p.title
+    </select>
+</mapper>

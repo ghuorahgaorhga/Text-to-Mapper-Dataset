@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.countyMapper">
+    <select id="getAllCountyNames_4417e14c-656e-411d-a8e1-b3330dea73eb" resultType="java.lang.String">
+        SELECT County_name FROM county ORDER BY County_name DESC
+    </select>
+</mapper>

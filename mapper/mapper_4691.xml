@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.governmentshift.mappers.ServiceMapper">
+    <select id="findUnsatisfiedServices_051cd202-f479-4ce8-afc2-cd4128688c79" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT DISTINCT t1.service_details
+        FROM services AS t1
+        JOIN customers_and_services AS t2
+        ON t1.service_id = t2.service_id
+        WHERE t2.customers_and_services_details = #{customersAndServicesDetails}
+    </select>
+</mapper>

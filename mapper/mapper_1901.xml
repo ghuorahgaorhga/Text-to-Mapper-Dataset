@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college1.mapper.EmployeeMapper">
+	
+  
+	<select id="findJobWithMostEmployees_946e2bd9-5afe-4885-a4de-bbbd7ddd08c3" resultMap="findJobWithMostEmployeesMap_a83fce40-781a-4a22-8387-3df5e248b58c">
+    SELECT emp_jobcode, count(*)
+    FROM employee
+    GROUP BY emp_jobcode
+    ORDER BY count(*) DESC
+    LIMIT 1
+  </select>
+	
+
+	<resultMap id="findJobWithMostEmployeesMap_a83fce40-781a-4a22-8387-3df5e248b58c" type="java.util.Map">
+		<result column="emp_jobcode" property="empJobCode"/>
+		<result column="count(*)" property="employeeCount"/>
+	</resultMap>
+</mapper>

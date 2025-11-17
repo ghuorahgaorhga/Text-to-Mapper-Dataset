@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.storeproduct.mapper.DistrictMapper">
+    <select id="getSmallestDistrictByArea_ae0b6532-62e8-44c6-aa7b-e70c199df281" resultType="java.lang.String">
+        SELECT district_name 
+        FROM district 
+        ORDER BY city_area ASC 
+        LIMIT 1
+    </select>
+</mapper>

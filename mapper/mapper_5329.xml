@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bakery1.mapper.ReceiptsMapper">
+    <select id="findReceiptsByFlavorOrCustomerId_56dd5a15-5041-4689-96fa-1e5c0a359156" parameterType="java.util.Map" resultType="java.lang.Integer">
+        SELECT T1.receipt 
+        FROM items AS T1 
+        JOIN goods AS T2 ON T1.item = T2.id 
+        WHERE T2.flavor = #{flavor}
+        AND T2.food = #{food}
+        UNION 
+        SELECT ReceiptNumber 
+        FROM receipts 
+        WHERE CustomerId = #{customerId}
+    </select>
+</mapper>

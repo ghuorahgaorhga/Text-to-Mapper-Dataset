@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.network2.mapper.PersonEntityMapper">
+    <resultMap id="BasePersonResultMap_b0388174-ef7a-400c-8c59-2cddd0220eba" type="com.network2.entity.PersonEntity">
+        <id column="name" property="name"/>
+        <result column="age" property="age"/>
+        <result column="city" property="city"/>
+        <result column="gender" property="gender"/>
+        <result column="job" property="job"/>
+    </resultMap>
+    <select id="findPeopleWithDynamicSort_14a256a4-0d4e-4d3d-9398-cf2c7dfd5433" parameterType="map" resultMap="BasePersonResultMap_b0388174-ef7a-400c-8c59-2cddd0220eba">
+        SELECT name, age, city, gender, job
+        FROM Person
+        <where>
+            <if test="city != null and city != ''">
+                city = #{city}
+            </if>
+        </where>
+        ORDER BY
+        <choose>
+            <when test="sortBy != null and sortBy == 'age'">
+                age DESC
+            </when>
+            <otherwise>
+                name ASC
+            </otherwise>
+        </choose>
+    </select>
+</mapper>

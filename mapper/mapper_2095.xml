@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music1.mapper.MusicMapper">
+	<select id="getSongsByFormatAndResolution_697ec049-22fb-4a91-af7b-421c4111c9c4" parameterType="java.util.Map" resultType="java.lang.String">
+		SELECT T2.song_name 
+		FROM files AS T1 
+		JOIN song AS T2 
+		ON T1.f_id = T2.f_id 
+		WHERE T1.formats = #{format} 
+		INTERSECT 
+		SELECT song_name 
+		FROM song 
+		WHERE resolution &lt; #{resolution}
+	</select>
+</mapper>

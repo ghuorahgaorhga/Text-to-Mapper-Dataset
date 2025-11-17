@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.drivingschool.mapper.VehiclesMapper">
+    <select id="countVehicles_acbca940-35a1-4ce2-bbd7-89c27e5e9c88" resultType="java.lang.Integer">
+        SELECT count(*) FROM Vehicles
+    </select>
+</mapper>

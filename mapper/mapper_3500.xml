@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ship1.mapper.ShipMapper">
+    <select id="findShipsWithMultipleCaptains_d9ccfbfe-113c-403e-9cb8-ffae7c01200e" resultType="java.lang.String">
+        SELECT t1.name
+        FROM ship AS t1
+        JOIN captain AS t2 ON t1.ship_id = t2.ship_id
+        GROUP BY t2.ship_id
+        HAVING count(*) &gt; 1
+    </select>
+</mapper>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.movie1.mapper.MovieMapper">
+
+  <select id="findMoviesWithNoRatings_46bb1ac1-2b9e-4fee-8e1e-8886ef62fe89" resultType="java.lang.String">
+    SELECT title
+    FROM Movie
+    WHERE mID NOT IN (SELECT mID FROM Rating)
+  </select>
+
+</mapper>

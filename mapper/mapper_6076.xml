@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.book2.mapper.PublicationEntityMapper">
+    <resultMap id="PublicationWithBookResultMap_5eb1696a-909b-401a-a742-9b8a14751d59" type="com.book2.entity.PublicationEntity">
+        <id column="pub_id" property="publicationId"/>
+        <result column="pub_publisher" property="publisher"/>
+        <result column="pub_date" property="publicationDate"/>
+        <result column="pub_price" property="price"/>
+        <association javaType="com.book2.entity.BookEntity" property="bookEntity">
+            <id column="book_id" property="bookId"/>
+            <result column="book_title" property="title"/>
+        </association>
+    </resultMap>
+
+    <select id="findPublicationsByPublishersAndDate_20a06909-1337-4485-b12d-40c550e7d736" parameterType="map" resultMap="PublicationWithBookResultMap_5eb1696a-909b-401a-a742-9b8a14751d59">
+        SELECT
+            p.Publication_ID as pub_id,
+            p.Publisher as pub_publisher,
+            p.Publication_Date as pub_date,
+            p.Price as pub_price,
+            b.Book_ID as book_id,
+            b.Title as book_title
+        FROM
+            publication AS p
+        JOIN
+            book AS b ON p.Book_ID = b.Book_ID
+        <where>
+            <if test="publishers != null and !publishers.isEmpty()">
+                p.Publisher IN
+                <foreach close=")" collection="publishers" item="pub" open="(" separator=",">
+                    #{pub}
+                </foreach>
+            </if>
+            <if test="publicationDate != null and publicationDate != ''">
+                AND p.Publication_Date = #{publicationDate}
+            </if>
+        </where>
+    </select>
+</mapper>

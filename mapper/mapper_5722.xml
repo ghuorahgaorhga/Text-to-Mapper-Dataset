@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.medicineenzymeinteraction.mapper.EnzymeMapper">
+    <resultMap id="EnzymeWithMedicinesResultMap_bac8e324-30a6-413b-8106-1eb249df4313" type="com.medicineenzymeinteraction.entity.EnzymeEntity">
+        <id column="enz_id" property="id"/>
+        <result column="enz_name" property="name"/>
+        <result column="enz_location" property="location"/>
+        <result column="enz_porphyria" property="porphyria"/>
+        <collection ofType="com.medicineenzymeinteraction.entity.MedicineEnzymeInteractionEntity" property="medicineEnzymeInteractionList">
+            <result column="interaction_type" property="interactionType"/>
+            <association javaType="com.medicineenzymeinteraction.entity.MedicineEntity" property="medicineEntity">
+                <id column="med_id" property="id"/>
+                <result column="med_name" property="name"/>
+                <result column="med_trade_name" property="tradeName"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findEnzymeByNameWithInteractingMedicines_7ff02f83-a615-4aa4-a2d8-e55ab1274e76" parameterType="java.lang.String" resultMap="EnzymeWithMedicinesResultMap_bac8e324-30a6-413b-8106-1eb249df4313">
+        SELECT
+            e.id AS enz_id,
+            e.name AS enz_name,
+            e.Location AS enz_location,
+            e.Porphyria AS enz_porphyria,
+            mei.interaction_type,
+            m.id AS med_id,
+            m.name AS med_name,
+            m.Trade_Name AS med_trade_name
+        FROM
+            enzyme e
+        LEFT JOIN
+            medicine_enzyme_interaction mei ON e.id = mei.enzyme_id
+        LEFT JOIN
+            medicine m ON mei.medicine_id = m.id
+        WHERE
+            e.name = #{enzymeName}
+    </select>
+</mapper>

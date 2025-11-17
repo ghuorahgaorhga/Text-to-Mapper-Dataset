@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.allergy1.mapper.StudentMapper">
+  <select id="selectCityByLastName_646f8a98-bf76-4b58-b762-251090bbbe8a" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT city_code
+    FROM Student
+    WHERE LName = #{lName}
+  </select>
+</mapper>

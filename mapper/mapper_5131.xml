@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.districtspokesman.mapper.DistrictMapper">
+    <select id="findDistrictsWithGovernmentWebsite_f6be6b74-ab62-4efb-9b0b-d98b52ef1666" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT name FROM district WHERE Government_website LIKE '%' || #{governmentWebsite} || '%'
+    </select>
+</mapper>

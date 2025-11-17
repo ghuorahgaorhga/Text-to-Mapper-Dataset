@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music1.mapper.ArtistMapper">
+	
+    
+	<select id="getArtistCountByGender_9b5980a8-1e14-4ba1-b550-1211094de833" resultMap="getArtistCountByGenderMap_230a6d83-4425-45ba-8a4f-3386c68a9aa2">
+        SELECT count(*), gender 
+        FROM artist 
+        GROUP BY gender
+    </select>
+	
+
+	<resultMap id="getArtistCountByGenderMap_230a6d83-4425-45ba-8a4f-3386c68a9aa2" type="java.util.Map">
+		<result column="count(*)" property="artistCount"/>
+		<result column="gender" property="gender"/>
+	</resultMap>
+</mapper>

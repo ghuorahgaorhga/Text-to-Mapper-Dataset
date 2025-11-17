@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.musical.mapper.ActorEntityMapper">
+    <resultMap id="ActorWithMusicalResultMap_f7d89122-f651-4c50-a8ea-cdbe1c7f1b6e" type="com.musical.entity.ActorEntity">
+        <id column="a_actor_id" property="actorId"/>
+        <result column="a_name" property="name"/>
+        <result column="a_character" property="character"/>
+        <result column="a_age" property="age"/>
+        <association javaType="com.musical.entity.MusicalEntity" property="musicalEntity">
+            <id column="m_musical_id" property="musicalId"/>
+            <result column="m_name" property="name"/>
+            <result column="m_year" property="year"/>
+            <result column="m_award" property="award"/>
+        </association>
+    </resultMap>
+
+    <select id="findActorsByMusicalNames_5f040ed9-5362-488b-bcab-80b6c2ee5cf6" parameterType="java.util.List" resultMap="ActorWithMusicalResultMap_f7d89122-f651-4c50-a8ea-cdbe1c7f1b6e">
+        SELECT
+            a.Actor_ID as a_actor_id, a.Name as a_name, a.Character as a_character, a.age as a_age,
+            m.Musical_ID as m_musical_id, m.Name as m_name, m.Year as m_year, m.Award as m_award
+        FROM 
+            actor a
+        JOIN 
+            musical m ON a.Musical_ID = m.Musical_ID
+        WHERE
+            m.Name IN
+            <foreach close=")" collection="list" item="musicalName" open="(" separator=",">
+                #{musicalName}
+            </foreach>
+    </select>
+</mapper>

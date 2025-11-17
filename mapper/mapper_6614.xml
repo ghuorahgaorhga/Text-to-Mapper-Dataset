@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bikeracing.mapper.CyclistEntityMapper">
+    <resultMap id="CyclistWithBikesResultMap_583b9bea-0580-40ce-9214-1631194bfd91" type="com.bikeracing.entity.CyclistEntity">
+        <id column="cyclist_id" property="id"/>
+        <result column="cyclist_name" property="name"/>
+        <result column="cyclist_nation" property="nation"/>
+        <collection ofType="com.bikeracing.entity.CyclistsOwnBikesEntity" property="cyclistsOwnBikesList">
+            <result column="cob_purchase_year" property="purchaseYear"/>
+            <association javaType="com.bikeracing.entity.BikeEntity" property="bikeEntity">
+                <id column="bike_id" property="id"/>
+                <result column="bike_product_name" property="productName"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findCyclistsByIdsInBatch_05d2b987-f839-4514-bfaa-98d7fd779b91" parameterType="list" resultMap="CyclistWithBikesResultMap_583b9bea-0580-40ce-9214-1631194bfd91">
+        SELECT
+            c.id as cyclist_id,
+            c.name as cyclist_name,
+            c.nation as cyclist_nation,
+            cob.purchase_year as cob_purchase_year,
+            b.id as bike_id,
+            b.product_name as bike_product_name
+        FROM
+            cyclist c
+        LEFT JOIN
+            cyclists_own_bikes cob ON c.id = cob.cyclist_id
+        LEFT JOIN
+            bike b ON cob.bike_id = b.id
+        WHERE
+            c.id IN
+        <foreach close=")" collection="list" item="cyclistId" open="(" separator=",">
+            #{cyclistId}
+        </foreach>
+    </select>
+</mapper>

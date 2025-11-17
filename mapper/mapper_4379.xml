@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.orchestra.mapper.OrchestraMapper">
+    <select id="getYearsOfFoundedWithMultiplePerformances_baea9461-2f5b-433e-90a0-b5a5a77731a4" resultType="java.lang.Double">
+        SELECT Year_of_Founded 
+        FROM orchestra AS T1
+        JOIN performance AS T2 ON T1.Orchestra_ID = T2.Orchestra_ID
+        GROUP BY T2.Orchestra_ID
+        HAVING COUNT(*) &gt; 1
+    </select>
+</mapper>

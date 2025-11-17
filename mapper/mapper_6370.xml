@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.journalcommittee.mapper.JournalMapper">
+    <resultMap id="JournalWithEditorResultMap_6c34d134-cbaa-47d3-855f-05967ed61009" type="com.journalcommittee.entity.JournalEntity">
+        <id column="journal_id" property="journalId"/>
+        <result column="journal_theme" property="theme"/>
+        <association javaType="com.journalcommittee.entity.JournalCommitteeEntity" property="journalCommitteeEntity">
+             <association javaType="com.journalcommittee.entity.EditorEntity" property="editorEntity">
+                <id column="editor_id" property="editorId"/>
+                <result column="editor_name" property="name"/>
+            </association>
+        </association>
+    </resultMap>
+
+    <select id="findJournalsByThemeKeyword_1e5386bf-1db9-4757-96e2-0f839264bcc1" parameterType="map" resultMap="JournalWithEditorResultMap_6c34d134-cbaa-47d3-855f-05967ed61009">
+        SELECT
+            j.Journal_ID as journal_id,
+            j.Theme as journal_theme,
+            e.Editor_ID as editor_id,
+            e.Name as editor_name
+        FROM
+            journal j
+        JOIN
+            journal_committee jc ON j.Journal_ID = jc.Journal_ID
+        JOIN
+            editor e ON jc.Editor_ID = e.Editor_ID
+        <where>
+            jc.Work_Type = 'Title'
+            <if test="themeKeyword != null and themeKeyword != ''">
+                AND j.Theme LIKE '%' || #{themeKeyword} || '%'
+            </if>
+        </where>
+    </select>
+</mapper>

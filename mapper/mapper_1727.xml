@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sakila1.mapper.PaymentMapper">
+    
+
+  
+    <select id="findPaymentDates_b4e0365d-0ea5-4241-8f14-dce8dd93605d" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT payment_date
+    FROM payment
+    WHERE amount &gt; 10
+    UNION
+    SELECT T1.payment_date
+    FROM payment AS T1
+    JOIN staff AS T2 ON T1.staff_id = T2.staff_id
+    WHERE T2.first_name = #{firstName}
+  </select>
+</mapper>

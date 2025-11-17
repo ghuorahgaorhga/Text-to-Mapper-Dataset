@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.localgovtandlot.mapper.ThingMapper">
+
+    <select id="countDistinctLocationsForUnsatisfiedServiceDetails_68fbed13-1a8f-48ae-888d-1610c2e12547" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT count(DISTINCT T2.location_code) 
+        FROM Things AS T1
+        JOIN Timed_Locations_of_Things AS T2 ON T1.thing_id = T2.thing_id
+        WHERE T1.service_details = #{serviceDetails}
+    </select>
+
+</mapper>

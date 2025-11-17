@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.carracing.mapper.TeamMapper">
+    
+    
+    <select id="selectManagersAndSponsors_4c569d54-1b67-47d0-a137-17284328bca1" resultMap="selectManagersAndSponsorsMap_8236b70f-dd0d-4b16-9b59-d3c5ed88fd36">
+        SELECT Manager, Sponsor FROM team ORDER BY Car_Owner
+    </select>
+    
+
+    <resultMap id="selectManagersAndSponsorsMap_8236b70f-dd0d-4b16-9b59-d3c5ed88fd36" type="com.carracing.entity.TeamEntity">
+        <result column="Manager" property="manager"/>
+        <result column="Sponsor" property="sponsor"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.restaurant1.mapper.RestaurantMapper">
+	
+  
+	<select id="findRestaurantWithLeastSpentTime_460daf1e-26f1-4546-a850-c28fd10fbd60" resultMap="findRestaurantWithLeastSpentTimeMap_f0c8b3a7-b9d9-44ce-aa99-e8b8eb4408ce">
+    SELECT Restaurant.ResName,  sum(Visits_Restaurant.Spent)
+    FROM Visits_Restaurant 
+    JOIN Restaurant ON Visits_Restaurant.ResID = Restaurant.ResID 
+    GROUP BY Restaurant.ResID 
+    ORDER BY sum(Visits_Restaurant.Spent) ASC
+    LIMIT 1;
+  </select>
+	
+
+	<resultMap id="findRestaurantWithLeastSpentTimeMap_f0c8b3a7-b9d9-44ce-aa99-e8b8eb4408ce" type="java.util.Map">
+		<result column="ResName" property="resName"/>
+		<result column="sum(Visits_Restaurant.Spent)" property="totalSpent"/>
+	</resultMap>
+</mapper>

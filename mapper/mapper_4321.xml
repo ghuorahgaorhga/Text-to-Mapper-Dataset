@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.world1.mapper.CountryMapper">
+  <select id="selectCountriesByOfficialLanguages_6b6cfe17-9edf-4ef9-b76b-a3b12e1f553d" parameterType="java.util.Map" resultType="java.lang.String">
+    SELECT t1.name
+    FROM country AS t1
+    JOIN countrylanguage AS t2 ON t1.code = t2.countrycode
+    WHERE (t2.language = #{language1} AND t2.isofficial = #{isOfficial})
+    UNION
+    SELECT t1.name
+    FROM country AS t1
+    JOIN countrylanguage AS t2 ON t1.code = t2.countrycode
+    WHERE (t2.language = #{language2} AND t2.isofficial = #{isOfficial})
+  </select>
+</mapper>

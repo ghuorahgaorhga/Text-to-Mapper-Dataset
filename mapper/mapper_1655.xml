@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.restaurant1.mapper.StudentMapper">
+    <select id="getStudentAge_be9b74ba-385b-49e5-abfc-fc52455bb6de" parameterType="com.restaurant1.entity.StudentEntity" resultType="java.lang.Integer">
+        SELECT Age FROM Student
+        WHERE Fname = #{fname}
+        AND Lname = #{lname}
+    </select>
+</mapper>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocsandepenses.mapper.DocumentsMapper">
+
+    <select id="selectDocumentIdsWithoutExpenses_0d702140-70e9-4c91-9cc5-1bcf10d7bb94" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT document_id 
+        FROM Documents 
+        WHERE document_type_code = #{documentTypeCode}
+        EXCEPT
+        SELECT document_id 
+        FROM Documents_with_expenses
+    </select>
+
+</mapper>

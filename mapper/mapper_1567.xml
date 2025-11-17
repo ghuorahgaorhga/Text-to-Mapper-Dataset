@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.partyhost.mapper.PartyMapper">
+    <select id="selectPartyLocation_955c5203-5a92-40ed-83c3-3ee948c99409" resultType="java.lang.String">
+        SELECT LOCATION 
+        FROM party 
+        ORDER BY Number_of_hosts DESC 
+        LIMIT 1
+    </select>
+</mapper>

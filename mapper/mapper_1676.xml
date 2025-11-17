@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customerdeliveries.entity.ProductsMapper">
+    <select id="findMostExpensiveProductName_5322449d-0626-4936-85cc-326ec527793d" resultType="java.lang.String">
+        SELECT product_name 
+        FROM products 
+        ORDER BY product_price DESC 
+        LIMIT 1
+    </select>
+</mapper>

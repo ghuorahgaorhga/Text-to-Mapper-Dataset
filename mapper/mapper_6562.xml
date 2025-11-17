@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.insurancefnol.mapper.CustomersPoliciesEntityMapper">
+    <resultMap id="PolicyWithCustomerResultMap_d457ef9e-2785-45a9-a5b5-b5b6ce539e1f" type="com.insurancefnol.entity.CustomersPoliciesEntity">
+        <id column="policy_id" property="policyId"/>
+        <result column="customer_id" property="customerId"/>
+        <result column="date_opened" property="dateOpened"/>
+        <result column="date_closed" property="dateClosed"/>
+        <association javaType="com.insurancefnol.entity.CustomersEntity" property="customersEntity">
+             <id column="customer_id" property="customerId"/>
+             <result column="customer_name" property="customerName"/>
+        </association>
+    </resultMap>
+    
+    <select id="findPoliciesByStatus_69dc719d-eae2-41ab-9a40-31787addeee3" parameterType="map" resultMap="PolicyWithCustomerResultMap_d457ef9e-2785-45a9-a5b5-b5b6ce539e1f">
+        SELECT 
+            cp.Customer_ID as customer_id,
+            cp.Policy_ID as policy_id,
+            cp.Date_Opened as date_opened,
+            cp.Date_Closed as date_closed,
+            c.Customer_name as customer_name
+        FROM Customers_Policies cp
+        JOIN Customers c ON cp.Customer_ID = c.Customer_ID
+        <where>
+            <if test="customerName != null and customerName != ''">
+                c.Customer_name = #{customerName}
+            </if>
+            <choose>
+                <when test="status == 'active'">
+                    AND cp.Date_Closed IS NULL
+                </when>
+                <when test="status == 'closed'">
+                    AND cp.Date_Closed IS NOT NULL
+                </when>
+            </choose>
+        </where>
+    </select>
+</mapper>

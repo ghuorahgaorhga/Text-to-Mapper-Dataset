@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vehiclerent.mapper.CustomersMapper">
+    
+    
+    <select id="selectCustomerWithMaxMembershipCredit_eeda56e8-08da-4a92-bb6d-af7c40021ba4" resultMap="selectCustomerWithMaxMembershipCreditMap_eed33cbc-52a5-4b85-b755-dca9b89713b4">
+        SELECT name, age FROM customers ORDER BY membership_credit DESC LIMIT 1
+    </select>
+    
+
+    <resultMap id="selectCustomerWithMaxMembershipCreditMap_eed33cbc-52a5-4b85-b755-dca9b89713b4" type="com.vehiclerent.entity.CustomersEntity">
+        <result column="name" property="name"/>
+        <result column="age" property="age"/>
+    </resultMap>
+</mapper>

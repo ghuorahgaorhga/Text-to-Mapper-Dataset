@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.store1.mapper.CustomersMapper">
+    <select id="getCountryByFullName_26146f4f-a869-40ba-907e-ae50cc8f5b87" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT country
+        FROM customers
+        WHERE first_name = #{firstName} AND last_name = #{lastName}
+    </select>
+</mapper>

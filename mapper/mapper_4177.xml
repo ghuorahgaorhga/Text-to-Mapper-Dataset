@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.battledeath.mapper.DeathMapper">
+    
+  
+    <select id="getDeathAndInjuryByTonnage_59fda2ad-a02d-40ff-b841-8a8a92978fa4" parameterType="java.lang.String" resultMap="getDeathAndInjuryByTonnageMap_b1072592-d9a6-48f4-bc9f-57ada0edeab1">
+    SELECT 
+      T1.killed, 
+      T1.injured 
+    FROM 
+      death AS T1 
+      JOIN ship AS T2 ON T1.caused_by_ship_id = T2.id 
+    WHERE 
+      T2.tonnage = #{tonnage}
+  </select>
+    
+
+    <resultMap id="getDeathAndInjuryByTonnageMap_b1072592-d9a6-48f4-bc9f-57ada0edeab1" type="com.battledeath.entity.DeathEntity">
+        <result column="killed" property="killed"/>
+        <result column="injured" property="injured"/>
+    </resultMap>
+</mapper>

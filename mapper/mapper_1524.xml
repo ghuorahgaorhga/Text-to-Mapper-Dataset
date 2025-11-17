@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.inn1.mapper.RoomsMapper">
+	
+
+    
+	<select id="getAverageBasePriceByBedType_3cbe083e-2346-416e-b0ee-e5c566cdb766" resultMap="getAverageBasePriceByBedTypeMap_b6f1d890-db13-458f-98ec-ca028e5ed2c9">
+        SELECT bedType , avg(basePrice)
+        FROM Rooms
+        GROUP BY bedType;
+    </select>
+	
+
+
+	<resultMap id="getAverageBasePriceByBedTypeMap_b6f1d890-db13-458f-98ec-ca028e5ed2c9" type="java.util.Map">
+		<result column="bedType" property="bedType"/>
+		<result column="avg(basePrice)" property="averageBasePrice"/>
+	</resultMap>
+</mapper>

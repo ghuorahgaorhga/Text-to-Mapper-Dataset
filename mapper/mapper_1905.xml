@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college1.mapper.StudentMapper">
+	
+    
+	<select id="findTotalHoursByDept_9bc426bf-9e34-45c5-8c7a-c94b764361fd" resultMap="findTotalHoursByDeptMap_6534f408-592b-42cc-9ac0-87967aa62c2b">
+        SELECT sum(stu_hrs), dept_code
+        FROM student
+        GROUP BY dept_code
+    </select>
+	
+
+	<resultMap id="findTotalHoursByDeptMap_6534f408-592b-42cc-9ac0-87967aa62c2b" type="java.util.Map">
+		<result column="sum(stu_hrs)" property="totalHours"/>
+		<result column="dept_code" property="deptCode"/>
+	</resultMap>
+</mapper>

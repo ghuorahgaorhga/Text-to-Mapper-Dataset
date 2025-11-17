@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customerscampaignsecommerce.mapper.PremisesMapper">
+    
+    
+    <select id="getAllPremises_54d240fc-0e5b-4744-9ceb-353a11cf25e8" resultMap="getAllPremisesMap_86798ea9-6af3-4d30-aa99-404408bec062">
+        SELECT premises_type, premise_details 
+        FROM premises 
+        ORDER BY premises_type
+    </select>
+    
+
+    <resultMap id="getAllPremisesMap_86798ea9-6af3-4d30-aa99-404408bec062" type="com.customerscampaignsecommerce.entity.PremisesEntity">
+        <result column="premises_type" property="premisesType"/>
+        <result column="premise_details" property="premiseDetails"/>
+    </resultMap>
+</mapper>

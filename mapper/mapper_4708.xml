@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vehiclerent.mapper.VehiclesMapper">
+    <select id="getVehiclesWithNoRentingHistory_02cad039-8552-4ddb-9260-df6eaa258d94" resultType="java.lang.String">
+        SELECT name
+        FROM vehicles
+        WHERE id NOT IN (SELECT vehicles_id FROM renting_history)
+    </select>
+</mapper>

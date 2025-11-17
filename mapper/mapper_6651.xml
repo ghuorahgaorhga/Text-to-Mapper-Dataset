@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.clubleader.mapper.ClubEntityMapper">
+    <resultMap id="ClubWithMembersResultMap_48cf40a3-234e-4e02-9d86-9ff91e21f42b" type="com.clubleader.entity.ClubEntity">
+        <id column="c_club_id" property="clubId"/>
+        <result column="c_overall_ranking" property="overallRanking"/>
+        <result column="c_team_leader" property="teamLeader"/>
+        <result column="c_club_name" property="clubName"/>
+        <collection ofType="com.clubleader.entity.ClubLeaderEntity" property="clubLeaderList">
+            <result column="cl_year_join" property="yearJoin"/>
+            <association javaType="com.clubleader.entity.MemberEntity" property="memberEntity">
+                <id column="m_member_id" property="memberId"/>
+                <result column="m_name" property="name"/>
+                <result column="m_nationality" property="nationality"/>
+                <result column="m_age" property="age"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findClubsWithMembersByCriteria_d86237f2-de97-4489-b489-ce146f26d53b" parameterType="map" resultMap="ClubWithMembersResultMap_48cf40a3-234e-4e02-9d86-9ff91e21f42b">
+        SELECT
+            c.Club_ID AS c_club_id,
+            c.Overall_Ranking AS c_overall_ranking,
+            c.Team_Leader AS c_team_leader,
+            c.Club_Name AS c_club_name,
+            cl.Year_Join AS cl_year_join,
+            m.Member_ID AS m_member_id,
+            m.Name AS m_name,
+            m.Nationality AS m_nationality,
+            m.Age AS m_age
+        FROM
+            club c
+        LEFT JOIN club_leader cl ON c.Club_ID = cl.Club_ID
+        LEFT JOIN member m ON cl.Member_ID = m.Member_ID
+        <where>
+            <if test="clubName != null and clubName != ''">
+                c.Club_Name = #{clubName}
+            </if>
+            <if test="minRanking != null">
+                AND c.Overall_Ranking &lt;= #{minRanking}
+            </if>
+        </where>
+        ORDER BY c.Overall_Ranking ASC, m.Name ASC
+    </select>
+</mapper>

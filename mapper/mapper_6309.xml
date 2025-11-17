@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.singer.mapper.SingerMapper">
+    <resultMap id="SingerResultMap_0c9fc96a-f96c-47a5-9ca6-e316a645a71b" type="com.singer.entity.SingerEntity">
+        <id column="Singer_ID" property="singerId"/>
+        <result column="Name" property="name"/>
+        <result column="Birth_Year" property="birthYear"/>
+        <result column="Net_Worth_Millions" property="netWorthMillions"/>
+        <result column="Citizenship" property="citizenship"/>
+    </resultMap>
+
+    <select id="searchSingers_77e8bfde-ff31-484e-8354-1d398d42e313" parameterType="map" resultMap="SingerResultMap_0c9fc96a-f96c-47a5-9ca6-e316a645a71b">
+        SELECT
+            Singer_ID, Name, Birth_Year, Net_Worth_Millions, Citizenship
+        FROM
+            singer
+        <where>
+            <if test="namePattern != null and namePattern != ''">
+                Name LIKE '%' || #{namePattern} || '%'
+            </if>
+            <if test="citizenship != null and citizenship != ''">
+                AND Citizenship = #{citizenship}
+            </if>
+        </where>
+    </select>
+</mapper>

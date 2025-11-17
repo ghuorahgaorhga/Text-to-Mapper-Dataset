@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.book1.mapper.ClientEntityMapper">
+    <resultMap id="ClientWithOrdersResultMap_4a66a3c3-797f-48d9-a553-b89bdeb6400c" type="com.book1.entity.ClientEntity">
+        <id column="client_id" property="idClient"/>
+        <result column="client_name" property="name"/>
+        <collection ofType="com.book1.entity.OrdersEntity" property="ordersList">
+            <id column="order_id" property="idOrder"/>
+            <result column="order_date" property="dateOrder"/>
+            <result column="order_exped_date" property="dateExped"/>
+        </collection>
+    </resultMap>
+
+    <select id="findClientsWithOrdersInBulk_8458420e-81a2-4bec-ad42-73c915ada974" parameterType="java.util.List" resultMap="ClientWithOrdersResultMap_4a66a3c3-797f-48d9-a553-b89bdeb6400c">
+        SELECT
+            c.IdClient as client_id,
+            c.Name as client_name,
+            o.IdOrder as order_id,
+            o.DateOrder as order_date,
+            o.DateExped as order_exped_date
+        FROM
+            Client c
+        LEFT JOIN Orders o ON c.IdClient = o.IdClient
+        WHERE c.IdClient IN
+        <foreach close=")" collection="list" item="id" open="(" separator=",">
+            #{id}
+        </foreach>
+        ORDER BY c.Name, o.DateOrder DESC
+    </select>
+</mapper>

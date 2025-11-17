@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bikeracing.mapper.BikeEntityMapper">
+    <resultMap id="BikeWithOwnersResultMap_395f5cf6-4967-43eb-9954-a2cc3a158cf0" type="com.bikeracing.entity.BikeEntity">
+        <id column="bike_id" property="id"/>
+        <result column="bike_product_name" property="productName"/>
+        <result column="bike_price" property="price"/>
+        <result column="bike_material" property="material"/>
+        <collection ofType="com.bikeracing.entity.CyclistsOwnBikesEntity" property="cyclistsOwnBikesList">
+             <association javaType="com.bikeracing.entity.CyclistEntity" property="cyclistEntity">
+                <id column="cyclist_id" property="id"/>
+                <result column="cyclist_name" property="name"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findBikesByDynamicCriteria_c1ec9c36-287f-4853-b839-f68962fe91d3" parameterType="map" resultMap="BikeWithOwnersResultMap_395f5cf6-4967-43eb-9954-a2cc3a158cf0">
+        SELECT
+            b.id as bike_id,
+            b.product_name as bike_product_name,
+            b.price as bike_price,
+            b.material as bike_material,
+            c.id as cyclist_id,
+            c.name as cyclist_name
+        FROM
+            bike b
+        LEFT JOIN
+            cyclists_own_bikes cob ON b.id = cob.bike_id
+        LEFT JOIN
+            cyclist c ON cob.cyclist_id = c.id
+        <where>
+            <if test="materials != null and !materials.isEmpty()">
+                b.material IN
+                <foreach close=")" collection="materials" item="item" open="(" separator=",">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="minPrice != null">
+                AND b.price &gt;= #{minPrice}
+            </if>
+            <if test="maxPrice != null">
+                AND b.price &lt;= #{maxPrice}
+            </if>
+        </where>
+    </select>
+</mapper>

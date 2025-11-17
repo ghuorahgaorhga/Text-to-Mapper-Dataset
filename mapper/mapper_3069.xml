@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.voter2.mapper.StudentMapper">
+    <select id="findDistinctMajorsWithTreasurerVotes_d57c6058-d942-47ff-888c-bbfe593135d0" resultType="java.lang.String">
+        SELECT DISTINCT T1.Major 
+        FROM STUDENT AS T1 
+        JOIN VOTING_RECORD AS T2 
+        ON T1.StuID = T2.Treasurer_Vote
+    </select>
+</mapper>

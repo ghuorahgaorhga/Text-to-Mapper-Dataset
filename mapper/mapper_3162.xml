@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.railway.mapper.TrainMapper">
+    
+  
+    <select id="getTrainNamesAndArrivalTimes_0c4d7edd-a92f-4475-aba5-0ad692924622" resultMap="getTrainNamesAndArrivalTimesMap_1a740e27-a85a-4a2c-9d8b-c17de5ab6760">
+    SELECT Name , Arrival FROM train
+  </select>
+    
+
+    <resultMap id="getTrainNamesAndArrivalTimesMap_1a740e27-a85a-4a2c-9d8b-c17de5ab6760" type="com.railway.entity.TrainEntity">
+        <result column="Name" property="name"/>
+        <result column="Arrival" property="arrival"/>
+    </resultMap>
+</mapper>

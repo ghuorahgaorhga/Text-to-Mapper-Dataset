@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.movie1.mapper.RatingMapper">
+	
+  
+	<select id="getMinMaxStars_dcf51778-a96a-43a6-8442-7da6ec4067a0" resultMap="getMinMaxStarsMap_f200ec9f-7479-4837-a88b-dd3f1ddb8afa">
+    SELECT max(stars), min(stars) FROM Rating
+  </select>
+	
+
+	<resultMap id="getMinMaxStarsMap_f200ec9f-7479-4837-a88b-dd3f1ddb8afa" type="java.util.Map">
+		<result column="max(stars)" property="maxStars"/>
+		<result column="min(stars)" property="minStars"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college1.mapper.ClassMapper">
+  <select id="getCourseCodeByStudentLastName_efd0ab48-58f7-4e41-a56e-a5e87ab17229" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT T1.crs_code
+    FROM CLASS AS T1
+    JOIN enroll AS T2 ON T1.class_code = T2.class_code
+    JOIN student AS T3 ON T3.stu_num = T2.stu_num
+    WHERE T3.stu_lname = #{stuLname}
+  </select>
+</mapper>

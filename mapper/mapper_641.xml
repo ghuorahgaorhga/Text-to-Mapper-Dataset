@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bodybuilder.mapper.BodyBuilderMapper">
+    
+
+  
+    <select id="selectBodyBuilderWithHighestTotal_3c13bcf0-52bc-451b-809a-b8e815160855" resultMap="selectBodyBuilderWithHighestTotalMap_6b70ce13-1fb2-4bdf-8c41-331afc0d6aab">
+    SELECT T2.Birth_Date, T2.Birth_Place
+    FROM body_builder AS T1
+    JOIN people AS T2 ON T1.People_ID = T2.People_ID
+    ORDER BY T1.Total DESC
+    LIMIT 1
+  </select>
+    
+
+
+    <resultMap id="selectBodyBuilderWithHighestTotalMap_6b70ce13-1fb2-4bdf-8c41-331afc0d6aab" type="com.bodybuilder.entity.PeopleEntity">
+        <result column="Birth_Date" property="birthDate"/>
+        <result column="Birth_Place" property="birthPlace"/>
+    </resultMap>
+</mapper>

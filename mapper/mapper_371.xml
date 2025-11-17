@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customerscardtransactions.mapper.AccountsMapper">
+
+    <resultMap id="AccountsEntityMap_7c75f067-c325-4ef3-9706-6d4552fa4ebe" type="com.customerscardtransactions.entity.AccountsEntity">
+        <id column="account_id" property="accountId"/>
+        <result column="customer_id" property="customerId"/>
+        <result column="account_name" property="accountName"/>
+    </resultMap>
+
+    <select id="getAllAccounts_048aa39b-6639-44cf-9188-aae92f90d730" resultMap="AccountsEntityMap_7c75f067-c325-4ef3-9706-6d4552fa4ebe">
+        SELECT account_id , customer_id , account_name FROM Accounts
+    </select>
+
+</mapper>

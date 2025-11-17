@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.stormrecord.mapper.StormMapper">
+  <select id="countStormsWithDeaths_1a6aca6b-9b82-4db1-89ea-64e910bb0232" resultType="java.lang.Integer">
+    SELECT count(*) FROM storm WHERE Number_Deaths &gt; 0
+  </select>
+</mapper>

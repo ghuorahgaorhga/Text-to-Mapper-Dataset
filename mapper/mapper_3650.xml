@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wine1.mapper.AppellationsMapper">
+  <resultMap id="listAreaAndCountyMap_181e9613-f25f-4b05-89b2-9d90f7bd1044" type="com.wine1.entity.AppellationsEntity">
+    <result column="Area" property="area"/>
+    <result column="County" property="county"/>
+  </resultMap>
+  <select id="listAreaAndCounty_a98f07b6-e75a-4a24-baaf-3b97933f4018" resultMap="listAreaAndCountyMap_181e9613-f25f-4b05-89b2-9d90f7bd1044">
+    SELECT Area, County
+    FROM APPELLATIONS
+  </select>
+</mapper>

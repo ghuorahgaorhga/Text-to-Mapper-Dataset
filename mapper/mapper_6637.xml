@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bookreview.mapper.BookEntityMapper">
+    <resultMap id="BookWithReviewResultMap_18ea20f9-b1f4-4603-9c5a-914a23a2bbaf" type="com.bookreview.entity.BookEntity">
+        <id column="book_id" property="bookId"/>
+        <result column="title" property="title"/>
+        <result column="type" property="type"/>
+        <result column="pages" property="pages"/>
+        <association javaType="com.bookreview.entity.ReviewEntity" property="reviewEntity">
+            <id column="review_id" property="reviewId"/>
+            <result column="rating" property="rating"/>
+            <result column="rank" property="rank"/>
+        </association>
+    </resultMap>
+
+    <select id="findBookWithReviewById_d971ea49-2083-464b-b808-1700db93c18e" parameterType="int" resultMap="BookWithReviewResultMap_18ea20f9-b1f4-4603-9c5a-914a23a2bbaf">
+        SELECT 
+            b.Book_ID as book_id, b.Title, b.Type, b.Pages,
+            r.Review_ID, r.Rating, r.Rank
+        FROM 
+            book b
+        JOIN 
+            review r ON b.Book_ID = r.Book_ID
+        WHERE
+            b.Book_ID = #{bookId}
+    </select>
+</mapper>

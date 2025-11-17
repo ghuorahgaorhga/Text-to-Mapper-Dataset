@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.book1.mapper.BookMapper">
+    <select id="selectBooksWithHigherThanAveragePrice_c30b60e3-eb9c-4ae3-8f07-eb1d6c097587" resultType="java.lang.String">
+        SELECT title FROM book WHERE saleprice &gt; (SELECT avg(saleprice) FROM book)
+    </select>
+</mapper>

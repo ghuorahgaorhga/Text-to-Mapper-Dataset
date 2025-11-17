@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.headphonestore.mapper.StoreMapper">
+    
+    
+    <select id="selectStoresByNeighborhood_9274626c-3761-463e-8415-af7ea518e157" parameterType="java.lang.String" resultMap="selectStoresByNeighborhoodMap_42572af3-b005-405a-bdff-b4969af7c7a9">
+        SELECT name, parking 
+        FROM store 
+        WHERE neighborhood = #{neighborhood}
+    </select>
+    
+
+    <resultMap id="selectStoresByNeighborhoodMap_42572af3-b005-405a-bdff-b4969af7c7a9" type="com.headphonestore.entity.StoreEntity">
+        <result column="name" property="name"/>
+        <result column="parking" property="parking"/>
+    </resultMap>
+</mapper>

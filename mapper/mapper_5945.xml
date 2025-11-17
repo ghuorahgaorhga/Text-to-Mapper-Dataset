@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crethemepark.mapper.TouristAttractionsEntityMapper">
+
+    <resultMap id="attractionWithPhotosAndStaffResultMap_4b82ee40-0577-454d-83aa-5aa4b78f0055" type="com.crethemepark.entity.TouristAttractionsEntity">
+        <id column="ta_id" property="touristAttractionId"/>
+        <result column="ta_name" property="name"/>
+        <collection ofType="com.crethemepark.entity.PhotosEntity" property="photosList">
+            <id column="p_id" property="photoId"/>
+            <result column="p_name" property="name"/>
+            <result column="p_filename" property="filename"/>
+        </collection>
+        <collection ofType="com.crethemepark.entity.StaffEntity" property="staffList">
+            <id column="s_id" property="staffId"/>
+            <result column="s_name" property="name"/>
+        </collection>
+    </resultMap>
+
+    <select id="findAttractionsByNames_d8a8934b-c259-4c7e-baad-b64a27006000" parameterType="java.util.List" resultMap="attractionWithPhotosAndStaffResultMap_4b82ee40-0577-454d-83aa-5aa4b78f0055">
+        SELECT
+            ta.Tourist_Attraction_ID as ta_id,
+            ta.Name as ta_name,
+            p.Photo_ID as p_id,
+            p.Name as p_name,
+            p.Filename as p_filename,
+            s.Staff_ID as s_id,
+            s.Name as s_name
+        FROM
+            Tourist_Attractions ta
+        LEFT JOIN
+            Photos p ON ta.Tourist_Attraction_ID = p.Tourist_Attraction_ID
+        LEFT JOIN
+            Staff s ON ta.Tourist_Attraction_ID = s.Tourist_Attraction_ID
+        WHERE
+            ta.Name IN
+            <foreach close=")" collection="list" item="name" open="(" separator=",">
+                #{name}
+            </foreach>
+    </select>
+</mapper>

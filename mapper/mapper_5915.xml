@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wta1.mapper.MatchesEntityMapper">
+    <resultMap id="MatchWithWinnerResultMap_08cf41aa-f7f5-403e-84f8-60d73e03315e" type="com.wta1.entity.MatchesEntity">
+        <id column="m_tourney_id" property="tourneyId"/>
+        <id column="m_match_num" property="matchNum"/>
+        <result column="m_tourney_name" property="tourneyName"/>
+        <result column="m_surface" property="surface"/>
+        <result column="m_score" property="score"/>
+        <result column="m_winner_id" property="winnerId"/>
+        <result column="m_loser_id" property="loserId"/>
+        <association javaType="com.wta1.entity.PlayersEntity" property="playersEntity">
+            <id column="p_player_id" property="playerId"/>
+            <result column="p_first_name" property="firstName"/>
+            <result column="p_last_name" property="lastName"/>
+            <result column="p_country_code" property="countryCode"/>
+        </association>
+    </resultMap>
+
+    <select id="findMatchesBySurfaceWithWinner_1e3ea985-91f9-4046-a234-8ad76c966b7b" parameterType="java.lang.String" resultMap="MatchWithWinnerResultMap_08cf41aa-f7f5-403e-84f8-60d73e03315e">
+        SELECT
+            m.tourney_id as m_tourney_id,
+            m.match_num as m_match_num,
+            m.tourney_name as m_tourney_name,
+            m.surface as m_surface,
+            m.score as m_score,
+            m.winner_id as m_winner_id,
+            m.loser_id as m_loser_id,
+            p.player_id as p_player_id,
+            p.first_name as p_first_name,
+            p.last_name as p_last_name,
+            p.country_code as p_country_code
+        FROM
+            matches m
+        JOIN
+            players p ON m.winner_id = p.player_id
+        WHERE
+            m.surface = #{surface}
+    </select>
+</mapper>

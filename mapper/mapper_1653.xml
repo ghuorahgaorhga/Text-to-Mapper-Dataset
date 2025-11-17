@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.restaurant1.mapper.RestaurantTypeMapper">
+
+    <select id="getRestaurantTypeDescription_6cf95f1b-8e06-4174-afe0-5fc1c473393e" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT ResTypeDescription 
+        FROM Restaurant_Type 
+        WHERE ResTypeName = #{resTypeName}
+    </select>
+
+</mapper>

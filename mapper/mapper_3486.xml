@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ship1.mapper.CaptainMapper">
+    
+    
+    <select id="findCaptainDetails_a5c23626-52e1-4f3f-b21f-88b4ebf65d63" resultMap="findCaptainDetailsMap_f76c043d-e9dd-452e-bb77-c0c32282f0d1">
+        SELECT name, class, rank FROM captain
+    </select>
+    
+
+    <resultMap id="findCaptainDetailsMap_f76c043d-e9dd-452e-bb77-c0c32282f0d1" type="com.ship1.entity.CaptainEntity">
+        <result column="name" property="name"/>
+        <result column="class" property="clazz"/>
+        <result column="rank" property="rank"/>
+    </resultMap>
+</mapper>

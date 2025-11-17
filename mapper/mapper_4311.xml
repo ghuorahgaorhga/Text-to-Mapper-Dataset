@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.world1.mapper.CountryMapper">
+    <select id="countGovernmentFormsInContinent_4bae2c54-bda0-40e2-9e6e-4e9e67615928" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT count(DISTINCT GovernmentForm)
+        FROM country
+        WHERE Continent = #{continent}
+    </select>
+</mapper>

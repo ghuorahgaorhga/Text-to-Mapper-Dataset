@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.icfp1.mapper.AuthorsMapper">
+    
+
+    
+    <select id="selectAllAuthors_70db7733-e8fc-4a26-b25f-392b99574948" resultMap="selectAllAuthorsMap_ada1a221-0291-4bb9-9fc4-8eaa981e2ead">
+        SELECT fname, lname 
+        FROM authors 
+        ORDER BY lname
+    </select>
+    
+
+
+    <resultMap id="selectAllAuthorsMap_ada1a221-0291-4bb9-9fc4-8eaa981e2ead" type="com.icfp1.entity.AuthorsEntity">
+        <result column="fname" property="fname"/>
+        <result column="lname" property="lname"/>
+    </resultMap>
+</mapper>

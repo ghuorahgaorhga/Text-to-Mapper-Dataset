@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.aan1.mapper.PaperMapper">
+    <select id="selectTitleOfPaperWithMostAuthors_d36a8267-aefd-4eb0-aa2d-f9aa7dd0f4eb" resultType="java.lang.String">
+        SELECT T2.title
+        FROM Author_list AS T1
+        JOIN Paper AS T2 ON T1.paper_id = T2.paper_id
+        GROUP BY T2.paper_id
+        ORDER BY count(*) DESC
+        LIMIT 1
+    </select>
+</mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.candidatepoll.mapper.PeopleMapper">
+    <select id="selectNamesByDOB_6b81dc2f-6d2d-4eeb-a3c7-454c741717c5" resultType="java.lang.String">
+        SELECT name FROM people ORDER BY date_of_birth
+    </select>
+</mapper>

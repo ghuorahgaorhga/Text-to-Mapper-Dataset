@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.elearning.mapper.CoursesMapper">
+    <select id="getCourseDescription_1bf62bdc-8896-4363-a421-b1e7c025cac0" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT course_description 
+        FROM COURSES 
+        WHERE course_name = #{courseName}
+    </select>
+</mapper>

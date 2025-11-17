@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.device.mapper.DeviceMapper">
+
+    <resultMap id="getShopNamesAndCarriersMap_d7c00e76-4c9d-49e2-9572-f450648cb5ee" type="com.device.entity.ShopEntity">
+        <result column="Shop_Name" property="shopName"/>
+        <collection ofType="com.device.entity.StockEntity" property="stockList">
+            <association javaType="com.device.entity.DeviceEntity" property="deviceEntity">
+                <result column="Carrier" property="carrier"/>
+            </association>
+        </collection>
+    </resultMap>
+    <select id="getShopNamesAndCarriers_c158cece-cab0-4c38-84a4-ca5e7080c64e" resultMap="getShopNamesAndCarriersMap_d7c00e76-4c9d-49e2-9572-f450648cb5ee">
+        SELECT T3.Shop_Name, 
+               T2.Carrier 
+        FROM stock AS T1 
+        JOIN device AS T2 ON T1.Device_ID = T2.Device_ID 
+        JOIN shop AS T3 ON T1.Shop_ID = T3.Shop_ID
+    </select>
+</mapper>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wine1.mapper.WineMapper">
+	
+    
+	<select id="getAveragePriceAndScoreGroupedByAppelation_d960cc24-4e5a-4891-a533-f47dd87f4dd5" resultMap="getAveragePriceAndScoreGroupedByAppelationMap_6b68046d-1c32-4c01-8fc1-f3945ac6a9c0">
+        SELECT avg(Price), avg(Score), Appelation
+        FROM WINE 
+        GROUP BY Appelation
+    </select>
+	
+
+	<resultMap id="getAveragePriceAndScoreGroupedByAppelationMap_6b68046d-1c32-4c01-8fc1-f3945ac6a9c0" type="java.util.Map">
+		<result column="avg(Price)" property="averagePrice"/>
+		<result column="avg(Score)" property="averageScore"/>
+		<result column="Appelation" property="appelation"/>
+	</resultMap>
+</mapper>

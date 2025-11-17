@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.architecture.mapper.BridgeMapper">
+    <resultMap id="BridgeWithArchitectResultMap_d5b37be1-ec7c-47df-a083-afa7d462fa07" type="com.architecture.entity.BridgeEntity">
+        <id column="bridge_id" property="id"/>
+        <result column="bridge_name" property="name"/>
+        <result column="location" property="location"/>
+        <association javaType="com.architecture.entity.ArchitectEntity" property="architectEntity">
+            <id column="architect_id" property="id"/>
+            <result column="architect_name" property="name"/>
+        </association>
+    </resultMap>
+
+    <select id="findBridgesByArchitectIds_6932fa07-cf40-40bb-860f-39bd502e8b22" parameterType="java.util.List" resultMap="BridgeWithArchitectResultMap_d5b37be1-ec7c-47df-a083-afa7d462fa07">
+        SELECT
+            b.id as bridge_id,
+            b.name as bridge_name,
+            b.location,
+            a.id as architect_id,
+            a.name as architect_name
+        FROM bridge b
+        JOIN architect a ON b.architect_id = a.id
+        WHERE a.id IN
+        <foreach close=")" collection="list" item="id" open="(" separator=",">
+            #{id}
+        </foreach>
+    </select>
+</mapper>

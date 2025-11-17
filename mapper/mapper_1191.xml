@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gascompany.mapper.CompanyMapper">
+	
+    
+	<select id="listHeadquartersAndCompanyCount_d0d2bb95-0cd8-43e0-98b6-55ebd7b3921a" resultMap="listHeadquartersAndCompanyCountMap_2a036b22-f95c-475b-b211-d274ed522f8b">
+        SELECT headquarters, count(*)
+        FROM company 
+        GROUP BY headquarters
+    </select>
+	
+
+	<resultMap id="listHeadquartersAndCompanyCountMap_2a036b22-f95c-475b-b211-d274ed522f8b" type="java.util.Map">
+		<result column="headquarters" property="headquarters"/>
+		<result column="count(*)" property="companyCount"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bakery1.mapper.GoodsMapper">
+    <select id="listFlavorsByFood_47300e19-7b92-41fa-9014-75bc257ef40f" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT flavor FROM goods WHERE food = #{food}
+    </select>
+</mapper>

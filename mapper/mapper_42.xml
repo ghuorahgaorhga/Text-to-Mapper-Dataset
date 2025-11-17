@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.studentassessment.mapper.StudentCourseRegistrationsMapper">
+  <resultMap id="getStudentCourseInfoMap_3cb3642e-7a9d-4c9d-83c4-9716cd28f5d3" type="com.studentassessment.entity.StudentCourseRegistrationsEntity">
+    <result column="student_id" property="studentId"/>
+    <association javaType="com.studentassessment.entity.CoursesEntity" property="coursesEntity">
+      <result column="course_name" property="courseName"/>
+    </association>
+  </resultMap>
+  <select id="getStudentCourseInfo_33aba807-f971-4b5b-97a7-7e48a06bdf55" resultMap="getStudentCourseInfoMap_3cb3642e-7a9d-4c9d-83c4-9716cd28f5d3">
+    SELECT T1.student_id, T2.course_name FROM student_course_registrations AS T1
+    JOIN courses AS T2 ON T1.course_id = T2.course_id
+  </select>
+</mapper>

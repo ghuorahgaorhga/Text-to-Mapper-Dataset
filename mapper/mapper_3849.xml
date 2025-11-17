@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackingorders.mapper.OrdersMapper">
+    
+    
+    <select id="findOrderDatesByCustomerName_596b815f-c0ad-4eab-8419-232092aa5e32" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT T2.date_order_placed 
+        FROM customers AS T1 
+        JOIN orders AS T2 
+        ON T1.customer_id = T2.customer_id 
+        WHERE T1.customer_name = #{customerName}
+    </select>
+</mapper>

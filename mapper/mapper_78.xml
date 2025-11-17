@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bike1.mapper.WeatherMapper">
+  <select id="countDaysWithSpecificWeather_9c9cc43f-831a-4cf2-b850-fdca7484c875" parameterType="java.util.Map" resultType="java.lang.Integer">
+    SELECT COUNT(*)
+    FROM weather
+    WHERE mean_humidity  &gt;  #{meanHumidity}
+      AND mean_visibility_miles  &gt;  #{meanVisibilityMiles}
+  </select>
+</mapper>

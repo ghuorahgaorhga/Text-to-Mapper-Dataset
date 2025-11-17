@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.regionbuilding.mapper.RegionMapper">
+    <select id="listTop5RegionsByArea_aa72548e-6ec8-4ca1-a667-d98e6a2fd644" resultType="java.lang.String">
+        SELECT Name FROM region ORDER BY Area DESC LIMIT 5
+    </select>
+</mapper>

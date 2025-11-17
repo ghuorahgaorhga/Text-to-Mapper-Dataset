@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music4.mapper.VolumeMapper">
+    <select id="findSongsByArtistAge_7e3ff96d-bba9-48b2-83c6-e4467729c1f7" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT T2.Song
+        FROM artist AS T1
+        JOIN volume AS T2 ON T1.Artist_ID = T2.Artist_ID
+        WHERE T1.age &gt;= #{age}
+    </select>
+</mapper>

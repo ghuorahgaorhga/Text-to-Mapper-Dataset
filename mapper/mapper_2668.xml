@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college3.mapper.FacultyMapper">
+    
+  
+    <select id="selectTopInstructorsByCourses_0a7055ed-4ddf-4f04-91c3-a6a6fd844b9d" resultMap="selectTopInstructorsByCoursesMap_d3bb91ae-74ac-4cdd-abd0-b57db33e348b">
+    SELECT T2.Fname, T2.Lname
+    FROM COURSE AS T1
+    JOIN FACULTY AS T2 ON T1.Instructor = T2.FacID
+    GROUP BY T1.Instructor
+    ORDER BY count(*) DESC
+    LIMIT 3
+  </select>
+    
+
+    <resultMap id="selectTopInstructorsByCoursesMap_d3bb91ae-74ac-4cdd-abd0-b57db33e348b" type="com.college3.entity.FacultyEntity">
+        <result column="Fname" property="fname"/>
+        <result column="Lname" property="lname"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.schoolfinance.mapper.SchoolMapper">
+    <select id="listSchoolsWithoutEndowment_88147d10-4bf0-4b2e-829f-615978a1d102" resultType="java.lang.String">
+        SELECT school_name
+        FROM school
+        WHERE school_id NOT IN (
+            SELECT school_id
+            FROM endowment
+        )
+    </select>
+</mapper>

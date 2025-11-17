@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.programshare.mapper.ChannelMapper">
+    <select id="selectAllChannelNames_90197d7c-c6f9-49c4-a248-f79cddc28278" resultType="java.lang.String">
+        SELECT name FROM channel ORDER BY rating_in_percent DESC
+    </select>
+</mapper>

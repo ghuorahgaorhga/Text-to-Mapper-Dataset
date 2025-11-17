@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flightcompany.mapper.AirportMapper">
+  <select id="selectAirportsContainingInternational_3d43c7fa-9c3a-4cbe-af4f-80aa64ad5cd6" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT name FROM airport WHERE name LIKE '%' || #{name} || '%'
+  </select>
+</mapper>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.game1.mapper.SportsInfoMapper">
+	
+
+    
+	<select id="getTotalHoursAndGamesPlayedForUnder20_89a02f54-0b3c-4425-a709-e4ad6fd356da" parameterType="java.lang.Integer" resultMap="getTotalHoursAndGamesPlayedForUnder20Map_0b4a294e-4c36-4210-973d-9e3b38745fff">
+        SELECT sum(T1.hoursperweek), sum(T1.gamesplayed)
+        FROM Sportsinfo AS T1
+        JOIN Student AS T2 ON T1.StuID = T2.StuID
+        WHERE T2.age &lt; #{age}
+    </select>
+	
+
+
+	<resultMap id="getTotalHoursAndGamesPlayedForUnder20Map_0b4a294e-4c36-4210-973d-9e3b38745fff" type="java.util.Map">
+		<result column="sum(T1.hoursperweek)" property="totalHoursPerWeek"/>
+		<result column="sum(T1.gamesplayed)" property="totalGamesPlayed"/>
+	</resultMap>
+</mapper>

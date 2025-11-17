@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.onlineexams.mapper.ExamsMapper">
+    <resultMap id="ExamWithQuestionsResultMap_18b055be-abd6-4ba7-841e-a070a8d6f183" type="com.onlineexams.entity.ExamsEntity">
+        <id column="Exam_ID" property="examId"/>
+        <result column="Subject_Code" property="subjectCode"/>
+        <result column="Exam_Name" property="examName"/>
+        <collection ofType="com.onlineexams.entity.QuestionsInExamsEntity" property="questionsInExamsList">
+<association javaType="com.onlineexams.entity.QuestionsEntity" property="questionsEntity">
+            <id column="Question_ID" property="questionId"/>
+            <result column="Question_Text" property="questionText"/>
+</association>
+        </collection>
+    </resultMap>
+
+    <select id="findExamsBySubjectAndDate_b8991feb-0c30-42bf-82af-3066104b199b" parameterType="map" resultMap="ExamWithQuestionsResultMap_18b055be-abd6-4ba7-841e-a070a8d6f183">
+        SELECT
+            e.Exam_ID, e.Subject_Code, e.Exam_Name,
+            q.Question_ID, q.Question_Text
+        FROM Exams e
+        LEFT JOIN Questions_in_Exams qie ON e.Exam_ID = qie.Exam_ID
+        LEFT JOIN Questions q ON qie.Question_ID = q.Question_ID
+        <where>
+            <choose>
+                <when test="subjectCode != null">
+                    e.Subject_Code = #{subjectCode}
+                </when>
+                <when test="startDate != null">
+                    e.Exam_Date &gt;= #{startDate}
+                </when>
+                <otherwise>
+                    e.Subject_Code = 'Art History'
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

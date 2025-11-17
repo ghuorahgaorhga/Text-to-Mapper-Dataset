@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.phone1.mapper.ChipModelMapper">
+    
+    <resultMap id="findAllChipModelsMap_6c164205-ddb3-4f2f-a8a4-745fefef8526" type="com.phone1.entity.ChipModelEntity">
+        <result column="Model_name" property="modelName"/>
+        <result column="Launch_year" property="launchYear"/>
+        <result column="RAM_MiB" property="rAMMib"/>
+        <result column="ROM_MiB" property="rOMMib"/>
+        <result column="Slots" property="slots"/>
+        <result column="WiFi" property="wiFi"/>
+        <result column="Bluetooth" property="bluetooth"/>
+    </resultMap>
+    <select id="findAllChipModels_98dd5869-69ca-48ee-903b-ea08d72b12bb" resultMap="findAllChipModelsMap_6c164205-ddb3-4f2f-a8a4-745fefef8526">
+        SELECT * FROM chip_model
+    </select>
+    
+
+</mapper>

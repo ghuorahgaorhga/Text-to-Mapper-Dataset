@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college2.mapper.SectionEntityMapper">
+    <resultMap id="SectionDetailsResultMap_460c5e8a-ffe9-4b10-9d23-65e9fa97cea0" type="com.college2.entity.SectionEntity">
+        <id column="sec_course_id" property="courseId"/>
+        <id column="sec_sec_id" property="secId"/>
+        <id column="sec_semester" property="semester"/>
+        <id column="sec_year" property="year"/>
+        <result column="sec_building" property="building"/>
+        <result column="sec_room_number" property="roomNumber"/>
+        <association javaType="com.college2.entity.CourseEntity" property="courseEntity">
+            <id column="c_course_id" property="courseId"/>
+            <result column="c_title" property="title"/>
+            <result column="c_credits" property="credits"/>
+        </association>
+        <collection ofType="com.college2.entity.InstructorEntity" property="instructorList">
+            <id column="i_id" property="iD"/>
+            <result column="i_name" property="name"/>
+        </collection>
+    </resultMap>
+
+    <select id="findSectionsByComplexLogic_acdcf477-6aa5-4394-84f4-377c35edd8a0" parameterType="map" resultMap="SectionDetailsResultMap_460c5e8a-ffe9-4b10-9d23-65e9fa97cea0">
+        SELECT
+            s.course_id as sec_course_id, s.sec_id as sec_sec_id, s.semester as sec_semester, s.year as sec_year,
+            s.building as sec_building, s.room_number as sec_room_number,
+            c.course_id as c_course_id, c.title as c_title, c.credits as c_credits,
+            i.ID as i_id, i.name as i_name
+        FROM
+            section s
+        JOIN course c ON s.course_id = c.course_id
+        LEFT JOIN teaches t ON s.course_id = t.course_id AND s.sec_id = t.sec_id AND s.semester = t.semester AND s.year = t.year
+        LEFT JOIN instructor i ON t.ID = i.ID
+        <where>
+            <if test="semester != null and year != null">
+                s.semester = #{semester} AND s.year = #{year}
+            </if>
+            <choose>
+                <when test="buildingName != null and buildingName != ''">
+                    AND s.building = #{buildingName}
+                </when>
+                <when test="minCapacity != null">
+                    AND (s.building, s.room_number) IN (SELECT building, room_number FROM classroom WHERE capacity &gt;= #{minCapacity})
+                </when>
+            </choose>
+        </where>
+    </select>
+</mapper>

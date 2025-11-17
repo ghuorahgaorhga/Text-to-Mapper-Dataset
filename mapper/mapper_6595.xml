@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.advertisingagencies.mapper.StaffMapper">
+    <resultMap id="StaffWithMeetingsResultMap_a2c4c372-5172-4e2e-bd14-9268a84e6e85" type="com.advertisingagencies.entity.StaffEntity">
+        <id column="staff_id" property="staffId"/>
+        <result column="staff_details" property="staffDetails"/>
+        <collection ofType="com.advertisingagencies.entity.MeetingsEntity" property="meetingsList">
+            <id column="meeting_id" property="meetingId"/>
+            <result column="client_id" property="clientId"/>
+            <result column="meeting_type" property="meetingType"/>
+            <result column="purpose_of_meeting" property="purposeOfMeeting"/>
+            <result column="start_date_time" property="startDateTime"/>
+        </collection>
+    </resultMap>
+
+    <select id="findStaffWithMeetingsByCriteria_8124a12f-1b5d-4bd5-8c75-116809a5e1d6" parameterType="map" resultMap="StaffWithMeetingsResultMap_a2c4c372-5172-4e2e-bd14-9268a84e6e85">
+        SELECT
+            s.staff_id, s.staff_details,
+            m.meeting_id, m.client_id, m.meeting_type, m.purpose_of_meeting, m.start_date_time
+        FROM Staff s
+        LEFT JOIN Staff_in_Meetings sim ON s.staff_id = sim.staff_id
+        LEFT JOIN Meetings m ON sim.meeting_id = m.meeting_id
+        <where>
+            <if test="agencyId != null">
+                s.agency_id = #{agencyId}
+            </if>
+            <if test="staffDetails != null and staffDetails != ''">
+                AND s.staff_details LIKE #{staffDetails}
+            </if>
+            <if test="meetingType != null and meetingType != ''">
+                AND m.meeting_type = #{meetingType}
+            </if>
+        </where>
+        ORDER BY s.staff_details, m.start_date_time DESC
+    </select>
+</mapper>

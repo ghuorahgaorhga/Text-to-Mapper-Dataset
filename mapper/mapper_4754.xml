@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crestudentsinformationsystems.mapper.DetentionMapper">
+    <select id="selectDetentionStartTimes_9aea1583-44f0-412e-b90b-847c8159ce6d" resultType="java.lang.String">
+        SELECT datetime_detention_start FROM Detention
+    </select>
+</mapper>

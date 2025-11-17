@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college1.mapper.EmployeeMapper">
+    
+
+  
+    <select id="findProfessorInfoByOffice_2679ba14-7d57-4336-ac95-8f988f13b202" parameterType="java.lang.String" resultMap="findProfessorInfoByOfficeMap_428780bd-8823-4481-b8af-fa1b7b37cd4e">
+    SELECT T1.emp_lname, T1.emp_hiredate
+    FROM employee AS T1
+    JOIN professor AS T2 ON T1.emp_num = T2.emp_num
+    WHERE T2.prof_office = #{profOffice}
+  </select>
+    
+
+
+    <resultMap id="findProfessorInfoByOfficeMap_428780bd-8823-4481-b8af-fa1b7b37cd4e" type="com.college1.entity.EmployeeEntity">
+        <result column="emp_lname" property="empLname"/>
+        <result column="emp_hiredate" property="empHireDate"/>
+    </resultMap>
+</mapper>

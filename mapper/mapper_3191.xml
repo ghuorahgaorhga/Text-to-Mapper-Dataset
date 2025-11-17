@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandproductscontacts.mapper.ProductsMapper">
+    
+  
+    <select id="selectProductByPriceRange_f7c657f0-90f5-436a-b4cc-7c0961b691a9" parameterType="java.util.Map" resultMap="selectProductByPriceRangeMap_4c5223f3-a03d-4473-aba9-37dfaf325f8b">
+    SELECT product_type_code, product_name
+    FROM products
+    WHERE product_price &gt; #{minPrice} OR product_price &lt; #{maxPrice}
+  </select>
+    
+
+    <resultMap id="selectProductByPriceRangeMap_4c5223f3-a03d-4473-aba9-37dfaf325f8b" type="com.customersandproductscontacts.entity.ProductsEntity">
+        <result column="product_type_code" property="productTypeCode"/>
+        <result column="product_name" property="productName"/>
+    </resultMap>
+</mapper>

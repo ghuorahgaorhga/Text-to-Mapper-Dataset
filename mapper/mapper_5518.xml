@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.planet1.mapper.PackageMapper">
+    <select id="listPackageNumbers_67568550-19c0-4b43-9fdd-805730241e17" parameterType="java.util.Map" resultType="java.lang.Integer">
+        SELECT T1.PackageNumber 
+        FROM PACKAGE AS T1 
+        JOIN Client AS T2 ON T1.Sender = T2.AccountNumber 
+        JOIN Shipment AS T3 ON T1.Shipment = T3.ShipmentID 
+        JOIN Planet AS T4 ON T3.Planet = T4.PlanetID 
+        WHERE T2.Name = #{clientName}
+        OR T4.Name = #{planetName}
+    </select>
+</mapper>

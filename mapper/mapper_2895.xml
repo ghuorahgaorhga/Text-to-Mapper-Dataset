@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credramaworkshopgroups.mapper.AddressesMapper">
+
+  <select id="getStateCountyByMarketingRegionCode_90ec7b4e-7c4b-4e55-a0aa-d04c868f7bd5" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT T1.State_County FROM Addresses AS T1 
+    JOIN Stores AS T2 ON T1.Address_ID = T2.Address_ID 
+    WHERE T2.Marketing_Region_Code = #{marketingRegionCode}
+  </select>
+
+</mapper>

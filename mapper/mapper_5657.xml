@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.behaviormonitoring.mapper.StudentsEntityMapper">
+    <resultMap id="StudentWithIncidentsResultMap_d737da4e-ac76-44e0-b86f-5f0bd0879a6e" type="com.behaviormonitoring.entity.StudentsEntity">
+        <id column="student_id" property="studentId"/>
+        <result column="first_name" property="firstName"/>
+        <result column="last_name" property="lastName"/>
+        <collection ofType="com.behaviormonitoring.entity.BehaviorIncidentEntity" property="behaviorIncidentList">
+            <id column="incident_id" property="incidentId"/>
+            <result column="date_incident_start" property="dateIncidentStart"/>
+            <association javaType="com.behaviormonitoring.entity.RefIncidentTypeEntity" property="refIncidentTypeEntity">
+                <id column="incident_type_code" property="incidentTypeCode"/>
+                <result column="incident_type_description" property="incidentTypeDescription"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findStudentsByIncidentCriteria_39f3ee51-f8eb-4e7b-9c80-4895e112ec98" parameterType="map" resultMap="StudentWithIncidentsResultMap_d737da4e-ac76-44e0-b86f-5f0bd0879a6e">
+        SELECT
+            s.student_id, s.first_name, s.last_name,
+            bi.incident_id, bi.date_incident_start,
+            rit.incident_type_code, rit.incident_type_description
+        FROM
+            Students s
+        JOIN
+            Behavior_Incident bi ON s.student_id = bi.student_id
+        JOIN
+            Ref_Incident_Type rit ON bi.incident_type_code = rit.incident_type_code
+        <where>
+            <if test="studentFirstName != null and studentFirstName != ''">
+                s.first_name = #{studentFirstName}
+            </if>
+            <if test="incidentTypeCodes != null and !incidentTypeCodes.isEmpty()">
+                AND rit.incident_type_code IN
+                <foreach close=")" collection="incidentTypeCodes" item="code" open="(" separator=",">
+                    #{code}
+                </foreach>
+            </if>
+            <if test="startDate != null">
+                AND bi.date_incident_start &gt;= #{startDate}
+            </if>
+            <if test="endDate != null">
+                AND bi.date_incident_start &lt;= #{endDate}
+            </if>
+        </where>
+    </select>
+</mapper>

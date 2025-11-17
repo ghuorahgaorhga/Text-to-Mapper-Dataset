@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocandcollections.mapper.DocumentSubsetMembersMapper">
+	
+    
+	<select id="selectDocumentsWithSpecificCount_e3634b3a-2978-4618-ada7-c8c9617ab428" parameterType="java.util.Map" resultMap="selectDocumentsWithSpecificCountMap_d574524d-cb8d-4547-9a56-e6ab4ec1c95c">
+        SELECT document_object_id, count(*)
+        FROM document_subset_members 
+        GROUP BY document_object_id 
+        HAVING count(*) BETWEEN #{minCount} AND #{maxCount}
+    </select>
+	
+
+	<resultMap id="selectDocumentsWithSpecificCountMap_d574524d-cb8d-4547-9a56-e6ab4ec1c95c" type="java.util.Map">
+		<result column="document_object_id" property="documentObjectId"/>
+		<result column="count(*)" property="documentCount"/>
+	</resultMap>
+</mapper>

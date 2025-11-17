@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.conference.mapper.ConferenceMapper">
+    <resultMap id="ConferenceResultMap_5822d7e1-75f6-4d1c-a733-73d4029f0c31" type="com.conference.entity.ConferenceEntity">
+        <result column="conference_name" property="conferenceName"/>
+        <result column="YEAR" property="year"/>
+        <result column="LOCATION" property="location"/>
+    </resultMap>
+
+    <select id="listAllConferences_ec20e2d8-54c6-4fc4-aa12-b3d8b0fb27da" resultMap="ConferenceResultMap_5822d7e1-75f6-4d1c-a733-73d4029f0c31">
+        SELECT conference_name, YEAR, LOCATION FROM conference
+    </select>
+</mapper>

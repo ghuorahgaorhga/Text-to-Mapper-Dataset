@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.behaviormonitoring.mapper.DetentionMapper">
+    
+    <select id="selectDistinctDetentionTypeCodes_982cc2c7-22f4-4eb4-95d3-d01d4cc403cd" resultType="java.lang.String">
+        SELECT DISTINCT detention_type_code FROM Detention
+    </select>
+
+</mapper>

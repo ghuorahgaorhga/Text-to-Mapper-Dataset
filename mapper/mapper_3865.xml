@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackingorders.mapper.InvoicesMapper">
+
+  <select id="selectDistinctInvoiceDetails_411ebd3e-59cb-46a5-ade6-8f012ec947ca" parameterType="java.util.Map" resultType="java.lang.String">
+    SELECT DISTINCT invoice_details
+    FROM invoices
+    WHERE invoice_date &lt; #{startDate} OR invoice_date &gt; #{endDate}
+  </select>
+
+</mapper>

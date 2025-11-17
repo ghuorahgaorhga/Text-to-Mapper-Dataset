@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bbcchannels.mapper.ProgramMapper">
+
+  <select id="listProgramTitlesOrderedByStartYearDesc_2e5e28f2-d99c-493c-97b4-d4ad7ca02425" resultType="java.lang.String">
+    SELECT title FROM program ORDER BY start_year DESC
+  </select>
+
+</mapper>

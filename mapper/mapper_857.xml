@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.debate.mapper.DebatePeopleMapper">
+  <resultMap id="selectDebatePeopleInfoMap_6ee0c591-daaf-4008-bd36-149a8eca384d" type="com.debate.entity.DebatePeopleEntity">
+    <association javaType="com.debate.entity.DebateEntity" property="debateEntity">
+      <result column="Date" property="date"/>
+      <result column="Venue" property="venue"/>
+    </association>
+    <association javaType="com.debate.entity.PeopleEntity" property="negativePeopleEntity">
+      <result column="Name" property="name"/>
+    </association>
+  </resultMap>
+  <select id="selectDebatePeopleInfo_1060823d-b85d-4ff0-b706-34c7e0d38987" resultMap="selectDebatePeopleInfoMap_6ee0c591-daaf-4008-bd36-149a8eca384d">
+    SELECT T3.Name , T2.Date , T2.Venue 
+    FROM debate_people AS T1 
+    JOIN debate AS T2 ON T1.Debate_ID = T2.Debate_ID 
+    JOIN people AS T3 ON T1.Negative = T3.People_ID 
+    ORDER BY T3.Name ASC
+  </select>
+
+</mapper>

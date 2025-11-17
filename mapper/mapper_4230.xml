@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tvshow.mapper.CartoonMapper">
+    <select id="selectCartoonsByDirector_e2de41f5-4306-4331-8437-80fdc1a9386c" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT Title FROM Cartoon WHERE Directed_by = #{directedBy}
+    </select>
+</mapper>

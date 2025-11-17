@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer2.mapper.PlayerMapper">
+  <select id="findPlayersByNameContainsA_6727b9f5-f21b-440c-997f-3f08dc90e4bf" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT DISTINCT pName 
+    FROM Player 
+    WHERE pName LIKE #{namePattern}
+  </select>
+</mapper>

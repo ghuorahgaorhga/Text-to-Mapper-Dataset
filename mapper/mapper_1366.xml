@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.entrepreneur.mapper.EntrepreneurMapper">
+    <resultMap id="listEntrepreneursMap_ed86806e-32d0-49c3-9aad-8d1a3a15dcfb" type="com.entrepreneur.entity.EntrepreneurEntity">
+        <result column="Company" property="company"/>
+        <association javaType="com.entrepreneur.entity.PeopleEntity" property="peopleEntity">
+            <result column="Name" property="name"/>
+        </association>
+    </resultMap>
+    <select id="listEntrepreneurs_d86b2667-b55c-4ad7-8081-c55ed9c5340a" resultMap="listEntrepreneursMap_ed86806e-32d0-49c3-9aad-8d1a3a15dcfb">
+        SELECT T2.Name , T1.Company
+        FROM entrepreneur AS T1
+        JOIN people AS T2 ON T1.People_ID = T2.People_ID
+        ORDER BY T1.Money_Requested DESC
+    </select>
+</mapper>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.programshare.mapper.ChannelEntityMapper">
+    <resultMap id="ChannelEntityResultMap_0fab1e8e-e816-4031-8ba4-11d9c1cbb2b1" type="java.util.Map">
+        <result column="OWNER" property="owner"/>
+        <result column="sum(Rating_in_percent)" property="ratingSum"/>
+    </resultMap>
+
+    <select id="findTotalRatingRatioForEachOwner_0b73f762-8d4a-443f-b315-9aa897859c1b" resultMap="ChannelEntityResultMap_0fab1e8e-e816-4031-8ba4-11d9c1cbb2b1">
+        SELECT sum(Rating_in_percent), OWNER
+        FROM channel 
+        GROUP BY OWNER
+    </select>
+</mapper>

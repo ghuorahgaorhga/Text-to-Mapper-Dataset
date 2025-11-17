@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.coffeeshop.mapper.ShopMapper">
+    
+  
+    <select id="findShopsWithScoreBelowAverage_dc0786bb-881a-42f1-b0da-575ccaffd007" resultMap="findShopsWithScoreBelowAverageMap_bb7c244b-dd47-4f9b-a293-cc6f9bbf3e3c">
+    SELECT shop_id , address 
+    FROM shop 
+    WHERE score &lt; (SELECT avg(score) FROM shop)
+  </select>
+    
+
+    <resultMap id="findShopsWithScoreBelowAverageMap_bb7c244b-dd47-4f9b-a293-cc6f9bbf3e3c" type="com.coffeeshop.entity.ShopEntity">
+        <result column="shop_id" property="shopId"/>
+        <result column="address" property="address"/>
+    </resultMap>
+</mapper>

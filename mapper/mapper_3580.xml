@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocsandepenses.mapper.AccountsMapper">
+    
+	
+    <select id="selectAllAccounts_32c91694-468b-4190-b3a8-f2ffa47593cf" resultMap="selectAllAccountsMap_066d0f2a-99e2-4d8d-939b-f25f024d39f8">
+		SELECT
+			account_id,
+			account_details
+		FROM Accounts
+	</select>
+    
+
+    <resultMap id="selectAllAccountsMap_066d0f2a-99e2-4d8d-939b-f25f024d39f8" type="com.credocsandepenses.entity.AccountsEntity">
+        <result column="account_id" property="accountId"/>
+        <result column="account_details" property="accountDetails"/>
+    </resultMap>
+</mapper>

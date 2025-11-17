@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college1.mapper.ClassMapper">
+	
+
+	
+	<select id="countSectionsByCourse_0d185180-4294-49a5-a649-cc82e432aba7" resultMap="countSectionsByCourseMap_2fd875fd-d93e-4538-98c0-563a5a014184">
+		SELECT count(*), crs_code
+		FROM CLASS
+		GROUP BY crs_code
+	</select>
+	
+
+
+	<resultMap id="countSectionsByCourseMap_2fd875fd-d93e-4538-98c0-563a5a014184" type="java.util.Map">
+		<result column="count(*)" property="sectionCount"/>
+		<result column="crs_code" property="courseCode"/>
+	</resultMap>
+</mapper>

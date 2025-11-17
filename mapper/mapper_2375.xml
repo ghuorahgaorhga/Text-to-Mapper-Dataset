@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.filmrank.mapper.FilmMarketEstimationMapper">
+    <select id="getYearsByCountry_c07093b1-8905-42e5-95d9-66200b6faf35" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT T1.Year
+        FROM film_market_estimation AS T1
+        JOIN market AS T2 ON T1.Market_ID = T2.Market_ID
+        WHERE T2.Country = #{country}
+        ORDER BY T1.Year DESC
+    </select>
+</mapper>

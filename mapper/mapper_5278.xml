@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.realestaterentals.mapper.RefAgeCategoriesMapper">
+    <select id="getAgeCategoryDescription_bc50e2f8-01cb-425b-b8d3-010dc2ef7313" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT age_category_description
+        FROM Ref_Age_Categories
+        WHERE age_category_code = #{ageCategoryCode}
+    </select>
+</mapper>

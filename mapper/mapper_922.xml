@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wedding.mapper.ChurchMapper">
+    <select id="getOpenYearsWithAtLeastTwoChurches_4a5ba0b5-f379-4cc8-86d5-49e7727b28f7" resultType="java.lang.Integer">
+        SELECT open_date
+        FROM church
+        GROUP BY open_date
+        HAVING count(*) &gt;= 2
+    </select>
+</mapper>

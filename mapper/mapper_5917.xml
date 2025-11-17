@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackingorders.mapper.OrdersEntityMapper">
+    <resultMap id="OrderDetailMap_1957156d-4048-48e1-90d8-c0cd228fdc4a" type="com.trackingorders.entity.OrdersEntity">
+        <id column="o_order_id" property="orderId"/>
+        <result column="o_order_status" property="orderStatus"/>
+        <result column="o_date_order_placed" property="dateOrderPlaced"/>
+        <collection ofType="com.trackingorders.entity.OrderItemsEntity" property="orderItemsList">
+            <id column="oi_order_item_id" property="orderItemId"/>
+            <result column="oi_order_item_status" property="orderItemStatus"/>
+            <association javaType="com.trackingorders.entity.ProductsEntity" property="productsEntity">
+                <id column="p_product_id" property="productId"/>
+                <result column="p_product_name" property="productName"/>
+            </association>
+        </collection>
+        <collection ofType="com.trackingorders.entity.ShipmentsEntity" property="shipmentsList">
+            <id column="s_shipment_id" property="shipmentId"/>
+            <result column="s_shipment_tracking_number" property="shipmentTrackingNumber"/>
+            <result column="s_shipment_date" property="shipmentDate"/>
+        </collection>
+    </resultMap>
+
+    <select id="findCompleteOrderDetailsById_82c0cfc9-11c7-4cf5-be11-55e01f278887" parameterType="java.lang.Integer" resultMap="OrderDetailMap_1957156d-4048-48e1-90d8-c0cd228fdc4a">
+        SELECT
+            o.order_id as o_order_id,
+            o.order_status as o_order_status,
+            o.date_order_placed as o_date_order_placed,
+            oi.order_item_id as oi_order_item_id,
+            oi.order_item_status as oi_order_item_status,
+            p.product_id as p_product_id,
+            p.product_name as p_product_name,
+            s.shipment_id as s_shipment_id,
+            s.shipment_tracking_number as s_shipment_tracking_number,
+            s.shipment_date as s_shipment_date
+        FROM
+            Orders o
+        LEFT JOIN Order_Items oi ON o.order_id = oi.order_id
+        LEFT JOIN Products p ON oi.product_id = p.product_id
+        LEFT JOIN Shipments s ON o.order_id = s.order_id
+        WHERE
+            o.order_id = #{orderId}
+    </select>
+</mapper>

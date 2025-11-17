@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.student1.mapper.StudentMapper">
+    
+    
+    <select id="selectFirstGradeStudentsNotTaughtBy_0d244a36-1f65-4ff9-8d48-27826a933957" parameterType="java.util.Map" resultMap="selectFirstGradeStudentsNotTaughtByMap_d5bf2726-4606-4413-84ff-2b3d586e64e2">
+        SELECT DISTINCT T1.firstname ,  T1.lastname 
+        FROM list AS T1 
+        JOIN teachers AS T2 ON T1.classroom  =  T2.classroom 
+        WHERE T1.grade  =  #{grade} 
+        EXCEPT 
+        SELECT T1.firstname ,  T1.lastname 
+        FROM list AS T1 
+        JOIN teachers AS T2 ON T1.classroom  =  T2.classroom 
+        WHERE T2.firstname  =  #{teacherFirstname} 
+        AND T2.lastname  =  #{teacherLastname}
+    </select>
+    
+
+    <resultMap id="selectFirstGradeStudentsNotTaughtByMap_d5bf2726-4606-4413-84ff-2b3d586e64e2" type="com.student1.entity.ListEntity">
+        <result column="firstname" property="firstName"/>
+        <result column="lastname" property="lastName"/>
+    </resultMap>
+</mapper>

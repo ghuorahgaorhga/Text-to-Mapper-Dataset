@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.browserweb.mapper.WebClientAcceleratorMapper">
+    <resultMap id="AcceleratorDetailsResultMap_af0ab05a-6abe-4994-bbd3-aaf643269f8d" type="com.browserweb.entity.WebClientAcceleratorEntity">
+        <id column="id" property="id"/>
+        <result column="name" property="name"/>
+        <result column="Operating_system" property="operatingSystem"/>
+        <result column="Client" property="client"/>
+        <result column="Connection" property="connection"/>
+    </resultMap>
+
+    <select id="findAcceleratorsByBrowserNames_5db6dc77-83c1-432e-ad3c-8b2289dba067" parameterType="java.util.List" resultMap="AcceleratorDetailsResultMap_af0ab05a-6abe-4994-bbd3-aaf643269f8d">
+        SELECT DISTINCT
+            wca.id,
+            wca.name,
+            wca.Operating_system,
+            wca.Client,
+            wca.Connection
+        FROM
+            Web_client_accelerator wca
+        JOIN
+            accelerator_compatible_browser acb ON wca.id = acb.accelerator_id
+        JOIN
+            browser b ON acb.browser_id = b.id
+        WHERE
+            b.name IN
+        <foreach close=")" collection="list" item="browserName" open="(" separator=",">
+            #{browserName}
+        </foreach>
+    </select>
+</mapper>

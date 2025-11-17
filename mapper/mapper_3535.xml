@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.egovernment.mapper.AddressesMapper">
+
+    <select id="countCitiesByState_18fad9a3-f4d9-4dbb-a929-4837a495985b" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT count(*)
+        FROM addresses
+        WHERE state_province_county = #{stateProvinceCounty}
+    </select>
+
+</mapper>

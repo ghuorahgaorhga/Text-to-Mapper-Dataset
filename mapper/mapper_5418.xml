@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.warehouse1.mapper.WareHousesMapper">
+    
+    
+    <select id="findLowestValueBox_186d6a09-763c-44e4-b0f1-2ad41698386e" resultMap="findLowestValueBoxMap_0e7d92a1-d2ea-4c72-9bba-2d3ab8c0a87e">
+        SELECT code, contents
+        FROM boxes
+        ORDER BY value
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="findLowestValueBoxMap_0e7d92a1-d2ea-4c72-9bba-2d3ab8c0a87e" type="com.warehouse1.entity.BoxesEntity">
+        <result column="code" property="code"/>
+        <result column="contents" property="contents"/>
+    </resultMap>
+</mapper>

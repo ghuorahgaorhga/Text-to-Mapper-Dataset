@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gascompany.mapper.CompanyMapper">
+    <resultMap id="CompanyWithStationsResultMap_43c5b814-f9a6-4e7c-8980-a0784cc2fb37" type="com.gascompany.entity.CompanyEntity">
+        <id column="c_company_id" property="companyId"/>
+        <result column="c_rank" property="rank"/>
+        <result column="c_company" property="company"/>
+        <result column="c_headquarters" property="headquarters"/>
+        <result column="c_main_industry" property="mainIndustry"/>
+        <collection ofType="com.gascompany.entity.StationCompanyEntity" property="stationCompanyList">
+            <result column="sc_station_id" property="stationId"/>
+            <result column="sc_company_id" property="companyId"/>
+            <result column="sc_rank_of_the_year" property="rankOfTheYear"/>
+            <association javaType="com.gascompany.entity.GasStationEntity" property="gasStationEntity">
+                <id column="gs_station_id" property="stationId"/>
+                <result column="gs_open_year" property="openYear"/>
+                <result column="gs_location" property="location"/>
+                <result column="gs_manager_name" property="managerName"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findCompaniesWithStations_4118530c-94af-4df5-9e3a-adc7a0f2e988" parameterType="map" resultMap="CompanyWithStationsResultMap_43c5b814-f9a6-4e7c-8980-a0784cc2fb37">
+        SELECT
+            c.Company_ID as c_company_id, c.Rank as c_rank, c.Company as c_company, c.Headquarters as c_headquarters, c.Main_Industry as c_main_industry,
+            sc.Station_ID as sc_station_id, sc.Company_ID as sc_company_id, sc.Rank_of_the_Year as sc_rank_of_the_year,
+            gs.Station_ID as gs_station_id, gs.Open_Year as gs_open_year, gs.Location as gs_location, gs.Manager_Name as gs_manager_name
+        FROM
+            company c
+        LEFT JOIN station_company sc ON c.Company_ID = sc.Company_ID
+        LEFT JOIN gas_station gs ON sc.Station_ID = gs.Station_ID
+        <where>
+            <if test="headquarters != null and headquarters != ''">
+                c.Headquarters = #{headquarters}
+            </if>
+            <if test="minMarketValue != null">
+                AND c.Market_Value &gt; #{minMarketValue}
+            </if>
+        </where>
+        ORDER BY c.Company ASC, gs.Open_Year DESC
+    </select>
+</mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.railway.mapper.ManagerMapper">
+  <select id="selectDistinctCountries_12794ce9-5910-4e90-97f2-32f86482b939" resultType="java.lang.String">
+    SELECT DISTINCT Country FROM manager
+  </select>
+</mapper>

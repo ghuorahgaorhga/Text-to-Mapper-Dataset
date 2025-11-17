@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.world1.mapper.CountryMapper">
+  <select id="getTotalSurfaceAreaByRegion_c759c760-4393-4a64-90f4-60c7652e859d" parameterType="java.lang.String" resultType="java.lang.Float">
+    SELECT sum(SurfaceArea) FROM country WHERE Region = #{region}
+  </select>
+</mapper>

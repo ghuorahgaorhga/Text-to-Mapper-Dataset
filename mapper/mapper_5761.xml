@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.storeproduct.mapper.DistrictMapper">
+    <resultMap id="DistrictWithStoresAndProductsResultMap_fa601bea-b6f8-4333-8572-dbd177959996" type="com.storeproduct.entity.DistrictEntity">
+        <id column="district_id" property="districtId"/>
+        <result column="district_name" property="districtName"/>
+        <result column="headquartered_city" property="headquarteredCity"/>
+        <collection ofType="com.storeproduct.entity.StoreEntity" property="storeList">
+            <id column="store_id" property="storeId"/>
+            <result column="store_name" property="storeName"/>
+            <result column="store_type" property="type"/>
+            <result column="store_ranking" property="ranking"/>
+            <collection ofType="com.storeproduct.entity.ProductEntity" property="productList">
+                <id column="product_id" property="productId"/>
+                <result column="product_name" property="product"/>
+                <result column="product_dpi" property="dpi"/>
+                <result column="product_pages_per_minute_color" property="pagesPerMinuteColor"/>
+            </collection>
+        </collection>
+    </resultMap>
+
+    <select id="findDistrictWithNestedStoresAndProducts_9cf14a73-cb87-4a96-8608-81a96c6f9910" parameterType="java.lang.String" resultMap="DistrictWithStoresAndProductsResultMap_fa601bea-b6f8-4333-8572-dbd177959996">
+        SELECT
+            d.District_ID as district_id,
+            d.District_name as district_name,
+            d.Headquartered_City as headquartered_city,
+            s.Store_ID as store_id,
+            s.Store_Name as store_name,
+            s.Type as store_type,
+            s.Ranking as store_ranking,
+            p.product_id as product_id,
+            p.product as product_name,
+            p.dpi as product_dpi,
+            p.pages_per_minute_color as product_pages_per_minute_color
+        FROM district d
+        LEFT JOIN store_district sd ON d.District_ID = sd.District_ID
+        LEFT JOIN store s ON sd.Store_ID = s.Store_ID
+        LEFT JOIN store_product sp ON s.Store_ID = sp.Store_ID
+        LEFT JOIN product p ON sp.Product_ID = p.product_id
+        WHERE d.District_name = #{districtName}
+        ORDER BY s.Ranking ASC, p.product ASC
+    </select>
+</mapper>

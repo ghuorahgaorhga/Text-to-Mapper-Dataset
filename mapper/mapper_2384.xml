@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.filmrank.mapper.FilmMapper">
+    
+    
+    <select id="getTitlesAndDirectorsExcludedFromChina_3d4e97fc-6160-4604-9011-269c994c73fe" parameterType="java.lang.String" resultMap="getTitlesAndDirectorsExcludedFromChinaMap_13a346eb-243b-4bb5-a924-326c348ba462">
+        SELECT title, director 
+        FROM film 
+        WHERE film_id NOT IN (
+            SELECT film_id 
+            FROM film_market_estimation AS T1 
+            JOIN market AS T2 ON T1.market_id = T2.Market_ID
+            WHERE country = #{country1}
+        )
+    </select>
+    
+
+    <resultMap id="getTitlesAndDirectorsExcludedFromChinaMap_13a346eb-243b-4bb5-a924-326c348ba462" type="com.filmrank.entity.FilmEntity">
+        <result column="title" property="title"/>
+        <result column="director" property="director"/>
+    </resultMap>
+</mapper>

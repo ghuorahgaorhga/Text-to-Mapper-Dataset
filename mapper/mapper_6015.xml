@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.museumvisit.mapper.MuseumEntityMapper">
+    <resultMap id="MuseumWithVisitsResultMap_3734504c-8a26-4071-8ad6-d877cd0dacb5" type="com.museumvisit.entity.MuseumEntity">
+        <id column="m_museum_id" property="museumId"/>
+        <result column="m_name" property="name"/>
+        <result column="m_num_of_staff" property="numOfStaff"/>
+        <result column="m_open_year" property="openYear"/>
+        <collection ofType="com.museumvisit.entity.VisitEntity" property="visitList">
+            <id column="v_visitor_id" property="visitorId"/>
+            <id column="v_museum_id" property="museumId"/>
+            <result column="v_num_of_ticket" property="numOfTicket"/>
+            <result column="v_total_spent" property="totalSpent"/>
+            <association javaType="com.museumvisit.entity.VisitorEntity" property="visitorEntity">
+                <id column="vr_id" property="iD"/>
+                <result column="vr_name" property="name"/>
+                <result column="vr_level_of_membership" property="levelOfMembership"/>
+                <result column="vr_age" property="age"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findMuseumWithVisitsById_694ae55f-ba61-4c9f-ab64-b3746206ac21" parameterType="java.lang.Integer" resultMap="MuseumWithVisitsResultMap_3734504c-8a26-4071-8ad6-d877cd0dacb5">
+        SELECT
+            m.Museum_ID as m_museum_id,
+            m.Name as m_name,
+            m.Num_of_Staff as m_num_of_staff,
+            m.Open_Year as m_open_year,
+            v.Museum_ID as v_museum_id,
+            v.visitor_ID as v_visitor_id,
+            v.Num_of_Ticket as v_num_of_ticket,
+            v.Total_spent as v_total_spent,
+            vr.ID as vr_id,
+            vr.Name as vr_name,
+            vr.Level_of_membership as vr_level_of_membership,
+            vr.Age as vr_age
+        FROM
+            museum m
+        LEFT JOIN visit v ON m.Museum_ID = v.Museum_ID
+        LEFT JOIN visitor vr ON v.visitor_ID = vr.ID
+        WHERE
+            m.Museum_ID = #{museumId}
+    </select>
+</mapper>

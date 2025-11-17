@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chinook1.mapper.ArtistMapper">
+  <select id="countArtistsWithoutAlbum_a740fcc3-fb68-4068-a795-aa87581aaf0f" resultType="java.lang.Integer">
+    SELECT count(*) 
+    FROM ARTIST 
+    WHERE artistid NOT IN (SELECT artistid FROM ALBUM)
+  </select>
+</mapper>

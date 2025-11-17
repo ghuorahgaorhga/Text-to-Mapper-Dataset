@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wta1.mapper.MatchesMapper">
+	
+  
+	<select id="findMatchesCountByYear_bb5e443f-bea7-4805-a10e-283a38d1d3ae" resultMap="findMatchesCountByYearMap_49e90ba3-a3ee-42bf-ba3b-758f04187bad">
+    SELECT count(*), YEAR
+    FROM matches
+    GROUP BY YEAR
+  </select>
+	
+
+	<resultMap id="findMatchesCountByYearMap_49e90ba3-a3ee-42bf-ba3b-758f04187bad" type="java.util.Map">
+		<result column="count(*)" property="matchCount"/>
+		<result column="YEAR" property="year"/>
+	</resultMap>
+</mapper>

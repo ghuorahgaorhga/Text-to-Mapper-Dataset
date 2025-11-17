@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.schoolfinance.mapper.EndowmentMapper">
+    
+  
+    <select id="getLargestDonation_f816f6b8-48ea-487f-8e59-3f5a66bbe4f5" resultMap="getLargestDonationMap_ecfb113e-a23b-4888-b4e4-12118ff7d9d1">
+    SELECT amount , donator_name 
+    FROM endowment 
+    ORDER BY amount DESC 
+    LIMIT 1
+  </select>
+    
+
+    <resultMap id="getLargestDonationMap_ecfb113e-a23b-4888-b4e4-12118ff7d9d1" type="com.schoolfinance.entity.EndowmentEntity">
+        <result column="amount" property="amount"/>
+        <result column="donator_name" property="donatorName"/>
+    </resultMap>
+</mapper>

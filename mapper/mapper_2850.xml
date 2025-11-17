@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer2.mapper.TryoutMapper">
+    <select id="countSchoolsWithPlayersInPositions_57f08dfe-247d-4981-964b-bfb420c6534f" parameterType="java.util.Map" resultType="java.lang.Integer">
+        SELECT COUNT(*) 
+        FROM (
+            SELECT cName 
+            FROM tryout 
+            WHERE pPos = #{position1}
+            INTERSECT 
+            SELECT cName 
+            FROM tryout 
+            WHERE pPos = #{position2}
+        )
+    </select>
+</mapper>

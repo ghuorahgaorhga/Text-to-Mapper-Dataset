@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.student1.mapper.ListMapper">
+  <select id="selectDistinctLastnames_8e7f9b57-52e8-48f3-8838-782f2fe70033" parameterType="java.util.Map" resultType="java.lang.String">
+    SELECT DISTINCT T1.lastname
+    FROM list AS T1
+    JOIN teachers AS T2 ON T1.classroom = T2.classroom
+    WHERE T1.grade = #{grade} AND T2.firstname != #{excludedFirstName} AND T2.lastname != #{excludedLastName}
+  </select>
+</mapper>

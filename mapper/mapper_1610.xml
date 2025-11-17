@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.election.mapper.ElectionMapper">
+
+    <select id="getDelegatesFromSmallCounties_791effa9-8413-475a-9b10-eb6ee66c7cc5" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT T2.Delegate 
+        FROM county AS T1 
+        JOIN election AS T2 ON T1.County_id = T2.District 
+        WHERE T1.Population &lt; #{population}
+    </select>
+
+</mapper>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.railway.mapper.RailwayMapper">
+    <resultMap id="RailwayResult_930818f1-4f1c-46e6-a8a4-0a1955bc75d8" type="com.railway.entity.RailwayEntity">
+        <id column="Railway_ID" property="railwayId"/>
+        <result column="Railway" property="railway"/>
+        <result column="Builder" property="builder"/>
+        <result column="Location" property="location"/>
+    </resultMap>
+    
+    <select id="findRailwaysByFilterMode_fc973d32-b7e8-4dc0-957b-cc84ba2873ea" parameterType="map" resultMap="RailwayResult_930818f1-4f1c-46e6-a8a4-0a1955bc75d8">
+        SELECT Railway_ID, Railway, Builder, Location
+        FROM railway
+        <where>
+            <choose>
+                <when test="mode == 'byRailwayName'">
+                    Railway = #{railwayName}
+                </when>
+                <when test="mode == 'byBuilder'">
+                    Builder LIKE #{builderKeyword}
+                </when>
+                <otherwise>
+                    Location = 'York'
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

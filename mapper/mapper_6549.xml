@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customerscardtransactions.mapper.FinancialTransactionsMapper">
+    <resultMap id="TransactionWithCardResultMap_93272cfa-1da7-4ac7-a778-ba0aaba9f7fc" type="com.customerscardtransactions.entity.FinancialTransactionsEntity">
+        <id column="transaction_id" property="transactionId"/>
+        <result column="transaction_type" property="transactionType"/>
+        <result column="transaction_amount" property="transactionAmount"/>
+        <result column="transaction_date" property="transactionDate"/>
+        <association javaType="com.customerscardtransactions.entity.CustomersCardsEntity" property="customersCardsEntity">
+            <id column="card_id" property="cardId"/>
+            <result column="card_type_code" property="cardTypeCode"/>
+            <result column="card_number" property="cardNumber"/>
+            <result column="date_valid_to" property="dateValidTo"/>
+        </association>
+    </resultMap>
+
+    <select id="findTransactionsWithCardDetailsInBatch_9f7edd65-2075-4420-a4b3-2243d131a38d" parameterType="java.util.List" resultMap="TransactionWithCardResultMap_93272cfa-1da7-4ac7-a778-ba0aaba9f7fc">
+        SELECT
+            ft.transaction_id,
+            ft.transaction_type,
+            ft.transaction_amount,
+            ft.transaction_date,
+            cc.card_id,
+            cc.card_type_code,
+            cc.card_number,
+            cc.date_valid_to
+        FROM
+            Financial_Transactions ft
+        LEFT JOIN
+            Customers_Cards cc ON ft.card_id = cc.card_id
+        WHERE
+            ft.transaction_id IN
+            <foreach close=")" collection="list" item="id" open="(" separator=",">
+                #{id}
+            </foreach>
+    </select>
+</mapper>

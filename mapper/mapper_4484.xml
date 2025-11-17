@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer3.mapper.PlayerMapper">
+    <select id="listCountriesWithMoreThanOnePlayer_a5bf1204-e454-4f2f-9456-f30eec129d45" resultType="java.lang.String">
+        SELECT Country FROM player 
+        GROUP BY Country 
+        HAVING COUNT(*) &gt; 1
+    </select>
+</mapper>

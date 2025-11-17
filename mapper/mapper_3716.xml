@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.drivingschool.mapper.StaffMapper">
+    <select id="countStaffByFirstName_0f91fc66-10cb-41e6-ad00-fd94f1ce3066" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT count(*) FROM Staff WHERE first_name = #{firstName}
+    </select>
+</mapper>

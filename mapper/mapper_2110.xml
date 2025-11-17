@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music1.mapper.FilesMapper">
+    
+    
+    <select id="selectPopSongs_d2862045-318d-4468-831c-da15e693f83e" parameterType="java.lang.String" resultMap="selectPopSongsMap_f2137a3a-3dc6-48fc-b563-56958cc5aea9">
+        SELECT T1.duration, T1.file_size, T1.formats
+        FROM files AS T1
+        JOIN song AS T2 ON T1.f_id = T2.f_id
+        WHERE T2.genre_is = #{genreIs}
+        ORDER BY T2.song_name
+    </select>
+    
+
+    <resultMap id="selectPopSongsMap_f2137a3a-3dc6-48fc-b563-56958cc5aea9" type="com.music1.entity.FilesEntity">
+        <result column="duration" property="duration"/>
+        <result column="file_size" property="fileSize"/>
+        <result column="formats" property="formats"/>
+    </resultMap>
+</mapper>

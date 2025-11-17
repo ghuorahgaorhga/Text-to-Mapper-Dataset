@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoctrackingdb.mapper.AllDocumentsEntityMapper">
+    <resultMap id="DocumentResultMap_565c5161-da53-413d-a8ff-f041792cdb89" type="com.credoctrackingdb.entity.AllDocumentsEntity">
+        <id column="Document_ID" property="documentId"/>
+        <result column="Date_Stored" property="dateStored"/>
+        <result column="Document_Type_Code" property="documentTypeCode"/>
+        <result column="Document_Name" property="documentName"/>
+    </resultMap>
+
+    <select id="findDocumentsByTypes_f5e2afeb-2ffd-4e79-b706-c086c29822ab" parameterType="java.util.List" resultMap="DocumentResultMap_565c5161-da53-413d-a8ff-f041792cdb89">
+        SELECT
+            Document_ID, Date_Stored, Document_Type_Code, Document_Name
+        FROM
+            All_Documents
+        WHERE
+            Document_Type_Code IN
+        <foreach close=")" collection="list" item="typeCode" open="(" separator=",">
+            #{typeCode}
+        </foreach>
+    </select>
+</mapper>

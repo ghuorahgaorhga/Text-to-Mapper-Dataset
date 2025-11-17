@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.concertsinger.mapper.ConcertMapper">
+    
+    
+    <select id="findCommonStadiums_fac00667-2938-46d3-9f7b-215a8d83a24b" parameterType="java.util.Map" resultMap="findCommonStadiumsMap_61d2b4e1-628f-419f-935f-c7ac5c281cf4">
+        SELECT T2.name, T2.location
+        FROM concert AS T1
+        JOIN stadium AS T2 ON T1.stadium_id = T2.stadium_id
+        WHERE T1.Year = #{year1}
+        INTERSECT
+        SELECT T2.name, T2.location
+        FROM concert AS T1
+        JOIN stadium AS T2 ON T1.stadium_id = T2.stadium_id
+        WHERE T1.Year = #{year2}
+    </select>
+    
+
+    <resultMap id="findCommonStadiumsMap_61d2b4e1-628f-419f-935f-c7ac5c281cf4" type="com.concertsinger.entity.StadiumEntity">
+        <result column="name" property="name"/>
+        <result column="location" property="location"/>
+    </resultMap>
+</mapper>

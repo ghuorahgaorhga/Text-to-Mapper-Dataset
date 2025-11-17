@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.egovernment.mapper.PartiesMapper">
+    <resultMap id="CompletePartyViewResultMap_23e41dae-b40a-4fea-845b-06b225c98844" type="com.egovernment.entity.PartiesEntity">
+        <id column="p_id" property="partyId"/>
+        <result column="p_email" property="partyEmail"/>
+        <result column="p_phone" property="partyPhone"/>
+        <result column="p_payment_method" property="paymentMethodCode"/>
+        <collection ofType="com.egovernment.entity.PartyServicesEntity" property="partyServicesList">
+            <id column="ps_booking_id" property="bookingId"/>
+            <result column="ps_service_datetime" property="serviceDatetime"/>
+            <association javaType="com.egovernment.entity.ServicesEntity" property="servicesEntity">
+                <id column="s_id" property="serviceId"/>
+                <result column="s_name" property="serviceName"/>
+                <result column="s_type_code" property="serviceTypeCode"/>
+            </association>
+        </collection>
+        <collection ofType="com.egovernment.entity.PartyFormsEntity" property="partyFormsList">
+            <result column="pf_status_code" property="formStatusCode"/>
+            <result column="pf_date_completed" property="dateFullyCompleted"/>
+            <association javaType="com.egovernment.entity.FormsEntity" property="formsEntity">
+                <id column="f_id" property="formId"/>
+                <result column="f_name" property="formName"/>
+                <result column="f_number" property="formNumber"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="getCompletePartyViewById_289e06ae-86ac-4b47-b907-3de04333c94b" parameterType="java.lang.Integer" resultMap="CompletePartyViewResultMap_23e41dae-b40a-4fea-845b-06b225c98844">
+        SELECT
+            p.party_id as p_id,
+            p.party_email as p_email,
+            p.party_phone as p_phone,
+            p.payment_method_code as p_payment_method,
+            ps.booking_id as ps_booking_id,
+            ps.service_datetime as ps_service_datetime,
+            s.service_id as s_id,
+            s.service_name as s_name,
+            s.service_type_code as s_type_code,
+            pf.form_status_code as pf_status_code,
+            pf.date_fully_completed as pf_date_completed,
+            f.form_id as f_id,
+            f.form_name as f_name,
+            f.form_number as f_number
+        FROM Parties p
+        LEFT JOIN Party_Services ps ON p.party_id = ps.customer_id
+        LEFT JOIN Services s ON ps.service_id = s.service_id
+        LEFT JOIN Party_Forms pf ON p.party_id = pf.party_id
+        LEFT JOIN Forms f ON pf.form_id = f.form_id
+        WHERE p.party_id = #{partyId}
+    </select>
+</mapper>

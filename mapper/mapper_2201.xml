@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.elearning.mapper.StudentsMapper">
+    
+    
+    <select id="selectLatestLogonDatesByFamilyNames_5d4c287e-42ad-497e-84bb-140d132b8274" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT date_of_latest_logon 
+        FROM Students 
+        WHERE family_name = #{familyName1} OR family_name = #{familyName2}
+    </select>
+</mapper>

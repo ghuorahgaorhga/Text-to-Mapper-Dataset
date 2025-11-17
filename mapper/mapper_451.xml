@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chinook1.mapper.CustomerMapper">
+
+    <resultMap id="selectCustomersByStateMap_1e08882f-557e-4c63-954a-c09df19963ca" type="com.chinook1.entity.CustomerEntity">
+        <result column="CustomerId" property="customerId"/>
+        <result column="FirstName" property="firstName"/>
+        <result column="LastName" property="lastName"/>
+        <result column="Company" property="company"/>
+        <result column="Address" property="address"/>
+        <result column="City" property="city"/>
+        <result column="State" property="state"/>
+        <result column="Country" property="country"/>
+        <result column="PostalCode" property="postalCode"/>
+        <result column="Phone" property="phone"/>
+        <result column="Fax" property="fax"/>
+        <result column="Email" property="email"/>
+        <result column="SupportRepId" property="supportRepId"/>
+    </resultMap>
+  
+    <select id="selectCustomersByState_308d9532-ace7-41d1-b917-dc58d500ee76" parameterType="java.lang.String" resultMap="selectCustomersByStateMap_1e08882f-557e-4c63-954a-c09df19963ca">
+    SELECT * FROM CUSTOMER WHERE State = #{state}
+  </select>
+</mapper>

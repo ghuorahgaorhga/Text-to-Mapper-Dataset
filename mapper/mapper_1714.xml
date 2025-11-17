@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.icfp1.mapper.AuthorsMapper">
+    <select id="selectAllAuthorsOrderedByFirstName_b460b6e6-df66-437e-bfc4-2f050ca6d442" resultType="java.lang.String">
+        SELECT fname FROM authors ORDER BY fname
+    </select>
+</mapper>

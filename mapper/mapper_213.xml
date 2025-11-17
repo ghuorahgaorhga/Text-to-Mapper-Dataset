@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight1.dao.EmployeeMapper">
+    
+    
+    <select id="selectAllEmployeesOrderBySalary_c5dff8a7-354e-4b47-89b5-9c37a58ae366" resultMap="selectAllEmployeesOrderBySalaryMap_3b05c038-199e-43d1-ba61-b59181a5fd74">
+        SELECT name, salary 
+        FROM Employee 
+        ORDER BY salary
+    </select>
+    
+
+    <resultMap id="selectAllEmployeesOrderBySalaryMap_3b05c038-199e-43d1-ba61-b59181a5fd74" type="com.flight1.entity.EmployeeEntity">
+        <result column="name" property="name"/>
+        <result column="salary" property="salary"/>
+    </resultMap>
+</mapper>

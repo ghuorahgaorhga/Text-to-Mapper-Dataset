@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.student1.mapper.ListMapper">
+    <select id="selectDistinctGradeByClassroom_5498fed7-8907-4e7f-9919-c69bdb29c7ea" parameterType="java.lang.Integer" resultType="java.lang.Integer">
+        SELECT DISTINCT grade FROM list WHERE classroom = #{classroom}
+    </select>
+</mapper>

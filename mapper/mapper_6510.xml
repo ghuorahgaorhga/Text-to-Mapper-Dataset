@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.architecture.mapper.MillMapper">
+    <resultMap id="MillWithArchitectResultMap_3663ffb0-621c-43a4-b86d-9fdac3d7a7d0" type="com.architecture.entity.MillEntity">
+        <id column="mill_id" property="id"/>
+        <result column="mill_name" property="name"/>
+        <result column="location" property="location"/>
+        <result column="type" property="type"/>
+        <result column="built_year" property="builtYear"/>
+        <association javaType="com.architecture.entity.ArchitectEntity" property="architectEntity">
+            <id column="architect_id" property="id"/>
+            <result column="architect_name" property="name"/>
+            <result column="nationality" property="nationality"/>
+        </association>
+    </resultMap>
+
+    <select id="findMillsByDynamicCriteria_e4d97a27-4826-40cc-a62c-2ee2ce965159" parameterType="map" resultMap="MillWithArchitectResultMap_3663ffb0-621c-43a4-b86d-9fdac3d7a7d0">
+        SELECT 
+            m.id as mill_id,
+            m.name as mill_name,
+            m.location,
+            m.type,
+            m.built_year,
+            a.id as architect_id,
+            a.name as architect_name,
+            a.nationality
+        FROM mill m
+        JOIN architect a ON m.architect_id = a.id
+        <where>
+            <if test="location != null and location != ''">
+                m.location = #{location}
+            </if>
+            <if test="minBuiltyear != null">
+                AND m.built_year &gt;= #{minBuiltyear}
+            </if>
+            <if test="architectName != null and architectName != ''">
+                AND a.name LIKE '%' || #{architectName} || '%'
+            </if>
+        </where>
+    </select>
+</mapper>

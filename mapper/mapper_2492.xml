@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackinggrantsforresearch.mapper.ProjectsMapper">
+    
+    
+    <select id="getProjectDetailsByTopOrganisation_4fd7fb98-6f02-416d-af42-92606694a824" resultType="java.lang.String">
+        SELECT project_details
+        FROM Projects
+        WHERE organisation_id IN (
+            SELECT organisation_id
+            FROM Projects
+            GROUP BY organisation_id
+            ORDER BY count(*) DESC
+            LIMIT 1
+        )
+    </select>
+
+</mapper>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.entrepreneur.mapper.EntrepreneurMapper">
+    <select id="getEntrepreneursWithDifferentInvestor_e7240307-f40e-43a0-86e2-b0a58b1018cf" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT T2.Name
+        FROM entrepreneur AS T1
+        JOIN people AS T2
+        ON T1.People_ID  =  T2.People_ID
+        WHERE T1.Investor != #{investor}
+    </select>
+</mapper>

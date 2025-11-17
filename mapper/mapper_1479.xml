@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.movie1.mapper.MovieMapper">
+	
+
+  
+	<select id="findMoviesWithLowestRatingPerDirector_9abe883c-4db6-4498-bff3-5da7edd61fc0" parameterType="java.util.Map" resultMap="findMoviesWithLowestRatingPerDirectorMap_3b986cb7-9fcc-4e42-8883-eb11bc3664bf">
+    SELECT T2.title, T1.stars, T2.director, MIN(T1.stars) 
+    FROM Rating AS T1 
+    JOIN Movie AS T2 ON T1.mID = T2.mID 
+    GROUP BY T2.director
+  </select>
+	
+
+
+	<resultMap id="findMoviesWithLowestRatingPerDirectorMap_3b986cb7-9fcc-4e42-8883-eb11bc3664bf" type="java.util.Map">
+		<result column="title" property="title"/>
+		<result column="stars" property="stars"/>
+		<result column="director" property="director"/>
+		<result column="MIN(T1.stars)" property="minRating"/>
+	</resultMap>
+</mapper>

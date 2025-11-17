@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shopmembership.mapper.PurchaseMapper">
+
+    <select id="getSumTotalPounds_160c3919-2ffb-4c36-b36c-1c1d9fc05fa9" parameterType="java.util.Map" resultType="java.lang.Double">
+        SELECT sum(total_pounds)
+        FROM purchase AS T1
+        JOIN branch AS T2
+        ON T1.branch_id  =  T2.branch_id
+        WHERE T2.city  =  #{city}  
+        AND T1.year  =  #{year}
+    </select>
+
+</mapper>

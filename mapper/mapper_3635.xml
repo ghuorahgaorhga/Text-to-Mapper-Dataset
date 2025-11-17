@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.scientist1.mapper.ProjectMapper">
+	
+    
+	<select id="countScientistsByProject_21bb7506-e02e-44ab-84ee-ba8717e49c21" parameterType="java.lang.Integer" resultMap="countScientistsByProjectMap_c507e502-e468-4125-ae66-f27ae331b8c7">
+        SELECT count(*), T1.name
+        FROM projects AS T1 
+        JOIN assignedto AS T2 
+        ON T1.code = T2.project 
+        WHERE T1.hours &gt; #{hours} 
+        GROUP BY T1.name
+    </select>
+	
+
+	<resultMap id="countScientistsByProjectMap_c507e502-e468-4125-ae66-f27ae331b8c7" type="java.util.Map">
+		<result column="count(*)" property="scientistCount"/>
+		<result column="name" property="name"/>
+	</resultMap>
+</mapper>

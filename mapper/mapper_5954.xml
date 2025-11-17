@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music4.mapper.VolumeMapper">
+    <resultMap id="VolumeDetailResultMap_dd2dbc44-5357-45d9-95e1-5c3defef4a84" type="com.music4.entity.VolumeEntity">
+        <id column="volume_id" property="volumeId"/>
+        <result column="volume_issue" property="volumeIssue"/>
+        <result column="song" property="song"/>
+        <association javaType="com.music4.entity.ArtistEntity" property="artistEntity">
+            <id column="artist_id" property="artistId"/>
+            <result column="artist_name" property="artist"/>
+        </association>
+        <association javaType="com.music4.entity.MusicFestivalEntity" property="musicFestivalEntity">
+            <id column="festival_id" property="iD"/>
+            <result column="music_festival" property="musicFestival"/>
+            <result column="result" property="result"/>
+        </association>
+    </resultMap>
+
+    <select id="findVolumeDetailsById_3bdf5970-f013-4d72-bbaf-4469dead4aa9" parameterType="java.lang.Integer" resultMap="VolumeDetailResultMap_dd2dbc44-5357-45d9-95e1-5c3defef4a84">
+        SELECT
+            v.Volume_ID as volume_id, v.Volume_Issue as volume_issue, v.Song as song,
+            a.Artist_ID as artist_id, a.Artist as artist_name,
+            mf.ID as festival_id, mf.Music_Festival as music_festival, mf.Result as result
+        FROM
+            volume AS v
+        LEFT JOIN artist AS a ON v.Artist_ID = a.Artist_ID
+        LEFT JOIN music_festival AS mf ON v.Volume_ID = mf.Volume
+        WHERE v.Volume_ID = #{volumeId}
+    </select>
+</mapper>

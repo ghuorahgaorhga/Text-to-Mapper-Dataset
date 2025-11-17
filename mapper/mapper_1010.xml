@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gymnast.mapper.GymnastMapper">
+    <select id="selectGymnastNamesNotInSantoDomingo_8141a0b4-6541-45e0-bbb8-45dfd4358b99" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT T2.Name 
+        FROM gymnast AS T1 
+        JOIN people AS T2 
+        ON T1.Gymnast_ID = T2.People_ID 
+        WHERE T2.Hometown != #{hometown}
+    </select>
+</mapper>

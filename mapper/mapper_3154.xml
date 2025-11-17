@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swimming.mapper.SwimmerMapper">
+    <resultMap id="SwimmerResultMap_bfef39cd-92c4-4b0f-9422-295773339697" type="com.swimming.entity.SwimmerEntity">
+        <id column="ID" property="iD"/>
+        <result column="name" property="name"/>
+        <result column="Nationality" property="nationality"/>
+        <result column="meter_100" property="meter100"/>
+        <result column="meter_200" property="meter200"/>
+        <result column="meter_300" property="meter300"/>
+        <result column="meter_400" property="meter400"/>
+        <result column="meter_500" property="meter500"/>
+        <result column="meter_600" property="meter600"/>
+        <result column="meter_700" property="meter700"/>
+        <result column="Time" property="time"/>
+    </resultMap>
+    
+    <select id="findAllSwimmers_bdd9e62d-95ef-44b6-87a7-69cd38aaa1a9" resultMap="SwimmerResultMap_bfef39cd-92c4-4b0f-9422-295773339697">
+        SELECT * FROM swimmer
+    </select>
+</mapper>

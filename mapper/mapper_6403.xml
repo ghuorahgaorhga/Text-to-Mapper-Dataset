@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sakila1.mapper.FilmEntityMapper">
+    <resultMap id="FilmWithActorsAndCategoryResultMap_86cc4d4c-610e-4a06-9252-03353cc69dcb" type="com.sakila1.entity.FilmEntity">
+        <id column="film_id" property="filmId"/>
+        <result column="film_title" property="title"/>
+        <result column="film_description" property="description"/>
+        <result column="release_year" property="releaseYear"/>
+        <association javaType="com.sakila1.entity.FilmCategoryEntity" property="filmCategoryEntity">
+            <association javaType="com.sakila1.entity.CategoryEntity" property="categoryEntity">
+                <id column="category_id" property="categoryId"/>
+                <result column="category_name" property="name"/>
+            </association>
+        </association>
+        <collection ofType="com.sakila1.entity.FilmActorEntity" property="filmActorList">
+            <association javaType="com.sakila1.entity.ActorEntity" property="actorEntity">
+                <id column="actor_id" property="actorId"/>
+                <result column="actor_first_name" property="firstName"/>
+                <result column="actor_last_name" property="lastName"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findFilmsByCategoryAndRating_bdbc1ff8-2dda-467e-b302-23b8f6901eb4" parameterType="map" resultMap="FilmWithActorsAndCategoryResultMap_86cc4d4c-610e-4a06-9252-03353cc69dcb">
+        SELECT
+            f.film_id, f.title as film_title, f.description as film_description, f.release_year,
+            c.category_id, c.name as category_name,
+            a.actor_id, a.first_name as actor_first_name, a.last_name as actor_last_name
+        FROM film f
+        JOIN film_category fc ON f.film_id = fc.film_id
+        JOIN category c ON fc.category_id = c.category_id
+        JOIN film_actor fa ON f.film_id = fa.film_id
+        JOIN actor a ON fa.actor_id = a.actor_id
+        <where>
+            c.name = #{categoryName}
+            <if test="rating != null and rating != ''">
+                AND f.rating = #{rating}
+            </if>
+        </where>
+        ORDER BY f.title, a.last_name
+    </select>
+</mapper>

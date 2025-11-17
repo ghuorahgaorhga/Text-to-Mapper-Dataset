@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tvshow.mapper.TvChannelMapper">
+    <select id="selectCountriesWithoutToddCaseyCartoons_dee8a061-677d-41f1-9b66-f6b29c0147fc" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT country
+        FROM TV_Channel
+        EXCEPT
+        SELECT T1.country
+        FROM TV_Channel AS T1
+        JOIN cartoon AS T2 ON T1.id = T2.channel
+        WHERE T2.written_by = #{writerName}
+    </select>
+</mapper>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.store1.mapper.EmployeesMapper">
+	
+
+    
+	<select id="getEmployeeWithMostReports_6bed2c79-56b6-4e55-a6ef-ffe05509bffd" resultMap="getEmployeeWithMostReportsMap_53fa92b3-c043-4e79-bec5-7d9df183db34">
+        SELECT T2.first_name, 
+               T2.last_name, 
+               COUNT(T1.reports_to) 
+          FROM employees AS T1 
+          JOIN employees AS T2 
+            ON T1.reports_to = T2.id 
+         GROUP BY T1.reports_to 
+         ORDER BY COUNT(T1.reports_to) DESC 
+         LIMIT 1;
+    </select>
+	
+
+
+	<resultMap id="getEmployeeWithMostReportsMap_53fa92b3-c043-4e79-bec5-7d9df183db34" type="java.util.Map">
+		<result column="first_name" property="firstName"/>
+		<result column="last_name" property="lastName"/>
+		<result column="COUNT(T1.reports_to)" property="reportCount"/>
+	</resultMap>
+</mapper>

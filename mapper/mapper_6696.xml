@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.districtspokesman.mapper.DistrictMapper">
+    <resultMap id="DistrictWithSpokesmenResultMap_7934c757-3702-4a1b-aaa7-21c0877defc7" type="com.districtspokesman.entity.DistrictEntity">
+        <id column="d_district_id" property="districtId"/>
+        <result column="d_name" property="name"/>
+        <result column="d_population" property="population"/>
+        <collection ofType="com.districtspokesman.entity.SpokesmanDistrictEntity" property="spokesmanDistrictList">
+            <result column="sd_start_year" property="startYear"/>
+            <association javaType="com.districtspokesman.entity.SpokesmanEntity" property="spokesmanEntity">
+                <id column="s_spokesman_id" property="spokesmanId"/>
+                <result column="s_name" property="name"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findDistrictsByPopulationAndName_6412349a-cb97-445b-9921-d698d97b768b" parameterType="map" resultMap="DistrictWithSpokesmenResultMap_7934c757-3702-4a1b-aaa7-21c0877defc7">
+        SELECT
+            d.District_ID as d_district_id,
+            d.Name as d_name,
+            d.Population as d_population,
+            sd.Start_year as sd_start_year,
+            s.Spokesman_ID as s_spokesman_id,
+            s.Name as s_name
+        FROM
+            district d
+        LEFT JOIN spokesman_district sd ON d.District_ID = sd.District_ID
+        LEFT JOIN spokesman s ON sd.Spokesman_ID = s.Spokesman_ID
+        <where>
+            <if test="minPopulation != null">
+                d.Population &gt; #{minPopulation}
+            </if>
+            <if test="name != null and name != ''">
+                AND d.Name = #{name}
+            </if>
+        </where>
+        ORDER BY d.Name
+    </select>
+</mapper>

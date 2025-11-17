@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.boat1.mapper.ReservesMapper">
+    <select id="getUniqueBoatIds_1ec9d82f-4095-4625-9325-cc028371b81f" resultType="java.lang.Integer">
+        SELECT DISTINCT bid FROM Reserves
+    </select>
+</mapper>

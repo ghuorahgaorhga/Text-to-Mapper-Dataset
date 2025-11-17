@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wta1.mapper.PlayersMapper">
+    
+    
+    <select id="selectPlayersByCountry_3d6224f7-301b-4089-b76b-108f772598ee" parameterType="java.lang.String" resultMap="selectPlayersByCountryMap_b07f4a19-a4a3-430f-826d-6c14f038ebae">
+        SELECT first_name, birth_date FROM players WHERE country_code = #{countryCode}
+    </select>
+    
+
+    <resultMap id="selectPlayersByCountryMap_b07f4a19-a4a3-430f-826d-6c14f038ebae" type="com.wta1.entity.PlayersEntity">
+        <result column="first_name" property="firstName"/>
+        <result column="birth_date" property="birthDate"/>
+    </resultMap>
+</mapper>

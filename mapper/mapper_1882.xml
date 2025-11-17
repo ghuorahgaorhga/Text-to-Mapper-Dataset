@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college1.mapper.CollegeMapper">
+  <select id="countProfessorsInDepartment_8003067c-dfa7-4391-9f6e-d762d3f6cf47" parameterType="java.lang.String" resultType="java.lang.Integer">
+    SELECT count(*) 
+    FROM professor AS T1 
+    JOIN department AS T2 ON T1.dept_code  =  T2.dept_code 
+    WHERE DEPT_NAME = #{DEPT_NAME}
+  </select>
+</mapper>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.storeproduct.mapper.DistrictMapper">
+  <select id="findTotalPopulationAboveAverageCityArea_e01d8077-8e74-4d1b-8de1-2900dcd49669" resultType="java.lang.Double">
+    SELECT sum(city_population) FROM district 
+    WHERE city_area &gt; (SELECT avg(city_area) FROM district)
+  </select>
+</mapper>

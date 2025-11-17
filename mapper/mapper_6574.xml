@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.manufactory1.mapper.ProductsMapper">
+    <resultMap id="productWithManufacturerResultMap_85796df6-ac1b-41bc-9e55-537362103a82" type="com.manufactory1.entity.ProductsEntity">
+        <id column="p_code" property="code"/>
+        <result column="p_name" property="name"/>
+        <result column="p_price" property="price"/>
+        <association javaType="com.manufactory1.entity.ManufacturersEntity" property="manufacturersEntity">
+            <id column="m_code" property="code"/>
+            <result column="m_name" property="name"/>
+        </association>
+    </resultMap>
+
+    <select id="findProductsByComplexCriteria_50d8d40b-c580-43bf-bf11-6c77388dddbf" parameterType="map" resultMap="productWithManufacturerResultMap_85796df6-ac1b-41bc-9e55-537362103a82">
+        SELECT
+            p.Code as p_code, p.Name as p_name, p.Price as p_price,
+            m.Code as m_code, m.Name as m_name
+        FROM
+            Products p JOIN Manufacturers m ON p.Manufacturer = m.Code
+        <where>
+            <choose>
+                <when test="manufacturerName != null and manufacturerName != ''">
+                    m.Name = #{manufacturerName}
+                </when>
+                <when test="minPrice != null and maxPrice != null">
+                    p.Price BETWEEN #{minPrice} AND #{maxPrice}
+                </when>
+            </choose>
+            <if test="nameKeyword != null and nameKeyword != ''">
+                AND p.Name LIKE '%' || #{nameKeyword} || '%'
+            </if>
+        </where>
+    </select>
+</mapper>

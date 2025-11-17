@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gymnast.mapper.GymnastEntityMapper">
+    <resultMap id="GymnastWithPeopleResultMap_ef4eb253-38d6-420b-bd89-2b37d1961c59" type="com.gymnast.entity.GymnastEntity">
+        <id column="g_gymnast_id" property="gymnastId"/>
+        <result column="g_total_points" property="totalPoints"/>
+        <association javaType="com.gymnast.entity.PeopleEntity" property="peopleEntity">
+            <id column="p_people_id" property="peopleId"/>
+            <result column="p_name" property="name"/>
+            <result column="p_hometown" property="hometown"/>
+        </association>
+    </resultMap>
+
+    <select id="findTopPerformersByEvent_6b0ae5a1-c166-47c9-8d5e-8f37fb569724" parameterType="map" resultMap="GymnastWithPeopleResultMap_ef4eb253-38d6-420b-bd89-2b37d1961c59">
+        SELECT
+            g.Gymnast_ID as g_gymnast_id,
+            g.Total_Points as g_total_points,
+            p.People_ID as p_people_id,
+            p.Name as p_name,
+            p.Hometown as p_hometown
+        FROM
+            gymnast g
+        JOIN
+            people p ON g.Gymnast_ID = p.People_ID
+        WHERE
+            <choose>
+                <when test="event == 'floor'">
+                    g.Floor_Exercise_Points &gt; #{minScore}
+                </when>
+                <when test="event == 'rings'">
+                    g.Rings_Points &gt; #{minScore}
+                </when>
+                <otherwise>
+                    g.Total_Points &gt; #{minScore}
+                </otherwise>
+            </choose>
+    </select>
+</mapper>

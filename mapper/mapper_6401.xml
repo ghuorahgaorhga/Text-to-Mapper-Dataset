@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.departmentmanagement.mapper.DepartmentMapper">
+    <resultMap id="DepartmentWithHeadsResultMap_a2f10be5-5fa1-4bd7-896f-9401576d869a" type="com.departmentmanagement.entity.DepartmentEntity">
+        <id column="dept_id" property="departmentId"/>
+        <result column="dept_name" property="name"/>
+        <collection ofType="com.departmentmanagement.entity.ManagementEntity" property="managementList">
+            <association javaType="com.departmentmanagement.entity.HeadEntity" property="headEntity">
+                <id column="head_id" property="headId"/>
+                <result column="head_name" property="name"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findDepartmentsByNamesInBatch_c51fec99-4f5d-4a65-a498-942e2cc2699e" parameterType="java.util.List" resultMap="DepartmentWithHeadsResultMap_a2f10be5-5fa1-4bd7-896f-9401576d869a">
+        SELECT
+            d.Department_ID as dept_id, d.Name as dept_name,
+            h.head_ID as head_id, h.name as head_name
+        FROM
+            department d
+        LEFT JOIN management m ON d.Department_ID = m.department_ID
+        LEFT JOIN head h ON m.head_ID = h.head_ID
+        WHERE d.Name IN
+        <foreach close=")" collection="list" item="name" open="(" separator=",">
+            #{name}
+        </foreach>
+    </select>
+</mapper>

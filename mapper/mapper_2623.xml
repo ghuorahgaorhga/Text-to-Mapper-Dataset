@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.entertainmentawards.mapper.FestivalDetailMapper">
+    
+    
+    <select id="selectFestivalsWithAtLeastTwoNominations_35b10337-2224-4837-bf12-916afcf3bfdf" resultMap="selectFestivalsWithAtLeastTwoNominationsMap_e252de18-e3af-4191-8a43-d0a2aecdb049">
+        SELECT T1.Festival_ID ,  T3.Festival_Name 
+        FROM nomination AS T1 
+        JOIN artwork AS T2 ON T1.Artwork_ID  =  T2.Artwork_ID 
+        JOIN festival_detail AS T3 ON T1.Festival_ID  =  T3.Festival_ID 
+        GROUP BY T1.Festival_ID 
+        HAVING COUNT(*)  &gt;=  2
+    </select>
+    
+
+    <resultMap id="selectFestivalsWithAtLeastTwoNominationsMap_e252de18-e3af-4191-8a43-d0a2aecdb049" type="com.entertainmentawards.entity.FestivalDetailEntity">
+        <result column="Festival_ID" property="festivalId"/>
+        <result column="Festival_Name" property="festivalName"/>
+    </resultMap>
+</mapper>

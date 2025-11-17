@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ship1.mapper.ShipMapper">
+    
+
+    
+    <select id="findNameAndFlagOfShipsNotSteeredByMidshipman_9b50ea72-9d5e-4351-8646-4a7dc3318371" parameterType="java.lang.String" resultMap="findNameAndFlagOfShipsNotSteeredByMidshipmanMap_f7f3a78f-a445-44b2-ae97-27a36df35d89">
+        SELECT name, flag 
+        FROM ship 
+        WHERE ship_id NOT IN (
+            SELECT ship_id 
+            FROM captain 
+            WHERE rank = #{rank}
+        )
+    </select>
+    
+
+
+    <resultMap id="findNameAndFlagOfShipsNotSteeredByMidshipmanMap_f7f3a78f-a445-44b2-ae97-27a36df35d89" type="com.ship1.entity.ShipEntity">
+        <result column="name" property="name"/>
+        <result column="flag" property="flag"/>
+    </resultMap>
+</mapper>

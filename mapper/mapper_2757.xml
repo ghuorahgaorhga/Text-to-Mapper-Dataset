@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.localgovtandlot.mapper.CustomerEventsMapper">
+    
+    
+    <select id="selectEventsWithNotesBetween_3d50da26-71bb-4daf-bab5-7d11677bd9a0" parameterType="java.util.Map" resultMap="selectEventsWithNotesBetweenMap_0584fa77-89a2-435c-bd35-fc3369f03e81">
+        SELECT T1.Customer_Event_ID, T1.property_id
+        FROM Customer_Events AS T1
+        JOIN Customer_Event_Notes AS T2 ON T1.Customer_Event_ID = T2.Customer_Event_ID
+        GROUP BY T1.customer_event_id
+        HAVING count(*) BETWEEN #{minNotes} AND #{maxNotes}
+    </select>
+    
+
+    <resultMap id="selectEventsWithNotesBetweenMap_0584fa77-89a2-435c-bd35-fc3369f03e81" type="com.localgovtandlot.entity.CustomerEventsEntity">
+        <result column="customer_event_id" property="customerEventId"/>
+        <result column="property_id" property="propertyId"/>
+    </resultMap>
+</mapper>

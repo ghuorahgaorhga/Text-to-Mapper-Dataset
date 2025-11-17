@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customercomplaints.mapper.CustomersMapper">
+    
+  
+    <select id="getCustomerAddressByEmail_2484ef03-8c2a-495c-9933-9e1b4ead3dae" parameterType="java.lang.String" resultMap="getCustomerAddressByEmailMap_2fb21bc8-c44b-4a09-97e6-8d74a277342c">
+    SELECT address_line_1, address_line_2
+    FROM customers
+    WHERE email_address = #{email}
+  </select>
+    
+
+    <resultMap id="getCustomerAddressByEmailMap_2fb21bc8-c44b-4a09-97e6-8d74a277342c" type="com.customercomplaints.entity.CustomersEntity">
+        <result column="address_line_1" property="addressLine1"/>
+        <result column="address_line_2" property="addressLine2"/>
+    </resultMap>
+</mapper>

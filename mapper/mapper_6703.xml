@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.governmentshift.mapper.CustomersEntityMapper">
+    <resultMap id="CustomerWithServicesAndAnalyticsMap_68d60bd1-8968-4338-8cd8-d840d44675ea" type="com.governmentshift.entity.CustomersEntity">
+        <id column="customer_id" property="customerId"/>
+        <result column="customer_details" property="customerDetails"/>
+        <collection ofType="com.governmentshift.entity.CustomersAndServicesEntity" property="customersAndServicesList">
+            <id column="cas_id" property="customersAndServicesId"/>
+            <result column="cas_details" property="customersAndServicesDetails"/>
+            <association javaType="com.governmentshift.entity.ServicesEntity" property="servicesEntity">
+                <id column="service_id" property="serviceId"/>
+                <result column="service_details" property="serviceDetails"/>
+            </association>
+            <collection ofType="com.governmentshift.entity.AnalyticalLayerEntity" property="analyticalLayerList">
+                <id column="al_id" property="analyticalId"/>
+                <result column="al_pattern" property="patternRecognition"/>
+                <result column="al_type_code" property="analyticalLayerTypeCode"/>
+            </collection>
+        </collection>
+    </resultMap>
+
+    <select id="findCustomerWithServicesAndAnalytics_58a32fef-d3e9-4f5d-aabd-a8b941feda19" parameterType="java.lang.String" resultMap="CustomerWithServicesAndAnalyticsMap_68d60bd1-8968-4338-8cd8-d840d44675ea">
+        SELECT
+            c.Customer_ID AS customer_id,
+            c.Customer_Details AS customer_details,
+            cs.Customers_and_Services_ID AS cas_id,
+            cs.Customers_and_Services_Details AS cas_details,
+            s.Service_ID AS service_id,
+            s.Service_Details AS service_details,
+            al.Analytical_ID AS al_id,
+            al.Pattern_Recognition AS al_pattern,
+            al.Analytical_Layer_Type_Code AS al_type_code
+        FROM
+            Customers c
+        LEFT JOIN
+            Customers_and_Services cs ON c.Customer_ID = cs.Customer_ID
+        LEFT JOIN
+            Services s ON cs.Service_ID = s.Service_ID
+        LEFT JOIN
+            Analytical_Layer al ON cs.Customers_and_Services_ID = al.Customers_and_Services_ID
+        WHERE
+            c.Customer_Details = #{customerDetails}
+    </select>
+</mapper>

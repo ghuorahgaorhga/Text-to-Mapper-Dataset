@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.movie1.mapper.MovieMapper">
+    <resultMap id="MovieWithRatingsResultMap_f67c16f0-d1c5-4cd8-ae4c-8ece58a4f099" type="com.movie1.entity.MovieEntity">
+        <id column="m_id" property="mID"/>
+        <result column="m_title" property="title"/>
+        <result column="m_year" property="year"/>
+        <result column="m_director" property="director"/>
+        <collection ofType="com.movie1.entity.RatingEntity" property="ratingList">
+            <result column="r_id" property="rID"/>
+            <result column="r_stars" property="stars"/>
+            <result column="r_ratingDate" property="ratingDate"/>
+        </collection>
+    </resultMap>
+
+    <select id="findMovieWithRatingsById_a4cb70ba-c463-4381-8160-3a3006bfe7ed" parameterType="java.lang.Integer" resultMap="MovieWithRatingsResultMap_f67c16f0-d1c5-4cd8-ae4c-8ece58a4f099">
+        SELECT
+            m.mID as m_id,
+            m.title as m_title,
+            m.year as m_year,
+            m.director as m_director,
+            r.rID as r_id,
+            r.stars as r_stars,
+            r.ratingDate as r_ratingDate
+        FROM
+            Movie m
+        LEFT JOIN
+            Rating r ON m.mID = r.mID
+        WHERE
+            m.mID = #{mID}
+    </select>
+</mapper>

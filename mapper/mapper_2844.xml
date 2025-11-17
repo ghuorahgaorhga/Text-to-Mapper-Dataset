@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer2.mapper.TryoutMapper">
+  <select id="selectCollegesWithGoalieAndSuccess_08eb1184-3e54-420b-a24d-4c71a0ea9c10" parameterType="java.util.Map" resultType="java.lang.String">
+    SELECT cName
+    FROM tryout
+    WHERE decision = #{decision}
+      AND pPos = #{pPos}
+  </select>
+</mapper>

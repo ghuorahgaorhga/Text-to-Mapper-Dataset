@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bikeracing.mapper.CyclistMapper">
+    
+    
+    <select id="selectCyclistsNotFromNation_2bf7af7b-3d6f-4897-b03e-4d199756ec2d" parameterType="java.lang.String" resultMap="selectCyclistsNotFromNationMap_f42f6aba-153a-4876-b3df-d512a415eef1">
+        SELECT name, result FROM cyclist WHERE nation != #{nation}
+    </select>
+    
+
+    <resultMap id="selectCyclistsNotFromNationMap_f42f6aba-153a-4876-b3df-d512a415eef1" type="com.bikeracing.entity.CyclistEntity">
+        <result column="name" property="name"/>
+        <result column="result" property="result"/>
+    </resultMap>
+</mapper>

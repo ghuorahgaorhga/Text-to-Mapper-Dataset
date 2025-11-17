@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hospital1.mapper.DepartmentMapper">
+    
+    
+    <select id="selectHeadNameAndPositionWithLeastEmployees_1f224d60-6a7b-4fff-b975-b3eefc4a35ed" resultMap="selectHeadNameAndPositionWithLeastEmployeesMap_97a8192d-4033-4d40-b537-6a07f50fe84b">
+        SELECT T2.name, T2.position 
+        FROM department AS T1 
+        JOIN physician AS T2 ON T1.head = T2.EmployeeID 
+        GROUP BY T1.departmentID 
+        ORDER BY COUNT(T1.departmentID) 
+        LIMIT 1;
+    </select>
+    
+
+    <resultMap id="selectHeadNameAndPositionWithLeastEmployeesMap_97a8192d-4033-4d40-b537-6a07f50fe84b" type="com.hospital1.entity.PhysicianEntity">
+        <result column="name" property="name"/>
+        <result column="position" property="position"/>
+    </resultMap>
+</mapper>

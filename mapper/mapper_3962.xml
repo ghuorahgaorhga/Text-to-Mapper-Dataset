@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.car1.mapper.CarsDataMapper">
+    <resultMap id="findCarsByEarliestYearMap_f74f32d1-26e9-40ba-90c3-e6e8ca677fc8" type="com.car1.entity.CarsDataEntity">
+        <result column="Year" property="year"/>
+        <association javaType="com.car1.entity.CarNamesEntity" property="carNamesEntity">
+            <result column="Make" property="make"/>
+        </association>
+    </resultMap>
+    <select id="findCarsByEarliestYear_303a20c2-6c13-477e-94a6-03bc12f62498" resultMap="findCarsByEarliestYearMap_f74f32d1-26e9-40ba-90c3-e6e8ca677fc8">
+        SELECT T2.Make, T1.Year 
+        FROM CARS_DATA AS T1
+        JOIN CAR_NAMES AS T2 ON T1.Id = T2.MakeId
+        WHERE T1.Year = (SELECT MIN(Year) FROM CARS_DATA)
+    </select>
+</mapper>

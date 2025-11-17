@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hr1.mapper.EmployeesMapper">
+    
+  
+    <select id="selectEmployeeWithoutM_713691d2-ee04-497b-b9eb-16528befecbd" parameterType="java.lang.String" resultMap="selectEmployeeWithoutMMap_6b81cb08-c672-4d7f-a257-7e25dac01efb">
+    SELECT first_name, last_name, hire_date, salary, department_id
+    FROM employees
+    WHERE first_name NOT LIKE '%' || #{firstName} ||'%'
+  </select>
+    
+
+    <resultMap id="selectEmployeeWithoutMMap_6b81cb08-c672-4d7f-a257-7e25dac01efb" type="com.hr1.entity.EmployeesEntity">
+        <result column="first_name" property="firstName"/>
+        <result column="last_name" property="lastName"/>
+        <result column="hire_date" property="hireDate"/>
+        <result column="salary" property="salary"/>
+        <result column="department_id" property="departmentId"/>
+    </resultMap>
+</mapper>

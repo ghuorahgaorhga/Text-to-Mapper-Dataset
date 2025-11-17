@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bodybuilder.mapper.BodyBuilderMapper">
+    <resultMap id="BodyBuilderWithPersonResultMap_33d4f831-706f-4bf9-986a-9ba657b1f405" type="com.bodybuilder.entity.BodyBuilderEntity">
+        <id column="bb_id" property="bodyBuilderId"/>
+        <result column="p_id" property="peopleId"/>
+        <result column="bb_snatch" property="snatch"/>
+        <result column="bb_clean_jerk" property="cleanJerk"/>
+        <result column="bb_total" property="total"/>
+        <association javaType="com.bodybuilder.entity.PeopleEntity" property="peopleEntity">
+            <id column="p_id" property="peopleId"/>
+            <result column="p_name" property="name"/>
+            <result column="p_height" property="height"/>
+            <result column="p_weight" property="weight"/>
+            <result column="p_birth_date" property="birthDate"/>
+            <result column="p_birth_place" property="birthPlace"/>
+        </association>
+    </resultMap>
+
+    <select id="findBodyBuildersByCriteria_ffb00ed5-8e73-43df-8001-ce602a80b85f" parameterType="map" resultMap="BodyBuilderWithPersonResultMap_33d4f831-706f-4bf9-986a-9ba657b1f405">
+        SELECT
+            bb.Body_Builder_ID as bb_id,
+            bb.Snatch as bb_snatch,
+            bb.Clean_Jerk as bb_clean_jerk,
+            bb.Total as bb_total,
+            p.People_ID as p_id,
+            p.Name as p_name,
+            p.Height as p_height,
+            p.Weight as p_weight,
+            p.Birth_Date as p_birth_date,
+            p.Birth_Place as p_birth_place
+        FROM
+            body_builder bb
+        JOIN
+            people p ON bb.People_ID = p.People_ID
+        <where>
+            <if test="minSnatch != null">
+                AND bb.Snatch &gt;= #{minSnatch}
+            </if>
+            <if test="birthPlace != null and birthPlace != ''">
+                AND p.Birth_Place = #{birthPlace}
+            </if>
+        </where>
+    </select>
+</mapper>

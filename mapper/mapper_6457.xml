@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shopmembership.mapper.MemberMapper">
+    <resultMap id="MemberResult_4b980cd1-9d15-46c9-9a1f-f645216bce75" type="com.shopmembership.entity.MemberEntity">
+        <id column="Member_ID" property="memberId"/>
+        <result column="Card_Number" property="cardNumber"/>
+        <result column="Name" property="name"/>
+        <result column="Hometown" property="hometown"/>
+        <result column="Level" property="level"/>
+    </resultMap>
+
+    <select id="findMembersByCriteria_833654cf-94f8-4bd8-a21b-2d21e0b5ef49" parameterType="map" resultMap="MemberResult_4b980cd1-9d15-46c9-9a1f-f645216bce75">
+        SELECT
+            Member_ID, Card_Number, Name, Hometown, Level
+        FROM
+            member
+        <where>
+            <if test="name != null and name != ''">
+                Name LIKE '%' || #{name} || '%'
+            </if>
+            <if test="hometown != null and hometown != ''">
+                AND Hometown = #{hometown}
+            </if>
+            <if test="level != null">
+                AND Level = #{level}
+            </if>
+        </where>
+    </select>
+</mapper>

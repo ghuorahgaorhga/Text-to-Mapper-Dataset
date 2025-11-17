@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.debate.mapper.PeopleMapper">
+    <select id="getPartyWithMostPeople_ac746db3-9a23-4524-8877-c8f291b38ced" resultType="java.lang.String">
+        SELECT Party FROM people
+        GROUP BY Party
+        ORDER BY COUNT(*) DESC
+        LIMIT 1
+    </select>
+</mapper>

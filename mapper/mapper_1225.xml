@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.partypeople.mapper.MemberMapper">
+    <select id="getMembersNotInCharge_4ad30a65-6c9f-4e1f-9cc7-6b074ad86ed1" resultType="java.lang.String">
+        SELECT member_name 
+        FROM member 
+        EXCEPT 
+        SELECT T1.member_name 
+        FROM member AS T1 
+        JOIN party_events AS T2 
+        ON T1.member_id = T2.member_in_charge_id 
+    </select>
+</mapper>

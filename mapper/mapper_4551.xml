@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tvshows.mapper.TvShowMapper">
+    
+    
+    <select id="selectTvShowNamesAndAirDates_b56ed604-133f-4deb-89c7-7ef79fff26f0" resultMap="selectTvShowNamesAndAirDatesMap_a4aa58bc-9048-4ed3-b753-cbf0343a1165">
+        SELECT tv_show_name, original_airdate
+        FROM tv_show
+    </select>
+    
+
+    <resultMap id="selectTvShowNamesAndAirDatesMap_a4aa58bc-9048-4ed3-b753-cbf0343a1165" type="com.tvshows.entity.TvShowEntity">
+        <result column="tv_show_name" property="tvShowName"/>
+        <result column="original_airdate" property="originalAirdate"/>
+    </resultMap>
+</mapper>

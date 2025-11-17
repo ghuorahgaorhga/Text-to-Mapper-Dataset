@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandorders.mapper.CustomerOrdersMapper">
+    
+    
+    <select id="selectOrderDatesAndIds_67ddbc63-9206-44e4-8893-8b0bb25b38c2" resultMap="selectOrderDatesAndIdsMap_b87d64a3-58da-4a08-b9bd-5c74a64de6b1">
+        SELECT T1.order_date, T1.order_id 
+        FROM Customer_Orders AS T1 
+        JOIN Order_items AS T2 
+        ON T1.order_id = T2.order_id 
+        WHERE T2.order_quantity &gt; 6
+        UNION 
+        SELECT T1.order_date, T1.order_id 
+        FROM Customer_Orders AS T1 
+        JOIN Order_items AS T2 
+        ON T1.order_id = T2.order_id 
+        GROUP BY T1.order_id 
+        HAVING count(*) &gt; 3
+    </select>
+    
+
+    <resultMap id="selectOrderDatesAndIdsMap_b87d64a3-58da-4a08-b9bd-5c74a64de6b1" type="com.customersandorders.entity.CustomerOrdersEntity">
+        <result column="order_date" property="orderDate"/>
+        <result column="order_id" property="orderId"/>
+    </resultMap>
+</mapper>

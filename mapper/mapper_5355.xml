@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.carracing.mapper.DriverMapper">
+	
+    
+	<select id="selectAverageAgeByMake_cc6d54f7-2508-4601-999c-ca22c8c76531" resultMap="selectAverageAgeByMakeMap_79d700ee-ace5-4c63-b2f1-8deac9ee1953">
+        SELECT avg(age), make
+        FROM driver
+        GROUP BY make
+    </select>
+	
+
+	<resultMap id="selectAverageAgeByMakeMap_79d700ee-ace5-4c63-b2f1-8deac9ee1953" type="java.util.Map">
+		<result column="avg(age)" property="averageAge"/>
+		<result column="make" property="make"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.store1.mapper.MediaTypesMapper">
+
+    <select id="listAllMediaTypes_87c7d8fd-3eb0-48b3-9723-587744e2e322" resultType="java.lang.String">
+        SELECT name FROM media_types;
+    </select>
+
+</mapper>

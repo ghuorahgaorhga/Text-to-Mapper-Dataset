@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bike1.mapper.WeatherMapper">
+	
+    
+    
+    
+	<select id="getAverageMeanTemperatureInAugustByZipCode_5c3ad2dc-4603-4363-a1df-fb4b71e43268" parameterType="java.lang.String" resultMap="getAverageMeanTemperatureInAugustByZipCodeMap_a63459e5-e80e-4876-97ff-cd9a8d61cfbc">
+        SELECT zip_code, avg(mean_temperature_f)
+        FROM weather
+        WHERE date LIKE #{dateString}
+        GROUP BY zip_code
+    </select>
+	
+
+	<resultMap id="getAverageMeanTemperatureInAugustByZipCodeMap_a63459e5-e80e-4876-97ff-cd9a8d61cfbc" type="java.util.Map">
+		<result column="zip_code" property="zipCode"/>
+		<result column="avg(mean_temperature_f)" property="avgMeanTemperatureF"/>
+	</resultMap>
+</mapper>

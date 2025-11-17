@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.partypeople.mapper.PartyMapper">
+  <select id="getPartyWithMostMembers_7a022b95-8af7-4a8a-b585-3a0065a1721d" resultType="java.lang.String">
+    SELECT T2.party_name
+    FROM Member AS T1
+    JOIN party AS T2 ON T1.party_id = T2.party_id
+    GROUP BY T1.party_id
+    ORDER BY count(*) DESC
+    LIMIT 1
+  </select>
+</mapper>

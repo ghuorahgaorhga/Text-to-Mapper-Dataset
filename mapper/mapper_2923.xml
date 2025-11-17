@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music2.mapper.PerformanceMapper">
+  <select id="findStagePositionsByFirstname_1eb3555f-36df-4f5e-a615-3baa3e1a1726" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT DISTINCT T1.stagePosition
+    FROM Performance AS T1
+    JOIN Band AS T2 ON T1.bandmate = T2.id
+    WHERE T2.firstname = #{firstname}
+  </select>
+</mapper>

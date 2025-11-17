@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackinggrantsforresearch.mapper.ProjectsMapper">
+    
+    
+    <select id="getProjectsWithoutResearcher_f6edd248-293d-4680-9fe3-042245699de5" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT project_details FROM Projects WHERE project_id NOT IN ( SELECT project_id FROM Project_Staff WHERE role_code  = #{role_code} )
+    </select>
+</mapper>

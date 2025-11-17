@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.localgovtandlot.mapper.CustomersMapper">
+    <resultMap id="getCustomerMoveInDetailsMap_fc697f19-6a6f-41b8-99d1-e1726e3ce704" type="com.localgovtandlot.entity.CustomersEntity">
+        <id column="customer_id" property="customerId"/>
+        <result column="customer_details" property="customerDetails"/>
+        <collection ofType="com.localgovtandlot.entity.CustomerEventsEntity" property="customerEventsList">
+            <result column="date_moved_in" property="dateMovedIn"/>
+        </collection>
+    </resultMap>
+
+    <select id="getCustomerMoveInDetails_95c851ff-908e-40bc-9d5a-b126588e8cc5" resultMap="getCustomerMoveInDetailsMap_fc697f19-6a6f-41b8-99d1-e1726e3ce704">
+        SELECT 
+            T2.date_moved_in, 
+            T1.customer_id, 
+            T1.customer_details 
+        FROM 
+            Customers AS T1 
+        JOIN 
+            Customer_Events AS T2 
+        ON 
+            T1.customer_id = T2.customer_id 
+    </select>
+</mapper>

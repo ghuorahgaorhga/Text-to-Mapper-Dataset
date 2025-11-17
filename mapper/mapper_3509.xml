@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cityrecord.mapper.TemperatureMapper">
+    <select id="getJanuaryTemperatureByCity_2688051f-1ca4-41ce-8a0a-e1358d19fb5f" parameterType="java.lang.String" resultType="java.lang.Double">
+        SELECT T2.Jan FROM city AS T1
+        JOIN temperature AS T2 ON T1.city_id = T2.city_id
+        WHERE T1.city = #{city}
+    </select>
+</mapper>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hr1.mapper.EmployeesMapper">
+	
+  
+	<select id="findDepartmentTotalSalary_100fc904-664d-47d2-b033-7578b6d9d862" parameterType="java.lang.Integer" resultMap="findDepartmentTotalSalaryMap_448c02ab-29d5-49d9-8cec-4e5ab61f367e">
+    SELECT department_id, SUM(salary)
+    FROM employees
+    GROUP BY department_id
+    HAVING count(*) &gt;= #{minEmployeeCount}
+  </select>
+	
+
+	<resultMap id="findDepartmentTotalSalaryMap_448c02ab-29d5-49d9-8cec-4e5ab61f367e" type="java.util.Map">
+		<result column="department_id" property="departmentId"/>
+		<result column="SUM(salary)" property="totalSalary"/>
+	</resultMap>
+</mapper>

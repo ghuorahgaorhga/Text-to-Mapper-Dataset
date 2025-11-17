@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocworkflow.mapper.StaffInProcessMapper">
+    <select id="countStaffByDocumentAndProcess_8093b7c6-d9c9-4857-981f-9acdd2cd5396" parameterType="com.credocworkflow.entity.StaffInProcessesEntity" resultType="java.lang.Integer">
+        SELECT count(*)
+        FROM Staff_in_processes
+        WHERE document_id = #{documentId} AND process_id = #{processId}
+    </select>
+</mapper>

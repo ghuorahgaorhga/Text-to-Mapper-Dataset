@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.drivingschool.mapper.CustomersMapper">
+    
+  
+  
+    <select id="selectCustomerBirthdaysByStatus_c8d99f6f-b620-4637-9c95-bf2452f7eb1e" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT date_of_birth 
+    FROM Customers 
+    WHERE customer_status_code = #{customerStatusCode}
+  </select>
+</mapper>

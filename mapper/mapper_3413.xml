@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandaddresses.mapper.AddressesMapper">
+    
+    
+    <select id="findStateAndCountryByZipPostcode_ee31fa47-803f-44ed-916e-f98f7b31e353" parameterType="java.lang.String" resultMap="findStateAndCountryByZipPostcodeMap_29e6614a-3bc0-42ad-9f6c-9f68929c91f8">
+        SELECT state_province_county, country
+        FROM addresses
+        WHERE zip_postcode LIKE #{zipPostcode}
+    </select>
+    
+
+    <resultMap id="findStateAndCountryByZipPostcodeMap_29e6614a-3bc0-42ad-9f6c-9f68929c91f8" type="com.customersandaddresses.entity.AddressesEntity">
+        <result column="state_province_county" property="stateProvinceCounty"/>
+        <result column="country" property="country"/>
+    </resultMap>
+</mapper>

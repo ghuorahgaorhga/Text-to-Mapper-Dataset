@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.conference.mapper.StaffMapper">
+    <select id="findStaffByRoles_3a32fc17-c9b6-488e-b416-95ef942e9285" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT T1.name 
+        FROM staff AS T1 
+        JOIN conference_participation AS T2 
+        ON T1.staff_id = T2.staff_id 
+        WHERE T2.role = #{role1} 
+        INTERSECT 
+        SELECT T1.name 
+        FROM staff AS T1 
+        JOIN conference_participation AS T2 
+        ON T1.staff_id = T2.staff_id 
+        WHERE T2.role = #{role2}
+    </select>
+</mapper>

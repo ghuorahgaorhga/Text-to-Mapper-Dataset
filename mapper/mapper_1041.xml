@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smallbank1.mapper.AccountMapper">
+    
+    <select id="findSavingsBalanceWithHighestChecking_3d772cd8-a1c9-4708-9386-374c79e43034" resultType="java.lang.Float">
+        SELECT T3.balance
+        FROM accounts AS T1
+        JOIN checking AS T2 ON T1.custid = T2.custid
+        JOIN savings AS T3 ON T1.custid = T3.custid
+        ORDER BY T2.balance DESC
+        LIMIT 1
+    </select>
+    
+</mapper>

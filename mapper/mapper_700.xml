@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.apartmentrentals.mapper.ApartmentsMapper">
+    <select id="getTotalRoomCountByBuildingShortName_5dbf0c4a-3127-4d51-8c85-5755fa8d82ca" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT sum(T2.room_count)
+        FROM Apartment_Buildings AS T1
+        JOIN Apartments AS T2 ON T1.building_id  =  T2.building_id
+        WHERE T1.building_short_name  =  #{buildingShortName}
+    </select>
+</mapper>

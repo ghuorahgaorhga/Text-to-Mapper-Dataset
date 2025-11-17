@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shopmembership.mapper.BranchMapper">
+    
+    
+    <select id="selectBranchWithMostRegistrations_02262f51-8ad9-4e23-bcc0-838686d57ce3" parameterType="java.lang.Integer" resultMap="selectBranchWithMostRegistrationsMap_fa94cc20-5ef1-404a-b44e-50a5272de5b0">
+        SELECT T2.name, T2.open_year 
+        FROM membership_register_branch AS T1 
+        JOIN branch AS T2 
+        ON T1.branch_id = T2.branch_id 
+        WHERE T1.register_year = #{registerYear} 
+        GROUP BY T2.branch_id 
+        ORDER BY count(*) DESC 
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="selectBranchWithMostRegistrationsMap_fa94cc20-5ef1-404a-b44e-50a5272de5b0" type="com.shopmembership.entity.BranchEntity">
+        <result column="name" property="name"/>
+        <result column="open_year" property="openYear"/>
+    </resultMap>
+</mapper>

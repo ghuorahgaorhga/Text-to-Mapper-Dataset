@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.art1.mapper.PaintingsMapper">
+    <select id="findDistinctPainterIDsByMediumAndLocation_028f804f-643d-4ca9-bd44-2307ecdfb39e" parameterType="com.art1.entity.PaintingsEntity" resultType="java.lang.Integer">
+        SELECT DISTINCT painterID
+        FROM paintings
+        WHERE medium = #{medium}
+        AND location = #{location}
+    </select>
+</mapper>

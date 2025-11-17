@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.voter2.mapper.VotingRecordMapper">
+  <select id="getDistinctSecretaryVotesByElectionCycle_65c808c3-9632-4205-9a26-7f9b15186141" parameterType="java.lang.String" resultType="java.lang.Integer">
+    SELECT DISTINCT Secretary_Vote
+    FROM VOTING_RECORD
+    WHERE ELECTION_CYCLE = #{electionCycle}
+  </select>
+</mapper>

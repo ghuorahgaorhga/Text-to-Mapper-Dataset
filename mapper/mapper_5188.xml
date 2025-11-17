@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.art1.mapper.PaintingsMapper">
+
+  <select id="selectDistinctLocationsByMediums_5892836a-04b0-4789-bca8-f82db6328b0d" parameterType="java.util.Map" resultType="java.lang.String">
+    SELECT DISTINCT LOCATION FROM paintings WHERE mediumOn = #{mediumOn1} 
+    INTERSECT 
+    SELECT DISTINCT LOCATION FROM paintings WHERE mediumOn = #{mediumOn2}
+  </select>
+
+</mapper>

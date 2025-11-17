@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.stationweather.mapper.StationMapper">
+    
+  
+    <select id="listLocalAuthoritiesAndServices_059e22f8-a3b9-4fcb-b6c2-0dd121e6aa43" resultMap="listLocalAuthoritiesAndServicesMap_db4b9178-f847-4838-8ef9-3eb107fab990">
+    SELECT local_authority, services FROM station
+  </select>
+    
+
+    <resultMap id="listLocalAuthoritiesAndServicesMap_db4b9178-f847-4838-8ef9-3eb107fab990" type="com.stationweather.entity.StationEntity">
+        <result column="local_authority" property="localAuthority"/>
+        <result column="services" property="services"/>
+    </resultMap>
+</mapper>

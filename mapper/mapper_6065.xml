@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customerscampaignsecommerce.mapper.MailshotCampaignsMapper">
+    <resultMap id="CustomerResult_44717fb7-f0a7-40d6-a66c-7d598e043ea1" type="com.customerscampaignsecommerce.entity.CustomersEntity">
+        <id column="c_customer_id" property="customerId"/>
+        <result column="c_customer_name" property="customerName"/>
+        <result column="c_customer_email" property="customerEmail"/>
+    </resultMap>
+
+    <resultMap id="MailshotCustomerResult_4d592b74-e8f2-4221-a61e-f21ed6e5b7aa" type="com.customerscampaignsecommerce.entity.MailshotCustomersEntity">
+        <result column="mc_outcome_code" property="outcomeCode"/>
+        <association property="customersEntity" resultMap="CustomerResult_44717fb7-f0a7-40d6-a66c-7d598e043ea1"/>
+    </resultMap>
+
+    <resultMap id="CampaignWithCustomersResult_2c10510c-2c0b-400c-8b8c-fcd701a84c55" type="com.customerscampaignsecommerce.entity.MailshotCampaignsEntity">
+        <id column="m_mailshot_id" property="mailshotId"/>
+        <result column="m_mailshot_name" property="mailshotName"/>
+        <collection property="mailshotCustomersList" resultMap="MailshotCustomerResult_4d592b74-e8f2-4221-a61e-f21ed6e5b7aa"/>
+    </resultMap>
+
+    <select id="findCampaignWithCustomerResponses_8a6f6227-432d-4197-8090-f632541ed2c1" parameterType="map" resultMap="CampaignWithCustomersResult_2c10510c-2c0b-400c-8b8c-fcd701a84c55">
+        SELECT
+            m.mailshot_id AS m_mailshot_id, m.mailshot_name AS m_mailshot_name,
+            mc.outcome_code AS mc_outcome_code,
+            c.customer_id AS c_customer_id, c.customer_name AS c_customer_name, c.customer_email AS c_customer_email
+        FROM Mailshot_Campaigns m
+        JOIN Mailshot_Customers mc ON m.mailshot_id = mc.mailshot_id
+        JOIN Customers c ON mc.customer_id = c.customer_id
+        <where>
+            m.mailshot_id = #{mailshotId}
+            <if test="outcomeCode != null and outcomeCode != ''">
+                AND mc.outcome_code = #{outcomeCode}
+            </if>
+        </where>
+    </select>
+</mapper>

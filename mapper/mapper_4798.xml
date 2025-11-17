@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bookreview.mapper.BookMapper">
+	
+    
+	<select id="getMaxMinChapters_f8ff83f1-3784-485a-948b-3ca23a6191a1" resultMap="getMaxMinChaptersMap_1ff695f7-bfc2-48d5-8592-4f911e4beec3">
+        SELECT max(Chapters), min(Chapters) FROM book
+    </select>
+	
+
+	<resultMap id="getMaxMinChaptersMap_1ff695f7-bfc2-48d5-8592-4f911e4beec3" type="java.util.Map">
+		<result column="max(Chapters)" property="maxChapters"/>
+		<result column="min(Chapters)" property="minChapters"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ridingclub.mapper.ClubMapper">
+	
+    
+	<select id="getClubCoachCount_56cbf85f-0722-4f57-ac26-a16d0c9be01c" resultMap="getClubCoachCountMap_5aea400f-78fb-4858-831e-1256db22e52b">
+        SELECT T1.club_id, T1.club_name, count(*)
+        FROM club AS T1
+        JOIN coach AS T2 ON T1.club_id = T2.club_id
+        GROUP BY T1.club_id
+    </select>
+	
+
+	<resultMap id="getClubCoachCountMap_5aea400f-78fb-4858-831e-1256db22e52b" type="java.util.Map">
+		<result column="club_id" property="clubId"/>
+		<result column="club_name" property="clubName"/>
+		<result column="count(*)" property="coachCount"/>
+	</resultMap>
+</mapper>

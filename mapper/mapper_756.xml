@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.performanceattendance.mapper.PerformanceMapper">
+  <select id="selectLocationsWithMinimumPerformances_48a777d9-ec39-46bf-9871-ff66cb76adca" resultType="java.lang.String">
+    SELECT LOCATION
+    FROM performance
+    GROUP BY LOCATION
+    HAVING COUNT(*)  &gt;= 2
+  </select>
+</mapper>

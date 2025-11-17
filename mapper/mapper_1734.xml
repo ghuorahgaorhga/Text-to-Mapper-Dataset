@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sakila1.mapper.PaymentMapper">
+    <select id="getTotalAmountOfAllPayments_7fba2a87-b526-425b-ac9b-688ab3fe6b1b" resultType="java.lang.Double">
+        SELECT sum(amount) FROM payment
+    </select>
+</mapper>

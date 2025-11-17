@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.manufactory1.mapper.ManufacturersMapper">
+	
+    
+	<select id="getTotalRevenueByManufacturer_d3e59e5b-a0a5-44f5-9d6e-379279617510" resultMap="getTotalRevenueByManufacturerMap_441e15b9-0d4e-49d6-a716-81c734ed4f22">
+        SELECT sum(revenue), name FROM manufacturers GROUP BY name
+    </select>
+	
+
+	<resultMap id="getTotalRevenueByManufacturerMap_441e15b9-0d4e-49d6-a716-81c734ed4f22" type="java.util.Map">
+		<result column="sum(revenue)" property="totalRevenue"/>
+		<result column="name" property="name"/>
+	</resultMap>
+</mapper>

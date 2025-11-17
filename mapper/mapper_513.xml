@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.medicineenzymeinteraction.mapper.EnzymeMapper">
+    
+    
+    <select id="selectNameAndLocation_57402e06-6894-41dd-aa6c-f55ff8fad2a5" resultMap="selectNameAndLocationMap_41d182f0-0879-4042-8323-4097885322fe">
+        SELECT name, location FROM enzyme
+    </select>
+    
+
+    <resultMap id="selectNameAndLocationMap_41d182f0-0879-4042-8323-4097885322fe" type="com.medicineenzymeinteraction.entity.EnzymeEntity">
+        <result column="name" property="name"/>
+        <result column="location" property="location"/>
+    </resultMap>
+</mapper>

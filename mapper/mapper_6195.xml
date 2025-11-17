@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.museumvisit.mapper.VisitorEntityMapper">
+    <resultMap id="VisitorResultMap_1694d2ab-1990-4ee0-9e66-6ad6cff472fd" type="com.museumvisit.entity.VisitorEntity">
+        <id column="ID" property="iD"/>
+        <result column="Name" property="name"/>
+        <result column="Level_of_membership" property="levelOfMembership"/>
+        <result column="Age" property="age"/>
+    </resultMap>
+
+    <select id="findVisitorsByCriteria_694c468b-a11c-466b-a47f-8577af53b634" parameterType="map" resultMap="VisitorResultMap_1694d2ab-1990-4ee0-9e66-6ad6cff472fd">
+        SELECT
+            ID, Name, Level_of_membership, Age
+        FROM
+            visitor
+        <where>
+            <if test="name != null and name != ''">
+                AND Name LIKE #{name}
+            </if>
+            <if test="minAge != null">
+                AND Age &gt;= #{minAge}
+            </if>
+            <if test="minMembershipLevel != null">
+                AND Level_of_membership &gt;= #{minMembershipLevel}
+            </if>
+        </where>
+        ORDER BY Level_of_membership DESC, Name ASC
+    </select>
+</mapper>

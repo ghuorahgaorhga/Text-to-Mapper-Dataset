@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocworkflow.mapper.DocumentMapper">
+    <resultMap id="DocumentWithDetailsResultMap_e89ead9a-0dfa-449a-9ea6-7883b3e84900" type="com.credocworkflow.entity.DocumentsEntity">
+        <id column="doc_id" property="documentId"/>
+        <result column="doc_name" property="documentName"/>
+        <result column="doc_desc" property="documentDescription"/>
+        <association javaType="com.credocworkflow.entity.AuthorsEntity" property="authorsEntity">
+            <result column="author_name" property="authorName"/>
+            <result column="author_details" property="otherDetails"/>
+        </association>
+        <association javaType="com.credocworkflow.entity.DocumentsProcessesEntity" property="documentsProcessesEntity">
+            <association javaType="com.credocworkflow.entity.BusinessProcessesEntity" property="businessProcessesEntity">
+            <id column="proc_id" property="processId"/>
+            <result column="proc_name" property="processName"/>
+            <result column="proc_desc" property="processDescription"/>
+            </association>
+            <collection ofType="com.credocworkflow.entity.StaffInProcessesEntity" property="staffInProcessesList">
+                <result column="staff_date_from" property="dateFrom"/>
+                <result column="staff_date_to" property="dateTo"/>
+                <association javaType="com.credocworkflow.entity.StaffEntity" property="staffEntity">
+                    <id column="staff_id" property="staffId"/>
+                    <result column="staff_details" property="staffDetails"/>
+                </association>
+                <association javaType="com.credocworkflow.entity.RefStaffRolesEntity" property="refStaffRolesEntity">
+                    <id column="staff_role_code" property="staffRoleCode"/>
+                    <result column="staff_role_desc" property="staffRoleDescription"/>
+                </association>
+            </collection>
+        </association>
+    </resultMap>
+
+    <select id="findDocumentDetailsById_16969ae3-161a-49b9-a7fc-5716b5c2ff91" parameterType="java.lang.Integer" resultMap="DocumentWithDetailsResultMap_e89ead9a-0dfa-449a-9ea6-7883b3e84900">
+        SELECT
+            d.document_id AS doc_id,
+            d.document_name AS doc_name,
+            d.document_description AS doc_desc,
+            a.author_name AS author_name,
+            a.other_details AS author_details,
+            bp.process_id AS proc_id,
+            bp.process_name AS proc_name,
+            bp.process_description AS proc_desc,
+            sip.date_from AS staff_date_from,
+            sip.date_to AS staff_date_to,
+            s.staff_id AS staff_id,
+            s.staff_details AS staff_details,
+            rsr.staff_role_code AS staff_role_code,
+            rsr.staff_role_description AS staff_role_desc
+        FROM Documents d
+        LEFT JOIN Authors a ON d.author_name = a.author_name
+        LEFT JOIN Documents_Processes dp ON d.document_id = dp.document_id
+        LEFT JOIN Business_Processes bp ON dp.process_id = bp.process_id
+        LEFT JOIN Staff_in_Processes sip ON dp.document_id = sip.document_id AND dp.process_id = sip.process_id
+        LEFT JOIN Staff s ON sip.staff_id = s.staff_id
+        LEFT JOIN Ref_Staff_Roles rsr ON sip.staff_role_code = rsr.staff_role_code
+        WHERE d.document_id = #{documentId}
+    </select>
+</mapper>

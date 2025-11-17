@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.epinions1.mapper.UseracctMapper">
+	
+
+    
+	<select id="getUserNamesWithAvgRatings_8db36e6d-e6be-4225-b699-0a49be477f10" resultMap="getUserNamesWithAvgRatingsMap_6385aae1-2b73-45cb-86e4-3b2fcbe2004c">
+        SELECT T1.name, avg(T2.rating)
+        FROM useracct AS T1
+        JOIN review AS T2 ON T1.u_id = T2.u_id
+        GROUP BY T2.u_id
+    </select>
+	
+
+
+	<resultMap id="getUserNamesWithAvgRatingsMap_6385aae1-2b73-45cb-86e4-3b2fcbe2004c" type="java.util.Map">
+		<result column="name" property="name"/>
+		<result column="avg(T2.rating)" property="avg_rating"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vehiclerent.mapper.VehiclesEntityMapper">
+    <resultMap id="VehiclesResultMap_027345ea-b771-49e0-a218-c8aaba3e6f0d" type="com.vehiclerent.entity.VehiclesEntity">
+        <id column="id" property="id"/>
+        <result column="name" property="name"/>
+        <result column="Model_year" property="modelYear"/>
+        <result column="Type_of_powertrain" property="typeOfPowertrain"/>
+        <result column="Annual_fuel_cost" property="annualFuelCost"/>
+        <result column="Notes" property="notes"/>
+    </resultMap>
+
+    <select id="findVehiclesByCriteria_76f8a1f6-802a-491c-a346-5fa1c58f5bd3" parameterType="map" resultMap="VehiclesResultMap_027345ea-b771-49e0-a218-c8aaba3e6f0d">
+        SELECT
+            id, name, Model_year, Type_of_powertrain, Annual_fuel_cost, Notes
+        FROM
+            Vehicles
+        <where>
+            <if test="powertrain != null and powertrain != ''">
+                Type_of_powertrain = #{powertrain}
+            </if>
+            <if test="minModelYear != null">
+                AND Model_year &gt;= #{minModelYear}
+            </if>
+            <if test="maxAnnualCost != null">
+                AND Annual_fuel_cost &lt;= #{maxAnnualCost}
+            </if>
+        </where>
+        ORDER BY Model_year DESC
+    </select>
+</mapper>

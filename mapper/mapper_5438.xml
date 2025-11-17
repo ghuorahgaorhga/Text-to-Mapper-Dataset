@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.universityrank.mapper.UniversityMapper">
+    
+  
+    <select id="selectAllUniversities_a2a1de49-19ff-4c7d-96d8-3c7e2adc93a6" resultMap="selectAllUniversitiesMap_e7f00f34-cc75-4c96-b2df-4582d8f3e6a0">
+    SELECT university_name, city, state
+    FROM University
+    ORDER BY university_name
+  </select>
+    
+
+    <resultMap id="selectAllUniversitiesMap_e7f00f34-cc75-4c96-b2df-4582d8f3e6a0" type="com.universityrank.entity.UniversityEntity">
+        <result column="university_name" property="universityName"/>
+        <result column="city" property="city"/>
+        <result column="state" property="state"/>
+    </resultMap>
+</mapper>

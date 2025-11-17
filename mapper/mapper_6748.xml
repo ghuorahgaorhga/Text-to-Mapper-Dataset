@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.regionbuilding.mapper.BuildingEntityMapper">
+    <resultMap id="BuildingWithRegionResultMap_3043c7b8-ca56-44ce-8618-40801a95be1e" type="com.regionbuilding.entity.BuildingEntity">
+        <id column="b_id" property="buildingId"/>
+        <result column="b_name" property="name"/>
+        <result column="b_address" property="address"/>
+        <result column="b_stories" property="numberOfStories"/>
+        <result column="b_year" property="completedYear"/>
+        <association javaType="com.regionbuilding.entity.RegionEntity" property="regionEntity">
+            <id column="r_id" property="regionId"/>
+            <result column="r_name" property="name"/>
+            <result column="r_capital" property="capital"/>
+            <result column="r_area" property="area"/>
+            <result column="r_population" property="population"/>
+        </association>
+    </resultMap>
+
+    <select id="findBuildingsByCriteria_f3fc6dfb-8ebb-47a7-8d98-e7cfbc09325b" parameterType="map" resultMap="BuildingWithRegionResultMap_3043c7b8-ca56-44ce-8618-40801a95be1e">
+        SELECT 
+            b.Building_ID as b_id, b.Name as b_name, b.Address as b_address, 
+            b.Number_of_Stories as b_stories, b.Completed_Year as b_year,
+            r.Region_ID as r_id, r.Name as r_name, r.Capital as r_capital, 
+            r.Area as r_area, r.Population as r_population
+        FROM building b
+        JOIN region r ON b.Region_ID = r.Region_ID
+        <where>
+            <if test="regionName != null and regionName != ''">
+                r.Name = #{regionName}
+            </if>
+            <if test="minStories != null">
+                AND b.Number_of_Stories &gt;= #{minStories}
+            </if>
+        </where>
+        ORDER BY b.Completed_Year DESC
+    </select>
+</mapper>

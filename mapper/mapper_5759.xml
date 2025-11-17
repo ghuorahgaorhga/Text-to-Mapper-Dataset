@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.localgovtinalabama.mapper.DataMapper">
+    <resultMap id="ParticipantMap_8ba9fd58-ba4f-4737-a948-6c8a4320443a" type="com.localgovtinalabama.entity.ParticipantsEntity">
+        <id column="Participant_ID" property="participantId"/>
+        <result column="Participant_Type_Code" property="participantTypeCode"/>
+        <result column="Participant_Details" property="participantDetails"/>
+    </resultMap>
+
+    <select id="findOrganizersByEventIds_4cd429e7-6a9f-408e-a231-4654df719e22" parameterType="java.util.List" resultMap="ParticipantMap_8ba9fd58-ba4f-4737-a948-6c8a4320443a">
+        SELECT DISTINCT
+            p.Participant_ID,
+            p.Participant_Type_Code,
+            p.Participant_Details
+        FROM
+            Participants p
+        JOIN
+            Participants_in_Events pie ON p.Participant_ID = pie.Participant_ID
+        WHERE
+            p.Participant_Type_Code = 'Organizer'
+            AND pie.Event_ID IN
+            <foreach close=")" collection="list" item="eventId" open="(" separator=",">
+                #{eventId}
+            </foreach>
+    </select>
+</mapper>

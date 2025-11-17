@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.machinerepair.mapper.TechnicianMapper">
+	
+  
+	<select id="getTechnicianRepairCounts_f7685253-abf6-4b5c-93eb-148328d54fc6" resultMap="getTechnicianRepairCountsMap_1c6f8503-1905-44b7-9239-a7e4c12d0a1a">
+    SELECT T2.Name, COUNT(*)
+    FROM repair_assignment AS T1 
+    JOIN technician AS T2 ON T1.technician_ID = T2.technician_ID 
+    GROUP BY T2.Name
+  </select>
+	
+
+	<resultMap id="getTechnicianRepairCountsMap_1c6f8503-1905-44b7-9239-a7e4c12d0a1a" type="java.util.Map">
+		<result column="Name" property="name"/>
+		<result column="COUNT(*)" property="repairCount"/>
+	</resultMap>
+</mapper>

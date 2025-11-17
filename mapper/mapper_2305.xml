@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shipmission.mapper.ShipMapper">
+    
+    
+    
+    <select id="getTypeAndNationality_b99611c0-9cc6-4fca-8bf6-a03fdc8f54f9" resultMap="getTypeAndNationalityMap_4ee4e046-0703-4bb9-8595-a43347a241e2">
+        SELECT TYPE, Nationality 
+        FROM ship
+    </select>
+    
+
+
+    <resultMap id="getTypeAndNationalityMap_4ee4e046-0703-4bb9-8595-a43347a241e2" type="com.shipmission.entity.ShipEntity">
+        <result column="TYPE" property="type"/>
+        <result column="Nationality" property="nationality"/>
+    </resultMap>
+</mapper>

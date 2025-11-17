@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.departmentmanagement.mapper.ManagementMapper">
+    <resultMap id="FullManagementInfoResultMap_dfdcab84-84b1-4d73-94b8-63ab46b83cfc" type="com.departmentmanagement.entity.ManagementEntity">
+        <result column="department_ID" property="departmentId"/>
+        <result column="head_ID" property="headId"/>
+        <result column="temporary_acting" property="temporaryActing"/>
+        <association javaType="com.departmentmanagement.entity.DepartmentEntity" property="departmentEntity">
+            <id column="department_ID" property="departmentId"/>
+            <result column="dept_name" property="name"/>
+            <result column="dept_ranking" property="ranking"/>
+        </association>
+        <association javaType="com.departmentmanagement.entity.HeadEntity" property="headEntity">
+            <id column="head_ID" property="headId"/>
+            <result column="head_name" property="name"/>
+            <result column="head_born_state" property="bornState"/>
+        </association>
+    </resultMap>
+
+    <select id="getManagementDetailsByHeadId_ae66e069-94a1-49df-9735-c0180e3d74fe" parameterType="java.lang.Integer" resultMap="FullManagementInfoResultMap_dfdcab84-84b1-4d73-94b8-63ab46b83cfc">
+        SELECT
+            m.department_ID, m.head_ID, m.temporary_acting,
+            d.Name as dept_name, d.Ranking as dept_ranking,
+            h.name as head_name, h.born_state as head_born_state
+        FROM management m
+        INNER JOIN department d ON m.department_ID = d.Department_ID
+        INNER JOIN head h ON m.head_ID = h.head_ID
+        WHERE m.head_ID = #{headId}
+    </select>
+</mapper>

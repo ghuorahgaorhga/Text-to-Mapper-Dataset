@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sakila1.mapper.FilmMapper">
+    <select id="getFilmsWithDeletedScenes_1f2a8045-90ba-4ee3-93d4-00c2b4c34241" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT title 
+        FROM film 
+        WHERE special_features LIKE '%' ||#{specialFeature} || '%'
+    </select>
+</mapper>

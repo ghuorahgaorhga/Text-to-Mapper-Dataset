@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.art1.mapper.ArtistsMapper">
+  <select id="selectArtistsByPaintingCount_2740bf20-aeac-4dfa-8d43-769bd029c5cd" resultType="java.lang.Integer">
+    SELECT t1.deathyear
+    FROM artists AS t1
+    JOIN paintings AS t2 ON t1.artistid = t2.painterid
+    GROUP BY t2.painterid
+    HAVING COUNT(*) &lt; 4
+  </select>
+</mapper>

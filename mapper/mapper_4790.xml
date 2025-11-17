@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.book1.mapper.BookOrderMapper">
+    <select id="getOrderIdsByTitles_d6d31886-63e9-4a48-9040-9a876054dee4" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT idOrder 
+        FROM Book AS T1 
+        JOIN Books_Order AS T2 ON T1.isbn = T2.isbn 
+        WHERE T1.title = #{title1} 
+        INTERSECT 
+        SELECT idOrder 
+        FROM Book AS T1 
+        JOIN Books_Order AS T2 ON T1.isbn = T2.isbn 
+        WHERE T1.title = #{title2}
+    </select>
+</mapper>

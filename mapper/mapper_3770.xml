@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.activity1.mapper.FacultyMapper">
+	
+    
+	<select id="selectFacultyByRankAndSex_654cdd85-4106-4c91-bb81-83bcfef0ba69" resultMap="selectFacultyByRankAndSexMap_56a2d04e-f35b-4429-a23c-cad155010f58">
+        SELECT rank, sex, count(*)
+        FROM Faculty
+        GROUP BY rank, sex
+    </select>
+	
+
+	<resultMap id="selectFacultyByRankAndSexMap_56a2d04e-f35b-4429-a23c-cad155010f58" type="java.util.Map">
+		<result column="rank" property="rank"/>
+		<result column="sex" property="sex"/>
+		<result column="count(*)" property="facultyCount"/>
+	</resultMap>
+</mapper>

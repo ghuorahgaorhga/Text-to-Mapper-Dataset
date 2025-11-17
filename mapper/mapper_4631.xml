@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandorders.mapper.CustomersMapper">
+    <resultMap id="getCustomerDetailsByNameMap2_6b2c4f1b-c8b2-4502-8fd6-c60ccd1bbb31" type="com.customersandorders.entity.CustomersEntity">
+        <result column="payment_method_code" property="paymentMethodCode"/>
+        <result column="customer_number" property="customerNumber"/>
+    </resultMap>
+    <select id="getCustomerDetailsByName_c3bae6f2-a772-402a-91d7-15d772e77c9e" parameterType="java.lang.String" resultMap="getCustomerDetailsByNameMap2_6b2c4f1b-c8b2-4502-8fd6-c60ccd1bbb31">
+        SELECT payment_method_code, customer_number
+        FROM Customers
+        WHERE customer_name = #{customerName}
+    </select>
+</mapper>

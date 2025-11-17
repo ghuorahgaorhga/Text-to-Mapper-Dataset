@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vehicledriver.mapper.VehicleMapper">
+    <resultMap id="VehicleWithDriversResultMap_365c3a11-4a33-4e4a-9f47-acee9c1df992" type="com.vehicledriver.entity.VehicleEntity">
+        <id column="v_vehicle_id" property="vehicleId"/>
+        <result column="v_model" property="model"/>
+        <result column="v_build_year" property="buildYear"/>
+        <result column="v_power" property="power"/>
+        <result column="v_builder" property="builder"/>
+        <collection ofType="com.vehicledriver.entity.DriverEntity" property="driverList">
+            <id column="d_driver_id" property="driverId"/>
+            <result column="d_name" property="name"/>
+        </collection>
+    </resultMap>
+
+    <select id="findVehiclesByDynamicFilters_f44f6962-35ae-4cd2-832a-46852bd01ef3" parameterType="map" resultMap="VehicleWithDriversResultMap_365c3a11-4a33-4e4a-9f47-acee9c1df992">
+        SELECT
+            v.Vehicle_ID as v_vehicle_id,
+            v.Model as v_model,
+            v.Build_Year as v_build_year,
+            v.Power as v_power,
+            v.Builder as v_builder,
+            d.Driver_ID as d_driver_id,
+            d.Name as d_name
+        FROM
+            vehicle v
+        LEFT JOIN vehicle_driver vd ON v.Vehicle_ID = vd.Vehicle_ID
+        LEFT JOIN driver d ON vd.Driver_ID = d.Driver_ID
+        <where>
+            <if test="builder != null and builder != ''">
+                v.Builder = #{builder}
+            </if>
+            <if test="minPower != null">
+                AND v.Power &gt;= #{minPower}
+            </if>
+            <if test="maxTopSpeed != null">
+                AND v.Top_Speed &lt;= #{maxTopSpeed}
+            </if>
+        </where>
+    </select>
+</mapper>

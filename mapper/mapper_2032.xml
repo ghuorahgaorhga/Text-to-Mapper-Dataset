@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hr1.mapper.EmployeeMapper">
+    <resultMap id="findEmployeeWithCountryMap_35f0bc53-3860-4b77-b4ab-d6a94441e976" type="com.hr1.entity.EmployeesEntity">
+        <id column="employ_id" property="employId"/>
+        <association javaType="com.hr1.entity.DepartmentsEntity" property="departmentsEntity">
+            <association javaType="com.hr1.entity.LocationsEntity" property="locationsEntity">
+                <association javaType="com.hr1.entity.CountriesEntity" property="countriesEntity">
+                    <result column="country_name" property="countryName"/>
+                </association>
+            </association>
+        </association>
+    </resultMap>
+    <select id="findEmployeeWithCountry_d4fe779b-a131-482b-9d71-562e61e107b8" parameterType="java.util.Map" resultMap="findEmployeeWithCountryMap_35f0bc53-3860-4b77-b4ab-d6a94441e976">
+        SELECT T1.employee_id, T4.country_name 
+        FROM employees AS T1 
+        JOIN departments AS T2 ON T1.department_id = T2.department_id 
+        JOIN locations AS T3 ON T2.location_id = T3.location_id 
+        JOIN countries AS T4 ON T3.country_id = T4.country_id
+        WHERE T1.employee_id = #{employee_id}
+    </select>
+</mapper>

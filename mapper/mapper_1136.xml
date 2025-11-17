@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cinema.mapper.CinemaMapper">
+    
+    
+    <select id="selectAllCinemas_64837f3e-c016-4887-987e-90f91cc5824e" resultMap="selectAllCinemasMap_79e0eaf1-4f16-4369-a6c8-8faf56f6f2c1">
+        SELECT name, openning_year
+        FROM cinema
+        ORDER BY openning_year DESC
+    </select>
+    
+
+    <resultMap id="selectAllCinemasMap_79e0eaf1-4f16-4369-a6c8-8faf56f6f2c1" type="com.cinema.entity.CinemaEntity">
+        <result column="name" property="name"/>
+        <result column="openning_year" property="openningYear"/>
+    </resultMap>
+</mapper>

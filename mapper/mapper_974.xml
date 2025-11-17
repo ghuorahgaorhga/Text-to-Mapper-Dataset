@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.epinions1.mapper.ItemMapper">
+    <select id="findItemWithLowestAvgRating_e3cfd465-12c3-4c19-8f2d-d0cc54ffdf91" resultType="java.lang.String">
+        SELECT T1.title 
+        FROM item AS T1 
+        JOIN review AS T2 
+        ON T1.i_id  =  T2.i_id 
+        GROUP BY T2.i_id 
+        ORDER BY avg(T2.rating) 
+        LIMIT 1
+    </select>
+</mapper>

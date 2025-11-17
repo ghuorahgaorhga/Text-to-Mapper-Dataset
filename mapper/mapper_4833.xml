@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.clubleader.mapper.MemberMapper">
+    
+    
+    <select id="selectNamesAndNationalities_938bca31-1047-48a7-b7c3-a3ace2795326" resultMap="selectNamesAndNationalitiesMap_d6803927-f5b7-42e4-878f-634219d7fe72">
+        SELECT 
+            Name, 
+            Nationality 
+        FROM 
+            member
+    </select>
+    
+
+    <resultMap id="selectNamesAndNationalitiesMap_d6803927-f5b7-42e4-878f-634219d7fe72" type="com.clubleader.entity.MemberEntity">
+        <result column="Name" property="name"/>
+        <result column="Nationality" property="nationality"/>
+    </resultMap>
+</mapper>

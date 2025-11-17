@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.filmrank.mapper.FilmMapper">
+	
+
+  
+	<select id="listFilmsByStudio_b4f2379b-cca8-41a4-aeaa-f71fbf0ee79a" resultMap="listFilmsByStudioMap_b831f39f-6bfb-42e4-8f3d-d5be7c7e37f7">
+    SELECT Studio , COUNT(*)
+    FROM film 
+    GROUP BY Studio
+  </select>
+	
+
+
+	<resultMap id="listFilmsByStudioMap_b831f39f-6bfb-42e4-8f3d-d5be7c7e37f7" type="java.util.Map">
+		<result column="Studio" property="studio"/>
+		<result column="COUNT(*)" property="filmCount"/>
+	</resultMap>
+</mapper>

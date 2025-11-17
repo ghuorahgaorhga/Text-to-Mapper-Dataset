@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight1.mapper.CertificateMapper">
+    <select id="countDistinctEmployee_3e662843-87be-44c8-8abb-a920bf867277" resultType="java.lang.Integer">
+        SELECT count(DISTINCT eid) FROM Certificate
+    </select>
+</mapper>

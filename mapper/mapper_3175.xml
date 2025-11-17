@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.railway.mapper.ManagerMapper">
+	<select id="selectWorkingYearsByLevelDesc_3e3334bc-8dd4-4fc2-b5f8-2060ff9281cf" resultType="java.lang.String">
+		SELECT Working_year_starts
+		FROM manager
+		ORDER BY LEVEL DESC
+	</select>
+</mapper>

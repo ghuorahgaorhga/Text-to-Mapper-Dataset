@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.advertisingagencies.mapper.ClientsMapper">
+    <resultMap id="BaseClientMap_7c12e008-790f-4e60-8748-bb5c54a04ae3" type="com.advertisingagencies.entity.ClientsEntity">
+        <id column="client_id" property="clientId"/>
+        <result column="client_details" property="clientDetails"/>
+        <result column="sic_code" property="sicCode"/>
+    </resultMap>
+
+    <resultMap extends="BaseClientMap_7c12e008-790f-4e60-8748-bb5c54a04ae3" id="ClientWithInvoicesMap_e4e42e0b-f399-4010-a51c-5291a3fd36a8" type="com.advertisingagencies.entity.ClientsEntity">
+        <collection columnPrefix="inv_" ofType="com.advertisingagencies.entity.InvoicesEntity" property="invoicesList">
+            <id column="invoice_id" property="invoiceId"/>
+            <result column="invoice_status" property="invoiceStatus"/>
+        </collection>
+    </resultMap>
+
+    <resultMap extends="BaseClientMap_7c12e008-790f-4e60-8748-bb5c54a04ae3" id="ClientWithMeetingsMap_671d329b-02f2-4471-9c9a-283b307f81cf" type="com.advertisingagencies.entity.ClientsEntity">
+        <collection columnPrefix="meet_" ofType="com.advertisingagencies.entity.MeetingsEntity" property="meetingsList">
+            <id column="meeting_id" property="meetingId"/>
+            <result column="meeting_type" property="meetingType"/>
+            <result column="meeting_outcome" property="meetingOutcome"/>
+        </collection>
+    </resultMap>
+
+    <resultMap id="ClientDiscriminatorMap_6bf41f69-aa64-45d9-aa45-94af9278275d" type="com.advertisingagencies.entity.ClientsEntity">
+        <id column="client_id" property="clientId"/>
+        <result column="client_details" property="clientDetails"/>
+        <result column="sic_code" property="sicCode"/>
+        <discriminator column="sic_code" javaType="string">
+            <case resultMap="ClientWithInvoicesMap_e4e42e0b-f399-4010-a51c-5291a3fd36a8" value="Mutual"/>
+            <case resultMap="ClientWithMeetingsMap_671d329b-02f2-4471-9c9a-283b307f81cf" value="Bad"/>
+        </discriminator>
+    </resultMap>
+
+    <select id="findClientsWithConditionalData_636c41f3-1241-4079-9370-c9c94f31e601" parameterType="java.lang.Integer" resultMap="ClientDiscriminatorMap_6bf41f69-aa64-45d9-aa45-94af9278275d">
+        SELECT
+            c.client_id, c.client_details, c.sic_code,
+            i.invoice_id as inv_invoice_id, i.invoice_status as inv_invoice_status,
+            m.meeting_id as meet_meeting_id, m.meeting_type as meet_meeting_type, m.meeting_outcome as meet_meeting_outcome
+        FROM Clients c
+        LEFT JOIN Invoices i ON c.client_id = i.client_id
+        LEFT JOIN Meetings m ON c.client_id = m.client_id
+        WHERE c.agency_id = #{agencyId}
+    </select>
+</mapper>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.schoolbus.mapper.DriverMapper">
+  <select id="countDriversFromCityOrYoungerThanAge_7caa4fa4-3a6c-4ad2-a5ed-c9b6baa1525d" parameterType="java.util.Map" resultType="java.lang.Integer">
+    SELECT count(*)
+    FROM driver
+    WHERE home_city = #{homeCity} OR age &lt; #{age}
+  </select>
+</mapper>

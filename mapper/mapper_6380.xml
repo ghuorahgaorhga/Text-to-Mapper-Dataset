@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.schoolbus.mapper.DriverEntityMapper">
+    <resultMap id="DriverWithSchoolResultMap_2c04d92d-ca36-4682-af49-3525fed276f3" type="com.schoolbus.entity.DriverEntity">
+        <id column="driver_id" property="driverId"/>
+        <result column="driver_name" property="name"/>
+        <association javaType="com.schoolbus.entity.SchoolBusEntity" property="schoolBusEntity">
+        <association javaType="com.schoolbus.entity.SchoolEntity" property="schoolEntity">
+            <id column="school_id" property="schoolId"/>
+            <result column="school_name" property="school"/>
+            </association>
+        </association>
+    </resultMap>
+
+    <select id="findDriversBySchoolGrades_f1d873bd-4d1d-453b-9161-ac8695cac38e" parameterType="list" resultMap="DriverWithSchoolResultMap_2c04d92d-ca36-4682-af49-3525fed276f3">
+        SELECT
+            d.Driver_ID as driver_id,
+            d.Name as driver_name,
+            s.School_ID as school_id,
+            s.School as school_name
+        FROM
+            driver d
+        JOIN school_bus sb ON d.Driver_ID = sb.Driver_ID
+        JOIN school s ON sb.School_ID = s.School_ID
+        WHERE s.Grade IN
+        <foreach close=")" collection="list" item="grade" open="(" separator=",">
+            #{grade}
+        </foreach>
+    </select>
+</mapper>

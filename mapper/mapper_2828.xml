@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer2.mapper.TryoutMapper">
+	
+    
+	<select id="getTryoutCountByCollege_e8153759-fb98-4c0a-b712-c01a60322e6f" resultMap="getTryoutCountByCollegeMap_3db2a24d-2f90-4a96-8672-33ba005d1efd">
+        SELECT count(*), cName
+        FROM tryout 
+        GROUP BY cName 
+        ORDER BY count(*) DESC
+    </select>
+	
+
+	<resultMap id="getTryoutCountByCollegeMap_3db2a24d-2f90-4a96-8672-33ba005d1efd" type="java.util.Map">
+		<result column="count(*)" property="tyroutCount"/>
+		<result column="cName" property="cName"/>
+	</resultMap>
+</mapper>

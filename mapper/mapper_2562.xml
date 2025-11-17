@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.documentmanagement.mapper.DocumentsMapper">
+    <select id="findPopularDocuments_e86ca022-c6df-40a3-af67-0cd2b20df273" resultType="java.lang.String">
+        SELECT document_name FROM Documents
+        WHERE document_type_code IN (
+            SELECT document_type_code FROM Documents
+            GROUP BY document_type_code
+            ORDER BY COUNT(*) DESC
+            LIMIT 3
+            )
+          AND document_structure_code IN (
+        SELECT document_structure_code FROM Documents
+        GROUP BY document_structure_code
+        ORDER BY COUNT(*) DESC
+            LIMIT 3
+            );
+    </select>
+</mapper>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.csu1.mapper.FacultyMapper">
+    <select id="getFacultyCountForMaxDegreesByYear_06cd3aa3-fdad-48e2-a712-e400a6634e5c" parameterType="java.util.Map" resultType="java.lang.Double">
+        SELECT T2.faculty 
+        FROM campuses AS T1 
+        JOIN faculty AS T2 
+        ON T1.id = T2.campus 
+        JOIN degrees AS T3 
+        ON T1.id = T3.campus 
+        AND T2.year = T3.year 
+        WHERE T2.year = #{year} 
+        ORDER BY T3.degrees DESC 
+        LIMIT 1
+    </select>
+</mapper>

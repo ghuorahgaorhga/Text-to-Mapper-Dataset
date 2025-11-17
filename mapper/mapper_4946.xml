@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.address1.mapper.DirectDistanceMapper">
+    <select id="getAverageDistance_60c8c31d-ae3e-440a-8b8a-5cf970f91458" parameterType="java.lang.String" resultType="java.lang.Double">
+        SELECT AVG(distance) 
+        FROM Direct_distance AS T1 
+        JOIN City AS T2 
+        ON T1.city1_code = T2.city_code 
+        WHERE T2.city_name = #{cityName}
+    </select>
+</mapper>

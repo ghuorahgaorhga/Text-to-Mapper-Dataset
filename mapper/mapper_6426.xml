@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.debate.mapper.DebateMapper">
+    <resultMap id="DebateWithParticipantsResultMap_686815a1-58f4-44ca-8408-65846467b853" type="com.debate.entity.DebateEntity">
+        <id column="d_id" property="debateId"/>
+        <result column="d_date" property="date"/>
+        <result column="d_venue" property="venue"/>
+        <result column="d_audience" property="numOfAudience"/>
+        <association javaType="com.debate.entity.DebatePeopleEntity" property="debatePeopleEntity">
+            <result column="dp_win" property="ifAffirmativeWin"/>
+            <association columnPrefix="aff_" javaType="com.debate.entity.PeopleEntity" property="affirmativePeopleEntity">
+                <id column="People_ID" property="peopleId"/>
+                <result column="Name" property="name"/>
+                <result column="Party" property="party"/>
+            </association>
+            <association columnPrefix="neg_" javaType="com.debate.entity.PeopleEntity" property="negativePeopleEntity">
+                <id column="People_ID" property="peopleId"/>
+                <result column="Name" property="name"/>
+                <result column="Party" property="party"/>
+            </association>
+        </association>
+    </resultMap>
+
+    <select id="findDebateWithParticipantsById_f9fb56e2-77e5-40f9-ad58-ef185a07e0c1" parameterType="java.lang.Integer" resultMap="DebateWithParticipantsResultMap_686815a1-58f4-44ca-8408-65846467b853">
+        SELECT
+            d.Debate_ID as d_id,
+            d.Date as d_date,
+            d.Venue as d_venue,
+            d.Num_of_Audience as d_audience,
+            dp.If_Affirmative_Win as dp_win,
+            aff.People_ID as aff_People_ID, aff.Name as aff_Name, aff.Party as aff_Party,
+            neg.People_ID as neg_People_ID, neg.Name as neg_Name, neg.Party as neg_Party
+        FROM
+            debate d
+        JOIN
+            debate_people dp ON d.Debate_ID = dp.Debate_ID
+        JOIN
+            people aff ON dp.Affirmative = aff.People_ID
+        JOIN
+            people neg ON dp.Negative = neg.People_ID
+        WHERE
+            d.Debate_ID = #{debateId}
+    </select>
+</mapper>

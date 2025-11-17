@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music1.mapper.SongMapper">
+    
+    
+    <select id="getMostRecentRelease_0c9e94da-016d-423b-aed5-a7b142832631" resultMap="getMostRecentReleaseMap_ecac8a51-7aca-4e66-8446-18e69723d090">
+        SELECT song_name, releasedate
+        FROM song
+        ORDER BY releasedate DESC
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="getMostRecentReleaseMap_ecac8a51-7aca-4e66-8446-18e69723d090" type="com.music1.entity.SongEntity">
+        <result column="song_name" property="songName"/>
+        <result column="releasedate" property="releasedate"/>
+    </resultMap>
+</mapper>

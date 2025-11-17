@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.world1.mapper.CountryMapper">
+    
+    
+    <select id="selectRegionAndPopulationByName_a02819b2-8e64-4113-8682-0268dbc6d141" parameterType="java.lang.String" resultMap="selectRegionAndPopulationByNameMap_800607d2-9d4d-46fa-a9aa-40e01930984e">
+        SELECT Population, Region
+        FROM country
+        WHERE Name = #{name}
+    </select>
+    
+
+    <resultMap id="selectRegionAndPopulationByNameMap_800607d2-9d4d-46fa-a9aa-40e01930984e" type="com.world1.entity.CountryEntity">
+        <result column="Population" property="population"/>
+        <result column="Region" property="region"/>
+    </resultMap>
+</mapper>

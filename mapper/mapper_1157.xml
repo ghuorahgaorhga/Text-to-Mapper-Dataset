@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.productsforhire.mapper.ProductsMapper">
+  <select id="selectProductDescriptionByBookedAmount_81a9cd40-06e3-48e3-af4a-8f2332989734" parameterType="java.lang.Double" resultType="java.lang.String">
+    SELECT T2.product_description
+    FROM products_booked AS T1
+    JOIN products_for_hire AS T2 ON T1.product_id = T2.product_id
+    WHERE T1.booked_amount = #{bookedAmount}
+  </select>
+</mapper>

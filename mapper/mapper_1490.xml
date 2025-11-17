@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.movie1.mapper.RatingMapper">
+    <select id="getReviewersWithSpecificRatings_62d4c8b8-6b72-4761-949e-c2960e17f084" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT T2.name 
+        FROM Rating AS T1 
+        JOIN Reviewer AS T2 
+        ON T1.rID = T2.rID 
+        WHERE T1.stars = #{stars1}
+        INTERSECT
+        SELECT T2.name 
+        FROM Rating AS T1 
+        JOIN Reviewer AS T2 
+        ON T1.rID = T2.rID
+        WHERE T1.stars = #{stars2}
+    </select>
+</mapper>

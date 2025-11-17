@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.matchseason.mapper.TeamEntityMapper">
+    <resultMap id="TeamWithPlayersResultMap_ddc2ea9a-72bd-44d5-ab89-6e6e5a78cff2" type="com.matchseason.entity.TeamEntity">
+        <id column="team_id" property="teamId"/>
+        <result column="team_name" property="name"/>
+        <collection ofType="com.matchseason.entity.PlayerEntity" property="playerList">
+            <id column="player_id" property="playerId"/>
+            <result column="player_name" property="player"/>
+            <result column="years_played" property="yearsPlayed"/>
+            <result column="total_wl" property="totalWl"/>
+            <result column="singles_wl" property="singlesWl"/>
+            <result column="doubles_wl" property="doublesWl"/>
+        </collection>
+    </resultMap>
+
+    <select id="findTeamsAndPlayersByNames_8759d80c-7870-42ce-a9bc-e3fd0430822c" parameterType="java.util.List" resultMap="TeamWithPlayersResultMap_ddc2ea9a-72bd-44d5-ab89-6e6e5a78cff2">
+        SELECT
+            t.Team_id AS team_id,
+            t.Name AS team_name,
+            p.Player_ID AS player_id,
+            p.Player AS player_name,
+            p.Years_Played AS years_played,
+            p.Total_WL AS total_wl,
+            p.Singles_WL AS singles_wl,
+            p.Doubles_WL AS doubles_wl
+        FROM
+            team t
+        LEFT JOIN
+            player p ON t.Team_id = p.Team
+        WHERE
+            t.Name IN
+        <foreach close=")" collection="list" item="name" open="(" separator=",">
+            #{name}
+        </foreach>
+    </select>
+</mapper>

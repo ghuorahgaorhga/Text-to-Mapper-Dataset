@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.countypublicsafety.mapper.CountyPublicSafetyMapper">
+    <resultMap id="CountyDetailResultMap_da7d5cde-c5d8-49ca-8e03-9d36e8b01651" type="com.countypublicsafety.entity.CountyPublicSafetyEntity">
+        <id column="County_ID" property="countyId"/>
+        <result column="Name" property="name"/>
+        <result column="Population" property="population"/>
+        <result column="Police_officers" property="policeOfficers"/>
+        <result column="Crime_rate" property="crimeRate"/>
+        <result column="Case_burden" property="caseBurden"/>
+    </resultMap>
+
+    <select id="findCountiesByAdvancedSearch_f5aa3c1a-078c-4718-82c5-91affae2f876" parameterType="map" resultMap="CountyDetailResultMap_da7d5cde-c5d8-49ca-8e03-9d36e8b01651">
+        SELECT
+            County_ID, Name, Population, Police_officers, Crime_rate, Case_burden
+        FROM
+            county_public_safety
+        <where>
+            <choose>
+                <when test="searchType == 'crimeRate' and maxCrimeRate != null">
+                    Crime_rate &lt;= #{maxCrimeRate}
+                </when>
+                <when test="searchType == 'caseBurden' and minCaseBurden != null">
+                    Case_burden &gt;= #{minCaseBurden}
+                </when>
+                <otherwise>
+                    AND Population &gt; 100000
+                </otherwise>
+            </choose>
+            <if test="location != null and location != ''">
+                AND Location = #{location}
+            </if>
+        </where>
+        ORDER BY Name ASC
+    </select>
+</mapper>

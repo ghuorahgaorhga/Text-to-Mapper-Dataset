@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.baseball1.mapper.PlayerMapper">
+
+    <select id="selectAverageHeightByCollegeName_e21d7fe6-587e-4d88-a33d-4b6b48a62064" parameterType="java.lang.String" resultType="java.lang.Double">
+        SELECT avg(T1.height) 
+        FROM player AS T1 
+        JOIN player_college AS T2 
+        ON T1.player_id  =  T2.player_id 
+        JOIN college AS T3 
+        ON T3.college_id  =  T2.college_id 
+        WHERE T3.name_full  =  #{collegeName}
+    </select>
+
+</mapper>

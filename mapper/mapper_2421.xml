@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoctrackingdb.mapper.DocumentLocationsMapper">
+    
+  
+    <select id="getLocationWithLeastDocuments_c8e5b8fd-f7b8-4600-8089-b3cd23ec91ee" resultMap="getLocationWithLeastDocumentsMap_2bf458bd-934c-4250-8327-8b5726a180e6">
+    SELECT T2.location_name, T1.location_code
+    FROM Document_locations AS T1
+    JOIN Ref_locations AS T2 ON T1.location_code = T2.location_code
+    GROUP BY T1.location_code
+    ORDER BY count(*) ASC
+    LIMIT 1
+  </select>
+    
+
+    <resultMap id="getLocationWithLeastDocumentsMap_2bf458bd-934c-4250-8327-8b5726a180e6" type="com.credoctrackingdb.entity.RefLocationsEntity">
+        <result column="location_name" property="locationName"/>
+        <result column="location_code" property="locationCode"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.productsforhire.mapper.ProductsForHireMapper">
+  <select id="selectDailyHireCost_ef440681-cafd-46a7-9aaa-f265d6e3f388" parameterType="java.lang.String" resultType="java.lang.Double">
+    SELECT daily_hire_cost
+    FROM Products_for_hire
+    WHERE product_name LIKE '%'|| #{searchPattern} ||'%'
+  </select>
+</mapper>

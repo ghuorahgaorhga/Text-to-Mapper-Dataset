@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.loan1.mapper.BankMapper">
+  <select id="selectAvgCustomersByState_8a79d157-edc4-4636-8c3b-76db5251d75c" parameterType="java.lang.String" resultType="java.lang.Double">
+    SELECT avg(no_of_customers) 
+    FROM bank 
+    WHERE state = #{state}
+  </select>
+</mapper>

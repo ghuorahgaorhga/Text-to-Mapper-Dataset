@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.epinions1.mapper.UseracctEntityMapper">
+    <resultMap id="UserWithTrustGraphResultMap_faa99438-9d7c-4fb9-ae1c-9b40a15ef91b" type="com.epinions1.entity.UseracctEntity">
+        <id column="source_user_id" property="uId"/>
+        <result column="source_user_name" property="name"/>
+        <collection ofType="com.epinions1.entity.TrustEntity" property="trustList">
+            <result column="trust_level" property="trust"/>
+            <association javaType="com.epinions1.entity.UseracctEntity" property="useracctEntity">
+                <id column="target_user_id" property="uId"/>
+                <result column="target_user_name" property="name"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findUserAndWhoTheyTrust_3a0ae0a8-ed34-4da5-b39f-2f32bba8d4d8" parameterType="java.lang.String" resultMap="UserWithTrustGraphResultMap_faa99438-9d7c-4fb9-ae1c-9b40a15ef91b">
+        SELECT
+            u_source.u_id AS source_user_id,
+            u_source.name AS source_user_name,
+            t.trust AS trust_level,
+            u_target.u_id AS target_user_id,
+            u_target.name AS target_user_name
+        FROM
+            useracct u_source
+        JOIN
+            trust t ON u_source.u_id = t.source_u_id
+        JOIN
+            useracct u_target ON t.target_u_id = u_target.u_id
+        WHERE
+            u_source.name = #{name}
+    </select>
+</mapper>

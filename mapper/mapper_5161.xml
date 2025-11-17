@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.art1.mapper.PaintingsMapper">
+    <select id="countPaintingsByLocation_34682174-b1a9-46d5-97cd-f820b19b83db" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT count(*) FROM paintings WHERE LOCATION = #{location}
+    </select>
+</mapper>

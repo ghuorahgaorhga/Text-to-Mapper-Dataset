@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.programshare.mapper.BroadcastShareMapper">
+    <resultMap id="BroadcastShareWithDetails_99dd9da9-88af-4723-a9f6-1cb2ebba8ef9" type="com.programshare.entity.BroadcastShareEntity">
+        <result column="bs_date" property="date"/>
+        <result column="bs_share" property="shareInPercent"/>
+        <association javaType="com.programshare.entity.ProgramEntity" property="programEntity">
+            <id column="p_program_id" property="programId"/>
+            <result column="p_name" property="name"/>
+            <result column="p_origin" property="origin"/>
+        </association>
+        <association javaType="com.programshare.entity.ChannelEntity" property="channelEntity">
+            <id column="c_channel_id" property="channelId"/>
+            <result column="c_name" property="name"/>
+            <result column="c_owner" property="owner"/>
+        </association>
+    </resultMap>
+
+    <select id="findBroadcastShares_4ff0a42e-c125-4fd0-b66d-d531db54f4b5" parameterType="map" resultMap="BroadcastShareWithDetails_99dd9da9-88af-4723-a9f6-1cb2ebba8ef9">
+        SELECT
+            bs.Date as bs_date,
+            bs.Share_in_percent as bs_share,
+            p.Program_ID as p_program_id,
+            p.Name as p_name,
+            p.Origin as p_origin,
+            c.Channel_ID as c_channel_id,
+            c.Name as c_name,
+            c.Owner as c_owner
+        FROM
+            broadcast_share bs
+        JOIN
+            program p ON bs.Program_ID = p.Program_ID
+        JOIN
+            channel c ON bs.Channel_ID = c.Channel_ID
+        <where>
+            <if test="minShare != null">
+                bs.Share_in_percent &gt;= #{minShare}
+            </if>
+            <if test="channelOwner != null and channelOwner != ''">
+                AND c.Owner = #{channelOwner}
+            </if>
+        </where>
+    </select>
+</mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight1.mapper.AircraftMapper">
+    <select id="selectAircraftIdsByDistance_623d4ee9-3083-4dc9-9dc4-55213c053a6e" parameterType="java.lang.Double" resultType="java.lang.Double">
+        SELECT aid FROM Aircraft WHERE distance &gt; #{distance}
+    </select>
+</mapper>

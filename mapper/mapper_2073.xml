@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music1.mapper.ArtistMapper">
+  <select id="averageRatingOfSongsByGender_2c15a92c-d54a-4d55-9869-f6eca7d72f2a" parameterType="java.lang.String" resultType="java.lang.Double">
+    SELECT avg(T2.rating)
+    FROM artist AS T1 
+    JOIN song AS T2 
+    ON T1.artist_name = T2.artist_name 
+    WHERE T1.gender = #{gender}
+  </select>
+</mapper>

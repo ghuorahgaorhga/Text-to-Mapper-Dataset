@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.manufactory1.mapper.ManufacturersMapper">
+    <resultMap id="baseManufacturerResultMap_fb127d78-c001-49af-9d39-41f757758930" type="com.manufactory1.entity.ManufacturersEntity">
+        <id column="Code" property="code"/>
+        <result column="Name" property="name"/>
+        <result column="Headquarter" property="headquarter"/>
+        <result column="Revenue" property="revenue"/>
+    </resultMap>
+
+    <select id="findManufacturersInListWithDynamicSort_beb38e33-9758-4a4b-8c33-505bc35d767a" parameterType="map" resultMap="baseManufacturerResultMap_fb127d78-c001-49af-9d39-41f757758930">
+        SELECT
+            Code, Name, Headquarter, Revenue
+        FROM
+            Manufacturers
+        <where>
+            <if test="names != null and !names.isEmpty()">
+                Name IN
+                <foreach close=")" collection="names" item="name" open="(" separator=",">
+                    #{name}
+                </foreach>
+            </if>
+        </where>
+        <if test="sortBy != null">
+            ORDER BY ${sortBy}
+        </if>
+    </select>
+</mapper>

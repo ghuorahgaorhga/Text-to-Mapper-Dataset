@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credramaworkshopgroups.mapper.BookingsMapper">
+    
+    
+    <select id="selectOrderDates_32db7c4d-2988-4dd1-92ab-9d1a75246447" resultType="java.lang.String">
+        SELECT Order_Date FROM BOOKINGS
+    </select>
+
+</mapper>

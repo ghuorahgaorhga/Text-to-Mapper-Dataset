@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.world1.mapper.CountryLanguageMapper">
+    <select id="getOfficialLanguage_3478c4d3-3055-4990-b3d5-38d14ae98518" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT T2.Language
+        FROM country AS T1
+        JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode
+        WHERE T1.HeadOfState = #{headOfState}
+        AND T2.IsOfficial = #{isOfficial}
+    </select>
+</mapper>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.culturecompany.mapper.BookClubMapper">
+    <resultMap id="BookClubWithCompaniesResultMap_9f976f40-f58d-4346-84d9-86fb444e5d06" type="com.culturecompany.entity.BookClubEntity">
+        <id column="bc_book_club_id" property="bookClubId"/>
+        <result column="bc_year" property="year"/>
+        <result column="bc_author_or_editor" property="authorOrEditor"/>
+        <result column="bc_book_title" property="bookTitle"/>
+        <result column="bc_publisher" property="publisher"/>
+        <result column="bc_category" property="category"/>
+        <collection ofType="com.culturecompany.entity.CultureCompanyEntity" property="cultureCompanyList">
+            <result column="cc_company_name" property="companyName"/>
+            <result column="cc_type" property="type"/>
+            <result column="cc_incorporated_in" property="incorporatedIn"/>
+            <result column="cc_group_equity_shareholding" property="groupEquityShareholding"/>
+        </collection>
+    </resultMap>
+
+    <select id="findBookClubsWithCompaniesByCategory_463f1890-e229-4ad1-bd45-efb69e2959c5" parameterType="java.lang.String" resultMap="BookClubWithCompaniesResultMap_9f976f40-f58d-4346-84d9-86fb444e5d06">
+        SELECT
+            bc.book_club_id as bc_book_club_id,
+            bc.Year as bc_year,
+            bc.Author_or_Editor as bc_author_or_editor,
+            bc.Book_Title as bc_book_title,
+            bc.Publisher as bc_publisher,
+            bc.Category as bc_category,
+            cc.Company_name as cc_company_name,
+            cc.Type as cc_type,
+            cc.Incorporated_in as cc_incorporated_in,
+            cc.Group_Equity_Shareholding as cc_group_equity_shareholding
+        FROM
+            book_club bc
+        LEFT JOIN
+            culture_company cc ON bc.book_club_id = cc.book_club_id
+        <where>
+            <if test="_parameter != null and _parameter != ''">
+                bc.Category = #{category}
+            </if>
+        </where>
+    </select>
+</mapper>

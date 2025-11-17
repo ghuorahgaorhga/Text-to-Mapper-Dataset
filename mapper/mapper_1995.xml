@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.manufacturer.mapper.ManufacturerMapper">
+    <select id="findAverageNumberOfFactories_cbcac15f-c3b2-4e11-9721-96ada1cc52bc" parameterType="java.lang.Integer" resultType="java.lang.Double">
+        SELECT avg(num_of_factories) 
+        FROM manufacturer 
+        WHERE num_of_shops &gt; #{numOfShops}
+    </select>
+</mapper>

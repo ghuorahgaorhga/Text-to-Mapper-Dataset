@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.manufactory1.mapper.ManufacturersMapper">
+    <select id="countByFounder_1678a1f2-e2ef-4415-b80d-115f39d5079a" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT count(*) FROM manufacturers WHERE founder = #{founder}
+    </select>
+</mapper>

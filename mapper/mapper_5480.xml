@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.movie2.mapper.MovieTheatersMapper">
+    <select id="findTheaterNamesWithMovies_6e875f26-4230-407d-9758-72e7b42d4d2a" resultType="java.lang.String">
+        SELECT name
+        FROM movietheaters
+        GROUP BY name
+        HAVING count(*) &gt;= 1
+    </select>
+</mapper>

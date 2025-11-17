@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.art1.mapper.ArtworksMapper">
+    <select id="findTitlesByArtistId_a426a147-7f85-4100-868e-bc326a062e39" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT T2.title FROM artists AS T1 
+        JOIN paintings AS T2 ON T1.artistID = T2.painterID 
+        WHERE T1.artistID = #{artistId} 
+        UNION 
+        SELECT T4.title FROM artists AS T3 
+        JOIN sculptures AS T4 ON T3.artistID = T4.sculptorID 
+        WHERE T3.artistID = #{artistId}
+    </select>
+</mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.carracing.mapper.DriverMapper">
+    <select id="listDriverMakesByCount_e719211e-4ce0-433f-bed5-56aa576a55e7" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT Make FROM driver GROUP BY Make HAVING COUNT(*) &gt;= #{count}
+    </select>
+</mapper>

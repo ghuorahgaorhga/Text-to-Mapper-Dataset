@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.studentassessment.mapper.CandidateAssessmentsMapper">
+
+        <select id="findMostRecentCandidateId_7e9af792-0697-451c-bf2a-8f4839cfa7b9" resultType="java.lang.Integer">
+            SELECT candidate_id 
+            FROM candidate_assessments 
+            ORDER BY assessment_date DESC 
+            LIMIT 1
+        </select>
+
+    </mapper>

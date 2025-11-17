@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.companyoffice.mapper.CompaniesMapper">
+
+    <select id="countCompanies_cfd9382a-9eba-4e99-a38c-f6008baa4615" resultType="java.lang.Integer">
+        SELECT count(*) FROM Companies
+    </select>
+
+</mapper>

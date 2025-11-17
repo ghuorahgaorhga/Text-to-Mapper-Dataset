@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music2.mapper.VocalsMapper">
+    <select id="countDistinctLeadVocals_0dc88a7f-4ed0-4ce4-a0c0-8b7e653f2e6a" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT count(DISTINCT title) 
+        FROM vocals AS T1 
+        JOIN songs AS T2 ON T1.songid = T2.songid 
+        WHERE T1.type = #{type}
+    </select>
+</mapper>

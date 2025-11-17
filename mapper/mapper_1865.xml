@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.assetsmaintenance.mapper.AssetsMapper">
+    <select id="getAssetsWithoutFaultLog_3da83e99-ce5c-46bb-a2dd-8eec46e73dba" resultType="java.lang.String">
+        SELECT asset_model 
+        FROM Assets 
+        WHERE asset_id NOT IN (
+            SELECT asset_id FROM Fault_Log
+        )
+    </select>
+</mapper>

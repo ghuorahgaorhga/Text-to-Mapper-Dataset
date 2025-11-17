@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.address1.mapper.DirectDistanceMapper">
+    <select id="getDistanceByCityCodes_d4f37f6a-66dd-49c2-8ba8-fbbb4b86d787" parameterType="com.address1.entity.DirectDistanceEntity" resultType="java.lang.Integer">
+        SELECT distance
+        FROM Direct_distance
+        WHERE city1_code = #{city1Code} AND city2_code = #{city2Code}
+    </select>
+</mapper>

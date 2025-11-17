@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.movie2.mapper.MoviesEntityMapper">
+    <select id="findMoviesByDynamicCriteria_4ba71e8e-1cfc-4aa1-9bf9-832751f12368" parameterType="map" resultType="com.movie2.entity.MoviesEntity">
+        SELECT
+            Code as code,
+            Title as title,
+            Rating as rating
+        FROM
+            Movies
+        <where>
+            <if test="title != null and title != ''">
+                Title LIKE #{title}
+            </if>
+            <if test="rating != null and rating != ''">
+                AND Rating = #{rating}
+            </if>
+        </where>
+        ORDER BY Title ASC
+    </select>
+</mapper>

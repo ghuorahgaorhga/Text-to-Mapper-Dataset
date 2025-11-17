@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.singcontest.mapper.PerformanceScoreMapper">
+    <resultMap id="PerformanceDetailsResultMap_31b006fe-0b73-4288-bbca-9e9aea746442" type="com.singcontest.entity.PerformanceScoreEntity">
+        <result column="voice_sound_quality" property="voiceSoundQuality"/>
+        <result column="rhythm_tempo" property="rhythmTempo"/>
+        <result column="stage_presence" property="stagePresence"/>
+        <association javaType="com.singcontest.entity.ParticipantsEntity" property="participantsEntity">
+            <id column="p_id" property="id"/>
+            <result column="p_name" property="name"/>
+        </association>
+        <association javaType="com.singcontest.entity.SongsEntity" property="songsEntity">
+            <id column="s_id" property="id"/>
+            <result column="s_name" property="name"/>
+        </association>
+    </resultMap>
+
+    <select id="findPerformancesBySongIds_f04d4440-ad7a-4376-b281-42308878f5ce" parameterType="map" resultMap="PerformanceDetailsResultMap_31b006fe-0b73-4288-bbca-9e9aea746442">
+        SELECT
+            ps.voice_sound_quality, ps.rhythm_tempo, ps.stage_presence,
+            p.id as p_id, p.name as p_name,
+            s.id as s_id, s.name as s_name
+        FROM
+            performance_score ps
+        JOIN
+            participants p ON ps.participant_id = p.id
+        JOIN
+            songs s ON ps.songs_id = s.id
+        WHERE
+            ps.songs_id IN
+        <foreach close=")" collection="songIds" item="id" open="(" separator=",">
+            #{id}
+        </foreach>
+    </select>
+</mapper>

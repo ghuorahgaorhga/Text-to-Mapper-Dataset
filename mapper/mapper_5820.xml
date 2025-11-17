@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.themegallery.mapper.ExhibitionEntityMapper">
+    <resultMap id="ExhibitionWithArtistResultMap_0d16326a-d365-4195-a192-270f730e5032" type="com.themegallery.entity.ExhibitionEntity">
+        <id column="ex_id" property="exhibitionId"/>
+        <result column="ex_year" property="year"/>
+        <result column="ex_theme" property="theme"/>
+        <result column="ex_ticket_price" property="ticketPrice"/>
+        <association javaType="com.themegallery.entity.ArtistEntity" property="artistEntity">
+            <id column="artist_id" property="artistId"/>
+            <result column="artist_name" property="name"/>
+            <result column="artist_country" property="country"/>
+        </association>
+    </resultMap>
+
+    <select id="findExhibitionsByThemeList_6b0f02f8-f463-4093-ac25-e31ace4ddd8a" parameterType="java.util.List" resultMap="ExhibitionWithArtistResultMap_0d16326a-d365-4195-a192-270f730e5032">
+        SELECT
+            e.Exhibition_ID as ex_id,
+            e.Year as ex_year,
+            e.Theme as ex_theme,
+            e.Ticket_Price as ex_ticket_price,
+            a.Artist_ID as artist_id,
+            a.Name as artist_name,
+            a.Country as artist_country
+        FROM
+            exhibition e
+        JOIN
+            artist a ON e.Artist_ID = a.Artist_ID
+        WHERE
+            e.Theme IN
+            <foreach close=")" collection="list" item="item" open="(" separator=",">
+                #{item}
+            </foreach>
+    </select>
+</mapper>

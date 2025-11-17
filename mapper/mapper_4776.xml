@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.book1.mapper.ClientMapper">
+    <select id="getClientsWhoMadeNoOrders_cfc255fd-7845-4d25-8d61-d33e2eecb576" resultType="java.lang.String">
+        SELECT name 
+        FROM Client 
+        EXCEPT 
+        SELECT T1.name 
+        FROM Client AS T1 
+        JOIN Orders AS T2 
+        ON T1.idClient = T2.idClient
+    </select>
+</mapper>

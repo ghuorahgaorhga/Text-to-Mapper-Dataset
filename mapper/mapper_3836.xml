@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight4.mapper.RoutesMapper">
+    <select id="findRoutesByCountry_b4f0897c-d4b4-4dbd-85c1-cc7b85527f65" parameterType="java.util.Map" resultType="java.lang.Integer">
+        SELECT rid 
+        FROM routes 
+        WHERE dst_apid IN (SELECT apid FROM airports WHERE country = #{country1})
+        AND src_apid IN (SELECT apid FROM airports WHERE country = #{country2})
+    </select>
+</mapper>

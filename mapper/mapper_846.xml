@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college2.mapper.InstructorMapper">
+    <select id="findInstructorsBySalaryGreaterThanBiology_78c1ea8e-386a-4fdb-a5cf-7882dd695791" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT name 
+        FROM instructor
+        WHERE salary &gt; (SELECT max(salary) FROM instructor WHERE dept_name = #{deptName})
+    </select>
+</mapper>

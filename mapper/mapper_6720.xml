@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.movie2.mapper.MoviesEntityMapper">
+    <resultMap id="MovieWithTheatersResultMap_09e32e84-9f2e-43fe-af15-4220503d9fce" type="com.movie2.entity.MoviesEntity">
+        <id column="movie_code" property="code"/>
+        <result column="movie_title" property="title"/>
+        <result column="movie_rating" property="rating"/>
+        <collection ofType="com.movie2.entity.MovieTheatersEntity" property="movieTheatersList">
+            <id column="theater_code" property="code"/>
+            <result column="theater_name" property="name"/>
+            <result column="movie_fk_code" property="movie"/>
+        </collection>
+    </resultMap>
+
+    <select id="findMovieWithTheatersByTitle_7586402d-5cf0-41cd-9de7-36b47b7f3a13" parameterType="java.lang.String" resultMap="MovieWithTheatersResultMap_09e32e84-9f2e-43fe-af15-4220503d9fce">
+        SELECT
+            m.Code as movie_code,
+            m.Title as movie_title,
+            m.Rating as movie_rating,
+            mt.Code as theater_code,
+            mt.Name as theater_name,
+            mt.Movie as movie_fk_code
+        FROM
+            Movies m
+        LEFT JOIN
+            MovieTheaters mt ON m.Code = mt.Movie
+        WHERE
+            m.Title = #{title}
+    </select>
+</mapper>

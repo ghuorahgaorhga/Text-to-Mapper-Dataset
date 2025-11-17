@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.studentassessment.mapper.StudentCourseMapper">
+    <resultMap id="selectUnattendedStudentsMap_412f3cbb-d011-4b51-88d0-50c9f0f9e39b" type="com.studentassessment.entity.StudentCourseRegistrationsEntity">
+        <result column="student_id" property="studentId"/>
+        <result column="course_id" property="courseId"/>
+        <result column="registration_date" property="registrationDate"/>
+    </resultMap>
+    
+    <select id="selectUnattendedStudents_f07ab00a-4fde-46bd-8d71-263ce7341ec9" parameterType="java.lang.Integer" resultMap="selectUnattendedStudentsMap_412f3cbb-d011-4b51-88d0-50c9f0f9e39b">
+        SELECT * 
+        FROM student_course_registrations 
+        WHERE student_id NOT IN (
+            SELECT student_id 
+            FROM student_course_attendance
+        )
+    </select>
+    
+
+</mapper>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight4.mapper.AirportsMapper">
+    
+
+  
+    <select id="selectAirportsByCountries_d20ff021-2269-4e22-bf5f-0d11d46c385f" parameterType="java.util.Map" resultType="java.lang.String">
+    SELECT name 
+    FROM airports 
+    WHERE country = #{country1} OR country = #{country2}
+  </select>
+    
+
+
+</mapper>

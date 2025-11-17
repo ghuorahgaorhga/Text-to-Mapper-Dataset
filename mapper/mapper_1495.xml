@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.countypublicsafety.mapper.CountyPublicSafetyMapper">
+	
+
+  
+	<select id="selectMinAndMaxCrimeRate_9b19855e-038b-4842-8638-96a0c1e4598e" resultMap="selectMinAndMaxCrimeRateMap_7c5a88fc-0ea6-40a8-8442-ebf53153d4e0">
+    SELECT min(Crime_rate), max(Crime_rate)
+    FROM county_public_safety
+  </select>
+	
+
+
+	<resultMap id="selectMinAndMaxCrimeRateMap_7c5a88fc-0ea6-40a8-8442-ebf53153d4e0" type="java.util.Map">
+		<result column="min(Crime_rate)" property="minCrimeRate"/>
+		<result column="max(Crime_rate)" property="maxCrimeRate"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bike1.mapper.TripMapper">
+	
+
+  
+	<select id="getTripDurations_dcf96867-263e-47a9-8518-45769e79c90d" parameterType="java.lang.Integer" resultMap="getTripDurationsMap_b242fb67-b727-4b79-8642-2affc62a2c8d">
+    SELECT sum(duration), max(duration)
+    FROM trip
+    WHERE bike_id = #{bikeId}
+  </select>
+	
+
+
+	<resultMap id="getTripDurationsMap_b242fb67-b727-4b79-8642-2affc62a2c8d" type="java.util.Map">
+		<result column="sum(duration)" property="totalDuration"/>
+		<result column="max(duration)" property="maxDuration"/>
+	</resultMap>
+</mapper>

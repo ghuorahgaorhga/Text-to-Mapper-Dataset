@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college3.mapper.StudentEntityMapper">
+    <resultMap id="StudentWithCoursesAndFacultyMap_8b93c85d-b6d8-4f40-b863-3ab78945c69c" type="com.college3.entity.StudentEntity">
+        <id column="s_stuid" property="stuID"/>
+        <result column="s_lname" property="lname"/>
+        <result column="s_fname" property="fname"/>
+        <result column="s_age" property="age"/>
+        <result column="s_sex" property="sex"/>
+        <result column="s_major" property="major"/>
+        <result column="s_advisor" property="advisor"/>
+        <collection ofType="com.college3.entity.EnrolledInEntity" property="enrolledInList">
+            <association javaType="com.college3.entity.CourseEntity" property="courseEntity">
+            <id column="c_cid" property="cID"/>
+            <result column="c_cname" property="cName"/>
+            <result column="c_credits" property="credits"/>
+            <association javaType="com.college3.entity.FacultyEntity" property="facultyEntity">
+                <id column="f_facid" property="facID"/>
+                <result column="f_lname" property="lname"/>
+                <result column="f_fname" property="fname"/>
+                <result column="f_rank" property="rank"/>
+            </association>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findStudentWithCoursesAndInstructors_67ca0380-259c-4367-872d-74eb45963bc6" parameterType="java.lang.Integer" resultMap="StudentWithCoursesAndFacultyMap_8b93c85d-b6d8-4f40-b863-3ab78945c69c">
+        SELECT
+            s.StuID as s_stuid, s.LName as s_lname, s.Fname as s_fname, s.Age as s_age, s.Sex as s_sex, s.Major as s_major, s.Advisor as s_advisor,
+            c.CID as c_cid, c.CName as c_cname, c.Credits as c_credits,
+            f.FacID as f_facid, f.Lname as f_lname, f.Fname as f_fname, f.Rank as f_rank
+        FROM
+            Student s
+        LEFT JOIN Enrolled_in ei ON s.StuID = ei.StuID
+        LEFT JOIN Course c ON ei.CID = c.CID
+        LEFT JOIN Faculty f ON c.Instructor = f.FacID
+        WHERE
+            s.StuID = #{stuID}
+    </select>
+</mapper>

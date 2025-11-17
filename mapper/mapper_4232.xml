@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tvshow.mapper.CartoonMapper">
+    
+    
+    <select id="listAllCartoonsOrderedByAirDate_e7e5ae14-5a40-4e20-803f-6bdf29a5e467" resultMap="listAllCartoonsOrderedByAirDateMap_75b5373b-5ed5-47a2-9bc9-8da65c5cf8e1">
+        SELECT title, directed_by
+        FROM Cartoon
+        ORDER BY original_air_date
+    </select>
+    
+
+    <resultMap id="listAllCartoonsOrderedByAirDateMap_75b5373b-5ed5-47a2-9bc9-8da65c5cf8e1" type="com.tvshow.entity.CartoonEntity">
+        <result column="title" property="title"/>
+        <result column="directed_by" property="directedBy"/>
+    </resultMap>
+</mapper>

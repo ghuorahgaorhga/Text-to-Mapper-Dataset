@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music2.mapper.SongsEntityMapper">
+    <resultMap id="SongDetailsResultMap_53c90fa8-0fce-4d2c-ae9a-a8932c03a65e" type="com.music2.entity.SongsEntity">
+        <id column="song_id" property="songId"/>
+        <result column="song_title" property="title"/>
+        <collection ofType="com.music2.entity.InstrumentsEntity" property="instrumentsList">
+            <result column="instrument_name" property="instrument"/>
+            <association javaType="com.music2.entity.BandEntity" property="bandEntity">
+                <id column="band_id" property="id"/>
+                <result column="band_firstname" property="firstname"/>
+                <result column="band_lastname" property="lastname"/>
+            </association>
+        </collection>
+        <collection ofType="com.music2.entity.VocalsEntity" property="vocalsList">
+            <result column="vocal_type" property="type"/>
+            <association javaType="com.music2.entity.BandEntity" property="bandEntity">
+                <id column="v_band_id" property="id"/>
+                <result column="v_band_firstname" property="firstname"/>
+                <result column="v_band_lastname" property="lastname"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="getSongDetailsById_cce8ee95-7811-485e-adbb-d78c564ff0fa" parameterType="java.lang.Integer" resultMap="SongDetailsResultMap_53c90fa8-0fce-4d2c-ae9a-a8932c03a65e">
+        SELECT
+            s.SongId as song_id,
+            s.Title as song_title,
+            i.Instrument as instrument_name,
+            b1.Id as band_id,
+            b1.Firstname as band_firstname,
+            b1.Lastname as band_lastname,
+            v.Type as vocal_type,
+            b2.Id as v_band_id,
+            b2.Firstname as v_band_firstname,
+            b2.Lastname as v_band_lastname
+        FROM
+            Songs s
+        LEFT JOIN
+            Instruments i ON s.SongId = i.SongId
+        LEFT JOIN
+            Band b1 ON i.BandmateId = b1.Id
+        LEFT JOIN
+            Vocals v ON s.SongId = v.SongId
+        LEFT JOIN
+            Band b2 ON v.Bandmate = b2.Id
+        WHERE
+            s.SongId = #{songId}
+    </select>
+</mapper>

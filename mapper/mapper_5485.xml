@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.movie2.mapper.MoviesMapper">
+
+    <resultMap id="selectUnratedMoviesMap_0106bf0f-564b-4055-aedc-05a1f7918869" type="com.movie2.entity.MoviesEntity">
+        <result column="Code" property="code"/>
+        <result column="Title" property="title"/>
+        <result column="Rating" property="rating"/>
+    </resultMap>
+    
+    <select id="selectUnratedMovies_c51d8c1b-ca02-484e-b92a-bce6b371e421" resultMap="selectUnratedMoviesMap_0106bf0f-564b-4055-aedc-05a1f7918869">
+        SELECT * FROM movies WHERE rating is null
+    </select>
+    
+
+</mapper>

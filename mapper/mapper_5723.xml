@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ridingclub.mapper.ClubMapper">
+    <resultMap id="ClubDetailsResultMap_d5b998b4-e989-4378-9e86-afbccdf9b818" type="com.ridingclub.entity.ClubEntity">
+        <id column="club_id" property="clubId"/>
+        <result column="club_name" property="clubName"/>
+        <result column="region" property="region"/>
+        <result column="start_year" property="startYear"/>
+        <association javaType="com.ridingclub.entity.MatchResultEntity" property="matchResultEntity">
+            <result column="mr_rank" property="rank"/>
+            <result column="mr_gold" property="gold"/>
+            <result column="mr_big_silver" property="bigSilver"/>
+            <result column="mr_small_silver" property="smallSilver"/>
+            <result column="mr_bronze" property="bronze"/>
+            <result column="mr_points" property="points"/>
+        </association>
+        <collection ofType="com.ridingclub.entity.CoachEntity" property="coachList">
+            <id column="coach_id" property="coachId"/>
+            <result column="coach_name" property="coachName"/>
+            <result column="coach_gender" property="gender"/>
+            <result column="coach_rank" property="rank"/>
+        </collection>
+    </resultMap>
+
+    <select id="findClubDetailsByName_6cb3f596-1340-41e3-be19-72739145eae2" parameterType="java.lang.String" resultMap="ClubDetailsResultMap_d5b998b4-e989-4378-9e86-afbccdf9b818">
+        SELECT
+            c.Club_ID as club_id,
+            c.Club_name as club_name,
+            c.Region as region,
+            c.Start_year as start_year,
+            co.Coach_ID as coach_id,
+            co.Coach_name as coach_name,
+            co.Gender as coach_gender,
+            co.Rank as coach_rank,
+            mr.Rank as mr_rank,
+            mr.Gold as mr_gold,
+            mr.Big_Silver as mr_big_silver,
+            mr.Small_Silver as mr_small_silver,
+            mr.Bronze as mr_bronze,
+            mr.Points as mr_points
+        FROM
+            club c
+        LEFT JOIN
+            coach co ON c.Club_ID = co.Club_ID
+        LEFT JOIN
+            match_result mr ON c.Club_ID = mr.Club_ID
+        WHERE
+            c.Club_name = #{clubName}
+    </select>
+</mapper>

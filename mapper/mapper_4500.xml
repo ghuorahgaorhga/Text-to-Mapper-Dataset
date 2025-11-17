@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ecommerce.mapper.CustomersMapper">
+	
+  
+	<select id="getGenderProductCounts_5d0697c8-255c-49c1-8b06-fdbd86988389" resultMap="getGenderProductCountsMap_61148c8f-a63c-44f2-832a-3b17548b922e">
+    SELECT T1.gender_code, COUNT(*)
+    FROM Customers AS T1
+    JOIN Orders AS T2 ON T1.customer_id = T2.customer_id
+    JOIN Order_items AS T3 ON T2.order_id = T3.order_id
+    GROUP BY T1.gender_code
+  </select>
+	
+
+	<resultMap id="getGenderProductCountsMap_61148c8f-a63c-44f2-832a-3b17548b922e" type="java.util.Map">
+		<result column="gender_code" property="genderCode"/>
+		<result column="COUNT(*)" property="productCount"/>
+	</resultMap>
+</mapper>

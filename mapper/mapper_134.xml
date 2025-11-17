@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.PublicationMapper">
+
+    <select id="getPublishersWithPrices_09c11464-395a-4dd1-b245-3f36d14f1c06" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT Publisher FROM publication WHERE Price  &gt;  #{minPrice}
+        INTERSECT
+        SELECT Publisher FROM publication WHERE Price  &lt;  #{maxPrice}
+    </select>
+
+</mapper>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bike1.mapper.WeatherMapper">
+
+    <select id="findZipCodeByMeanVisibility_d98fb546-ea02-4635-80ad-8ed67d89d95a" resultType="java.lang.String">
+        SELECT zip_code 
+        FROM weather 
+        GROUP BY zip_code 
+        HAVING avg(mean_visibility_miles) &lt; 10
+    </select>
+
+</mapper>

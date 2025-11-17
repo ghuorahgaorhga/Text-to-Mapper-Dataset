@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.singcontest.mapper.PerformanceScoreMapper">
+    
+    
+    <select id="selectScoresByParticipantName_f583800f-0337-45f7-8361-e7e9315cb595" parameterType="java.lang.String" resultMap="selectScoresByParticipantNameMap_7888cd6e-e6c0-49c5-a2a3-cbcf83141973">
+        SELECT T1.voice_sound_quality,
+               T1.rhythm_tempo,
+               T1.stage_presence
+        FROM performance_score AS T1
+        JOIN participants AS T2 ON T1.participant_id = T2.id
+        WHERE T2.name = #{name}
+    </select>
+    
+
+    <resultMap id="selectScoresByParticipantNameMap_7888cd6e-e6c0-49c5-a2a3-cbcf83141973" type="com.singcontest.entity.PerformanceScoreEntity">
+        <result column="voice_sound_quality" property="voiceSoundQuality"/>
+        <result column="rhythm_tempo" property="rhythmTempo"/>
+        <result column="stage_presence" property="stagePresence"/>
+    </resultMap>
+</mapper>

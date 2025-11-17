@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.phone1.mapper.PhoneMapper">
+  <select id="countPhoneHardwareModelsByCompany_8ae427bb-1f17-41d2-91cd-0c3a4deb3213" parameterType="java.lang.String" resultType="java.lang.Integer">
+    SELECT count(*) FROM phone WHERE Company_name = #{companyName}
+  </select>
+</mapper>

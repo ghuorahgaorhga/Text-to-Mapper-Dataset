@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.newsreport.mapper.EventMapper">
+	
+  
+	<select id="getAverageAndMaxAttendance_770b93cf-7a6e-49f4-bdcf-197deec79faa" resultMap="getAverageAndMaxAttendanceMap_ed8ddf18-856f-4166-a34c-c9bb79c3aff7">
+    SELECT avg(Event_Attendance), max(Event_Attendance) FROM event
+  </select>
+	
+
+	<resultMap id="getAverageAndMaxAttendanceMap_ed8ddf18-856f-4166-a34c-c9bb79c3aff7" type="java.util.Map">
+		<result column="avg(Event_Attendance)" property="avgAttendance"/>
+		<result column="max(Event_Attendance)" property="maxAttendance"/>
+	</resultMap>
+</mapper>

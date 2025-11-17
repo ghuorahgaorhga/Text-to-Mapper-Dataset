@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.movie2.mapper.MoviesMapper">
+    <select id="selectMoviesNotInTheaters_575ddead-ba3a-4f46-a8a1-d403a0ca4bda" resultType="java.lang.String">
+        SELECT Title
+        FROM Movies
+        WHERE Code NOT IN (
+            SELECT Movie
+            FROM MovieTheaters
+            WHERE Movie != 'null'
+        )
+    </select>
+</mapper>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.advertisingagencies.mapper.ClientsMapper">
+    <resultMap id="ClientWithMeetingsResultMap_e53f840e-3e0d-4d20-b5c8-7ffe48631264" type="com.advertisingagencies.entity.ClientsEntity">
+        <id column="client_id" property="clientId"/>
+        <result column="sic_code" property="sicCode"/>
+        <result column="client_details" property="clientDetails"/>
+        <collection columnPrefix="meeting_" ofType="com.advertisingagencies.entity.MeetingsEntity" property="meetingsList">
+            <id column="id" property="meetingId"/>
+            <result column="type" property="meetingType"/>
+            <result column="outcome" property="meetingOutcome"/>
+            <result column="start_date_time" property="startDateTime"/>
+            <result column="end_date_time" property="endDateTime"/>
+        </collection>
+    </resultMap>
+
+    <select id="findClientsAndMeetingsInBatchWithDynamicSort_e35358ba-1608-4e6a-a130-21304927b7e5" parameterType="map" resultMap="ClientWithMeetingsResultMap_e53f840e-3e0d-4d20-b5c8-7ffe48631264">
+        SELECT
+            c.client_id, c.sic_code, c.client_details,
+            m.meeting_id as meeting_id, m.meeting_type as meeting_type, m.meeting_outcome as meeting_outcome,
+            m.start_date_time as meeting_start_date_time, m.end_date_time as meeting_end_date_time
+        FROM Clients c
+        LEFT JOIN Meetings m ON c.client_id = m.client_id
+        WHERE c.client_id IN
+        <foreach close=")" collection="clientIds" item="id" open="(" separator=",">
+            #{id}
+        </foreach>
+        <choose>
+            <when test="sortBy == 'sicCode'">
+                ORDER BY c.sic_code ASC, m.start_date_time DESC
+            </when>
+            <when test="sortBy == 'details'">
+                ORDER BY c.client_details ASC, m.start_date_time DESC
+            </when>
+            <otherwise>
+                ORDER BY c.client_id ASC, m.start_date_time DESC
+            </otherwise>
+        </choose>
+    </select>
+</mapper>

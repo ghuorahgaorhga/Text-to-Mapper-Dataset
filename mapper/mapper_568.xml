@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.phone1.mapper.ScreenModeMapper">
+	
+
+    
+	<select id="selectScreenModeUsedKbStats_a5a982f6-3787-4898-bd7e-039c9f09aa05" resultMap="selectScreenModeUsedKbStatsMap_b7123e14-cfac-408a-a96c-427e2e24b35b">
+        SELECT max(used_kb), min(used_kb), avg(used_kb) 
+        FROM screen_mode
+    </select>
+	
+
+
+	<resultMap id="selectScreenModeUsedKbStatsMap_b7123e14-cfac-408a-a96c-427e2e24b35b" type="java.util.Map">
+		<result column="max(used_kb)" property="maxUsedKb"/>
+		<result column="min(used_kb)" property="minUsedKb"/>
+		<result column="avg(used_kb)" property="avgUsedKb"/>
+	</resultMap>
+</mapper>

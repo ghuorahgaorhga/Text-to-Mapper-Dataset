@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credramaworkshopgroups.mapper.ServiceMapper">
+	
+    
+	<select id="getServiceTypeCount_5aa6fc7a-7795-4913-83ad-14aa4ec85ed6" resultMap="getServiceTypeCountMap_a850b5b2-6918-4959-ac3c-ea4baa879922">
+        SELECT T1.Service_Type_Description, T2.Service_Type_Code, COUNT(*)
+        FROM Ref_Service_Types AS T1
+        JOIN Services AS T2 
+        ON T1.Service_Type_Code = T2.Service_Type_Code 
+        GROUP BY T2.Service_Type_Code
+    </select>
+	
+
+	<resultMap id="getServiceTypeCountMap_a850b5b2-6918-4959-ac3c-ea4baa879922" type="java.util.Map">
+		<result column="Service_Type_Description" property="serviceTypeDescription"/>
+		<result column="Service_Type_Code" property="serviceTypeCode"/>
+		<result column="COUNT(*)" property="serviceCount"/>
+	</resultMap>
+</mapper>

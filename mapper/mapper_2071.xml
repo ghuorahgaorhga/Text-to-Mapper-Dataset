@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music1.mapper.FilesMapper">
+    <select id="countSongsWithFourMinuteDuration_1dea026c-f3e3-4a86-abd6-9177d1f08b5f" resultType="java.lang.Integer">
+        SELECT count(*) FROM files WHERE duration LIKE '4:%'
+    </select>
+</mapper>

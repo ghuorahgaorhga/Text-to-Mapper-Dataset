@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.railway.mapper.RailwayMapper">
+    <select id="selectLocationsWithMoreThanOneRailway_930bd81c-4e00-44ad-b098-b96e6a92bdf3" resultType="java.lang.String">
+        SELECT LOCATION FROM railway 
+        GROUP BY LOCATION 
+        HAVING COUNT(*) &gt; 1
+    </select>
+</mapper>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.singcontest.mapper.PerformanceScoreMapper">
+    <select id="findOriginalArtistsByRhythmTempo_1d149707-95ea-4fe3-a331-ff7411a8e8ac" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT t2.original_artist 
+        FROM performance_score AS t1 
+        JOIN songs AS t2 ON t2.id = t1.songs_id 
+        WHERE t1.rhythm_tempo &gt; #{rhythmTempo} 
+        ORDER BY t1.voice_sound_quality DESC
+    </select>
+</mapper>

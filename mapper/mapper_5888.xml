@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.schoolfinance.mapper.SchoolMapper">
+    <resultMap id="SchoolWithEndowmentsResultMap_bcd75d06-9ee5-45b6-bb6f-3ffba0179c88" type="com.schoolfinance.entity.SchoolEntity">
+        <id column="s_school_id" property="schoolId"/>
+        <result column="s_school_name" property="schoolName"/>
+        <collection ofType="com.schoolfinance.entity.EndowmentEntity" property="endowmentList">
+            <id column="e_endowment_id" property="endowmentId"/>
+            <result column="e_donator_name" property="donatorName"/>
+            <result column="e_amount" property="amount"/>
+        </collection>
+    </resultMap>
+
+    <select id="findSchoolsAndEndowmentsByNames_0235581c-dba9-4f3b-b7f5-9db487052406" parameterType="java.util.List" resultMap="SchoolWithEndowmentsResultMap_bcd75d06-9ee5-45b6-bb6f-3ffba0179c88">
+        SELECT
+            s.School_id AS s_school_id,
+            s.School_name AS s_school_name,
+            e.endowment_id AS e_endowment_id,
+            e.donator_name AS e_donator_name,
+            e.amount AS e_amount
+        FROM
+            School s
+        LEFT JOIN
+            endowment e ON s.School_id = e.School_id
+        WHERE
+            s.School_name IN
+            <foreach close=")" collection="list" item="name" open="(" separator=",">
+                #{name}
+            </foreach>
+    </select>
+</mapper>

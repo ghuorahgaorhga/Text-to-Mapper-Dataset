@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.companyoffice.mapper.CompaniesMapper">
+	
+    
+	<select id="getMaxMinSalesExcludingBanking_da5fab5c-60cc-4016-9e9c-91faae42f823" parameterType="java.lang.String" resultMap="getMaxMinSalesExcludingBankingMap_068f0014-f440-42e8-8770-63fc7022260a">
+        SELECT max(Sales_billion), min(Sales_billion)
+        FROM Companies
+        WHERE Industry != #{industry}
+    </select>
+	
+
+	<resultMap id="getMaxMinSalesExcludingBankingMap_068f0014-f440-42e8-8770-63fc7022260a" type="java.util.Map">
+		<result column="max(Sales_billion)" property="maxSales"/>
+		<result column="min(Sales_billion)" property="minSales"/>
+	</resultMap>
+</mapper>

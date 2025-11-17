@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.store1.mapper.PlaylistsMapper">
+    <select id="selectAllPlaylists_fa10df6e-6aa0-4657-8e4b-30c5664365c5" resultType="java.lang.String">
+        SELECT name FROM playlists;
+    </select>
+</mapper>

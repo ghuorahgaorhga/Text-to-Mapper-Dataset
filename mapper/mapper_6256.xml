@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoctemplatemgt.mapper.DocumentsMapper">
+    <resultMap id="DocumentWithTemplateResultMap_950924b1-d374-4ca8-9116-b619316b785c" type="com.credoctemplatemgt.entity.DocumentsEntity">
+        <id column="d_document_id" property="documentId"/>
+        <result column="d_document_name" property="documentName"/>
+        <result column="d_document_description" property="documentDescription"/>
+        <association javaType="com.credoctemplatemgt.entity.TemplatesEntity" property="templatesEntity">
+            <id column="t_template_id" property="templateId"/>
+            <result column="t_version_number" property="versionNumber"/>
+            <result column="t_template_type_code" property="templateTypeCode"/>
+        </association>
+    </resultMap>
+
+    <select id="findDocumentsByNames_3553f593-7e5d-4027-8e13-b1f5682e436d" parameterType="java.util.List" resultMap="DocumentWithTemplateResultMap_950924b1-d374-4ca8-9116-b619316b785c">
+        SELECT
+            d.Document_ID as d_document_id, d.Document_Name as d_document_name, d.Document_Description as d_document_description,
+            t.Template_ID as t_template_id, t.Version_Number as t_version_number, t.Template_Type_Code as t_template_type_code
+        FROM
+            Documents d
+        JOIN
+            Templates t ON d.Template_ID = t.Template_ID
+        WHERE
+            d.Document_Name IN
+        <foreach close=")" collection="list" item="name" open="(" separator=",">
+            #{name}
+        </foreach>
+    </select>
+</mapper>

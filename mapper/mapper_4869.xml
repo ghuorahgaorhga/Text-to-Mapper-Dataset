@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocandcollections.mapper.DocumentSubsetMembersMapper">
+	
+    
+	<select id="getDocumentWithLeastRelatedDocuments_8366dd86-d2d7-4ca1-ad69-5c6cf437b886" resultMap="getDocumentWithLeastRelatedDocumentsMap_c28ef51e-904f-4b70-8d08-e0e1247677b5">
+        SELECT Document_Object_ID, COUNT(*) 
+        FROM Document_Subset_Members 
+        GROUP BY Document_Object_ID 
+        ORDER BY count(*) ASC
+        LIMIT 1
+    </select>
+	
+
+	<resultMap id="getDocumentWithLeastRelatedDocumentsMap_c28ef51e-904f-4b70-8d08-e0e1247677b5" type="java.util.Map">
+		<result column="Document_Object_ID" property="Document_Object_ID"/>
+		<result column="COUNT(*)" property="numberOfRelatedDocuments"/>
+	</resultMap>
+</mapper>

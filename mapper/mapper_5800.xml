@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.farm.mapper.FarmCompetitionMapper">
+    <resultMap id="CompetitionWithCityResultMap_f4187c1e-caba-4708-b4b5-cff3ba00ff0f" type="com.farm.entity.FarmCompetitionEntity">
+        <id column="fc_id" property="competitionId"/>
+        <result column="fc_year" property="year"/>
+        <result column="fc_theme" property="theme"/>
+        <association javaType="com.farm.entity.CityEntity" property="cityEntity">
+            <id column="c_id" property="cityId"/>
+            <result column="c_name" property="officialName"/>
+            <result column="c_status" property="status"/>
+        </association>
+    </resultMap>
+
+    <select id="findCompetitionsByThemes_0e9f1f1c-36ef-438f-9f5c-3ca6e6376898" parameterType="java.util.List" resultMap="CompetitionWithCityResultMap_f4187c1e-caba-4708-b4b5-cff3ba00ff0f">
+        SELECT
+            fc.Competition_ID as fc_id,
+            fc.Year as fc_year,
+            fc.Theme as fc_theme,
+            c.City_ID as c_id,
+            c.Official_Name as c_name,
+            c.Status as c_status
+        FROM
+            farm_competition fc
+        JOIN
+            city c ON fc.Host_city_ID = c.City_ID
+        WHERE
+            fc.Theme IN
+        <foreach close=")" collection="list" item="theme" open="(" separator=",">
+            #{theme}
+        </foreach>
+    </select>
+</mapper>

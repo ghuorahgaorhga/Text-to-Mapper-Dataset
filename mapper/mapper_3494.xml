@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ship1.mapper.ShipMapper">
+    
+    
+    <select id="findMostRecentShip_5c8648a6-1dac-417a-af18-0a49c050e80a" resultMap="findMostRecentShipMap_04db7a8e-b9aa-449c-9036-cefc79f0e9e5">
+        SELECT name, type, flag
+        FROM ship
+        ORDER BY built_year DESC
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="findMostRecentShipMap_04db7a8e-b9aa-449c-9036-cefc79f0e9e5" type="com.ship1.entity.ShipEntity">
+        <result column="name" property="name"/>
+        <result column="type" property="type"/>
+        <result column="flag" property="flag"/>
+    </resultMap>
+</mapper>

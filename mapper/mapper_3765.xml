@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.activity1.mapper.FacultyMapper">
+    
+    
+    <select id="selectInstructorNames_40c392c6-9326-4864-bd47-5a606755f534" parameterType="java.lang.String" resultMap="selectInstructorNamesMap_b34b4a87-dfdd-43de-bdf5-3d61000ddfd1">
+        SELECT fname, lname
+        FROM Faculty
+        WHERE Rank = #{rank}
+    </select>
+    
+
+    <resultMap id="selectInstructorNamesMap_b34b4a87-dfdd-43de-bdf5-3d61000ddfd1" type="com.activity1.entity.FacultyEntity">
+        <result column="fname" property="fname"/>
+        <result column="lname" property="lname"/>
+    </resultMap>
+</mapper>

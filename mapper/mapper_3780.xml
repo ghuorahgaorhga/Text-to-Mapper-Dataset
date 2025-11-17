@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.activity1.mapper.FacultyMapper">
+    <select id="getFacultyWithoutAdvisors_ecfda970-bfb6-4ccf-8b08-fad5d74aa14e" resultType="java.lang.Integer">
+        SELECT FacID FROM Faculty
+        EXCEPT
+        SELECT advisor FROM Student
+    </select>
+</mapper>

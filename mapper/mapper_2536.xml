@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.network2.mapper.PersonMapper">
+    
+  
+    <select id="findPersonsByFriendship_3e179a85-c6b7-4235-94b8-e5b85e32d599" parameterType="java.lang.String" resultMap="findPersonsByFriendshipMap_76157e30-e9b8-4742-aaf6-89d495f7f1e2">
+    SELECT T1.name, T1.age, T1.job
+    FROM Person AS T1
+    JOIN PersonFriend AS T2 ON T1.name = T2.name
+    WHERE T2.friend = #{friend} AND T2.year = (
+      SELECT MAX(YEAR)
+      FROM PersonFriend
+      WHERE friend = #{friend}
+    )
+  </select>
+    
+
+    <resultMap id="findPersonsByFriendshipMap_76157e30-e9b8-4742-aaf6-89d495f7f1e2" type="com.network2.entity.PersonEntity">
+        <result column="name" property="name"/>
+        <result column="age" property="age"/>
+        <result column="job" property="job"/>
+    </resultMap>
+</mapper>

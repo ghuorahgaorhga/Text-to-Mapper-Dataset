@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.proteininstitute.mapper.ProteinMapper">
+    <resultMap id="ProteinWithInstitutionMap_9e71c62e-3660-4605-bf24-0732b0d4982c" type="com.proteininstitute.entity.ProteinEntity">
+        <id column="p_accession" property="accessionNumber"/>
+        <result column="p_name" property="proteinName"/>
+        <result column="p_common_name" property="commonName"/>
+        <association javaType="com.proteininstitute.entity.InstitutionEntity" property="institutionEntity">
+            <id column="i_id" property="institutionId"/>
+            <result column="i_name" property="institution"/>
+        </association>
+    </resultMap>
+
+    <select id="findProteinsByComplexCriteriaList_74747f79-30c1-4c2b-99f5-cd18818c3e0b" parameterType="java.util.List" resultMap="ProteinWithInstitutionMap_9e71c62e-3660-4605-bf24-0732b0d4982c">
+        SELECT
+            p.accession_number as p_accession,
+            p.protein_name as p_name,
+            p.common_name as p_common_name,
+            i.Institution_id as i_id,
+            i.Institution as i_name
+        FROM
+            protein p
+        JOIN
+            Institution i ON p.Institution_id = i.Institution_id
+        <where>
+            <foreach close="" collection="list" item="criterion" open="" separator="OR">
+                (p.common_name = #{criterion.commonName} AND p.divergence_from_human_lineage &gt; #{criterion.minDivergence})
+            </foreach>
+        </where>
+    </select>
+</mapper>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.boat1.mapper.SailorsMapper">
+    <select id="selectSailorsWhoHaveNotReserved_f9e56bd5-5005-4513-82ab-07ef20d46f44" resultType="java.lang.Integer">
+        SELECT sid FROM Sailors 
+        EXCEPT 
+        SELECT sid FROM Reserves
+    </select>
+</mapper>

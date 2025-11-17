@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.musical.mapper.MusicalEntityMapper">
+    <resultMap id="MusicalOnlyResultMap_724d6014-5692-4949-8983-ae339f131952" type="com.musical.entity.MusicalEntity">
+        <id column="Musical_ID" property="musicalId"/>
+        <result column="Name" property="name"/>
+        <result column="Year" property="year"/>
+        <result column="Award" property="award"/>
+        <result column="Category" property="category"/>
+        <result column="Nominee" property="nominee"/>
+        <result column="Result" property="result"/>
+    </resultMap>
+
+    <select id="findMusicalByExactName_1b132156-2236-451c-8ce8-86433b438a6e" parameterType="java.lang.String" resultMap="MusicalOnlyResultMap_724d6014-5692-4949-8983-ae339f131952">
+        SELECT * FROM musical WHERE Name = #{name}
+    </select>
+</mapper>

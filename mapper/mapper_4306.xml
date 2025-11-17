@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.world1.mapper.CountryMapper">
+    <select id="getAverageLifeExpectancy_fa535cef-a738-4bc8-98c8-6cb1152949b0" parameterType="java.util.Map" resultType="java.lang.Float">
+        SELECT avg(LifeExpectancy)
+        FROM country
+        WHERE Continent = #{continent} AND GovernmentForm = #{governmentForm}
+    </select>
+</mapper>

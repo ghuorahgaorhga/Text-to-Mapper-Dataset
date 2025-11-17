@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.partypeople.dao.PartyEventsMapper">
+    <select id="findEventsWithMoreThanTwoRecords_4e6ff2ca-6453-44cc-b84e-148d4735836a" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT event_name
+        FROM party_events
+        GROUP BY event_name
+        HAVING count(*) &gt; #{count}
+    </select>
+</mapper>

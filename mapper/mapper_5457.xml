@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.universityrank.mapper.MajorRankingMapper">
+    <select id="getTopRankedUniversitiesByMajor_c935e095-4617-4f28-84e4-49c24fdbb283" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT T2.university_name
+        FROM Major_Ranking AS T1
+        JOIN University AS T2 ON T1.university_id = T2.university_id
+        JOIN Major AS T3 ON T1.major_id = T3.major_id
+        WHERE T1.rank &lt;= #{rank} AND T3.major_name = #{majorName}
+    </select>
+</mapper>

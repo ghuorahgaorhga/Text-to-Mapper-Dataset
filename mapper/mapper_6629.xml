@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.book1.mapper.BookEntityMapper">
+    <resultMap id="BookDetailsResultMap_5856ad99-d953-4699-b88c-61be0a644bdb" type="com.book1.entity.BookEntity">
+        <id column="book_isbn" property="iSBN"/>
+        <result column="book_title" property="title"/>
+        <result column="purchase_price" property="purchasePrice"/>
+        <result column="sale_price" property="salePrice"/>
+        <collection ofType="com.book1.entity.AuthorEntity" property="authorList">
+            <id column="author_id" property="idAuthor"/>
+            <result column="author_name" property="name"/>
+        </collection>
+    </resultMap>
+
+    <select id="findBooksByDynamicFilter_48773be9-f46e-40d2-bdc0-7aaa7aff70b2" parameterType="map" resultMap="BookDetailsResultMap_5856ad99-d953-4699-b88c-61be0a644bdb">
+        SELECT
+            b.ISBN AS book_isbn,
+            b.Title AS book_title,
+            b.PurchasePrice AS purchase_price,
+            b.SalePrice AS sale_price,
+            a.idAuthor AS author_id,
+            a.Name AS author_name
+        FROM
+            Book b
+        LEFT JOIN Author_Book ab ON b.ISBN = ab.ISBN
+        LEFT JOIN Author a ON ab.Author = a.idAuthor
+        <where>
+            <if test="minSalePrice != null">
+                b.SalePrice &gt;= #{minSalePrice}
+            </if>
+            <if test="maxSalePrice != null">
+                AND b.SalePrice &lt;= #{maxSalePrice}
+            </if>
+            <if test="authorName != null and authorName != ''">
+                AND a.Name = #{authorName}
+            </if>
+        </where>
+        ORDER BY b.SalePrice ASC
+    </select>
+</mapper>

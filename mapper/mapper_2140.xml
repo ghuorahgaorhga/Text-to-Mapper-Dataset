@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.baseball1.mapper.SalaryMapper">
+    <select id="getSalariesByYears_dfdb92dd-e193-4787-9e23-29d00b3900ac" parameterType="java.util.Map" resultType="java.lang.Integer">
+        SELECT salary FROM salary WHERE YEAR = #{year1} 
+        UNION 
+        SELECT salary FROM salary WHERE YEAR = #{year2}
+    </select>
+</mapper>

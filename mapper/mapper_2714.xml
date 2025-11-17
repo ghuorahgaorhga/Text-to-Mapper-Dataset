@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.departmentstore.mapper.ProductSuppliersMapper">
+    <select id="findSupplierIdsByAverageAmount_808bf52c-10b7-40d5-bfc5-1a32f5f77734" parameterType="java.util.Map" resultType="java.lang.Integer">
+        SELECT supplier_id
+        FROM Product_Suppliers
+        GROUP BY supplier_id
+        HAVING avg(total_amount_purchased) &gt; #{upperAmount} OR avg(total_amount_purchased) &lt; #{lowerAmount}
+    </select>
+</mapper>

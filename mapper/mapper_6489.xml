@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.csu1.mapper.CampusesEntityMapper">
+    <resultMap id="CampusWithFeeMap_c7011e80-2a04-4da9-a7b0-c232ec1aeb37" type="com.csu1.entity.CampusesEntity">
+        <id column="c_id" property="id"/>
+        <result column="c_campus" property="campus"/>
+        <result column="c_location" property="location"/>
+        <association javaType="com.csu1.entity.CsuFeesEntity" property="csuFeesEntity">
+            <result column="f_year" property="year"/>
+            <result column="f_campusFee" property="campusFee"/>
+        </association>
+    </resultMap>
+
+    <select id="findCampusesWithFeesByYear_9de68367-09eb-4280-b14b-6e4ecf79f817" parameterType="map" resultMap="CampusWithFeeMap_c7011e80-2a04-4da9-a7b0-c232ec1aeb37">
+        SELECT
+            c.Id as c_id,
+            c.Campus as c_campus,
+            c.Location as c_location,
+            f.Year as f_year,
+            f.CampusFee as f_campusFee
+        FROM
+            Campuses c
+        JOIN
+            csu_fees f ON c.Id = f.Campus
+        WHERE
+            f.Year = #{year}
+        ORDER BY
+        <choose>
+            <when test="sortBy == 'nameAsc'">
+                c.Campus ASC
+            </when>
+            <when test="sortBy == 'feeDesc'">
+                f.CampusFee DESC
+            </when>
+            <otherwise>
+                c.Id ASC
+            </otherwise>
+        </choose>
+    </select>
+</mapper>

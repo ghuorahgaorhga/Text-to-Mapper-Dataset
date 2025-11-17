@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.voter1.mapper.VotesMapper">
+    <resultMap id="VoteDetailsResultMap_12b4c340-a88a-4089-89a1-f1bb4a1b66cb" type="com.voter1.entity.VotesEntity">
+        <id column="vote_id" property="voteId"/>
+        <result column="phone_number" property="phoneNumber"/>
+        <result column="vote_state" property="state"/>
+        <result column="contestant_number" property="contestantNumber"/>
+        <result column="created" property="created"/>
+        <association javaType="com.voter1.entity.ContestantsEntity" property="contestantsEntity">
+            <id column="contestant_number" property="contestantNumber"/>
+            <result column="contestant_name" property="contestantName"/>
+        </association>
+        <association javaType="com.voter1.entity.AreaCodeStateEntity" property="areaCodeStateEntity">
+            <result column="area_code_state" property="state"/>
+        </association>
+    </resultMap>
+
+    <select id="findVoteDetailsById_c72e9f5b-cf0c-48aa-b692-5225e68934a8" parameterType="java.lang.Integer" resultMap="VoteDetailsResultMap_12b4c340-a88a-4089-89a1-f1bb4a1b66cb">
+        SELECT
+            v.vote_id, v.phone_number, v.state AS vote_state, v.contestant_number, v.created,
+            c.contestant_name,
+            a.state AS area_code_state
+        FROM
+            VOTES v
+        JOIN
+            CONTESTANTS c ON v.contestant_number = c.contestant_number
+        LEFT JOIN
+            AREA_CODE_STATE a ON a.area_code = CAST(SUBSTR(CAST(v.phone_number AS TEXT), 1, 3) AS INTEGER)
+        WHERE
+            v.vote_id = #{voteId}
+    </select>
+</mapper>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.realestaterentals.mapper.PropertiesMapper">
+    <select id="selectCitiesWithFeature_91828f6c-1fae-4a6a-b03c-7c5f0577e816" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT T2.town_city
+        FROM Properties AS T1
+        JOIN Addresses AS T2 ON T1.property_address_id = T2.address_id
+        JOIN Property_Features AS T3 ON T1.property_id = T3.property_id
+        JOIN Features AS T4 ON T4.feature_id = T3.feature_id
+        WHERE T4.feature_name = #{featureName}
+    </select>
+</mapper>

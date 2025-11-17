@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.headphonestore.mapper.HeadphoneMapper">
+    <select id="countDistinctEarpads_8ba41e6d-5189-41ad-8efa-828255db03a4" resultType="java.lang.Integer">
+        SELECT count(DISTINCT earpads) FROM headphone
+    </select>
+</mapper>

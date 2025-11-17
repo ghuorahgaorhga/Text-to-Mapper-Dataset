@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoctemplatemgt.mapper.TemplatesMapper">
+    <resultMap id="ParagraphResultMap_48e44d87-a437-4db0-b752-751473ca6da2" type="com.credoctemplatemgt.entity.ParagraphsEntity">
+        <id column="p_paragraph_id" property="paragraphId"/>
+        <result column="p_paragraph_text" property="paragraphText"/>
+        <result column="p_other_details" property="otherDetails"/>
+    </resultMap>
+
+    <resultMap id="DocumentWithParagraphsResultMap_0aeb32f3-aae0-4755-baed-3def5ce81fe3" type="com.credoctemplatemgt.entity.DocumentsEntity">
+        <id column="d_document_id" property="documentId"/>
+        <result column="d_document_name" property="documentName"/>
+        <result column="d_document_description" property="documentDescription"/>
+        <collection property="paragraphsList" resultMap="ParagraphResultMap_48e44d87-a437-4db0-b752-751473ca6da2"/>
+    </resultMap>
+
+    <resultMap id="TemplateWithDocumentsResultMap_472e1cdf-df3f-47af-84a3-a55c7f2c559a" type="com.credoctemplatemgt.entity.TemplatesEntity">
+        <id column="t_template_id" property="templateId"/>
+        <result column="t_version_number" property="versionNumber"/>
+        <result column="t_date_effective_from" property="dateEffectiveFrom"/>
+        <collection property="documentsList" resultMap="DocumentWithParagraphsResultMap_0aeb32f3-aae0-4755-baed-3def5ce81fe3"/>
+    </resultMap>
+
+    <select id="findTemplateWithDocumentsAndParagraphs_b4680d97-f405-4839-b32c-93d708005269" parameterType="java.lang.Integer" resultMap="TemplateWithDocumentsResultMap_472e1cdf-df3f-47af-84a3-a55c7f2c559a">
+        SELECT
+            t.Template_ID as t_template_id, t.Version_Number as t_version_number, t.Date_Effective_From as t_date_effective_from,
+            d.Document_ID as d_document_id, d.Document_Name as d_document_name, d.Document_Description as d_document_description,
+            p.Paragraph_ID as p_paragraph_id, p.Paragraph_Text as p_paragraph_text, p.Other_Details as p_other_details
+        FROM
+            Templates t
+        LEFT JOIN Documents d ON t.Template_ID = d.Template_ID
+        LEFT JOIN Paragraphs p ON d.Document_ID = p.Document_ID
+        WHERE t.Template_ID = #{templateId}
+    </select>
+</mapper>

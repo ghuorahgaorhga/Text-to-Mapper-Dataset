@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.countrylanguage.mapper.CountriesMapper">
+	
+    
+	<select id="getMaxMinHealthScore_49634511-9c42-4b27-bd6e-44c21ce71078" parameterType="java.lang.String" resultMap="getMaxMinHealthScoreMap_b6b313b6-3538-42c8-8a00-fbd9df7cc874">
+        SELECT max(health_score), min(health_score)
+        FROM countries
+        WHERE name != #{countryName}
+    </select>
+	
+
+	<resultMap id="getMaxMinHealthScoreMap_b6b313b6-3538-42c8-8a00-fbd9df7cc874" type="java.util.Map">
+		<result column="max(health_score)" property="maxHealthScore"/>
+		<result column="min(health_score)" property="minHealthScore"/>
+	</resultMap>
+</mapper>

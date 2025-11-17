@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.filmrank.mapper.MarketMapper">
+  <select id="listCountries_d8d8277b-e2d9-4f0d-b891-49adb1e8e560" resultType="java.lang.String">
+    SELECT Country
+    FROM market
+    ORDER BY Number_cities DESC
+  </select>
+</mapper>

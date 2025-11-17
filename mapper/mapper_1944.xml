@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college1.mapper.StudentMapper">
+    
+    
+    <select id="getTopStudents_2657fdda-20ad-4c15-9e6a-616c620c2c33" resultMap="getTopStudentsMap_94e6d954-8d6f-430c-92f2-ad198fc815b3">
+        SELECT stu_gpa, stu_phone, stu_fname 
+        FROM student 
+        ORDER BY stu_gpa DESC 
+        LIMIT 5
+    </select>
+    
+
+    <resultMap id="getTopStudentsMap_94e6d954-8d6f-430c-92f2-ad198fc815b3" type="com.college1.entity.StudentEntity">
+        <result column="stu_gpa" property="stuGpa"/>
+        <result column="stu_phone" property="stuPhone"/>
+        <result column="stu_fname" property="stuFname"/>
+    </resultMap>
+</mapper>

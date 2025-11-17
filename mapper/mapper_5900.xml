@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.solvencyii.mapper.EventsEntityMapper">
+    <resultMap id="FullEventDetailsResultMap_049fc8ec-ccef-44d1-87e2-b5d30d092492" type="com.solvencyii.entity.EventsEntity">
+        <id column="event_id" property="eventId"/>
+        <result column="event_type_code" property="eventTypeCode"/>
+        <association javaType="com.solvencyii.entity.LocationsEntity" property="locationsEntity">
+            <id column="location_id" property="locationId"/>
+            <result column="location_details" property="otherDetails"/>
+        </association>
+        <collection ofType="com.solvencyii.entity.PartiesInEventsEntity" property="partiesInEventsList">
+            <result column="role_code" property="roleCode"/>
+            <association javaType="com.solvencyii.entity.PartiesEntity" property="partiesEntity">
+                <id column="party_id" property="partyId"/>
+                <result column="party_details" property="partyDetails"/>
+            </association>
+        </collection>
+        <collection ofType="com.solvencyii.entity.ProductsInEventsEntity" property="productsInEventsList">
+            <id column="product_in_event_id" property="productInEventId"/>
+            <association javaType="com.solvencyii.entity.ProductsEntity" property="productsEntity">
+                <id column="product_id" property="productId"/>
+                <result column="product_name" property="productName"/>
+                <result column="product_price" property="productPrice"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findFullEventDetailsById_c63ab807-f247-474f-87e2-9754eaa19832" parameterType="java.lang.Integer" resultMap="FullEventDetailsResultMap_049fc8ec-ccef-44d1-87e2-b5d30d092492">
+        SELECT
+            e.Event_ID AS event_id,
+            e.Event_Type_Code AS event_type_code,
+            l.Location_ID AS location_id,
+            l.Other_Details AS location_details,
+            pie.Role_Code AS role_code,
+            p.Party_ID AS party_id,
+            p.Party_Details AS party_details,
+            prodevt.Product_in_Event_ID AS product_in_event_id,
+            prod.Product_ID AS product_id,
+            prod.Product_Name AS product_name,
+            prod.Product_Price AS product_price
+        FROM Events e
+        LEFT JOIN Locations l ON e.Location_ID = l.Location_ID
+        LEFT JOIN Parties_in_Events pie ON e.Event_ID = pie.Event_ID
+        LEFT JOIN Parties p ON pie.Party_ID = p.Party_ID
+        LEFT JOIN Products_in_Events prodevt ON e.Event_ID = prodevt.Event_ID
+        LEFT JOIN Products prod ON prodevt.Product_ID = prod.Product_ID
+        WHERE e.Event_ID = #{eventId}
+    </select>
+</mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.loan1.mapper.BankMapper">
+    <select id="countDistinctStates_7e21c822-d209-408e-8ed2-194a2acb6efa" resultType="java.lang.Integer">
+        SELECT count(DISTINCT state) FROM bank
+    </select>
+</mapper>

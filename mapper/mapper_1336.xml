@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.formula1.mapper.DriverMapper">
+	
+
+  
+	<select id="findDriversWithMinRaces_556bc229-8666-4ea3-9a86-1a1b60aa0aa4" parameterType="java.lang.Integer" resultMap="findDriversWithMinRacesMap_9d485865-a9fb-4c27-9d19-a419722d3989">
+    SELECT T1.driverId, T1.forename, count(*)
+    FROM drivers AS T1
+    JOIN results AS T2 ON T1.driverid = T2.driverid
+    JOIN races AS T3 ON T2.raceid = T3.raceid
+    GROUP BY T1.driverid
+    HAVING count(*) &gt;= #{minRaceCount}
+  </select>
+	
+
+
+	<resultMap id="findDriversWithMinRacesMap_9d485865-a9fb-4c27-9d19-a419722d3989" type="java.util.Map">
+		<result column="driverId" property="driverId"/>
+		<result column="forename" property="forename"/>
+		<result column="count(*)" property="raceCount"/>
+	</resultMap>
+</mapper>

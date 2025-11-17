@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.behaviormonitoring.mapper.AssessmentNotesMapper">
+    <resultMap id="selectTop3TeachersWithMostNotesMap_0753d905-e17f-4f32-935f-21d136b920e7" type="com.behaviormonitoring.entity.AssessmentNotesEntity">
+        <result column="teacher_id" property="teacherId"/>
+        <association javaType="com.behaviormonitoring.entity.TeachersEntity" property="teachersEntity">
+            <result column="first_name" property="firstName"/>
+        </association>
+    </resultMap>
+    <select id="selectTop3TeachersWithMostNotes_36c8c98f-458e-4e4c-b78f-438aeb0e37f3" parameterType="java.util.Map" resultMap="selectTop3TeachersWithMostNotesMap_0753d905-e17f-4f32-935f-21d136b920e7">
+        SELECT T1.teacher_id, T2.first_name 
+        FROM Assessment_Notes AS T1 
+        JOIN Teachers AS T2 
+        ON T1.teacher_id = T2.teacher_id 
+        GROUP BY T1.teacher_id 
+        ORDER BY COUNT(*) DESC 
+        LIMIT 3
+    </select>
+</mapper>

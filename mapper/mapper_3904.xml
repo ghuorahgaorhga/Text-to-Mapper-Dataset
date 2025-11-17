@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.culturecompany.mapper.MovieMapper">
+    <resultMap id="selectMovieAndBookTitlesByCompanyLocationMap_31cfa78d-98d6-492c-92c3-a8d5002e3087" type="com.culturecompany.entity.CultureCompanyEntity">
+        <association javaType="com.culturecompany.entity.BookClubEntity" property="bookClubEntity">
+            <result column="book_title" property="bookTitle"/>
+        </association>
+        <association javaType="com.culturecompany.entity.MovieEntity" property="movieEntity">
+            <result column="title" property="title"/>
+        </association>
+    </resultMap>
+    <select id="selectMovieAndBookTitlesByCompanyLocation_2df39579-74bd-411e-b06a-133cedba2da2" parameterType="java.lang.String" resultMap="selectMovieAndBookTitlesByCompanyLocationMap_31cfa78d-98d6-492c-92c3-a8d5002e3087">
+        SELECT T1.title, T3.book_title 
+        FROM movie AS T1 
+        JOIN culture_company AS T2 ON T1.movie_id = T2.movie_id 
+        JOIN book_club AS T3 ON T3.book_club_id  = T2.book_club_id 
+        WHERE T2.incorporated_in  =  #{incorporatedIn}
+    </select>
+</mapper>

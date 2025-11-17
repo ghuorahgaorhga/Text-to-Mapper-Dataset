@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.regionbuilding.mapper.BuildingMapper">
+    <resultMap id="getBuildingAddressesWithRegionCapitalsMap_43b24663-a263-418c-b4b8-da24fc7287af" type="com.regionbuilding.entity.BuildingEntity">
+        <result column="Address" property="address"/>
+        <association javaType="com.regionbuilding.entity.RegionEntity" property="regionEntity">
+            <result column="Capital" property="capital"/>
+        </association>
+    </resultMap>
+    <select id="getBuildingAddressesWithRegionCapitals_a6d3eb3a-8045-4e81-9288-855c3a7802ef" resultMap="getBuildingAddressesWithRegionCapitalsMap_43b24663-a263-418c-b4b8-da24fc7287af">
+        SELECT T1.Address, T2.Capital 
+        FROM building AS T1 
+        JOIN region AS T2 
+        ON T1.Region_ID = T2.Region_ID
+    </select>
+</mapper>

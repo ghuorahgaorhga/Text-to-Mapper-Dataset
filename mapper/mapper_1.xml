@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.departmentmanagement.mapper.HeadEntityMapper">
+    <select id="countHeadsOlderThan_9cdbcf06-154a-4ad5-af47-453c62932b0c" parameterType="java.lang.Integer" resultType="java.lang.Integer">
+        SELECT count(*) FROM head WHERE age &gt; #{age}
+    </select>
+</mapper>

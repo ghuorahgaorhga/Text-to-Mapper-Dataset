@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.companyemployee.mapper.EmploymentMapper">
+	
+
+    
+	<select id="getCompanyAndEmployeeNames_4ec9b621-8bfb-4ac4-acff-096fd15f04bf" resultMap="getCompanyAndEmployeeNamesMap_aa417825-9144-4317-bf67-eb563ba53441">
+        SELECT T3.Name, T2.Name 
+        FROM employment AS T1 
+        JOIN people AS T2 ON T1.People_ID = T2.People_ID 
+        JOIN company AS T3 ON T1.Company_ID = T3.Company_ID 
+        ORDER BY T1.Year_working DESC
+    </select>
+	
+
+
+	<resultMap id="getCompanyAndEmployeeNamesMap_aa417825-9144-4317-bf67-eb563ba53441" type="java.util.Map">
+		<result column="Name" property="companyName"/>
+		<result column="Name" property="employeeName"/>
+	</resultMap>
+</mapper>

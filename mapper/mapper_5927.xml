@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.entrepreneur.mapper.EntrepreneurMapper">
+    <resultMap id="EntrepreneurWithPersonResultMap_29dfb735-058d-4e89-94b0-2d0a73d9c601" type="com.entrepreneur.entity.EntrepreneurEntity">
+        <id column="e_entrepreneur_id" property="entrepreneurId"/>
+        <result column="e_people_id" property="peopleId"/>
+        <result column="e_company" property="company"/>
+        <result column="e_money_requested" property="moneyRequested"/>
+        <result column="e_investor" property="investor"/>
+        <association javaType="com.entrepreneur.entity.PeopleEntity" property="peopleEntity">
+            <id column="p_people_id" property="peopleId"/>
+            <result column="p_name" property="name"/>
+            <result column="p_height" property="height"/>
+            <result column="p_weight" property="weight"/>
+            <result column="p_date_of_birth" property="dateOfBirth"/>
+        </association>
+    </resultMap>
+
+    <select id="findEntrepreneursWithDetails_380e527b-8073-4a9b-997a-a2d5706765ff" parameterType="map" resultMap="EntrepreneurWithPersonResultMap_29dfb735-058d-4e89-94b0-2d0a73d9c601">
+        SELECT
+            e.Entrepreneur_ID as e_entrepreneur_id,
+            e.People_ID as e_people_id,
+            e.Company as e_company,
+            e.Money_Requested as e_money_requested,
+            e.Investor as e_investor,
+            p.People_ID as p_people_id,
+            p.Name as p_name,
+            p.Height as p_height,
+            p.Weight as p_weight,
+            p.Date_of_Birth as p_date_of_birth
+        FROM
+            entrepreneur e
+        JOIN
+            people p ON e.People_ID = p.People_ID
+        <where>
+            <if test="investor != null and investor != ''">
+                e.Investor = #{investor}
+            </if>
+            <if test="minMoneyRequested != null">
+                AND e.Money_Requested &gt;= #{minMoneyRequested}
+            </if>
+        </where>
+    </select>
+</mapper>

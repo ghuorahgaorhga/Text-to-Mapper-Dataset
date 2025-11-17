@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.localgovtmdm.mapper.CustomerMasterIndexMapper">
+    <resultMap id="CustomerSearchResultMap_f58b2dfa-7569-4cd3-9498-4bed0e85b022" type="com.localgovtmdm.entity.CustomerMasterIndexEntity">
+        <id column="master_customer_id" property="masterCustomerId"/>
+        <result column="cmi_details" property="cmiDetails"/>
+    </resultMap>
+
+    <select id="searchCustomers_69f6437c-7233-42ac-a59a-b1f748c5894e" parameterType="map" resultMap="CustomerSearchResultMap_f58b2dfa-7569-4cd3-9498-4bed0e85b022">
+        SELECT DISTINCT
+            cmi.master_customer_id,
+            cmi.cmi_details
+        FROM
+            Customer_Master_Index cmi
+        LEFT JOIN
+            CMI_Cross_References ccr ON cmi.master_customer_id = ccr.master_customer_id
+        <where>
+            <if test="cmiDetails != null and cmiDetails != ''">
+                cmi.cmi_details LIKE #{cmiDetails}
+            </if>
+            <if test="sourceSystemCode != null and sourceSystemCode != ''">
+                AND ccr.source_system_code = #{sourceSystemCode}
+            </if>
+        </where>
+        ORDER BY cmi.cmi_details
+    </select>
+</mapper>

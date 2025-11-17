@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.carracing.mapper.TeamMapper">
+    <resultMap id="TeamResultMap_5ee23e57-2f69-45be-aa55-dade2335a872" type="com.carracing.entity.TeamEntity">
+        <id column="Team_ID" property="teamId"/>
+        <result column="Team" property="team"/>
+        <result column="Make" property="make"/>
+        <result column="Manager" property="manager"/>
+        <result column="Sponsor" property="sponsor"/>
+    </resultMap>
+
+    <select id="findTeamsWithDynamicSorting_27d8d396-ef75-459e-be01-b8a847767638" parameterType="map" resultMap="TeamResultMap_5ee23e57-2f69-45be-aa55-dade2335a872">
+        SELECT Team_ID, Team, Make, Manager, Sponsor
+        FROM team
+        <where>
+            <if test="make != null and make != ''">
+                Make = #{make}
+            </if>
+        </where>
+        <choose>
+            <when test="sortBy == 'manager'">
+                ORDER BY Manager ASC
+            </when>
+            <when test="sortBy == 'make'">
+                ORDER BY Make DESC, Team ASC
+            </when>
+            <otherwise>
+                ORDER BY Team ASC
+            </otherwise>
+        </choose>
+    </select>
+</mapper>

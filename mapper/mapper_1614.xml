@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.election.mapper.ElectionMapper">
+    <select id="selectGovernorsByDistrict_d8481f52-e58d-414e-b2e7-02aef83d0543" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT T2.Governor 
+        FROM election AS T1 
+        JOIN party AS T2 ON T1.Party = T2.Party_ID 
+        WHERE T1.District = #{district}
+    </select>
+</mapper>

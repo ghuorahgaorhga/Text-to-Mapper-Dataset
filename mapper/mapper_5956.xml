@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.book2.mapper.PublicationEntityMapper">
+    <resultMap id="PublicationWithBookResultMap_51155f1e-f34f-4088-9f3d-7642061f8ee3" type="com.book2.entity.PublicationEntity">
+        <id column="pub_id" property="publicationId"/>
+        <result column="pub_publisher" property="publisher"/>
+        <result column="pub_date" property="publicationDate"/>
+        <result column="pub_price" property="price"/>
+        <association javaType="com.book2.entity.BookEntity" property="bookEntity">
+            <id column="book_id" property="bookId"/>
+            <result column="book_title" property="title"/>
+            <result column="book_writer" property="writer"/>
+        </association>
+    </resultMap>
+
+    <select id="findPublicationsByCriteria_76da72b1-d75d-483a-ab02-991defe8200a" parameterType="map" resultMap="PublicationWithBookResultMap_51155f1e-f34f-4088-9f3d-7642061f8ee3">
+        SELECT
+            p.Publication_ID as pub_id,
+            p.Publisher as pub_publisher,
+            p.Publication_Date as pub_date,
+            p.Price as pub_price,
+            b.Book_ID as book_id,
+            b.Title as book_title,
+            b.Writer as book_writer
+        FROM
+            publication AS p
+        JOIN
+            book AS b ON p.Book_ID = b.Book_ID
+        <where>
+            <if test="publisher != null and publisher != ''">
+                p.Publisher = #{publisher}
+            </if>
+            <if test="minPrice != null">
+                AND p.Price &gt;= #{minPrice}
+            </if>
+        </where>
+    </select>
+</mapper>

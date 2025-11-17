@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocworkflow.mapper.ProcessStatusMapper">
+    
+    
+    <select id="listAllProcessStatus_500fdba8-53ca-480e-b6ea-00791d57d436" resultMap="listAllProcessStatusMap_c0f87e3d-bbeb-45e5-8623-340ec1e981be">
+        SELECT process_status_code, process_status_description 
+        FROM Process_status
+    </select>
+    
+
+    <resultMap id="listAllProcessStatusMap_c0f87e3d-bbeb-45e5-8623-340ec1e981be" type="com.credocworkflow.entity.ProcessStatusEntity">
+        <result column="process_status_code" property="processStatusCode"/>
+        <result column="process_status_description" property="processStatusDescription"/>
+    </resultMap>
+</mapper>

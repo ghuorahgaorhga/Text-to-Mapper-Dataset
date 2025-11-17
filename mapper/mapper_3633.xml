@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.scientist1.mapper.ScientistsMapper">
+  <select id="listAllScientistsNamesOrdered_bcad02c4-94a3-4bc3-833a-9bc277c98128" resultType="java.lang.String">
+    SELECT name FROM scientists ORDER BY name
+  </select>
+</mapper>

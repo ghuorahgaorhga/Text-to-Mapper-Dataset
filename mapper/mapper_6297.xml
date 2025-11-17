@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.election.mapper.CountyEntityMapper">
+    <resultMap id="CountyWithNestedDetailsResultMap_2a1e0d7c-a202-4ffd-9514-958215f39c52" type="com.election.entity.CountyEntity">
+        <id column="c_county_id" property="countyId"/>
+        <result column="c_county_name" property="countyName"/>
+        <result column="c_population" property="population"/>
+        <collection ofType="com.election.entity.ElectionEntity" property="electionList">
+            <id column="e_election_id" property="electionId"/>
+            <result column="e_delegate" property="delegate"/>
+            <result column="e_first_elected" property="firstElected"/>
+            <association javaType="com.election.entity.PartyEntity" property="partyEntity">
+                <id column="p_party_id" property="partyId"/>
+                <result column="p_party_name" property="party"/>
+                <result column="p_governor" property="governor"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findCountyWithElectionAndPartyDetails_2dd0d00b-c97a-450d-bfa7-9344d4911bca" parameterType="java.lang.Integer" resultMap="CountyWithNestedDetailsResultMap_2a1e0d7c-a202-4ffd-9514-958215f39c52">
+        SELECT
+            c.County_Id as c_county_id,
+            c.County_name as c_county_name,
+            c.Population as c_population,
+            e.Election_ID as e_election_id,
+            e.Delegate as e_delegate,
+            e.First_Elected as e_first_elected,
+            p.Party_ID as p_party_id,
+            p.Party as p_party_name,
+            p.Governor as p_governor
+        FROM
+            county c
+        LEFT JOIN
+            election e ON c.County_Id = e.District
+        LEFT JOIN
+            party p ON e.Party = p.Party_ID
+        WHERE
+            c.County_Id = #{countyId}
+    </select>
+</mapper>

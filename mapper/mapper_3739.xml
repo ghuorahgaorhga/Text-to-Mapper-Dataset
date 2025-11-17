@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.drivingschool.mapper.CustomersMapper">
+    
+  
+    <select id="listCustomersByCity_903fc93e-ffce-43f9-bd6f-2dc8a1e334bc" parameterType="java.lang.String" resultMap="listCustomersByCityMap_35a8e10e-e4c8-4296-9f86-afa1d39f830e">
+    SELECT T1.first_name, T1.last_name
+    FROM Customers AS T1
+    JOIN Addresses AS T2 ON T1.customer_address_id = T2.address_id
+    WHERE T2.city = #{city}
+  </select>
+    
+
+    <resultMap id="listCustomersByCityMap_35a8e10e-e4c8-4296-9f86-afa1d39f830e" type="com.drivingschool.entity.CustomersEntity">
+        <result column="first_name" property="firstName"/>
+        <result column="last_name" property="lastName"/>
+    </resultMap>
+</mapper>

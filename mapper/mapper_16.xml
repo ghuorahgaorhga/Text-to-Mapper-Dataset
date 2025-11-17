@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.departmentmanagement.mapper.HeadMapper">
+    
+    
+    <select id="selectHeadsByNameSubstr_fdb458fb-6194-421b-838e-a9aec3453b36" parameterType="java.lang.String" resultMap="selectHeadsByNameSubstrMap_6bcf4170-319d-4d29-8b69-e2a2f7c7b30b">
+        SELECT head_id, name 
+        FROM head 
+        WHERE name LIKE #{name}
+    </select>
+    
+
+    <resultMap id="selectHeadsByNameSubstrMap_6bcf4170-319d-4d29-8b69-e2a2f7c7b30b" type="com.departmentmanagement.entity.HeadEntity">
+        <result column="head_id" property="headId"/>
+        <result column="name" property="name"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocworkflow.mapper.BusinessProcessesMapper">
+  <select id="countBusinessProcesses_610faaaa-9f20-4463-8ac4-357a38922a90" resultType="java.lang.Integer">
+    SELECT count(*) FROM Business_processes
+  </select>
+</mapper>

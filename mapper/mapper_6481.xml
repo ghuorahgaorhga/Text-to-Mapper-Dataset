@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ship1.mapper.ShipMapper">
+    <resultMap id="ShipWithCaptainsResultMap_52e40037-4001-4aff-b4ea-d8d7f757de17" type="com.ship1.entity.ShipEntity">
+        <id column="ship_id" property="shipId"/>
+        <result column="ship_name" property="name"/>
+        <result column="ship_type" property="type"/>
+        <result column="ship_built_year" property="builtYear"/>
+        <result column="ship_flag" property="flag"/>
+        <collection ofType="com.ship1.entity.CaptainEntity" property="captainList">
+            <id column="captain_id" property="captainId"/>
+            <result column="captain_name" property="name"/>
+            <result column="captain_age" property="age"/>
+            <result column="captain_rank" property="rank"/>
+        </collection>
+    </resultMap>
+
+    <select id="findShipsWithCaptains_eedeac5a-4500-498e-97a8-6333e9f97268" parameterType="map" resultMap="ShipWithCaptainsResultMap_52e40037-4001-4aff-b4ea-d8d7f757de17">
+        SELECT
+            s.Ship_ID AS ship_id,
+            s.Name AS ship_name,
+            s.Type AS ship_type,
+            s.Built_Year AS ship_built_year,
+            s.Flag AS ship_flag,
+            c.Captain_ID AS captain_id,
+            c.Name AS captain_name,
+            c.age AS captain_age,
+            c.Rank AS captain_rank
+        FROM
+            Ship s
+        LEFT JOIN
+            captain c ON s.Ship_ID = c.Ship_ID
+        <where>
+            <if test="name != null and name != ''">
+                s.Name = #{name}
+            </if>
+            <if test="flag != null and flag != ''">
+                AND s.Flag = #{flag}
+            </if>
+        </where>
+    </select>
+</mapper>

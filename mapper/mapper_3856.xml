@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackingorders.mapper.OrdersMapper">
+	
+  
+	<select id="listProductCountAndIdInOrders_96c79a97-4b4b-4e7a-8c3e-b4506ba49af0" resultMap="listProductCountAndIdInOrdersMap_8389bdbd-3221-4509-af63-01b279fd85cb">
+    SELECT count(*), T3.product_id
+    FROM orders AS T1 
+    JOIN order_items AS T2 
+    JOIN products AS T3 
+    ON T1.order_id = T2.order_id 
+    AND T2.product_id = T3.product_id 
+    GROUP BY T3.product_id
+  </select>
+	
+
+	<resultMap id="listProductCountAndIdInOrdersMap_8389bdbd-3221-4509-af63-01b279fd85cb" type="java.util.Map">
+		<result column="count(*)" property="productCount"/>
+		<result column="product_id" property="productId"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackingorders.mapper.OrdersEntityMapper">
+    <resultMap id="OrderWithCustomerMap_3374323a-d5a6-4370-8b7b-5ef199959cf4" type="com.trackingorders.entity.OrdersEntity">
+        <id column="order_id" property="orderId"/>
+        <result column="order_status" property="orderStatus"/>
+        <result column="date_order_placed" property="dateOrderPlaced"/>
+        <result column="order_details" property="orderDetails"/>
+        <association javaType="com.trackingorders.entity.CustomersEntity" property="customersEntity">
+            <id column="customer_id" property="customerId"/>
+            <result column="customer_name" property="customerName"/>
+            <result column="customer_details" property="customerDetails"/>
+        </association>
+    </resultMap>
+
+    <select id="findOrdersInIdListWithCustomer_a23eb1cd-33bb-4a5f-8949-ea6f41cce2be" parameterType="java.util.List" resultMap="OrderWithCustomerMap_3374323a-d5a6-4370-8b7b-5ef199959cf4">
+        SELECT
+            o.order_id, o.order_status, o.date_order_placed, o.order_details,
+            c.customer_id, c.customer_name, c.customer_details
+        FROM
+            Orders o
+        JOIN Customers c ON o.customer_id = c.customer_id
+        WHERE
+            o.order_id IN
+        <foreach close=")" collection="list" item="id" open="(" separator=",">
+            #{id}
+        </foreach>
+    </select>
+</mapper>

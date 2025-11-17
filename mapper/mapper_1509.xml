@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.countypublicsafety.mapper.CountyPublicSafetyMapper">
+    <select id="getSharedPoliceForce_d23a2504-5b02-4034-8ff5-47c9bc9e78c3" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT Police_force 
+        FROM county_public_safety 
+        WHERE LOCATION = #{location1} 
+        INTERSECT 
+        SELECT Police_force 
+        FROM county_public_safety 
+        WHERE LOCATION = #{location2}
+    </select>
+</mapper>

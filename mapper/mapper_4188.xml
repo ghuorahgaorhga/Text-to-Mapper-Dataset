@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.studenttranscriptstracking.mapper.AddressesMapper">
+    
+    
+    <select id="getAllAddresses_d60989fe-e691-439d-b07e-8495d42899b4" resultMap="getAllAddressesMap_ccd1d442-3b6f-4d79-8d02-9183577423ee">
+        SELECT line_1, line_2 FROM addresses
+    </select>
+    
+
+    <resultMap id="getAllAddressesMap_ccd1d442-3b6f-4d79-8d02-9183577423ee" type="com.studenttranscriptstracking.entity.AddressesEntity">
+        <result column="line_1" property="line1"/>
+        <result column="line_2" property="line2"/>
+    </resultMap>
+</mapper>

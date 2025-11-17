@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gameinjury.mapper.StadiumMapper">
+    <resultMap id="StadiumWithGamesResultMap_6907c472-fca2-4a3b-bc86-f38b6e9efa77" type="com.gameinjury.entity.StadiumEntity">
+        <id column="stadium_id" property="id"/>
+        <result column="stadium_name" property="name"/>
+        <result column="stadium_avg_attendance" property="averageAttendance"/>
+        <collection ofType="com.gameinjury.entity.GameEntity" property="gameList">
+            <id column="game_id" property="id"/>
+            <result column="game_season" property="season"/>
+            <result column="game_date" property="date"/>
+            <result column="game_home_team" property="homeTeam"/>
+            <result column="game_away_team" property="awayTeam"/>
+        </collection>
+    </resultMap>
+
+    <select id="findStadiumWithGames_f9737312-ab37-49a9-af18-6f3b704edd2d" parameterType="map" resultMap="StadiumWithGamesResultMap_6907c472-fca2-4a3b-bc86-f38b6e9efa77">
+        SELECT
+            s.id as stadium_id,
+            s.name as stadium_name,
+            s.Average_Attendance as stadium_avg_attendance,
+            g.id as game_id,
+            g.Season as game_season,
+            g.Date as game_date,
+            g.Home_team as game_home_team,
+            g.Away_team as game_away_team
+        FROM
+            stadium s
+        LEFT JOIN
+            game g ON s.id = g.stadium_id
+        <where>
+            <if test="stadiumName != null and stadiumName != ''">
+                s.name = #{stadiumName}
+            </if>
+            <if test="season != null">
+                AND g.Season = #{season}
+            </if>
+        </where>
+        ORDER BY g.Date ASC
+    </select>
+</mapper>

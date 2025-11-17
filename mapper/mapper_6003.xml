@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight1.mapper.FlightEntityMapper">
+    <resultMap id="FlightResultMap_e506aa39-0a17-4bf4-9752-d026625544d9" type="com.flight1.entity.FlightEntity">
+        <id column="flno" property="flno"/>
+        <result column="origin" property="origin"/>
+        <result column="destination" property="destination"/>
+        <result column="price" property="price"/>
+        <result column="distance" property="distance"/>
+    </resultMap>
+
+    <select id="findFlightsInDestinations_ae688035-0214-4ffb-b5c9-cff125929e85" parameterType="map" resultMap="FlightResultMap_e506aa39-0a17-4bf4-9752-d026625544d9">
+        SELECT flno, origin, destination, price, distance FROM flight
+        <where>
+            <if test="destinations != null and !destinations.isEmpty()">
+                destination IN
+                <foreach close=")" collection="destinations" item="dest" open="(" separator=",">
+                    #{dest}
+                </foreach>
+            </if>
+            <if test="minPrice != null">
+                AND price &gt;= #{minPrice}
+            </if>
+        </where>
+    </select>
+</mapper>

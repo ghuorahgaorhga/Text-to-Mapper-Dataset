@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.museumvisit.mapper.VisitEntityMapper">
+    <resultMap id="VisitWithMuseumResultMap_11426f25-ab42-4f4b-81c6-9780be4000b2" type="com.museumvisit.entity.VisitEntity">
+        <id column="v_museum_id" property="museumId"/>
+        <id column="v_visitor_id" property="visitorId"/>
+        <result column="v_num_of_ticket" property="numOfTicket"/>
+        <result column="v_total_spent" property="totalSpent"/>
+        <association javaType="com.museumvisit.entity.MuseumEntity" property="museumEntity">
+            <id column="m_museum_id" property="museumId"/>
+            <result column="m_name" property="name"/>
+            <result column="m_open_year" property="openYear"/>
+        </association>
+    </resultMap>
+
+    <select id="findVisitsByVisitorIds_51a0bc30-881c-4672-8996-c7a62a285e0e" parameterType="java.util.List" resultMap="VisitWithMuseumResultMap_11426f25-ab42-4f4b-81c6-9780be4000b2">
+        SELECT 
+            v.Museum_ID as v_museum_id,
+            v.visitor_ID as v_visitor_id,
+            v.Num_of_Ticket as v_num_of_ticket,
+            v.Total_spent as v_total_spent,
+            m.Museum_ID as m_museum_id,
+            m.Name as m_name,
+            m.Open_Year as m_open_year
+        FROM visit AS v
+        JOIN museum AS m ON v.Museum_ID = m.Museum_ID
+        WHERE v.visitor_ID IN
+        <foreach close=")" collection="list" item="visitorId" open="(" separator=",">
+            #{visitorId}
+        </foreach>
+    </select>
+</mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customerscardtransactions.mapper.CustomersMapper">
+  <select id="countCustomers_07570fe5-a0b8-46fc-807a-700faa4d50dc" resultType="java.lang.Integer">
+    SELECT count(*) FROM Customers
+  </select>
+</mapper>

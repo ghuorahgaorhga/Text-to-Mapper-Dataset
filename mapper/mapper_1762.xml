@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.loan1.mapper.BankMapper">
+  <select id="getAverageNoOfCustomers_10180b73-32fc-41ea-a983-64400e216e35" resultType="java.lang.Float">
+    SELECT avg(no_of_customers) FROM bank
+  </select>
+</mapper>

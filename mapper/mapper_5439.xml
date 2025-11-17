@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.universityrank.mapper.UniversityMapper">
+    <select id="countUniversitiesByStates_91cbb920-d751-4ee5-9612-f312ac9bb656" parameterType="java.util.Map" resultType="java.lang.Integer">
+        SELECT count(*)
+        FROM University
+        WHERE state = #{state1} OR state = #{state2}
+    </select>
+</mapper>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music2.mapper.PerformMapper">
+    
+    <select id="getInstrumentByMusicianNameAndSongTitle_14a6c43c-200b-4bbc-a005-1f8a54c8c5bf" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT T4.instrument
+        FROM Performance AS T1
+        JOIN Band AS T2 ON T1.bandmate = T2.id
+        JOIN Songs AS T3 ON T3.SongId = T1.SongId
+        JOIN Instruments AS T4 ON T4.songid = T3.songid AND T4.bandmateid = T2.id
+        WHERE T2.lastname = #{lastname} AND T3.title = #{title}
+    </select>
+    
+</mapper>

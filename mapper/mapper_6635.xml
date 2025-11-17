@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bookreview.mapper.BookEntityMapper">
+    <resultMap id="BookWithReviewResultMap_8cb188c3-8357-4392-82dd-8965f6d3aa8a" type="com.bookreview.entity.BookEntity">
+        <id column="book_id" property="bookId"/>
+        <result column="book_title" property="title"/>
+        <result column="book_type" property="type"/>
+        <result column="book_pages" property="pages"/>
+        <association javaType="com.bookreview.entity.ReviewEntity" property="reviewEntity">
+            <id column="review_id" property="reviewId"/>
+            <result column="review_rating" property="rating"/>
+            <result column="review_readers" property="readersInMillion"/>
+            <result column="review_rank" property="rank"/>
+        </association>
+    </resultMap>
+
+    <select id="findBooksWithReviews_de2546ff-47c8-4436-a8cf-bfd4a242d9c6" parameterType="map" resultMap="BookWithReviewResultMap_8cb188c3-8357-4392-82dd-8965f6d3aa8a">
+        SELECT 
+            b.Book_ID as book_id,
+            b.Title as book_title,
+            b.Type as book_type,
+            b.Pages as book_pages,
+            r.Review_ID as review_id,
+            r.Rating as review_rating,
+            r.Readers_in_Million as review_readers,
+            r.Rank as review_rank
+        FROM 
+            book b
+        LEFT JOIN 
+            review r ON b.Book_ID = r.Book_ID
+        <where>
+            <if test="bookType != null and bookType != ''">
+                b.Type = #{bookType}
+            </if>
+            <if test="minRating != null">
+                AND r.Rating &gt;= #{minRating}
+            </if>
+        </where>
+        ORDER BY r.Rating DESC
+    </select>
+</mapper>

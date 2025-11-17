@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dorm1.mapper.DormMapper">
+  <select id="findDormsWithoutAmenity_11a704a8-60dc-42ae-aa09-048cfecd85fb" resultType="java.lang.String">
+    SELECT dorm_name FROM dorm WHERE dormid NOT IN (SELECT dormid FROM has_amenity)
+  </select>
+</mapper>

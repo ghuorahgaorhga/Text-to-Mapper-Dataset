@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.newsreport.mapper.JournalistMapper">
+
+  <select id="countJournalists_3ec6cc40-8dc5-4347-bc70-2786204a1ceb" resultType="java.lang.Integer">
+    SELECT count(*) FROM journalist
+  </select>
+
+</mapper>

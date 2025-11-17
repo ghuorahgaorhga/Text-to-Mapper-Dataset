@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.racetrack.mapper.RaceMapper">
+    <select id="selectDistinctClass_7fe774f3-7d8f-41de-9526-2151e39b1cd0" resultType="java.lang.String">
+        SELECT DISTINCT CLASS FROM race
+    </select>
+</mapper>

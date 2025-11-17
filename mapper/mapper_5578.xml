@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocworkflow.mapper.DocumentsMapper">
+    
+    
+    <select id="selectDocumentDetails_77d2c257-0794-4688-8e61-a7320bfb96b6" resultMap="selectDocumentDetailsMap_3bff997e-2473-467b-8ad1-16de70ddf310">
+        SELECT document_name, document_description
+        FROM Documents
+    </select>
+    
+
+    <resultMap id="selectDocumentDetailsMap_3bff997e-2473-467b-8ad1-16de70ddf310" type="com.credocworkflow.entity.DocumentsEntity">
+        <result column="document_name" property="documentName"/>
+        <result column="document_description" property="documentDescription"/>
+    </resultMap>
+</mapper>

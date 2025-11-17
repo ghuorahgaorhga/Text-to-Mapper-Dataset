@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.filmrank.mapper.FilmMapper">
+    <resultMap id="listCountriesAndYearsMap_704e66b0-0d9d-43ba-909c-d5b0038d3a62" type="com.filmrank.entity.MarketEntity">
+        <result column="Country" property="country"/>
+        <collection ofType="com.filmrank.entity.FilmMarketEstimationEntity" property="filmMarketEstimationList">
+            <result column="Year" property="year"/>
+        </collection>
+    </resultMap>
+    <select id="listCountriesAndYears_67dc4b47-eba7-4085-9152-032884f4e5a2" resultMap="listCountriesAndYearsMap_704e66b0-0d9d-43ba-909c-d5b0038d3a62">
+        SELECT T2.Country, T1.Year
+        FROM film_market_estimation AS T1
+        JOIN market AS T2 ON T1.Market_ID = T2.Market_ID
+    </select>
+</mapper>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandinvoices.mapper.CustomersInvoicesMapper">
+    
+  
+    <select id="selectAccountDetailsByCustomerName_d90bb1ca-1205-45f5-a846-13427e16f988" parameterType="com.customersandinvoices.entity.CustomersEntity" resultMap="selectAccountDetailsByCustomerNameMap_d2a86ec3-ce65-4d12-a99c-3aee0656896e">
+    SELECT T1.account_name,
+           T1.other_account_details
+    FROM Accounts AS T1
+    JOIN Customers AS T2 ON T1.customer_id = T2.customer_id
+    WHERE T2.customer_first_name = #{customerFirstName}
+      AND T2.customer_last_name = #{customerLastName}
+  </select>
+    
+
+    <resultMap id="selectAccountDetailsByCustomerNameMap_d2a86ec3-ce65-4d12-a99c-3aee0656896e" type="com.customersandinvoices.entity.AccountsEntity">
+        <result column="account_name" property="accountName"/>
+        <result column="other_account_details" property="otherAccountDetails"/>
+    </resultMap>
+</mapper>

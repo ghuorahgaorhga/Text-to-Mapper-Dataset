@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.book2.mapper.BookMapper">
+    <select id="selectUnpublishedBooks_17c8a9b4-cf2d-4ba8-aede-05650d037e95" resultType="java.lang.String">
+        SELECT Title FROM book WHERE Book_ID NOT IN (SELECT Book_ID FROM publication)
+    </select>
+</mapper>

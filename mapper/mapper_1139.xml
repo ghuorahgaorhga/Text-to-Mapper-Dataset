@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cinema.mapper.CinemaMapper">
+	
+    
+	<select id="selectLocationAndCinemaCount_241e407e-3f2a-4278-b181-b87aa0267b1f" resultMap="selectLocationAndCinemaCountMap_796b81ef-3448-4317-bb31-d6cbc963ed7c">
+        SELECT LOCATION, count(*)
+        FROM cinema 
+        GROUP BY LOCATION
+    </select>
+	
+
+	<resultMap id="selectLocationAndCinemaCountMap_796b81ef-3448-4317-bb31-d6cbc963ed7c" type="java.util.Map">
+		<result column="LOCATION" property="location"/>
+		<result column="count(*)" property="cinemaCount"/>
+	</resultMap>
+</mapper>

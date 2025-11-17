@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mountainphotos.mapper.MountainMapper">
+    <resultMap id="MountainWithPhotosResultMap_0dc546b7-5dd6-4905-9a2a-90c8faf114b5" type="com.mountainphotos.entity.MountainEntity">
+        <id column="m_id" property="id"/>
+        <result column="m_name" property="name"/>
+        <result column="m_height" property="height"/>
+        <result column="m_range" property="range"/>
+        <collection ofType="com.mountainphotos.entity.PhotosEntity" property="photosList">
+            <id column="p_id" property="id"/>
+            <result column="p_name" property="name"/>
+        </collection>
+    </resultMap>
+
+    <select id="findMountainsByFlexibleCriteria_fde50f16-347b-4096-8e0f-228bc15808d6" parameterType="map" resultMap="MountainWithPhotosResultMap_0dc546b7-5dd6-4905-9a2a-90c8faf114b5">
+        SELECT
+            m.id AS m_id,
+            m.name AS m_name,
+            m.Height AS m_height,
+            m.Range AS m_range,
+            p.id AS p_id,
+            p.name AS p_name
+        FROM
+            mountain m
+        LEFT JOIN photos p ON m.id = p.mountain_id
+        <where>
+            <choose>
+                <when test="searchMode == 'BY_HEIGHT' and minHeight != null">
+                    m.Height &gt; #{minHeight}
+                </when>
+                <when test="searchMode == 'BY_RANGE' and range != null and range != ''">
+                    m.Range = #{range}
+                </when>
+                <otherwise>
+                    <if test="country != null and country != ''">
+                        m.Country = #{country}
+                    </if>
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

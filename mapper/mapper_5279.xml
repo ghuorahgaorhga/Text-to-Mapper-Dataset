@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.realestaterentals.mapper.RoomsMapper">
+	
+    
+	<select id="getRoomSizesAndCounts_d69bed0a-7ef0-42be-92f0-812a17af60a7" resultMap="getRoomSizesAndCountsMap_81c640d8-f5d8-42b8-8725-4c5295df1eab">
+        SELECT room_size, count(*)
+        FROM Rooms
+        GROUP BY room_size
+    </select>
+	
+
+	<resultMap id="getRoomSizesAndCountsMap_81c640d8-f5d8-42b8-8725-4c5295df1eab" type="java.util.Map">
+		<result column="room_size" property="roomSize"/>
+		<result column="count(*)" property="roomCount"/>
+	</resultMap>
+</mapper>

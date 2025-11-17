@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.headphonestore.mapper.StoreEntityMapper">
+    <resultMap id="StoreWithHeadphoneStockResultMap_140dc38d-81c6-44e5-987a-35c780eb6302" type="com.headphonestore.entity.StoreEntity">
+        <id column="store_id" property="storeId"/>
+        <result column="store_name" property="name"/>
+        <result column="neighborhood" property="neighborhood"/>
+        <collection ofType="com.headphonestore.entity.StockEntity" property="stockList">
+            <result column="quantity" property="quantity"/>
+            <association javaType="com.headphonestore.entity.HeadphoneEntity" property="headphoneEntity">
+                <id column="headphone_id" property="headphoneId"/>
+                <result column="model" property="model"/>
+                <result column="price" property="price"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findStoreWithInventory_22522401-78ac-4c8d-8aee-5f34b0d6c1cd" parameterType="java.lang.Integer" resultMap="StoreWithHeadphoneStockResultMap_140dc38d-81c6-44e5-987a-35c780eb6302">
+        SELECT 
+            s.Store_ID as store_id, 
+            s.Name as store_name, 
+            s.Neighborhood as neighborhood,
+            st.Quantity as quantity,
+            h.Headphone_ID as headphone_id,
+            h.Model as model,
+            h.Price as price
+        FROM store AS s
+        LEFT JOIN stock AS st ON s.Store_ID = st.Store_ID
+        LEFT JOIN headphone AS h ON st.Headphone_ID = h.Headphone_ID
+        WHERE s.Store_ID = #{storeId}
+    </select>
+</mapper>

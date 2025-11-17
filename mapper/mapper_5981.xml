@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.insuranceandeclaims.mapper.CustomersEntityMapper">
+    <resultMap id="CustomerWithPoliciesAndClaimsMap_8bffec53-b33f-43cb-929f-93fee1bbb269" type="com.insuranceandeclaims.entity.CustomersEntity">
+        <id column="customer_id" property="customerId"/>
+        <result column="customer_details" property="customerDetails"/>
+        <collection ofType="com.insuranceandeclaims.entity.PoliciesEntity" property="policiesList">
+            <id column="policy_id" property="policyId"/>
+            <result column="policy_type_code" property="policyTypeCode"/>
+            <result column="start_date" property="startDate"/>
+            <result column="end_date" property="endDate"/>
+            <collection ofType="com.insuranceandeclaims.entity.ClaimHeadersEntity" property="claimHeadersList">
+                <id column="claim_header_id" property="claimHeaderId"/>
+                <result column="claim_status_code" property="claimStatusCode"/>
+                <result column="date_of_claim" property="dateOfClaim"/>
+                <result column="amount_claimed" property="amountClaimed"/>
+            </collection>
+        </collection>
+    </resultMap>
+
+    <select id="findCustomerWithPoliciesAndClaims_ecd0266d-d822-4e36-81d6-dab1122547ff" parameterType="java.lang.Integer" resultMap="CustomerWithPoliciesAndClaimsMap_8bffec53-b33f-43cb-929f-93fee1bbb269">
+        SELECT
+            c.Customer_ID AS customer_id,
+            c.Customer_Details AS customer_details,
+            p.Policy_ID AS policy_id,
+            p.Policy_Type_Code AS policy_type_code,
+            p.Start_Date AS start_date,
+            p.End_Date AS end_date,
+            ch.Claim_Header_ID AS claim_header_id,
+            ch.Claim_Status_Code AS claim_status_code,
+            ch.Date_of_Claim AS date_of_claim,
+            ch.Amount_Claimed AS amount_claimed
+        FROM Customers c
+        LEFT JOIN Policies p ON c.Customer_ID = p.Customer_ID
+        LEFT JOIN Claim_Headers ch ON p.Policy_ID = ch.Policy_ID
+        WHERE c.Customer_ID = #{customerId}
+    </select>
+</mapper>

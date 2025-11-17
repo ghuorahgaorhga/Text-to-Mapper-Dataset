@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.localgovtmdm.mapper.CmiCrossReferencesMapper">
+    <resultMap id="SimpleCrossRefResultMap_2694abee-52e3-442c-b4c8-6eb3cc7ba173" type="com.localgovtmdm.entity.CmiCrossReferencesEntity">
+        <id column="cmi_cross_ref_id" property="cmiCrossRefId"/>
+        <result column="master_customer_id" property="masterCustomerId"/>
+        <result column="source_system_code" property="sourceSystemCode"/>
+    </resultMap>
+
+    <select id="findCrossReferencesByPriority_8d0776c0-1e64-4813-a402-ab689c92e0d0" parameterType="map" resultMap="SimpleCrossRefResultMap_2694abee-52e3-442c-b4c8-6eb3cc7ba173">
+        SELECT
+            cmi_cross_ref_id,
+            master_customer_id,
+            source_system_code
+        FROM
+            CMI_Cross_References
+        <where>
+            <choose>
+                <when test="cmiCrossRefId != null">
+                    cmi_cross_ref_id = #{cmiCrossRefId}
+                </when>
+                <when test="masterCustomerId != null">
+                    master_customer_id = #{masterCustomerId}
+                </when>
+                <when test="sourceSystemCode != null and sourceSystemCode != ''">
+                    source_system_code = #{sourceSystemCode}
+                </when>
+            </choose>
+        </where>
+    </select>
+</mapper>

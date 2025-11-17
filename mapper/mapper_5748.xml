@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.productcatalog.mapper.CatalogContentsMapper">
+    <resultMap id="productWithHierarchyResultMap_a52f967a-e094-4b9b-b050-ddedc8edee4c" type="com.productcatalog.entity.CatalogContentsEntity">
+        <id column="cc_entry_id" property="catalogEntryId"/>
+        <result column="cc_entry_name" property="catalogEntryName"/>
+        <result column="cc_stock_number" property="productStockNumber"/>
+        <association javaType="com.productcatalog.entity.CatalogStructureEntity" property="catalogStructureEntity">
+            <id column="cs_level_number" property="catalogLevelNumber"/>
+            <result column="cs_level_name" property="catalogLevelName"/>
+            <association javaType="com.productcatalog.entity.CatalogsEntity" property="catalogsEntity">
+                <id column="c_catalog_id" property="catalogId"/>
+                <result column="c_catalog_name" property="catalogName"/>
+                <result column="c_catalog_publisher" property="catalogPublisher"/>
+            </association>
+        </association>
+    </resultMap>
+
+    <select id="findProductWithHierarchyById_5b2062b9-44bd-4dcc-8951-8266ff8a29f2" parameterType="java.lang.Integer" resultMap="productWithHierarchyResultMap_a52f967a-e094-4b9b-b050-ddedc8edee4c">
+        SELECT
+            cc.catalog_entry_id as cc_entry_id,
+            cc.catalog_entry_name as cc_entry_name,
+            cc.product_stock_number as cc_stock_number,
+            cs.catalog_level_number as cs_level_number,
+            cs.catalog_level_name as cs_level_name,
+            c.catalog_id as c_catalog_id,
+            c.catalog_name as c_catalog_name,
+            c.catalog_publisher as c_catalog_publisher
+        FROM
+            Catalog_Contents cc
+        JOIN
+            Catalog_Structure cs ON cc.catalog_level_number = cs.catalog_level_number
+        JOIN
+            Catalogs c ON cs.catalog_id = c.catalog_id
+        WHERE
+            cc.catalog_entry_id = #{value}
+    </select>
+</mapper>

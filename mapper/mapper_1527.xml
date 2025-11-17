@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.inn1.mapper.ReservationsMapper">
+
+    <select id="countMaxOccupancyReached_f3a420fa-c759-4f34-8e81-98a60cf5e198" resultType="java.lang.Integer">
+        SELECT count(*) 
+        FROM Reservations AS T1 
+        JOIN Rooms AS T2 
+        ON T1.Room = T2.RoomId 
+        WHERE T2.maxOccupancy = T1.Adults + T1.Kids
+    </select>
+
+</mapper>

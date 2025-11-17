@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.headphonestore.mapper.HeadphoneEntityMapper">
+    <resultMap id="HeadphoneBaseResultMap_4ad0255b-0bc0-450b-8e70-c8bb89d77db5" type="com.headphonestore.entity.HeadphoneEntity">
+        <id column="Headphone_ID" property="headphoneId"/>
+        <result column="Model" property="model"/>
+        <result column="Class" property="clazz"/>
+        <result column="Driver-matched_dB" property="driverMatchedDb"/>
+        <result column="Construction" property="construction"/>
+        <result column="Earpads" property="earpads"/>
+        <result column="Price" property="price"/>
+    </resultMap>
+
+    <select id="findHeadphonesByModelsInBatch_a9f04a47-1611-4337-af6b-2ad390cecad1" parameterType="map" resultMap="HeadphoneBaseResultMap_4ad0255b-0bc0-450b-8e70-c8bb89d77db5">
+        SELECT
+            Headphone_ID, Model, Class, "Driver-matched_dB", Construction, Earpads, Price
+        FROM
+            headphone
+        WHERE
+            Model IN
+        <foreach close=")" collection="modelList" item="item" open="(" separator=",">
+            #{item}
+        </foreach>
+    </select>
+</mapper>

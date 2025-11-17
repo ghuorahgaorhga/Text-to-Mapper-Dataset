@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.departmentmanagement.mapper.DepartmentMapper">
+    <resultMap id="DepartmentWithManagementHeadsMap_661b9f28-7598-4b9f-8f07-139e12da892e" type="com.departmentmanagement.entity.DepartmentEntity">
+        <id column="Department_ID" property="departmentId"/>
+        <result column="Name" property="name"/>
+        <collection ofType="com.departmentmanagement.entity.ManagementEntity" property="managementList">
+            <result column="temporary_acting" property="temporaryActing"/>
+            <association javaType="com.departmentmanagement.entity.HeadEntity" property="headEntity">
+                <id column="head_ID" property="headId"/>
+                <result column="head_name" property="name"/>
+                <result column="age" property="age"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findDepartmentWithOldestHead_8512c96b-6f9d-47c3-9970-5ce8f6acc679" resultMap="DepartmentWithManagementHeadsMap_661b9f28-7598-4b9f-8f07-139e12da892e">
+        SELECT
+            d.Department_ID, d.Name, m.temporary_acting, h.head_ID, h.name as head_name, h.age
+        FROM
+            department d
+        JOIN management m ON d.Department_ID = m.department_ID
+        JOIN head h ON m.head_ID = h.head_ID
+        WHERE h.age = (SELECT MAX(age) FROM head)
+    </select>
+</mapper>

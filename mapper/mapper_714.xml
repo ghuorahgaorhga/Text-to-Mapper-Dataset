@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.apartmentrentals.mapper.ApartmentBookingsMapper">
+    <select id="getApartmentsWithBookingStatus_11572e2c-0d8c-4c94-aa8c-95bffc100977" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT T2.apt_number
+        FROM Apartment_Bookings AS T1
+        JOIN Apartments AS T2 ON T1.apt_id = T2.apt_id
+        WHERE T1.booking_status_code = #{status1}
+        INTERSECT
+        SELECT T2.apt_number
+        FROM Apartment_Bookings AS T1
+        JOIN Apartments AS T2 ON T1.apt_id = T2.apt_id
+        WHERE T1.booking_status_code = #{status2}
+    </select>
+</mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pokerplayer.mapper.PeopleMapper">
+    <select id="countDistinctNationalities_389a218c-fb6e-4529-9820-450100ad1757" resultType="java.lang.Integer">
+        SELECT count(DISTINCT Nationality) FROM people
+    </select>
+</mapper>

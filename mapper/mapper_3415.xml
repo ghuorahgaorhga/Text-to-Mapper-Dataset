@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandaddresses.dao.CustomerContactChannelsMapper">
+    <select id="getChannelCodesUsedLessThanFiveTimes_fb782fb4-6139-4ba1-85c1-de4bb11b7c7f" resultType="java.lang.String">
+        SELECT channel_code 
+        FROM customer_contact_channels 
+        GROUP BY channel_code 
+        HAVING count(customer_id) &lt; 5
+    </select>
+</mapper>

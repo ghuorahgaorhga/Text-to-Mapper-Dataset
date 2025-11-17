@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crethemepark.mapper.HotelsMapper">
+    <select id="getStarRatingDescriptionsByPrice_dc5ecdc2-261c-421d-80f4-aff17f37227f" parameterType="java.lang.Double" resultType="java.lang.String">
+        SELECT T2.star_rating_description 
+        FROM HOTELS AS T1 
+        JOIN Ref_Hotel_Star_Ratings AS T2 
+        ON T1.star_rating_code = T2.star_rating_code 
+        WHERE T1.price_range &gt; #{priceRange}
+    </select>
+</mapper>

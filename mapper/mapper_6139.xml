@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pilotrecord.mapper.AircraftEntityMapper">
+    <resultMap id="AircraftWithRecordsResultMap_ac2adae2-31bb-4430-84af-1c6409dd4788" type="com.pilotrecord.entity.AircraftEntity">
+        <id column="ac_id" property="aircraftId"/>
+        <result column="ac_manufacturer" property="manufacturer"/>
+        <result column="ac_model" property="model"/>
+        <collection ofType="com.pilotrecord.entity.PilotRecordEntity" property="pilotRecordList">
+            <id column="pr_id" property="recordId"/>
+            <result column="pr_date" property="date"/>
+        </collection>
+    </resultMap>
+
+    <select id="findAircraftWithRecordsByManufacturer_826c89a5-c135-4b63-b574-29de8c6cb0d2" parameterType="java.lang.String" resultMap="AircraftWithRecordsResultMap_ac2adae2-31bb-4430-84af-1c6409dd4788">
+        SELECT 
+            a.Aircraft_ID as ac_id,
+            a.Manufacturer as ac_manufacturer,
+            a.Model as ac_model,
+            pr.Record_ID as pr_id,
+            pr.Date as pr_date
+        FROM aircraft a
+        LEFT JOIN pilot_record pr ON a.Aircraft_ID = pr.Aircraft_ID
+        WHERE a.Manufacturer = #{manufacturer}
+    </select>
+</mapper>

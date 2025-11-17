@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.institutionsports.mapper.InstitutionMapper">
+
+  <select id="selectStadiumWithLargestEnrollment_eaeaa663-9e44-4c4c-b50f-630e648b7c2b" resultType="java.lang.String">
+    SELECT Stadium 
+    FROM institution 
+    ORDER BY Enrollment DESC 
+    LIMIT 1
+  </select>
+
+</mapper>

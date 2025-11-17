@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college3.mapper.DepartmentMapper">
+
+    <select id="findDepartmentsWithNoMinors_e7a595b3-e09f-48d9-9ba9-2287f339479a" resultType="java.lang.String">
+        SELECT DName FROM DEPARTMENT
+        EXCEPT
+        SELECT T1.DName FROM DEPARTMENT AS T1
+        JOIN MINOR_IN AS T2 ON T1.DNO  =  T2.DNO;
+    </select>
+</mapper>

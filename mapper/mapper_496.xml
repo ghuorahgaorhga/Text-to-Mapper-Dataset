@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.insurancefnol.mapper.ServicesMapper">
+    <select id="findServicesUsedMoreThanTwice_c582fd7b-2bd2-45c4-97a2-35bea74f8ce2" resultType="java.lang.String">
+        SELECT t2.service_name 
+        FROM first_notification_of_loss AS t1 
+        JOIN services AS t2 
+        ON t1.service_id = t2.service_id 
+        GROUP BY t1.service_id 
+        HAVING count(*) &gt; 2
+    </select>
+</mapper>

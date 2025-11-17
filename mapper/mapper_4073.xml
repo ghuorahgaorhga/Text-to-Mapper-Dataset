@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoctemplatemgt.mapper.DocumentsMapper">
+    
+  
+    <select id="findMostUsedTemplate_5cd99e92-5967-442a-bd16-6239615084b8" resultMap="findMostUsedTemplateMap_cb336b4b-3fc2-4561-9449-1656a275cead">
+    SELECT T1.template_id, T2.Template_Type_Code 
+    FROM Documents AS T1 
+    JOIN Templates AS T2 ON T1.template_id = T2.template_id 
+    GROUP BY T1.template_id 
+    ORDER BY count(*) DESC 
+    LIMIT 1
+  </select>
+    
+
+    <resultMap id="findMostUsedTemplateMap_cb336b4b-3fc2-4561-9449-1656a275cead" type="com.credoctemplatemgt.entity.TemplatesEntity">
+        <result column="template_id" property="templateId"/>
+        <result column="Template_Type_Code" property="templateTypeCode"/>
+    </resultMap>
+</mapper>

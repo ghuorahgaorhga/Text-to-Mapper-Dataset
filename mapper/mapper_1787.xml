@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.loan1.mapper.CustomerMapper">
+    
+    
+    <select id="findCustomersWithLoanAmountGreaterThan_d7cd32a9-41a6-4069-83be-86f9c9252ce3" parameterType="java.lang.Integer" resultMap="findCustomersWithLoanAmountGreaterThanMap_e119d964-6fb1-4407-a16f-a0ea4b878b7c">
+        SELECT T1.cust_name, T1.acc_type 
+        FROM customer AS T1 
+        JOIN loan AS T2 ON T1.cust_id = T2.cust_id 
+        GROUP BY T1.cust_name
+        HAVING SUM(T2.amount) &gt; #{amount}
+    </select>
+    
+
+    <resultMap id="findCustomersWithLoanAmountGreaterThanMap_e119d964-6fb1-4407-a16f-a0ea4b878b7c" type="com.loan1.entity.CustomerEntity">
+        <result column="cust_name" property="custName"/>
+        <result column="acc_type" property="accType"/>
+    </resultMap>
+</mapper>

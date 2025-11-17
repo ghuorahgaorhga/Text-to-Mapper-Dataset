@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.world1.mapper.CountryMapper">
+    <select id="countOfficialLanguagesByCountry_d62fcf0d-e231-4dd4-832a-68afe30e2d1e" parameterType="java.util.Map" resultType="java.lang.Integer">
+        SELECT COUNT(*) 
+        FROM country AS T1 
+        JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode 
+        WHERE T1.Name = #{countryName} 
+        AND IsOfficial = #{isOfficial}
+    </select>
+</mapper>

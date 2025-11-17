@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gameinjury.mapper.StadiumMapper">
+    
+
+    
+    <select id="selectStadiumWithNoAccidents_d31256b4-3bca-429b-8f54-d50fc3f2a86a" resultMap="selectStadiumWithNoAccidentsMap_20dc43ba-9472-48d7-b90a-ce53d465a344">
+        SELECT name, average_attendance, total_attendance
+        FROM stadium
+        EXCEPT
+        SELECT T2.name, T2.average_attendance, T2.total_attendance
+        FROM game AS T1
+        JOIN stadium AS T2 ON T1.stadium_id = T2.id
+        JOIN injury_accident AS T3 ON T1.id = T3.game_id
+    </select>
+    
+
+
+    <resultMap id="selectStadiumWithNoAccidentsMap_20dc43ba-9472-48d7-b90a-ce53d465a344" type="com.gameinjury.entity.StadiumEntity">
+        <result column="name" property="name"/>
+        <result column="average_attendance" property="averageAttendance"/>
+        <result column="total_attendance" property="totalAttendance"/>
+    </resultMap>
+</mapper>

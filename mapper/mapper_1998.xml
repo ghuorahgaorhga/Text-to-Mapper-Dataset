@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.manufacturer.mapper.ManufacturerMapper">
+	
+    
+	<select id="getStatsForManufacturersBeforeYear_a42e2792-833c-435d-aa9d-390e7c8681d8" parameterType="java.lang.Integer" resultMap="getStatsForManufacturersBeforeYearMap_bca2082d-cd64-47cd-8e3d-bd5a839440e4">
+        SELECT max(num_of_shops), avg(num_of_factories)
+        FROM manufacturer
+        WHERE open_year &lt; #{year}
+    </select>
+	
+
+	<resultMap id="getStatsForManufacturersBeforeYearMap_bca2082d-cd64-47cd-8e3d-bd5a839440e4" type="java.util.Map">
+		<result column="max(num_of_shops)" property="maxNumOfShops"/>
+		<result column="avg(num_of_factories)" property="avgNumOfFactories"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.documentmanagement.mapper.UsersMapper">
+	
+  
+	<select id="findNumberOfUsersInEachRole_53a21341-4fdd-4884-8ac1-ab0f0c06844a" resultMap="findNumberOfUsersInEachRoleMap_1296f551-96c5-42f6-8bd6-b98ae573b081">
+    SELECT count(*), role_code
+    FROM users 
+    GROUP BY role_code
+  </select>
+	
+
+	<resultMap id="findNumberOfUsersInEachRoleMap_1296f551-96c5-42f6-8bd6-b98ae573b081" type="java.util.Map">
+		<result column="count(*)" property="userCount"/>
+		<result column="role_code" property="roleCode"/>
+	</resultMap>
+</mapper>

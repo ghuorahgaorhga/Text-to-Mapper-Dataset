@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college3.mapper.CourseMapper">
+    <select id="countCoursesWithMoreThanCredits_266eb05a-82a4-4906-97e5-8282169cc392" parameterType="java.lang.Integer" resultType="java.lang.Integer">
+        SELECT count(*) FROM COURSE WHERE Credits &gt; #{credits}
+    </select>
+</mapper>

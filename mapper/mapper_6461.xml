@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ridingclub.mapper.PlayerMapper">
+    <resultMap id="PlayerResultMap_49a361f8-afac-49e0-b64f-6c32815606aa" type="com.ridingclub.entity.PlayerEntity">
+        <id column="Player_ID" property="playerId"/>
+        <result column="Sponsor_name" property="sponsorName"/>
+        <result column="Player_name" property="playerName"/>
+        <result column="Gender" property="gender"/>
+        <result column="Residence" property="residence"/>
+    </resultMap>
+
+    <select id="findPlayersByNames_9d530123-12ef-4478-81d7-ff68b19de344" parameterType="list" resultMap="PlayerResultMap_49a361f8-afac-49e0-b64f-6c32815606aa">
+        SELECT
+            Player_ID, Sponsor_name, Player_name, Gender, Residence
+        FROM player
+        WHERE Player_name IN
+        <foreach close=")" collection="list" item="name" open="(" separator=",">
+            #{name}
+        </foreach>
+    </select>
+</mapper>

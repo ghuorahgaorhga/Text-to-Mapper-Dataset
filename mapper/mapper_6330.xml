@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight1.mapper.FlightEntityMapper">
+    <resultMap id="FlightWithAircraftResultMap_ebd3d5aa-0a0b-4ea8-922d-b42c073030eb" type="com.flight1.entity.FlightEntity">
+        <id column="flight_flno" property="flno"/>
+        <result column="flight_origin" property="origin"/>
+        <result column="flight_destination" property="destination"/>
+        <result column="flight_price" property="price"/>
+        <association javaType="com.flight1.entity.AircraftEntity" property="aircraftEntity">
+            <id column="aircraft_aid" property="aid"/>
+            <result column="aircraft_name" property="name"/>
+            <result column="aircraft_distance" property="distance"/>
+        </association>
+    </resultMap>
+
+    <select id="findFlightsWithAircraft_3bfe3d58-cc65-4efa-bfa3-8f5db9e3a297" parameterType="map" resultMap="FlightWithAircraftResultMap_ebd3d5aa-0a0b-4ea8-922d-b42c073030eb">
+        SELECT
+            f.flno as flight_flno,
+            f.origin as flight_origin,
+            f.destination as flight_destination,
+            f.price as flight_price,
+            a.aid as aircraft_aid,
+            a.name as aircraft_name,
+            a.distance as aircraft_distance
+        FROM
+            flight f
+        JOIN
+            aircraft a ON f.aid = a.aid
+        <where>
+            <if test="origin != null and origin != ''">
+                f.origin = #{origin}
+            </if>
+            <if test="destination != null and destination != ''">
+                AND f.destination = #{destination}
+            </if>
+        </where>
+    </select>
+</mapper>

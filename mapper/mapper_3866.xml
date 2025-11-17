@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackingorders.mapper.OrdersMapper">
+	
+    
+	<select id="findCustomersWithAtLeastTwoOrders_47125e4c-12aa-4489-860d-3f39d10c323b" parameterType="java.lang.Integer" resultMap="findCustomersWithAtLeastTwoOrdersMap_5bd98625-4f12-4b29-a45d-3348edc619eb">
+        SELECT T2.customer_name, count(*)
+        FROM orders AS T1 
+        JOIN customers AS T2 
+        ON T1.customer_id = T2.customer_id 
+        GROUP BY T2.customer_id 
+        HAVING count(*) &gt;= #{minOrders}
+    </select>
+	
+
+	<resultMap id="findCustomersWithAtLeastTwoOrdersMap_5bd98625-4f12-4b29-a45d-3348edc619eb" type="java.util.Map">
+		<result column="customer_name" property="customerName"/>
+		<result column="count(*)" property="orderCount"/>
+	</resultMap>
+</mapper>

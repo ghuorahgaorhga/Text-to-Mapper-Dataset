@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.planet1.mapper.EmployeeMapper">
+    <select id="selectAverageSalaryByPosition_1f8e5266-a5e8-4df4-ab90-9f30cb260d00" parameterType="java.lang.String" resultType="java.lang.Double">
+        SELECT avg(Salary)
+        FROM Employee
+        WHERE POSITION = #{position}
+    </select>
+</mapper>

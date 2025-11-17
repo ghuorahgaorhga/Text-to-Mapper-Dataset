@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandaddresses.mapper.ProductMapper">
+    
+    
+    <select id="findProductWithLargestOrderQuantity_54650c13-d485-4688-95c1-2dc60c675dfc" resultMap="findProductWithLargestOrderQuantityMap_22deaf8e-3418-4d7c-acd5-1aedcbeeafdf">
+        SELECT t2.product_details, t2.product_id
+        FROM order_items AS t1
+        JOIN products AS t2 ON t1.product_id = t2.product_id
+        GROUP BY t1.product_id
+        ORDER BY SUM(t1.order_quantity) DESC
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="findProductWithLargestOrderQuantityMap_22deaf8e-3418-4d7c-acd5-1aedcbeeafdf" type="com.customersandaddresses.entity.ProductsEntity">
+        <result column="product_details" property="productDetails"/>
+        <result column="product_id" property="productId"/>
+    </resultMap>
+</mapper>

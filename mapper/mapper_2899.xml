@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credramaworkshopgroups.mapper.RefServiceTypesMapper">
+    
+  
+    <select id="selectMostPerformedServiceType_cc428806-24bd-4be2-8eb6-ea3a81093385" resultMap="selectMostPerformedServiceTypeMap_37241321-7ed0-49d5-8932-07c496f89d65">
+    SELECT T1.Service_Type_Description , T1.Service_Type_Code
+    FROM Ref_Service_Types AS T1
+    JOIN Services AS T2
+    ON T1.Service_Type_Code = T2.Service_Type_Code
+    GROUP BY T1.Service_Type_Code
+    ORDER BY COUNT(*) DESC
+    LIMIT 1
+  </select>
+    
+
+    <resultMap id="selectMostPerformedServiceTypeMap_37241321-7ed0-49d5-8932-07c496f89d65" type="com.credramaworkshopgroups.entity.RefServiceTypesEntity">
+        <result column="Service_Type_Description" property="serviceTypeDescription"/>
+        <result column="Service_Type_Code" property="serviceTypeCode"/>
+    </resultMap>
+</mapper>

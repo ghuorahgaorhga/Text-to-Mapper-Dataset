@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.icfp1.mapper.AuthorMapper">
+    <resultMap id="AuthorResultMap_f5bd5ae4-2786-4350-a955-cfaaa8c51d1a" type="com.icfp1.entity.AuthorsEntity">
+        <id column="authID" property="authID"/>
+        <result column="lname" property="lname"/>
+        <result column="fname" property="fname"/>
+    </resultMap>
+
+    <select id="searchAuthors_074d90dc-48b3-4e5e-9641-f8410656c7de" parameterType="map" resultMap="AuthorResultMap_f5bd5ae4-2786-4350-a955-cfaaa8c51d1a">
+        SELECT DISTINCT
+            a.authID,
+            a.lname,
+            a.fname
+        FROM Authors a
+        <choose>
+            <when test="searchType == 'byInstitutionName'">
+                JOIN Authorship au ON a.authID = au.authID
+                JOIN Inst i ON au.instID = i.instID
+                WHERE i.name = #{searchValue}
+            </when>
+            <when test="searchType == 'byPaperTitle'">
+                JOIN Authorship au ON a.authID = au.authID
+                JOIN Papers p ON au.paperID = p.paperID
+                WHERE p.title LIKE #{searchValue}
+            </when>
+            <otherwise>
+                WHERE a.lname = #{searchValue}
+            </otherwise>
+        </choose>
+        ORDER BY a.lname, a.fname
+    </select>
+</mapper>

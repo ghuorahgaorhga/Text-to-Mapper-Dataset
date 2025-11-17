@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.formula1.mapper.ResultsMapper">
+
+  <select id="countDriversInRace_af1f858a-388f-451d-adff-f6ee86a7173a" parameterType="java.util.Map" resultType="java.lang.Integer">
+    SELECT count(*) 
+    FROM results AS T1 
+    JOIN races AS T2 ON T1.raceid = T2.raceid 
+    WHERE T2.name = #{raceName} AND T2.year = #{year}
+  </select>
+
+</mapper>

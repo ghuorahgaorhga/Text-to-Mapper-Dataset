@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackingsoftwareproblems.mapper.ProblemMapper">
+      <select id="findCommonReportedProducts_15f539ec-a296-406e-8f12-2ea8ba5cc4ef" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT 
+            T2.product_name 
+        FROM 
+            problems AS T1 
+        JOIN 
+            product AS T2 
+        JOIN 
+            staff AS T3 
+        ON 
+            T1.product_id = T2.product_id 
+            AND T1.reported_by_staff_id = T3.staff_id 
+        WHERE 
+            T3.staff_first_name = #{staffFirstName1} 
+            AND T3.staff_last_name = #{staffLastName1} 
+        INTERSECT 
+        SELECT 
+            T2.product_name 
+        FROM 
+            problems AS T1 
+        JOIN 
+            product AS T2 
+        JOIN 
+            staff AS T3 
+        ON 
+            T1.product_id = T2.product_id 
+            AND T1.reported_by_staff_id = T3.staff_id 
+        WHERE 
+            T3.staff_first_name = #{staffFirstName2} 
+            AND T3.staff_last_name = #{staffLastName2}
+      </select>
+  </mapper>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.departmentstore.mapper.DepartmentStoreMapper">
+    <select id="countDepartmentStoresByChainName_fb5780aa-9fdf-43d7-bcd6-44d543d171f4" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT count(*) 
+        FROM department_stores AS T1 
+        JOIN department_store_chain AS T2 
+        ON T1.dept_store_chain_id = T2.dept_store_chain_id 
+        WHERE T2.dept_store_chain_name = #{deptStoreChainName}
+    </select>
+</mapper>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dorm1.mapper.StudentMapper">
+	
+    
+	<select id="findAvgAndMaxAgeBySex_15bf0220-8874-42fe-9cc6-cc582a3316ce" resultMap="findAvgAndMaxAgeBySexMap_7dfca01f-a606-4dc8-833d-8198f2ef4481">
+        SELECT avg(age), max(age), sex
+        FROM student 
+        GROUP BY sex
+    </select>
+	
+
+	<resultMap id="findAvgAndMaxAgeBySexMap_7dfca01f-a606-4dc8-833d-8198f2ef4481" type="java.util.Map">
+		<result column="avg(age)" property="avgAge"/>
+		<result column="max(age)" property="maxAge"/>
+		<result column="sex" property="sex"/>
+	</resultMap>
+</mapper>

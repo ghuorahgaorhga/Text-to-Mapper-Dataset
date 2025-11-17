@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wta1.mapper.MatchesMapper">
+    <select id="countDistinctLoserNames_cc97faa2-4ff7-4689-8977-47b412c0782a" resultType="java.lang.Integer">
+        SELECT count(DISTINCT loser_name) FROM matches
+    </select>
+</mapper>

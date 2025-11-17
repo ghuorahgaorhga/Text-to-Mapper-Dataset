@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.network2.mapper.PersonMapper">
+    
+
+  
+    <select id="selectPersonByFriends_df91d162-dd79-48e9-9055-7b988bc838a0" parameterType="java.util.Map" resultMap="selectPersonByFriendsMap_9545acbc-9aae-4708-bf69-b7519be718b5">
+    SELECT DISTINCT T1.name, T1.age
+    FROM Person AS T1
+    JOIN PersonFriend AS T2 ON T1.name = T2.name
+    WHERE T2.friend = #{friend1} OR T2.friend = #{friend2}
+  </select>
+    
+
+
+    <resultMap id="selectPersonByFriendsMap_9545acbc-9aae-4708-bf69-b7519be718b5" type="com.network2.entity.PersonEntity">
+        <result column="name" property="name"/>
+        <result column="age" property="age"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bike1.mapper.StationEntityMapper">
+    <resultMap id="StationWithStatusHistoryResultMap_bbbe60a0-1093-4cea-98c5-7cbacfd1093b" type="com.bike1.entity.StationEntity">
+        <id column="s_id" property="id"/>
+        <result column="s_name" property="name"/>
+        <result column="s_city" property="city"/>
+        <result column="s_dock_count" property="dockCount"/>
+        <collection ofType="com.bike1.entity.StatusEntity" property="statusList">
+            <result column="st_bikes_available" property="bikesAvailable"/>
+            <result column="st_docks_available" property="docksAvailable"/>
+            <result column="st_time" property="time"/>
+        </collection>
+    </resultMap>
+
+    <select id="findStationsWithStatusHistory_59e05211-6c20-4b3f-b950-50b6b37c0dc6" parameterType="map" resultMap="StationWithStatusHistoryResultMap_bbbe60a0-1093-4cea-98c5-7cbacfd1093b">
+        SELECT
+            s.id as s_id,
+            s.name as s_name,
+            s.city as s_city,
+            s.dock_count as s_dock_count,
+            st.bikes_available as st_bikes_available,
+            st.docks_available as st_docks_available,
+            st.time as st_time
+        FROM
+            station s
+        LEFT JOIN
+            status st ON s.id = st.station_id
+        <where>
+            <if test="city != null and city != ''">
+                s.city = #{city}
+            </if>
+            <if test="minDockCount != null">
+                AND s.dock_count &gt;= #{minDockCount}
+            </if>
+        </where>
+        ORDER BY s.name, st.time DESC
+    </select>
+</mapper>

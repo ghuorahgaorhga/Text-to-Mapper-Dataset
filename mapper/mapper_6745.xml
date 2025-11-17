@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.realestaterentals.mapper.PropertiesEntityMapper">
+    <resultMap id="PropertyWithOwnerResultMap_e5cc2ed6-3a69-4d72-93aa-b2255e1492d3" type="com.realestaterentals.entity.PropertiesEntity">
+        <id column="property_id" property="propertyId"/>
+        <result column="property_name" property="propertyName"/>
+        <association javaType="com.realestaterentals.entity.UsersEntity" property="usersEntity">
+            <id column="owner_user_id" property="userId"/>
+            <result column="first_name" property="firstName"/>
+            <result column="last_name" property="lastName"/>
+        </association>
+    </resultMap>
+    
+    <select id="findPropertiesByPropertyTypeCodes_6211ae27-1357-441f-8779-6ad96c76ed80" parameterType="java.util.List" resultMap="PropertyWithOwnerResultMap_e5cc2ed6-3a69-4d72-93aa-b2255e1492d3">
+        SELECT
+            p.property_id, p.property_name, p.owner_user_id,
+            u.first_name, u.last_name
+        FROM 
+            Properties p
+        JOIN 
+            Users u on p.owner_user_id = u.user_id
+        WHERE 
+            p.property_type_code IN
+        <foreach close=")" collection="list" item="code" open="(" separator=",">
+            #{code}
+        </foreach>
+    </select>
+</mapper>

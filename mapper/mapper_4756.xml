@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.book1.mapper.ClientMapper">
+    
+    
+    <select id="selectAllClients_78f7d88d-2dfa-4e6f-b84e-72bd1cff3300" resultMap="selectAllClientsMap_a9ab7aa1-f6a0-4ec9-989e-552220ff1a5b">
+        SELECT name, address 
+        FROM Client
+    </select>
+    
+
+    <resultMap id="selectAllClientsMap_a9ab7aa1-f6a0-4ec9-989e-552220ff1a5b" type="com.book1.entity.ClientEntity">
+        <result column="name" property="name"/>
+        <result column="address" property="address"/>
+    </resultMap>
+</mapper>

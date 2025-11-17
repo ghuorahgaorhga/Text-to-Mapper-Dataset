@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bikeracing.mapper.BikeMapper">
+	
+  
+	<select id="getMaxAndMinWeight_c079e177-afb5-4d12-b58b-4df0c2638b6e" resultMap="getMaxAndMinWeightMap_c72929d8-9620-4c66-8704-4962c87847de">
+    SELECT max(weight), min(weight) FROM bike
+  </select>
+	
+
+	<resultMap id="getMaxAndMinWeightMap_c72929d8-9620-4c66-8704-4962c87847de" type="java.util.Map">
+		<result column="max(weight)" property="maxWeight"/>
+		<result column="min(weight)" property="minWeight"/>
+	</resultMap>
+</mapper>

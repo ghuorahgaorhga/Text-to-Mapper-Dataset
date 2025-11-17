@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.debate.mapper.DebateMapper">
+    <resultMap id="DebateWithParticipantNamesResultMap_117b3ece-3e10-4e3d-a016-5f67376c387c" type="com.debate.entity.DebateEntity">
+        <id column="d_id" property="debateId"/>
+        <result column="d_date" property="date"/>
+        <result column="d_venue" property="venue"/>
+        <association javaType="com.debate.entity.DebatePeopleEntity" property="debatePeopleEntity">
+            <result column="dp_win" property="ifAffirmativeWin"/>
+            <association javaType="com.debate.entity.PeopleEntity" property="affirmativePerson">
+                 <result column="aff_name" property="name"/>
+            </association>
+            <association javaType="com.debate.entity.PeopleEntity" property="negativePerson">
+                 <result column="neg_name" property="name"/>
+            </association>
+        </association>
+    </resultMap>
+
+    <select id="findDebatesByCriteria_442ea69e-9f42-4c04-ac93-06dd8be92705" parameterType="map" resultMap="DebateWithParticipantNamesResultMap_117b3ece-3e10-4e3d-a016-5f67376c387c">
+        SELECT
+            d.Debate_ID as d_id,
+            d.Date as d_date,
+            d.Venue as d_venue,
+            dp.If_Affirmative_Win as dp_win,
+            aff.Name as aff_name,
+            neg.Name as neg_name
+        FROM
+            debate d
+        JOIN
+            debate_people dp ON d.Debate_ID = dp.Debate_ID
+        JOIN
+            people aff ON dp.Affirmative = aff.People_ID
+        JOIN
+            people neg ON dp.Negative = neg.People_ID
+        <where>
+            <if test="venue != null and venue != ''">
+                d.Venue = #{venue}
+            </if>
+            <if test="audienceGreaterThan != null">
+                AND d.Num_of_Audience &gt; #{audienceGreaterThan}
+            </if>
+        </where>
+    </select>
+</mapper>

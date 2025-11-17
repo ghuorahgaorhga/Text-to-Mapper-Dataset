@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.coffeeshop.mapper.MemberMapper">
+    
+
+    
+    
+    <select id="selectAllMembersOrderedByPurchaseTime_904abd02-7763-4fbc-b43c-de835055a873" resultMap="selectAllMembersOrderedByPurchaseTimeMap_63a34dc9-3d80-4b71-ab5b-71cc16837595">
+        SELECT Time_of_purchase, age, address FROM member ORDER BY Time_of_purchase
+    </select>
+    
+
+
+    <resultMap id="selectAllMembersOrderedByPurchaseTimeMap_63a34dc9-3d80-4b71-ab5b-71cc16837595" type="com.coffeeshop.entity.MemberEntity">
+        <result column="time_of_purchase" property="timeOfPurchase"/>
+        <result column="age" property="age"/>
+        <result column="address" property="address"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.concertsinger.mapper.SingerMapper">
+    <select id="selectSongsAboveAverageAge_d3b96914-fcf8-4e34-ae35-daf1d0bb7703" resultType="java.lang.String">
+        SELECT song_name FROM singer WHERE age &gt; (SELECT avg(age) FROM singer)
+    </select>
+</mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shopmembership.mapper.BranchMapper">
+  <select id="selectDistinctCityByMembershipAmount_ea54c651-c861-40b2-ab01-b182dfa6115c" parameterType="java.lang.Integer" resultType="java.lang.String">
+    SELECT DISTINCT city FROM branch WHERE membership_amount &gt;= #{membershipAmount}
+  </select>
+</mapper>

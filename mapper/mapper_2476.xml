@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackinggrantsforresearch.mapper.StaffRolesMapper">
+    <select id="getRoleDescription_ee9478a0-8304-4244-a496-308b776bbd4d" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT role_description FROM Staff_Roles WHERE role_code = #{roleCode}
+    </select>
+</mapper>

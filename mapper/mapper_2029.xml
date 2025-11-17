@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hr1.mapper.LocationsMapper">
+	
+    
+	<select id="selectCountryAndCityCount_7574520b-5db9-413b-900e-9184d0e4b49e" resultMap="selectCountryAndCityCountMap_f59ec7b3-8d83-45c5-b123-01a2f95e8a81">
+        SELECT country_id , COUNT(*) FROM locations GROUP BY country_id
+    </select>
+	
+
+	<resultMap id="selectCountryAndCityCountMap_f59ec7b3-8d83-45c5-b123-01a2f95e8a81" type="java.util.Map">
+		<result column="country_id" property="countryId"/>
+		<result column="COUNT(*)" property="cityCount"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.decorationcompetition.mapper.MemberMapper">
+    <select id="listMembersNotInAnyRound_1f30f91f-b135-40f3-ac17-d97cc3d941fb" resultType="java.lang.String">
+        SELECT Name FROM member WHERE Member_ID NOT IN (SELECT Member_ID FROM round)
+    </select>
+</mapper>

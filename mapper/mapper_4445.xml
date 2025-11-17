@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dogkennels.mapper.ChargesMapper">
+    
+    
+    <select id="getChargeTypeAndAmount_83344cd8-3e63-45f2-9ab8-29b10c2dd589" resultMap="getChargeTypeAndAmountMap_f791eb46-f736-425f-8a97-8bafc57db8e8">
+        SELECT charge_type, charge_amount FROM Charges
+    </select>
+    
+
+    <resultMap id="getChargeTypeAndAmountMap_f791eb46-f736-425f-8a97-8bafc57db8e8" type="com.dogkennels.entity.ChargesEntity">
+        <result column="charge_type" property="chargeType"/>
+        <result column="charge_amount" property="chargeAmount"/>
+    </resultMap>
+</mapper>

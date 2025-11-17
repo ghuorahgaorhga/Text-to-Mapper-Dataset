@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.schoolbus.mapper.DriverMapper">
+    
+  
+    <select id="selectDrivers_dfbe37a2-02b0-4125-989f-7ec19737d8d3" resultMap="selectDriversMap_27cc34ee-1ffa-4de8-a60a-2f82ada354bc">
+    SELECT name, home_city, age
+    FROM driver
+  </select>
+    
+
+    <resultMap id="selectDriversMap_27cc34ee-1ffa-4de8-a60a-2f82ada354bc" type="com.schoolbus.entity.DriverEntity">
+        <result column="name" property="name"/>
+        <result column="home_city" property="homeCity"/>
+        <result column="age" property="age"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.student1.mapper.TeachersEntityMapper">
+    <resultMap id="TeacherAndRosterMap_5749bb79-c43b-4a1f-ad2e-8392b5643ae6" type="com.student1.entity.TeachersEntity">
+        <id column="teacher_classroom" property="classroom"/>
+        <result column="teacher_lastName" property="lastName"/>
+        <result column="teacher_firstName" property="firstName"/>
+        <collection ofType="com.student1.entity.ListEntity" property="listList">
+            <result column="student_lastName" property="lastName"/>
+            <result column="student_firstName" property="firstName"/>
+            <result column="student_grade" property="grade"/>
+        </collection>
+    </resultMap>
+
+    <select id="findTeacherAndRosterByClassroom_76d67f5a-0c25-4e4e-a646-32babfe3426b" parameterType="java.lang.Integer" resultMap="TeacherAndRosterMap_5749bb79-c43b-4a1f-ad2e-8392b5643ae6">
+        SELECT 
+            t.Classroom as teacher_classroom, 
+            t.LastName as teacher_lastName, 
+            t.FirstName as teacher_firstName,
+            l.LastName as student_lastName,
+            l.FirstName as student_firstName,
+            l.Grade as student_grade
+        FROM teachers t
+        LEFT JOIN list l ON t.Classroom = l.Classroom
+        WHERE t.Classroom = #{value}
+    </select>
+</mapper>

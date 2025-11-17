@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.proteininstitute.mapper.BuildingMapper">
+  <select id="selectBuildingNamesExcludingFoundedIn2003_8e3c7f18-b150-493f-9fcb-78d7760112ce" parameterType="java.lang.Integer" resultType="java.lang.String">
+    SELECT name 
+    FROM building 
+    EXCEPT 
+    SELECT T1.name 
+    FROM building AS T1 
+    JOIN institution AS T2 
+    ON T1.building_id = T2.building_id 
+    WHERE T2.founded = #{founded}
+  </select>
+</mapper>

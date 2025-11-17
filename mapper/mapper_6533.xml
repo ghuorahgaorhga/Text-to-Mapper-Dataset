@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight4.mapper.AirlinesEntityMapper">
+    <resultMap id="AirlineResultMap_30267c76-879b-4f2a-a1aa-a57d3c3cb8d9" type="com.flight4.entity.AirlinesEntity">
+        <id column="alid" property="alid"/>
+        <result column="name" property="name"/>
+        <result column="iata" property="iata"/>
+        <result column="country" property="country"/>
+    </resultMap>
+
+    <select id="findAirlinesByCountries_e2ad8a4f-99d3-4880-baa8-180d596cae4c" parameterType="java.util.List" resultMap="AirlineResultMap_30267c76-879b-4f2a-a1aa-a57d3c3cb8d9">
+        SELECT alid, name, iata, country from airlines
+        <if test="list != null and !list.isEmpty()">
+            WHERE country IN
+            <foreach close=")" collection="list" item="country" open="(" separator=",">
+                #{country}
+            </foreach>
+        </if>
+    </select>
+</mapper>

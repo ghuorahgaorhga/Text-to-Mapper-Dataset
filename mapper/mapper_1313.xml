@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.formula1.mapper.DriversMapper">
+    
+
+    
+    <select id="findDriversByRaceNames_28ca81d1-9c9f-4756-a1d2-e6167815749e" parameterType="java.util.Map" resultMap="findDriversByRaceNamesMap_856f8bcb-189e-44d4-8f60-35a92128983d">
+        SELECT T3.forename, T3.surname
+        FROM races AS T1
+        JOIN results AS T2 ON T1.raceid = T2.raceid
+        JOIN drivers AS T3 ON T2.driverid = T3.driverid
+        WHERE T1.name = #{raceName1}
+        EXCEPT
+        SELECT T3.forename, T3.surname
+        FROM races AS T1
+        JOIN results AS T2 ON T1.raceid = T2.raceid
+        JOIN drivers AS T3 ON T2.driverid = T3.driverid
+        WHERE T1.name = #{raceName2}
+    </select>
+    
+
+
+    <resultMap id="findDriversByRaceNamesMap_856f8bcb-189e-44d4-8f60-35a92128983d" type="com.formula1.entity.DriversEntity">
+        <result column="forename" property="forename"/>
+        <result column="surname" property="surname"/>
+    </resultMap>
+</mapper>

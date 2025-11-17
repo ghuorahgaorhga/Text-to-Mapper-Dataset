@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.twitter1.mapper.UserProfilesMapper">
+    
+
+  
+    <select id="listUserProfilesSortedByFollowers_5cc6eedb-ae53-4d91-9e28-0ae48162797e" resultMap="listUserProfilesSortedByFollowersMap_582b3ad4-50d0-4a70-bddf-0adb5f518cba">
+    SELECT name, followers
+    FROM user_profiles
+    ORDER BY followers DESC
+  </select>
+    
+
+
+    <resultMap id="listUserProfilesSortedByFollowersMap_582b3ad4-50d0-4a70-bddf-0adb5f518cba" type="com.twitter1.entity.UserProfilesEntity">
+        <result column="name" property="name"/>
+        <result column="followers" property="followers"/>
+    </resultMap>
+</mapper>

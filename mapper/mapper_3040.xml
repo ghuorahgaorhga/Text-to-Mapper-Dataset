@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shopmembership.mapper.MembershipMapper">
+    <resultMap id="getMemberBranchDetailsMap_c0bac13e-fc6e-4d2b-81fa-4f17f66e89bc" type="com.shopmembership.entity.MembershipRegisterBranchEntity">
+        <association javaType="com.shopmembership.entity.MemberEntity" property="memberEntity">
+            <result column="memberName" property="name"/>
+        </association>
+        <association javaType="com.shopmembership.entity.BranchEntity" property="branchEntity">
+            <result column="branchName" property="name"/>
+        </association>
+    </resultMap>
+    <select id="getMemberBranchDetails_219e6144-cb5e-45b7-a9c2-f149cbdeb1f4" resultMap="getMemberBranchDetailsMap_c0bac13e-fc6e-4d2b-81fa-4f17f66e89bc">
+        SELECT T3.name as memberName, T2.name as branchName
+        FROM membership_register_branch AS T1
+        JOIN branch AS T2 ON T1.branch_id = T2.branch_id
+        JOIN member AS T3 ON T1.member_id = T3.member_id
+        ORDER BY T1.register_year
+    </select>
+</mapper>

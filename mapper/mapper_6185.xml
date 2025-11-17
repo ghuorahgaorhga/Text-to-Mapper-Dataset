@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoctemplatemgt.mapper.RefTemplateTypesMapper">
+    <resultMap id="RefTemplateTypeWithTemplatesMap_1506889e-72c6-4810-b4c5-8429647c82a9" type="com.credoctemplatemgt.entity.RefTemplateTypesEntity">
+        <id column="rtt_template_type_code" property="templateTypeCode"/>
+        <result column="rtt_template_type_description" property="templateTypeDescription"/>
+        <collection ofType="com.credoctemplatemgt.entity.TemplatesEntity" property="templatesList">
+            <id column="t_template_id" property="templateId"/>
+            <result column="t_version_number" property="versionNumber"/>
+            <result column="t_template_type_code" property="templateTypeCode"/>
+            <result column="t_date_effective_from" property="dateEffectiveFrom"/>
+            <result column="t_date_effective_to" property="dateEffectiveTo"/>
+        </collection>
+    </resultMap>
+
+    <select id="findTemplateTypeWithFilteredTemplates_c720ab77-120a-4d47-80f6-8a0fa69f4846" parameterType="map" resultMap="RefTemplateTypeWithTemplatesMap_1506889e-72c6-4810-b4c5-8429647c82a9">
+        SELECT
+            rtt.Template_Type_Code as rtt_template_type_code,
+            rtt.Template_Type_Description as rtt_template_type_description,
+            t.Template_ID as t_template_id,
+            t.Version_Number as t_version_number,
+            t.Template_Type_Code as t_template_type_code,
+            t.Date_Effective_From as t_date_effective_from,
+            t.Date_Effective_To as t_date_effective_to
+        FROM
+            Ref_Template_Types rtt
+        LEFT JOIN
+            Templates t ON rtt.Template_Type_Code = t.Template_Type_Code
+        <where>
+            rtt.Template_Type_Code = #{typeCode}
+            <if test="effectiveAfter != null">
+                AND t.Date_Effective_From &gt; #{effectiveAfter}
+            </if>
+        </where>
+        ORDER BY t.Date_Effective_From DESC
+    </select>
+</mapper>

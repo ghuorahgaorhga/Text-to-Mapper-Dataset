@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.rollercoaster.mapper.CountryMapper">
+    
+  
+    <select id="findCountriesWithSpecificSpeedRides_8482d202-d291-4ad2-baeb-53aaf258f9bb" parameterType="java.util.Map" resultMap="findCountriesWithSpecificSpeedRidesMap_e29a40fc-143a-42d2-8e20-3a28422cc1ba">
+    SELECT 
+      T1.name, 
+      T1.area, 
+      T1.population 
+    FROM 
+      country AS T1 
+      JOIN roller_coaster AS T2 ON T1.Country_ID = T2.Country_ID 
+    WHERE 
+      T2.speed &gt; #{speedGreaterThan}
+    INTERSECT 
+    SELECT 
+      T1.name, 
+      T1.area, 
+      T1.population 
+    FROM 
+      country AS T1 
+      JOIN roller_coaster AS T2 ON T1.Country_ID = T2.Country_ID 
+    WHERE 
+      T2.speed &lt; #{speedLessThan}
+  </select>
+    
+
+    <resultMap id="findCountriesWithSpecificSpeedRidesMap_e29a40fc-143a-42d2-8e20-3a28422cc1ba" type="com.rollercoaster.entity.CountryEntity">
+        <result column="name" property="name"/>
+        <result column="area" property="area"/>
+        <result column="population" property="population"/>
+    </resultMap>
+</mapper>

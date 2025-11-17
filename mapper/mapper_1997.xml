@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.manufacturer.mapper.ManufacturerMapper">
+    
+
+    
+    <select id="selectManufacturers_4f4c97bf-210a-41c4-8c75-1761ccc68d35" parameterType="java.util.Map" resultMap="selectManufacturersMap_a6e296ff-f0c4-43d2-a944-ee6b01922c79">
+        SELECT name, open_year
+        FROM manufacturer
+        WHERE num_of_shops &gt; #{numOfShops} OR Num_of_Factories &lt; #{numOfFactories}
+    </select>
+    
+
+
+    <resultMap id="selectManufacturersMap_a6e296ff-f0c4-43d2-a944-ee6b01922c79" type="com.manufacturer.entity.ManufacturerEntity">
+        <result column="name" property="name"/>
+        <result column="open_year" property="openYear"/>
+    </resultMap>
+</mapper>

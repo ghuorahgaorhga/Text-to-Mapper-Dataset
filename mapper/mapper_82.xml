@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bike1.mapper.WeatherMapper">
+  <select id="getTopCloudCoversByZipCode_2656c9e8-b724-4e3e-b8e7-3333a06f3d80" parameterType="java.util.Map" resultType="java.lang.Integer">
+    SELECT cloud_cover
+    FROM weather
+    WHERE zip_code = #{zipCode}
+    GROUP BY cloud_cover
+    ORDER BY COUNT(*) DESC
+    LIMIT #{limitNum}
+  </select>
+</mapper>

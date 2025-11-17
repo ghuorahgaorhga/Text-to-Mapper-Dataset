@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.culturecompany.mapper.MovieMapper">
+
+  <select id="selectCompanyNamesByYear_a876e492-f76a-421a-8ed7-0cad586c4bcb" parameterType="java.lang.Integer" resultType="java.lang.String">
+    SELECT T2.company_name 
+    FROM movie AS T1 
+    JOIN culture_company AS T2 
+    ON T1.movie_id  =  T2.movie_id 
+    WHERE T1.year  =  #{year}
+  </select>
+
+</mapper>

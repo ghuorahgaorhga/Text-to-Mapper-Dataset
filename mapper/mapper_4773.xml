@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.book1.mapper.OrdersMapper">
+	
+  
+	<select id="selectClientTotalAmounts_5d38ace9-a41e-4294-aa91-1c0f7831f951" resultMap="selectClientTotalAmountsMap_b7045de8-3755-4f63-9aa8-5cfcaf946c01">
+    SELECT T2.name, SUM(T3.amount)
+    FROM Orders AS T1
+    JOIN Client AS T2 ON T1.idClient = T2.idClient
+    JOIN Books_Order AS T3 ON T3.idOrder = T1.idOrder
+    GROUP BY T1.idClient
+  </select>
+	
+
+	<resultMap id="selectClientTotalAmountsMap_b7045de8-3755-4f63-9aa8-5cfcaf946c01" type="java.util.Map">
+		<result column="name" property="name"/>
+		<result column="SUM(T3.amount)" property="totalAmount"/>
+	</resultMap>
+</mapper>

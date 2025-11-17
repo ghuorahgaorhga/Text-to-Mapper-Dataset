@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.concertsinger.mapper.SingerMapper">
+    
+    
+    <select id="selectSingerBySongName_132ba61a-860a-4d77-92e2-e5c0e75b06c0" parameterType="java.lang.String" resultMap="selectSingerBySongNameMap_affcfc8d-f470-451c-b766-887789305809">
+        SELECT name, country FROM singer WHERE song_name LIKE '%' || #{songName} || '%'
+    </select>
+    
+
+    <resultMap id="selectSingerBySongNameMap_affcfc8d-f470-451c-b766-887789305809" type="com.concertsinger.entity.SingerEntity">
+        <result column="name" property="name"/>
+        <result column="country" property="country"/>
+    </resultMap>
+</mapper>

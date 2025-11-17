@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackingsharetransactions.mapper.TransactionsMapper">
+    <resultMap id="TransactionWithInvestorResultMap_54a2b4ac-9862-44ac-a7fc-2172b130e8e3" type="com.trackingsharetransactions.entity.TransactionsEntity">
+        <id column="transaction_id" property="transactionId"/>
+        <result column="date_of_transaction" property="dateOfTransaction"/>
+        <result column="amount_of_transaction" property="amountOfTransaction"/>
+        <result column="share_count" property="shareCount"/>
+        <association javaType="com.trackingsharetransactions.entity.InvestorsEntity" property="investorsEntity">
+            <id column="investor_id" property="investorId"/>
+            <result column="Investor_details" property="investorDetails"/>
+        </association>
+    </resultMap>
+
+    <select id="findTransactionsByCriteria_1c1f8bb8-d7f2-467c-be50-04de67a4be68" parameterType="map" resultMap="TransactionWithInvestorResultMap_54a2b4ac-9862-44ac-a7fc-2172b130e8e3">
+        SELECT
+            t.transaction_id, t.date_of_transaction, t.amount_of_transaction, t.share_count, i.investor_id, i.Investor_details
+        FROM
+            Transactions t
+        JOIN
+            Investors i ON t.investor_id = i.investor_id
+        <where>
+            <if test="investorDetails != null and investorDetails != ''">
+                i.Investor_details = #{investorDetails}
+            </if>
+            <if test="transactionTypeCode != null and transactionTypeCode != ''">
+                AND t.transaction_type_code = #{transactionTypeCode}
+            </if>
+            <if test="startDate != null">
+                AND t.date_of_transaction &gt;= #{startDate}
+            </if>
+            <if test="endDate != null">
+                AND t.date_of_transaction &lt;= #{endDate}
+            </if>
+        </where>
+        ORDER BY t.date_of_transaction DESC
+    </select>
+</mapper>

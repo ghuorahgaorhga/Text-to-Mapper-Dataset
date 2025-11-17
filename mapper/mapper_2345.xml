@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.student1.mapper.TeacherMapper">
+    
+    
+    <select id="findTeacherWithMostStudents_c11c0cc4-ce4c-428d-acf5-511182c927e7" resultMap="findTeacherWithMostStudentsMap_7e9b3199-dc6d-47a7-9202-c2fad9ced35f">
+        SELECT T2.firstname, T2.lastname 
+        FROM list AS T1 
+        JOIN teachers AS T2 ON T1.classroom = T2.classroom 
+        GROUP BY T2.firstname, T2.lastname
+        ORDER BY count(*) DESC
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="findTeacherWithMostStudentsMap_7e9b3199-dc6d-47a7-9202-c2fad9ced35f" type="com.student1.entity.TeachersEntity">
+        <result column="firstname" property="firstName"/>
+        <result column="lastname" property="lastName"/>
+    </resultMap>
+</mapper>

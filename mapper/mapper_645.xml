@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bodybuilder.mapper.PeopleMapper">
+	
+    
+    
+    
+	<select id="listBirthPlacesWithCount_fa862b1e-291d-4706-ae04-ad0bf4e144a1" resultMap="listBirthPlacesWithCountMap_a7b2e5c4-de4a-4f04-a9b2-1617180ccd76">
+        SELECT Birth_Place, COUNT(*)
+        FROM people
+        GROUP BY Birth_Place
+    </select>
+	
+
+	<resultMap id="listBirthPlacesWithCountMap_a7b2e5c4-de4a-4f04-a9b2-1617180ccd76" type="java.util.Map">
+		<result column="Birth_Place" property="birthPlace"/>
+		<result column="COUNT(*)" property="peopleCount"/>
+	</resultMap>
+</mapper>

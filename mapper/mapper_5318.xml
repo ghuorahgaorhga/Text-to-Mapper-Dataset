@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bakery1.mapper.GoodsMapper">
+	
+    
+	<select id="selectAveragePricePerFood_ba692995-f37f-4bb6-82ab-1dd5ef1a4413" resultMap="selectAveragePricePerFoodMap_ba93c3ab-355f-4f4c-937e-125445e52a1d">
+        SELECT avg(price), food
+        FROM goods
+        GROUP BY food
+    </select>
+	
+
+	<resultMap id="selectAveragePricePerFoodMap_ba93c3ab-355f-4f4c-937e-125445e52a1d" type="java.util.Map">
+		<result column="avg(price)" property="averagePrice"/>
+		<result column="food" property="food"/>
+	</resultMap>
+</mapper>

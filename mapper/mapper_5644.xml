@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.advertisingagencies.mapper.MeetingsMapper">
+	
+  
+	<select id="countMeetingsByType_60ad6b7f-07b5-4938-86b6-4a87818060b0" resultMap="countMeetingsByTypeMap_a40c7dc5-8f2e-475a-800a-fd46eab5475c">
+    SELECT meeting_type, count(*)
+    FROM Meetings 
+    GROUP BY meeting_type
+  </select>
+	
+
+	<resultMap id="countMeetingsByTypeMap_a40c7dc5-8f2e-475a-800a-fd46eab5475c" type="java.util.Map">
+		<result column="meeting_type" property="meetingType"/>
+		<result column="count(*)" property="meetingCount"/>
+	</resultMap>
+</mapper>

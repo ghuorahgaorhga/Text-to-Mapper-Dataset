@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shopmembership.mapper.BranchMapper">
+    
+
+    
+    <select id="selectBranchesWithoutMembers_3a64c56f-2cda-493b-b82f-fb74c6590dd4" resultMap="selectBranchesWithoutMembersMap_603665f4-bcd2-4fc3-ad25-2611beea87cc">
+        SELECT name, city 
+        FROM branch 
+        WHERE branch_id NOT IN (SELECT branch_id FROM membership_register_branch)
+    </select>
+    
+
+
+    <resultMap id="selectBranchesWithoutMembersMap_603665f4-bcd2-4fc3-ad25-2611beea87cc" type="com.shopmembership.entity.BranchEntity">
+        <result column="name" property="name"/>
+        <result column="city" property="city"/>
+    </resultMap>
+</mapper>

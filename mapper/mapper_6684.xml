@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crestudentsinformationsystems.mapper.StudentsEntityMapper">
+    <resultMap id="StudentWithLoansAndAddressesMap_ce211227-6472-4d48-b158-257aca6f5dae" type="com.crestudentsinformationsystems.entity.StudentsEntity">
+        <id column="s_student_id" property="studentId"/>
+        <result column="s_bio_data" property="bioData"/>
+        <collection ofType="com.crestudentsinformationsystems.entity.StudentLoansEntity" property="studentLoansList">
+            <id column="sl_student_loan_id" property="studentLoanId"/>
+            <result column="sl_amount_of_loan" property="amountOfLoan"/>
+            <result column="sl_date_of_loan" property="dateOfLoan"/>
+        </collection>
+        <collection ofType="com.crestudentsinformationsystems.entity.StudentsAddressesEntity" property="studentsAddressesList">
+            <id column="sa_student_address_id" property="studentAddressId"/>
+            <result column="sa_address_type_code" property="addressTypeCode"/>
+            <association javaType="com.crestudentsinformationsystems.entity.AddressesEntity" property="addressesEntity">
+                <id column="a_address_id" property="addressId"/>
+                <result column="a_address_details" property="addressDetails"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findStudentsByLoanAndAddress_d0140707-800e-41fb-a8df-aa3ba436009f" parameterType="map" resultMap="StudentWithLoansAndAddressesMap_ce211227-6472-4d48-b158-257aca6f5dae">
+        SELECT
+            s.student_id AS s_student_id,
+            s.bio_data AS s_bio_data,
+            sl.student_loan_id AS sl_student_loan_id,
+            sl.amount_of_loan AS sl_amount_of_loan,
+            sl.date_of_loan AS sl_date_of_loan,
+            sa.student_address_id as sa_student_address_id,
+            sa.address_type_code as sa_address_type_code,
+            a.address_id as a_address_id,
+            a.address_details as a_address_details
+        FROM Students s
+        INNER JOIN Student_Loans sl ON s.student_id = sl.student_id
+        INNER JOIN Students_Addresses sa ON s.student_id = sa.student_id
+        INNER JOIN Addresses a ON sa.address_id = a.address_id
+        <where>
+            <if test="minLoanAmount != null">
+                sl.amount_of_loan &gt;= #{minLoanAmount}
+            </if>
+            <if test="addressTypeCode != null and addressTypeCode != ''">
+                AND sa.address_type_code = #{addressTypeCode}
+            </if>
+        </where>
+    </select>
+</mapper>

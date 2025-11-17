@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandinvoices.mapper.ProductsEntityMapper">
+    <resultMap id="ProductWithCategoryResultMap_f2ef64f6-98b5-4f9d-8cb8-06024856645c" type="com.customersandinvoices.entity.ProductsEntity">
+        <id column="p_product_id" property="productId"/>
+        <result column="p_product_name" property="productName"/>
+        <result column="p_unit_price" property="unitPrice"/>
+        <association javaType="com.customersandinvoices.entity.ProductCategoriesEntity" property="productCategoriesEntity">
+            <id column="pc_production_type_code" property="productionTypeCode"/>
+            <result column="pc_product_type_description" property="productTypeDescription"/>
+            <result column="pc_vat_rating" property="vatRating"/>
+        </association>
+    </resultMap>
+
+    <select id="findProductsByCategoryAndPrice_9060796b-b7f3-4b01-961b-11d7d7f63dcd" parameterType="map" resultMap="ProductWithCategoryResultMap_f2ef64f6-98b5-4f9d-8cb8-06024856645c">
+        SELECT
+            p.product_id as p_product_id,
+            p.product_name as p_product_name,
+            p.unit_price as p_unit_price,
+            pc.production_type_code as pc_production_type_code,
+            pc.product_type_description as pc_product_type_description,
+            pc.vat_rating as pc_vat_rating
+        FROM
+            Products p
+        JOIN
+            Product_Categories pc ON p.production_type_code = pc.production_type_code
+        <where>
+            <if test="categoryCode != null and categoryCode != ''">
+                p.production_type_code = #{categoryCode}
+            </if>
+            <if test="minPrice != null">
+                AND p.unit_price &gt;= #{minPrice}
+            </if>
+        </where>
+        ORDER BY p.unit_price DESC
+    </select>
+</mapper>

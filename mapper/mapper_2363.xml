@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.filmrank.mapper.FilmMapper">
+    <select id="listDistinctDirectors_ee4043f9-73aa-4021-bf57-04275094ec27" resultType="java.lang.String">
+        SELECT DISTINCT Director FROM film
+    </select>
+</mapper>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.academic.mapper.AuthorMapper">
+    <resultMap id="AuthorWithOrganizationMap_333ac991-0f5a-4206-91c4-070416d0bf3c" type="com.academic.entity.AuthorEntity">
+        <id column="author_id" property="aid"/>
+        <result column="author_name" property="name"/>
+        <association javaType="com.academic.entity.OrganizationEntity" property="organizationEntity">
+            <id column="org_id" property="oid"/>
+            <result column="org_name" property="name"/>
+            <result column="org_continent" property="continent"/>
+        </association>
+    </resultMap>
+
+    <select id="findAuthorsByOrgAndName_9fbb9f29-353f-47df-abc8-d6158df5b2f0" parameterType="map" resultMap="AuthorWithOrganizationMap_333ac991-0f5a-4206-91c4-070416d0bf3c">
+        SELECT
+            a.aid as author_id, a.name as author_name,
+            o.oid as org_id, o.name as org_name, o.continent as org_continent
+        FROM author a
+        JOIN organization o ON a.oid = o.oid
+        <where>
+            <if test="namePattern != null and namePattern != ''">
+                a.name LIKE #{namePattern}
+            </if>
+            <if test="continent != null and continent != ''">
+                AND o.continent = #{continent}
+            </if>
+        </where>
+        ORDER BY o.continent, a.name
+    </select>
+</mapper>

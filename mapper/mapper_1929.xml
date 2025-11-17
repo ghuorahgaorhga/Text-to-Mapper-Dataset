@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college1.mapper.StudentMapper">
+    <select id="getStudentFirstNamesByGrade_4d585fea-c389-42fc-8e01-3c65da2baffc" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT DISTINCT T1.stu_fname 
+        FROM student AS T1 
+        JOIN enroll AS T2 
+        ON T1.stu_num = T2.stu_num 
+        WHERE T2.enroll_grade = #{grade}
+    </select>
+</mapper>

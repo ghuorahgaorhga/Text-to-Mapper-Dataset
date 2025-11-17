@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.voter1.mapper.VotesMapper">
+    <resultMap id="VotesByContestantNamesResultMap_196cd7ff-6825-4d96-b738-588c5abb5d8a" type="com.voter1.entity.VotesEntity">
+        <id column="vote_id" property="voteId"/>
+        <result column="phone_number" property="phoneNumber"/>
+        <result column="state" property="state"/>
+        <result column="contestant_number" property="contestantNumber"/>
+        <result column="created" property="created"/>
+        <association javaType="com.voter1.entity.ContestantsEntity" property="contestantsEntity">
+            <result column="contestant_name" property="contestantName"/>
+        </association>
+    </resultMap>
+    
+    <select id="findVotesByContestantNames_21082b1f-6ecb-428a-a5dc-96d4e26ab9aa" parameterType="map" resultMap="VotesByContestantNamesResultMap_196cd7ff-6825-4d96-b738-588c5abb5d8a">
+        SELECT
+            v.vote_id, v.phone_number, v.state, v.contestant_number, v.created,
+            c.contestant_name
+        FROM VOTES v
+        JOIN CONTESTANTS c ON v.contestant_number = c.contestant_number
+        WHERE c.contestant_name IN
+        <foreach close=")" collection="contestantNames" item="name" open="(" separator=",">
+            #{name}
+        </foreach>
+    </select>
+</mapper>

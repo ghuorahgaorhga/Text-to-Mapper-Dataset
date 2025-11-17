@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocandcollections.mapper.DocumentSubsetMembersMapper">
+    <select id="getDocumentObjectIdWithLeastDocuments_2d6573ca-22c7-4905-a208-9d164ce01c3c" resultType="java.lang.Integer">
+        SELECT document_object_id
+        FROM document_subset_members
+        GROUP BY document_object_id
+        ORDER BY COUNT(*) ASC
+        LIMIT 1
+    </select>
+</mapper>

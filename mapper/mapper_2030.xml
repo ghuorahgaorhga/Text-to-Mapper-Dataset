@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hr1.mapper.JobHistoryMapper">
+    <select id="getJobIdsByDurationAndCount_bb730937-afaf-441b-a727-2fc69d84b44b" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT job_id 
+        FROM job_history 
+        WHERE end_date - start_date &gt; #{duration} 
+        GROUP BY job_id 
+        HAVING COUNT(*) &gt;= #{count}
+    </select>
+</mapper>

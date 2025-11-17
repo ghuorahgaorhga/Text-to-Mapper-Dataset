@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.productsforhire.mapper.ProductMapper">
+    <select id="selectAvailableProductNames_d3ed225a-20fb-4f44-9cfa-cf26c9168420" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT T2.product_name
+        FROM view_product_availability AS T1
+        JOIN products_for_hire AS T2
+        ON T1.product_id = T2.product_id
+        WHERE T1.available_yn = #{availableYn}
+    </select>
+</mapper>

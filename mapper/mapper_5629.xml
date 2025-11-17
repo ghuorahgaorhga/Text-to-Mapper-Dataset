@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="InvoicesMapper">
+    <select id="getMostFrequentInvoiceStatus_b6277f52-be3f-4729-a335-4a5e15f963e3" resultType="java.lang.String">
+        SELECT invoice_status 
+        FROM Invoices 
+        GROUP BY invoice_status 
+        ORDER BY COUNT(*) DESC 
+        LIMIT 1
+    </select>
+</mapper>

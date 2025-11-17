@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.partyhost.mapper.PartyMapper">
+    
+  
+    <select id="getPartyThemesAndLocations_125594fe-beed-44a1-8cc9-48c61a7679a2" resultMap="getPartyThemesAndLocationsMap_cd728974-81c3-4df5-90ce-f5580974c40e">
+    SELECT Party_Theme, LOCATION
+    FROM party
+  </select>
+    
+
+    <resultMap id="getPartyThemesAndLocationsMap_cd728974-81c3-4df5-90ce-f5580974c40e" type="com.partyhost.entity.PartyEntity">
+        <result column="Party_Theme" property="partyTheme"/>
+        <result column="LOCATION" property="location"/>
+    </resultMap>
+</mapper>

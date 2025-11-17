@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.concertsinger.mapper.ConcertMapper">
+    <select id="listSingersByConcertYear_b730d0c3-5939-4271-ae52-375677fa5356" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT T2.name 
+        FROM singer_in_concert AS T1 
+        JOIN singer AS T2 ON T1.singer_id = T2.singer_id 
+        JOIN concert AS T3 ON T1.concert_id = T3.concert_id 
+        WHERE T3.year = #{year}
+    </select>
+</mapper>

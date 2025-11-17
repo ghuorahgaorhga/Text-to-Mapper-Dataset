@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sakila1.mapper.FilmEntityMapper">
+    <resultMap id="FilmsByTitlesResultMap_c4980bad-e3c5-4e13-b52f-2018b339ce50" type="com.sakila1.entity.FilmEntity">
+        <id column="film_id" property="filmId"/>
+        <result column="title" property="title"/>
+        <result column="release_year" property="releaseYear"/>
+        <result column="rating" property="rating"/>
+    </resultMap>
+
+    <select id="findFilmsByTitles_13757e11-9262-4d54-a91d-1f0c9b204e6e" parameterType="java.util.List" resultMap="FilmsByTitlesResultMap_c4980bad-e3c5-4e13-b52f-2018b339ce50">
+        SELECT
+            film_id, title, release_year, rating
+        FROM film
+        WHERE title IN
+        <foreach close=")" collection="list" item="title" open="(" separator=",">
+            #{title}
+        </foreach>
+    </select>
+</mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gymnast.mapper.PeopleMapper">
+    <select id="getTallestPersonAge_bdaded36-a5c2-42a6-9b59-883eb62f0f85" resultType="java.lang.Double">
+        SELECT Age FROM people ORDER BY Height DESC LIMIT 1
+    </select>
+</mapper>

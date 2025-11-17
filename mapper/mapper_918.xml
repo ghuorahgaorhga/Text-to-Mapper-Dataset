@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandinvoices.mapper.ProductsMapper">
+    
+    <select id="countProductsNotIncludedInAnyOrder_892ae66b-fc53-4611-81c9-07c2f090daa9" resultType="java.lang.Integer">
+        SELECT count(*)
+        FROM products
+        WHERE product_id NOT IN (
+            SELECT product_id FROM Order_items
+        )
+    </select>
+
+</mapper>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vehiclerent.mapper.RentingHistoryEntityMapper">
+    <resultMap id="RentingHistoryWithDetailsResultMap_de85def3-a026-4af0-8204-4f2d69cca8a3" type="com.vehiclerent.entity.RentingHistoryEntity">
+        <id column="rh_id" property="id"/>
+        <result column="rh_total_hours" property="totalHours"/>
+        <association javaType="com.vehiclerent.entity.CustomersEntity" property="customersEntity">
+            <id column="c_id" property="id"/>
+            <result column="c_name" property="name"/>
+            <result column="c_membership_credit" property="membershipCredit"/>
+        </association>
+        <association javaType="com.vehiclerent.entity.VehiclesEntity" property="vehiclesEntity">
+            <id column="v_id" property="id"/>
+            <result column="v_name" property="name"/>
+        </association>
+    </resultMap>
+
+    <select id="findRentalHistoryForVehicleNames_74423e90-ddd5-4d15-b416-d7f83cbbeaf4" parameterType="java.util.List" resultMap="RentingHistoryWithDetailsResultMap_de85def3-a026-4af0-8204-4f2d69cca8a3">
+        SELECT
+            rh.id as rh_id,
+            rh.total_hours as rh_total_hours,
+            c.id as c_id,
+            c.name as c_name,
+            c.membership_credit as c_membership_credit,
+            v.id as v_id,
+            v.name as v_name
+        FROM
+            Renting_history rh
+        JOIN
+            Customers c ON rh.customer_id = c.id
+        JOIN
+            Vehicles v ON rh.vehicles_id = v.id
+        WHERE
+            v.name IN
+        <foreach close=")" collection="list" item="name" open="(" separator=",">
+            #{name}
+        </foreach>
+    </select>
+</mapper>

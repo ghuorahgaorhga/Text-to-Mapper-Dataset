@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.journalcommittee.mapper.EditorMapper">
+    <resultMap id="EditorWithJournalsResultMap_74a15717-6dda-458b-8351-b0a165f995db" type="com.journalcommittee.entity.EditorEntity">
+        <id column="editor_id" property="editorId"/>
+        <result column="editor_name" property="name"/>
+        <result column="editor_age" property="age"/>
+        <collection ofType="com.journalcommittee.entity.JournalCommitteeEntity" property="journalCommitteeList">
+            <result column="work_type" property="workType"/>
+            <association javaType="com.journalcommittee.entity.JournalEntity" property="journalEntity">
+                <id column="journal_id" property="journalId"/>
+                <result column="journal_date" property="date"/>
+                <result column="journal_theme" property="theme"/>
+                <result column="journal_sales" property="sales"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findEditorWithJournals_16d1e207-ed39-4394-ba0a-177230ab90b7" parameterType="map" resultMap="EditorWithJournalsResultMap_74a15717-6dda-458b-8351-b0a165f995db">
+        SELECT
+            e.Editor_ID as editor_id,
+            e.Name as editor_name,
+            e.Age as editor_age,
+            jc.Work_Type as work_type,
+            j.Journal_ID as journal_id,
+            j.Date as journal_date,
+            j.Theme as journal_theme,
+            j.Sales as journal_sales
+        FROM
+            editor e
+        LEFT JOIN
+            journal_committee jc ON e.Editor_ID = jc.Editor_ID
+        LEFT JOIN
+            journal j ON jc.Journal_ID = j.Journal_ID
+        <where>
+            <if test="name != null and name != ''">
+                e.Name = #{name}
+            </if>
+            <if test="minSales != null">
+                AND j.Sales &gt; #{minSales}
+            </if>
+        </where>
+        ORDER BY j.Date DESC
+    </select>
+</mapper>

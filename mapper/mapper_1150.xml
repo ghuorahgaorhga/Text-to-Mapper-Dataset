@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cinema.mapper.CinemaMapper">
+  <select id="findLocationsWithCinemaCapacityAbove300_0d0b4601-7a27-408b-ac37-829e5a9855ac" parameterType="java.util.Map" resultType="java.lang.String">
+    SELECT LOCATION
+    FROM cinema
+    WHERE capacity &gt; #{capacity}
+    GROUP BY LOCATION
+    HAVING count(*) &gt; #{minCinemaCount}
+  </select>
+</mapper>

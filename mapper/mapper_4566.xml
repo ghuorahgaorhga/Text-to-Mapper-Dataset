@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vehicledriver.mapper.VehicleMapper">
+	
+    
+	<select id="findDriverWithMostVehicles_f66c7c65-2d7d-4b19-96fc-ad831fee534e" resultMap="findDriverWithMostVehiclesMap_41f92654-353c-4ee2-8b65-093718abbdc0">
+        SELECT count(*), driver_id
+        FROM vehicle_driver
+        GROUP BY driver_id
+        ORDER BY count(*) DESC
+        LIMIT 1
+    </select>
+	
+
+	<resultMap id="findDriverWithMostVehiclesMap_41f92654-353c-4ee2-8b65-093718abbdc0" type="java.util.Map">
+		<result column="count(*)" property="vehicleCount"/>
+		<result column="driver_id" property="driverId"/>
+	</resultMap>
+</mapper>

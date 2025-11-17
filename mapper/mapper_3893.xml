@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.culturecompany.mapper.BookClubMapper">
+	
+    
+	<select id="selectCategoryCount_59a88571-7596-469d-8ad9-27237707f89f" resultMap="selectCategoryCountMap_41cf8d3f-1ec2-4807-a6aa-5cd180669fe2">
+        SELECT category, count(*)
+        FROM book_club
+        GROUP BY category
+    </select>
+	
+
+	<resultMap id="selectCategoryCountMap_41cf8d3f-1ec2-4807-a6aa-5cd180669fe2" type="java.util.Map">
+		<result column="category" property="category"/>
+		<result column="count(*)" property="bookCount"/>
+	</resultMap>
+</mapper>

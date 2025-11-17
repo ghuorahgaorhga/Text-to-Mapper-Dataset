@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bakery1.mapper.GoodsEntityMapper">
+    <select id="findFlavorByFoodAndPrice_2b947c5e-4ca3-4db4-8288-e2cac8fe6081" parameterType="com.bakery1.entity.GoodsEntity" resultType="java.lang.String">
+        SELECT flavor FROM goods WHERE food = #{food} AND price &gt; #{price}
+    </select>
+</mapper>

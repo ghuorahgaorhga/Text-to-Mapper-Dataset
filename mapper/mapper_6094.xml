@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.rollercoaster.mapper.CountryMapper">
+    <resultMap id="CountryWithFilteredCoastersResultMap_5cb72195-0894-4b06-8564-e7c7a5aebc57" type="com.rollercoaster.entity.CountryEntity">
+        <id column="c_id" property="countryId"/>
+        <result column="c_name" property="name"/>
+        <result column="c_languages" property="languages"/>
+        <collection ofType="com.rollercoaster.entity.RollerCoasterEntity" property="rollerCoasterList">
+            <id column="rc_id" property="rollerCoasterId"/>
+            <result column="rc_name" property="name"/>
+            <result column="rc_park" property="park"/>
+            <result column="rc_height" property="height"/>
+        </collection>
+    </resultMap>
+
+    <select id="findCountriesByLanguageWithTallCoasters_6137f62b-6e96-4400-a888-11818122c87c" parameterType="map" resultMap="CountryWithFilteredCoastersResultMap_5cb72195-0894-4b06-8564-e7c7a5aebc57">
+        SELECT
+            c.Country_ID as c_id,
+            c.Name as c_name,
+            c.Languages as c_languages,
+            rc.Roller_Coaster_ID as rc_id,
+            rc.Name as rc_name,
+            rc.Park as rc_park,
+            rc.Height as rc_height
+        FROM
+            country c
+        JOIN
+            roller_coaster rc ON c.Country_ID = rc.Country_ID
+        <where>
+            <if test="language != null and language != ''">
+                c.Languages = #{language}
+            </if>
+            <if test="minHeight != null">
+                AND rc.Height &gt; #{minHeight}
+            </if>
+        </where>
+    </select>
+</mapper>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college1.mapper.ClassEntityMapper">
+    <resultMap id="ClassDetailsResultMap_642ea29b-1bcb-4f13-9311-bc95cf1b203c" type="com.college1.entity.ClassEntity">
+        <id column="class_code" property="classCode"/>
+        <result column="class_time" property="classTime"/>
+        <result column="class_room" property="classRoom"/>
+        <association javaType="com.college1.entity.CourseEntity" property="courseEntity">
+            <id column="crs_code" property="crsCode"/>
+            <result column="crs_description" property="crsDescription"/>
+        </association>
+        <association javaType="com.college1.entity.EmployeeEntity" property="employeeEntity">
+            <id column="prof_num" property="empNum"/>
+            <result column="prof_fname" property="empFname"/>
+            <result column="prof_lname" property="empLname"/>
+        </association>
+    </resultMap>
+
+    <select id="findClassesByProfessorLastName_2fe18524-af9a-4e14-a8cb-aa2c5819f575" parameterType="java.lang.String" resultMap="ClassDetailsResultMap_642ea29b-1bcb-4f13-9311-bc95cf1b203c">
+        SELECT
+            cl.CLASS_CODE as class_code,
+            cl.CLASS_TIME as class_time,
+            cl.CLASS_ROOM as class_room,
+            co.CRS_CODE as crs_code,
+            co.CRS_DESCRIPTION as crs_description,
+            e.EMP_NUM as prof_num,
+            e.EMP_FNAME as prof_fname,
+            e.EMP_LNAME as prof_lname
+        FROM
+            CLASS cl
+        JOIN
+            EMPLOYEE e ON cl.PROF_NUM = e.EMP_NUM
+        JOIN
+            COURSE co ON cl.CRS_CODE = co.CRS_CODE
+        WHERE
+            e.EMP_LNAME = #{lastName}
+    </select>
+</mapper>

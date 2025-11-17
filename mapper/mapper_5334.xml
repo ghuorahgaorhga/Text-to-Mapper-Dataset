@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bakery1.mapper.GoodsMapper">
+    <select id="getAveragePriceByFlavors_87b28bd6-0325-4b04-b546-21d742b430b0" parameterType="java.util.Map" resultType="java.lang.Double">
+        SELECT avg(price) FROM goods WHERE flavor = #{flavor1} OR flavor = #{flavor2}
+    </select>
+</mapper>

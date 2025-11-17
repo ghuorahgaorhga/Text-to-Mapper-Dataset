@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cityrecord.mapper.CityMapper">
+    
+    
+    <select id="selectTopCitiesByPopulation_f280e94d-fc50-4d4c-9783-4bc80b6cca7c" resultType="java.lang.String">
+        SELECT city FROM city
+        ORDER BY regional_population DESC
+        LIMIT 3
+    </select>
+</mapper>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.loan1.mapper.LoanMapper">
+  <select id="findBankBranchesWithLowCreditScoreLoans_057c52e9-c4bf-4920-bb04-60acfd75eb5e" parameterType="java.lang.Integer" resultType="java.lang.String">
+    SELECT T2.bname 
+    FROM loan AS T1 
+    JOIN bank AS T2 ON T1.branch_id = T2.branch_id 
+    JOIN customer AS T3 ON T1.cust_id = T3.cust_id 
+    WHERE T3.credit_score &lt; #{creditScore}
+  </select>
+</mapper>

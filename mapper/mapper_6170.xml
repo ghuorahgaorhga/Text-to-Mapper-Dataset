@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackingsoftwareproblems.mapper.ProblemsEntityMapper">
+    <resultMap id="ProblemLogWithStaffResultMap_ca789a13-d766-449f-bcf6-8c320dc121cb" type="com.trackingsoftwareproblems.entity.ProblemLogEntity">
+        <id column="problem_log_id" property="problemLogId"/>
+        <result column="log_entry_date" property="logEntryDate"/>
+        <result column="log_entry_description" property="logEntryDescription"/>
+        <result column="log_entry_fix" property="logEntryFix"/>
+        <association javaType="com.trackingsoftwareproblems.entity.StaffEntity" property="staffEntity">
+            <id column="staff_id" property="staffId"/>
+            <result column="staff_first_name" property="staffFirstName"/>
+            <result column="staff_last_name" property="staffLastName"/>
+        </association>
+    </resultMap>
+
+    <resultMap id="ProblemWithLogsAndStaffResultMap_aad9e47f-5a2c-4906-b644-e6df25b4ba02" type="com.trackingsoftwareproblems.entity.ProblemsEntity">
+        <id column="problem_id" property="problemId"/>
+        <result column="problem_description" property="problemDescription"/>
+        <collection property="problemLogList" resultMap="ProblemLogWithStaffResultMap_ca789a13-d766-449f-bcf6-8c320dc121cb"/>
+    </resultMap>
+
+    <select id="findProblemWithLogsAndAssignedStaff_9e3cbadf-a8c0-4a1d-a631-70718578c24e" parameterType="java.lang.Integer" resultMap="ProblemWithLogsAndStaffResultMap_aad9e47f-5a2c-4906-b644-e6df25b4ba02">
+        SELECT
+            p.problem_id,
+            p.problem_description,
+            pl.problem_log_id,
+            pl.log_entry_date,
+            pl.log_entry_description,
+            pl.log_entry_fix,
+            s.staff_id,
+            s.staff_first_name,
+            s.staff_last_name
+        FROM
+            Problems p
+        JOIN
+            Problem_Log pl ON p.problem_id = pl.problem_id
+        JOIN
+            Staff s ON pl.assigned_to_staff_id = s.staff_id
+        WHERE
+            p.problem_id = #{problemId}
+    </select>
+</mapper>

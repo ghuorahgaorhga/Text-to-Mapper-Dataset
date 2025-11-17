@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college2.mapper.DepartmentMapper">
+	
+    
+	<select id="findDepartmentStats_d9e3b8f2-4978-4e22-a45e-36dede43acad" resultMap="findDepartmentStatsMap_b06b4431-032c-44e9-9b1c-e55ba007c3c8">
+        SELECT count(DISTINCT T2.id), 
+               count(DISTINCT T3.id), 
+               T3.dept_name 
+        FROM department AS T1 
+        JOIN student AS T2 ON T1.dept_name = T2.dept_name 
+        JOIN instructor AS T3 ON T1.dept_name = T3.dept_name 
+        GROUP BY T3.dept_name
+    </select>
+	
+
+	<resultMap id="findDepartmentStatsMap_b06b4431-032c-44e9-9b1c-e55ba007c3c8" type="java.util.Map">
+		<result column="count(DISTINCT T2.id)" property="studentCount"/>
+		<result column="count(DISTINCT T3.id)" property="instructorCount"/>
+		<result column="dept_name" property="dept_name"/>
+	</resultMap>
+</mapper>

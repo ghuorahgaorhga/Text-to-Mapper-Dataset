@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoccontrolsystems.mapper.EmployeeMapper">
+    <select id="getEmployeesByDocumentId_65e83205-9762-470c-8e2d-ceb3ee7aa37c" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT Employees.employee_name
+        FROM Employees
+        JOIN Circulation_History ON Circulation_History.employee_id = Employees.employee_id
+        WHERE Circulation_History.document_id = #{documentId};
+    </select>
+</mapper>

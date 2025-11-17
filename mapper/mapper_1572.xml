@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.partyhost.mapper.PartyHostMapper">
+
+  <resultMap id="selectPartyLocationsAndHostNamesMap_8038e1be-8077-43ee-be3e-6bd547851d4d" type="com.partyhost.entity.PartyEntity">
+    
+    <result column="Location" property="location"/>
+    <collection ofType="com.partyhost.entity.PartyHostEntity" property="partyHostList">
+      <association javaType="com.partyhost.entity.HostEntity" property="hostEntity">
+        <result column="Name" property="name"/>
+      </association>
+    </collection>
+  </resultMap>
+
+  <select id="selectPartyLocationsAndHostNames_ef957fcf-77da-4b36-9e29-5462d5a30f4c" resultMap="selectPartyLocationsAndHostNamesMap_8038e1be-8077-43ee-be3e-6bd547851d4d">
+    SELECT T3.Location , T2.Name 
+    FROM party_host AS T1 
+    JOIN HOST AS T2 ON T1.Host_ID = T2.Host_ID 
+    JOIN party AS T3 ON T1.Party_ID = T3.Party_ID 
+    ORDER BY T2.Age
+  </select>
+
+</mapper>

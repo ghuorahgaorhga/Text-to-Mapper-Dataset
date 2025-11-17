@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sakila1.mapper.InventoryMapper">
+    <select id="selectStoreWithMostItems_cc7eb5fe-a2f5-4e66-bde5-97a936156c6d" resultType="java.lang.Integer">
+        SELECT store_id 
+        FROM inventory 
+        GROUP BY store_id 
+        ORDER BY count(*) DESC 
+        LIMIT 1
+    </select>
+</mapper>

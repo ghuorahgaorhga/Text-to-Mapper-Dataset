@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.departmentmanagement.mapper.HeadMapper">
+    
+    
+    <select id="selectHeadsOrderedByAge_d848b955-d529-47ac-85d2-628aeb5aea12" resultMap="selectHeadsOrderedByAgeMap_c5c61c11-a664-43d4-bf5b-e1576969ac0f">
+        SELECT name, born_state, age FROM head ORDER BY age
+    </select>
+    
+
+    <resultMap id="selectHeadsOrderedByAgeMap_c5c61c11-a664-43d4-bf5b-e1576969ac0f" type="com.departmentmanagement.entity.HeadEntity">
+        <result column="name" property="name"/>
+        <result column="born_state" property="bornState"/>
+        <result column="age" property="age"/>
+    </resultMap>
+</mapper>

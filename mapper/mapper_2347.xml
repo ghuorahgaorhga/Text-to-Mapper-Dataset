@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.companyemployee.mapper.CompanyMapper">
+    <select id="countCompaniesByHeadquarters_2a95fa7e-9f28-43bf-bd7f-5e4b622fdff9" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT count(*) 
+        FROM company 
+        WHERE Headquarters = #{headquarters}
+    </select>
+</mapper>

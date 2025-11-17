@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.partyhost.mapper.PartyMapper">
+    
+    
+    
+    <select id="getPartyYearsByTheme_ae933517-f50f-42b1-ad87-4de7dabf32eb" parameterType="java.util.Map" resultMap="getPartyYearsByThemeMap_3238efcd-d9bf-4042-ab71-358d9d0a7eb9">
+        SELECT First_year, Last_year 
+        FROM party 
+        WHERE Party_Theme = #{theme1} OR Party_Theme = #{theme2}
+    </select>
+    
+    
+
+    <resultMap id="getPartyYearsByThemeMap_3238efcd-d9bf-4042-ab71-358d9d0a7eb9" type="com.partyhost.entity.PartyEntity">
+        <result column="First_year" property="firstYear"/>
+        <result column="Last_year" property="lastYear"/>
+    </resultMap>
+</mapper>

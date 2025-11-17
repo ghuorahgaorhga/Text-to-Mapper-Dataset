@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.store1.mapper.CustomersMapper">
+	
+
+    
+	<select id="selectTopCustomersByOrders_d1148fbb-4636-451d-9d88-c16eeac114f8" resultMap="selectTopCustomersByOrdersMap_35cb50d9-c8d8-4b28-af79-7b6693ce8413">
+        SELECT 
+            T1.first_name, 
+            T1.last_name, 
+            COUNT(*) 
+        FROM customers AS T1 
+        JOIN invoices AS T2 
+            ON T2.customer_id = T1.id 
+        GROUP BY T1.id 
+        ORDER BY COUNT(*) DESC
+        LIMIT 10
+    </select>
+	
+
+
+	<resultMap id="selectTopCustomersByOrdersMap_35cb50d9-c8d8-4b28-af79-7b6693ce8413" type="java.util.Map">
+		<result column="first_name" property="firstName"/>
+		<result column="last_name" property="lastName"/>
+		<result column="COUNT(*)" property="totalOrders"/>
+	</resultMap>
+</mapper>

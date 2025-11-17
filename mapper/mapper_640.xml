@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bodybuilder.mapper.BodyBuilderMapper">
+  <select id="getBodyBuilderWithGreatestWeight_2826c001-4c3c-4198-ace0-c7e1fb4cc7a7" resultType="java.lang.String">
+    SELECT T2.Name 
+    FROM body_builder AS T1 
+    JOIN people AS T2 ON T1.People_ID = T2.People_ID 
+    ORDER BY T2.Weight DESC 
+    LIMIT 1
+  </select>
+</mapper>

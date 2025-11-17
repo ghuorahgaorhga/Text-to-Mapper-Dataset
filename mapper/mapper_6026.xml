@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.candidatepoll.mapper.CandidateEntityMapper">
+    <resultMap id="CandidateWithPeopleResultMap_25bc8ccd-d70f-4f71-b7db-a317919294ef" type="com.candidatepoll.entity.CandidateEntity">
+        <id column="candidate_id" property="candidateId"/>
+        <result column="poll_source" property="pollSource"/>
+        <result column="date" property="date"/>
+        <result column="support_rate" property="supportRate"/>
+        <association javaType="com.candidatepoll.entity.PeopleEntity" property="peopleEntity">
+            <id column="people_id" property="peopleId"/>
+            <result column="name" property="name"/>
+            <result column="sex" property="sex"/>
+            <result column="date_of_birth" property="dateOfBirth"/>
+        </association>
+    </resultMap>
+
+    <select id="findCandidateByPersonName_b0bdbda2-2d0b-4355-abc5-512262a1102c" parameterType="java.lang.String" resultMap="CandidateWithPeopleResultMap_25bc8ccd-d70f-4f71-b7db-a317919294ef">
+        SELECT 
+            c.Candidate_ID as candidate_id,
+            c.Poll_Source as poll_source,
+            c.Date as date,
+            c.Support_rate as support_rate,
+            p.People_ID as people_id,
+            p.Name as name,
+            p.Sex as sex,
+            p.Date_of_Birth as date_of_birth
+        FROM candidate c
+        JOIN people p ON c.People_ID = p.People_ID
+        WHERE p.Name = #{name}
+    </select>
+</mapper>

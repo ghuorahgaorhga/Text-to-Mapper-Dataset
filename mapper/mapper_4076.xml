@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoctemplatemgt.mapper.TemplatesMapper">
+    <select id="countTemplates_bfaafef8-ecf7-4454-b111-d56e50fbe638" resultType="java.lang.Integer">
+        SELECT count(*) FROM Templates
+    </select>
+</mapper>

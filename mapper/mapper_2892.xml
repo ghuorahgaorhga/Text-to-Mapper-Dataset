@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credramaworkshopgroups.mapper.InvoicesMapper">
+	
+    
+	<select id="getPaymentMethodCodeCounts_2be72b84-c82b-4c3b-9863-ddbd52e94d27" resultMap="getPaymentMethodCodeCountsMap_cbba4bed-c442-454c-b845-dbc401a007d1">
+        SELECT payment_method_code, count(*)
+        FROM INVOICES
+        GROUP BY payment_method_code
+    </select>
+	
+
+	<resultMap id="getPaymentMethodCodeCountsMap_cbba4bed-c442-454c-b845-dbc401a007d1" type="java.util.Map">
+		<result column="payment_method_code" property="paymentMethodCode"/>
+		<result column="count(*)" property="orderCount"/>
+	</resultMap>
+</mapper>

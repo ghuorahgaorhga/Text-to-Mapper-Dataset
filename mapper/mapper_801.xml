@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college2.mapper.CourseMapper">
+	
+    
+	<select id="findTotalCreditsByDept_baa303be-e2a3-4f98-a4e1-2c4896f050c2" resultMap="findTotalCreditsByDeptMap_6c5553ae-b74c-4b1c-a808-737ed465a87c">
+        SELECT sum(credits), dept_name
+        FROM course 
+        GROUP BY dept_name
+    </select>
+	
+
+	<resultMap id="findTotalCreditsByDeptMap_6c5553ae-b74c-4b1c-a808-737ed465a87c" type="java.util.Map">
+		<result column="sum(credits)" property="totalCredits"/>
+		<result column="dept_name" property="deptName"/>
+	</resultMap>
+</mapper>

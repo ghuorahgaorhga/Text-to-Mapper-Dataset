@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.movie1.mapper.RatingMapper">
+    <resultMap id="RatingWithReviewerAndMovie_081cf62c-b344-4220-965f-fc8da0dd6a7a" type="com.movie1.entity.RatingEntity">
+        <result column="stars" property="stars"/>
+        <result column="ratingDate" property="ratingDate"/>
+        <association javaType="com.movie1.entity.ReviewerEntity" property="reviewerEntity">
+            <result column="reviewerName" property="name"/>
+        </association>
+        <association javaType="com.movie1.entity.MovieEntity" property="movieEntity">
+            <result column="movieTitle" property="title"/>
+        </association>
+    </resultMap>
+    <select id="findRatingsByReviewerAndMovieBatch_ae37c9c5-f66e-40f0-9b09-d6dc1469a0b8" parameterType="map" resultMap="RatingWithReviewerAndMovie_081cf62c-b344-4220-965f-fc8da0dd6a7a">
+        SELECT
+            rat.stars, rat.ratingDate,
+            rev.name AS reviewerName,
+            mov.title AS movieTitle
+        FROM Rating rat
+        JOIN Reviewer rev ON rat.rID = rev.rID
+        JOIN Movie mov ON rat.mID = mov.mID
+        WHERE rev.name IN
+        <foreach close=")" collection="reviewerNames" item="name" open="(" separator=",">
+            #{name}
+        </foreach>
+        AND mov.year &gt; #{yearAfter}
+    </select>
+</mapper>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer3.mapper.PlayerMapper">
+  <select id="getPlayerEarningsByCountries_c4daf8a5-6844-4827-9dc8-49c53218e309" parameterType="java.util.Map" resultType="java.lang.Double">
+    SELECT Earnings
+    FROM player
+    WHERE Country = #{country1} OR Country = #{country2}
+  </select>
+</mapper>

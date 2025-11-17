@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.icfp1.mapper.AuthorMapper">
+    <resultMap id="AuthorWithPapersAndInstResultMap_c549b093-a1b5-4e0c-8020-a53e240e61eb" type="com.icfp1.entity.AuthorsEntity">
+        <id column="author_id" property="authID"/>
+        <result column="author_lname" property="lname"/>
+        <result column="author_fname" property="fname"/>
+        <collection ofType="com.icfp1.entity.AuthorshipEntity" property="authorshipList">
+            <result column="authorship_order" property="authOrder"/>
+            <association javaType="com.icfp1.entity.InstEntity" property="instEntity">
+                <id column="inst_id" property="instID"/>
+                <result column="inst_name" property="name"/>
+                <result column="inst_country" property="country"/>
+            </association>
+            <association javaType="com.icfp1.entity.PapersEntity" property="papersEntity">
+                <id column="paper_id" property="paperID"/>
+                <result column="paper_title" property="title"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findAuthorsByCriteria_c9a4511c-2efd-4473-8764-0d37231d79c9" parameterType="map" resultMap="AuthorWithPapersAndInstResultMap_c549b093-a1b5-4e0c-8020-a53e240e61eb">
+        SELECT
+            a.authID as author_id,
+            a.lname as author_lname,
+            a.fname as author_fname,
+            au.authOrder as authorship_order,
+            i.instID as inst_id,
+            i.name as inst_name,
+            i.country as inst_country,
+            p.paperID as paper_id,
+            p.title as paper_title
+        FROM Authors a
+        JOIN Authorship au ON a.authID = au.authID
+        JOIN Inst i ON au.instID = i.instID
+        JOIN Papers p ON au.paperID = p.paperID
+        <where>
+            <if test="lastName != null and lastName != ''">
+                a.lname = #{lastName}
+            </if>
+            <if test="country != null and country != ''">
+                AND i.country = #{country}
+            </if>
+        </where>
+        ORDER BY a.lname, a.fname, p.title
+    </select>
+</mapper>

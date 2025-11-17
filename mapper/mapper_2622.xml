@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.entertainmentawards.mapper.FestivalDetailMapper">
+  <select id="selectFestivalNamesByArtworkType_720e283b-c00d-490a-be03-49f3df1055ac" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT T3.Festival_Name 
+    FROM nomination AS T1 
+    JOIN artwork AS T2 ON T1.Artwork_ID = T2.Artwork_ID 
+    JOIN festival_detail AS T3 ON T1.Festival_ID = T3.Festival_ID 
+    WHERE T2.Type = #{type}
+  </select>
+</mapper>

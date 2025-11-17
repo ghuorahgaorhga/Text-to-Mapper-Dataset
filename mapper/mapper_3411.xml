@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandaddresses.mapper.CustomerMapper">
+
+  <select id="getCityWithMostCustomers_350d3232-dc7d-4814-bce2-0f7ce8f6b576" resultType="java.lang.String">
+    SELECT t3.city
+    FROM customers AS t1
+    JOIN customer_addresses AS t2 ON t1.customer_id = t2.customer_id
+    JOIN addresses AS t3 ON t2.address_id = t3.address_id
+    GROUP BY t3.city
+    ORDER BY count(*) DESC
+    LIMIT 1
+  </select>
+
+</mapper>

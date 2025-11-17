@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.singer.mapper.SingerMapper">
+    <resultMap id="SingerWithSongsResultMap_390006f3-cbfa-4511-af24-f1be99019a6a" type="com.singer.entity.SingerEntity">
+        <id column="singer_id" property="singerId"/>
+        <result column="singer_name" property="name"/>
+        <result column="net_worth_millions" property="netWorthMillions"/>
+        <collection ofType="com.singer.entity.SongEntity" property="songList">
+            <id column="song_id" property="songId"/>
+            <result column="song_title" property="title"/>
+        </collection>
+    </resultMap>
+
+    <select id="findAllSingersWithSongsSorted_451d1a6b-5457-4c8b-88f3-25bd3185a0a3" parameterType="map" resultMap="SingerWithSongsResultMap_390006f3-cbfa-4511-af24-f1be99019a6a">
+        SELECT
+            s.Singer_ID AS singer_id,
+            s.Name AS singer_name,
+            s.Net_Worth_Millions AS net_worth_millions,
+            sg.Song_ID AS song_id,
+            sg.Title AS song_title
+        FROM
+            singer s
+        LEFT JOIN
+            song sg ON s.Singer_ID = sg.Singer_ID
+        <if test="orderByColumn != null and orderDirection != null">
+            ORDER BY ${orderByColumn} ${orderDirection}
+        </if>
+    </select>
+</mapper>

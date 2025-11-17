@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoctrackingdb.mapper.DocumentLocationsMapper">
+    
+  
+    <select id="getDatesForDocument_2252e468-6c96-410a-804a-1c5a6f737c57" parameterType="java.lang.String" resultMap="getDatesForDocumentMap_bd57bd40-bd3e-4dcc-8aa4-89ec6a4b6a20">
+    SELECT T1.date_in_location_from, T1.date_in_locaton_to
+    FROM Document_locations AS T1
+    JOIN All_documents AS T2
+    ON T1.document_id = T2.document_id
+    WHERE T2.document_name = #{documentName}
+  </select>
+    
+
+    <resultMap id="getDatesForDocumentMap_bd57bd40-bd3e-4dcc-8aa4-89ec6a4b6a20" type="com.credoctrackingdb.entity.DocumentLocationsEntity">
+        <result column="date_in_location_from" property="dateInLocationFrom"/>
+        <result column="date_in_locaton_to" property="dateInLocatonTo"/>
+    </resultMap>
+</mapper>

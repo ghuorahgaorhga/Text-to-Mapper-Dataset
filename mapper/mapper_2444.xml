@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.club.mapper.ClubMapper">
+    <select id="findClubLocationByName_bac42e09-8800-440d-b255-9fcc8b8da4fb" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT clublocation
+        FROM club
+        WHERE clubname  =  #{clubName}
+    </select>
+</mapper>

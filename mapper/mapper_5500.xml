@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.planet1.mapper.PackageMapper">
+    
+    
+    <select id="selectTop3LightestPackages_ae7d0c6f-82b9-45d2-9dc5-b3b88ceb8aea" resultMap="selectTop3LightestPackagesMap_1d3a1deb-75a0-40ce-8e11-11c12b7f77f7">
+        SELECT PackageNumber, Weight
+        FROM PACKAGE
+        ORDER BY Weight ASC
+        LIMIT 3
+    </select>
+    
+
+    <resultMap id="selectTop3LightestPackagesMap_1d3a1deb-75a0-40ce-8e11-11c12b7f77f7" type="com.planet1.entity.PackageEntity">
+        <result column="PackageNumber" property="packageNumber"/>
+        <result column="Weight" property="weight"/>
+    </resultMap>
+</mapper>

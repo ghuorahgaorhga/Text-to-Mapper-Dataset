@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shopmembership.mapper.MemberMapper">
+    <resultMap id="MemberWithPurchasesResult_a2dba207-7541-4aa7-9a12-2501d81d67a8" type="com.shopmembership.entity.MemberEntity">
+        <id column="m_member_id" property="memberId"/>
+        <result column="m_card_number" property="cardNumber"/>
+        <result column="m_name" property="name"/>
+        <result column="m_hometown" property="hometown"/>
+        <result column="m_level" property="level"/>
+        <collection ofType="com.shopmembership.entity.PurchaseEntity" property="purchaseList">
+            <result column="p_branch_id" property="branchId"/>
+            <result column="p_year" property="year"/>
+            <result column="p_total_pounds" property="totalPounds"/>
+        </collection>
+    </resultMap>
+
+    <select id="findMemberWithPurchasesByCardNumber_c5612d63-499b-4a29-9f6c-602292759ede" parameterType="java.lang.String" resultMap="MemberWithPurchasesResult_a2dba207-7541-4aa7-9a12-2501d81d67a8">
+        SELECT
+            m.Member_ID as m_member_id,
+            m.Card_Number as m_card_number,
+            m.Name as m_name,
+            m.Hometown as m_hometown,
+            m.Level as m_level,
+            p.Branch_ID as p_branch_id,
+            p.Year as p_year,
+            p.Total_pounds as p_total_pounds
+        FROM
+            member m
+        LEFT JOIN
+            purchase p ON m.Member_ID = p.Member_ID
+        WHERE
+            m.Card_Number = #{cardNumber}
+    </select>
+</mapper>

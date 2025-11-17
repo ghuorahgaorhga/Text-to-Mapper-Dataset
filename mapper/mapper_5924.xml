@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.studentassessment.mapper.StudentEntityMapper">
+    <resultMap id="StudentWithDetailsResultMap_fc3bc1dc-b332-49d1-8636-ac6bc3b06b44" type="com.studentassessment.entity.StudentsEntity">
+        <id column="student_id" property="studentId"/>
+        <result column="student_details" property="studentDetails"/>
+        <association javaType="com.studentassessment.entity.PeopleEntity" property="peopleEntity">
+            <id column="person_id" property="personId"/>
+            <result column="first_name" property="firstName"/>
+            <result column="last_name" property="lastName"/>
+            <result column="email_address" property="emailAddress"/>
+        </association>
+        <collection ofType="com.studentassessment.entity.StudentCourseRegistrationsEntity" property="studentCourseRegistrationsList">
+            <result column="registration_date" property="registrationDate"/>
+            <association javaType="com.studentassessment.entity.CoursesEntity" property="coursesEntity">
+                <id column="course_id" property="courseId"/>
+                <result column="course_name" property="courseName"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findStudentWithCoursesByMultipleCriteria_bd18d255-b104-4ec9-aee2-c5f87f43a47b" parameterType="map" resultMap="StudentWithDetailsResultMap_fc3bc1dc-b332-49d1-8636-ac6bc3b06b44">
+        SELECT
+            s.student_id, s.student_details,
+            p.person_id, p.first_name, p.last_name, p.email_address,
+            scr.registration_date, c.course_id, c.course_name
+        FROM Students s
+        JOIN People p ON s.student_id = p.person_id
+        LEFT JOIN Student_Course_Registrations scr ON s.student_id = scr.student_id
+        LEFT JOIN Courses c ON scr.course_id = c.course_id
+        <where>
+            <if test="firstName != null and firstName != ''">
+                p.first_name LIKE #{firstName}
+            </if>
+            <if test="lastName != null and lastName != ''">
+                AND p.last_name LIKE #{lastName}
+            </if>
+            <if test="courseName != null and courseName != ''">
+                AND c.course_name = #{courseName}
+            </if>
+        </where>
+    </select>
+</mapper>

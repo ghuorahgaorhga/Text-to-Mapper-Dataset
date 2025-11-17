@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customerscardtransactions.mapper.FinancialTransactionsMapper">
+	
+
+    
+	<select id="getAverageAndTotalTransactionAmount_469ac78b-72eb-41b4-b4f6-fe0fb3045754" resultMap="getAverageAndTotalTransactionAmountMap_ae956623-c1bc-4859-95bd-43356534bdc0">
+        SELECT avg(transaction_amount), 
+               sum(transaction_amount) 
+        FROM Financial_transactions
+    </select>
+	
+
+
+	<resultMap id="getAverageAndTotalTransactionAmountMap_ae956623-c1bc-4859-95bd-43356534bdc0" type="java.util.Map">
+		<result column="avg(transaction_amount)" property="averageTransactionAmount"/>
+		<result column="sum(transaction_amount)" property="totalTransactionAmount"/>
+	</resultMap>
+</mapper>

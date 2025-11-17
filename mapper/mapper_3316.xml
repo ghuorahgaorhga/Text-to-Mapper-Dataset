@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crethemepark.mapper.StaffMapper">
+    <resultMap id="selectAllStaffMap_b77f6b4a-55a2-4c5d-8a79-73649901e22f" type="com.crethemepark.entity.StaffEntity">
+        <result column="Name" property="name"/>
+        <result column="Other_Details" property="otherDetails"/>
+    </resultMap>
+
+    <select id="selectAllStaff_7a7fa685-e8f0-4596-9e0f-832f3b4521c8" resultMap="selectAllStaffMap_b77f6b4a-55a2-4c5d-8a79-73649901e22f">
+        SELECT Name, Other_Details FROM Staff
+    </select>
+</mapper>

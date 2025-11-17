@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.behaviormonitoring.mapper.AssessmentNotesMapper">
+    
+  
+    <select id="findDatesOfAssessmentNotes_abcab1d5-d6da-472d-8abb-c43fd65fc2bf" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT T1.date_of_notes
+    FROM Assessment_Notes AS T1
+    JOIN Students AS T2 ON T1.student_id = T2.student_id
+    WHERE T2.first_name = #{firstName}
+  </select>
+
+</mapper>

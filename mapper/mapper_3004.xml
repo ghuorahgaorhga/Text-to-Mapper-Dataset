@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.manufactory1.mapper.ProductsMapper">
+    
+
+    
+    <select id="selectCheapestProduct_51c960b1-f708-4152-8be0-4ea8aa2b0e2c" resultMap="selectCheapestProductMap_0077127a-2fd5-4d10-add5-e9349f8f72e0">
+        SELECT name, price
+        FROM Products
+        ORDER BY price ASC
+        LIMIT 1
+    </select>
+    
+
+
+    <resultMap id="selectCheapestProductMap_0077127a-2fd5-4d10-add5-e9349f8f72e0" type="com.manufactory1.entity.ProductsEntity">
+        <result column="name" property="name"/>
+        <result column="price" property="price"/>
+    </resultMap>
+</mapper>

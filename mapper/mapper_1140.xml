@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cinema.mapper.CinemaMapper">
+    <select id="selectTopLocation_f3c15636-24db-4fcd-933f-7ad264e7160b" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT LOCATION 
+        FROM cinema 
+        WHERE openning_year  &gt;=  #{openningYear}
+        GROUP BY LOCATION 
+        ORDER BY count(*) DESC 
+        LIMIT 1
+    </select>
+</mapper>

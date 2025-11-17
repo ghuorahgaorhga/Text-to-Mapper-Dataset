@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gascompany.mapper.CompanyMapper">
+	
+    
+	<select id="selectMainIndustryWithHighestMarketValue_8ebd5553-21e6-484d-a619-bf08da44a023" resultMap="selectMainIndustryWithHighestMarketValueMap_cf6708df-367e-451c-8fb3-4489dc242e21">
+        SELECT main_industry, count(*)
+        FROM company 
+        GROUP BY main_industry 
+        ORDER BY sum(market_value) DESC 
+        LIMIT 1
+    </select>
+	
+
+	<resultMap id="selectMainIndustryWithHighestMarketValueMap_cf6708df-367e-451c-8fb3-4489dc242e21" type="java.util.Map">
+		<result column="main_industry" property="mainIndustry"/>
+		<result column="count(*)" property="companyCount"/>
+	</resultMap>
+</mapper>

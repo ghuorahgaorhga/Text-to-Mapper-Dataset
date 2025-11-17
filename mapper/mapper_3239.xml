@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customercomplaints.mapper.CustomersMapper">
+    <resultMap id="CustomersResultMap_f143c56e-d111-4a9b-b06f-5371ef7a5bd6" type="com.customercomplaints.entity.CustomersEntity">
+        <result column="email_address" property="emailAddress"/>
+        <result column="phone_number" property="phoneNumber"/>
+    </resultMap>
+
+    <select id="selectEmailAndPhone_5306fb96-e365-4207-8992-1fcb753ba608" resultMap="CustomersResultMap_f143c56e-d111-4a9b-b06f-5371ef7a5bd6">
+        SELECT email_address, phone_number 
+        FROM customers 
+        ORDER BY email_address, phone_number
+    </select>
+</mapper>

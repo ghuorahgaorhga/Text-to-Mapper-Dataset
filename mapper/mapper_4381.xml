@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.network1.mapper.HighschoolerMapper">
+    
+    
+    <select id="selectNamesAndGrades_60528a8e-9acb-4844-bee6-a3399768188a" resultMap="selectNamesAndGradesMap_0ae9d5e4-9daa-44d8-baf0-c33d9a0eb5f2">
+        SELECT name, grade FROM Highschooler
+    </select>
+    
+
+    <resultMap id="selectNamesAndGradesMap_0ae9d5e4-9daa-44d8-baf0-c33d9a0eb5f2" type="com.network1.entity.HighschoolerEntity">
+        <result column="name" property="name"/>
+        <result column="grade" property="grade"/>
+    </resultMap>
+</mapper>

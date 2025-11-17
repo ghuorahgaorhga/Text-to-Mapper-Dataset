@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wta1.mapper.PlayersMapper">
+    
+    
+    <select id="selectPlayersByHand_6c8024fe-e800-4398-836f-b410eda1c52d" parameterType="java.lang.String" resultMap="selectPlayersByHandMap_7a0a3115-3190-4017-b6bb-9561068b018b">
+        SELECT first_name, last_name
+        FROM players
+        WHERE hand = #{hand}
+        ORDER BY birth_date
+    </select>
+    
+
+    <resultMap id="selectPlayersByHandMap_7a0a3115-3190-4017-b6bb-9561068b018b" type="com.wta1.entity.PlayersEntity">
+        <result column="first_name" property="firstName"/>
+        <result column="last_name" property="lastName"/>
+    </resultMap>
+</mapper>

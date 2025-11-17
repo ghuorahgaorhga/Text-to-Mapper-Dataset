@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.filmrank.mapper.FilmMapper">
+    <select id="getTopStudio_4d88fac2-c00b-4115-95bb-e9c32c786e99" resultType="java.lang.String">
+        SELECT Studio FROM film GROUP BY Studio ORDER BY COUNT(*) DESC LIMIT 1
+    </select>
+</mapper>

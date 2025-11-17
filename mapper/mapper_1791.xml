@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.loan1.mapper.CustomerMapper">
+    
+    
+    <select id="getCustomerNameAndCreditScore_838e7574-0d2f-4b67-913f-0826558272d6" resultMap="getCustomerNameAndCreditScoreMap_f2367613-a66b-4102-b5c0-acd9cf32b6a4">
+        SELECT DISTINCT T1.cust_name, T1.credit_score
+        FROM customer AS T1
+        JOIN loan AS T2
+        ON T1.cust_id = T2.cust_id
+    </select>
+    
+
+    <resultMap id="getCustomerNameAndCreditScoreMap_f2367613-a66b-4102-b5c0-acd9cf32b6a4" type="com.loan1.entity.CustomerEntity">
+        <result column="cust_name" property="custName"/>
+        <result column="credit_score" property="creditScore"/>
+    </resultMap>
+</mapper>

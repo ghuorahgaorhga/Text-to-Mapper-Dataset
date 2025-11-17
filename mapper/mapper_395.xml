@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customerscardtransactions.mapper.CustomersMapper">
+    
+  
+    <select id="getCustomerWithLeastAccounts_bb7a83f6-532a-4b3f-bafb-388739222023" resultMap="getCustomerWithLeastAccountsMap_00a5d549-9a07-480c-9b24-b6fa9299f012">
+    SELECT T1.customer_id, T2.customer_first_name, T2.customer_last_name
+    FROM Customers_cards AS T1
+    JOIN Customers AS T2 ON T1.customer_id = T2.customer_id
+    GROUP BY T1.customer_id
+    ORDER BY count(*) ASC
+    LIMIT 1
+  </select>
+    
+
+    <resultMap id="getCustomerWithLeastAccountsMap_00a5d549-9a07-480c-9b24-b6fa9299f012" type="com.customerscardtransactions.entity.CustomersEntity">
+        <result column="customer_id" property="customerId"/>
+        <result column="customer_first_name" property="customerFirstName"/>
+        <result column="customer_last_name" property="customerLastName"/>
+    </resultMap>
+</mapper>

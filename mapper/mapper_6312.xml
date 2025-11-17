@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.candidatepoll.mapper.CandidateEntityMapper">
+    <resultMap id="CandidateWithPeopleResultMap_6833c38a-05b7-48e0-aa66-3784d20ba0a4" type="com.candidatepoll.entity.CandidateEntity">
+        <id column="c_candidate_id" property="candidateId"/>
+        <result column="c_poll_source" property="pollSource"/>
+        <result column="c_support_rate" property="supportRate"/>
+        <result column="c_oppose_rate" property="opposeRate"/>
+        <association javaType="com.candidatepoll.entity.PeopleEntity" property="peopleEntity">
+            <id column="p_people_id" property="peopleId"/>
+            <result column="p_name" property="name"/>
+        </association>
+    </resultMap>
+
+    <select id="findCandidatesWithConditionalSort_0c1d54f5-0b87-4411-a4c7-b4ba7225318a" parameterType="map" resultMap="CandidateWithPeopleResultMap_6833c38a-05b7-48e0-aa66-3784d20ba0a4">
+        SELECT 
+            c.Candidate_ID as c_candidate_id,
+            c.Poll_Source as c_poll_source,
+            c.Support_rate as c_support_rate,
+            c.Oppose_rate as c_oppose_rate,
+            p.People_ID as p_people_id,
+            p.Name as p_name
+        FROM candidate c
+        JOIN people p ON c.People_ID = p.People_ID
+        WHERE c.Poll_Source = #{pollSource}
+        ORDER BY
+        <choose>
+            <when test="sortBy == 'support'">
+                c.Support_rate DESC
+            </when>
+            <when test="sortBy == 'oppose'">
+                c.Oppose_rate ASC
+            </when>
+            <otherwise>
+                p.Name ASC
+            </otherwise>
+        </choose>
+    </select>
+</mapper>

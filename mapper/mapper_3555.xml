@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.schoolbus.mapper.SchoolBusMapper">
+	
+    
+	<select id="getSchoolBusStatistics_36490bad-d0be-4a91-9c6b-cdcfa8440cdb" resultMap="getSchoolBusStatisticsMap_d6546a50-736c-4359-a576-8ff5321b5fbc">
+        SELECT max(years_working), 
+               min(years_working), 
+               avg(years_working)
+        FROM school_bus
+    </select>
+	
+
+	<resultMap id="getSchoolBusStatisticsMap_d6546a50-736c-4359-a576-8ff5321b5fbc" type="java.util.Map">
+		<result column="max(years_working)" property="maxYears"/>
+		<result column="min(years_working)" property="minYears"/>
+		<result column="avg(years_working)" property="avgYearsWorking"/>
+	</resultMap>
+</mapper>

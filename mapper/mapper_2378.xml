@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.filmrank.mapper.FilmMapper">
+    <select id="listStudiosWithAtLeastTwoFilms_19522ebb-b279-45da-9d08-d1a0afb8bf4a" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT Studio 
+        FROM film 
+        GROUP BY Studio 
+        HAVING COUNT(*) &gt;= #{count}
+    </select>
+</mapper>

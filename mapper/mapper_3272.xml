@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.workshoppaper.mapper.SubmissionMapper">
+  <select id="getAuthorsWithMultipleWorkshops_8c1b5a28-981d-47eb-a58d-101f286e2e3a" resultType="java.lang.String">
+    SELECT T2.Author 
+    FROM acceptance AS T1 
+    JOIN submission AS T2 
+    ON T1.Submission_ID = T2.Submission_ID 
+    GROUP BY T2.Author 
+    HAVING COUNT(DISTINCT T1.workshop_id) &gt; 1
+  </select>
+</mapper>

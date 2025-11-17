@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.stationweather.mapper.StationMapper">
+    <resultMap id="StationWithWeatherResultMap_bf884495-5bf1-482f-a80d-4419e792f969" type="com.stationweather.entity.StationEntity">
+        <id column="station_id" property="id"/>
+        <result column="network_name" property="networkName"/>
+        <result column="services" property="services"/>
+        <result column="local_authority" property="localAuthority"/>
+        <collection ofType="com.stationweather.entity.WeeklyWeatherEntity" property="weeklyWeatherList">
+            <result column="day_of_week" property="dayOfWeek"/>
+            <result column="high_temperature" property="highTemperature"/>
+            <result column="low_temperature" property="lowTemperature"/>
+            <result column="precipitation" property="precipitation"/>
+        </collection>
+    </resultMap>
+
+    <select id="findStationsByCriteria_3e18cb82-d1fc-4ca7-bac2-a26c6e71d219" parameterType="map" resultMap="StationWithWeatherResultMap_bf884495-5bf1-482f-a80d-4419e792f969">
+        SELECT
+            s.id as station_id, s.network_name, s.services, s.local_authority,
+            w.day_of_week, w.high_temperature, w.low_temperature, w.precipitation
+        FROM
+            station s
+        LEFT JOIN
+            weekly_weather w ON s.id = w.station_id
+        <where>
+            <if test="localAuthority != null and localAuthority != ''">
+                s.local_authority = #{localAuthority}
+            </if>
+            <if test="minHighTemp != null">
+                AND s.id IN (SELECT station_id FROM weekly_weather WHERE high_temperature &gt;= #{minHighTemp})
+            </if>
+        </where>
+        ORDER BY s.network_name, w.day_of_week
+    </select>
+</mapper>

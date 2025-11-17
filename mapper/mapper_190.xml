@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.productcatalog.mapper.CatalogMapper">
+    
+    
+    <select id="selectCatalogEntryNames_53b2c33f-0bca-4ccd-b333-0bda4d9a663f" resultType="java.lang.String">
+        SELECT t1.catalog_entry_name
+        FROM Catalog_Contents AS t1
+        JOIN Catalog_Contents_Additional_Attributes AS t2 ON t1.catalog_entry_id = t2.catalog_entry_id
+        WHERE t2.attribute_value = (
+            SELECT attribute_value
+            FROM Catalog_Contents_Additional_Attributes
+            GROUP BY attribute_value
+            ORDER BY count(*) DESC
+            LIMIT 1
+        )
+    </select>
+</mapper>

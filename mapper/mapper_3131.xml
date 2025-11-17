@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swimming.mapper.StadiumMapper">
+    <select id="findStadiumNamesWithLessThanAverageCapacity_4a4c5584-6b49-45bc-b5b2-cea6c570a4ce" resultType="java.lang.String">
+        SELECT name 
+        FROM stadium 
+        WHERE capacity &lt; (SELECT avg(capacity) FROM stadium)
+    </select>
+</mapper>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.assetsmaintenance.mapper.AssetsMapper">
+    <resultMap id="AssetWithDetailsResultMap_8dbd1b74-868d-495d-929d-31fa6b838748" type="com.assetsmaintenance.entity.AssetsEntity">
+        <id column="asset_id" property="assetId"/>
+        <result column="asset_details" property="assetDetails"/>
+        <result column="asset_make" property="assetMake"/>
+        <result column="asset_model" property="assetModel"/>
+        <association javaType="com.assetsmaintenance.entity.ThirdPartyCompaniesEntity" property="thirdPartyCompaniesEntity">
+            <id column="supplier_company_id" property="companyId"/>
+            <result column="supplier_company_name" property="companyName"/>
+            <result column="supplier_company_address" property="companyAddress"/>
+        </association>
+        <association javaType="com.assetsmaintenance.entity.MaintenanceContractsEntity" property="maintenanceContractsEntity">
+            <id column="mc_contract_id" property="maintenanceContractId"/>
+            <result column="mc_start_date" property="contractStartDate"/>
+            <result column="mc_end_date" property="contractEndDate"/>
+        </association>
+    </resultMap>
+
+    <select id="findAssetsByIds_e191f865-9dbe-42cd-b9d9-73d54ae92a85" parameterType="java.util.List" resultMap="AssetWithDetailsResultMap_8dbd1b74-868d-495d-929d-31fa6b838748">
+        SELECT
+            a.asset_id, a.asset_details, a.asset_make, a.asset_model,
+            tpc.company_id as supplier_company_id, tpc.company_name as supplier_company_name, tpc.company_address as supplier_company_address,
+            mc.maintenance_contract_id as mc_contract_id, mc.contract_start_date as mc_start_date, mc.contract_end_date as mc_end_date
+        FROM
+            Assets a
+        JOIN
+            Third_Party_Companies tpc ON a.supplier_company_id = tpc.company_id
+        JOIN
+            Maintenance_Contracts mc ON a.maintenance_contract_id = mc.maintenance_contract_id
+        WHERE
+            a.asset_id IN
+        <foreach close=")" collection="list" index="index" item="item" open="(" separator=",">
+            #{item}
+        </foreach>
+    </select>
+</mapper>

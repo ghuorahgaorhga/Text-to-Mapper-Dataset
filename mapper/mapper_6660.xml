@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.conference.mapper.InstitutionMapper">
+    <resultMap id="institutionWithStaffMap_0b299230-d7c7-4a3c-83e6-adecb94fc22b" type="com.conference.entity.InstitutionEntity">
+        <id column="inst_id" property="institutionId"/>
+        <result column="inst_name" property="institutionName"/>
+        <association javaType="com.conference.entity.StaffEntity" property="staffEntity">
+            <id column="staff_id" property="staffId"/>
+            <result column="staff_name" property="name"/>
+            <result column="staff_age" property="age"/>
+            <result column="staff_nationality" property="nationality"/>
+        </association>
+    </resultMap>
+
+    <select id="findInstitutionsWithStaffByCriteria_b8827ddb-94bc-4dbc-a64d-08cab5710feb" parameterType="map" resultMap="institutionWithStaffMap_0b299230-d7c7-4a3c-83e6-adecb94fc22b">
+        SELECT
+            i.Institution_ID as inst_id,
+            i.Institution_Name as inst_name,
+            s.staff_ID as staff_id,
+            s.name as staff_name,
+            s.Age as staff_age,
+            s.Nationality as staff_nationality
+        FROM
+            institution i
+        LEFT JOIN
+            staff s ON i.Institution_ID = s.Institution_ID
+        <where>
+            <choose>
+                <when test="searchType == 'byInstitutionName'">
+                    i.Institution_Name LIKE #{searchValue}
+                </when>
+                <when test="searchType == 'byStaffNationality'">
+                    i.Institution_ID IN (
+                        SELECT Institution_ID FROM staff WHERE Nationality = #{searchValue}
+                    )
+                </when>
+                <otherwise>
+                    1 = 1
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

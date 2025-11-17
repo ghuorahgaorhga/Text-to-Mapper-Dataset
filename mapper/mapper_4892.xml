@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.singcontest.mapper.SongsMapper">
+    <select id="countSongsByName_b2f47633-3fa3-4a88-a369-8c1686fc6357" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT count(*) FROM songs WHERE name LIKE '%' ||#{name} || '%'
+    </select>
+</mapper>

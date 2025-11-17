@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight1.mapper.FlightMapper">
+    <select id="selectFlightNumbersByDistance_3dc9adf0-85c0-42a1-b354-fdd7053cb125" parameterType="java.lang.Double" resultType="java.lang.Double">
+        SELECT flno FROM Flight WHERE distance &gt; #{distance}
+    </select>
+</mapper>

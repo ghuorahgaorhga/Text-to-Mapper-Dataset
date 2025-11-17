@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music4.mapper.VolumeMapper">
+    <resultMap id="VolumeWithArtistResultMap_718c8fc9-47a6-4290-9933-62647dbab69c" type="com.music4.entity.VolumeEntity">
+        <id column="Volume_ID" property="volumeId"/>
+        <result column="Volume_Issue" property="volumeIssue"/>
+        <result column="Song" property="song"/>
+        <association javaType="com.music4.entity.ArtistEntity" property="artistEntity">
+            <id column="Artist_ID" property="artistId"/>
+            <result column="Artist" property="artist"/>
+        </association>
+    </resultMap>
+
+    <select id="findVolumesByIssueBatch_df173a99-0b4b-4489-9ada-675abeb9d3ec" parameterType="java.util.List" resultMap="VolumeWithArtistResultMap_718c8fc9-47a6-4290-9933-62647dbab69c">
+        SELECT
+            v.Volume_ID, v.Volume_Issue, v.Song, a.Artist_ID, a.Artist
+        FROM
+            volume v
+        LEFT JOIN artist a ON v.Artist_ID = a.Artist_ID
+        WHERE v.Volume_Issue IN
+        <foreach close=")" collection="list" item="issue" open="(" separator=",">
+            #{issue}
+        </foreach>
+    </select>
+</mapper>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.entertainmentawards.mapper.FestivalDetailMapper">
+
+    <select id="findCommonFestivalYears_594593b5-8dfb-4a2c-873e-f8c7217bc0a0" parameterType="java.util.Map" resultType="java.lang.Integer">
+        SELECT YEAR
+        FROM festival_detail
+        WHERE LOCATION = #{location1}
+        INTERSECT
+        SELECT YEAR
+        FROM festival_detail
+        WHERE LOCATION != #{location1}
+    </select>
+
+</mapper>

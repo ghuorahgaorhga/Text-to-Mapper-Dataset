@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.productsgencharacteristics.mapper.ProductsMapper">
+    <resultMap id="selectProductsByCategoryMap_5950cde3-478d-4777-aa1e-40dd74e5045c" type="com.productsgencharacteristics.entity.ProductsEntity">
+        <result column="product_name" property="productName"/>
+        <result column="product_description" property="productDescription"/>
+        <association javaType="com.productsgencharacteristics.entity.RefColorsEntity" property="refColorsEntity">
+            <result column="color_description" property="colorDescription"/>
+        </association>
+    </resultMap>
+    <select id="selectProductsByCategory_11e2f09a-2794-4f92-94d5-831385075507" parameterType="java.lang.String" resultMap="selectProductsByCategoryMap_5950cde3-478d-4777-aa1e-40dd74e5045c">
+        SELECT T1.product_name, T2.color_description, T1.product_description 
+        FROM products AS T1 
+        JOIN Ref_colors AS T2 ON T1.color_code = T2.color_code 
+        WHERE product_category_code = #{productCategoryCode}
+    </select>
+</mapper>

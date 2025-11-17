@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.movie1.mapper.ReviewerMapper">
+    <select id="findReviewersWithNullRatingDate_ad5671e7-c1d5-4eae-beb7-efc9e104c4b5" resultType="java.lang.String">
+        SELECT DISTINCT T1.name 
+        FROM Reviewer AS T1 
+        JOIN Rating AS T2 ON T1.rID = T2.rID 
+        WHERE T2.ratingDate IS NULL
+    </select>
+</mapper>

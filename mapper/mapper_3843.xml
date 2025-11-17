@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackingorders.mapper.OrderItemsMapper">
+    <select id="findOrderItemIdsByProductId_ce429aab-4da5-4e57-a15d-eba40e40fd36" parameterType="java.lang.Integer" resultType="java.lang.Integer">
+        SELECT order_item_id
+        FROM order_items
+        WHERE product_id = #{productId}
+    </select>
+</mapper>

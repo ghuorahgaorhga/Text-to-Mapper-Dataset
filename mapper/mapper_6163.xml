@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.imdb.mapper.DirectorEntityMapper">
+    <resultMap id="DirectorWithMoviesResultMap_cbc3037e-e58b-4933-9c90-bebd8e13ade2" type="com.imdb.entity.DirectorEntity">
+        <id column="director_did" property="did"/>
+        <result column="director_name" property="name"/>
+        <result column="director_nationality" property="nationality"/>
+        <collection ofType="com.imdb.entity.DirectedByEntity" property="directedByList">
+            <id column="directed_by_id" property="id"/>
+            <association javaType="com.imdb.entity.CopyrightEntity" property="copyrightEntity">
+                 <id column="copyright_msid" property="msid"/>
+                 
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findDirectorsWithMoviesByCriteria_b24b08cf-e219-4032-a806-d554a4654494" parameterType="map" resultMap="DirectorWithMoviesResultMap_cbc3037e-e58b-4933-9c90-bebd8e13ade2">
+        SELECT
+            d.did as director_did,
+            d.name as director_name,
+            d.nationality as director_nationality,
+            db.id as directed_by_id,
+            c.msid as copyright_msid
+        FROM
+            director d
+        JOIN
+            directed_by db ON d.did = db.did
+        JOIN
+            copyright c ON db.msid = c.msid
+        <where>
+            <if test="name != null and name != ''">
+                d.name LIKE '%' || #{name} || '%'
+            </if>
+            <if test="nationality != null and nationality != ''">
+                AND d.nationality = #{nationality}
+            </if>
+        </where>
+        ORDER BY d.name
+    </select>
+</mapper>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.universityrank.mapper.UniversityMapper">
+	
+    
+	<select id="getMaxAvgMinEnrollment_4e132274-a92d-4d3f-a996-d4e3d234fa36" resultMap="getMaxAvgMinEnrollmentMap_b2ce6959-723b-4554-bfae-44e6363bf57f">
+        SELECT max(enrollment),
+               avg(enrollment),
+               min(enrollment)
+        FROM University
+    </select>
+	
+
+	<resultMap id="getMaxAvgMinEnrollmentMap_b2ce6959-723b-4554-bfae-44e6363bf57f" type="java.util.Map">
+		<result column="max(enrollment)" property="maxEnrollment"/>
+		<result column="avg(enrollment)" property="avgEnrollment"/>
+		<result column="min(enrollment)" property="minEnrollment"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.electionrepresentative.mapper.ElectionEntityMapper">
+    <select id="getAverageVotesByParty_a209509e-75c9-4c91-b326-6e3e85a1d5eb" parameterType="java.lang.String" resultType="java.lang.Double">
+        SELECT AVG(T1.Votes) 
+        FROM election AS T1 
+        JOIN representative AS T2 
+        ON T1.Representative_ID = T2.Representative_ID 
+        WHERE T2.Party = #{party}
+    </select>
+</mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.formula1.mapper.DriversMapper">
+    <select id="listDistinctForenames_89e7a7f9-8939-4e62-a963-b7951e8148b1" resultType="java.lang.String">
+        SELECT DISTINCT forename FROM drivers ORDER BY forename ASC
+    </select>
+</mapper>

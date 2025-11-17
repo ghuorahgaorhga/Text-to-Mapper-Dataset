@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.planet1.mapper.ShipmentMapper">
+	
+    
+	<select id="getTotalShipmentsPerPlanet_cc49e605-1624-47ed-ba62-c043c1107637" resultMap="getTotalShipmentsPerPlanetMap_41b2b526-94cf-4632-baea-f1db4629480f">
+        SELECT T2.Name, COUNT(*)
+        FROM Shipment AS T1
+        JOIN Planet AS T2 ON T1.Planet = T2.PlanetID
+        GROUP BY T1.Planet
+    </select>
+	
+
+	<resultMap id="getTotalShipmentsPerPlanetMap_41b2b526-94cf-4632-baea-f1db4629480f" type="java.util.Map">
+		<result column="Name" property="name"/>
+		<result column="COUNT(*)" property="totalShipments"/>
+	</resultMap>
+</mapper>

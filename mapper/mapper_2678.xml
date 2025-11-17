@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college3.mapper.EnrolledInMapper">
+    <select id="getAverageGradePointByLastName_18babbcb-ed9d-4cf0-81db-bc897fd9ebc5" parameterType="java.lang.String" resultType="java.lang.Float">
+        SELECT avg(T2.gradepoint)
+        FROM ENROLLED_IN AS T1
+        JOIN GRADECONVERSION AS T2
+        JOIN STUDENT AS T3
+        ON T1.Grade = T2.lettergrade
+        AND T1.StuID = T3.StuID
+        WHERE T3.LName = #{lastName}
+    </select>
+</mapper>

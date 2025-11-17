@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocworkflow.mapper.DocumentsMapper">
+    <select id="getAuthorWithMostDocuments_d0247885-1b80-43a1-ab13-db575f7abea1" resultType="java.lang.String">
+        SELECT author_name
+        FROM Documents
+        GROUP BY author_name
+        ORDER BY count(*) DESC
+        LIMIT 1
+    </select>
+</mapper>

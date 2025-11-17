@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.programshare.mapper.ProgramMapper">
+    <resultMap id="BaseProgramResultMap_a84bbce2-5837-41be-9e01-a179ec460ea2" type="com.programshare.entity.ProgramEntity">
+        <id column="Program_ID" property="programId"/>
+        <result column="Name" property="name"/>
+        <result column="Origin" property="origin"/>
+        <result column="Launch" property="launch"/>
+        <result column="Owner" property="owner"/>
+    </resultMap>
+    
+    <select id="findProgramsByOrigins_d867e8b0-2504-4f1a-9315-324a6a6c70ba" parameterType="java.util.List" resultMap="BaseProgramResultMap_a84bbce2-5837-41be-9e01-a179ec460ea2">
+        SELECT * FROM program
+        <if test="list != null and !list.isEmpty()">
+            WHERE Origin IN
+            <foreach close=")" collection="list" item="origin" open="(" separator=",">
+                #{origin}
+            </foreach>
+        </if>
+    </select>
+</mapper>

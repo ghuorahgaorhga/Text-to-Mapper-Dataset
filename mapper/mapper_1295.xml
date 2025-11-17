@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.localgovtinalabama.mapper.EventsMapper">
+    <select id="selectEventsWithoutParticipantDetail_0dec2ede-0aa5-4d3b-8c87-d7ed330057fc" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT event_id
+        FROM EVENTS
+        EXCEPT
+        SELECT T1.event_id
+        FROM Participants_in_Events AS T1
+        JOIN Participants AS T2
+        ON T1.Participant_ID = T2.Participant_ID
+        WHERE Participant_Details = #{participantDetails}
+    </select>
+</mapper>

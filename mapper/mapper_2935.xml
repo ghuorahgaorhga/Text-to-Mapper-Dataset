@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music2.mapper.InstrumentsMapper">
+
+  <select id="selectDistinctInstruments_9d5e59e9-6965-45ba-8cc3-77f14f03d3a1" resultType="java.lang.String">
+    SELECT DISTINCT instrument FROM Instruments
+  </select>
+
+</mapper>

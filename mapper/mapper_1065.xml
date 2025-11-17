@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.browserweb.mapper.WebClientAcceleratorMapper">
+	
+  
+	<select id="findWebClientAcceleratorCountByOS_25ef9879-0fa9-495a-8d7c-dbf566ff2475" resultMap="findWebClientAcceleratorCountByOSMap_b287355d-1b03-46ec-9417-0f7b1a47e690">
+    SELECT Operating_system, count(*)
+    FROM web_client_accelerator 
+    GROUP BY Operating_system
+  </select>
+	
+
+	<resultMap id="findWebClientAcceleratorCountByOSMap_b287355d-1b03-46ec-9417-0f7b1a47e690" type="java.util.Map">
+		<result column="Operating_system" property="operatingSystem"/>
+		<result column="count(*)" property="acceleratorCount"/>
+	</resultMap>
+</mapper>

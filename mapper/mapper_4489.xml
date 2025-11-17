@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ecommerce.mapper.CustomerMapper">
+    
+    
+    <select id="getQualifiedCustomers_37e10de8-4d16-475c-ac61-bd13151e6f06" parameterType="java.util.Map" resultMap="getQualifiedCustomersMap_b997c226-d0f9-42ca-a1ef-680b04c2389a">
+        SELECT T1.customer_id, T1.customer_first_name, T1.customer_last_name
+        FROM Customers AS T1
+        JOIN Orders AS T2 ON T1.customer_id = T2.customer_id
+        GROUP BY T1.customer_id
+        HAVING count(*) &gt; #{orderCount}
+        INTERSECT
+        SELECT T1.customer_id, T1.customer_first_name, T1.customer_last_name
+        FROM Customers AS T1
+        JOIN Orders AS T2 ON T1.customer_id = T2.customer_id
+        JOIN Order_items AS T3 ON T2.order_id = T3.order_id
+        GROUP BY T1.customer_id
+        HAVING count(*) &gt;= #{itemCount}
+    </select>
+    
+
+    <resultMap id="getQualifiedCustomersMap_b997c226-d0f9-42ca-a1ef-680b04c2389a" type="com.ecommerce.entity.CustomersEntity">
+        <result column="customer_id" property="customerId"/>
+        <result column="customer_first_name" property="customerFirstName"/>
+        <result column="customer_last_name" property="customerLastName"/>
+    </resultMap>
+</mapper>

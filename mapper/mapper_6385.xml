@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.machinerepair.mapper.TechnicianMapper">
+    <select id="findTechniciansByCriteria_9ae899db-d3a5-4312-b04b-fb6d85d67895" parameterType="map" resultType="com.machinerepair.entity.TechnicianEntity">
+        SELECT
+            technician_id as technicianId,
+            Name as name,
+            Team as team,
+            Starting_Year as startingYear,
+            Age as age
+        FROM
+            technician
+        <where>
+            <if test="team != null and team != ''">
+                Team = #{team}
+            </if>
+            <if test="minAge != null">
+                AND Age &gt;= #{minAge}
+            </if>
+            <if test="nameList != null and !nameList.isEmpty()">
+                AND Name IN
+                <foreach close=")" collection="nameList" item="item" open="(" separator=",">
+                    #{item}
+                </foreach>
+            </if>
+        </where>
+    </select>
+</mapper>

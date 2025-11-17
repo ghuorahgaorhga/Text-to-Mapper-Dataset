@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.planet1.mapper.PackageMapper">
+	
+    
+	<select id="findClientWithLeastPackages_35424d46-4d55-4b21-9579-92c5a3aa167e" resultMap="findClientWithLeastPackagesMap_f10e1059-1987-453d-962f-d9963d1785ff">
+        SELECT t2.name, COUNT(*)
+        FROM package AS t1
+        JOIN client AS t2 ON t1.recipient = t2.accountNumber
+        GROUP BY t1.recipient
+        ORDER BY COUNT(*)
+        LIMIT 1
+    </select>
+	
+
+	<resultMap id="findClientWithLeastPackagesMap_f10e1059-1987-453d-962f-d9963d1785ff" type="java.util.Map">
+		<result column="name" property="name"/>
+		<result column="COUNT(*)" property="packageCount"/>
+	</resultMap>
+</mapper>

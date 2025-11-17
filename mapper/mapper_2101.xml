@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music1.mapper.ArtistMapper">
+	
+  
+	<select id="findArtistsWithEnglishSongs_0c97f6a1-55d1-4857-bf43-81b2df931f2a" parameterType="java.util.Map" resultMap="findArtistsWithEnglishSongsMap_5c88785b-d0bd-456f-8bd7-107ff9a600c9">
+    SELECT T1.artist_name, COUNT(*)
+    FROM artist AS T1
+    JOIN song AS T2 ON T1.artist_name = T2.artist_name
+    WHERE T2.languages = #{language}
+    GROUP BY T2.artist_name
+    HAVING COUNT(*) &gt;= #{minimumSongs}
+  </select>
+	
+
+	<resultMap id="findArtistsWithEnglishSongsMap_5c88785b-d0bd-456f-8bd7-107ff9a600c9" type="java.util.Map">
+		<result column="artist_name" property="artistName"/>
+		<result column="COUNT(*)" property="songCount"/>
+	</resultMap>
+</mapper>

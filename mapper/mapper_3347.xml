@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crethemepark.mapper.TouristAttractionsMapper">
+
+  <select id="getPopularAttractions_a2bd7bcd-642e-40cf-9209-b71681255942" parameterType="java.lang.Integer" resultMap="getPopularAttractionsMap_4111d3bd-85be-40fa-ae16-ed166f0dd967">
+    SELECT T1.Name, T2.Tourist_Attraction_ID 
+    FROM Tourist_Attractions AS T1 
+    JOIN VISITS AS T2 ON T1.Tourist_Attraction_ID  =  T2.Tourist_Attraction_ID 
+    GROUP BY T2.Tourist_Attraction_ID 
+    HAVING count(*)  &gt;= #{minVisits}
+  </select>
+
+  <resultMap id="getPopularAttractionsMap_4111d3bd-85be-40fa-ae16-ed166f0dd967" type="com.crethemepark.entity.VisitsEntity">
+    <result column="Tourist_Attraction_ID" property="touristAttractionId"/>
+    <association javaType="com.crethemepark.entity.TouristAttractionsEntity" property="touristAttractionsEntity">
+      <result column="Name" property="name"/>
+    </association>
+  </resultMap>
+
+</mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoccontrolsystems.mapper.DraftCopiesMapper">
+  <select id="countDraftCopies_10c7c253-a4b6-4161-8e0e-8fa9fcb340fd" parameterType="java.lang.Integer" resultType="java.lang.Integer">
+    SELECT count(*) FROM Draft_Copies WHERE document_id = #{documentId}
+  </select>
+</mapper>

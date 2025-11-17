@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocandcollections.mapper.DocumentMapper">
+	
+  
+	<select id="getDocumentSubsetWithMostDocuments_7d3b073b-8640-4ffc-8b61-8553e1d8e310" resultMap="getDocumentSubsetWithMostDocumentsMap_072bceae-78ae-4fb8-ad69-87ecee730b61">
+    SELECT t1.document_subset_id, t2.document_subset_name, COUNT(DISTINCT t1.document_object_id) AS documentCount
+    FROM document_subset_members AS t1
+    JOIN document_subsets AS t2 ON t1.document_subset_id = t2.document_subset_id
+    GROUP BY t1.document_subset_id
+    ORDER BY documentCount DESC
+    LIMIT 1
+  </select>
+	
+
+	<resultMap id="getDocumentSubsetWithMostDocumentsMap_072bceae-78ae-4fb8-ad69-87ecee730b61" type="java.util.Map">
+		<result column="document_subset_id" property="documentSubsetId"/>
+		<result column="document_subset_name" property="documentSubsetName"/>
+		<result column="documentCount" property="documentCount"/>
+	</resultMap>
+</mapper>

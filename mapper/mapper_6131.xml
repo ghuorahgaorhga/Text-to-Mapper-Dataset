@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.scholar.mapper.AuthorMapper">
+    <resultMap id="AuthorWithPapersAndVenueResultMap_44f26ce3-1412-4f2c-89d3-3b7f4d9f6741" type="com.scholar.entity.AuthorEntity">
+        <id column="a_authorId" property="authorId"/>
+        <result column="a_authorName" property="authorName"/>
+        <collection ofType="com.scholar.entity.PaperEntity" property="paperList">
+            <id column="p_paperId" property="paperId"/>
+            <result column="p_title" property="title"/>
+            <result column="p_year" property="year"/>
+            <association javaType="com.scholar.entity.VenueEntity" property="venueEntity">
+                <id column="v_venueId" property="venueId"/>
+                <result column="v_venueName" property="venueName"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findAuthorWithPapers_7eab3e1d-21a5-441e-b399-b824ddb4fc84" parameterType="java.lang.Integer" resultMap="AuthorWithPapersAndVenueResultMap_44f26ce3-1412-4f2c-89d3-3b7f4d9f6741">
+        SELECT
+            a.authorId as a_authorId, a.authorName as a_authorName,
+            p.paperId as p_paperId, p.title as p_title, p.year as p_year,
+            v.venueId as v_venueId, v.venueName as v_venueName
+        FROM
+            author a
+        LEFT JOIN writes w ON a.authorId = w.authorId
+        LEFT JOIN paper p ON w.paperId = p.paperId
+        LEFT JOIN venue v ON p.venueId = v.venueId
+        WHERE
+            a.authorId = #{authorId}
+        ORDER BY
+            p.year DESC
+    </select>
+</mapper>

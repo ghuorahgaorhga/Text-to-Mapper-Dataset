@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.activity1.mapper.FacultyMapper">
+    <select id="findFacultyByActivities_282c0245-278f-4112-ae48-e7cc54a5bce6" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT T1.lname
+        FROM Faculty AS T1
+                 JOIN Faculty_participates_in AS T2 ON T1.facID  =  T2.facID
+                 JOIN Activity AS T3 ON T2.actid  =  T2.actid
+        WHERE T3.activity_name  =  #{activityName1}
+        INTERSECT
+        SELECT T1.lname
+        FROM Faculty AS T1
+                 JOIN Faculty_participates_in AS T2 ON T1.facID  =  T2.facID
+                 JOIN activity AS T3 ON T2.actid  =  T2.actid
+        WHERE T3.activity_name  =  #{activityName2}
+    </select>
+</mapper>

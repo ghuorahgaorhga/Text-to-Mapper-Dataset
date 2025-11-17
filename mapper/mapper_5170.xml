@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.art1.mapper.PaintingsMapper">
+	
+    
+	<select id="countWorksByMedium_9b1185b2-23fe-4a63-8a02-52de44b540cc" resultMap="countWorksByMediumMap_33f0825f-1dc6-4e9f-b273-a19322599d41">
+        SELECT count(*), medium
+        FROM paintings 
+        GROUP BY medium
+    </select>
+	
+
+	<resultMap id="countWorksByMediumMap_33f0825f-1dc6-4e9f-b273-a19322599d41" type="java.util.Map">
+		<result column="count(*)" property="paintingCount"/>
+		<result column="medium" property="medium"/>
+	</resultMap>
+</mapper>

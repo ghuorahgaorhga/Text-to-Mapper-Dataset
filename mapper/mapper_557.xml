@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.phone1.mapper.ChipModelMapper">
+    
+    
+    <select id="getModelWithLeastRAM_62252c77-19f1-4d17-8188-5f268efce490" resultMap="getModelWithLeastRAMMap_d860a0f4-9b1e-4bf9-b340-db815b3179be">
+        SELECT Model_name, RAM_MiB
+        FROM chip_model
+        ORDER BY RAM_MiB ASC
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="getModelWithLeastRAMMap_d860a0f4-9b1e-4bf9-b340-db815b3179be" type="com.phone1.entity.ChipModelEntity">
+        <result column="Model_name" property="modelName"/>
+        <result column="RAM_MiB" property="rAMMib"/>
+    </resultMap>
+</mapper>

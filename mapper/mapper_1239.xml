@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pilotrecord.mapper.PilotRecordMapper">
+
+    <resultMap id="selectPilotNamesAndAircraftModelsMap_58084a83-0685-4316-a559-606ebb4e8415" type="com.pilotrecord.entity.PilotEntity">
+        <result column="Pilot_name" property="pilotName"/>
+        <collection ofType="com.pilotrecord.entity.PilotRecordEntity" property="pilotRecordList">
+            <association javaType="com.pilotrecord.entity.AircraftEntity" property="aircraftEntity">
+                <result column="Model" property="model"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="selectPilotNamesAndAircraftModels_5142a080-7f1d-4c5f-b799-ecbd35ad9a5c" resultMap="selectPilotNamesAndAircraftModelsMap_58084a83-0685-4316-a559-606ebb4e8415">
+        SELECT T3.Pilot_name, T2.Model
+        FROM pilot_record AS T1
+        JOIN aircraft AS T2 ON T1.Aircraft_ID = T2.Aircraft_ID
+        JOIN pilot AS T3 ON T1.Pilot_ID = T3.Pilot_ID
+    </select>
+
+</mapper>

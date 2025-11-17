@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.baseball1.mapper.PostseasonMapper">
+	
+    
+	<select id="getWinsByYearForTeam_2fd7ce0e-4747-4dda-90b5-3b1b16c07cc8" parameterType="java.lang.String" resultMap="getWinsByYearForTeamMap_b9ad5153-d6f4-42df-9d12-34547e5abe20">
+        SELECT count(*), T1.year
+        FROM postseason AS T1 
+        JOIN team AS T2 ON T1.team_id_winner = T2.team_id_br 
+        WHERE T2.name = #{teamName} 
+        GROUP BY T1.year
+    </select>
+	
+
+	<resultMap id="getWinsByYearForTeamMap_b9ad5153-d6f4-42df-9d12-34547e5abe20" type="java.util.Map">
+		<result column="count(*)" property="winsCount"/>
+		<result column="year" property="year"/>
+	</resultMap>
+</mapper>

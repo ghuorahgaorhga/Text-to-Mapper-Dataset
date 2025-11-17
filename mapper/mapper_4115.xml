@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.courseteach.mapper.TeacherMapper">
+    <select id="selectMostCommonHometown_cbd78cf1-22dc-4489-8481-60f9881630a6" resultType="java.lang.String">
+        SELECT Hometown
+        FROM teacher
+        GROUP BY Hometown
+        ORDER BY COUNT(*) DESC
+        LIMIT 1
+    </select>
+</mapper>

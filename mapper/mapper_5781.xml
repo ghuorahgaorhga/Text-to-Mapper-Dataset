@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoccontrolsystems.mapper.DocumentsMapper">
+    <resultMap id="DocumentWithMailedListResultMap_49cd24b8-6c0a-47be-97c8-9559ffd17b95" type="com.credoccontrolsystems.entity.DocumentsEntity">
+        <id column="doc_id" property="documentId"/>
+        <result column="doc_receipt_number" property="receiptNumber"/>
+        <collection ofType="com.credoccontrolsystems.entity.DocumentsMailedEntity" property="documentsMailedList">
+            <result column="dm_mailing_date" property="mailingDate"/>
+            <association javaType="com.credoccontrolsystems.entity.AddressesEntity" property="addressesEntity">
+                <id column="addr_id" property="addressId"/>
+                <result column="addr_details" property="addressDetails"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findDocumentsWithMailedInfoByIds_b1e79204-878c-46cd-93aa-572b665bbb91" parameterType="list" resultMap="DocumentWithMailedListResultMap_49cd24b8-6c0a-47be-97c8-9559ffd17b95">
+        SELECT
+            d.document_id as doc_id,
+            d.receipt_number as doc_receipt_number,
+            dm.mailing_date as dm_mailing_date,
+            a.address_id as addr_id,
+            a.address_details as addr_details
+        FROM
+            Documents d
+        LEFT JOIN Documents_Mailed dm ON d.document_id = dm.document_id
+        LEFT JOIN Addresses a ON dm.mailed_to_address_id = a.address_id
+        WHERE d.document_id IN
+        <foreach close=")" collection="list" item="id" open="(" separator=",">
+            #{id}
+        </foreach>
+    </select>
+</mapper>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.programshare.mapper.ProgramMapper">
+  <select id="listAllOrigins_f8b30ef8-203a-43ad-8dd2-5f94626b854f" resultType="java.lang.String">
+    SELECT origin 
+    FROM program 
+    ORDER BY origin
+  </select>
+</mapper>

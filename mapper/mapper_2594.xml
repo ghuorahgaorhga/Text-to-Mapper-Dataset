@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.companyoffice.mapper.CompaniesMapper">
+
+  <select id="getSharedIndustries_25cd5aa4-e58e-45e5-ac9d-ebec371c8c8a" parameterType="java.util.Map" resultType="java.lang.String">
+    SELECT Industry FROM Companies WHERE Headquarters  =  #{country1} 
+    INTERSECT 
+    SELECT Industry FROM Companies WHERE Headquarters  =  #{country2}
+  </select>
+
+</mapper>

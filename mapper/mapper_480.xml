@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chinook1.mapper.CustomerMapper">
+    <select id="selectEmployeeLastNamesServingLessThan20Customers_64f5c5e1-e9c1-4f17-af93-98b3201ddcd3" resultType="java.lang.String">
+        SELECT T1.LastName 
+        FROM CUSTOMER AS T1 
+        JOIN EMPLOYEE AS T2 
+        ON T1.SupportRepId = T2.EmployeeId 
+        GROUP BY T1.SupportRepId 
+        HAVING COUNT(*) &lt;= 20
+    </select>
+</mapper>

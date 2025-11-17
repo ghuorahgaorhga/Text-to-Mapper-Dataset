@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.regionbuilding.mapper.BuildingMapper">
+    <select id="getSharedCompletedYears_1e9cb6e1-8a3b-47b9-aecf-b82448139718" parameterType="java.util.Map" resultType="java.lang.Integer">
+        SELECT Completed_Year FROM building WHERE Number_of_Stories  &gt; #{numStoriesGreaterThan}
+        INTERSECT
+        SELECT Completed_Year FROM building WHERE Number_of_Stories  &lt; #{numStoriesLessThan}
+    </select>
+</mapper>

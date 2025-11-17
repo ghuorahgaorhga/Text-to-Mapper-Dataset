@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackinggrantsforresearch.mapper.GrantsMapper">
+    <resultMap id="baseGrantsResultMap_a06cc56e-401c-4272-b4ff-40511ff93a05" type="com.trackinggrantsforresearch.entity.GrantsEntity">
+        <id column="grant_id" property="grantId"/>
+        <result column="organisation_id" property="organisationId"/>
+        <result column="grant_amount" property="grantAmount"/>
+        <result column="grant_start_date" property="grantStartDate"/>
+        <result column="grant_end_date" property="grantEndDate"/>
+    </resultMap>
+
+    <select id="findGrantsByStatus_c76a7f83-72bd-44b3-87e3-096283243b6f" parameterType="map" resultMap="baseGrantsResultMap_a06cc56e-401c-4272-b4ff-40511ff93a05">
+        SELECT
+            grant_id,
+            organisation_id,
+            grant_amount,
+            grant_start_date,
+            grant_end_date
+        FROM
+            Grants
+        <where>
+            <choose>
+                <when test="status == 'expired'">
+                    grant_end_date &lt; #{currentDate}
+                </when>
+                <when test="status == 'active'">
+                    grant_start_date &lt;= #{currentDate} AND grant_end_date &gt;= #{currentDate}
+                </when>
+            </choose>
+        </where>
+    </select>
+</mapper>

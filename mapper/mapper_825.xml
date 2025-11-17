@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college2.mapper.InstructorMapper">
+	
+  
+	<select id="findNumberAndAveragedSalary_b2559520-77ae-4ae3-9699-71cf51475732" resultMap="findNumberAndAveragedSalaryMap_f5e32625-1e91-4c2d-a20a-dc38faf69041">
+    SELECT avg(T1.salary), count(*) 
+    FROM instructor AS T1 
+    JOIN department AS T2 ON T1.dept_name = T2.dept_name 
+    ORDER BY T2.budget DESC 
+    LIMIT 1
+  </select>
+	
+
+	<resultMap id="findNumberAndAveragedSalaryMap_f5e32625-1e91-4c2d-a20a-dc38faf69041" type="java.util.Map">
+		<result column="avg(T1.salary)" property="avgSalary"/>
+		<result column="count(*)" property="totalCount"/>
+	</resultMap>
+</mapper>

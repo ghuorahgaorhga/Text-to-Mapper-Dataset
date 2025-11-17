@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.universitybasketball.mapper.BasketballMatchMapper">
+    <select id="selectHighestAccPercent_f6153072-6cf3-4590-9795-07ad194e45a8" resultType="java.lang.Float">
+        SELECT acc_percent 
+        FROM basketball_match 
+        ORDER BY acc_percent DESC 
+        LIMIT 1
+    </select>
+</mapper>

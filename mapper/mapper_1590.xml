@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.stormrecord.mapper.StormMapper">
+
+    <select id="selectStormsWithoutAffectedRegion_daa459cc-35d4-43ea-96b9-150094680d8d" resultType="java.lang.String">
+        SELECT name FROM storm 
+        WHERE storm_id NOT IN (SELECT storm_id FROM affected_region)
+    </select>
+
+</mapper>

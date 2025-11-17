@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.culturecompany.mapper.CultureCompanyMapper">
+    <resultMap id="CompanyWithMovieResultMap_de8a7099-e320-40aa-8164-459c9e62a641" type="com.culturecompany.entity.CultureCompanyEntity">
+        <result column="cc_company_name" property="companyName"/>
+        <result column="cc_type" property="type"/>
+        <result column="cc_incorporated_in" property="incorporatedIn"/>
+        <association javaType="com.culturecompany.entity.MovieEntity" property="movieEntity">
+            <id column="m_movie_id" property="movieId"/>
+            <result column="m_title" property="title"/>
+            <result column="m_year" property="year"/>
+        </association>
+    </resultMap>
+
+    <select id="findCompaniesAndMoviesByNames_39c2f59c-fcb8-4765-9ffa-d3e3c7c8e417" parameterType="java.util.List" resultMap="CompanyWithMovieResultMap_de8a7099-e320-40aa-8164-459c9e62a641">
+        SELECT
+            cc.Company_name as cc_company_name,
+            cc.Type as cc_type,
+            cc.Incorporated_in as cc_incorporated_in,
+            m.movie_id as m_movie_id,
+            m.Title as m_title,
+            m.Year as m_year
+        FROM
+            culture_company cc
+        LEFT JOIN
+            movie m ON cc.movie_id = m.movie_id
+        WHERE
+            cc.Company_name IN
+            <foreach close=")" collection="list" item="name" open="(" separator=",">
+                #{name}
+            </foreach>
+    </select>
+</mapper>

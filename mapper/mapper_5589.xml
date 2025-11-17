@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocworkflow.mapper.ProcessOutcomesMapper">
+    <select id="selectProcessOutcomeDescription_d9305537-b172-4394-9c7c-e1ace740cc83" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT process_outcome_description
+        FROM Process_outcomes
+        WHERE process_outcome_code = #{processOutcomeCode}
+    </select>
+</mapper>

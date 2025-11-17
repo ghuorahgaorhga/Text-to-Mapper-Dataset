@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.electionrepresentative.mapper.ElectionMapper">
+
+    <resultMap id="getRepresentativeNamesAndElectionDatesMap_893818b8-5ad8-4c68-a213-49e23b618e02" type="com.electionrepresentative.entity.ElectionEntity">
+        <result column="Date" property="date"/>
+        <association javaType="com.electionrepresentative.entity.RepresentativeEntity" property="representativeEntity">
+            <result column="Name" property="name"/>
+        </association>
+    </resultMap>
+    <select id="getRepresentativeNamesAndElectionDates_8bfe4a43-ae22-4a50-bfa7-aeea31e5e158" resultMap="getRepresentativeNamesAndElectionDatesMap_893818b8-5ad8-4c68-a213-49e23b618e02">
+        SELECT T2.Name , T1.Date 
+        FROM election AS T1 
+        JOIN representative AS T2 
+        ON T1.Representative_ID = T2.Representative_ID
+    </select>
+</mapper>

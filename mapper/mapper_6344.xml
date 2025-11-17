@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.company1.mapper.DepartmentMapper">
+    <resultMap id="DepartmentWithEmployeesAndManagerMap_d223e677-de9e-4eac-8c3c-d5a4e860b37b" type="com.company1.entity.DepartmentEntity">
+        <id column="dept_dnumber" property="dnumber"/>
+        <result column="dname" property="dname"/>
+        <result column="mgr_start_date" property="mgrStartDate"/>
+        <association javaType="com.company1.entity.EmployeeEntity" property="mgrEmployeeEntity">
+            <id column="mgr_ssn" property="ssn"/>
+            <result column="mgr_fname" property="fname"/>
+            <result column="mgr_lname" property="lname"/>
+        </association>
+        <collection ofType="com.company1.entity.EmployeeEntity" property="employeesList">
+            <id column="emp_ssn" property="ssn"/>
+            <result column="emp_fname" property="fname"/>
+            <result column="emp_lname" property="lname"/>
+            <result column="emp_salary" property="salary"/>
+        </collection>
+    </resultMap>
+
+    <select id="findDepartmentDetailsByName_f27f92ce-d478-4f37-9dce-c122114b7df5" parameterType="java.lang.String" resultMap="DepartmentWithEmployeesAndManagerMap_d223e677-de9e-4eac-8c3c-d5a4e860b37b">
+        SELECT
+            d.Dnumber as dept_dnumber, d.Dname, d.Mgr_start_date,
+            mgr.Ssn as mgr_ssn, mgr.Fname as mgr_fname, mgr.Lname as mgr_lname,
+            emp.Ssn as emp_ssn, emp.Fname as emp_fname, emp.Lname as emp_lname, emp.Salary as emp_salary
+        FROM
+            department d
+        LEFT JOIN
+            employee mgr ON d.Mgr_ssn = mgr.Ssn
+        LEFT JOIN
+            employee emp ON d.Dnumber = emp.Dno
+        WHERE
+            d.Dname = #{dname}
+    </select>
+</mapper>

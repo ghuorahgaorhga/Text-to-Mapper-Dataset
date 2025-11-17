@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.realestaterentals.mapper.PropertiesMapper">
+    <select id="countPropertiesWithAtLeastTwoFeatures_ed4f3556-e80b-4583-9dc4-51a67a0f6b41" resultType="java.lang.Integer">
+        SELECT count(*) FROM Properties GROUP BY property_id HAVING count(*) &gt;= 2
+    </select>
+</mapper>

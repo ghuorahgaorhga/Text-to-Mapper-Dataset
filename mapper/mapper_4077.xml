@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoctemplatemgt.mapper.TemplatesMapper">
+    <resultMap id="TemplatesResultMap_6289ad4a-e194-4a92-b7c4-3fc51caa8993" type="com.credoctemplatemgt.entity.TemplatesEntity">
+        <id column="template_id" property="templateId"/>
+        <result column="version_number" property="versionNumber"/>
+        <result column="template_type_code" property="templateTypeCode"/>
+    </resultMap>
+    <select id="selectAllTemplates_fc1f4674-a9af-4f7c-a2b2-fd9f2efc8bf1" resultMap="TemplatesResultMap_6289ad4a-e194-4a92-b7c4-3fc51caa8993">
+        SELECT template_id, version_number, template_type_code FROM Templates
+    </select>
+</mapper>

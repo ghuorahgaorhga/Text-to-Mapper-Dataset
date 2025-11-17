@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bakery1.mapper.GoodsMapper">
+    
+    
+    <select id="listGoodsOrderedByPrice_59aa061b-885f-4322-906e-a524a334d02b" resultMap="listGoodsOrderedByPriceMap_3e92083a-8543-4b89-bb1b-b7a5bbb9da9d">
+        SELECT id, flavor, food FROM goods ORDER BY price
+    </select>
+    
+
+    <resultMap id="listGoodsOrderedByPriceMap_3e92083a-8543-4b89-bb1b-b7a5bbb9da9d" type="com.bakery1.entity.GoodsEntity">
+        <result column="id" property="id"/>
+        <result column="flavor" property="flavor"/>
+        <result column="food" property="food"/>
+    </resultMap>
+</mapper>

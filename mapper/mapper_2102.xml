@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music1.mapper.ArtistMapper">
+    
+  
+    <select id="getArtistsByResolution_1d841c3c-4749-4096-8bfb-59f165e7e08a" parameterType="java.util.Map" resultMap="getArtistsByResolutionMap_263f188b-9096-4497-b7f9-9e7f63cbdd18">
+    SELECT T1.artist_name, T1.country
+    FROM artist AS T1
+    JOIN song AS T2 ON T1.artist_name = T2.artist_name
+    WHERE T2.resolution &gt; #{resolution}
+    GROUP BY T2.artist_name
+    HAVING count(*) &gt;= #{minSongCount}
+  </select>
+    
+
+    <resultMap id="getArtistsByResolutionMap_263f188b-9096-4497-b7f9-9e7f63cbdd18" type="com.music1.entity.ArtistEntity">
+        <result column="artist_name" property="artistName"/>
+        <result column="country" property="country"/>
+    </resultMap>
+</mapper>

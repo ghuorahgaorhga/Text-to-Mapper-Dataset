@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.workshoppaper.mapper.WorkshopMapper">
+	
+    
+	<select id="getAuthorWorkshopCount_b4522224-b52f-41b5-9fd6-7b5c12472872" resultMap="getAuthorWorkshopCountMap_40b58fc2-26f3-4a0f-b463-4577cf98f633">
+        SELECT T2.Author, COUNT(DISTINCT T1.workshop_id)
+        FROM acceptance AS T1
+        JOIN submission AS T2 ON T1.Submission_ID = T2.Submission_ID
+        GROUP BY T2.Author
+    </select>
+	
+
+	<resultMap id="getAuthorWorkshopCountMap_40b58fc2-26f3-4a0f-b463-4577cf98f633" type="java.util.Map">
+		<result column="Author" property="author"/>
+		<result column="COUNT(DISTINCT T1.workshop_id)" property="workshopCount"/>
+	</resultMap>
+</mapper>

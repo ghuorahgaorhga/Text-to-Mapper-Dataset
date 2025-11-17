@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoctrackingdb.mapper.AllDocumentsEntityMapper">
+    <resultMap id="DocumentWithDestructionResultMap_028bc04d-16a0-4418-b87a-b59c2d5b35dc" type="com.credoctrackingdb.entity.AllDocumentsEntity">
+        <id column="Document_ID" property="documentId"/>
+        <result column="Document_Name" property="documentName"/>
+        <association javaType="com.credoctrackingdb.entity.DocumentsToBeDestroyedEntity" property="documentsToBeDestroyedEntity">
+            <result column="Planned_Destruction_Date" property="plannedDestructionDate"/>
+            <result column="Actual_Destruction_Date" property="actualDestructionDate"/>
+        </association>
+    </resultMap>
+
+    <select id="findDocumentsByDestructionStatus_dde86cf8-35ff-4d61-8330-975c286a9e9f" parameterType="map" resultMap="DocumentWithDestructionResultMap_028bc04d-16a0-4418-b87a-b59c2d5b35dc">
+        SELECT
+            ad.Document_ID, ad.Document_Name, dtd.Planned_Destruction_Date, dtd.Actual_Destruction_Date
+        FROM
+            All_Documents ad
+        LEFT JOIN Documents_to_be_Destroyed dtd ON ad.Document_ID = dtd.Document_ID
+        <where>
+            <if test="docTypeCode != null and docTypeCode != ''">
+                ad.Document_Type_Code = #{docTypeCode}
+            </if>
+            <choose>
+                <when test="status != null and status == 'pending'">
+                    AND dtd.Planned_Destruction_Date IS NOT NULL AND dtd.Actual_Destruction_Date IS NULL
+                </when>
+                <when test="status != null and status == 'destroyed'">
+                    AND dtd.Actual_Destruction_Date IS NOT NULL
+                </when>
+            </choose>
+        </where>
+    </select>
+</mapper>

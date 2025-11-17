@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.perpetrator.mapper.PerpetratorMapper">
+	
+    
+	<select id="getCountriesWithAtLeastTwoPerpetrators_2a6839ec-d0ec-45b8-a7d7-7a98253edceb" resultMap="getCountriesWithAtLeastTwoPerpetratorsMap_1289f888-eb59-4ddf-ba26-7885b015f048">
+        SELECT Country , COUNT(*)
+        FROM perpetrator 
+        GROUP BY Country 
+        HAVING COUNT(*) &gt;= 2
+    </select>
+	
+
+	<resultMap id="getCountriesWithAtLeastTwoPerpetratorsMap_1289f888-eb59-4ddf-ba26-7885b015f048" type="java.util.Map">
+		<result column="Country" property="country"/>
+		<result column="COUNT(*)" property="perpetratorCount"/>
+	</resultMap>
+</mapper>

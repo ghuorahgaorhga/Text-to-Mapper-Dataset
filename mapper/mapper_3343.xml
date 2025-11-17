@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crethemepark.mapper.TouristAttractionsMapper">
+    <select id="getMostPopularTransportationMethod_dfcf6155-a9f4-469c-908e-d5e9c51c12b0" resultType="java.lang.String">
+        SELECT How_to_Get_There
+        FROM Tourist_Attractions
+        GROUP BY How_to_Get_There
+        ORDER BY COUNT(*) DESC
+        LIMIT 1
+    </select>
+</mapper>

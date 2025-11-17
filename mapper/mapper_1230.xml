@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pilotrecord.mapper.PilotMapper">
+  <select id="countAllPilots_fa673bbf-4f35-425e-8a29-a3c0dd8b5c2d" resultType="java.lang.Integer">
+    SELECT count(*) FROM pilot
+  </select>
+</mapper>

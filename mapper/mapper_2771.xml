@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.schoolplayer.mapper.PlayerMapper">
+  <select id="selectTeamsOrderedByTeam_f32f88e1-a595-46ec-8dc3-0d142611b574" resultType="java.lang.String">
+    SELECT Team FROM player ORDER BY Team ASC
+  </select>
+</mapper>

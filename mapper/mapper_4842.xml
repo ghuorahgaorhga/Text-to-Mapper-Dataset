@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.clubleader.mapper.ClubLeaderMapper">
+    <resultMap id="selectClubLeadersBeforeYearMap_adad322d-a3ac-4ddd-81e4-751132d86450" type="com.clubleader.entity.ClubLeaderEntity">
+        <association javaType="com.clubleader.entity.ClubEntity" property="clubEntity">
+            <result column="Club_Name" property="clubName"/>
+        </association>
+        <association javaType="com.clubleader.entity.MemberEntity" property="memberEntity">
+            <result column="Name" property="name"/>
+        </association>
+    </resultMap>
+    <select id="selectClubLeadersBeforeYear_e38a0400-0748-4193-99a8-7d5b5ac345d8" parameterType="java.util.Map" resultMap="selectClubLeadersBeforeYearMap_adad322d-a3ac-4ddd-81e4-751132d86450">
+        SELECT T3.Name, T2.Club_Name 
+        FROM club_leader AS T1 
+        JOIN club AS T2 ON T1.Club_ID = T2.Club_ID 
+        JOIN member AS T3 ON T1.Member_ID = T3.Member_ID 
+        WHERE T1.Year_Join &lt; #{yearJoin}
+    </select>
+</mapper>

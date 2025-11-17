@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.departmentstore.mapper.SuppliersMapper">
+    
+    
+    <select id="listSuppliersByAddressOrder_090ab654-cd63-456f-851d-b0174f19c2af" resultMap="listSuppliersByAddressOrderMap_c1ffd5ad-f7ba-4b2d-a6a7-417b6dddb9c7">
+        SELECT T1.supplier_name , T1.supplier_phone
+        FROM Suppliers AS T1
+        JOIN supplier_addresses AS T2 ON T1.supplier_id = T2.supplier_id
+        JOIN addresses AS T3 ON T2.address_id = T3.address_id
+        ORDER BY T3.address_details
+    </select>
+    
+
+    <resultMap id="listSuppliersByAddressOrderMap_c1ffd5ad-f7ba-4b2d-a6a7-417b6dddb9c7" type="com.departmentstore.entity.SuppliersEntity">
+        <result column="supplier_name" property="supplierName"/>
+        <result column="supplier_phone" property="supplierPhone"/>
+    </resultMap>
+</mapper>

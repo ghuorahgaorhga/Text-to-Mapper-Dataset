@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cinema.mapper.FilmMapper">
+	
+
+    
+	<select id="listDirectorsWithFilmCount_66236609-9979-4e12-8ef6-0447349a6706" resultMap="listDirectorsWithFilmCountMap_bd0d57ac-bc97-4421-a3ac-d6f5984e6a3c">
+        SELECT directed_by, count(*)
+        FROM film
+        GROUP BY directed_by
+    </select>
+	
+
+
+	<resultMap id="listDirectorsWithFilmCountMap_bd0d57ac-bc97-4421-a3ac-d6f5984e6a3c" type="java.util.Map">
+		<result column="directed_by" property="directedBy"/>
+		<result column="count(*)" property="filmCount"/>
+	</resultMap>
+</mapper>

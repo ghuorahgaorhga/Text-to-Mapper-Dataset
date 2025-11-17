@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.battledeath.mapper.BattleMapper">
+    
+    
+    <select id="findBattlesWithLostShips_6816a9cd-135b-4f27-9b7a-762e4e9baf58" parameterType="java.util.Map" resultMap="findBattlesWithLostShipsMap_b67219f1-1a46-46b7-989d-c91339380a73">
+        SELECT T1.name,  T1.date 
+        FROM battle AS T1 
+        JOIN ship AS T2 ON T1.id = T2.lost_in_battle 
+        WHERE T2.name = #{country1} 
+        INTERSECT 
+        SELECT T1.name,  T1.date 
+        FROM battle AS T1 
+        JOIN ship AS T2 ON T1.id = T2.lost_in_battle 
+        WHERE T2.name = #{country2}
+    </select>
+    
+
+    <resultMap id="findBattlesWithLostShipsMap_b67219f1-1a46-46b7-989d-c91339380a73" type="com.battledeath.entity.BattleEntity">
+        <result column="name" property="name"/>
+        <result column="date" property="date"/>
+    </resultMap>
+</mapper>

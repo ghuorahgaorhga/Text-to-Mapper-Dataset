@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.planet1.mapper.EmployeeMapper">
+    <select id="findEmployeeCountWithoutClearance_c23239dd-c54f-4665-8395-487fa4efc21b" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM employee WHERE employeeid NOT IN
+        (
+          SELECT t2.employeeid FROM has_clearance AS t1
+          JOIN employee AS t2 ON t1.employee = t2.employeeid
+          JOIN planet AS t3 ON t1.planet = t3.planetid
+          WHERE t3.name = #{planetName}
+        )
+    </select>
+</mapper>

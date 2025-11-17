@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gascompany.mapper.CompanyMapper">
+    
+  
+    <select id="findRankCompanyMarketValues_aba5470a-77c6-4b6a-9928-af1536c818ad" parameterType="java.util.Map" resultMap="findRankCompanyMarketValuesMap_c5618656-8bb6-4ee8-9192-1b8a3b3b8bb0">
+    SELECT rank, company, market_value FROM company WHERE main_industry = #{mainIndustry} ORDER BY sales_billion, profits_billion
+  </select>
+    
+
+    <resultMap id="findRankCompanyMarketValuesMap_c5618656-8bb6-4ee8-9192-1b8a3b3b8bb0" type="com.gascompany.entity.CompanyEntity">
+        <result column="rank" property="rank"/>
+        <result column="company" property="company"/>
+        <result column="market_value" property="marketValue"/>
+    </resultMap>
+</mapper>

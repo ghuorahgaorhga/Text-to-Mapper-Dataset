@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.farm.mapper.FarmCompetitionMapper">
+    <resultMap id="getHostCityNamesAndYearsMap_0b52b72d-28da-40f8-8822-44127c7b8670" type="com.farm.entity.CityEntity">
+        <result column="Official_Name" property="officialName"/>
+        <collection ofType="com.farm.entity.FarmCompetitionEntity" property="farmCompetitionList">
+            <result column="Year" property="year"/>
+        </collection>
+    </resultMap>
+    <select id="getHostCityNamesAndYears_fbe3dba9-1310-4306-961c-423ca79b8101" resultMap="getHostCityNamesAndYearsMap_0b52b72d-28da-40f8-8822-44127c7b8670">
+        SELECT T2.Year, T1.Official_Name 
+        FROM city AS T1 
+        JOIN farm_competition AS T2 ON T1.City_ID  =  T2.Host_city_ID
+    </select>
+</mapper>

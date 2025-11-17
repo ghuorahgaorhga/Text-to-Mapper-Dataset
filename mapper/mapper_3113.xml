@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.productsgencharacteristics.mapper.ProductMapper">
+  <select id="findDistinctProductNamesByCharacteristic_765f6901-a9c6-4272-b517-380610f3624b" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT DISTINCT t1.product_name
+    FROM products AS t1
+    JOIN product_characteristics AS t2 ON t1.product_id = t2.product_id
+    JOIN characteristics AS t3 ON t2.characteristic_id = t3.characteristic_id
+    WHERE t3.characteristic_name = #{characteristic_name}
+  </select>
+</mapper>

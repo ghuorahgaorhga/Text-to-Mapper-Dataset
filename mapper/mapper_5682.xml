@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.orchestra.mapper.PerformanceMapper">
+    <resultMap id="PerformanceWithShowResultMap_08ab24ef-46d2-4e4a-99b2-d491baa12eee" type="com.orchestra.entity.PerformanceEntity">
+        <id column="p_id" property="performanceId"/>
+        <result column="p_type" property="type"/>
+        <result column="p_date" property="date"/>
+        <collection ofType="com.orchestra.entity.ShowEntity" property="showEntity">
+            <id column="s_id" property="showId"/>
+            <result column="s_if_first_show" property="ifFirstShow"/>
+            <result column="s_result" property="result"/>
+            <result column="s_attendance" property="attendance"/>
+        </collection>
+    </resultMap>
+
+    <select id="findPerformancesByTypeAndDate_cd1b6704-3eb5-4040-ba19-8457cac7e209" parameterType="map" resultMap="PerformanceWithShowResultMap_08ab24ef-46d2-4e4a-99b2-d491baa12eee">
+        SELECT
+            p.Performance_ID as p_id,
+            p.Type as p_type,
+            p.Date as p_date,
+            s.Show_ID as s_id,
+            s.If_first_show as s_if_first_show,
+            s.Result as s_result,
+            s.Attendance as s_attendance
+        FROM
+            performance p
+        LEFT JOIN
+            `show` s ON p.Performance_ID = s.Performance_ID
+        <where>
+            <if test="type != null">
+                AND p.Type = #{type}
+            </if>
+            <if test="date != null">
+                AND p.Date = #{date}
+            </if>
+        </where>
+    </select>
+</mapper>

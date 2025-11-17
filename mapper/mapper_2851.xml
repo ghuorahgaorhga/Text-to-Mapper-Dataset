@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer2.mapper.TryoutMapper">
+    <select id="findSchoolsWithMidAndNotGoalie_6081d174-8071-46c9-a4c9-13c71babcc82" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT cName FROM tryout WHERE pPos = #{pPosMid} 
+        EXCEPT 
+        SELECT cName FROM tryout WHERE pPos = #{pPosGoalie}
+    </select>
+</mapper>

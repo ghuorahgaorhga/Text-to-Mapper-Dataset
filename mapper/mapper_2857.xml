@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer2.mapper.CollegeMapper">
+
+    <select id="getTotalEnrollmentWithoutGoalie_2949b627-e62a-4f8b-98a6-7351a7f3ea7d" parameterType="java.lang.String" resultType="java.lang.Double">
+        SELECT sum(enr) 
+        FROM college 
+        WHERE cName NOT IN (SELECT cName FROM tryout WHERE pPos = #{pPos})
+    </select>
+
+</mapper>

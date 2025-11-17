@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.regionbuilding.mapper.RegionEntityMapper">
+    <resultMap id="RegionWithFilteredBuildingsResultMap_b65db2f8-b358-4eea-9017-c12d012bc976" type="com.regionbuilding.entity.RegionEntity">
+        <id column="r_id" property="regionId"/>
+        <result column="r_name" property="name"/>
+        <result column="r_capital" property="capital"/>
+        <collection ofType="com.regionbuilding.entity.BuildingEntity" property="buildingEntity">
+            <id column="b_id" property="buildingId"/>
+            <result column="b_name" property="name"/>
+            <result column="b_year" property="completedYear"/>
+        </collection>
+    </resultMap>
+
+    <select id="findAllRegionsWithModernBuildings_ce8efea2-6699-4806-b224-2bc14dc6bfc8" parameterType="java.lang.Integer" resultMap="RegionWithFilteredBuildingsResultMap_b65db2f8-b358-4eea-9017-c12d012bc976">
+        SELECT 
+            r.Region_ID as r_id, r.Name as r_name, r.Capital as r_capital,
+            b.Building_ID as b_id, b.Name as b_name, b.Completed_Year as b_year
+        FROM region r
+        LEFT JOIN building b ON r.Region_ID = b.Region_ID 
+        <if test="_parameter != null">
+            AND b.Completed_Year &gt;= #{minYear}
+        </if>
+        ORDER BY r.Name, b.Completed_Year DESC
+    </select>
+</mapper>

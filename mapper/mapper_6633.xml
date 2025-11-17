@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bookpress.mapper.PressEntityMapper">
+    <resultMap id="PressWithRecentBooks_59233ea9-e994-40a5-98b8-06701497f5c2" type="com.bookpress.entity.PressEntity">
+        <id column="press_id" property="pressId"/>
+        <result column="press_name" property="name"/>
+        <result column="year_profits_billion" property="yearProfitsBillion"/>
+        <collection ofType="com.bookpress.entity.BookEntity" property="bookList">
+            <id column="book_id" property="bookId"/>
+            <result column="book_title" property="title"/>
+            <result column="release_date" property="releaseDate"/>
+        </collection>
+    </resultMap>
+    <select id="findPressesWithBooksByProfit_2fe99a9e-4ec5-4f02-acd0-bd8244e2e6c8" parameterType="map" resultMap="PressWithRecentBooks_59233ea9-e994-40a5-98b8-06701497f5c2">
+        SELECT
+            p.Press_ID as press_id,
+            p.Name as press_name,
+            p.Year_Profits_billion as year_profits_billion,
+            b.Book_ID as book_id,
+            b.Title as book_title,
+            b.Release_date as release_date
+        FROM
+            press p
+        LEFT JOIN
+            book b ON p.Press_ID = b.Press_ID
+        <where>
+            <if test="minYearlyProfit != null">
+                p.Year_Profits_billion &gt;= #{minYearlyProfit}
+            </if>
+            <if test="bookReleaseAfter != null">
+                AND b.Release_date &gt; #{bookReleaseAfter}
+            </if>
+        </where>
+        ORDER BY p.Year_Profits_billion DESC
+    </select>
+</mapper>

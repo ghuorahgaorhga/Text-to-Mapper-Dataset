@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.store1.mapper.EmployeesMapper">
+    
+    
+    <select id="listTopEmployees_810b93b4-b473-4986-a882-67d2a0379143" resultMap="listTopEmployeesMap_70a55dfb-0db1-49d0-a071-6e130f9ad8cb">
+        SELECT first_name, last_name
+        FROM employees
+        ORDER BY hire_date ASC
+        LIMIT 10
+    </select>
+    
+
+    <resultMap id="listTopEmployeesMap_70a55dfb-0db1-49d0-a071-6e130f9ad8cb" type="com.store1.entity.EmployeesEntity">
+        <result column="first_name" property="firstName"/>
+        <result column="last_name" property="lastName"/>
+    </resultMap>
+</mapper>

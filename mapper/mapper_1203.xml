@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gascompany.mapper.GasStationMapper">
+    <select id="selectLocationsByMarketValue_cc47d7fc-36c2-42a1-a9e0-f185181b9ac1" parameterType="java.lang.Double" resultType="java.lang.String">
+        SELECT T3.location
+        FROM station_company AS T1
+        JOIN company AS T2 ON T1.company_id = T2.company_id
+        JOIN gas_station AS T3 ON T1.station_id = T3.station_id
+        WHERE T2.market_value &gt; #{marketValue}
+    </select>
+</mapper>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wrestler.mapper.WrestlerMapper">
+  <resultMap id="getWrestlersAndEliminationMovesMap_dd5ce580-ec0a-4300-860a-694dc9211112" type="com.wrestler.entity.EliminationEntity">
+    <result column="Elimination_Move" property="eliminationMove"/>
+    <association javaType="com.wrestler.entity.WrestlerEntity" property="wrestlerEntity">
+      <result column="Name" property="name"/>
+    </association>
+  </resultMap>
+  <select id="getWrestlersAndEliminationMoves_a9d0a5a0-0ed2-47b9-96f1-70276da7afa7" resultMap="getWrestlersAndEliminationMovesMap_dd5ce580-ec0a-4300-860a-694dc9211112">
+    SELECT T2.Name, T1.Elimination_Move 
+    FROM elimination AS T1 
+    JOIN wrestler AS T2 ON T1.Wrestler_ID = T2.Wrestler_ID
+  </select>
+</mapper>

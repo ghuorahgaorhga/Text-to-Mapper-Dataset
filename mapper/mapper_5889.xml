@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.club1.mapper.ClubMapper">
+    <resultMap id="ClubWithMembersResultMap_71685f97-7b04-441d-94ab-78f793c227fd" type="com.club1.entity.ClubEntity">
+        <id column="club_id" property="clubID"/>
+        <result column="club_name" property="clubName"/>
+        <collection ofType="com.club1.entity.MemberOfClubEntity" property="memberOfClubList">
+            <result column="member_position" property="position"/>
+            <association javaType="com.club1.entity.StudentEntity" property="studentEntity">
+                <id column="student_id" property="stuID"/>
+                <result column="student_fname" property="fname"/>
+                <result column="student_lname" property="lname"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findMultipleClubsWithMembers_738cd9b6-0bc6-4324-8a01-0a0f79b3f4d7" parameterType="java.util.List" resultMap="ClubWithMembersResultMap_71685f97-7b04-441d-94ab-78f793c227fd">
+        SELECT
+            c.ClubID as club_id,
+            c.ClubName as club_name,
+            mc.Position as member_position,
+            s.StuID as student_id,
+            s.Fname as student_fname,
+            s.LName as student_lname
+        FROM
+            Club c
+        LEFT JOIN
+            Member_of_club mc ON c.ClubID = mc.ClubID
+        LEFT JOIN
+            Student s ON mc.StuID = s.StuID
+        WHERE
+            c.ClubID IN
+        <foreach close=")" collection="list" item="clubId" open="(" separator=",">
+            #{clubId}
+        </foreach>
+        ORDER BY c.ClubID
+    </select>
+</mapper>

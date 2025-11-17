@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.drivingschool.mapper.StaffMapper">
+    
+    
+    <select id="selectCountryAndStateByStaffName_c1ef6f83-b45b-4c56-be39-1aae87b1d5d0" parameterType="com.drivingschool.entity.StaffEntity" resultMap="selectCountryAndStateByStaffNameMap_957b0123-7129-44b3-a5f2-6171ee8762a4">
+        SELECT T1.country, T1.state_province_county
+        FROM Addresses AS T1
+        JOIN Staff AS T2
+        ON T1.address_id = T2.staff_address_id
+        WHERE T2.first_name = #{firstName}
+        AND T2.last_name = #{lastName}
+    </select>
+    
+
+    <resultMap id="selectCountryAndStateByStaffNameMap_957b0123-7129-44b3-a5f2-6171ee8762a4" type="com.drivingschool.entity.AddressesEntity">
+        <result column="country" property="country"/>
+        <result column="state_province_county" property="stateProvinceCounty"/>
+    </resultMap>
+</mapper>

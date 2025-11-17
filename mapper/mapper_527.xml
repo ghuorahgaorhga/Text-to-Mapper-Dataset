@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.medicineenzymeinteraction.mapper.EnzymeMapper">
+    
+    
+    <select id="getDistinctEnzymeInfo_b31a0997-6166-4910-8483-35551315e25d" parameterType="java.lang.String" resultMap="getDistinctEnzymeInfoMap_16b69428-e052-4427-8302-c9f5fc9c0f4d">
+        SELECT DISTINCT T1.name, T1.location, T1.product
+        FROM enzyme AS T1
+        JOIN medicine_enzyme_interaction AS T2
+        ON T2.enzyme_id = T1.id
+        WHERE T2.interaction_type = #{interactionType}
+    </select>
+    
+
+    <resultMap id="getDistinctEnzymeInfoMap_16b69428-e052-4427-8302-c9f5fc9c0f4d" type="com.medicineenzymeinteraction.entity.EnzymeEntity">
+        <result column="name" property="name"/>
+        <result column="location" property="location"/>
+        <result column="product" property="product"/>
+    </resultMap>
+</mapper>

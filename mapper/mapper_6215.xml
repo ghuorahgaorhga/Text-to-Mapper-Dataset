@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.productsforhire.mapper.BookingsEntityMapper">
+    <resultMap id="BookingDetailsResultMap_ce38ec04-196f-41b5-bbe8-36c9c45e938f" type="com.productsforhire.entity.BookingsEntity">
+        <id column="b_booking_id" property="bookingId"/>
+        <result column="b_booking_status_code" property="bookingStatusCode"/>
+        <result column="b_amount_outstanding" property="amountOutstanding"/>
+        <association javaType="com.productsforhire.entity.CustomersEntity" property="customersEntity">
+            <id column="c_customer_id" property="customerId"/>
+            <result column="c_first_name" property="firstName"/>
+            <result column="c_last_name" property="lastName"/>
+        </association>
+        <collection ofType="com.productsforhire.entity.PaymentsEntity" property="paymentsList">
+            <id column="p_payment_id" property="paymentId"/>
+            <result column="p_payment_type_code" property="paymentTypeCode"/>
+            <result column="p_amount_paid" property="amountPaid"/>
+            <result column="p_payment_date" property="paymentDate"/>
+        </collection>
+    </resultMap>
+
+    <select id="findBookingsByCriteria_c9488f3b-1a03-49f6-8461-144b62f230f6" parameterType="map" resultMap="BookingDetailsResultMap_ce38ec04-196f-41b5-bbe8-36c9c45e938f">
+        SELECT
+            b.booking_id as b_booking_id,
+            b.booking_status_code as b_booking_status_code,
+            b.amount_outstanding as b_amount_outstanding,
+            c.customer_id as c_customer_id,
+            c.first_name as c_first_name,
+            c.last_name as c_last_name,
+            p.payment_id as p_payment_id,
+            p.payment_type_code as p_payment_type_code,
+            p.amount_paid as p_amount_paid,
+            p.payment_date as p_payment_date
+        FROM
+            Bookings b
+        JOIN
+            Customers c ON b.customer_id = c.customer_id
+        LEFT JOIN
+            Payments p ON b.booking_id = p.booking_id
+        <where>
+            <if test="firstName != null and firstName != ''">
+                c.first_name = #{firstName}
+            </if>
+            <if test="bookingStatusCode != null and bookingStatusCode != ''">
+                AND b.booking_status_code = #{bookingStatusCode}
+            </if>
+            <if test="minOutstandingAmount != null">
+                AND b.amount_outstanding &gt; #{minOutstandingAmount}
+            </if>
+        </where>
+    </select>
+</mapper>

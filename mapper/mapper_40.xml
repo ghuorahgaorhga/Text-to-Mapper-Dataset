@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.studentassessment.mapper.StudentsMapper">
+    <select id="selectStudentsWithoutAttendance_129c1f2b-8157-4e2d-983d-4ea811852fe3" resultType="java.lang.Integer">
+        SELECT student_id 
+        FROM students 
+        WHERE student_id NOT IN (
+            SELECT student_id 
+            FROM student_course_attendance
+        )
+    </select>
+</mapper>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight1.mapper.AircraftMapper">
+    
+    
+    <select id="getTopThreeLowestDistanceAircrafts_253afd49-82e7-4933-965a-3ac85946421a" resultType="java.lang.String">
+        SELECT name 
+        FROM Aircraft 
+        ORDER BY distance 
+        LIMIT 3
+    </select>
+</mapper>

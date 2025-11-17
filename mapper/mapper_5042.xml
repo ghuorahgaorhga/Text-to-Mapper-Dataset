@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.aan1.mapper.PaperMapper">
+    
+    
+    <select id="selectVenuesAndYearsByAuthorName_c69b5a14-6578-4c7c-acd3-715bdd12e989" parameterType="java.lang.String" resultMap="selectVenuesAndYearsByAuthorNameMap_7c520b3a-87e3-4d09-a655-ffcf96d2f61c">
+        SELECT DISTINCT t1.venue, t1.year 
+        FROM paper AS t1 
+        JOIN author_list AS t2 ON t1.paper_id = t2.paper_id 
+        JOIN author AS t3 ON t2.author_id = t3.author_id 
+        WHERE t3.name = #{name}
+    </select>
+    
+
+    <resultMap id="selectVenuesAndYearsByAuthorNameMap_7c520b3a-87e3-4d09-a655-ffcf96d2f61c" type="com.aan1.entity.PaperEntity">
+        <result column="venue" property="venue"/>
+        <result column="year" property="year"/>
+    </resultMap>
+</mapper>

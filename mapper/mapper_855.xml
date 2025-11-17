@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.debate.mapper.DebateMapper">
+
+    <select id="getDistinctVenues_5fc0f229-5673-46cd-8a86-87f84ad0b2a1" resultType="java.lang.String">
+        SELECT DISTINCT Venue FROM debate
+    </select>
+
+</mapper>

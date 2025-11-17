@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.warehouse1.mapper.BoxesMapper">
+    <select id="selectBoxesByValue_1826ca9d-b5bc-42c5-ac30-def8c310390d" parameterType="java.lang.Double" resultType="java.lang.String">
+        SELECT CONTENTS FROM boxes WHERE Value &gt; #{value}
+    </select>
+</mapper>

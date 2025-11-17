@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.movie1.mapper.MovieMapper">
+	
+  
+	<select id="getMaxStarsAndYearForMostRecentMovie_738a863b-2aeb-41e0-9873-b9109140cf07" resultMap="getMaxStarsAndYearForMostRecentMovieMap_af70e34f-3a4e-43eb-bc1a-f732f27c7288">
+    SELECT max(T1.stars), T2.year
+    FROM Rating AS T1
+    JOIN Movie AS T2 ON T1.mID = T2.mID
+    WHERE T2.year = (SELECT max(YEAR) FROM Movie)
+  </select>
+	
+
+	<resultMap id="getMaxStarsAndYearForMostRecentMovieMap_af70e34f-3a4e-43eb-bc1a-f732f27c7288" type="java.util.Map">
+		<result column="max(T1.stars)" property="maxStars"/>
+		<result column="year" property="year"/>
+	</resultMap>
+</mapper>

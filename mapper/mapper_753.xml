@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.performanceattendance.mapper.PerformanceMapper">
+    <select id="getPerformanceDateWithHighestAttendance_61a661ba-e635-4c04-b662-f28da3ce70fb" resultType="java.lang.String">
+        SELECT Date FROM performance ORDER BY Attendance DESC LIMIT 1
+    </select>
+</mapper>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hospital1.mapper.NurseEntityMapper">
+    <resultMap id="NurseResultMap_25ef1f87-f44a-4103-b37a-746b0c693dde" type="com.hospital1.entity.NurseEntity">
+        <id column="EmployeeID" property="employeeID"/>
+        <result column="Name" property="name"/>
+        <result column="Position" property="position"/>
+        <result column="Registered" property="registered"/>
+        <result column="SSN" property="sSN"/>
+    </resultMap>
+
+    <select id="findNursesByPositions_b1c8b221-86ca-41e0-980c-65dae44d0402" parameterType="java.util.List" resultMap="NurseResultMap_25ef1f87-f44a-4103-b37a-746b0c693dde">
+        SELECT EmployeeID, Name, Position, Registered, SSN
+        FROM Nurse
+        <where>
+            Position IN
+            <foreach close=")" collection="list" item="item" open="(" separator=",">
+                #{item}
+            </foreach>
+        </where>
+    </select>
+</mapper>

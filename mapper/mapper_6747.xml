@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.realestaterentals.mapper.RefPropertyTypesEntityMapper">
+    <resultMap id="PropertyTypeWithPropertiesAndRoomsMap_910421cc-d257-4ea9-8367-5163c3b619ce" type="com.realestaterentals.entity.RefPropertyTypesEntity">
+        <id column="rpt_property_type_code" property="propertyTypeCode"/>
+        <result column="rpt_property_type_description" property="propertyTypeDescription"/>
+        <collection ofType="com.realestaterentals.entity.PropertiesEntity" property="propertiesList">
+            <id column="p_property_id" property="propertyId"/>
+            <result column="p_property_name" property="propertyName"/>
+            <collection ofType="com.realestaterentals.entity.RoomsEntity" property="roomsList">
+                <result column="r_room_number" property="roomNumber"/>
+                <result column="r_room_size" property="roomSize"/>
+                <association javaType="com.realestaterentals.entity.RefRoomTypesEntity" property="refRoomTypesEntity">
+                    <id column="rrt_room_type_code" property="roomTypeCode"/>
+                    <result column="rrt_room_type_description" property="roomTypeDescription"/>
+                </association>
+            </collection>
+        </collection>
+    </resultMap>
+
+    <select id="findPropertyTypeWithNestedPropertiesAndRooms_0e73decb-9f32-4147-a9ab-bf00a07b1e52" parameterType="java.lang.String" resultMap="PropertyTypeWithPropertiesAndRoomsMap_910421cc-d257-4ea9-8367-5163c3b619ce">
+        SELECT
+            rpt.property_type_code as rpt_property_type_code,
+            rpt.property_type_description as rpt_property_type_description,
+            p.property_id as p_property_id,
+            p.property_name as p_property_name,
+            r.room_number as r_room_number,
+            r.room_size as r_room_size,
+            rrt.room_type_code as rrt_room_type_code,
+            rrt.room_type_description as rrt_room_type_description
+        FROM Ref_Property_Types rpt
+        LEFT JOIN Properties p ON rpt.property_type_code = p.property_type_code
+        LEFT JOIN Rooms r ON p.property_id = r.property_id
+        LEFT JOIN Ref_Room_Types rrt ON r.room_type_code = rrt.room_type_code
+        WHERE rpt.property_type_code = #{propertyTypeCode}
+    </select>
+</mapper>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customercomplaints.mapper.ProductMapper">
+	
+
+    
+	<select id="selectAverageProductPriceByCategory_495dde66-43b7-4607-8680-e95e37f115bf" resultMap="selectAverageProductPriceByCategoryMap_008a39e7-fa76-48b7-a8dd-9e5e8fab678d">
+        SELECT avg(product_price), product_category_code 
+        FROM products 
+        GROUP BY product_category_code
+    </select>
+	
+
+
+	<resultMap id="selectAverageProductPriceByCategoryMap_008a39e7-fa76-48b7-a8dd-9e5e8fab678d" type="java.util.Map">
+		<result column="avg(product_price)" property="avgProductPrice"/>
+		<result column="product_category_code" property="productCategoryCode"/>
+	</resultMap>
+</mapper>

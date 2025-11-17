@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.studentassessment.mapper.StudentCourseRegistrationsMapper">
+  <select id="getStudentWithLeastCourses_1dbf02e1-b29e-4bb9-883e-85db225c4a5b" resultType="java.lang.Integer">
+    SELECT student_id
+    FROM student_course_registrations
+    GROUP BY student_id
+    ORDER BY count(*)
+    LIMIT 1
+  </select>
+</mapper>

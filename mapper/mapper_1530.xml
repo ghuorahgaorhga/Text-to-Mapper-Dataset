@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.inn1.mapper.RoomsMapper">
+  <select id="countRoomsByBedType_21a91850-2e2a-4d05-ac3d-c77ad054ae6b" parameterType="java.lang.String" resultType="java.lang.Integer">
+    SELECT count(*) FROM Rooms WHERE bedType = #{bedType}
+  </select>
+</mapper>

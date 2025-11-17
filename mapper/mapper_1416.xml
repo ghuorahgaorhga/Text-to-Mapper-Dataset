@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.csu1.mapper.CampusMapper">
+    <select id="listCampusByFacultyAndYear_aa41cd85-3d8b-4eec-93a9-c2c65de70517" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT T1.campus
+        FROM campuses AS T1
+        JOIN faculty AS T2 ON T1.id = T2.campus
+        WHERE T2.faculty &gt;= #{minFaculty} AND T2.faculty &lt;= #{maxFaculty} AND T1.year = #{year}
+    </select>
+</mapper>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.electionrepresentative.mapper.ElectionMapper">
+    <select id="getRepresentativeNamesOrderByVotes_9ea20353-48d4-48bb-8b61-e81163ec8e5c" resultType="java.lang.String">
+        SELECT T2.Name 
+        FROM election AS T1 
+        JOIN representative AS T2 ON T1.Representative_ID = T2.Representative_ID 
+        ORDER BY votes DESC
+    </select>
+</mapper>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.manufacturer.mapper.FurnitureMapper">
+    <select id="findFurnitureNamesWithLowerThanHighestPrice_baec7425-f1ca-44fa-a1dd-18fa0f41b515" resultType="java.lang.String">
+        SELECT t1.name
+        FROM furniture AS t1
+        JOIN furniture_manufacte AS t2 ON t1.Furniture_ID  =  t2.Furniture_ID
+        WHERE t2.Price_in_Dollar &lt; (SELECT max(Price_in_Dollar) FROM furniture_manufacte)
+    </select>
+</mapper>

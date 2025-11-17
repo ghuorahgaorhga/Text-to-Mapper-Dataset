@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.game1.mapper.GamesMapper">
+  <select id="selectGamesPlayedForAtLeast_9d0671e5-2f77-4f79-a23e-940b7b627598" parameterType="java.lang.Integer" resultType="java.lang.String">
+    SELECT T2.gname 
+    FROM Plays_games AS T1 
+    JOIN Video_games AS T2 ON T1.gameid = T2.gameid 
+    GROUP BY T1.gameid 
+    HAVING sum(hours_played) &gt;= #{hoursPlayed}
+  </select>
+</mapper>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college2.mapper.TakesMapper">
+    
+    
+    <select id="findMinEnrollmentSemester_fef255e8-8425-4627-b0c9-bf3985c4a719" resultMap="findMinEnrollmentSemesterMap_7af5b9f9-ad0b-456f-bcfe-23d5aa93644e">
+        SELECT semester, year
+        FROM takes 
+        GROUP BY semester, year
+        ORDER BY COUNT(*) 
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="findMinEnrollmentSemesterMap_7af5b9f9-ad0b-456f-bcfe-23d5aa93644e" type="com.college2.entity.TakesEntity">
+        <result column="semester" property="semester"/>
+        <result column="year" property="year"/>
+    </resultMap>
+</mapper>

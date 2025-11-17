@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.schoolfinance.mapper.EndowmentMapper">
+    <select id="countDistinctDonatorsBySchoolName_b75c5671-daa5-4afc-afd6-ea4718aaf0f9" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT count(DISTINCT T1.donator_name)
+        FROM endowment AS T1
+        JOIN school AS T2 ON T1.school_id = T2.school_id
+        WHERE T2.school_name = #{schoolName}
+    </select>
+</mapper>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dorm1.mapper.StudentMapper">
+	
+    
+    
+	<select id="findNumberOfStudentsOlderThanAvgAge_b3632a5d-bf8a-4bf3-a3b1-759d01787d0c" resultMap="findNumberOfStudentsOlderThanAvgAgeMap_e8c87dd6-31ff-4dea-9348-2a69b1399769">
+        SELECT count(*), sex
+        FROM student 
+        WHERE age &gt; (SELECT avg(age) FROM student) 
+        GROUP BY sex
+    </select>
+	
+
+
+	<resultMap id="findNumberOfStudentsOlderThanAvgAgeMap_e8c87dd6-31ff-4dea-9348-2a69b1399769" type="java.util.Map">
+		<result column="count(*)" property="stduentCount"/>
+		<result column="sex" property="sex"/>
+	</resultMap>
+</mapper>

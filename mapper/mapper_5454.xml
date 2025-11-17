@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.universityrank.mapper.UniversityMapper">
+    <resultMap id="selectUniversitiesByStateMap_e04de0e6-bdf2-434c-ba2e-5f9182710fd7" type="com.universityrank.entity.UniversityEntity">
+        <result column="university_name" property="universityName"/>
+        <association javaType="com.universityrank.entity.OverallRankingEntity" property="overallRankingEntity">
+            <result column="rank" property="rank"/>
+        </association>
+    </resultMap>
+    <select id="selectUniversitiesByState_5272d306-1a89-482f-94d9-d04481c616f8" parameterType="java.lang.String" resultMap="selectUniversitiesByStateMap_e04de0e6-bdf2-434c-ba2e-5f9182710fd7">
+        SELECT T1.university_name, T2.rank
+        FROM University AS T1
+        JOIN Overall_ranking AS T2 ON T1.university_id = T2.university_id
+        WHERE T1.state = #{state}
+    </select>
+</mapper>

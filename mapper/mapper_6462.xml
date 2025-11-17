@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.candidatepoll.mapper.CandidateEntityMapper">
+    <resultMap id="CandidateWithPeopleResultMap_589b0347-61aa-43d1-8473-44f244952631" type="com.candidatepoll.entity.CandidateEntity">
+        <id column="c_candidate_id" property="candidateId"/>
+        <result column="c_people_id" property="peopleId"/>
+        <result column="c_poll_source" property="pollSource"/>
+        <result column="c_date" property="date"/>
+        <result column="c_support_rate" property="supportRate"/>
+        <result column="c_consider_rate" property="considerRate"/>
+        <result column="c_oppose_rate" property="opposeRate"/>
+        <result column="c_unsure_rate" property="unsureRate"/>
+        <association javaType="com.candidatepoll.entity.PeopleEntity" property="peopleEntity">
+            <id column="p_people_id" property="peopleId"/>
+            <result column="p_sex" property="sex"/>
+            <result column="p_name" property="name"/>
+            <result column="p_date_of_birth" property="dateOfBirth"/>
+            <result column="p_height" property="height"/>
+            <result column="p_weight" property="weight"/>
+        </association>
+    </resultMap>
+
+    <select id="findCandidatesByCriteria_6fa41e55-0ded-4423-bb68-8a83990f8156" parameterType="map" resultMap="CandidateWithPeopleResultMap_589b0347-61aa-43d1-8473-44f244952631">
+        SELECT 
+            c.Candidate_ID as c_candidate_id,
+            c.People_ID as c_people_id,
+            c.Poll_Source as c_poll_source,
+            c.Date as c_date,
+            c.Support_rate as c_support_rate,
+            c.Consider_rate as c_consider_rate,
+            c.Oppose_rate as c_oppose_rate,
+            c.Unsure_rate as c_unsure_rate,
+            p.People_ID as p_people_id,
+            p.Sex as p_sex,
+            p.Name as p_name,
+            p.Date_of_Birth as p_date_of_birth,
+            p.Height as p_height,
+            p.Weight as p_weight
+        FROM candidate c
+        JOIN people p ON c.People_ID = p.People_ID
+        <where>
+            <if test="pollSource != null and pollSource != ''">
+                c.Poll_Source = #{pollSource}
+            </if>
+            <if test="sex != null and sex != ''">
+                AND p.Sex = #{sex}
+            </if>
+        </where>
+    </select>
+</mapper>

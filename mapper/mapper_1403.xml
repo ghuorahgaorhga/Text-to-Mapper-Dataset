@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.csu1.mapper.DegreesMapper">
+  <select id="getTopCampusByDegrees_f58e42a8-234e-458c-80c7-4a4e95d23b5f" resultType="java.lang.String">
+    SELECT campus FROM degrees 
+    GROUP BY campus 
+    ORDER BY SUM(degrees) DESC 
+    LIMIT 1
+  </select>
+</mapper>

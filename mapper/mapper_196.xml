@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.productcatalog.mapper.CatalogContentsMapper">
+  <select id="selectCatalogEntryNamesByProductStockNumber_2b7487b6-fa30-4fc7-be52-bb54e50b6854" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT catalog_entry_name FROM catalog_contents WHERE product_stock_number LIKE #{productStockNumberPrefix}
+  </select>
+</mapper>

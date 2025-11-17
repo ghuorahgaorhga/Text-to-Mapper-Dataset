@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.singcontest.mapper.PerformanceScoreMapper">
+	
+
+    
+	<select id="getMaxAndMinVoiceSoundQuality_eeeb1be9-5738-4f16-9082-4e6d06cee729" resultMap="getMaxAndMinVoiceSoundQualityMap_d48063da-98ed-45c2-accc-6098984e5e56">
+        SELECT max(voice_sound_quality), min(voice_sound_quality)
+        FROM performance_score
+    </select>
+	
+
+
+	<resultMap id="getMaxAndMinVoiceSoundQualityMap_d48063da-98ed-45c2-accc-6098984e5e56" type="java.util.Map">
+		<result column="max(voice_sound_quality)" property="maxVoiceSoundQuality"/>
+		<result column="min(voice_sound_quality)" property="minVoiceSoundQuality"/>
+	</resultMap>
+</mapper>

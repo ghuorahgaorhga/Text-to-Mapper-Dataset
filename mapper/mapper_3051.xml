@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shopmembership.mapper.MemberMapper">
+    <select id="selectMemberCardNumberByHometown_8f521a12-d12d-42ed-b0e2-9dc86dc66e3a" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT card_number FROM member WHERE Hometown LIKE '%' || #{hometown} || '%'
+    </select>
+</mapper>

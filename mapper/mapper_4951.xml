@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.address1.mapper.DirectDistanceMapper">
+    <select id="selectDistanceBetweenStudents_755d4fdc-9c22-4ca8-955f-aceef7ea903d" parameterType="java.util.Map" resultType="java.lang.Integer">
+        SELECT distance FROM Direct_distance AS T1 
+        JOIN Student AS T2 ON T1.city1_code = T2.city_code 
+        JOIN Student AS T3 ON T1.city2_code = T3.city_code 
+        WHERE T2.Fname = #{fname1} 
+        AND T2.Lname = #{lname1}
+        AND T3.Fname = #{fname2} 
+        AND T3.Lname = #{lname2}
+    </select>
+</mapper>

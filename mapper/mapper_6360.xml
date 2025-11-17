@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.allergy1.mapper.StudentMapper">
+    <resultMap id="StudentWithAllergiesResultMap_c01bde45-a5fd-42dc-baaa-22f7a2b08d17" type="com.allergy1.entity.StudentEntity">
+        <id column="s_stuID" property="stuID"/>
+        <result column="s_lName" property="lName"/>
+        <result column="s_fname" property="fname"/>
+        <result column="s_age" property="age"/>
+        <result column="s_sex" property="sex"/>
+        <result column="s_major" property="major"/>
+        <result column="s_advisor" property="advisor"/>
+        <result column="s_city_code" property="cityCode"/>
+        <collection ofType="com.allergy1.entity.AllergyTypeEntity" property="allergyTypeList">
+            <result column="at_allergy" property="allergy"/>
+            <result column="at_allergyType" property="allergyType"/>
+        </collection>
+    </resultMap>
+
+    <select id="findStudentWithAllergiesByLastName_278d827b-7f4b-454a-943e-84f2299178db" parameterType="java.lang.String" resultMap="StudentWithAllergiesResultMap_c01bde45-a5fd-42dc-baaa-22f7a2b08d17">
+        SELECT
+            s.StuID as s_stuID,
+            s.LName as s_lName,
+            s.Fname as s_fname,
+            s.Age as s_age,
+            s.Sex as s_sex,
+            s.Major as s_major,
+            s.Advisor as s_advisor,
+            s.city_code as s_city_code,
+            at.Allergy as at_allergy,
+            at.AllergyType as at_allergyType
+        FROM
+            Student s
+        LEFT JOIN
+            Has_Allergy ha ON s.StuID = ha.StuID
+        LEFT JOIN
+            Allergy_Type at ON ha.Allergy = at.Allergy
+        WHERE
+            s.LName = #{lName}
+    </select>
+</mapper>

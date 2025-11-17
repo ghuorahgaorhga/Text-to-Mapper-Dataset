@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ship1.mapper.CaptainMapper">
+
+  <select id="selectAllCaptainsSortedByAge_1bfff63a-2a35-4b10-a9bb-6341cdae4934" resultType="java.lang.String">
+    SELECT name FROM captain ORDER BY age DESC
+  </select>
+
+</mapper>

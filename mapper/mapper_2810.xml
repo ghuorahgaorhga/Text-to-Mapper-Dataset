@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer2.mapper.PlayerMapper">
+    <select id="getCountOfPlayersWithHighTrainingHours_040ddbbb-3ba5-41ef-9d2e-d43c1b739ee1" parameterType="java.lang.Double" resultType="java.lang.Integer">
+      SELECT count(*)
+      FROM Player
+      WHERE HS &gt; #{hsThreshold}
+    </select>
+  </mapper>

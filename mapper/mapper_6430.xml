@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swimming.mapper.SwimmerMapper">
+    <resultMap id="SwimmerWithRecordsMap_048c3c52-c8fd-44d4-8add-e2eb13d030e7" type="com.swimming.entity.SwimmerEntity">
+        <id column="swimmer_id" property="iD"/>
+        <result column="swimmer_name" property="name"/>
+        <result column="swimmer_nationality" property="nationality"/>
+        <collection ofType="com.swimming.entity.RecordEntity" property="recordList">
+            <id column="record_id" property="iD"/>
+            <result column="record_result" property="result"/>
+            <association javaType="com.swimming.entity.EventEntity" property="eventEntity">
+                <id column="event_id" property="iD"/>
+                <result column="event_name" property="name"/>
+                <result column="event_year" property="year"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findSwimmersByCriteria_f2ce5241-a39b-4c59-83ed-6aaec7008ef7" parameterType="map" resultMap="SwimmerWithRecordsMap_048c3c52-c8fd-44d4-8add-e2eb13d030e7">
+        SELECT
+            s.ID as swimmer_id,
+            s.name as swimmer_name,
+            s.Nationality as swimmer_nationality,
+            r.ID as record_id,
+            r.Result as record_result,
+            e.ID as event_id,
+            e.Name as event_name,
+            e.Year as event_year
+        FROM
+            swimmer s
+        JOIN
+            record r ON s.ID = r.Swimmer_ID
+        JOIN
+            event e ON r.Event_ID = e.ID
+        <where>
+            <if test="nationality != null and nationality != ''">
+                s.Nationality = #{nationality}
+            </if>
+            <if test="eventYear != null and eventYear != ''">
+                AND e.Year = #{eventYear}
+            </if>
+        </where>
+        ORDER BY s.name, e.Year DESC
+    </select>
+</mapper>

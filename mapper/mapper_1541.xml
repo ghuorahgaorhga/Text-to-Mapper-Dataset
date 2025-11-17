@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.inn1.mapper.RoomsMapper">
+    
+
+    
+    <select id="selectTop3ExpensiveRooms_2ec7b13f-9f1c-467f-bdfb-a629919e999b" resultMap="selectTop3ExpensiveRoomsMap_a005f50d-29ab-4c79-8905-37c46be3ba4f">
+        SELECT RoomId, roomName
+        FROM Rooms
+        ORDER BY basePrice DESC
+        LIMIT 3
+    </select>
+    
+
+
+    <resultMap id="selectTop3ExpensiveRoomsMap_a005f50d-29ab-4c79-8905-37c46be3ba4f" type="com.inn1.entity.RoomsEntity">
+        <result column="RoomId" property="roomId"/>
+        <result column="roomName" property="roomName"/>
+    </resultMap>
+</mapper>

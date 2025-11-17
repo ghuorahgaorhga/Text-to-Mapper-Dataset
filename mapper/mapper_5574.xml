@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocworkflow.mapper.DocumentsMapper">
+    <select id="countDocuments_f69886a8-a6a9-4651-bda9-859124c68f2c" resultType="java.lang.Integer">
+        SELECT count(*) FROM Documents
+    </select>
+</mapper>

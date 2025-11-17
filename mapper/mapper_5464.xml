@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.movie2.mapper.MovieMapper">
+    <resultMap id="findMoviesAndTheatersMap_3e6aaf27-3e13-4dbd-8b73-077baeb3f6f1" type="com.movie2.entity.MoviesEntity">
+        <result column="title" property="title"/>
+        <collection ofType="com.movie2.entity.MovieTheatersEntity" property="movieTheatersList">
+            <result column="name" property="name"/>
+        </collection>
+    </resultMap>
+    <select id="findMoviesAndTheaters_dbef9299-6b80-443c-a3c0-9069751f424c" resultMap="findMoviesAndTheatersMap_3e6aaf27-3e13-4dbd-8b73-077baeb3f6f1">
+        SELECT T1.title ,  T2.name 
+        FROM movies AS T1 
+        JOIN movietheaters AS T2 ON T1.code  =  T2.movie
+    </select>
+</mapper>

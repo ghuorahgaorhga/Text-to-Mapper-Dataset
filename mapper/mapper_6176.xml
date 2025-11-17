@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crethemepark.mapper.HotelsEntityMapper">
+    <resultMap id="hotelWithRatingResultMap_c2accd20-3a53-42c9-a7da-ae572dce1c1e" type="com.crethemepark.entity.HotelsEntity">
+        <id column="hotel_id" property="hotelId"/>
+        <result column="pets_allowed_yn" property="petsAllowedYn"/>
+        <result column="price_range" property="priceRange"/>
+        <association javaType="com.crethemepark.entity.RefHotelStarRatingsEntity" property="refHotelStarRatingsEntity">
+            <id column="star_rating_code" property="starRatingCode"/>
+            <result column="star_rating_description" property="starRatingDescription"/>
+        </association>
+    </resultMap>
+
+    <select id="findHotelsByCriteria_7c27ff4e-24cc-48f2-9d8c-c3351d4de527" parameterType="map" resultMap="hotelWithRatingResultMap_c2accd20-3a53-42c9-a7da-ae572dce1c1e">
+        SELECT
+            h.hotel_id, h.pets_allowed_yn, h.price_range,
+            r.star_rating_code, r.star_rating_description
+        FROM
+            Hotels h
+        JOIN
+            Ref_Hotel_Star_Ratings r ON h.star_rating_code = r.star_rating_code
+        <where>
+            <if test="starRatingCodes != null and !starRatingCodes.isEmpty()">
+                h.star_rating_code IN
+                <foreach close=")" collection="starRatingCodes" item="code" open="(" separator=",">
+                    #{code}
+                </foreach>
+            </if>
+            <if test="petsAllowed != null and petsAllowed == true">
+                AND h.pets_allowed_yn = '1'
+            </if>
+            <if test="maxPrice != null">
+                AND h.price_range &lt;= #{maxPrice}
+            </if>
+        </where>
+    </select>
+</mapper>

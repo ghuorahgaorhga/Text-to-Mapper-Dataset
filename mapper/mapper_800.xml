@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college2.mapper.CourseMapper">
+  <select id="findCoursesWithMultipleDepartments_7cbd3a8f-2ce8-45f4-85ab-dff7d2c64951" resultType="java.lang.String">
+    SELECT title 
+    FROM course 
+    GROUP BY title 
+    HAVING count(*)  &gt;  1
+  </select>
+</mapper>

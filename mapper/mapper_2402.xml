@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoctrackingdb.mapper.RolesMapper">
+    <select id="getRoleDescriptionByRoleName_39dfcb3c-6dc6-4fb6-b9f3-3287914bd3ba" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT role_description 
+        FROM ROLES 
+        WHERE role_name = #{roleName}
+    </select>
+</mapper>

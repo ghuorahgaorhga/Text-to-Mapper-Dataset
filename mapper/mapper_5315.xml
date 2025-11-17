@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bakery1.mapper.ReceiptsMapper">
+    
+  
+    <select id="selectMostExpensiveReceipt_6f233cb3-3893-434c-bdbe-38c14247f6a2" resultMap="selectMostExpensiveReceiptMap_f3367b82-13e1-4204-a132-f4a8acc69d04">
+    SELECT T1.ReceiptNumber, T1.Date
+    FROM receipts AS T1
+    JOIN items AS T2 ON T1.ReceiptNumber = T2.receipt
+    JOIN goods AS T3 ON T2.item = T3.id
+    ORDER BY T3.price DESC
+    LIMIT 1
+  </select>
+    
+
+    <resultMap id="selectMostExpensiveReceiptMap_f3367b82-13e1-4204-a132-f4a8acc69d04" type="com.bakery1.entity.ReceiptsEntity">
+        <result column="ReceiptNumber" property="receiptNumber"/>
+        <result column="Date" property="date"/>
+    </resultMap>
+</mapper>

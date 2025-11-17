@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crestudentsinformationsystems.mapper.DetentionMapper">
+	
+  
+  
+	<select id="selectDetentionTimes_81801670-4e32-4c71-ab9a-2a048b688709" resultMap="selectDetentionTimesMap_20e62a5e-ce05-4aba-9b73-a9451aae3f65">
+    SELECT datetime_detention_start, datetime_detention_end
+    FROM Detention
+  </select>
+	
+
+	<resultMap id="selectDetentionTimesMap_20e62a5e-ce05-4aba-9b73-a9451aae3f65" type="java.util.Map">
+		<result column="datetime_detention_start" property="datetime_detention_start"/>
+		<result column="datetime_detention_end" property="datetime_detention_end"/>
+	</resultMap>
+</mapper>

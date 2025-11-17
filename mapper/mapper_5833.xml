@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.matchseason.mapper.TeamEntityMapper">
+    <resultMap id="SeasonWithCountryMap_21c4ed3c-0849-480a-a139-34022fbce85f" type="com.matchseason.entity.MatchSeasonEntity">
+        <result column="ms_season" property="season"/>
+        <result column="ms_player" property="player"/>
+        <result column="ms_position" property="position"/>
+        <result column="ms_draft_pick" property="draftPickNumber"/>
+        <result column="ms_draft_class" property="draftClass"/>
+        <association javaType="com.matchseason.entity.CountryEntity" property="countryEntity">
+            <id column="c_country_id" property="countryId"/>
+            <result column="c_country_name" property="countryName"/>
+            <result column="c_capital" property="capital"/>
+        </association>
+    </resultMap>
+
+    <resultMap id="TeamWithSeasonsResultMap_6aff54e7-3f7b-4a97-a83c-e8b6cb53d496" type="com.matchseason.entity.TeamEntity">
+        <id column="t_team_id" property="teamId"/>
+        <result column="t_name" property="name"/>
+        <collection property="matchSeasonList" resultMap="SeasonWithCountryMap_21c4ed3c-0849-480a-a139-34022fbce85f"/>
+    </resultMap>
+
+    <select id="findTeamWithSeasonsById_06cccde2-55cb-4ab6-97db-24e26b0b09ea" parameterType="java.lang.Integer" resultMap="TeamWithSeasonsResultMap_6aff54e7-3f7b-4a97-a83c-e8b6cb53d496">
+        SELECT
+            t.Team_id AS t_team_id,
+            t.Name AS t_name,
+            ms.Season AS ms_season,
+            ms.Player AS ms_player,
+            ms.Position AS ms_position,
+            ms.Draft_Pick_Number AS ms_draft_pick,
+            ms.Draft_Class AS ms_draft_class,
+            c.Country_id AS c_country_id,
+            c.Country_name AS c_country_name,
+            c.Capital AS c_capital
+        FROM
+            team t
+        JOIN
+            match_season ms ON t.Team_id = ms.Team
+        JOIN
+            country c ON ms.Country = c.Country_id
+        WHERE
+            t.Team_id = #{teamId}
+    </select>
+</mapper>

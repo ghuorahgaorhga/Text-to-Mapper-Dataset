@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.network2.mapper.PersonMapper">
+    <select id="findPersonsByFriendAge_b699c465-3611-4c6c-90ca-2d0356e4ab77" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT T1.name FROM Person AS T1
+        JOIN PersonFriend AS T2 ON T1.name = T2.name
+        WHERE T2.friend IN (
+            SELECT name FROM Person WHERE age &gt; #{ageAbove}
+        )
+        EXCEPT
+        SELECT T1.name FROM Person AS T1
+        JOIN PersonFriend AS T2 ON T1.name = T2.name
+        WHERE T2.friend IN (
+            SELECT name FROM Person WHERE age &lt; #{ageBelow}
+        )
+    </select>
+</mapper>

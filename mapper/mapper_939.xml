@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.themegallery.mapper.ArtistMapper">
+    <select id="countAllArtists_2bb2be2f-d5c7-4557-82c4-7d3486a2a579" resultType="java.lang.Integer">
+        SELECT count(*) FROM artist
+    </select>
+</mapper>

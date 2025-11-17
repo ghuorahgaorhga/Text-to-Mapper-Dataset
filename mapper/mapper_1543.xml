@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.inn1.mapper.RoomsMapper">
+  <select id="countAvailableRooms_ed6fff61-1f90-4711-8c21-8d2423435158" resultType="java.lang.Integer">
+    SELECT count(*) 
+    FROM rooms 
+    WHERE roomid NOT IN (SELECT DISTINCT room FROM reservations)
+  </select>
+</mapper>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight1.mapper.EmployeeEntityMapper">
+    <resultMap id="EmployeeWithAircraftResultMap_5818b0b2-6c33-4564-bdb5-4b21f254da29" type="com.flight1.entity.EmployeeEntity">
+        <id column="emp_eid" property="eid"/>
+        <result column="emp_name" property="name"/>
+        <result column="emp_salary" property="salary"/>
+        <collection ofType="com.flight1.entity.AircraftEntity" property="aircraftList">
+            <id column="ac_aid" property="aid"/>
+            <result column="ac_name" property="name"/>
+            <result column="ac_distance" property="distance"/>
+        </collection>
+    </resultMap>
+
+    <select id="findEmployeeWithCertifications_643aa5d5-e4dd-4a9d-b31a-b1ee5177df00" parameterType="java.lang.String" resultMap="EmployeeWithAircraftResultMap_5818b0b2-6c33-4564-bdb5-4b21f254da29">
+        SELECT
+            e.eid as emp_eid,
+            e.name as emp_name,
+            e.salary as emp_salary,
+            a.aid as ac_aid,
+            a.name as ac_name,
+            a.distance as ac_distance
+        FROM
+            employee e
+        LEFT JOIN
+            certificate c ON e.eid = c.eid
+        LEFT JOIN
+            aircraft a ON c.aid = a.aid
+        WHERE
+            e.name = #{name}
+    </select>
+</mapper>

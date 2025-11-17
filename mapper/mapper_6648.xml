@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.carroadrace.mapper.RaceMapper">
+    <resultMap id="RaceWithDriverResultMap_9f0f262c-7870-4c2d-9772-609005dff914" type="com.carroadrace.entity.RaceEntity">
+        <id column="race_road" property="road"/>
+        <result column="driver_id" property="driverId"/>
+        <result column="race_name" property="raceName"/>
+        <result column="pole_position" property="polePosition"/>
+        <result column="fastest_lap" property="fastestLap"/>
+        <result column="winning_driver" property="winningDriver"/>
+        <result column="winning_team" property="winningTeam"/>
+        <result column="report" property="report"/>
+        <association javaType="com.carroadrace.entity.DriverEntity" property="driverEntity">
+            <id column="driver_id" property="driverId"/>
+            <result column="driver_name" property="driverName"/>
+            <result column="driver_entrant" property="entrant"/>
+            <result column="driver_constructor" property="constructor"/>
+            <result column="driver_chassis" property="chassis"/>
+            <result column="driver_engine" property="engine"/>
+            <result column="driver_age" property="age"/>
+        </association>
+    </resultMap>
+
+    <select id="findRacesWithDriverByWinningTeam_1a80f179-ae76-4859-a593-01c4c038628b" parameterType="java.lang.String" resultMap="RaceWithDriverResultMap_9f0f262c-7870-4c2d-9772-609005dff914">
+        SELECT
+            r.Road AS race_road,
+            r.Race_Name AS race_name,
+            r.Pole_Position AS pole_position,
+            r.Fastest_Lap AS fastest_lap,
+            r.Winning_driver AS winning_driver,
+            r.Winning_team AS winning_team,
+            r.Report AS report,
+            d.Driver_ID AS driver_id,
+            d.Driver_Name AS driver_name,
+            d.Entrant AS driver_entrant,
+            d.Constructor AS driver_constructor,
+            d.Chassis AS driver_chassis,
+            d.Engine AS driver_engine,
+            d.Age AS driver_age
+        FROM
+            race r
+        JOIN
+            driver d ON r.Driver_ID = d.Driver_ID
+        WHERE
+            r.Winning_team = #{winningTeam}
+    </select>
+</mapper>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.schoolfinance.mapper.EndowmentMapper">
+    <select id="getValidDonators_55505585-5ef7-48a0-bb5c-305cd1c63284" resultType="java.lang.String">
+        SELECT donator_name 
+        FROM endowment 
+        EXCEPT 
+        SELECT donator_name 
+        FROM endowment 
+        WHERE amount &lt; #{amount}
+    </select>
+</mapper>

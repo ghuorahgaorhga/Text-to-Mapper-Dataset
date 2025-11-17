@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.singcontest.mapper.ParticipantsMapper">
+    <resultMap id="ParticipantWithPerformancesResultMap_e74fd591-3224-48c0-9b59-1cc2b30553b5" type="com.singcontest.entity.ParticipantsEntity">
+        <id column="p_id" property="id"/>
+        <result column="p_name" property="name"/>
+        <result column="p_popularity" property="popularity"/>
+        <collection ofType="com.singcontest.entity.PerformanceScoreEntity" property="performanceScoreList">
+            <result column="ps_voice_sound_quality" property="voiceSoundQuality"/>
+            <result column="ps_rhythm_tempo" property="rhythmTempo"/>
+        </collection>
+    </resultMap>
+
+    <select id="findParticipantsByNamesInBatch_8bd21fa0-c0df-4624-a354-aa1ab7ae853f" parameterType="map" resultMap="ParticipantWithPerformancesResultMap_e74fd591-3224-48c0-9b59-1cc2b30553b5">
+        SELECT
+            p.id as p_id, p.name as p_name, p.popularity as p_popularity,
+            ps.voice_sound_quality as ps_voice_sound_quality, ps.rhythm_tempo as ps_rhythm_tempo
+        FROM
+            participants p
+        LEFT JOIN
+            performance_score ps ON p.id = ps.participant_id
+        WHERE
+            p.name IN
+        <foreach close=")" collection="names" item="nameItem" open="(" separator=",">
+            #{nameItem}
+        </foreach>
+    </select>
+</mapper>

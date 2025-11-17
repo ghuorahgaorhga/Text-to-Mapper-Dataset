@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.twitter1.mapper.UserProfilesMapper">
+    
+    
+    <select id="findUsersWithMoreThanOneFollower_0b8ba14d-f64c-4268-ad7b-bfbb9899bfd4" parameterType="java.util.Map" resultMap="findUsersWithMoreThanOneFollowerMap_dc402f10-dc73-460b-b4b9-00e361b2d7e0">
+        SELECT T1.name , T1.email
+        FROM user_profiles AS T1
+        JOIN follows AS T2 ON T1.uid = T2.f1
+        GROUP BY T2.f1
+        HAVING count(*) &gt; #{minimumFollowers}
+    </select>
+    
+
+    <resultMap id="findUsersWithMoreThanOneFollowerMap_dc402f10-dc73-460b-b4b9-00e361b2d7e0" type="com.twitter1.entity.UserProfilesEntity">
+        <result column="name" property="name"/>
+        <result column="email" property="email"/>
+    </resultMap>
+</mapper>

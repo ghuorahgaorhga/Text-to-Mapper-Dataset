@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credramaworkshopgroups.mapper.PerformersMapper">
+  <select id="getCustomerPhoneByName_d0c9cdc8-cdbc-47d9-a15b-d38c9d8b62f9" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT Customer_Phone FROM PERFORMERS WHERE Customer_Name = #{customerName}
+  </select>
+</mapper>

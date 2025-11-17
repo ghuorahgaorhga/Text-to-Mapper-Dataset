@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.headphonestore.mapper.HeadphoneMapper">
+    
+    
+    <select id="getCheapestHeadphone_9a507a61-0b6c-44a3-b4d9-4a8fd53400f4" resultMap="getCheapestHeadphoneMap_16c89fa8-f35f-4bd3-b84c-37a12022852e">
+        SELECT model, class, construction
+        FROM headphone
+        ORDER BY price
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="getCheapestHeadphoneMap_16c89fa8-f35f-4bd3-b84c-37a12022852e" type="com.headphonestore.entity.HeadphoneEntity">
+        <result column="model" property="model"/>
+        <result column="class" property="clazz"/>
+        <result column="construction" property="construction"/>
+    </resultMap>
+</mapper>

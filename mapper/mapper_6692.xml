@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.districtspokesman.mapper.DistrictMapper">
+    <resultMap id="DistrictWithAssignmentsResultMap_a2036c2f-e6b6-4438-8ee7-cf3e62ad3d07" type="com.districtspokesman.entity.DistrictEntity">
+        <id column="d_district_id" property="districtId"/>
+        <result column="d_name" property="name"/>
+        <result column="d_population" property="population"/>
+        <result column="d_government_website" property="governmentWebsite"/>
+        <collection ofType="com.districtspokesman.entity.SpokesmanDistrictEntity" property="spokesmanDistrictList">
+            <result column="sd_start_year" property="startYear"/>
+            <association javaType="com.districtspokesman.entity.SpokesmanEntity" property="spokesmanEntity">
+                <id column="s_spokesman_id" property="spokesmanId"/>
+                <result column="s_name" property="name"/>
+                <result column="s_speach_title" property="speachTitle"/>
+                <result column="s_age" property="age"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findDistrictWithAssignmentsById_25499854-8cdf-4a0a-bfda-3faed766127c" parameterType="java.lang.Integer" resultMap="DistrictWithAssignmentsResultMap_a2036c2f-e6b6-4438-8ee7-cf3e62ad3d07">
+        SELECT
+            d.District_ID as d_district_id,
+            d.Name as d_name,
+            d.Population as d_population,
+            d.Government_website as d_government_website,
+            sd.Start_year as sd_start_year,
+            s.Spokesman_ID as s_spokesman_id,
+            s.Name as s_name,
+            s.Speach_title as s_speach_title,
+            s.Age as s_age
+        FROM
+            district d
+        LEFT JOIN spokesman_district sd ON d.District_ID = sd.District_ID
+        LEFT JOIN spokesman s ON sd.Spokesman_ID = s.Spokesman_ID
+        WHERE
+            d.District_ID = #{districtId}
+    </select>
+</mapper>

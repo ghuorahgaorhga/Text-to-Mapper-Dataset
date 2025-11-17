@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.conference.mapper.InstitutionMapper">
+    
+    
+    <select id="getMostRecentlyFoundedInstitution_8ee4723f-5af5-402f-a111-09d3151a7311" resultMap="getMostRecentlyFoundedInstitutionMap_f98eacab-87e3-48f0-8614-868575fd7f2d">
+        SELECT institution_name, LOCATION 
+        FROM institution 
+        ORDER BY founded DESC 
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="getMostRecentlyFoundedInstitutionMap_f98eacab-87e3-48f0-8614-868575fd7f2d" type="com.conference.entity.InstitutionEntity">
+        <result column="institution_name" property="institutionName"/>
+        <result column="LOCATION" property="location"/>
+    </resultMap>
+</mapper>

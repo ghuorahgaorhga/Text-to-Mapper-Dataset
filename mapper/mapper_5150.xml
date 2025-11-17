@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.art1.mapper.PaintingsMapper">
+    
+    
+    <select id="selectAllPaintings_1089484e-bb7d-4cd8-8135-5e548c2a2457" resultMap="selectAllPaintingsMap_a0eb7a1c-3ab9-4cfe-92df-2dcaf9b296a6">
+        SELECT title, location FROM paintings
+    </select>
+    
+
+    <resultMap id="selectAllPaintingsMap_a0eb7a1c-3ab9-4cfe-92df-2dcaf9b296a6" type="com.art1.entity.PaintingsEntity">
+        <result column="title" property="title"/>
+        <result column="location" property="location"/>
+    </resultMap>
+</mapper>

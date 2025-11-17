@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.perpetrator.mapper.PerpetratorMapper">
+
+    <select id="getAverageInjured_0cbfa98a-21d0-4ac2-88e7-fea18d001925" resultType="java.lang.Double">
+        SELECT avg(Injured) FROM perpetrator
+    </select>
+
+</mapper>

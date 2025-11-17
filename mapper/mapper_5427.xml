@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.warehouse1.mapper.WarehouseMapper">
+    <select id="findTotalCapacity_c51f3d48-c7fe-47f5-9755-1e6814a2231a" resultType="java.lang.Integer">
+        SELECT sum(capacity) FROM warehouses
+    </select>
+</mapper>

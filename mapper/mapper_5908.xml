@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.election.mapper.CountyEntityMapper">
+    <resultMap id="CountyWithElectionsResultMap_107d426b-4d46-45e6-a5ea-9e0687e4f7e8" type="com.election.entity.CountyEntity">
+        <id column="c_county_id" property="countyId"/>
+        <result column="c_county_name" property="countyName"/>
+        <result column="c_population" property="population"/>
+        <result column="c_zip_code" property="zipCode"/>
+        <collection ofType="com.election.entity.ElectionEntity" property="electionList">
+            <id column="e_election_id" property="electionId"/>
+            <result column="e_counties_represented" property="countiesRepresented"/>
+            <result column="e_district" property="district"/>
+            <result column="e_delegate" property="delegate"/>
+            <result column="e_first_elected" property="firstElected"/>
+            <result column="e_committee" property="committee"/>
+        </collection>
+    </resultMap>
+
+    <select id="findCountyAndElectionsByZipCodes_8acfb39f-bb37-435e-8c69-f3ca78d2620d" parameterType="java.util.List" resultMap="CountyWithElectionsResultMap_107d426b-4d46-45e6-a5ea-9e0687e4f7e8">
+        SELECT
+            c.County_Id as c_county_id,
+            c.County_name as c_county_name,
+            c.Population as c_population,
+            c.Zip_code as c_zip_code,
+            e.Election_ID as e_election_id,
+            e.Counties_Represented as e_counties_represented,
+            e.District as e_district,
+            e.Delegate as e_delegate,
+            e.First_Elected as e_first_elected,
+            e.Committee as e_committee
+        FROM
+            county c
+        LEFT JOIN
+            election e ON c.County_Id = e.District
+        WHERE
+            c.Zip_code IN
+            <foreach close=")" collection="list" item="zipCode" open="(" separator=",">
+                #{zipCode}
+            </foreach>
+        ORDER BY c.County_name, e.First_Elected DESC
+    </select>
+</mapper>

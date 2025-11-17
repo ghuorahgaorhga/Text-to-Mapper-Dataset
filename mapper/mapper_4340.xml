@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.world1.mapper.CityMapper">
+    <select id="getUniqueCitiesInAsiaWithChineseLanguage_cd797828-ea04-4e9e-bd75-978cd43b2d48" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT DISTINCT t3.name
+        FROM country AS t1
+        JOIN countrylanguage AS t2 ON t1.code = t2.countrycode
+        JOIN city AS t3 ON t1.code = t3.countrycode
+        WHERE t2.isofficial = #{isOfficial}
+          AND t2.language = #{language}
+          AND t1.continent = #{continent}
+    </select>
+</mapper>

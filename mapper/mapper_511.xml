@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.medicineenzymeinteraction.mapper.EnzymeMapper">
+    <select id="countAll_1e16efd6-2907-4044-b82b-6b4d1a272d50" resultType="java.lang.Integer">
+        SELECT count(*) FROM enzyme
+    </select>
+</mapper>

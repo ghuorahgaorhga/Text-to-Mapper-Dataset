@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.universityrank.mapper.UniversityMapper">
+    <select id="getStateWithMostUniversities_cf8e498f-acdc-4471-a2b6-4e21e35f9ff3" resultType="java.lang.String">
+        SELECT state FROM University 
+        GROUP BY state 
+        ORDER BY count(*) DESC 
+        LIMIT 1
+    </select>
+</mapper>

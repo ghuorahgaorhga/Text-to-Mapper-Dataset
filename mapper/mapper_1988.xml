@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.manufacturer.mapper.FurnitureMapper">
+
+    <select id="getTotalNumberOfComponents_aa4f5906-cf97-4030-af8a-59a20db86b2b" resultType="java.lang.Integer">
+        SELECT sum(num_of_component) FROM furniture
+    </select>
+
+</mapper>

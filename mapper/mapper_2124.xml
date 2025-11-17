@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.baseball1.mapper.PlayerMapper">
+    
+
+  
+    <select id="findPlayersWithEmptyDeathRecord_f951f521-59e2-4eef-b252-f656277a8446" resultMap="findPlayersWithEmptyDeathRecordMap_59154f45-515e-4daf-9eee-e3673b5ee9c0">
+    SELECT name_first, name_last
+    FROM player
+    WHERE death_year = ''
+  </select>
+    
+
+
+    <resultMap id="findPlayersWithEmptyDeathRecordMap_59154f45-515e-4daf-9eee-e3673b5ee9c0" type="com.baseball1.entity.PlayerEntity">
+        <result column="name_first" property="nameFirst"/>
+        <result column="name_last" property="nameLast"/>
+    </resultMap>
+</mapper>

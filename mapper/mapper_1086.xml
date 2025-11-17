@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.schoolfinance.mapper.SchoolMapper">
+  <select id="countSchools_2877abe7-ac66-4f1a-99be-43d0c9cd8628" resultType="java.lang.Integer">
+    SELECT count(*) FROM school
+  </select>
+</mapper>

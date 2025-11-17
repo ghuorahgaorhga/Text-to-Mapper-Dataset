@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.address1.mapper.StudentMapper">
+    <resultMap id="StudentWithCityResultMap_935e4238-ed25-4b24-bb48-a8c9e8c32a0c" type="com.address1.entity.StudentEntity">
+        <id column="s_stu_id" property="stuID"/>
+        <result column="s_lname" property="lname"/>
+        <result column="s_fname" property="fname"/>
+        <result column="s_age" property="age"/>
+        <result column="s_sex" property="sex"/>
+        <result column="s_major" property="major"/>
+        <result column="s_advisor" property="advisor"/>
+        <result column="s_city_code" property="cityCode"/>
+        <association javaType="com.address1.entity.CityEntity" property="cityEntity">
+            <id column="c_city_code" property="cityCode"/>
+            <result column="c_city_name" property="cityName"/>
+            <result column="c_state" property="state"/>
+            <result column="c_country" property="country"/>
+        </association>
+    </resultMap>
+
+    <select id="findStudentWithCityById_a7f99747-087c-451c-bdd0-655abdf51bd4" parameterType="int" resultMap="StudentWithCityResultMap_935e4238-ed25-4b24-bb48-a8c9e8c32a0c">
+        SELECT 
+            s.StuID as s_stu_id,
+            s.LName as s_lname,
+            s.Fname as s_fname,
+            s.Age as s_age,
+            s.Sex as s_sex,
+            s.Major as s_major,
+            s.Advisor as s_advisor,
+            s.city_code as s_city_code,
+            c.city_code as c_city_code,
+            c.city_name as c_city_name,
+            c.state as c_state,
+            c.country as c_country
+        FROM Student s
+        JOIN City c ON s.city_code = c.city_code
+        WHERE s.StuID = #{stuID}
+    </select>
+</mapper>

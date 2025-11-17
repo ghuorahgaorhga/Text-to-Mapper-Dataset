@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shipmission.mapper.MissionMapper">
+    <resultMap id="MissionWithShipResultMap_61de2050-0b15-4d6e-8204-1bc0f7050682" type="com.shipmission.entity.MissionEntity">
+        <id column="Mission_ID" property="missionId"/>
+        <result column="Ship_ID" property="shipId"/>
+        <result column="Code" property="code"/>
+        <result column="Launched_Year" property="launchedYear"/>
+        <result column="Location" property="location"/>
+        <result column="Speed_knots" property="speedKnots"/>
+        <result column="Fate" property="fate"/>
+        <association javaType="com.shipmission.entity.ShipEntity" property="shipEntity">
+            <id column="ship_Ship_ID" property="shipId"/>
+            <result column="ship_Name" property="name"/>
+            <result column="ship_Type" property="type"/>
+            <result column="ship_Nationality" property="nationality"/>
+            <result column="ship_Tonnage" property="tonnage"/>
+        </association>
+    </resultMap>
+
+    <select id="findMissionsByCriteria_8ac815aa-60d6-4249-b16b-2876d5f37892" parameterType="map" resultMap="MissionWithShipResultMap_61de2050-0b15-4d6e-8204-1bc0f7050682">
+        SELECT
+            m.Mission_ID, m.Ship_ID, m.Code, m.Launched_Year, m.Location, m.Speed_knots, m.Fate,
+            s.Ship_ID as ship_Ship_ID, s.Name as ship_Name, s.Type as ship_Type, s.Nationality as ship_Nationality, s.Tonnage as ship_Tonnage
+        FROM
+            mission m
+        JOIN
+            ship s ON m.Ship_ID = s.Ship_ID
+        <where>
+            <if test="location != null and location != ''">
+                m.Location = #{location}
+            </if>
+            <if test="minSpeedKnots != null">
+                AND m.Speed_knots &gt; #{minSpeedKnots}
+            </if>
+        </where>
+    </select>
+</mapper>

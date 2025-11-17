@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.world1.mapper.CountrylanguageMapper">
+	
+    
+	<select id="selectSpanishSpeakingCountries_e8ecf999-72ec-41a7-95ff-49457586d5a2" parameterType="java.lang.String" resultMap="selectSpanishSpeakingCountriesMap_52caa020-bff1-4524-b25f-25d9d577b77c">
+        SELECT count(*), max(Percentage) 
+        FROM countrylanguage 
+        WHERE LANGUAGE = #{language} 
+        GROUP BY CountryCode
+    </select>
+	
+
+	<resultMap id="selectSpanishSpeakingCountriesMap_52caa020-bff1-4524-b25f-25d9d577b77c" type="java.util.Map">
+		<result column="count(*)" property="totalCountries"/>
+		<result column="max(Percentage)" property="maxPercentage"/>
+	</resultMap>
+</mapper>

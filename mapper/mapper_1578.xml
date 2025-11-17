@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.stormrecord.mapper.RegionMapper">
+    <select id="listAllRegionNames_e1f23180-6f43-4d96-a490-af9f902c5d15" resultType="java.lang.String">
+        SELECT region_name FROM region
+        ORDER BY region_name
+    </select>
+</mapper>

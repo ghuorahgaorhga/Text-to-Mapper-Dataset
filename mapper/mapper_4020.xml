@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight2.mapper.FlightsMapper">
+    <select id="countFlightsByDestination_9a724088-5fde-4462-a6c1-51002e495f36" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT count(*) FROM FLIGHTS WHERE DestAirport = #{destination}
+    </select>
+</mapper>

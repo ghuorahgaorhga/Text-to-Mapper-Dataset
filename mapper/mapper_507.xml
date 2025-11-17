@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.insurancefnol.mapper.CustomersMapper">
+
+  <select id="findCustomerIdsByName_a8c00b87-b886-4773-b7b7-f0bb00b2a2a5" parameterType="java.lang.String" resultType="java.lang.Integer">
+    SELECT customer_id
+    FROM customers
+    WHERE customer_name LIKE '%' || #{customerName}|| '%'
+  </select>
+
+</mapper>

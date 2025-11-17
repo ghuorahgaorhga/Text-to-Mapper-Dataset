@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cityrecord.mapper.MatchMapper">
+    <select id="findMatchIdsByCompetition_3bed2b56-8efe-42f5-9acd-59a8cbbadc4c" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT match_id FROM MATCH WHERE competition = #{competition}
+    </select>
+</mapper>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackinggrantsforresearch.mapper.ProjectStaffMapper">
+    
+    
+    <select id="getLastDateOfStaffLeaving_877a0601-6fac-46cd-8585-37b5cb745bad" resultType="java.lang.String">
+        SELECT date_to 
+        FROM Project_Staff 
+        ORDER BY date_to DESC 
+        LIMIT 1
+    </select>
+</mapper>

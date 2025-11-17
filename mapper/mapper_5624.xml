@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.advertisingagencies.mapper.InvoicesMapper">
+    
+    
+    <select id="selectAllInvoices_67641056-6172-45bf-8f12-b3e41440a818" resultMap="selectAllInvoicesMap_d675f66c-59ff-4ba0-8882-6395d8351d19">
+        SELECT invoice_id,
+               invoice_status,
+               invoice_details
+        FROM Invoices
+    </select>
+    
+
+    <resultMap id="selectAllInvoicesMap_d675f66c-59ff-4ba0-8882-6395d8351d19" type="com.advertisingagencies.entity.InvoicesEntity">
+        <result column="invoice_id" property="invoiceId"/>
+        <result column="invoice_status" property="invoiceStatus"/>
+        <result column="invoice_details" property="invoiceDetails"/>
+    </resultMap>
+</mapper>

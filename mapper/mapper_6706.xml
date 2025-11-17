@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.governmentshift.mapper.CustomerInteractionsMapper">
+    <resultMap id="InteractionWithPlatformMap_32a7ebab-bf26-4ea6-9fda-044073ad0614" type="com.governmentshift.entity.CustomerInteractionsEntity">
+        <id column="ci_id" property="customerInteractionId"/>
+        <result column="ci_status" property="statusCode"/>
+        <association javaType="com.governmentshift.entity.CustomersEntity" property="customersEntity">
+            <id column="customer_id" property="customerId"/>
+            <result column="customer_details" property="customerDetails"/>
+        </association>
+        <collection ofType="com.governmentshift.entity.IntegrationPlatformEntity" property="integrationPlatformList">
+            <id column="ip_id" property="integrationPlatformId"/>
+            <result column="ip_details" property="integrationPlatformDetails"/>
+        </collection>
+    </resultMap>
+
+    <select id="findInteractionsWithConditionalJoins_4c7ef554-274e-4f3f-b6c7-697d00cfd0b5" parameterType="map" resultMap="InteractionWithPlatformMap_32a7ebab-bf26-4ea6-9fda-044073ad0614">
+        SELECT
+            ci.Customer_Interaction_ID as ci_id,
+            ci.Status_Code as ci_status,
+            c.Customer_ID as customer_id,
+            c.Customer_Details as customer_details,
+            ip.Integration_Platform_ID as ip_id,
+            ip.Integration_Platform_Details as ip_details
+        FROM
+            Customer_Interactions ci
+        JOIN
+            Customers c ON ci.Customer_ID = c.Customer_ID
+        <choose>
+            <when test="includeFailedIntegrations == true">
+                JOIN Integration_Platform ip ON ci.Customer_Interaction_ID = ip.Customer_Interaction_ID AND ip.Integration_Platform_Details = 'Fail'
+            </when>
+            <otherwise>
+                LEFT JOIN Integration_Platform ip ON ci.Customer_Interaction_ID = ip.Customer_Interaction_ID
+            </otherwise>
+        </choose>
+        WHERE ci.Customer_ID = #{customerId}
+    </select>
+</mapper>

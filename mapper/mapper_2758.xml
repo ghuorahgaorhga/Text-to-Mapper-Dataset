@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.localgovtandlot.mapper.TimedStatusOfThingsMapper">
+    
+    
+    <select id="selectDistinctThingIdAndType_70ca80c1-de81-43e7-a9ab-e8c47f33dc3f" parameterType="com.localgovtandlot.entity.TimedStatusOfThingsEntity" resultMap="selectDistinctThingIdAndTypeMap_690dec69-cfc1-4ff8-acd5-bd7de3b0c99c">
+        SELECT DISTINCT T2.thing_id, T2.Type_of_Thing_Code 
+        FROM Timed_Status_of_Things AS T1 
+        JOIN Things AS T2 ON T1.thing_id = T2.thing_id
+        WHERE T1.Status_of_Thing_Code = #{statusOfThingCode} 
+        OR T1.Date_and_Date &lt; #{dateAndDate}
+    </select>
+    
+
+    <resultMap id="selectDistinctThingIdAndTypeMap_690dec69-cfc1-4ff8-acd5-bd7de3b0c99c" type="com.localgovtandlot.entity.ThingsEntity">
+        <result column="thing_id" property="thingId"/>
+        <result column="type_of_thing_code" property="typeOfThingCode"/>
+    </resultMap>
+</mapper>

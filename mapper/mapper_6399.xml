@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wta1.mapper.MatchesEntityMapper">
+    <resultMap id="MatchesBaseResultMap_b4b07a31-d91d-4c87-b38a-925068b15734" type="com.wta1.entity.MatchesEntity">
+        <id column="tourney_id" property="tourneyId"/>
+        <id column="match_num" property="matchNum"/>
+        <result column="tourney_name" property="tourneyName"/>
+        <result column="surface" property="surface"/>
+        <result column="score" property="score"/>
+        <result column="winner_name" property="winnerName"/>
+        <result column="loser_name" property="loserName"/>
+        <result column="minutes" property="minutes"/>
+    </resultMap>
+    <select id="findMatchesByHandAndRank_5532825e-3ac4-4bcf-b7e4-c2f38d7b19f2" parameterType="map" resultMap="MatchesBaseResultMap_b4b07a31-d91d-4c87-b38a-925068b15734">
+        SELECT
+            tourney_id, match_num, tourney_name, surface, score, winner_name, loser_name, minutes
+        FROM
+            matches
+        <where>
+            <choose>
+                <when test="winnerHand == &quot;L&quot;">
+                    winner_hand = 'L' AND winner_rank &lt;= 10
+                </when>
+                <when test="winnerHand == &quot;R&quot;">
+                    winner_hand = 'R' AND winner_rank &lt;= 5
+                </when>
+                <otherwise>
+                    minutes &gt; 150
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

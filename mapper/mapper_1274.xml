@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoccontrolsystems.mapper.EmployeesMapper">
+
+  <select id="getInactiveEmployees_e4711769-042c-4eff-9406-006049afd177" parameterType="com.credoccontrolsystems.entity.EmployeesEntity" resultType="java.lang.String">
+    SELECT employee_name 
+    FROM Employees 
+    EXCEPT 
+    SELECT Employees.employee_name 
+    FROM Employees 
+    JOIN Circulation_History ON Circulation_History.employee_id = Employees.employee_id
+  </select>
+
+</mapper>

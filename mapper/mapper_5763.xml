@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.productsgencharacteristics.mapper.ProductsEntityMapper">
+    <resultMap id="ProductWithDetailsResultMap_45f569a3-11d4-42ad-abde-4912a46bbdaf" type="com.productsgencharacteristics.entity.ProductsEntity">
+        <id column="p_product_id" property="productId"/>
+        <result column="p_product_name" property="productName"/>
+        <result column="p_product_category_code" property="productCategoryCode"/>
+        <result column="p_color_code" property="colorCode"/>
+        <association javaType="com.productsgencharacteristics.entity.RefProductCategoriesEntity" property="refProductCategoriesEntity">
+            <id column="rpc_product_category_code" property="productCategoryCode"/>
+            <result column="rpc_product_category_description" property="productCategoryDescription"/>
+            <result column="rpc_unit_of_measure" property="unitOfMeasure"/>
+        </association>
+        <collection ofType="com.productsgencharacteristics.entity.ProductCharacteristicsEntity" property="productCharacteristicsList">
+            <result column="pc_product_characteristic_value" property="productCharacteristicValue"/>
+            <association javaType="com.productsgencharacteristics.entity.CharacteristicsEntity" property="characteristicsEntity">
+                <id column="c_characteristic_id" property="characteristicId"/>
+                <result column="c_characteristic_name" property="characteristicName"/>
+                <result column="c_characteristic_data_type" property="characteristicDataType"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findProductsByCriteria_a97fcb13-82cb-48c4-a8e3-55ec050c2857" parameterType="map" resultMap="ProductWithDetailsResultMap_45f569a3-11d4-42ad-abde-4912a46bbdaf">
+        SELECT
+            p.product_id as p_product_id,
+            p.product_name as p_product_name,
+            p.product_category_code as p_product_category_code,
+            p.color_code as p_color_code,
+            rpc.product_category_code as rpc_product_category_code,
+            rpc.product_category_description as rpc_product_category_description,
+            rpc.unit_of_measure as rpc_unit_of_measure,
+            pc.product_characteristic_value as pc_product_characteristic_value,
+            c.characteristic_id as c_characteristic_id,
+            c.characteristic_name as c_characteristic_name,
+            c.characteristic_data_type as c_characteristic_data_type
+        FROM
+            Products p
+        LEFT JOIN Ref_Product_Categories rpc ON p.product_category_code = rpc.product_category_code
+        LEFT JOIN Product_Characteristics pc ON p.product_id = pc.product_id
+        LEFT JOIN Characteristics c ON pc.characteristic_id = c.characteristic_id
+        <where>
+            <if test="categoryCode != null and categoryCode != ''">
+                p.product_category_code = #{categoryCode}
+            </if>
+            <if test="colorCode != null and colorCode != ''">
+                AND p.color_code = #{colorCode}
+            </if>
+        </where>
+        ORDER BY p.product_name
+    </select>
+</mapper>

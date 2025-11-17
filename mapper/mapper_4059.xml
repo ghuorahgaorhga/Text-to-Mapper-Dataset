@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.employeehireevaluation.mapper.HiringMapper">
+    <select id="getShopWithMostHirings_233b3699-9662-4297-995a-36026583e372" resultType="java.lang.String">
+        SELECT t2.name 
+        FROM hiring AS t1 
+        JOIN shop AS t2 ON t1.shop_id = t2.shop_id 
+        GROUP BY t1.shop_id 
+        ORDER BY count(*) DESC 
+        LIMIT 1
+    </select>
+</mapper>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.realestateproperties.mapper.PropertiesMapper">
+    <select id="getPropertyNames_e78f7621-2f6f-4ebd-91db-dc240ddff220" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT property_name
+        FROM Properties
+        WHERE property_type_code = #{propertyTypeCode1}
+        UNION
+        SELECT property_name
+        FROM Properties
+        WHERE property_type_code = #{propertyTypeCode2}
+        AND room_count &gt; #{roomCount}
+    </select>
+</mapper>

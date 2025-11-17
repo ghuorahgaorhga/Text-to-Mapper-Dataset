@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.carracing.mapper.DriverMapper">
+    <select id="selectAverageLapsByAge_a726562e-66fc-4e21-9166-8b37e55dca4f" parameterType="java.lang.Integer" resultType="java.lang.Double">
+        SELECT avg(Laps) FROM driver WHERE age &lt; #{age}
+    </select>
+</mapper>

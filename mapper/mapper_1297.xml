@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.localgovtinalabama.mapper.EventsMapper">
+  <select id="countEventsWithoutParticipants_bfe06f32-1740-42c1-b015-e222d8a0d136" resultType="java.lang.Integer">
+    SELECT count(*)
+    FROM EVENTS
+    WHERE event_id NOT IN (
+      SELECT event_id
+      FROM Participants_in_Events
+    )
+  </select>
+</mapper>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.csu1.mapper.CampusesMapper">
+    
+
+    
+    <select id="selectCampusesByYear_5da92d9a-e006-420f-bce2-91853690695b" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT campus FROM campuses WHERE YEAR = #{year}
+    </select>
+
+</mapper>

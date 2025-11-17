@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wedding.mapper.ChurchMapper">
+    <resultMap id="ChurchResultMap_128f2b17-e89b-4d98-a17e-a894f3b9c2b0" type="com.wedding.entity.ChurchEntity">
+        <id column="Church_ID" property="churchId"/>
+        <result column="Name" property="name"/>
+        <result column="Organized_by" property="organizedBy"/>
+        <result column="Open_Date" property="openDate"/>
+        <result column="Continuation_of" property="continuationOf"/>
+    </resultMap>
+
+    <select id="findChurchesDynamically_047292ea-06a8-440d-9cfa-52d34aaeab82" parameterType="map" resultMap="ChurchResultMap_128f2b17-e89b-4d98-a17e-a894f3b9c2b0">
+        SELECT * FROM church
+        <where>
+            <choose>
+                <when test="name != null and name != ''">
+                    Name LIKE #{name}
+                </when>
+                <when test="organizedBy != null and organizedBy != ''">
+                    Organized_by = #{organizedBy}
+                </when>
+                <when test="minOpenDate != null">
+                    AND Open_Date &gt;= #{minOpenDate}
+                </when>
+                <otherwise>
+                    AND Continuation_of IS NOT NULL
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tvshow.mapper.TvSeriesMapper">
+    <resultMap id="SeriesWithChannelResultMap_13889b71-68ba-4e57-a6a1-378bdad01578" type="com.tvshow.entity.TvSeriesEntity">
+        <id column="series_id" property="id"/>
+        <result column="series_episode" property="episode"/>
+        <result column="series_air_date" property="airDate"/>
+        <result column="series_weekly_rank" property="weeklyRank"/>
+        <association javaType="com.tvshow.entity.TvChannelEntity" property="tvChannelEntity">
+            <id column="channel_id" property="id"/>
+            <result column="channel_series_name" property="seriesName"/>
+            <result column="channel_country" property="country"/>
+        </association>
+    </resultMap>
+
+    <select id="findSeriesByCriteria_70fc3000-2800-4c3f-80fd-edf016d31dbb" parameterType="map" resultMap="SeriesWithChannelResultMap_13889b71-68ba-4e57-a6a1-378bdad01578">
+        SELECT
+            s.id as series_id,
+            s.Episode as series_episode,
+            s.Air_Date as series_air_date,
+            s.Weekly_Rank as series_weekly_rank,
+            c.id as channel_id,
+            c.series_name as channel_series_name,
+            c.Country as channel_country
+        FROM
+            TV_series s
+        JOIN
+            TV_Channel c ON s.Channel = c.id
+        <where>
+            <if test="airDate != null and airDate != ''">
+                s.Air_Date = #{airDate}
+            </if>
+            <if test="maxRank != null">
+                AND s.Weekly_Rank &lt;= #{maxRank}
+            </if>
+        </where>
+    </select>
+</mapper>

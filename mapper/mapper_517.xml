@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.medicineenzymeinteraction.mapper.MedicineMapper">
+    
+
+  
+    <select id="selectApprovedMedicines_31db550d-7856-488a-b96e-4baa712d5422" parameterType="java.lang.String" resultMap="selectApprovedMedicinesMap_9f7c9984-bac6-4582-846b-e2acac30ba1f">
+    SELECT name, trade_name
+    FROM medicine
+    WHERE FDA_approved = #{fdaApprovedStatus}
+  </select>
+    
+
+
+    <resultMap id="selectApprovedMedicinesMap_9f7c9984-bac6-4582-846b-e2acac30ba1f" type="com.medicineenzymeinteraction.entity.MedicineEntity">
+        <result column="name" property="name"/>
+        <result column="trade_name" property="tradeName"/>
+    </resultMap>
+</mapper>

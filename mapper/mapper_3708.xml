@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trainstation.mapper.StationMapper">
+    
+    
+    <select id="selectAllStationsNameAndLocation_ea506785-1cf6-430d-9f6c-afb69b855719" resultMap="selectAllStationsNameAndLocationMap_af712be5-e10f-44c1-a905-fbe494226a34">
+        SELECT name, LOCATION 
+        FROM station 
+        ORDER BY Annual_entry_exit, Annual_interchanges
+    </select>
+    
+
+    <resultMap id="selectAllStationsNameAndLocationMap_af712be5-e10f-44c1-a905-fbe494226a34" type="com.trainstation.entity.StationEntity">
+        <result column="name" property="name"/>
+        <result column="LOCATION" property="location"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.car1.mapper.CarsDataMapper">
+	
+    
+	<select id="getMaxAccelerateByCylinders_52ccec20-63c9-4eb3-a83d-b1e7e8320f7b" resultMap="getMaxAccelerateByCylindersMap_e74f6890-3716-42a9-871a-6024deb090c0">
+        SELECT max(Accelerate), Cylinders
+        FROM CARS_DATA
+        GROUP BY Cylinders
+    </select>
+	
+
+	<resultMap id="getMaxAccelerateByCylindersMap_e74f6890-3716-42a9-871a-6024deb090c0" type="java.util.Map">
+		<result column="max(Accelerate)" property="maxAccelerate"/>
+		<result column="Cylinders" property="cylinders"/>
+	</resultMap>
+</mapper>

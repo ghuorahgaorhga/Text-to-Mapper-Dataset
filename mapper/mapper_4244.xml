@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tvshow.mapper.TvSeriesMapper">
+    
+    
+    <select id="selectTop3HighestRatedTVSeries_251487d1-8c52-4eb3-a494-377617ddb80c" resultMap="selectTop3HighestRatedTVSeriesMap_5997df5b-4f64-4eba-bb35-8d72388f214f">
+        SELECT Episode, Rating FROM TV_series 
+        ORDER BY Rating DESC 
+        LIMIT 3
+    </select>
+    
+
+    <resultMap id="selectTop3HighestRatedTVSeriesMap_5997df5b-4f64-4eba-bb35-8d72388f214f" type="com.tvshow.entity.TvSeriesEntity">
+        <result column="Episode" property="episode"/>
+        <result column="Rating" property="rating"/>
+    </resultMap>
+</mapper>

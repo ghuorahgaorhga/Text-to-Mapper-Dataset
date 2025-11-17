@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music4.mapper.ArtistMapper">
+    <resultMap id="ArtistWithFilteredVolumesResultMap_b49c632b-fb84-4b08-ad94-057290c78e36" type="com.music4.entity.ArtistEntity">
+        <id column="artist_id" property="artistId"/>
+        <result column="artist_name" property="artist"/>
+        <result column="artist_age" property="age"/>
+        <collection ofType="com.music4.entity.VolumeEntity" property="volumeList">
+            <id column="volume_id" property="volumeId"/>
+            <result column="volume_issue" property="volumeIssue"/>
+            <result column="song_title" property="song"/>
+        </collection>
+    </resultMap>
+
+    <select id="findArtistsWithNominatedVolumes_2e9ec061-6899-4929-bbb0-4ccc3c31891d" parameterType="map" resultMap="ArtistWithFilteredVolumesResultMap_b49c632b-fb84-4b08-ad94-057290c78e36">
+        SELECT DISTINCT
+            a.Artist_ID as artist_id,
+            a.Artist as artist_name,
+            a.Age as artist_age,
+            v.Volume_ID as volume_id,
+            v.Volume_Issue as volume_issue,
+            v.Song as song_title
+        FROM
+            artist AS a
+        JOIN
+            volume AS v ON a.Artist_ID = v.Artist_ID
+        JOIN
+            music_festival AS mf ON v.Volume_ID = mf.Volume
+        <where>
+            <if test="minAge != null">
+                a.Age &gt;= #{minAge}
+            </if>
+            <if test="festivalName != null and festivalName != ''">
+                AND mf.Music_Festival = #{festivalName}
+            </if>
+            <if test="result != null and result != ''">
+                AND mf.Result = #{result}
+            </if>
+        </where>
+    </select>
+</mapper>

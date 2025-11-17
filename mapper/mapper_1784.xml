@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.loan1.mapper.CustomerMapper">
+	
+    
+	<select id="getTotalAccountBalanceByState_22eb24ea-8c4a-419a-8dd6-97c151f68cbf" parameterType="java.lang.Integer" resultMap="getTotalAccountBalanceByStateMap_fe598eae-8781-48d7-97c5-ba10b791dc25">
+        SELECT sum(acc_bal), state
+        FROM customer
+        WHERE credit_score &gt; #{creditScore}
+        GROUP BY state
+    </select>
+	
+
+	<resultMap id="getTotalAccountBalanceByStateMap_fe598eae-8781-48d7-97c5-ba10b791dc25" type="java.util.Map">
+		<result column="sum(acc_bal)" property="totalAccountBalance"/>
+		<result column="state" property="state"/>
+	</resultMap>
+</mapper>

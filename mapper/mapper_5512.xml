@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.planet1.mapper.ShipmentMapper">
+    <select id="findPlanetWithMostShipments_25e39cd6-d362-4c12-a347-476305bf0c07" resultType="java.lang.String">
+        SELECT T2.Name 
+        FROM Shipment AS T1 
+        JOIN Planet AS T2 ON T1.Planet = T2.PlanetID 
+        GROUP BY T1.Planet 
+        ORDER BY count(*) DESC 
+        LIMIT 1
+    </select>
+</mapper>

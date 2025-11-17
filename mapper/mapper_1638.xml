@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.newsreport.mapper.JournalistMapper">
+    <select id="getMostCommonNationality_76b6c93e-9fb9-4b0c-8ef4-5dd0df77ce06" resultType="java.lang.String">
+        SELECT Nationality FROM journalist 
+        GROUP BY Nationality 
+        ORDER BY COUNT(*) DESC 
+        LIMIT 1
+    </select>
+</mapper>

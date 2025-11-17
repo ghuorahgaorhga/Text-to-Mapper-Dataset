@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.world1.mapper.CountryLanguageMapper">
+    <select id="selectCountryCodes_f71a2888-d91b-4a3a-bdaa-42ba2d51cd7a" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT DISTINCT CountryCode FROM countrylanguage WHERE LANGUAGE != #{language}
+    </select>
+</mapper>

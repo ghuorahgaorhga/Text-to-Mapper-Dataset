@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.book2.mapper.BookMapper">
+  <resultMap id="getBookTitlesAndPublicationDatesMap_db686e56-158b-478d-9ecc-55c157d49750" type="com.book2.entity.BookEntity">
+    <result column="Title" property="title"/>
+    <association javaType="com.book2.entity.PublicationEntity" property="publicationEntity">
+      <result column="Publication_Date" property="publicationDate"/>
+    </association>
+  </resultMap>
+
+  <select id="getBookTitlesAndPublicationDates_914f9f0b-9bdb-42a4-8851-717d67ac94df" resultMap="getBookTitlesAndPublicationDatesMap_db686e56-158b-478d-9ecc-55c157d49750">
+    SELECT T1.Title, T2.Publication_Date 
+    FROM book AS T1 
+    JOIN publication AS T2 ON T1.Book_ID = T2.Book_ID
+  </select>
+
+</mapper>

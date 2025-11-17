@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credramaworkshopgroups.mapper.ClientsEntityMapper">
+    <resultMap id="ClientWithBookingsResultMap_4bd4858b-6efd-47ff-ae84-919e501d4054" type="com.credramaworkshopgroups.entity.ClientsEntity">
+        <id column="client_id" property="clientId"/>
+        <result column="customer_name" property="customerName"/>
+        <result column="customer_email" property="customerEmailAddress"/>
+        <collection ofType="com.credramaworkshopgroups.entity.BookingsEntity" property="bookingsList">
+            <id column="booking_id" property="bookingId"/>
+            <result column="order_date" property="orderDate"/>
+            <result column="status_code" property="statusCode"/>
+        </collection>
+    </resultMap>
+
+    <select id="findClientsByEmailBatch_7362e9aa-836e-4ce5-847a-f57a0053f2fe" parameterType="java.util.List" resultMap="ClientWithBookingsResultMap_4bd4858b-6efd-47ff-ae84-919e501d4054">
+        SELECT
+            c.Client_ID as client_id,
+            c.Customer_Name as customer_name,
+            c.Customer_Email_Address as customer_email,
+            b.Booking_ID as booking_id,
+            b.Order_Date as order_date,
+            b.Status_Code as status_code
+        FROM
+            Clients c
+        LEFT JOIN
+            Bookings b ON c.Client_ID = b.Customer_ID
+        WHERE
+            c.Customer_Email_Address IN
+        <foreach close=")" collection="list" item="email" open="(" separator=",">
+            #{email}
+        </foreach>
+    </select>
+</mapper>

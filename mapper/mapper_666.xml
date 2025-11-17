@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.electionrepresentative.mapper.ElectionMapper">
+  <select id="selectPartyOfRepresentativeWithSmallestVotes_e849d114-0662-48d6-bbd3-0c0a6c506617" resultType="java.lang.String">
+    SELECT T2.Party 
+    FROM election AS T1 
+    JOIN representative AS T2 
+    ON T1.Representative_ID = T2.Representative_ID 
+    ORDER BY votes ASC 
+    LIMIT 1
+  </select>
+</mapper>

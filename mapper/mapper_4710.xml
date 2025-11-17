@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vehiclerent.mapper.VehiclesMapper">
+    
+    
+    <select id="selectVehicleWithMostRentingHistory_d120ee93-2738-4617-878e-8d4454707e28" resultMap="selectVehicleWithMostRentingHistoryMap_2bea9516-550a-45e6-b9f0-bc827cc70315">
+        SELECT T2.name, T2.model_year 
+        FROM renting_history AS T1 
+        JOIN vehicles AS T2 ON T1.vehicles_id = T2.id 
+        GROUP BY T2.id 
+        ORDER BY COUNT(*) DESC 
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="selectVehicleWithMostRentingHistoryMap_2bea9516-550a-45e6-b9f0-bc827cc70315" type="com.vehiclerent.entity.VehiclesEntity">
+        <result column="name" property="name"/>
+        <result column="model_year" property="modelYear"/>
+    </resultMap>
+</mapper>

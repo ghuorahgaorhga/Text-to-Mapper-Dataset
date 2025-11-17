@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pokerplayer.mapper.PeopleMapper">
+    <select id="getAverageEarningsByHeight_0170f799-9138-4563-a2c8-0942300c588a" parameterType="java.lang.Double" resultType="java.lang.Double">
+        SELECT avg(T2.Earnings)
+        FROM people AS T1
+        JOIN poker_player AS T2 ON T1.People_ID = T2.People_ID
+        WHERE T1.Height &gt; #{height}
+    </select>
+</mapper>

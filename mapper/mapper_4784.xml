@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.book1.mapper.BookMapper">
+    <select id="getSalePricesByAuthor_13186990-675e-4876-957c-337109561093" parameterType="java.lang.String" resultType="java.lang.Double">
+        SELECT T1.salePrice
+        FROM Book AS T1
+        JOIN Author_book AS T2
+        ON T1.isbn = T2.isbn
+        JOIN Author AS T3
+        ON T2.Author = T3.idAuthor
+        WHERE T3.name = #{authorName}
+    </select>
+</mapper>

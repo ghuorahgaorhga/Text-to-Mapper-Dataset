@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wta1.mapper.MatchesMapper">
+    
+    
+    <select id="findYoungestWinners_86222833-3ad1-4900-b468-467b4f1efeb8" resultMap="findYoungestWinnersMap_2b52c49c-091c-4b4f-a0b9-d38ede7a0c88">
+        SELECT DISTINCT winner_name, winner_rank 
+        FROM matches 
+        ORDER BY winner_age 
+        LIMIT 3
+    </select>
+    
+
+    <resultMap id="findYoungestWinnersMap_2b52c49c-091c-4b4f-a0b9-d38ede7a0c88" type="com.wta1.entity.MatchesEntity">
+        <result column="winner_name" property="winnerName"/>
+        <result column="winner_rank" property="winnerRank"/>
+    </resultMap>
+</mapper>

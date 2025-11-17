@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hr1.mapper.EmployeesMapper">
+    <resultMap id="EmployeeResultMap_ebc5548d-5393-4e66-b593-0c94a0f634e5" type="com.hr1.entity.EmployeesEntity">
+        <result column="first_name" property="firstName"/>
+        <result column="last_name" property="lastName"/>
+        <association javaType="com.hr1.entity.DepartmentsEntity" property="departmentsEntity">
+            <result column="department_name" property="departmentName"/>
+            <association javaType="com.hr1.entity.LocationsEntity" property="locationsEntity">
+                <result column="city" property="city"/>
+                <result column="state_province" property="stateProvince"/>
+            </association>
+        </association>
+    </resultMap>
+
+    <select id="getEmployeeDetails_b2d00739-d06a-41ad-8e98-050154a9aadc" parameterType="java.util.Map" resultMap="EmployeeResultMap_ebc5548d-5393-4e66-b593-0c94a0f634e5">
+        SELECT T1.first_name, T1.last_name, T2.department_name, T3.city, T3.state_province 
+        FROM employees AS T1 
+        JOIN departments AS T2 ON T1.department_id = T2.department_id 
+        JOIN locations AS T3 ON T2.location_id = T3.location_id
+    </select>
+</mapper>

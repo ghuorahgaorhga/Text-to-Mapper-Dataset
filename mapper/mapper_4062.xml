@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.employeehireevaluation.mapper.EvaluationMapper">
+    <select id="getTotalBonus_da0c16c5-7899-4d83-b964-58c83764dc09" resultType="java.lang.Double">
+        SELECT sum(bonus) FROM evaluation
+    </select>
+</mapper>

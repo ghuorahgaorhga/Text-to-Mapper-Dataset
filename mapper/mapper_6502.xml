@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.loan1.mapper.CustomerEntityMapper">
+    <resultMap id="CustomerResultMap_676746c2-b11f-473a-86a0-9ecb25db98a2" type="com.loan1.entity.CustomerEntity">
+        <id column="cust_ID" property="custId"/>
+        <result column="cust_name" property="custName"/>
+        <result column="acc_type" property="accType"/>
+        <result column="acc_bal" property="accBal"/>
+        <result column="credit_score" property="creditScore"/>
+        <result column="state" property="state"/>
+    </resultMap>
+
+    <select id="findCustomersByCriteria_31f3a320-8920-4f7f-861b-79e05e3a2e06" parameterType="map" resultMap="CustomerResultMap_676746c2-b11f-473a-86a0-9ecb25db98a2">
+        SELECT
+            cust_ID, cust_name, acc_type, acc_bal, credit_score, state
+        FROM
+            customer
+        <where>
+            <choose>
+                <when test="mode == 'byState'">
+                    state = #{stateValue}
+                </when>
+                <when test="mode == 'byScoreThreshold'">
+                    credit_score &gt; #{scoreValue}
+                </when>
+                <otherwise>
+                    acc_bal &gt; 0
+                </otherwise>
+            </choose>
+        </where>
+        ORDER BY cust_name
+    </select>
+</mapper>

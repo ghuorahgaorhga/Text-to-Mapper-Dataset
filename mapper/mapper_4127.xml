@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.museumvisit.mapper.MuseumMapper">
+    
+    
+    <select id="selectMuseumWithMostStaff_1b0619a4-a152-4b55-892c-67b7c4ea371a" resultMap="selectMuseumWithMostStaffMap_9e49a557-d89a-4a73-bd74-73af218e4713">
+        SELECT museum_id, name
+        FROM museum
+        ORDER BY num_of_staff DESC
+            LIMIT 1
+    </select>
+    
+
+    <resultMap id="selectMuseumWithMostStaffMap_9e49a557-d89a-4a73-bd74-73af218e4713" type="com.museumvisit.entity.MuseumEntity">
+        <result column="museum_id" property="museumId"/>
+        <result column="name" property="name"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.onlineexams.mapper.StudentAnswersMapper">
+    <select id="countDistinctComments_371662ab-582d-4d29-947f-997fd26b40b8" resultType="java.lang.Integer">
+        SELECT count(DISTINCT comments) FROM Student_Answers
+    </select>
+</mapper>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bookpress.mapper.AuthorEntityMapper">
+    <resultMap id="AuthorWithBooksResultMap_f33cf582-5522-4233-a4a0-e156c19cb345" type="com.bookpress.entity.AuthorEntity">
+        <id column="author_id" property="authorId"/>
+        <result column="author_name" property="name"/>
+        <result column="author_age" property="age"/>
+        <result column="author_gender" property="gender"/>
+        <collection ofType="com.bookpress.entity.BookEntity" property="bookList">
+            <id column="book_id" property="bookId"/>
+            <result column="book_title" property="title"/>
+            <result column="book_series" property="bookSeries"/>
+            <result column="sale_amount" property="saleAmount"/>
+            <result column="release_date" property="releaseDate"/>
+        </collection>
+    </resultMap>
+
+    <select id="findAuthorsWithBooksByGender_ace33a44-1773-4dc1-9d9d-4b51640f296c" parameterType="java.lang.String" resultMap="AuthorWithBooksResultMap_f33cf582-5522-4233-a4a0-e156c19cb345">
+        SELECT
+            a.Author_ID as author_id,
+            a.Name as author_name,
+            a.Age as author_age,
+            a.Gender as author_gender,
+            b.Book_ID as book_id,
+            b.Title as book_title,
+            b.Book_Series as book_series,
+            b.Sale_Amount as sale_amount,
+            b.Release_date as release_date
+        FROM
+            author a
+        LEFT JOIN
+            book b ON a.Author_ID = b.Author_ID
+        <where>
+            <if test="_parameter != null and _parameter != ''">
+                a.Gender = #{gender}
+            </if>
+        </where>
+        ORDER BY a.Name ASC, b.Release_date DESC
+    </select>
+</mapper>

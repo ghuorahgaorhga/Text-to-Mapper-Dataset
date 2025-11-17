@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.allergy1.mapper.StudentMapper">
+	
+    
+	<select id="selectAllAgesAndCount_76331758-07a4-496d-8b7b-3324e1a2d6d2" resultMap="selectAllAgesAndCountMap_57df8c5a-86cf-4bd4-9a2e-c5cd5696f779">
+        SELECT age, count(*)
+        FROM Student
+        GROUP BY age
+    </select>
+	
+
+	<resultMap id="selectAllAgesAndCountMap_57df8c5a-86cf-4bd4-9a2e-c5cd5696f779" type="java.util.Map">
+		<result column="age" property="age"/>
+		<result column="count(*)" property="studentCount"/>
+	</resultMap>
+</mapper>

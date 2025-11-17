@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.elearning.mapper.CourseAuthorsAndTutorsEntityMapper">
+
+    <resultMap id="getAllCourseAuthorsAndTutorsMap_3911ec68-6a5d-4e68-bde9-a5e766e9a7c1" type="com.elearning.entity.CourseAuthorsAndTutorsEntity">
+        <id column="author_id" property="authorId"/>
+        <result column="author_tutor_ATB" property="authorTutorAtb"/>
+        <result column="login_name" property="loginName"/>
+        <result column="password" property="password"/>
+        <result column="personal_name" property="personalName"/>
+        <result column="middle_name" property="middleName"/>
+        <result column="family_name" property="familyName"/>
+        <result column="gender_mf" property="genderMf"/>
+        <result column="address_line_1" property="addressLine1"/>
+    </resultMap>
+
+    
+    <select id="getAllCourseAuthorsAndTutors_c8ed4928-3a94-4720-9336-054d29ffbbd4" resultMap="getAllCourseAuthorsAndTutorsMap_3911ec68-6a5d-4e68-bde9-a5e766e9a7c1">
+        SELECT * FROM Course_Authors_and_Tutors ORDER BY personal_name
+    </select>
+    
+
+
+</mapper>

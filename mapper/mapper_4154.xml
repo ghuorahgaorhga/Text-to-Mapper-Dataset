@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wta1.mapper.PlayersMapper">
+    
+    
+    <select id="listAllPlayerNamesOrderedByBirthDate_bfdbabfc-0d08-4ec0-b52d-0b76fba5d15d" resultMap="listAllPlayerNamesOrderedByBirthDateMap_fc286477-dd72-443c-8632-e6e7f63f0435">
+        SELECT first_name, last_name FROM players ORDER BY birth_date
+    </select>
+    
+
+    <resultMap id="listAllPlayerNamesOrderedByBirthDateMap_fc286477-dd72-443c-8632-e6e7f63f0435" type="com.wta1.entity.PlayersEntity">
+        <result column="first_name" property="firstName"/>
+        <result column="last_name" property="lastName"/>
+    </resultMap>
+</mapper>

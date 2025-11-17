@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ridingclub.mapper.PlayerMapper">
+	
+    
+	<select id="getOccupationCounts_296732d8-d9bb-4960-ba54-e36ecd4224cf" resultMap="getOccupationCountsMap_1a130786-2713-4f78-a90e-81d41c30c083">
+        SELECT Occupation, COUNT(*) FROM player GROUP BY Occupation
+    </select>
+	
+
+	<resultMap id="getOccupationCountsMap_1a130786-2713-4f78-a90e-81d41c30c083" type="java.util.Map">
+		<result column="Occupation" property="Occupation"/>
+		<result column="COUNT(*)" property="playCount"/>
+	</resultMap>
+</mapper>

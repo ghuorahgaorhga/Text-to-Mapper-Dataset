@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.localgovtinalabama.mapper.DataMapper">
+    <resultMap id="ServiceWithEventsMap_7f042884-f9b6-4155-be82-c3b15ce89ca6" type="com.localgovtinalabama.entity.ServicesEntity">
+        <id column="s_id" property="serviceId"/>
+        <result column="s_type_code" property="serviceTypeCode"/>
+        <collection ofType="com.localgovtinalabama.entity.EventsEntity" property="eventsList">
+            <id column="e_id" property="eventId"/>
+            <result column="s_id" property="serviceId"/>
+            <result column="e_details" property="eventDetails"/>
+        </collection>
+    </resultMap>
+
+    <select id="findServicesAndEventsByServiceTypes_9902fff1-bcbe-4dad-87e6-45dd728ef942" parameterType="java.util.List" resultMap="ServiceWithEventsMap_7f042884-f9b6-4155-be82-c3b15ce89ca6">
+        SELECT
+            s.Service_ID as s_id,
+            s.Service_Type_Code as s_type_code,
+            e.Event_ID as e_id,
+            e.Event_Details as e_details
+        FROM
+            Services s
+        LEFT JOIN Events e ON s.Service_ID = e.Service_ID
+        WHERE
+            s.Service_Type_Code IN
+        <foreach close=")" collection="list" item="item" open="(" separator=",">
+            #{item}
+        </foreach>
+    </select>
+</mapper>

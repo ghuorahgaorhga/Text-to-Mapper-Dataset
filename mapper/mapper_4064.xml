@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.employeehireevaluation.mapper.ShopMapper">
+    <select id="selectDistrictsWithSpecificProductCount_6a501886-0a8d-4851-9f65-8f21f28704fb" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT district 
+        FROM shop 
+        WHERE Number_products &lt; #{minProducts} 
+        INTERSECT 
+        SELECT district 
+        FROM shop 
+        WHERE Number_products &gt; #{maxProducts}
+    </select>
+</mapper>

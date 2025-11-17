@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college3.mapper.FacultyMapper">
+  <select id="selectFacultyLastNamesByBuilding_98c6ff91-4df6-49dc-bef1-a1fe41330f7d" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT Lname 
+    FROM FACULTY 
+    WHERE Building = #{building} 
+    ORDER BY Lname
+  </select>
+</mapper>

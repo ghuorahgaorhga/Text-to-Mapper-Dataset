@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.realestaterentals.mapper.AddressesMapper">
+    
+    
+    <select id="selectCountriesAndCities_ed5a3959-2245-4c50-9885-c1f6d6b8d22d" resultMap="selectCountriesAndCitiesMap_1c49f4d8-c9c9-4e0e-9b50-2f368be7cf60">
+        SELECT country, town_city FROM Addresses
+    </select>
+    
+
+    <resultMap id="selectCountriesAndCitiesMap_1c49f4d8-c9c9-4e0e-9b50-2f368be7cf60" type="com.realestaterentals.entity.AddressesEntity">
+        <result column="country" property="country"/>
+        <result column="town_city" property="townCity"/>
+    </resultMap>
+</mapper>

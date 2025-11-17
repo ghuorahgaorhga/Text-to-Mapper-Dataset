@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.store1.mapper.TracksEntityMapper">
+    <resultMap id="TrackWithAlbumAndArtistMap_bb0cd1da-bb0e-42a3-94bc-ad251ee7d0de" type="com.store1.entity.TracksEntity">
+        <id column="track_id" property="id"/>
+        <result column="track_name" property="name"/>
+        <result column="track_composer" property="composer"/>
+        <association javaType="com.store1.entity.AlbumsEntity" property="albumsEntity">
+            <id column="album_id" property="id"/>
+            <result column="album_title" property="title"/>
+            <association javaType="com.store1.entity.ArtistsEntity" property="artistsEntity">
+                <id column="artist_id" property="id"/>
+                <result column="artist_name" property="name"/>
+            </association>
+        </association>
+    </resultMap>
+
+    <select id="findTracksByCriteria_9d6329da-5f54-44b4-b22d-ee80df6ad8e7" parameterType="map" resultMap="TrackWithAlbumAndArtistMap_bb0cd1da-bb0e-42a3-94bc-ad251ee7d0de">
+        SELECT
+            t.id as track_id, t.name as track_name, t.composer as track_composer,
+            al.id as album_id, al.title as album_title,
+            ar.id as artist_id, ar.name as artist_name
+        FROM tracks t
+        JOIN albums al ON t.album_id = al.id
+        JOIN artists ar ON al.artist_id = ar.id
+        JOIN genres g ON t.genre_id = g.id
+        <where>
+            <if test="composer != null and composer != ''">
+                AND t.composer LIKE #{composer}
+            </if>
+            <if test="genreName != null and genreName != ''">
+                AND g.name = #{genreName}
+            </if>
+        </where>
+    </select>
+</mapper>

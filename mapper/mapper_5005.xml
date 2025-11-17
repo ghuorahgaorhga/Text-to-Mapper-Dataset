@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.headphonestore.mapper.HeadphoneMapper">
+   <select id="findModelsBelowAveragePrice_c631b03b-190a-4ecb-8d4a-69a500c61f7d" resultType="java.lang.String">
+      SELECT model FROM headphone WHERE price &lt; (SELECT avg(price) FROM headphone)
+   </select>
+</mapper>

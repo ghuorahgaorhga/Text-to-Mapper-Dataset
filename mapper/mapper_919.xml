@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wedding.mapper.ChurchMapper">
+    <select id="countChurchesOpenedBefore_7dadeccc-2d68-451e-bb67-e22323c9f92d" parameterType="java.lang.Integer" resultType="java.lang.Integer">
+        SELECT count(*) FROM Church WHERE Open_Date &lt; #{year}
+    </select>
+</mapper>

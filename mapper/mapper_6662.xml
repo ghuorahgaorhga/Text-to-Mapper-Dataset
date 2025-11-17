@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.countrylanguage.mapper.LanguagesMapper">
+    <resultMap id="LanguageWithCountriesResultMap_5573b3b6-485c-4684-bd7f-9c60575ea561" type="com.countrylanguage.entity.LanguagesEntity">
+        <id column="lang_id" property="id"/>
+        <result column="lang_name" property="name"/>
+        <collection ofType="com.countrylanguage.entity.CountriesEntity" property="countriesList">
+            <id column="country_id" property="id"/>
+            <result column="country_name" property="name"/>
+            <result column="overall_score" property="overallScore"/>
+            <result column="justice_score" property="justiceScore"/>
+            <result column="health_score" property="healthScore"/>
+            <result column="education_score" property="educationScore"/>
+            <result column="economics_score" property="economicsScore"/>
+            <result column="politics_score" property="politicsScore"/>
+        </collection>
+    </resultMap>
+
+    <select id="findLanguagesAndCountriesByCriteria_3e339ebc-055d-4219-84f3-0c63ad511f6c" parameterType="map" resultMap="LanguageWithCountriesResultMap_5573b3b6-485c-4684-bd7f-9c60575ea561">
+        SELECT
+            l.id as lang_id,
+            l.name as lang_name,
+            c.id as country_id,
+            c.name as country_name,
+            c.overall_score,
+            c.justice_score,
+            c.health_score,
+            c.education_score,
+            c.economics_score,
+            c.politics_score
+        FROM
+            languages l
+        JOIN
+            official_languages ol ON l.id = ol.language_id
+        JOIN
+            countries c ON ol.country_id = c.id
+        <where>
+            <if test="languageNames != null and !languageNames.isEmpty()">
+                l.name IN
+                <foreach close=")" collection="languageNames" item="name" open="(" separator=",">
+                    #{name}
+                </foreach>
+            </if>
+            <if test="minOverallScore != null">
+                AND c.overall_score &gt;= #{minOverallScore}
+            </if>
+        </where>
+        ORDER BY l.name, c.overall_score DESC
+    </select>
+</mapper>

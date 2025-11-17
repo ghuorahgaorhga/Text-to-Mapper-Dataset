@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.proteininstitute.mapper.InstitutionMapper">
+    <select id="selectDistinctInstitutionTypes_a16fde6b-8624-4709-a969-5adf08a5dce1" resultType="java.lang.String">
+        SELECT DISTINCT TYPE FROM institution
+    </select>
+</mapper>

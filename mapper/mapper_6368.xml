@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.book2.mapper.BookEntityMapper">
+    <resultMap id="SimpleBookResultMap_5848b201-83c8-485c-89c3-34fc9854dfe0" type="com.book2.entity.BookEntity">
+        <id column="Book_ID" property="bookId"/>
+        <result column="Title" property="title"/>
+        <result column="Issues" property="issues"/>
+        <result column="Writer" property="writer"/>
+    </resultMap>
+
+    <select id="findAllBooksWithDynamicSort_23df6270-7ab5-4036-80a0-08e6f6f7994b" parameterType="map" resultMap="SimpleBookResultMap_5848b201-83c8-485c-89c3-34fc9854dfe0">
+        SELECT
+            Book_ID, Title, Issues, Writer
+        FROM
+            book
+        <if test="sortBy != null">
+            ORDER BY
+            <choose>
+                <when test="sortBy == 'title'">
+                    Title ASC
+                </when>
+                <when test="sortBy == 'writer'">
+                    Writer ASC
+                </when>
+                <otherwise>
+                    Book_ID ASC
+                </otherwise>
+            </choose>
+        </if>
+    </select>
+</mapper>

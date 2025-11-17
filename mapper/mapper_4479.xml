@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer3.mapper.ClubMapper">
+    <select id="selectPlayerNamesByManager_7088efdb-de2e-4213-b4f3-32639305d266" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT T2.Name 
+        FROM club AS T1 
+        JOIN player AS T2 ON T1.Club_ID = T2.Club_ID 
+        WHERE T1.Manager = #{manager}
+    </select>
+</mapper>

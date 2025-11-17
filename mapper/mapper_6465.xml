@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music1.mapper.ArtistEntityMapper">
+    <select id="findArtistsByCriteria_007147a2-ea1b-497d-b17f-415af13357ce" parameterType="map" resultType="com.music1.entity.ArtistEntity">
+        SELECT
+            artist_name, country, gender, preferred_genre
+        FROM
+            artist
+        <where>
+            <choose>
+                <when test="searchMode == 'byGenre'">
+                    AND preferred_genre = #{genre}
+                </when>
+                <when test="searchMode == 'byCountryAndGender'">
+                    AND country = #{country} AND gender = #{gender}
+                </when>
+                <otherwise>
+                    -- No specific filter, could be an error or fetch all, but we'll assume a specific case is always provided.
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

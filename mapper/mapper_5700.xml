@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.stormrecord.mapper.RegionMapper">
+    <resultMap id="RegionWithStormsResultMap_87d018c4-b184-47ca-bc02-dbb6bebb45cf" type="com.stormrecord.entity.RegionEntity">
+        <id column="region_id" property="regionId"/>
+        <result column="region_code" property="regionCode"/>
+        <result column="region_name" property="regionName"/>
+        <collection ofType="com.stormrecord.entity.AffectedRegionEntity" property="affectedRegionList">
+            <result column="number_city_affected" property="numberCityAffected"/>
+            <association javaType="com.stormrecord.entity.StormEntity" property="stormEntity">
+                <id column="storm_id" property="stormId"/>
+                <result column="storm_name" property="name"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findRegionWithStormsByCriteria_dd4165bc-7da4-48ab-8b30-119c0f7283ac" parameterType="map" resultMap="RegionWithStormsResultMap_87d018c4-b184-47ca-bc02-dbb6bebb45cf">
+        SELECT
+            r.Region_id as region_id,
+            r.Region_code as region_code,
+            r.Region_name as region_name,
+            ar.Number_city_affected as number_city_affected,
+            s.Storm_ID as storm_id,
+            s.Name as storm_name
+        FROM
+            region r
+        LEFT JOIN
+            affected_region ar ON r.Region_id = ar.Region_id
+        LEFT JOIN
+            storm s ON ar.Storm_ID = s.Storm_ID
+        <where>
+            <choose>
+                <when test="searchType == 'code'">
+                    r.Region_code = #{searchValue}
+                </when>
+                <when test="searchType == 'name'">
+                    r.Region_name = #{searchValue}
+                </when>
+            </choose>
+        </where>
+    </select>
+</mapper>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.restaurants.mapper.GeographicMapper">
+    <resultMap id="GeographicWithRestaurantsResultMap_fad3d26f-f3f0-4b28-995d-722a93a0c422" type="com.restaurants.entity.GeographicEntity">
+        <id column="CITY_NAME" property="cITYName"/>
+        <result column="COUNTY" property="cOUNTY"/>
+        <result column="REGION" property="rEGION"/>
+        <collection ofType="com.restaurants.entity.RestaurantEntity" property="restaurantList">
+            <id column="rest_id" property="iD"/>
+            <result column="rest_name" property="nAME"/>
+            <result column="rest_food_type" property="fOODType"/>
+            <result column="rest_rating" property="rATING"/>
+        </collection>
+    </resultMap>
+
+    <select id="findGeographicsByCitiesAndFoodType_14d9cc21-2d61-47ae-9df2-2e2952c696a0" parameterType="map" resultMap="GeographicWithRestaurantsResultMap_fad3d26f-f3f0-4b28-995d-722a93a0c422">
+        SELECT
+            g.CITY_NAME, g.COUNTY, g.REGION,
+            r.ID as rest_id,
+            r.NAME as rest_name,
+            r.FOOD_TYPE as rest_food_type,
+            r.RATING as rest_rating
+        FROM
+            GEOGRAPHIC g
+        LEFT JOIN
+            RESTAURANT r ON g.CITY_NAME = r.CITY_NAME
+        <where>
+            <if test="cities != null and !cities.isEmpty()">
+                g.CITY_NAME IN
+                <foreach close=")" collection="cities" item="city" open="(" separator=",">
+                    #{city}
+                </foreach>
+            </if>
+            <if test="foodType != null">
+                AND (r.FOOD_TYPE = #{foodType} OR r.ID IS NULL)
+            </if>
+        </where>
+        ORDER BY g.CITY_NAME, r.RATING DESC
+    </select>
+</mapper>

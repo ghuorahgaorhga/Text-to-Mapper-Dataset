@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.conference.mapper.StaffMapper">
+    
+    
+    <select id="selectStaffNotInACL_770fc8ea-5fe5-4a5d-8604-bbe14b6d5474" parameterType="java.lang.String" resultMap="selectStaffNotInACLMap_9eca767b-37b8-4e0f-9e82-047f932faf10">
+        SELECT name, nationality 
+        FROM staff 
+        WHERE staff_id NOT IN (
+            SELECT T2.staff_id 
+            FROM Conference AS T1 
+            JOIN Conference_participation AS T2 ON T1.conference_id = T2.conference_id 
+            WHERE T1.Conference_Name = #{conferenceName}
+        )
+    </select>
+    
+
+    <resultMap id="selectStaffNotInACLMap_9eca767b-37b8-4e0f-9e82-047f932faf10" type="com.conference.entity.StaffEntity">
+        <result column="name" property="name"/>
+        <result column="nationality" property="nationality"/>
+    </resultMap>
+</mapper>

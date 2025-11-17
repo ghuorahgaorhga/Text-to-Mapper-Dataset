@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ship1.mapper.ShipMapper">
+	<select id="selectMostShipsBuiltYear_ff2042f9-de1a-44d3-9289-91966c3c01c8" resultType="java.lang.Integer">
+		SELECT built_year 
+		FROM ship 
+		GROUP BY built_year 
+		ORDER BY count(*) DESC 
+		LIMIT 1
+	</select>
+</mapper>

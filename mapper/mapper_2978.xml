@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.manufactory1.mapper.ProductsMapper">
+  <select id="findProductByBothCompanies_3c9f3934-697d-4729-9ff6-a3af8445d46a" parameterType="java.util.Map" resultType="java.lang.String">
+    SELECT T1.name 
+    FROM products AS T1 
+    JOIN manufacturers AS T2 
+    ON T1.Manufacturer = T2.code 
+    WHERE T2.name = #{company1} 
+    INTERSECT 
+    SELECT T1.name 
+    FROM products AS T1 
+    JOIN manufacturers AS T2 
+    ON T1.Manufacturer = T2.code 
+    WHERE T2.name = #{company2}
+  </select>
+</mapper>

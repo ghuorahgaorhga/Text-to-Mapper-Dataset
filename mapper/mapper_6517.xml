@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.imdb.mapper.GenreEntityMapper">
+    <resultMap id="GenreWithMoviesResultMap_14f6fa63-3412-43eb-a601-39e294f0e9f5" type="com.imdb.entity.GenreEntity">
+        <id column="genre_gid" property="gid"/>
+        <result column="genre_name" property="genre"/>
+        <collection ofType="com.imdb.entity.ClassificationEntity" property="classificationList">
+            <id column="class_id" property="id"/>
+            <association javaType="com.imdb.entity.CopyrightEntity" property="copyrightEntity">
+                
+                <id column="copyright_msid" property="msid"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findGenresWithMoviesReleasedAfterYear_01f1ae77-426b-45a0-af3f-c148fad97dd1" parameterType="map" resultMap="GenreWithMoviesResultMap_14f6fa63-3412-43eb-a601-39e294f0e9f5">
+        SELECT
+            g.gid as genre_gid,
+            g.genre as genre_name,
+            cl.id as class_id,
+            c.msid as copyright_msid
+        FROM
+            genre g
+        JOIN classification cl ON g.gid = cl.gid
+        JOIN copyright c ON cl.msid = c.msid
+        JOIN movie m ON c.msid = m.mid
+        WHERE g.gid IN
+        <foreach close=")" collection="genreIds" item="genreId" open="(" separator=",">
+            #{genreId}
+        </foreach>
+        <if test="releaseYear != null">
+            AND m.release_year &gt; #{releaseYear}
+        </if>
+    </select>
+</mapper>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dorm1.mapper.StudentMapper">
+	
+
+    
+	<select id="selectStudentCountByDorm_10e6ce45-19b8-4ae7-ac84-ae6de3f96ee2" parameterType="java.lang.Integer" resultMap="selectStudentCountByDormMap_54da65e5-21d0-42b2-b30d-ffe47f552f4e">
+        SELECT count(*), T3.dorm_name
+        FROM student AS T1
+        JOIN lives_in AS T2 ON T1.stuid  =  T2.stuid
+        JOIN dorm AS T3 ON T3.dormid  =  T2.dormid
+        WHERE T1.age  &gt;  #{age}
+        GROUP BY T3.dorm_name
+    </select>
+	
+
+
+	<resultMap id="selectStudentCountByDormMap_54da65e5-21d0-42b2-b30d-ffe47f552f4e" type="java.util.Map">
+		<result column="count(*)" property="studentCount"/>
+		<result column="dorm_name" property="dormName"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credramaworkshopgroups.mapper.RefServiceTypesMapper">
+  <select id="selectServiceTypeDescriptionsByPrice_3b223c15-5d9f-447f-bcfd-be5da1f8138c" parameterType="java.lang.Integer" resultType="java.lang.String">
+    SELECT T1.Service_Type_Description
+    FROM Ref_Service_Types AS T1
+    JOIN Services AS T2 ON T1.Service_Type_Code = T2.Service_Type_Code
+    WHERE T2.Product_Price &gt; #{price}
+  </select>
+</mapper>

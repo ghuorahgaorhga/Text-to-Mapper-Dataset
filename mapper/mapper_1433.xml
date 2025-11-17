@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.candidatepoll.mapper.CandidateMapper">
+    
+  
+    <select id="findTopCandidate_d46255b2-ee24-4b39-b037-2600c201eb08" resultMap="findTopCandidateMap_fc16d722-44bb-4d81-ba3b-9caf43a5e312">
+    SELECT 
+      t1.name, 
+      t1.sex 
+    FROM 
+      people AS t1 
+      JOIN candidate AS t2 ON t1.people_id = t2.people_id 
+    ORDER BY 
+      t2.support_rate DESC 
+    LIMIT 1
+  </select>
+    
+
+    <resultMap id="findTopCandidateMap_fc16d722-44bb-4d81-ba3b-9caf43a5e312" type="com.candidatepoll.entity.PeopleEntity">
+        <result column="name" property="name"/>
+        <result column="sex" property="sex"/>
+    </resultMap>
+</mapper>

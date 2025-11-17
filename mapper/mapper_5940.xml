@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trainstation.mapper.StationEntityMapper">
+    <resultMap id="StationResultMap_95a93f6c-1e62-4c30-aaa9-6e99552b750a" type="com.trainstation.entity.StationEntity">
+        <id column="Station_ID" property="stationId"/>
+        <result column="Name" property="name"/>
+        <result column="Annual_entry_exit" property="annualEntryExit"/>
+        <result column="Total_Passengers" property="totalPassengers"/>
+        <result column="Location" property="location"/>
+        <result column="Number_of_Platforms" property="numberOfPlatforms"/>
+    </resultMap>
+
+    <select id="findStationsByDynamicFilter_5f463444-1a44-4b57-960c-e343009ec3d4" parameterType="map" resultMap="StationResultMap_95a93f6c-1e62-4c30-aaa9-6e99552b750a">
+        SELECT
+            *
+        FROM
+            station
+        <where>
+            <if test="minPlatforms != null">
+                Number_of_Platforms &gt;= #{minPlatforms}
+            </if>
+            <if test="location != null and location != ''">
+                AND Location = #{location}
+            </if>
+        </where>
+        <if test="sortBy != null">
+            ORDER BY
+            <choose>
+                <when test="sortBy == 'name'">
+                    Name ASC
+                </when>
+                <when test="sortBy == 'passengersDesc'">
+                    Total_Passengers DESC
+                </when>
+                <otherwise>
+                    Station_ID ASC
+                </otherwise>
+            </choose>
+        </if>
+    </select>
+</mapper>

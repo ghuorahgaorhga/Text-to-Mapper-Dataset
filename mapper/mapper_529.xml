@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.medicineenzymeinteraction.mapper.MedicineMapper">
+    
+  
+    <select id="selectNonInteractingMedicines_b96fde4f-7b00-49a5-972d-5429db388f8d" parameterType="java.lang.String" resultMap="selectNonInteractingMedicinesMap_cf0bf855-70c2-4484-abef-e755e4347fd1">
+    SELECT name, trade_name
+    FROM medicine
+    EXCEPT
+    SELECT T1.name, T1.trade_name
+    FROM medicine AS T1
+    JOIN medicine_enzyme_interaction AS T2
+    ON T2.medicine_id = T1.id
+    JOIN enzyme AS T3
+    ON T3.id = T2.enzyme_id
+    WHERE T3.product = #{product}
+  </select>
+    
+
+    <resultMap id="selectNonInteractingMedicinesMap_cf0bf855-70c2-4484-abef-e755e4347fd1" type="com.medicineenzymeinteraction.entity.MedicineEntity">
+        <result column="name" property="name"/>
+        <result column="trade_name" property="tradeName"/>
+    </resultMap>
+</mapper>

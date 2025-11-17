@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college3.mapper.FacultyEntityMapper">
+    <resultMap id="FacultyOnlyResultMap_da478144-c8eb-4713-9bf4-1e1b82f9b72e" type="com.college3.entity.FacultyEntity">
+        <id column="FacID" property="facID"/>
+        <result column="Lname" property="lname"/>
+        <result column="Fname" property="fname"/>
+        <result column="Rank" property="rank"/>
+    </resultMap>
+
+    <select id="findFacultyTeachingInMultipleDepartments_de688afd-e07f-4608-8827-a20b97f9b258" parameterType="map" resultMap="FacultyOnlyResultMap_da478144-c8eb-4713-9bf4-1e1b82f9b72e">
+        SELECT
+            f.FacID, f.Lname, f.Fname, f.Rank
+        FROM
+            Faculty f
+        WHERE f.FacID IN
+        (
+            SELECT
+                c.Instructor
+            FROM
+                Course c
+            <where>
+                <if test="dnoList != null and !dnoList.isEmpty()">
+                    c.DNO IN
+                    <foreach close=")" collection="dnoList" item="dno" open="(" separator=",">
+                        #{dno}
+                    </foreach>
+                </if>
+            </where>
+            GROUP BY
+                c.Instructor
+            HAVING
+                COUNT(DISTINCT c.DNO) &gt;= #{minDeptCount}
+        )
+    </select>
+</mapper>

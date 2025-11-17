@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tvshows.mapper.CityChannelMapper">
+	
+    
+	<select id="getCountByAffiliation_26041fa8-ce8c-44fb-ae65-69735e58fbd5" resultMap="getCountByAffiliationMap_d237095b-fd99-4833-9b62-cde53fd36a89">
+        SELECT Affiliation, COUNT(*)
+        FROM city_channel
+        GROUP BY Affiliation
+    </select>
+	
+
+	<resultMap id="getCountByAffiliationMap_d237095b-fd99-4833-9b62-cde53fd36a89" type="java.util.Map">
+		<result column="Affiliation" property="affiliation"/>
+		<result column="COUNT(*)" property="cityChannelCount"/>
+	</resultMap>
+</mapper>

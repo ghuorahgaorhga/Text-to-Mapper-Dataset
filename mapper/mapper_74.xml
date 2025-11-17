@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bike1.mapper.StationMapper">
+    <select id="countStationsByCity_18493f7f-f934-4a81-b6e4-e4bf577da15c" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM station WHERE city = #{city}
+    </select>
+</mapper>

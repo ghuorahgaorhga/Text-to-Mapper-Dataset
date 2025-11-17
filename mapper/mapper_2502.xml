@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.network2.mapper.PersonMapper">
+
+  <select id="countDistinctCities_c0f11c5c-6799-4093-be92-e7f541f5228e" resultType="java.lang.Integer">
+    SELECT count(DISTINCT city)
+    FROM Person
+  </select>
+
+</mapper>

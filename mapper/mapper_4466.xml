@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.realestateproperties.mapper.OtherAvailableFeaturesMapper">
+    <select id="getFeatureTypeNameByFeatureName_578b79c1-f6bf-48d3-8130-87932da823df" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT T2.feature_type_name 
+        FROM Other_Available_Features AS T1 
+        JOIN Ref_Feature_Types AS T2 ON T1.feature_type_code = T2.feature_type_code 
+        WHERE T1.feature_name = #{featureName}
+    </select>
+</mapper>

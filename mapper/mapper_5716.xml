@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.partypeople.mapper.PartyMapper">
+    <resultMap id="PartyWithRegionResultMap_2c1e414a-4719-451e-b81f-4e9ad9930387" type="com.partypeople.entity.PartyEntity">
+        <id column="party_id" property="partyId"/>
+        <result column="party_name" property="partyName"/>
+        <result column="minister" property="minister"/>
+        <association javaType="com.partypeople.entity.RegionEntity" property="regionEntity">
+            <id column="region_id" property="regionId"/>
+            <result column="region_name" property="regionName"/>
+            <result column="catalogue" property="catalogue"/>
+        </association>
+    </resultMap>
+
+    <select id="findPartiesByCriteria_747696a9-aad9-41c5-b9f8-16741e3a8eae" parameterType="map" resultMap="PartyWithRegionResultMap_2c1e414a-4719-451e-b81f-4e9ad9930387">
+        SELECT
+            p.Party_ID as party_id,
+            p.Party_name as party_name,
+            p.Minister as minister,
+            r.Region_ID as region_id,
+            r.Region_name as region_name,
+            r.Catalogue as catalogue
+        FROM
+            party p
+        JOIN
+            region r ON p.Region_ID = r.Region_ID
+        <where>
+            <if test="ministerName != null and ministerName != ''">
+                p.Minister = #{ministerName}
+            </if>
+            <if test="regionName != null and regionName != ''">
+                AND r.Region_name = #{regionName}
+            </if>
+        </where>
+    </select>
+</mapper>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.voter2.mapper.StudentMapper">
+    <select id="findAverageAgeOfFemaleStudents_2d3f1e29-8e36-4441-abeb-3f48979651c7" parameterType="java.util.Map" resultType="java.lang.Double">
+        SELECT avg(T1.Age)
+        FROM STUDENT AS T1
+        JOIN VOTING_RECORD AS T2 ON T1.StuID = T2.SECRETARY_Vote
+        WHERE T1.Sex = #{sex} AND T2.Election_Cycle = #{electionCycle}
+    </select>
+</mapper>

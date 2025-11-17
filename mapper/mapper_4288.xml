@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.voter1.mapper.ContestantsMapper">
+    
+    
+    <select id="getLeastVotedContestant_05035712-f7ce-40c0-89ce-f8abad15e5ed" resultMap="getLeastVotedContestantMap_dfc479ff-4061-4b47-975b-332f829ba2dd">
+        SELECT T1.contestant_number, T1.contestant_name 
+        FROM contestants AS T1 
+        JOIN votes AS T2 ON T1.contestant_number = T2.contestant_number 
+        GROUP BY T1.contestant_number 
+        ORDER BY count(*) ASC 
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="getLeastVotedContestantMap_dfc479ff-4061-4b47-975b-332f829ba2dd" type="com.voter1.entity.ContestantsEntity">
+        <result column="contestant_number" property="contestantNumber"/>
+        <result column="contestant_name" property="contestantName"/>
+    </resultMap>
+</mapper>

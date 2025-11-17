@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight1.mapper.AircraftEntityMapper">
+    <resultMap id="AircraftWithEmployeesResultMap_3d448c58-85d0-48e5-a8a3-df060cb1e5b1" type="com.flight1.entity.AircraftEntity">
+        <id column="ac_aid" property="aid"/>
+        <result column="ac_name" property="name"/>
+        <result column="ac_distance" property="distance"/>
+        <collection ofType="com.flight1.entity.EmployeeEntity" property="employeeList">
+            <id column="emp_eid" property="eid"/>
+            <result column="emp_name" property="name"/>
+            <result column="emp_salary" property="salary"/>
+        </collection>
+    </resultMap>
+
+    <select id="findAircraftAndCrewByRange_e2f683e6-c464-43ec-9f9a-5f4af64f4e8b" parameterType="map" resultMap="AircraftWithEmployeesResultMap_3d448c58-85d0-48e5-a8a3-df060cb1e5b1">
+        SELECT
+            a.aid as ac_aid,
+            a.name as ac_name,
+            a.distance as ac_distance,
+            e.eid as emp_eid,
+            e.name as emp_name,
+            e.salary as emp_salary
+        FROM
+            aircraft a
+        LEFT JOIN
+            certificate c ON a.aid = c.aid
+        LEFT JOIN
+            employee e ON c.eid = e.eid
+        <where>
+            <if test="rangeType != null">
+                <choose>
+                    <when test="rangeType == 'long_range'">
+                        a.distance &gt; 4000
+                    </when>
+                    <when test="rangeType == 'short_range'">
+                        a.distance &lt;= 4000
+                    </when>
+                </choose>
+            </if>
+        </where>
+        ORDER BY a.name, e.name
+    </select>
+</mapper>

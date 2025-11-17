@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hospital1.mapper.PhysicianMapper">
+  <select id="findPhysiciansAffiliatedWithBothDepartments_6bea5c84-f195-41f7-8852-457e69cf6ddb" parameterType="java.util.Map" resultType="java.lang.String">
+    SELECT T1.name
+    FROM physician AS T1
+    JOIN affiliated_with AS T2 ON T1.EmployeeID = T2.physician
+    JOIN department AS T3 ON T2.department = T3.DepartmentID
+    WHERE T3.name = #{department1}
+    INTERSECT
+    SELECT T1.name
+    FROM physician AS T1
+    JOIN affiliated_with AS T2 ON T1.EmployeeID = T2.physician
+    JOIN department AS T3 ON T2.department = T3.DepartmentID
+    WHERE T3.name = #{department2}
+  </select>
+</mapper>

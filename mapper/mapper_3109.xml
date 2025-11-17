@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.productsgencharacteristics.mapper.CharacteristicsMapper">
+
+  <select id="listCharacteristics_8e1c1384-9c0d-4105-bea1-b5620f07823c" parameterType="java.util.Map" resultType="java.lang.String">
+    SELECT t3.characteristic_name 
+    FROM products AS t1 
+    JOIN product_characteristics AS t2 
+      ON t1.product_id  =  t2.product_id 
+    JOIN characteristics AS t3 
+      ON t2.characteristic_id  =  t3.characteristic_id 
+    WHERE t1.product_name  =  #{productName} 
+      AND t3.characteristic_type_code  =  #{characteristicTypeCode}
+  </select>
+
+</mapper>

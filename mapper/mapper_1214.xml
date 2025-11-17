@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.partypeople.mapper.PartyMapper">
+    
+    
+    <select id="getAllMinistersAndParties_ce2b1740-994f-4eea-b4c6-72fd80bb922e" resultMap="getAllMinistersAndPartiesMap_ae553d51-52ef-4bce-bd9e-d43809608d60">
+        SELECT minister ,  party_name 
+        FROM party 
+        ORDER BY took_office DESC
+    </select>
+    
+
+    <resultMap id="getAllMinistersAndPartiesMap_ae553d51-52ef-4bce-bd9e-d43809608d60" type="com.partypeople.entity.PartyEntity">
+        <result column="minister" property="minister"/>
+        <result column="party_name" property="partyName"/>
+    </resultMap>
+</mapper>

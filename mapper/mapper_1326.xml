@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.formula1.mapper.DriversMapper">
+    
+    
+    <select id="getQualifiedDrivers_8c040f91-f152-4d4c-8100-84512a9be180" parameterType="java.util.Map" resultMap="getQualifiedDriversMap_1f8c7ac7-76de-4a9e-8943-a9aafb172190">
+        SELECT T1.forename, T1.surname, T1.driverId
+        FROM drivers AS T1
+        JOIN pitstops AS T2 ON T1.driverid = T2.driverid
+        GROUP BY T1.driverid
+        HAVING COUNT(*) &gt; #{pitStopCountThreshold}
+        UNION
+        SELECT T1.forename, T1.surname, T1.driverid
+        FROM drivers AS T1
+        JOIN results AS T2 ON T1.driverid = T2.driverid
+        GROUP BY T1.driverid
+        HAVING COUNT(*) &gt; #{raceResultCountThreshold}
+    </select>
+    
+
+    <resultMap id="getQualifiedDriversMap_1f8c7ac7-76de-4a9e-8943-a9aafb172190" type="com.formula1.entity.DriversEntity">
+        <result column="forename" property="forename"/>
+        <result column="surname" property="surname"/>
+        <result column="driverId" property="driverId"/>
+    </resultMap>
+</mapper>

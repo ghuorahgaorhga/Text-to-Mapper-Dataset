@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer3.mapper.ClubMapper">
+    <select id="getClubsNotManufacturedByNike_f8dae182-806b-42ca-86a0-ae67ed51384c" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT Name FROM club WHERE Manufacturer != #{manufacturer}
+    </select>
+</mapper>

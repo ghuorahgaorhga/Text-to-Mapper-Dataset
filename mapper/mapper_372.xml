@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customerscardtransactions.mapper.AccountsMapper">
+
+  <select id="getOtherAccountDetails_e14c0508-8e1c-4ebd-87f1-0c9677078d12" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT other_account_details FROM Accounts WHERE account_name = #{accountName}
+  </select>
+
+</mapper>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer3.mapper.ClubMapper">
+    <select id="listManufacturersWithMultipleClubs_29c57b7c-b238-4f1b-9b4a-fa36ab8fccdc" resultType="java.lang.String">
+        SELECT Manufacturer 
+        FROM club 
+        GROUP BY Manufacturer 
+        HAVING COUNT(*) &gt; 1
+    </select>
+</mapper>

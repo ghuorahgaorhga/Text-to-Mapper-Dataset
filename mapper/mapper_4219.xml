@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.studenttranscriptstracking.mapper.TranscriptsMapper">
+    
+    
+    <select id="getFirstTranscript_64a0303a-5d31-45af-acb1-0c077091d7d6" resultMap="getFirstTranscriptMap_2e4eaa2e-8932-408a-9681-a05a21977354">
+        SELECT transcript_date, other_details
+        FROM Transcripts
+        ORDER BY transcript_date ASC
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="getFirstTranscriptMap_2e4eaa2e-8932-408a-9681-a05a21977354" type="com.studenttranscriptstracking.entity.TranscriptsEntity">
+        <result column="transcript_date" property="transcriptDate"/>
+        <result column="other_details" property="otherDetails"/>
+    </resultMap>
+</mapper>

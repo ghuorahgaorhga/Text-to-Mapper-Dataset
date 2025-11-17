@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music2.mapper.AlbumsEntityMapper">
+    <resultMap id="AlbumsWithSongsResultMap_419f1d06-7eae-44d7-83e7-92a29f6b7850" type="com.music2.entity.AlbumsEntity">
+        <id column="album_id" property="aId"/>
+        <result column="album_title" property="title"/>
+        <result column="album_year" property="year"/>
+        <collection ofType="com.music2.entity.TracklistsEntity" property="tracklistsList">
+            <result column="track_position" property="position"/>
+            <association javaType="com.music2.entity.SongsEntity" property="songsEntity">
+                <id column="song_id" property="songId"/>
+                <result column="song_title" property="title"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findAlbumsWithSongsByYear_fcb160ee-a300-4bb0-b266-80a6ab808a47" parameterType="map" resultMap="AlbumsWithSongsResultMap_419f1d06-7eae-44d7-83e7-92a29f6b7850">
+        SELECT
+            a.AId as album_id,
+            a.Title as album_title,
+            a.Year as album_year,
+            t.Position as track_position,
+            s.SongId as song_id,
+            s.Title as song_title
+        FROM
+            Albums a
+        LEFT JOIN
+            Tracklists t ON a.AId = t.AlbumId
+        LEFT JOIN
+            Songs s ON t.SongId = s.SongId
+        <where>
+            <if test="minYear != null">
+                a.Year &gt; #{minYear}
+            </if>
+        </where>
+        ORDER BY
+            a.Year, t.Position
+    </select>
+</mapper>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customerscardtransactions.mapper.CustomerMapper">
+
+    <resultMap id="CustomerResultMap_aa495d8f-20de-44a6-aec4-4976fc1fd5f1" type="com.customerscardtransactions.entity.CustomersEntity">
+        <result column="customer_first_name" property="customerFirstName"/>
+        <result column="customer_last_name" property="customerLastName"/>
+    </resultMap>
+
+    <select id="selectDistinctCustomerNames_94ec0e24-1951-4b3d-b151-cb6fb80682d3" resultMap="CustomerResultMap_aa495d8f-20de-44a6-aec4-4976fc1fd5f1">
+        SELECT DISTINCT T1.customer_first_name ,  T1.customer_last_name 
+        FROM Customers AS T1 
+        JOIN Accounts AS T2 
+        ON T1.customer_id = T2.customer_id
+    </select>
+</mapper>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sakila1.mapper.FilmMapper">
+    
+
+    
+    <select id="getFilmWithHighestRentalRate_1dab4a12-8ceb-4324-a531-7fff9e737ec8" resultMap="getFilmWithHighestRentalRateMap_b2777482-c959-4848-b9b0-c25057cc3b1c">
+        SELECT title, rental_rate 
+        FROM film 
+        ORDER BY rental_rate DESC 
+        LIMIT 1
+    </select>
+    
+
+
+    <resultMap id="getFilmWithHighestRentalRateMap_b2777482-c959-4848-b9b0-c25057cc3b1c" type="com.sakila1.entity.FilmEntity">
+        <result column="title" property="title"/>
+        <result column="rental_rate" property="rentalRate"/>
+    </resultMap>
+</mapper>

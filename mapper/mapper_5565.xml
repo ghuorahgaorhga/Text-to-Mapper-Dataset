@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bookpress.mapper.BookPressMapper">
+	
+    
+	<select id="findBooksSoldMoreThan_af433412-0a65-45bb-bbc3-3320270c53bd" parameterType="java.lang.Double" resultMap="findBooksSoldMoreThanMap_9bba8f9d-080f-4c04-b368-deae703bdae3">
+        SELECT count(*), t2.name 
+        FROM book AS t1 
+        JOIN press AS t2 
+        ON t1.press_id = t2.press_id 
+        WHERE sale_amount &gt; #{saleAmount} 
+        GROUP BY t2.name
+    </select>
+	
+
+	<resultMap id="findBooksSoldMoreThanMap_9bba8f9d-080f-4c04-b368-deae703bdae3" type="java.util.Map">
+		<result column="count(*)" property="bookCount"/>
+		<result column="name" property="name"/>
+	</resultMap>
+</mapper>

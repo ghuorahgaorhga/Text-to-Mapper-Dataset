@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.world1.mapper.CountryMapper">
+    
+    
+    <select id="findAsianCountryWithLargestArea_d18b0275-1a01-4ca7-b8e1-79fd06a0e8e8" parameterType="java.lang.String" resultMap="findAsianCountryWithLargestAreaMap_e01a7b24-91f9-4e7f-bfe3-5b4c0b73c447">
+        SELECT Name, Population, LifeExpectancy
+        FROM country
+        WHERE Continent = #{continent}
+        ORDER BY SurfaceArea DESC
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="findAsianCountryWithLargestAreaMap_e01a7b24-91f9-4e7f-bfe3-5b4c0b73c447" type="com.world1.entity.CountryEntity">
+        <result column="Name" property="name"/>
+        <result column="Population" property="population"/>
+        <result column="LifeExpectancy" property="lifeExpectancy"/>
+    </resultMap>
+</mapper>

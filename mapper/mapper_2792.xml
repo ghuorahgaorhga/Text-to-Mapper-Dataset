@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.storeproduct.mapper.StoreMapper">
+	
+    
+	<select id="getAllStoreTypesAndCounts_b5963700-20c8-4211-90ac-43572e7bb356" resultMap="getAllStoreTypesAndCountsMap_20ad7c3e-8437-465a-b7a2-f6a82abeec2f">
+        SELECT TYPE, count(*)
+        FROM store 
+        GROUP BY TYPE
+    </select>
+	
+
+	<resultMap id="getAllStoreTypesAndCountsMap_20ad7c3e-8437-465a-b7a2-f6a82abeec2f" type="java.util.Map">
+		<result column="TYPE" property="type"/>
+		<result column="count(*)" property="storeCount"/>
+	</resultMap>
+</mapper>

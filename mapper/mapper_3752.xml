@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.drivingschool.mapper.LessonsMapper">
+    <select id="countLessonsByCustomerFirstName_aeb58f8a-b37b-4c4c-b1fe-210e1b8cbffe" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT count(*) 
+        FROM Lessons AS T1 
+        JOIN Customers AS T2 ON T1.customer_id = T2.customer_id 
+        WHERE T2.first_name = #{firstName}
+    </select>
+</mapper>

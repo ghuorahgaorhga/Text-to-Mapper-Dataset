@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.aan1.mapper.AuthorMapper">
+    <select id="findMostCoauthoredWith_f6f1bc82-9b65-4038-9090-e28cb64f3539" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT t4.name
+        FROM author_list AS t1
+        JOIN author_list AS t2 ON t1.paper_id = t2.paper_id AND t1.author_id != t2.author_id
+        JOIN author AS t3 ON t1.author_id = t3.author_id
+        JOIN author AS t4 ON t2.author_id = t4.author_id
+        WHERE t3.name = #{authorName}
+        GROUP BY t2.author_id
+        ORDER BY COUNT(*) DESC
+        LIMIT 1
+    </select>
+</mapper>

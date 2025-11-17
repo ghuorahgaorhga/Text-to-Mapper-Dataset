@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music2.mapper.InstrumentsMapper">
+
+  <select id="countDistinctInstruments_e9dd5fd4-a187-4d03-a7ce-23a690a60caf" parameterType="java.lang.String" resultType="java.lang.Integer">
+    SELECT count(DISTINCT T1.instrument)
+    FROM instruments AS T1
+    JOIN songs AS T2 ON T1.songid = T2.songid
+    WHERE T2.title = #{title}
+  </select>
+
+</mapper>

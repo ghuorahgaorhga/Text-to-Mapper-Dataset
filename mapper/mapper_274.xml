@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.allergy1.mapper.StudentMapper">
+	
+    
+	<select id="selectAllMajorsWithStudentCount_11f2796c-b1a6-4d64-abeb-9700ae9b96da" resultMap="selectAllMajorsWithStudentCountMap_eee40269-d0e2-4eaa-9b26-eb9d94a7e077">
+        SELECT major, count(*) FROM Student GROUP BY major
+    </select>
+	
+
+	<resultMap id="selectAllMajorsWithStudentCountMap_eee40269-d0e2-4eaa-9b26-eb9d94a7e077" type="java.util.Map">
+		<result column="major" property="major"/>
+		<result column="count(*)" property="studentCount"/>
+	</resultMap>
+</mapper>

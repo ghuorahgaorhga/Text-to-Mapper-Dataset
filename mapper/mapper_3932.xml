@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pets1.mapper.PetsMapper">
+    <select id="countHeavyPets_ea508cbd-f4d4-465c-8b1e-645feb34933d" parameterType="java.lang.Double" resultType="java.lang.Integer">
+        SELECT count(*) FROM pets WHERE weight &gt; #{weight}
+    </select>
+</mapper>

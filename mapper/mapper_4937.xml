@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.StudentMapper">
+    <select id="selectFemaleStudentsByState_98576427-8b1d-4195-aab1-4b373478b9bc" parameterType="java.util.Map" resultType="java.lang.Integer">
+        SELECT T2.StuID 
+        FROM City AS T1 
+        JOIN Student AS T2 ON T1.city_code = T2.city_code 
+        WHERE T1.state = #{state} 
+        AND T2.sex = #{sex}
+    </select>
+</mapper>

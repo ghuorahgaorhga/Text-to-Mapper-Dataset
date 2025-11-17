@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.election.mapper.ElectionMapper">
+    <resultMap id="getDelegatesAndPartiesMap_265c22c8-fd3c-4d16-aefa-14beb66af8ed" type="com.election.entity.ElectionEntity">
+        <result column="Delegate" property="delegate"/>
+        <association javaType="com.election.entity.PartyEntity" property="partyEntity">
+            <result column="party" property="party"/>
+        </association>
+    </resultMap>
+    <select id="getDelegatesAndParties_124eaeb6-4043-458d-8a0a-631d16c9fb87" resultMap="getDelegatesAndPartiesMap_265c22c8-fd3c-4d16-aefa-14beb66af8ed">
+        SELECT T1.Delegate, T2.Party
+        FROM election AS T1
+        JOIN party AS T2 ON T1.Party = T2.Party_ID
+    </select>
+</mapper>

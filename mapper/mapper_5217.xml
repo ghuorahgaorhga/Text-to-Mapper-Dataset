@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.carroadrace.mapper.DriverMapper">
+    
+    
+    <select id="getExperiencedDrivers_dc2d0e56-3191-46a8-a7da-f41f64175228" resultMap="getExperiencedDriversMap_7e18aea2-78e2-44a1-aa0f-16105ac869f8">
+        SELECT T1.Driver_Name, T1.Age 
+        FROM driver AS T1 
+        JOIN race AS T2 ON T1.Driver_ID = T2.Driver_ID 
+        GROUP BY T1.Driver_ID 
+        HAVING COUNT(*) &gt;= 2
+    </select>
+    
+
+    <resultMap id="getExperiencedDriversMap_7e18aea2-78e2-44a1-aa0f-16105ac869f8" type="com.carroadrace.entity.DriverEntity">
+        <result column="Driver_Name" property="driverName"/>
+        <result column="Age" property="age"/>
+    </resultMap>
+</mapper>

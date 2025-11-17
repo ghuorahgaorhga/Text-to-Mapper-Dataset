@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.departmentstore.mapper.CustomerOrdersMapper">
+    
+    
+    <select id="selectCancelledOrders_d109a3ae-a94f-4396-a0c7-0a550957f9c3" parameterType="java.lang.String" resultMap="selectCancelledOrdersMap_5b0e518d-e1c7-4e7e-adc8-1b7b8e5326d9">
+        SELECT order_id, customer_id 
+        FROM customer_orders 
+        WHERE order_status_code = #{orderStatusCode} 
+        ORDER BY order_date
+    </select>
+    
+
+    <resultMap id="selectCancelledOrdersMap_5b0e518d-e1c7-4e7e-adc8-1b7b8e5326d9" type="com.departmentstore.entity.CustomerOrdersEntity">
+        <result column="order_id" property="orderId"/>
+        <result column="customer_id" property="customerId"/>
+    </resultMap>
+</mapper>

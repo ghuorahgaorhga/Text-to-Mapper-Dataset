@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.baseball1.mapper.ParkMapper">
+
+    <select id="countGamesInParkByYear_f19e8be0-f123-41a5-baba-9d551a3ad448" parameterType="java.util.Map" resultType="java.lang.Integer">
+        SELECT count(*) 
+        FROM home_game AS T1 
+        JOIN park AS T2 
+        ON T1.park_id = T2.park_id 
+        WHERE T1.year = #{year} 
+        AND T2.park_name = #{parkName}
+    </select>
+
+</mapper>

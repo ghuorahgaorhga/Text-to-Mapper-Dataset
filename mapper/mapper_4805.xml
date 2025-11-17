@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bookreview.mapper.BookMapper">
+    <select id="getAverageReadersByType_5461afa9-1504-4ca3-9c58-7d9703f74fc1" parameterType="java.lang.String" resultType="java.lang.Double">
+        SELECT AVG(T2.Readers_in_Million)
+        FROM book AS T1
+        JOIN review AS T2 ON T1.Book_ID = T2.Book_ID
+        WHERE T1.Type = #{type}
+    </select>
+</mapper>

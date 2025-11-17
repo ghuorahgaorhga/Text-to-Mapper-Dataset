@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.studentassessment.mapping.StudentCourseAttendanceMapper">
+    <select id="getMostRecentStudentByCourseID_0d6206f8-4170-43ef-8c5c-ca40b36e1877" parameterType="java.lang.Integer" resultType="java.lang.Integer">
+        SELECT student_id 
+        FROM student_course_attendance 
+        WHERE course_id = #{courseId} 
+        ORDER BY date_of_attendance DESC 
+        LIMIT 1
+    </select>
+</mapper>

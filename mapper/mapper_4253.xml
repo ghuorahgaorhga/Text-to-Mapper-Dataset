@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tvshow.mapper.TvChannelMapper">
+    <select id="getCountriesByCartoonWriter_1e9efdac-8f38-4415-9ab4-da4fe7924277" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT T1.country 
+        FROM TV_Channel AS T1 
+        JOIN cartoon AS T2 ON T1.id = T2.Channel 
+        WHERE T2.written_by = #{writtenBy}
+    </select>
+</mapper>

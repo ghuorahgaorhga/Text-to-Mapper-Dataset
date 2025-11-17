@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.entertainmentawards.mapper.FestivalDetailMapper">
+    
+    <select id="getChairNamesSortedByYear_94430bee-19fb-4704-b634-10ffc3d49988" resultType="java.lang.String">
+        SELECT Chair_Name 
+        FROM festival_detail 
+        ORDER BY YEAR ASC
+    </select>
+
+</mapper>

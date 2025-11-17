@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.productcatalog.mapper.CatalogContentsEntityMapper">
+    
+    
+    <select id="findProductsByPrice_479a6e20-7c0a-4770-8adc-0cead64420ec" parameterType="java.lang.Integer" resultMap="findProductsByPriceMap_5ff8793b-e422-4881-a065-3f70a1d95f1a">
+        SELECT catalog_entry_name, capacity
+        FROM Catalog_Contents
+        WHERE price_in_dollars &gt; #{price}
+    </select>
+    
+
+    <resultMap id="findProductsByPriceMap_5ff8793b-e422-4881-a065-3f70a1d95f1a" type="com.productcatalog.entity.CatalogContentsEntity">
+        <result column="catalog_entry_name" property="catalogEntryName"/>
+        <result column="capacity" property="capacity"/>
+    </resultMap>
+</mapper>

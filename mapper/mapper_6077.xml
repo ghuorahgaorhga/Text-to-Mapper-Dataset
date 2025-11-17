@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.machinerepair.mapper.MachineMapper">
+    <select id="findMachinesByTeams_b9cfa8ef-57d7-4f02-b375-72e5983c4e72" parameterType="java.util.List" resultType="com.machinerepair.entity.MachineEntity">
+        SELECT
+            Machine_ID as machineId,
+            Making_Year as makingYear,
+            Class as clazz,
+            Team as team,
+            Machine_series as machineSeries
+        FROM
+            machine
+        WHERE
+            Team IN
+            <foreach close=")" collection="list" item="teamName" open="(" separator=",">
+                #{teamName}
+            </foreach>
+    </select>
+</mapper>

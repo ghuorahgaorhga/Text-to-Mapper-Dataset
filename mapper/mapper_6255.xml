@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.productsforhire.mapper.CustomersEntityMapper">
+    <resultMap id="CustomerWithConditionalCouponResultMap_10344cf3-04b3-4009-afbe-21d63ba8bd83" type="com.productsforhire.entity.CustomersEntity">
+        <id column="c_customer_id" property="customerId"/>
+        <result column="c_first_name" property="firstName"/>
+        <result column="c_last_name" property="lastName"/>
+        <result column="c_good_or_bad_customer" property="goodOrBadCustomer"/>
+        <discriminator column="c_good_or_bad_customer" javaType="java.lang.String">
+            <case value="good">
+                <association javaType="com.productsforhire.entity.DiscountCouponsEntity" property="discountCouponsEntity">
+                    <id column="dc_coupon_id" property="couponId"/>
+                    <result column="dc_date_issued" property="dateIssued"/>
+                    <result column="dc_coupon_amount" property="couponAmount"/>
+                </association>
+            </case>
+        </discriminator>
+    </resultMap>
+
+    <select id="findCustomerWithCouponStatus_24e92928-3f82-48cf-9894-dce279e0d40d" parameterType="java.lang.Integer" resultMap="CustomerWithConditionalCouponResultMap_10344cf3-04b3-4009-afbe-21d63ba8bd83">
+        SELECT
+            c.customer_id as c_customer_id,
+            c.first_name as c_first_name,
+            c.last_name as c_last_name,
+            c.good_or_bad_customer as c_good_or_bad_customer,
+            c.coupon_id as c_coupon_id,
+            dc.coupon_id as dc_coupon_id,
+            dc.date_issued as dc_date_issued,
+            dc.coupon_amount as dc_coupon_amount
+        FROM
+            Customers c
+        LEFT JOIN
+            Discount_Coupons dc ON c.coupon_id = dc.coupon_id
+        WHERE c.customer_id = #{id}
+    </select>
+</mapper>

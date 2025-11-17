@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.realestaterentals.mapper.PropertiesMapper">
+    
+    
+    <select id="selectPropertyWithLowestPrice_f829734e-fc69-41fe-8395-4befce108567" resultMap="selectPropertyWithLowestPriceMap_9df4dc16-cb6e-49df-be09-8cde4922325c">
+        SELECT property_id, vendor_requested_price
+        FROM Properties
+        ORDER BY vendor_requested_price
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="selectPropertyWithLowestPriceMap_9df4dc16-cb6e-49df-be09-8cde4922325c" type="com.realestaterentals.entity.PropertiesEntity">
+        <result column="property_id" property="propertyId"/>
+        <result column="vendor_requested_price" property="vendorRequestedPrice"/>
+    </resultMap>
+</mapper>

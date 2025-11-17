@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.partypeople.mapper.MemberMapper">
+    <select id="getCommonMembers_4b9394be-88d9-4943-b4d6-bb515ad22025" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT member_name FROM member WHERE party_id = #{partyId1}
+        INTERSECT
+        SELECT member_name FROM member WHERE party_id = #{partyId2}
+    </select>
+</mapper>

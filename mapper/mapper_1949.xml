@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college1.mapper.EmployeeMapper">
+  <resultMap id="findProfessorDetailsMap_a4b997e4-612c-4984-8a23-45a47acfba3b" type="com.college1.entity.ProfessorEntity">
+    <result column="prof_office" property="profOffice"/>
+    <association javaType="com.college1.entity.EmployeeEntity" property="employeeEntity">
+      <result column="emp_fname" property="empFname"/>
+    </association>
+  </resultMap>
+  <select id="findProfessorDetails_97479b70-2e09-452b-92fe-e76fc3ffb0bf" parameterType="java.util.Map" resultMap="findProfessorDetailsMap_a4b997e4-612c-4984-8a23-45a47acfba3b">
+    SELECT T1.emp_fname ,  T2.prof_office 
+    FROM employee AS T1 
+    JOIN professor AS T2 
+      ON T1.emp_num  =  T2.emp_num 
+    JOIN department AS T3 
+      ON T3.dept_code  =  T2.dept_code 
+    WHERE T3.dept_name  =  #{deptName} 
+      AND T2.prof_high_degree  =  #{profHighDegree}
+  </select>
+</mapper>

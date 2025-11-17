@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.world1.mapper.CityEntityMapper">
+    <resultMap id="CityWithCountryResultMap_03c7615f-7ecc-415e-9c55-9be06bb4c5e5" type="com.world1.entity.CityEntity">
+        <id column="city_id" property="iD"/>
+        <result column="city_name" property="name"/>
+        <result column="city_district" property="district"/>
+        <result column="city_population" property="population"/>
+        <association javaType="com.world1.entity.CountryEntity" property="countryEntity">
+            <id column="country_code" property="code"/>
+            <result column="country_name" property="name"/>
+            <result column="country_continent" property="continent"/>
+            <result column="country_region" property="region"/>
+        </association>
+    </resultMap>
+
+    <select id="findCitiesWithCountryInfo_b18754e9-2da7-4a2b-85bb-69c65f03ef06" parameterType="map" resultMap="CityWithCountryResultMap_03c7615f-7ecc-415e-9c55-9be06bb4c5e5">
+        SELECT
+            c.ID as city_id,
+            c.Name as city_name,
+            c.District as city_district,
+            c.Population as city_population,
+            co.Code as country_code,
+            co.Name as country_name,
+            co.Continent as country_continent,
+            co.Region as country_region
+        FROM
+            city c
+        JOIN
+            country co ON c.CountryCode = co.Code
+        <where>
+            <if test="countryCode != null and countryCode != ''">
+                c.CountryCode = #{countryCode}
+            </if>
+            <if test="minPopulation != null">
+                AND c.Population &gt; #{minPopulation}
+            </if>
+        </where>
+        ORDER BY c.Population DESC
+    </select>
+</mapper>

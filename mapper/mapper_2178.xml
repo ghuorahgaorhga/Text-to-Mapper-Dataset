@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.programshare.mapper.ChannelMapper">
+  <select id="findTotalPercentageShareByOwner_e5dcbb9a-e3af-4cdb-882a-63f29670389e" parameterType="java.lang.String" resultType="java.lang.Double">
+    SELECT sum(Share_in_percent) FROM channel WHERE OWNER = #{owner}
+  </select>
+</mapper>

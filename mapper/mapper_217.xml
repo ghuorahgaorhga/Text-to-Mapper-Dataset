@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight1.mapper.EmployeeMapper">
+    <select id="selectTop3LowestSalariedEmployees_5a5da4bc-4793-4ab8-90e8-8a4996300ed9" resultType="java.lang.String">
+        SELECT name
+        FROM Employee
+        ORDER BY salary ASC
+        LIMIT 3
+    </select>
+</mapper>

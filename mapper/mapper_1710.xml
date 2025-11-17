@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.icfp1.mapper.AuthorsMapper">
+  <select id="selectAuthorsLnameByPaperTitle_0ae970c7-ec3f-43b0-bf22-0e1bbd64eb52" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT t1.lname 
+    FROM authors AS t1 
+    JOIN authorship AS t2 ON t1.authid = t2.authid 
+    JOIN papers AS t3 ON t2.paperid = t3.paperid 
+    WHERE t3.title LIKE '%'|| #{title} || '%'
+  </select>
+</mapper>

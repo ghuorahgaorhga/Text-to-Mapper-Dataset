@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.epinions1.mapper.ItemMapper">
+    
+    
+    <select id="findHighestRatedItem_a8cae250-de7c-4bc7-b2bd-d0fc1393a975" resultMap="findHighestRatedItemMap_43a80902-e72e-44cc-9ed8-95842ae5a562">
+        SELECT T1.title,
+               T1.i_id
+        FROM item AS T1
+                 JOIN review AS T2 ON T1.i_id = T2.i_id
+        GROUP BY T2.i_id
+        ORDER BY avg(T2.rating) DESC
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="findHighestRatedItemMap_43a80902-e72e-44cc-9ed8-95842ae5a562" type="com.epinions1.entity.ItemEntity">
+        <result column="title" property="title"/>
+        <result column="i_id" property="iId"/>
+    </resultMap>
+</mapper>

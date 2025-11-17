@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.companyemployee.mapper.CompanyMapper">
+    <select id="listCompanyNamesWithHighSales_f7c9e993-6a6f-4d58-a057-776fcb371950" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT name
+        FROM company
+        WHERE Sales_in_Billion &gt; #{salesThreshold}
+        ORDER BY Sales_in_Billion, Profits_in_Billion DESC
+    </select>
+</mapper>

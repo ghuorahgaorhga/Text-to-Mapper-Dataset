@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.book2.mapper.BookMapper">
+    <select id="listWritersInAscendingOrder_2ba706db-5a86-4b6e-b38e-e4746c1d5fec" resultType="java.lang.String">
+        SELECT Writer FROM book ORDER BY Writer ASC
+    </select>
+</mapper>

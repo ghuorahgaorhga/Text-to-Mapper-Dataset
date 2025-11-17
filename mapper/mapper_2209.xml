@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.elearning.mapper.CourseAuthorsAndTutorsMapper">
+
+  <resultMap id="CourseAuthorResult_8b838309-fcb6-4377-a35b-9548edf48cdb" type="com.elearning.entity.CourseAuthorsAndTutorsEntity">
+    <id column="author_id" property="authorId"/>
+    <result column="personal_name" property="personalName"/>
+    <result column="family_name" property="familyName"/>
+  </resultMap>
+
+  <select id="findTopCourseAuthor_6b8a632b-6e56-408a-9f2f-e409bc7a10f9" resultMap="CourseAuthorResult_8b838309-fcb6-4377-a35b-9548edf48cdb">
+    SELECT T1.personal_name, T1.family_name, T2.author_id
+    FROM Course_Authors_and_Tutors AS T1
+    JOIN Courses AS T2
+    ON T1.author_id = T2.author_id
+    GROUP BY T2.author_id
+    ORDER BY COUNT(*) DESC
+    LIMIT 1
+  </select>
+
+</mapper>

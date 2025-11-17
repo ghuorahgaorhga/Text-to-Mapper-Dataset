@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.manufactory1.mapper.ManufacturersMapper">
+    
+    
+    <select id="findAllManufacturers_7927f939-2e18-44ee-80e9-6b2175c64a72" resultMap="findAllManufacturersMap_34d0c2a1-f2db-43a2-ad06-88ad6512126c">
+        SELECT name, headquarter, revenue FROM manufacturers ORDER BY revenue DESC
+    </select>
+    
+
+    <resultMap id="findAllManufacturersMap_34d0c2a1-f2db-43a2-ad06-88ad6512126c" type="com.manufactory1.entity.ManufacturersEntity">
+        <result column="name" property="name"/>
+        <result column="headquarter" property="headquarter"/>
+        <result column="revenue" property="revenue"/>
+    </resultMap>
+</mapper>

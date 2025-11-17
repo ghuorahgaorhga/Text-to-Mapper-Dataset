@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.stationweather.mapper.TrainMapper">
+    <resultMap id="TrainWithFilteredStationsResultMap_5eee95f6-2288-4dae-bb32-4a3e5587c2da" type="com.stationweather.entity.TrainEntity">
+        <id column="train_id" property="id"/>
+        <result column="train_number" property="trainNumber"/>
+        <result column="train_name" property="name"/>
+        <collection ofType="com.stationweather.entity.StationEntity" property="stationList">
+            <id column="station_id" property="id"/>
+            <result column="station_network_name" property="networkName"/>
+            <collection ofType="com.stationweather.entity.WeeklyWeatherEntity" property="weeklyWeatherList">
+                <result column="day_of_week" property="dayOfWeek"/>
+                <result column="wind_speed_mph" property="windSpeedMph"/>
+            </collection>
+        </collection>
+    </resultMap>
+
+    <select id="findTrainWithStationsByWeather_c4ef67bc-adef-4fb8-b0fb-a0cd3a67f1cc" parameterType="map" resultMap="TrainWithFilteredStationsResultMap_5eee95f6-2288-4dae-bb32-4a3e5587c2da">
+        SELECT
+            t.id AS train_id, t.train_number, t.name AS train_name,
+            s.id AS station_id, s.network_name AS station_network_name,
+            w.day_of_week, w.wind_speed_mph
+        FROM
+            train t
+        JOIN route r ON t.id = r.train_id
+        JOIN station s ON r.station_id = s.id
+        JOIN weekly_weather w ON s.id = w.station_id
+        <where>
+            t.id = #{trainId}
+            <if test="maxWindSpeed != null">
+                AND w.wind_speed_mph &lt;= #{maxWindSpeed}
+            </if>
+            <if test="daysOfWeek != null and !daysOfWeek.isEmpty()">
+                AND w.day_of_week IN
+                <foreach close=")" collection="daysOfWeek" item="day" open="(" separator=",">
+                    #{day}
+                </foreach>
+            </if>
+        </where>
+    </select>
+</mapper>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wine1.mapper.AppellationsMapper">
+    <select id="findTopCountyByWineScore_c3f0c4f4-4952-45b6-bc8e-226bb3bbbe1b" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT T1.County 
+        FROM APPELLATIONS AS T1 
+        JOIN WINE AS T2 
+        ON T1.Appelation = T2.Appelation 
+        WHERE T2.Score &gt; #{score} 
+        GROUP BY T1.County 
+        ORDER BY count(*) DESC 
+        LIMIT 1
+    </select>
+</mapper>

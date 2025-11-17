@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandinvoices.mapper.FinancialTransactionsMapper">
+	
+    
+	<select id="getTransactionTypesAndTotalAmount_92f65e13-f1f3-441b-8448-33956f50e64c" resultMap="getTransactionTypesAndTotalAmountMap_7ee6c462-77a6-45e9-9b80-f55dbce184c9">
+        SELECT transaction_type, SUM(transaction_amount)
+        FROM Financial_transactions
+        GROUP BY transaction_type
+    </select>
+	
+
+	<resultMap id="getTransactionTypesAndTotalAmountMap_7ee6c462-77a6-45e9-9b80-f55dbce184c9" type="java.util.Map">
+		<result column="transaction_type" property="transcationType"/>
+		<result column="SUM(transaction_amount)" property="totalAmount"/>
+	</resultMap>
+</mapper>

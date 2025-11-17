@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bakery1.mapper.CustomersEntityMapper">
+    <select id="findCustomersByIds_09a10592-d22e-4e44-8854-46d3c7940f12" parameterType="java.util.List" resultType="com.bakery1.entity.CustomersEntity">
+        SELECT
+            Id, LastName, FirstName
+        FROM
+            customers
+        WHERE
+            Id IN
+        <foreach close=")" collection="list" item="id" open="(" separator=",">
+            #{id}
+        </foreach>
+    </select>
+</mapper>

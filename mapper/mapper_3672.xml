@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wine.mapper.WineMapper">
+	
+  
+	<select id="getAvgPriceAndCases_8d5f3387-c6ab-406c-949d-3d80692ce628" parameterType="com.wine1.entity.WineEntity" resultMap="getAvgPriceAndCasesMap_a33fe744-bcf7-4a62-b54d-52e93f12e975">
+    SELECT AVG(Price) , AVG(Cases) FROM WINE WHERE YEAR = #{year} AND Grape = #{grape}
+  </select>
+	
+
+	<resultMap id="getAvgPriceAndCasesMap_a33fe744-bcf7-4a62-b54d-52e93f12e975" type="java.util.Map">
+		<result column="AVG(Price)" property="avgPrice"/>
+		<result column="AVG(Cases)" property="avgCases"/>
+	</resultMap>
+</mapper>

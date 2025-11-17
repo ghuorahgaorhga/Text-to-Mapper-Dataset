@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.movie1.mapper.MovieMapper">
+	
+  
+	<select id="getDirectorReviewCount_612981de-383f-4b84-aad2-d9e3b590fd73" resultMap="getDirectorReviewCountMap_b4472f10-540b-4b15-8e0d-42dc6462de33">
+    SELECT count(*), T1.director FROM Movie AS T1
+    JOIN Rating AS T2 ON T1.mID = T2.mID
+    GROUP BY T1.director
+  </select>
+	
+
+	<resultMap id="getDirectorReviewCountMap_b4472f10-540b-4b15-8e0d-42dc6462de33" type="java.util.Map">
+		<result column="count(*)" property="reviewCount"/>
+		<result column="director" property="director"/>
+	</resultMap>
+</mapper>

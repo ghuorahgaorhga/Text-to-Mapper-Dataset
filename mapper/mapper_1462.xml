@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.movie1.mapper.MovieMapper">
+  <resultMap id="getReviewerMovieRatingsMap_159953e4-2eb4-47fe-b0d1-adbef24e7b1c" type="com.movie1.entity.RatingEntity">
+    <result column="stars" property="stars"/>
+    <result column="ratingDate" property="ratingDate"/>
+    <association javaType="com.movie1.entity.MovieEntity" property="movieEntity">
+      <result column="title" property="title"/>
+    </association>
+    <association javaType="com.movie1.entity.ReviewerEntity" property="reviewerEntity">
+      <result column="name" property="name"/>
+    </association>
+  </resultMap>
+  <select id="getReviewerMovieRatings_554e52b5-6d08-4204-8820-7c1c7054c104" resultMap="getReviewerMovieRatingsMap_159953e4-2eb4-47fe-b0d1-adbef24e7b1c">
+    SELECT 
+      T3.name, 
+      T2.title, 
+      T1.stars, 
+      T1.ratingDate 
+    FROM Rating AS T1 
+      JOIN Movie AS T2 ON T1.mID = T2.mID 
+      JOIN Reviewer AS T3 ON T1.rID = T3.rID 
+    ORDER BY 
+      T3.name, 
+      T2.title, 
+      T1.stars
+  </select>
+</mapper>

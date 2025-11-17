@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sakila1.mapper.AddressMapper">
+    <select id="countAddressesByDistrict_673c7b7c-3b07-4ab7-a9e4-7cb968b66944" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT count(*) FROM address WHERE district = #{district}
+    </select>
+</mapper>

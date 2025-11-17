@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.world1.mapper.CountryMapper">
+    <select id="getCountriesByIndepYear_a504d192-2205-4289-a93d-25b45eff895c" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT Name
+        FROM country
+        WHERE IndepYear &gt; #{indepYear}
+    </select>
+</mapper>

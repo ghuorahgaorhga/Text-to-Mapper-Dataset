@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pilot1.mapper.PilotskillsMapper">
+    <select id="findPilotsWithSpecificPlane_aa77d79c-1b98-49bc-b12d-bb7b5c7a0bcd" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT pilot_name
+        FROM pilotskills
+        WHERE plane_name = #{planeName1}
+        EXCEPT
+        SELECT pilot_name
+        FROM pilotskills
+        WHERE plane_name = #{planeName2}
+    </select>
+</mapper>

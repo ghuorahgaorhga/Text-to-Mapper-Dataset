@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.entrepreneur.mapper.EntrepreneurMapper">
+  <select id="getAverageMoneyRequested_8328e480-5e29-48fd-be3c-9f630a56a83f" resultType="java.lang.Double">
+    SELECT avg(Money_Requested) FROM entrepreneur
+  </select>
+</mapper>

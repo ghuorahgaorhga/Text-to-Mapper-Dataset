@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.partyhost.mapper.PartyMapper">
+  <select id="selectPartyThemesOrderByNumberOfHosts_22e050eb-27b8-4ed3-be3f-33f67618bed9" resultType="java.lang.String">
+    SELECT Party_Theme
+    FROM party
+    ORDER BY Number_of_hosts ASC
+  </select>
+</mapper>

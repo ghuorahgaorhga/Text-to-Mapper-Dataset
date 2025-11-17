@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credramaworkshopgroups.mapper.DramaWorkshopGroupsMapper">
+	
+  
+	<select id="getCitiesWithDramaWorkshopGroupsCount_a0deab31-2a91-4d2d-87de-4891613f8f0c" resultMap="getCitiesWithDramaWorkshopGroupsCountMap_c6ed4e2c-d255-46da-ad81-1d986882bd85">
+    SELECT T1.City_Town, COUNT(*)
+    FROM Addresses AS T1 
+    JOIN Drama_Workshop_Groups AS T2 
+    ON T1.Address_ID = T2.Address_ID 
+    GROUP BY T1.City_Town
+  </select>
+	
+
+	<resultMap id="getCitiesWithDramaWorkshopGroupsCountMap_c6ed4e2c-d255-46da-ad81-1d986882bd85" type="java.util.Map">
+		<result column="City_Town" property="cityTown"/>
+		<result column="COUNT(*)" property="groupCount"/>
+	</resultMap>
+</mapper>

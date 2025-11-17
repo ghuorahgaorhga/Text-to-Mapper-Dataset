@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college3.mapper.FacultyMapper">
+    
+    
+    <select id="findFacultiesByDepartment_86b9f405-74a6-4c5c-af3b-24012b6c8afb" parameterType="java.lang.Integer" resultMap="findFacultiesByDepartmentMap_c2f7925f-93dc-49e2-860d-f10db64d483f">
+        SELECT T1.Fname, T1.Lname
+        FROM FACULTY AS T1
+        JOIN MEMBER_OF AS T2
+        ON T1.FacID = T2.FacID
+        WHERE T2.DNO = #{dNO}
+    </select>
+    
+
+    <resultMap id="findFacultiesByDepartmentMap_c2f7925f-93dc-49e2-860d-f10db64d483f" type="com.college3.entity.FacultyEntity">
+        <result column="fname" property="fname"/>
+        <result column="lname" property="lname"/>
+    </resultMap>
+</mapper>

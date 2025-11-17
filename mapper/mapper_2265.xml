@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hospital1.mapper.PatientMapper">
+    <select id="countPatientsByPhysicianName_b803a2d3-b68a-4442-84ed-6a2c02d8cbf0" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT count(T1.SSN) 
+        FROM patient AS T1 
+        JOIN prescribes AS T2 ON T1.SSN = T2.patient 
+        JOIN physician AS T3 ON T2.physician = T3.employeeid 
+        WHERE T3.name = #{name}
+    </select>
+</mapper>

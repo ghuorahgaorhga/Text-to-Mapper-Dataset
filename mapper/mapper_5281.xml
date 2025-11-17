@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.realestaterentals.mapper.UsersMapper">
+    
+
+    <select id="getUserNamesForOwnedProperties_9c44d755-50c1-43bc-bb31-3bb64772302d" resultMap="getUserNamesForOwnedPropertiesMap_6199483a-a699-47fa-9faf-1614562c11f1">
+    SELECT 
+        T2.first_name,
+        T2.middle_name,
+        T2.last_name
+    FROM 
+        Properties AS T1
+    JOIN 
+        Users AS T2 ON T1.owner_user_id = T2.user_id
+    WHERE 
+        T1.property_address_id = T2.user_address_id
+    </select>
+    
+
+    <resultMap id="getUserNamesForOwnedPropertiesMap_6199483a-a699-47fa-9faf-1614562c11f1" type="com.realestaterentals.entity.UsersEntity">
+        <result column="first_name" property="firstName"/>
+        <result column="middle_name" property="middleName"/>
+        <result column="last_name" property="lastName"/>
+    </resultMap>
+</mapper>

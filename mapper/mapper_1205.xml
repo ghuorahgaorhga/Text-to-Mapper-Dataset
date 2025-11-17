@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gascompany.mapper.GasStationMapper">
+    <select id="selectAllLocationsOrderByOpenYear_bca4afbe-5d7b-4f5e-a771-ecc77d470913" resultType="java.lang.String">
+        SELECT Location
+        FROM gas_station
+        ORDER BY open_year
+    </select>
+</mapper>

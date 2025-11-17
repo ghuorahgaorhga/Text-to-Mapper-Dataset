@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.countrylanguage.mapper.CountriesMapper">
+    <select id="listCountryNamesByEducationScoreDesc_3a055d78-a5ce-4eb4-ac67-2e2e08ced0fe" resultType="java.lang.String">
+        SELECT name FROM countries ORDER BY education_score DESC
+    </select>
+</mapper>

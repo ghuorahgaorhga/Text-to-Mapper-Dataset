@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight4.mapper.RouteMapper">
+  <resultMap id="findTopAirlinesByRoutesMap_f31925c0-4e7a-4ef4-ae11-f5463fcc5cfa" type="com.flight4.entity.RoutesEntity">
+    <result column="alid" property="alid"/>
+    <association javaType="com.flight4.entity.AirlinesEntity" property="airlinesEntity">
+      <result column="name" property="name"/>
+    </association>
+  </resultMap>
+  <select id="findTopAirlinesByRoutes_bc3c76e2-b5d5-4b93-b187-a3ed11d92906" resultMap="findTopAirlinesByRoutesMap_f31925c0-4e7a-4ef4-ae11-f5463fcc5cfa">
+    SELECT T1.name ,  T2.alid 
+    FROM airlines AS T1 
+    JOIN routes AS T2 ON T1.alid  =  T2.alid 
+    GROUP BY T2.alid 
+    ORDER BY count(*) DESC 
+    LIMIT 10
+  </select>
+  
+</mapper>

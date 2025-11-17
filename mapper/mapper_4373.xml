@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.orchestra.mapper.OrchestraMapper">
+	
+    
+	<select id="getRecordCompaniesAndOrchestraCount_43f96546-3e8d-4b31-b85d-74ba03814f76" resultMap="getRecordCompaniesAndOrchestraCountMap_3824fadd-d1ee-4ca7-9b05-37e3a999c372">
+        SELECT Record_Company, COUNT(*)
+        FROM orchestra
+        GROUP BY Record_Company
+    </select>
+	
+
+	<resultMap id="getRecordCompaniesAndOrchestraCountMap_3824fadd-d1ee-4ca7-9b05-37e3a999c372" type="java.util.Map">
+		<result column="Record_Company" property="recordCompany"/>
+		<result column="COUNT(*)" property="orchestraCount"/>
+	</resultMap>
+</mapper>

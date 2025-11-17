@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.manufacturer.mapper.FurnitureMapper">
+    
+  
+    <select id="findUnproducedFurniture_5b9c990d-fb29-425a-af76-9296aa1c4afd" resultMap="findUnproducedFurnitureMap_b8590c6a-22fd-45d6-8771-2095b5769ba6">
+    SELECT Market_Rate , name FROM furniture 
+    WHERE Furniture_ID NOT IN 
+    (SELECT Furniture_ID FROM furniture_manufacte)
+  </select>
+    
+
+    <resultMap id="findUnproducedFurnitureMap_b8590c6a-22fd-45d6-8771-2095b5769ba6" type="com.manufacturer.entity.FurnitureEntity">
+        <result column="Market_Rate" property="marketRate"/>
+        <result column="name" property="name"/>
+    </resultMap>
+</mapper>

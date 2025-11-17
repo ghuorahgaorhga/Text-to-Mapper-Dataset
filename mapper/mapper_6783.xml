@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vehicledriver.mapper.VehicleMapper">
+    <resultMap id="VehicleWithDriversResultMap_7f4d1bfa-fb16-4e77-a2c4-6eb2216ca040" type="com.vehicledriver.entity.VehicleEntity">
+        <id column="v_vehicle_id" property="vehicleId"/>
+        <result column="v_model" property="model"/>
+        <result column="v_build_year" property="buildYear"/>
+        <result column="v_power" property="power"/>
+        <collection ofType="com.vehicledriver.entity.DriverEntity" property="driverList">
+            <id column="d_driver_id" property="driverId"/>
+            <result column="d_name" property="name"/>
+        </collection>
+    </resultMap>
+
+    <select id="findVehiclesByModels_167077d5-6986-409f-84ea-832615bc69d9" parameterType="map" resultMap="VehicleWithDriversResultMap_7f4d1bfa-fb16-4e77-a2c4-6eb2216ca040">
+        SELECT
+            v.Vehicle_ID as v_vehicle_id,
+            v.Model as v_model,
+            v.Build_Year as v_build_year,
+            v.Power as v_power,
+            d.Driver_ID as d_driver_id,
+            d.Name as d_name
+        FROM
+            vehicle v
+        LEFT JOIN vehicle_driver vd ON v.Vehicle_ID = vd.Vehicle_ID
+        LEFT JOIN driver d ON vd.Driver_ID = d.Driver_ID
+        WHERE v.Model IN
+        <foreach close=")" collection="modelList" item="modelName" open="(" separator=",">
+            #{modelName}
+        </foreach>
+    </select>
+</mapper>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackinggrantsforresearch.mapper.OrganisationMapper">
+    
+    
+    <select id="getOrganisationsByType_ec360881-a41f-4858-af99-2f2c7d562b92" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT organisation_details
+        FROM Organisations AS T1
+        JOIN organisation_Types AS T2
+        ON T1.organisation_type  =  T2.organisation_type
+        WHERE T2.organisation_type_description  =  #{organisationTypeDescription}
+        ORDER BY organisation_details
+    </select>
+</mapper>

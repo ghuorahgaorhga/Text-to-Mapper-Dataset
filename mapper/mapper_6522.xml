@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cinema.mapper.CinemaMapper">
+    <resultMap id="BaseCinemaResultMap_eb657b05-8753-46b8-9f03-cf39627353ac" type="com.cinema.entity.CinemaEntity">
+        <id column="Cinema_ID" property="cinemaId"/>
+        <result column="Name" property="name"/>
+        <result column="Openning_year" property="openningYear"/>
+        <result column="Capacity" property="capacity"/>
+        <result column="Location" property="location"/>
+    </resultMap>
+
+    <select id="findCinemasDynamically_188ca669-9f96-4263-8f6b-b5d4c8b7d311" parameterType="map" resultMap="BaseCinemaResultMap_eb657b05-8753-46b8-9f03-cf39627353ac">
+        SELECT
+            Cinema_ID,
+            Name,
+            Openning_year,
+            Capacity,
+            Location
+        FROM
+            cinema
+        <where>
+            <if test="location != null and location != ''">
+                Location = #{location}
+            </if>
+            <if test="minCapacity != null">
+                AND Capacity &gt;= #{minCapacity}
+            </if>
+        </where>
+    </select>
+</mapper>

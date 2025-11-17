@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music1.mapper.QueryMapper">
+    
+    
+    <select id="selectArtistNameAndGenderByReleaseDate_9380968f-888c-4f90-a7fd-778522d7be88" parameterType="java.lang.String" resultMap="selectArtistNameAndGenderByReleaseDateMap_945da9cf-c7fa-4f52-a997-1ae1294b9966">
+        SELECT T1.artist_name, T1.gender
+        FROM artist AS T1
+        JOIN song AS T2 ON T1.artist_name = T2.artist_name
+        WHERE T2.releasedate LIKE #{releaseMonth}
+    </select>
+    
+
+    <resultMap id="selectArtistNameAndGenderByReleaseDateMap_945da9cf-c7fa-4f52-a997-1ae1294b9966" type="com.music1.entity.ArtistEntity">
+        <result column="artist_name" property="artistName"/>
+        <result column="gender" property="gender"/>
+    </resultMap>
+</mapper>

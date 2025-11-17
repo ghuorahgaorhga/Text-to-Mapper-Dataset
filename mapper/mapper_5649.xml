@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.advertisingagencies.mapper.StaffMapper">
+    <select id="countStaffNotInMeetings_cd58509b-b4db-4e65-93c5-7d6a92e5a636" resultType="java.lang.Integer">
+        SELECT count(*) 
+        FROM Staff 
+        WHERE staff_id NOT IN (
+          SELECT staff_id 
+          FROM Staff_in_meetings
+        )
+    </select>
+</mapper>

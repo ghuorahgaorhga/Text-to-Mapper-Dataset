@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.institutionsports.mapper.InstitutionMapper">
+    <resultMap id="InstitutionBaseResultMap_ed7a73e6-bdf6-4d92-b463-0acc5fd8a85f" type="com.institutionsports.entity.InstitutionEntity">
+        <id column="Institution_ID" property="institutionId"/>
+        <result column="Name" property="name"/>
+        <result column="Team" property="team"/>
+        <result column="Founded" property="founded"/>
+    </resultMap>
+
+    <select id="findInstitutionsByChampionshipNicknamesAndFoundedDate_49c61bca-0daa-48f2-8154-b2f5ac5fa992" parameterType="map" resultMap="InstitutionBaseResultMap_ed7a73e6-bdf6-4d92-b463-0acc5fd8a85f">
+        SELECT
+            i.Institution_ID, i.Name, i.Team, i.Founded
+        FROM
+            institution i
+        INNER JOIN
+            Championship c ON i.Institution_ID = c.Institution_ID
+        <where>
+            <if test="nicknames != null and !nicknames.isEmpty()">
+                c.Nickname IN
+                <foreach close=")" collection="nicknames" item="name" open="(" separator=",">
+                    #{name}
+                </foreach>
+            </if>
+            <if test="foundedAfter != null">
+                AND i.Founded &gt; #{foundedAfter}
+            </if>
+        </where>
+    </select>
+</mapper>

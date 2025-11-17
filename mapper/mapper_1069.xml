@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wrestler.mapper.WrestlerMapper">
+
+  <select id="selectNameWithFewestDaysHeld_611a1abf-b5e6-4d84-a53c-dde2088ec2da" resultType="java.lang.String">
+    SELECT Name FROM wrestler ORDER BY Days_held ASC LIMIT 1
+  </select>
+
+</mapper>

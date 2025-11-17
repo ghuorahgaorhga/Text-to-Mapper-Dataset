@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.planet1.mapper.ShipmentMapper">
+
+  <select id="selectShipmentsByManagerName_4dd293c1-1b79-4fb8-a7a9-683f196a876e" parameterType="java.lang.String" resultType="java.lang.Integer">
+    SELECT T1.ShipmentID 
+    FROM Shipment AS T1 
+    JOIN Employee AS T2 ON T1.Manager = T2.EmployeeID 
+    WHERE T2.Name = #{name}
+  </select>
+
+</mapper>

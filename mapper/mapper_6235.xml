@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.partyhost.mapper.PartyMapper">
+    <resultMap id="PartyResultMap_a2aee8b4-524a-445d-8e61-480bf1ccbf76" type="com.partyhost.entity.PartyEntity">
+        <id column="Party_ID" property="partyId"/>
+        <result column="Party_Theme" property="partyTheme"/>
+        <result column="Location" property="location"/>
+        <result column="First_year" property="firstYear"/>
+        <result column="Last_year" property="lastYear"/>
+        <result column="Number_of_hosts" property="numberOfHosts"/>
+    </resultMap>
+
+    <select id="findPartiesByHostCriteria_47e1c237-f7cc-42fe-a592-0b86414c3ebc" parameterType="map" resultMap="PartyResultMap_a2aee8b4-524a-445d-8e61-480bf1ccbf76">
+        SELECT DISTINCT
+            p.Party_ID, p.Party_Theme, p.Location, p.First_year, p.Last_year, p.Number_of_hosts
+        FROM 
+            party p
+        JOIN 
+            party_host ph ON p.Party_ID = ph.Party_ID
+        JOIN 
+            host h ON ph.Host_ID = h.Host_ID
+        <where>
+            <if test="nationality != null and nationality != ''">
+                h.Nationality = #{nationality}
+            </if>
+            <if test="isMainInCharge != null">
+                AND ph.Is_Main_in_Charge = #{isMainInCharge}
+            </if>
+        </where>
+    </select>
+</mapper>

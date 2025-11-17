@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.concertsinger.mapper.ConcertMapper">
+    
+    
+    <select id="getStadiumWithMostConcertsAfterYear_d666b542-0b0d-4f0d-ae9c-bdc2e08f65d3" parameterType="java.lang.Integer" resultMap="getStadiumWithMostConcertsAfterYearMap_4e499b29-4440-4f8d-93fe-baaefed515b9">
+        SELECT t2.name, t2.capacity 
+        FROM concert AS t1 
+        JOIN stadium AS t2 ON t1.stadium_id = t2.stadium_id 
+        WHERE t1.year &gt; #{year} 
+        GROUP BY t2.stadium_id 
+        ORDER BY COUNT(*) DESC 
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="getStadiumWithMostConcertsAfterYearMap_4e499b29-4440-4f8d-93fe-baaefed515b9" type="com.concertsinger.entity.StadiumEntity">
+        <result column="name" property="name"/>
+        <result column="capacity" property="capacity"/>
+    </resultMap>
+</mapper>

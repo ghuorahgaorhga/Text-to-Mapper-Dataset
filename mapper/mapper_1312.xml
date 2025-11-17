@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.formula1.mapper.DriversMapper">
+    
+  
+    <select id="findDriversParticipatedInBothRaces_8032cc97-0847-496c-ab98-8b5ae1736edd" parameterType="java.util.Map" resultMap="findDriversParticipatedInBothRacesMap_76df19e1-4bb2-4e87-a6eb-53984f731d51">
+    SELECT T2.driverid ,  T3.forename 
+    FROM races AS T1 
+    JOIN results AS T2 ON T1.raceid = T2.raceid 
+    JOIN drivers AS T3 ON T2.driverid = T3.driverid 
+    WHERE T1.name = #{raceName1}
+    INTERSECT
+    SELECT T2.driverid ,  T3.forename 
+    FROM races AS T1 
+    JOIN results AS T2 ON T1.raceid = T2.raceid 
+    JOIN drivers AS T3 ON T2.driverid = T3.driverid 
+    WHERE T1.name = #{raceName2}
+  </select>
+    
+
+    <resultMap id="findDriversParticipatedInBothRacesMap_76df19e1-4bb2-4e87-a6eb-53984f731d51" type="com.formula1.entity.DriversEntity">
+        <result column="driverid" property="driverId"/>
+        <result column="forename" property="forename"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.boat1.mapper.SailorsEntityMapper">
+    <resultMap id="SailorBasicInfoMap_e50604d5-47e1-4946-b6da-95bc347ffe2e" type="com.boat1.entity.SailorsEntity">
+        <id column="sid" property="sid"/>
+        <result column="name" property="name"/>
+        <result column="rating" property="rating"/>
+        <result column="age" property="age"/>
+    </resultMap>
+    
+    <select id="findSailorsWithNoRedBoatReservations_91a89b39-e2ce-4553-846f-846b9666d3ea" resultMap="SailorBasicInfoMap_e50604d5-47e1-4946-b6da-95bc347ffe2e">
+        SELECT 
+            s.sid, s.name, s.rating, s.age
+        FROM 
+            Sailors s
+        WHERE NOT EXISTS (
+            SELECT 1
+            FROM Reserves r
+            JOIN Boats b ON r.bid = b.bid
+            WHERE r.sid = s.sid AND b.color = 'red'
+        )
+    </select>
+</mapper>

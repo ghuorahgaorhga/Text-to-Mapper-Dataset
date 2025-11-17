@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.drivingschool.mapper.StaffMapper">
+  <select id="getStaffWhoDidNotGiveAnyLesson_fd9260e2-00c4-494c-8d43-5b5db7d1452e" resultType="java.lang.String">
+    SELECT first_name FROM Staff 
+    EXCEPT
+    SELECT T2.first_name FROM Lessons AS T1 
+    JOIN Staff AS T2 ON T1.staff_id = T2.staff_id
+  </select>
+</mapper>

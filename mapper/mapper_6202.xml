@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.aircraft.mapper.PilotEntityMapper">
+    <resultMap id="PilotWithMatchesResultMap_5f79f9af-1b08-432c-b881-58692c627fad" type="com.aircraft.entity.PilotEntity">
+        <id column="p_pilot_id" property="pilotId"/>
+        <result column="p_name" property="name"/>
+        <result column="p_age" property="age"/>
+        <collection ofType="com.aircraft.entity.MatchEntity" property="matchList">
+            <result column="m_round" property="round"/>
+            <result column="m_location" property="location"/>
+            <result column="m_country" property="country"/>
+            <result column="m_date" property="date"/>
+        </collection>
+    </resultMap>
+
+    <select id="findPilotWithMatchesById_194a0612-5b11-485a-a251-a56706493071" parameterType="int" resultMap="PilotWithMatchesResultMap_5f79f9af-1b08-432c-b881-58692c627fad">
+        SELECT
+            p.Pilot_Id as p_pilot_id,
+            p.Name as p_name,
+            p.Age as p_age,
+            m.Round as m_round,
+            m.Location as m_location,
+            m.Country as m_country,
+            m.Date as m_date
+        FROM `pilot` p
+        LEFT JOIN `match` m ON p.Pilot_Id = m.Winning_Pilot
+        WHERE p.Pilot_Id = #{pilotId}
+    </select>
+</mapper>

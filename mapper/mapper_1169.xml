@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.productsforhire.mapper.ProductsForHireMapper">
+    
+    
+    <select id="selectCutleryProductsUnderCost_ebab7908-2d8e-48e6-8cea-d6d986c0aef5" parameterType="java.util.Map" resultMap="selectCutleryProductsUnderCostMap_a00cb700-5824-4a2f-9eb0-888c0950f58c">
+        SELECT product_name, product_description 
+        FROM products_for_hire 
+        WHERE product_type_code = #{productTypeCode} 
+          AND daily_hire_cost &lt; #{dailyHireCost}
+    </select>
+    
+
+    <resultMap id="selectCutleryProductsUnderCostMap_a00cb700-5824-4a2f-9eb0-888c0950f58c" type="com.productsforhire.entity.ProductsForHireEntity">
+        <result column="product_name" property="productName"/>
+        <result column="product_description" property="productDescription"/>
+    </resultMap>
+</mapper>

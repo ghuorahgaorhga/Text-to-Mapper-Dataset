@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.documentmanagement.mapper.DocumentsMapper">
+    <resultMap id="BaseDocumentResultMap_6b078e92-563e-4d74-a3db-9426988fd02a" type="com.documentmanagement.entity.DocumentsEntity">
+        <id column="document_code" property="documentCode"/>
+        <result column="document_name" property="documentName"/>
+        <result column="document_structure_code" property="documentStructureCode"/>
+        <result column="access_count" property="accessCount"/>
+    </resultMap>
+
+    <select id="findDocumentsByCodeList_ba035a56-5dcf-453a-9857-f9a8c486c270" parameterType="map" resultMap="BaseDocumentResultMap_6b078e92-563e-4d74-a3db-9426988fd02a">
+        SELECT
+            document_code,
+            document_name,
+            document_structure_code,
+            access_count
+        FROM
+            Documents
+        <where>
+            <if test="documentCodes != null and !documentCodes.isEmpty()">
+                document_code IN
+                <foreach close=")" collection="documentCodes" item="code" open="(" separator=",">
+                    #{code}
+                </foreach>
+            </if>
+            <if test="structureCode != null and structureCode != ''">
+                AND document_structure_code = #{structureCode}
+            </if>
+        </where>
+    </select>
+</mapper>

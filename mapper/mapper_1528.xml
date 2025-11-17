@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.inn1.mapper.ReservationMapper">
+    
+  
+    <select id="findReservationsAboveBasePrice_3927a75b-cf3a-483b-9d6e-b71f460082d6" resultMap="findReservationsAboveBasePriceMap_83273d86-97d3-4872-b4ce-ae9ca162a5e2">
+    SELECT T1.firstname, T1.lastname
+    FROM Reservations AS T1
+    JOIN Rooms AS T2 ON T1.Room = T2.RoomId
+    WHERE T1.Rate - T2.basePrice &gt; 0
+  </select>
+    
+
+    <resultMap id="findReservationsAboveBasePriceMap_83273d86-97d3-4872-b4ce-ae9ca162a5e2" type="com.inn1.entity.ReservationsEntity">
+        <result column="firstname" property="firstName"/>
+        <result column="lastname" property="lastName"/>
+    </resultMap>
+</mapper>

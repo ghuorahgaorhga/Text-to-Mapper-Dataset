@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.aan1.mapper.AuthorMapper">
+    <select id="countAuthorsWithoutHighlyCitedPapers_2bcdc797-2afb-48cd-bb18-f906f11a6531" parameterType="java.lang.Integer" resultType="java.lang.Integer">
+        SELECT count(*) 
+        FROM Author 
+        WHERE Author_id NOT IN (
+            SELECT T2.author_id 
+            FROM Citation AS T1 
+            JOIN Author_list AS T2 ON T1.cited_paper_id = T2.paper_id 
+            GROUP BY T1.cited_paper_id 
+            HAVING count(DISTINCT T1.paper_id) &gt; #{citationThreshold}
+        )
+    </select>
+</mapper>

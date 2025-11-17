@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.academic.mapper.DomainMapper">
+    <resultMap id="DomainExplorerMap_f0eb4503-542f-4efd-ad95-7a2e89520d73" type="com.academic.entity.DomainEntity">
+        <id column="domain_id" property="did"/>
+        <result column="domain_name" property="name"/>
+        <collection ofType="com.academic.entity.ConferenceEntity" property="conferenceList" resultMap="com.academic.mapper.DomainMapper.NestedConferenceMap"/>
+    </resultMap>
+
+    <resultMap id="NestedConferenceMap_b45863d6-ffb8-400e-972f-3b63566eacd6" type="com.academic.entity.ConferenceEntity">
+        <id column="conf_id" property="cid"/>
+        <result column="conf_name" property="name"/>
+        <collection ofType="com.academic.entity.PublicationEntity" property="publicationList" resultMap="com.academic.mapper.DomainMapper.NestedPublicationAuthorMap"/>
+    </resultMap>
+
+    <resultMap id="NestedPublicationAuthorMap_2cc3f356-e84a-431d-9fdf-72ff7f6dcf42" type="com.academic.entity.PublicationEntity">
+        <id column="pub_id" property="pid"/>
+        <result column="pub_title" property="title"/>
+        <collection ofType="com.academic.entity.AuthorEntity" property="authorList">
+            <id column="author_id" property="aid"/>
+            <result column="author_name" property="name"/>
+        </collection>
+    </resultMap>
+
+    <select id="getDomainDeepDive_b864825c-8723-431d-8855-8417d4b718bd" parameterType="java.lang.String" resultMap="DomainExplorerMap_f0eb4503-542f-4efd-ad95-7a2e89520d73">
+        SELECT
+            d.did as domain_id, d.name as domain_name,
+            c.cid as conf_id, c.name as conf_name,
+            p.pid as pub_id, p.title as pub_title,
+            a.aid as author_id, a.name as author_name
+        FROM domain d
+        JOIN domain_conference dc ON d.did = dc.did
+        JOIN conference c ON dc.cid = c.cid
+        JOIN publication p ON c.cid = p.cid
+        JOIN writes w ON p.pid = w.pid
+        JOIN author a ON w.aid = a.aid
+        WHERE d.name = #{domainName}
+        ORDER BY c.name, p.title, a.name
+    </select>
+</mapper>

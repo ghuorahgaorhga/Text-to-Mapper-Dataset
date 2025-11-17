@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.network2.mapper.PersonFriendMapper">
+  <select id="findPersonWithOneFriend_afd6e4a8-d4dd-433a-9a55-06a4768cbeb7" resultType="java.lang.String">
+    SELECT name FROM PersonFriend GROUP BY name HAVING count(*) = 1
+  </select>
+</mapper>

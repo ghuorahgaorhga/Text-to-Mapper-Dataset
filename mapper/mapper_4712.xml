@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vehiclerent.mapper.RentingHistoryMapper">
+    <select id="selectMostPopularDiscountName_dc59fe54-f2af-4520-9ab3-5f78b748c4e2" resultType="java.lang.String">
+        SELECT T2.name
+        FROM renting_history AS T1
+        JOIN discount AS T2 ON T1.discount_id  =  T2.id
+        GROUP BY T2.id
+        ORDER BY count(*) DESC
+        LIMIT 1
+    </select>
+</mapper>

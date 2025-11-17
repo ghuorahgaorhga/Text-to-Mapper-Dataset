@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoctemplatemgt.mapper.DocumentsMapper">
+    <resultMap id="selectDocumentsByDescriptionMap_421f4140-40dd-4ad3-afb0-92b0ced65320" type="com.credoctemplatemgt.entity.DocumentsEntity">
+        <result column="document_name" property="documentName"/>
+        <result column="template_id" property="templateId"/>
+    </resultMap>
+    <select id="selectDocumentsByDescription_56765b20-35dd-4704-b80c-04fdb8595081" parameterType="java.lang.String" resultMap="selectDocumentsByDescriptionMap_421f4140-40dd-4ad3-afb0-92b0ced65320">
+        SELECT document_name, template_id FROM Documents
+        WHERE Document_Description LIKE '%' || #{description} || '%'
+    </select>
+</mapper>

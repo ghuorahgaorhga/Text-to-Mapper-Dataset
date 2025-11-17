@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bakery1.mapper.ReceiptsMapper">
+    <select id="findTopThreeDatesWithMostReceipts_3bacb90b-4f1d-4dfb-896b-f93930a48901" resultType="java.lang.String">
+        SELECT date
+        FROM receipts
+        GROUP BY date
+        ORDER BY count(*) DESC
+        LIMIT 3
+    </select>
+</mapper>

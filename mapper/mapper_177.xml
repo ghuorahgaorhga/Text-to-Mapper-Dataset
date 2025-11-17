@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.twitter1.mapper.UserTweetsMapper">
+	
+
+
+        
+	<select id="findUserAndTweetCount_5746735e-2a54-4ee5-94c8-c67248788f42" resultMap="findUserAndTweetCountMap_68696c0d-797a-49c9-9a75-1d3896c94322">
+            SELECT T1.name , count(*)
+            FROM user_profiles AS T1
+            JOIN tweets AS T2 ON T1.uid = T2.uid
+            GROUP BY T2.uid
+        </select>
+	
+
+    
+	<resultMap id="findUserAndTweetCountMap_68696c0d-797a-49c9-9a75-1d3896c94322" type="java.util.Map">
+		<result column="name" property="name"/>
+		<result column="count(*)" property="tweetCount"/>
+	</resultMap>
+</mapper>

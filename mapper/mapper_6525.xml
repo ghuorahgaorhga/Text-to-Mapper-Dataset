@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.schoolplayer.mapper.SchoolPerformanceEntityMapper">
+    <resultMap id="PerformanceWithSchoolResultMap_3faa488f-bf18-4808-a485-22595d55f7cc" type="com.schoolplayer.entity.SchoolPerformanceEntity">
+        <result column="sp_sid" property="schoolId"/>
+        <result column="sp_year" property="schoolYear"/>
+        <result column="sp_class_a" property="classA"/>
+        <result column="sp_class_aa" property="classAa"/>
+        <association javaType="com.schoolplayer.entity.SchoolEntity" property="schoolEntity">
+            <id column="s_id" property="schoolId"/>
+            <result column="s_name" property="school"/>
+            <result column="s_location" property="location"/>
+        </association>
+    </resultMap>
+
+    <select id="findPerformanceBySchoolId_1838460a-8400-4315-b3c6-7932c37ae1a5" parameterType="java.lang.Integer" resultMap="PerformanceWithSchoolResultMap_3faa488f-bf18-4808-a485-22595d55f7cc">
+        SELECT
+            sp.School_Id as sp_sid, sp.School_Year as sp_year, sp.Class_A as sp_class_a, sp.Class_AA as sp_class_aa,
+            s.School_ID as s_id, s.School as s_name, s.Location as s_location
+        FROM
+            school_performance sp
+        JOIN school s ON sp.School_Id = s.School_ID
+        WHERE
+            sp.School_Id = #{schoolId}
+    </select>
+</mapper>

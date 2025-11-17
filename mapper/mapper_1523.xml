@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.inn1.mapper.RoomsMapper">
+  <select id="getDecorByRoomName_5de4223d-ff56-45fd-b09b-addb03c6ad6f" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT decor FROM Rooms WHERE roomName = #{roomName}
+  </select>
+</mapper>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.insurancepolicies.mapper.ClaimsMapper">
+    
+
+  
+    <select id="getClaimWithMostSettlements_27734b1e-1e47-4128-ace8-56b3492463ae" resultMap="getClaimWithMostSettlementsMap_50e5b292-4c5f-4d8d-8c22-c96e06007b05">
+    SELECT T1.claim_id, T1.date_claim_made, COUNT(*)
+    FROM Claims T1
+    JOIN Settlements T2 ON T1.claim_id = T2.claim_id
+    GROUP BY T1.claim_id
+    ORDER BY COUNT(*) DESC
+    LIMIT 1
+  </select>
+    
+
+
+    <resultMap id="getClaimWithMostSettlementsMap_50e5b292-4c5f-4d8d-8c22-c96e06007b05" type="java.util.Map">
+        <result column="claim_id" property="claimId"/>
+        <result column="date_claim_made" property="dateClaimMade"/>
+        <result column="COUNT(*)" property="settlementCount"/>
+    </resultMap>
+</mapper>

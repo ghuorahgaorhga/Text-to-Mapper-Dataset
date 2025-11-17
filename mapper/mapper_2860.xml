@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.device.mapper.DeviceMapper">
+    <select id="countDevices_23d1193a-784d-49e2-af45-7c9b06c085ee" resultType="java.lang.Integer">
+        SELECT count(*) FROM device
+    </select>
+</mapper>

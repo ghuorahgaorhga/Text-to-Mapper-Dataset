@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandinvoices.mapper.OrdersMapper">
+    
+    
+    <select id="getCustomerWithMostOrders_9287ae90-1b23-4190-b634-69af45c93d2d" resultMap="getCustomerWithMostOrdersMap_358bd443-d91f-4067-9bc2-8f8c3a8ffdba">
+        SELECT T2.customer_last_name, T1.customer_id, T2.phone_number
+        FROM Orders AS T1
+        JOIN Customers AS T2 ON T1.customer_id = T2.customer_id
+        GROUP BY T1.customer_id
+        ORDER BY count(*) DESC
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="getCustomerWithMostOrdersMap_358bd443-d91f-4067-9bc2-8f8c3a8ffdba" type="com.customersandinvoices.entity.CustomersEntity">
+        <result column="customer_last_name" property="customerLastName"/>
+        <result column="customer_id" property="customerId"/>
+        <result column="phone_number" property="phoneNumber"/>
+    </resultMap>
+</mapper>

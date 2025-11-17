@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dorm1.mapper.StudentMapper">
+  <select id="selectStudentsByAge_4384f7a2-dc7d-4488-bd4c-f18c792c0ed9" parameterType="java.lang.Integer" resultType="java.lang.String">
+    SELECT fname FROM student WHERE age &gt; #{age}
+  </select>
+</mapper>

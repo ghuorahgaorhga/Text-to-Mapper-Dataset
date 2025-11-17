@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.videogame.mapper.RankOfTheYearMapper">
+    <select id="countPlayersByRank_0bebce4e-71c9-4ff0-8959-bc25e3f23270" parameterType="java.lang.Integer" resultType="java.lang.Integer">
+        SELECT count(*) FROM player WHERE Rank_of_the_year &lt;= #{rankOfTheYear}
+    </select>
+</mapper>

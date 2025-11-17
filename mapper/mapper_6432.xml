@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.concertsinger.mapper.SingerEntityMapper">
+    <resultMap id="SingerResultMap_347507fe-9ba2-4aed-8021-972a7a4ebe47" type="com.concertsinger.entity.SingerEntity">
+        <id column="singer_id" property="singerId"/>
+        <result column="singer_name" property="name"/>
+        <result column="singer_country" property="country"/>
+        <result column="song_name" property="songName"/>
+        <result column="singer_age" property="age"/>
+    </resultMap>
+
+    <select id="findSingersByCriteria_568faf5e-a99d-42d2-8b12-19506c7d02f9" parameterType="map" resultMap="SingerResultMap_347507fe-9ba2-4aed-8021-972a7a4ebe47">
+        SELECT
+            Singer_ID as singer_id,
+            Name as singer_name,
+            Country as singer_country,
+            Song_Name as song_name,
+            Age as singer_age
+        FROM singer
+        <where>
+            <if test="country != null and country != ''">
+                Country = #{country}
+            </if>
+            <if test="minAge != null">
+                AND Age &gt;= #{minAge}
+            </if>
+            <if test="isMale != null">
+                AND Is_male = #{isMale}
+            </if>
+        </where>
+    </select>
+</mapper>

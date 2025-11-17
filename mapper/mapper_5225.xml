@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.carroadrace.mapper.RaceMapper">
+    <select id="findTeamsWithMultipleWins_58cdc1ba-591b-4802-8992-9913b2b9f421" resultType="java.lang.String">
+        SELECT Winning_team
+        FROM race
+        GROUP BY Winning_team
+        HAVING count(*) &gt; 1
+    </select>
+</mapper>

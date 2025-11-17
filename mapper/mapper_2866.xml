@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.device.mapper.DeviceMapper">
+
+  <select id="countDistinctSoftwarePlatforms_372aef1c-1b2e-45ce-ba0a-18e9c5522526" resultType="java.lang.Integer">
+    SELECT count(DISTINCT Software_Platform) FROM device
+  </select>
+
+</mapper>

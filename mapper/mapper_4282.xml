@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.voter1.mapper.VotesMapper">
+    
+    
+    <select id="selectVoteDetails_9f677011-db89-49ab-9c11-7c4190ce614b" resultMap="selectVoteDetailsMap_f716f60e-1bcc-44e3-959d-357488053067">
+        SELECT vote_id, phone_number, state
+        FROM votes
+    </select>
+    
+
+    <resultMap id="selectVoteDetailsMap_f716f60e-1bcc-44e3-959d-357488053067" type="com.voter1.entity.VotesEntity">
+        <result column="vote_id" property="voteId"/>
+        <result column="phone_number" property="phoneNumber"/>
+        <result column="state" property="state"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.twitter1.mapper.UserProfilesMapper">
+    
+
+    
+    <select id="findUsersWithLessThanTwoTweets_67eadd8f-05ba-4273-adc5-719ea2d24ab2" resultMap="findUsersWithLessThanTwoTweetsMap_1f982945-6620-4d90-ae3f-20fc7d485874">
+        SELECT T1.name ,  T1.partitionid 
+        FROM user_profiles AS T1 
+        JOIN tweets AS T2 ON T1.uid  =  T2.uid 
+        GROUP BY T2.uid 
+        HAVING count(*)  &lt;  2
+    </select>
+    
+
+
+    <resultMap id="findUsersWithLessThanTwoTweetsMap_1f982945-6620-4d90-ae3f-20fc7d485874" type="com.twitter1.entity.UserProfilesEntity">
+        <result column="name" property="name"/>
+        <result column="partitionid" property="partitionid"/>
+    </resultMap>
+</mapper>

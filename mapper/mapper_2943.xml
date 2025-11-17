@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music2.mapper.VocalsMapper">
+    <select id="getSongWithMostVocals_38208181-a7e0-4694-a408-7e15ebc3156d" resultType="java.lang.String">
+        SELECT title 
+        FROM vocals AS T1 
+        JOIN songs AS T2 
+        ON T1.songId = T2.songId 
+        GROUP BY T1.songId 
+        ORDER BY COUNT(*) DESC 
+        LIMIT 1
+    </select>
+</mapper>

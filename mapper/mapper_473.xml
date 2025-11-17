@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chinook1.mapper.InvoiceMapper">
+    
+    
+    <select id="findInvoiceDatesByCustomerName_d6fce1f5-e59d-4b19-a827-ef8e47206121" parameterType="com.chinook1.entity.CustomerEntity" resultType="java.lang.String">
+        SELECT T2.InvoiceDate
+        FROM CUSTOMER AS T1
+        JOIN INVOICE AS T2 ON T1.CustomerId = T2.CustomerId
+        WHERE T1.FirstName = #{firstName}
+        AND T1.LastName = #{lastName}
+    </select>
+</mapper>

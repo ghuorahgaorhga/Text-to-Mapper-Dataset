@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dogkennels.mapper.ProfessionalsMapper">
+    
+    
+    <select id="selectProfessionalsByCity_ff9e7ad9-a5c1-4240-83f6-91d49973068c" parameterType="java.lang.String" resultMap="selectProfessionalsByCityMap_510ef7f7-f8b1-4807-8ffa-b97e9293012a">
+        SELECT role_code, street, city, state
+        FROM professionals
+        WHERE city LIKE '%' || #{citySubstring} || '%'
+    </select>
+    
+
+    <resultMap id="selectProfessionalsByCityMap_510ef7f7-f8b1-4807-8ffa-b97e9293012a" type="com.dogkennels.entity.ProfessionalsEntity">
+        <result column="role_code" property="roleCode"/>
+        <result column="street" property="street"/>
+        <result column="city" property="city"/>
+        <result column="state" property="state"/>
+    </resultMap>
+</mapper>

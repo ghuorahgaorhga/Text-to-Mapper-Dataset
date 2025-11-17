@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.electionrepresentative.mapper.ElectionMapper">
+    <select id="countElections_34081a82-a720-4e38-bc4a-d3ee5366f56d" resultType="java.lang.Integer">
+        SELECT count(*) FROM election
+    </select>
+</mapper>

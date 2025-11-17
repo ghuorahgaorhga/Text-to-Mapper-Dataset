@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.insuranceandeclaims.mapper.ClaimMapper">
+    <select id="getCustomerWithLargestClaim_48c33dc8-ff0f-481a-a403-d1e2fdb9bd6d" resultType="java.lang.String">
+        SELECT t3.customer_details
+        FROM claim_headers AS t1
+        JOIN policies AS t2 ON t1.policy_id = t2.policy_id
+        JOIN customers AS t3 ON t2.customer_id = t3.customer_id
+        WHERE t1.amount_claimed = (SELECT max(amount_claimed) FROM claim_headers)
+    </select>
+</mapper>

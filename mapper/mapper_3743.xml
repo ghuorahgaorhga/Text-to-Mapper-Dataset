@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.drivingschool.mapper.CustomerPaymentsMapper">
+    <select id="getTotalPaymentByCustomerName_bbb82805-c39e-4a0f-9a64-0b884f7694a1" parameterType="com.drivingschool.entity.CustomersEntity" resultType="java.lang.Double">
+        SELECT sum(T1.amount_payment) 
+        FROM Customer_Payments AS T1 
+        JOIN Customers AS T2 
+        ON T1.customer_id = T2.customer_id 
+        WHERE T2.first_name = #{firstName} AND T2.last_name = #{lastName}
+    </select>
+</mapper>

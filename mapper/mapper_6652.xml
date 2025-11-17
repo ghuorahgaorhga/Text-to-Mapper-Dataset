@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.clubleader.mapper.MemberEntityMapper">
+    <resultMap id="MemberWithClubsResultMap_4b5b99af-5642-4887-895d-47b70b9ac2c0" type="com.clubleader.entity.MemberEntity">
+        <id column="m_member_id" property="memberId"/>
+        <result column="m_name" property="name"/>
+        <result column="m_nationality" property="nationality"/>
+        <result column="m_age" property="age"/>
+        <collection ofType="com.clubleader.entity.ClubLeaderEntity" property="clubLeadersList">
+            <result column="cl_year_join" property="yearJoin"/>
+            <association javaType="com.clubleader.entity.ClubEntity" property="clubEntity">
+                <id column="c_club_id" property="clubId"/>
+                <result column="c_club_name" property="clubName"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findMemberWithClubsByName_4bd112e7-e3db-49a8-ab5f-3bca8d78680f" parameterType="java.lang.String" resultMap="MemberWithClubsResultMap_4b5b99af-5642-4887-895d-47b70b9ac2c0">
+        SELECT
+            m.Member_ID AS m_member_id,
+            m.Name AS m_name,
+            m.Nationality AS m_nationality,
+            m.Age AS m_age,
+            cl.Year_Join AS cl_year_join,
+            c.Club_ID AS c_club_id,
+            c.Club_Name AS c_club_name
+        FROM
+            member m
+        LEFT JOIN club_leader cl ON m.Member_ID = cl.Member_ID
+        LEFT JOIN club c ON cl.Club_ID = c.Club_ID
+        WHERE
+            m.Name = #{name}
+    </select>
+</mapper>

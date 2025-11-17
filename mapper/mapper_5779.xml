@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.rollercoaster.mapper.CountryMapper">
+    <resultMap id="CountryBatchWithCoastersResultMap_7d1b67a0-f573-405a-952b-fa3fe61b5d6d" type="com.rollercoaster.entity.CountryEntity">
+        <id column="c_id" property="countryId"/>
+        <result column="c_name" property="name"/>
+        <collection ofType="com.rollercoaster.entity.RollerCoasterEntity" property="rollerCoasterList">
+            <id column="rc_id" property="rollerCoasterId"/>
+            <result column="rc_name" property="name"/>
+            <result column="rc_park" property="park"/>
+        </collection>
+    </resultMap>
+
+    <select id="findCountriesWithCoastersByIds_0088f317-bb0f-4652-bcc2-d2a0e0bcca35" parameterType="list" resultMap="CountryBatchWithCoastersResultMap_7d1b67a0-f573-405a-952b-fa3fe61b5d6d">
+        SELECT
+            c.Country_ID as c_id,
+            c.Name as c_name,
+            rc.Roller_Coaster_ID as rc_id,
+            rc.Name as rc_name,
+            rc.Park as rc_park
+        FROM
+            country c
+        LEFT JOIN
+            roller_coaster rc ON c.Country_ID = rc.Country_ID
+        WHERE
+            c.Country_ID IN
+            <foreach close=")" collection="list" item="id" open="(" separator=",">
+                #{id}
+            </foreach>
+    </select>
+</mapper>

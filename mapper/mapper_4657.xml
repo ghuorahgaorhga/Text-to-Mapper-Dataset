@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.regionbuilding.mapper.BuildingMapper">
+    <resultMap id="selectBuildingAndRegionNamesMap_ed7947f2-1fc6-43f6-ae5e-9afe2e5a1a87" type="com.regionbuilding.entity.BuildingEntity">
+        <result column="buildingName" property="name"/>
+        <association javaType="com.regionbuilding.entity.RegionEntity" property="regionEntity">
+            <result column="regionName" property="name"/>
+        </association>
+    </resultMap>
+
+    <select id="selectBuildingAndRegionNames_31288ff3-0724-4bb1-b00e-9ad1649390a4" resultMap="selectBuildingAndRegionNamesMap_ed7947f2-1fc6-43f6-ae5e-9afe2e5a1a87">
+        SELECT T1.Name AS buildingName, T2.Name AS regionName
+        FROM building AS T1
+        JOIN region AS T2 ON T1.Region_ID = T2.Region_ID
+    </select>
+</mapper>

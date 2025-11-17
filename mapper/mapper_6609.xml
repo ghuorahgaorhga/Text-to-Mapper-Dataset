@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bbcchannels.mapper.DirectorMapper">
+    <resultMap id="DirectorWithChannelsAndProgramsResultMap_19b5311f-8466-4f83-bba8-0c50b6831776" type="com.bbcchannels.entity.DirectorEntity">
+        <id column="dir_id" property="directorId"/>
+        <result column="dir_name" property="name"/>
+        <result column="dir_age" property="age"/>
+        <collection ofType="com.bbcchannels.entity.ProgramEntity" property="programList">        <id column="prog_id" property="programId"/>
+        <result column="prog_title" property="title"/>
+        <result column="prog_start_year" property="startYear"/>
+        <association javaType="com.bbcchannels.entity.ChannelEntity" property="channelEntity">
+            <id column="chan_id" property="channelId"/>
+            <result column="chan_name" property="name"/>
+        </association>
+</collection>
+   </resultMap>
+    <select id="findDirectorWithProgramsAndChannelsByName_e222b857-27ae-4a83-86c5-648c6bbf1b00" parameterType="java.lang.String" resultMap="DirectorWithChannelsAndProgramsResultMap_19b5311f-8466-4f83-bba8-0c50b6831776">
+        SELECT
+            d.Director_ID as dir_id,
+            d.Name as dir_name,
+            d.Age as dir_age,
+            p.Program_ID as prog_id,
+            p.Title as prog_title,
+            p.Start_Year as prog_start_year,
+            c.Channel_ID as chan_id,
+            c.Name as chan_name
+        FROM
+            director d
+        LEFT JOIN
+            program p ON d.Director_ID = p.Director_ID
+        LEFT JOIN
+            channel c ON p.Channel_ID = c.Channel_ID
+        WHERE
+            d.Name = #{name}
+        ORDER BY c.Name, p.Start_Year
+    </select>
+</mapper>

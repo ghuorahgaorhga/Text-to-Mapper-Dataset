@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wine1.mapper.WineMapper">
+    <select id="findDistinctWineNamesByArea_83671b14-fb0d-4825-b4fe-616ad54e384b" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT DISTINCT T2.Name 
+        FROM APPELLATIONs AS T1 
+        JOIN WINE AS T2 ON T1.Appelation = T2.Appelation 
+        WHERE T1.Area = #{area}
+    </select>
+</mapper>

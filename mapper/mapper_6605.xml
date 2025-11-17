@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bakery1.mapper.ReceiptsEntityMapper">
+    <resultMap id="FullReceiptDetailsResultMap_1e47125f-6957-4acd-9a85-54b48a2247f0" type="com.bakery1.entity.ReceiptsEntity">
+        <id column="receipt_number" property="receiptNumber"/>
+        <result column="receipt_date" property="date"/>
+        <association javaType="com.bakery1.entity.CustomersEntity" property="customersEntity">
+            <id column="customer_id" property="id"/>
+            <result column="last_name" property="lastName"/>
+            <result column="first_name" property="firstName"/>
+        </association>
+        <collection ofType="com.bakery1.entity.ItemsEntity" property="itemsList">
+            <result column="item_ordinal" property="ordinal"/>
+            <association javaType="com.bakery1.entity.GoodsEntity" property="goodsEntity">
+                <id column="good_id" property="id"/>
+                <result column="good_flavor" property="flavor"/>
+                <result column="good_food" property="food"/>
+                <result column="good_price" property="price"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findFullReceiptDetails_96d12a1f-2bde-46ec-99ed-400ff5317506" parameterType="int" resultMap="FullReceiptDetailsResultMap_1e47125f-6957-4acd-9a85-54b48a2247f0">
+        SELECT 
+            r.ReceiptNumber as receipt_number, 
+            r.Date as receipt_date,
+            c.Id as customer_id, 
+            c.LastName as last_name, 
+            c.FirstName as first_name,
+            i.Ordinal as item_ordinal,
+            g.Id as good_id, 
+            g.Flavor as good_flavor, 
+            g.Food as good_food,
+            g.Price as good_price
+        FROM receipts r
+        JOIN customers c ON r.CustomerId = c.Id
+        JOIN items i ON r.ReceiptNumber = i.Receipt
+        JOIN goods g ON i.Item = g.Id
+        WHERE r.ReceiptNumber = #{receiptNumber}
+    </select>
+</mapper>

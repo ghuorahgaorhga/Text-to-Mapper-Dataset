@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.studentassessment.dao.CourseMapper">
+  <select id="countCoursesByStudentId_81871778-98a9-4869-9572-f2a4d97e8276" parameterType="java.lang.Integer" resultType="java.lang.Integer">
+    SELECT count(*) 
+    FROM courses AS T1 
+    JOIN student_course_attendance AS T2 
+    ON T1.course_id = T2.course_id 
+    WHERE T2.student_id = #{studentId}
+  </select>
+</mapper>

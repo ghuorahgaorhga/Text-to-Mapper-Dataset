@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college2.mapper.InstructorMapper">
+    
+
+
+  
+    <select id="findInstructorsWithCourses_67d7820c-4c25-460b-b6a7-69054f7644cc" resultMap="findInstructorsWithCoursesMap_87963233-7aa9-4ca6-b931-14c9f06e8a8f">
+    SELECT name, course_id
+    FROM instructor AS T1
+    JOIN teaches AS T2 ON T1.ID = T2.ID
+  </select>
+    
+
+
+    <resultMap id="findInstructorsWithCoursesMap_87963233-7aa9-4ca6-b931-14c9f06e8a8f" type="com.college2.entity.InstructorEntity">
+        <result column="name" property="name"/>
+        <collection ofType="com.college2.entity.TeachesEntity" property="teachesList">
+            <result column="course_id" property="courseId"/>
+        </collection>
+    </resultMap>
+</mapper>

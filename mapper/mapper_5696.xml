@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.voter2.mapper.StudentMapper">
+    <resultMap id="StudentWithVotingRecordsMap_aa504c4d-68b2-4aaa-b1ac-96b682292946" type="com.voter2.entity.StudentEntity">
+        <id column="s_stuID" property="stuID"/>
+        <result column="s_lName" property="lName"/>
+        <result column="s_fname" property="fname"/>
+        <collection ofType="com.voter2.entity.VotingRecordEntity" property="votingRecordList">
+            <result column="vr_registration_date" property="registrationDate"/>
+            <result column="vr_election_cycle" property="electionCycle"/>
+        </collection>
+    </resultMap>
+
+    <select id="findStudentsWithVotingHistoryByIds_318221ac-4bdb-4162-aa2d-60eb95911fcd" parameterType="java.util.List" resultMap="StudentWithVotingRecordsMap_aa504c4d-68b2-4aaa-b1ac-96b682292946">
+        SELECT
+            s.StuID as s_stuID,
+            s.LName as s_lName,
+            s.Fname as s_fname,
+            vr.Registration_Date as vr_registration_date,
+            vr.Election_Cycle as vr_election_cycle
+        FROM
+            Student s
+        LEFT JOIN
+            Voting_record vr ON s.StuID = vr.StuID
+        WHERE
+            s.StuID IN
+        <foreach close=")" collection="list" item="id" open="(" separator=",">
+            #{id}
+        </foreach>
+    </select>
+</mapper>

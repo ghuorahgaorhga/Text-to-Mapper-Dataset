@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.movie2.mapper.MoviesEntityMapper">
+    <select id="findMoviesByAdvancedSearch_8b3b4635-b773-4c7e-b25e-85695beef133" parameterType="map" resultType="com.movie2.entity.MoviesEntity">
+        SELECT Code, Title, Rating FROM Movies
+        <where>
+            <choose>
+                <when test="searchType == 'TITLE_EXACT' and searchValue != null">
+                    Title = #{searchValue}
+                </when>
+                <when test="searchType == 'RATING_LIST' and searchValues != null and !searchValues.isEmpty()">
+                    Rating IN
+                    <foreach close=")" collection="searchValues" item="rating" open="(" separator=",">
+                        #{rating}
+                    </foreach>
+                </when>
+                <otherwise>
+                    -- Return nothing or a default condition if searchType is invalid
+                    1 = 0
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

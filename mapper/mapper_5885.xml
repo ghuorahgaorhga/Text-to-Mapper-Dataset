@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.behaviormonitoring.mapper.StudentsEntityMapper">
+    <resultMap id="StudentWithDetentionsAndTeachersResultMap_4547d2bb-a62d-4cb4-905f-8ad4b8f1c913" type="com.behaviormonitoring.entity.StudentsEntity">
+        <id column="student_id" property="studentId"/>
+        <result column="s_first_name" property="firstName"/>
+        <result column="s_last_name" property="lastName"/>
+        <collection ofType="com.behaviormonitoring.entity.DetentionEntity" property="detentionList">
+            <id column="detention_id" property="detentionId"/>
+            <result column="datetime_detention_start" property="datetimeDetentionStart"/>
+            <association javaType="com.behaviormonitoring.entity.TeachersEntity" property="teachersEntity">
+                <id column="teacher_id" property="teacherId"/>
+                <result column="t_first_name" property="firstName"/>
+                <result column="t_last_name" property="lastName"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findStudentsWithDetentionsInBatch_50a8edd7-bd7a-4114-9bd8-21216825a5c7" parameterType="java.util.List" resultMap="StudentWithDetentionsAndTeachersResultMap_4547d2bb-a62d-4cb4-905f-8ad4b8f1c913">
+        SELECT
+            s.student_id, s.first_name as s_first_name, s.last_name as s_last_name,
+            d.detention_id, d.datetime_detention_start,
+            t.teacher_id, t.first_name as t_first_name, t.last_name as t_last_name
+        FROM
+            Students s
+        LEFT JOIN
+            Students_in_Detention sid ON s.student_id = sid.student_id
+        LEFT JOIN
+            Detention d ON sid.detention_id = d.detention_id
+        LEFT JOIN
+            Teachers t ON d.teacher_id = t.teacher_id
+        WHERE
+            s.student_id IN
+            <foreach close=")" collection="list" item="studentId" open="(" separator=",">
+                #{studentId}
+            </foreach>
+    </select>
+</mapper>

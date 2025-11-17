@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.battledeath.mapper.BattleMapper">
+    
+    
+    <select id="getBattlesWithCasualtiesOver_2ca10d6d-f995-4a4d-94cd-9e6f021cbd54" parameterType="java.lang.Integer" resultMap="getBattlesWithCasualtiesOverMap_26d2f58d-0788-47f6-8623-44e51562fb3d">
+        SELECT 
+            T1.id, 
+            T1.name 
+        FROM 
+            battle AS T1 
+        JOIN 
+            ship AS T2 
+        ON 
+            T1.id = T2.lost_in_battle 
+        JOIN 
+            death AS T3 
+        ON 
+            T2.id = T3.caused_by_ship_id 
+        GROUP BY 
+            T1.id 
+        HAVING 
+            sum(T3.killed) &gt; #{casualtiesThreshold}
+    </select>
+    
+
+    <resultMap id="getBattlesWithCasualtiesOverMap_26d2f58d-0788-47f6-8623-44e51562fb3d" type="com.battledeath.entity.BattleEntity">
+        <result column="id" property="id"/>
+        <result column="name" property="name"/>
+    </resultMap>
+</mapper>

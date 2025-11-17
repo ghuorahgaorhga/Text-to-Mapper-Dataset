@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.universityrank.dao.UniversityMapper">
+    <select id="getTeamsByEnrollmentAboveAverage_3125b821-819a-46e1-834a-1bc1792695b2" resultType="java.lang.String">
+        SELECT team_name 
+        FROM university 
+        WHERE enrollment &gt; (SELECT AVG(enrollment) FROM university)
+    </select>
+</mapper>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bookpress.mapper.AuthorMapper">
+    <select id="getAuthorsWithoutBooks_16f6a4e4-0372-45a3-a019-59c0fb21f2bd" resultType="java.lang.String">
+        SELECT name FROM author 
+        WHERE author_id NOT IN (SELECT author_id FROM book)
+    </select>
+</mapper>

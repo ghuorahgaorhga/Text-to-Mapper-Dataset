@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.formula1.mapper.DriversMapper">
+    
+  
+    <select id="selectDriverWithFirstPositionTwice_9df632fe-5664-4c30-a8ef-1ec56aeca7f5" resultMap="selectDriverWithFirstPositionTwiceMap_9ba79e3e-2f79-4649-bc68-c2809f0a8215">
+    SELECT T1.driverId, T1.forename, T1.surname
+    FROM drivers AS T1
+    JOIN laptimes AS T2 ON T1.driverId = T2.driverId
+    WHERE T2.position = 1
+    GROUP BY T1.driverId
+    HAVING count(*) &gt;= 2
+  </select>
+    
+
+    <resultMap id="selectDriverWithFirstPositionTwiceMap_9ba79e3e-2f79-4649-bc68-c2809f0a8215" type="com.formula1.entity.DriversEntity">
+        <result column="driverId" property="driverId"/>
+        <result column="forename" property="forename"/>
+        <result column="surname" property="surname"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoctemplatemgt.mapper.TemplateMapper">
+    <select id="getTemplateIdsByDescription_5371b5bb-7dbf-4077-bd04-1fead7d4cc45" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT T2.template_id
+        FROM Ref_template_types AS T1
+        JOIN Templates AS T2
+        ON T1.template_type_code = T2.template_type_code
+        WHERE T1.template_type_description = #{templateTypeDescription}
+    </select>
+</mapper>

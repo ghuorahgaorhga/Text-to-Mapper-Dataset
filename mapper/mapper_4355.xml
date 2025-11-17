@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.world1.mapper.CityMapper">
+    <select id="selectCityNamesByPopulation_93450d7f-dece-419c-a78a-0045ca1581e0" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT name
+        FROM city
+        WHERE population BETWEEN #{minPopulation} AND #{maxPopulation}
+    </select>
+</mapper>

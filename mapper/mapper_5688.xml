@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.architecture.mapper.ArchitectMapper">
+    <resultMap id="ArchitectWithWorksResultMap_93807c9c-5ac5-4013-a9b7-6fdc5e2200a2" type="com.architecture.entity.ArchitectEntity">
+        <id column="architect_id" property="id"/>
+        <result column="architect_name" property="name"/>
+        <result column="architect_nationality" property="nationality"/>
+        <result column="architect_gender" property="gender"/>
+        <collection ofType="com.architecture.entity.BridgeEntity" property="bridgeList">
+            <id column="bridge_id" property="id"/>
+            <result column="bridge_name" property="name"/>
+            <result column="bridge_location" property="location"/>
+            <result column="length_meters" property="lengthMeters"/>
+        </collection>
+        <collection ofType="com.architecture.entity.MillEntity" property="millList">
+            <id column="mill_id" property="id"/>
+            <result column="mill_name" property="name"/>
+            <result column="mill_location" property="location"/>
+            <result column="mill_type" property="type"/>
+            <result column="built_year" property="builtYear"/>
+        </collection>
+    </resultMap>
+
+    <select id="findArchitectWithWorksById_b7765aee-53b8-4c3c-b85b-9f7700161ecd" parameterType="java.lang.String" resultMap="ArchitectWithWorksResultMap_93807c9c-5ac5-4013-a9b7-6fdc5e2200a2">
+        SELECT
+            a.id AS architect_id,
+            a.name AS architect_name,
+            a.nationality AS architect_nationality,
+            a.gender AS architect_gender,
+            b.id AS bridge_id,
+            b.name AS bridge_name,
+            b.location AS bridge_location,
+            b.length_meters,
+            m.id AS mill_id,
+            m.name AS mill_name,
+            m.location AS mill_location,
+            m.type AS mill_type,
+            m.built_year
+        FROM
+            architect a
+        LEFT JOIN bridge b ON a.id = b.architect_id
+        LEFT JOIN mill m ON a.id = m.architect_id
+        WHERE a.id = #{id}
+    </select>
+</mapper>

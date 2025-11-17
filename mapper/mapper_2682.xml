@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college3.mapper.StudentMapper">
+    <select id="findStudentsNotEnrolledInAnyCourse_17f9f78e-e9d9-46d8-bfa6-88458c1503df" resultType="java.lang.String">
+        SELECT Fname
+        FROM STUDENT
+        WHERE StuID NOT IN (
+            SELECT StuID
+            FROM ENROLLED_IN
+        )
+    </select>
+</mapper>

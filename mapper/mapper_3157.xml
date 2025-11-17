@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.railway.mapper.RailwayMapper">
+    <select id="listAllBuilders_34080ea8-2cd0-4498-8ec4-e048a6b331e9" resultType="java.lang.String">
+        SELECT Builder 
+        FROM railway 
+        ORDER BY Builder ASC
+    </select>
+</mapper>

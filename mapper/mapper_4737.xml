@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crestudentsinformationsystems.mapper.ClassesMapper">
+    <resultMap id="getTeacherStudentPairsMap_bee24875-31f8-4924-9126-184ef3e7032b" type="com.crestudentsinformationsystems.entity.TeachersEntity">
+        <result column="teacher_details" property="teacherDetails"/>
+        <collection ofType="com.crestudentsinformationsystems.entity.ClassesEntity" property="classesList">
+            <association javaType="com.crestudentsinformationsystems.entity.StudentsEntity" property="studentsEntity">
+                <result column="student_details" property="studentDetails"/>
+            </association>
+        </collection>
+    </resultMap>
+    <select id="getTeacherStudentPairs_d5686a74-0057-4972-b404-fcfaa11b2116" resultMap="getTeacherStudentPairsMap_bee24875-31f8-4924-9126-184ef3e7032b">
+        SELECT T1.teacher_details, T3.student_details
+        FROM Teachers AS T1
+        JOIN Classes AS T2 ON T1.teacher_id = T2.teacher_id
+        JOIN Students AS T3 ON T2.student_id = T3.student_id
+    </select>
+</mapper>

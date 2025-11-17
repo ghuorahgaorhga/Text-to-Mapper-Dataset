@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bike1.mapper.TripEntityMapper">
+    <resultMap id="TripDetailResultMap_04ea9cb9-4baf-49bd-ba0c-940981212745" type="com.bike1.entity.TripEntity">
+        <id column="t_id" property="id"/>
+        <result column="t_duration" property="duration"/>
+        <result column="t_start_date" property="startDate"/>
+        <association javaType="com.bike1.entity.StationEntity" property="startStationEntity">
+            <id column="ss_id" property="id"/>
+            <result column="ss_name" property="name"/>
+        </association>
+    </resultMap>
+
+    <select id="findTripsByBikeIds_491fa110-e380-48ba-984b-f673e93493a7" parameterType="java.util.List" resultMap="TripDetailResultMap_04ea9cb9-4baf-49bd-ba0c-940981212745">
+        SELECT
+            t.id as t_id,
+            t.duration as t_duration,
+            t.start_date as t_start_date,
+            s.id as ss_id,
+            s.name as ss_name
+        FROM
+            trip t
+        LEFT JOIN
+            station s ON t.start_station_id = s.id
+        WHERE
+            t.bike_id IN
+        <foreach close=")" collection="list" item="bikeId" open="(" separator=",">
+            #{bikeId}
+        </foreach>
+    </select>
+</mapper>

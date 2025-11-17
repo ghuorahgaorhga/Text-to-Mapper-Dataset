@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cityrecord.mapper.HostingCityMapper">
+  <select id="getHostYearByCityName_8e618d02-f9c9-4142-87aa-064fec2ab0eb" parameterType="java.lang.String" resultType="java.lang.Integer">
+    SELECT T2.year 
+    FROM city AS T1 
+    JOIN hosting_city AS T2 
+    ON T1.city_id = T2.host_city 
+    WHERE T1.city = #{cityName}
+  </select>
+</mapper>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.museumvisit.mapper.VisitorMapper">
+  <select id="getTotalTicketExpenseByMembershipLevel_d9759a04-a5ad-4f8d-abec-f0eae1350bce" parameterType="java.lang.Integer" resultType="java.lang.Double">
+    SELECT sum(t2.Total_spent)
+    FROM visitor AS t1
+    JOIN visit AS t2 ON t1.id = t2.visitor_id
+    WHERE t1.Level_of_membership = #{levelOfMembership}
+  </select>
+</mapper>

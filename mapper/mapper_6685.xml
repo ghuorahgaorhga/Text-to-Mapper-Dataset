@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crestudentsinformationsystems.mapper.StudentEventsEntityMapper">
+    <resultMap id="StudentWithEventsResultMap_b09b3aff-9e80-442a-989d-f6aece9b606b" type="com.crestudentsinformationsystems.entity.StudentsEntity">
+        <id column="s_student_id" property="studentId"/>
+        <result column="s_bio_data" property="bioData"/>
+        <association javaType="com.crestudentsinformationsystems.entity.StudentEventsEntity" property="studentEventsEntity">
+            <id column="se_event_id" property="eventId"/>
+            <result column="se_event_type_code" property="eventTypeCode"/>
+            <result column="se_event_date" property="eventDate"/>
+        </association>
+    </resultMap>
+    
+    <select id="findStudentsWithEvents_dc4704d2-8784-40d7-b08e-04a11e52800d" parameterType="map" resultMap="StudentWithEventsResultMap_b09b3aff-9e80-442a-989d-f6aece9b606b">
+        SELECT 
+            s.student_id as s_student_id,
+            s.bio_data as s_bio_data,
+            se.event_id as se_event_id,
+            se.event_type_code as se_event_type_code,
+            se.event_date as se_event_date
+        FROM Students s
+        JOIN Student_Events se ON s.student_id = se.student_id
+        WHERE 1=1
+        <if test="eventTypes != null and !eventTypes.isEmpty()">
+            AND se.event_type_code IN
+            <foreach close=")" collection="eventTypes" item="eventType" open="(" separator=",">
+                #{eventType}
+            </foreach>
+        </if>
+        <if test="startDate != null">
+            AND se.event_date &gt;= #{startDate}
+        </if>
+        <if test="endDate != null">
+            AND se.event_date &lt;= #{endDate}
+        </if>
+    </select>
+</mapper>

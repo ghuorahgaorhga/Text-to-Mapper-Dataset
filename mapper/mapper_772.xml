@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college2.mapper.CourseMapper">
+    <select id="countDistinctCourses_ddc7d9a1-720f-4783-a723-92c5ad6befda" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT count(DISTINCT course_id) 
+        FROM course 
+        WHERE dept_name  = #{deptName}
+    </select>
+</mapper>

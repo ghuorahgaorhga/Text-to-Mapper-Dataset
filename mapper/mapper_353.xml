@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.journalcommittee.mapper.EditorMapper">
+  <select id="countEditors_080d6309-f7e8-4cf3-9fd4-75eca8a96e7c" resultType="java.lang.Integer">
+    SELECT count(*) FROM editor
+  </select>
+</mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.singer.mapper.SingerMapper">
+    <select id="selectSingersByBirthYear_d8b5947f-08fe-4e3d-b0d3-d47f3e4cb477" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT Name FROM singer WHERE Birth_Year = #{birthYear1} OR Birth_Year = #{birthYear2}
+    </select>
+</mapper>

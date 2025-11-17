@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.studentassessment.mapper.CoursesMapper">
+  <select id="listCoursesAlphabeticalOrder_b1ab8312-88f1-4cbf-b50b-25a35f3b65ff" resultType="java.lang.String">
+    SELECT course_name
+    FROM courses
+    ORDER BY course_name
+  </select>
+</mapper>

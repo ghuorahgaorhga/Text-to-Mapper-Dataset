@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.phonemarket.mapper.PhoneEntityMapper">
+    <resultMap id="PhoneWithMarketInfoResultMap_97fca7b9-6afd-486c-b732-843d19a12202" type="com.phonemarket.entity.PhoneEntity">
+        <id column="phone_id" property="phoneId"/>
+        <result column="phone_name" property="name"/>
+        <result column="phone_price" property="price"/>
+        <collection ofType="com.phonemarket.entity.PhoneMarketEntity" property="phoneMarketList">
+            <result column="pm_stock" property="numOfStock"/>
+            <association javaType="com.phonemarket.entity.MarketEntity" property="marketEntity">
+                <id column="market_id" property="marketId"/>
+                <result column="market_district" property="district"/>
+                <result column="market_ranking" property="ranking"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findPhoneWithMarketDetailsById_6ebab799-24b7-4841-a79b-ffe804d79f24" parameterType="java.lang.Integer" resultMap="PhoneWithMarketInfoResultMap_97fca7b9-6afd-486c-b732-843d19a12202">
+        SELECT
+            p.Phone_ID as phone_id,
+            p.Name as phone_name,
+            p.Price as phone_price,
+            pm.Num_of_stock as pm_stock,
+            m.Market_ID as market_id,
+            m.District as market_district,
+            m.Ranking as market_ranking
+        FROM
+            phone p
+        LEFT JOIN
+            phone_market pm ON p.Phone_ID = pm.Phone_ID
+        LEFT JOIN
+            market m ON pm.Market_ID = m.Market_ID
+        WHERE
+            p.Phone_ID = #{phoneId}
+    </select>
+</mapper>

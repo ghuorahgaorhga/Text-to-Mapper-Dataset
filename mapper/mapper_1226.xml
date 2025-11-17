@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.partypeople.mapper.PartyMapper">
+    <select id="getPartyNamesWithAtLeastTwoEvents_9de093ab-b2f6-49f4-bb77-6b52ba6ceab7" resultType="java.lang.String">
+        SELECT T2.party_name 
+        FROM party_events AS T1 
+        JOIN party AS T2 
+        ON T1.party_id = T2.party_id 
+        GROUP BY T1.party_id 
+        HAVING count(*) &gt;= 2
+    </select>
+</mapper>

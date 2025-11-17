@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.manufactory1.mapper.ProductMapper">
+    <select id="countProductsByPrice_e2cbe811-58d9-4c65-ab61-7ef819c012b2" parameterType="java.lang.Double" resultType="java.lang.Integer">
+        SELECT count(*) FROM products WHERE price &gt;= #{price}
+    </select>
+</mapper>

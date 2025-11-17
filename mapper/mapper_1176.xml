@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.phonemarket.mapper.PhoneMapper">
+	
+
+    
+	<select id="selectCarrierCount_b2236ca5-5232-421e-8ede-e4edb33becdf" resultMap="selectCarrierCountMap_cca266ba-b30d-42ba-89c8-93be2cf1fcf9">
+        SELECT Carrier , COUNT(*)
+        FROM phone
+        GROUP BY Carrier
+    </select>
+	
+
+
+	<resultMap id="selectCarrierCountMap_cca266ba-b30d-42ba-89c8-93be2cf1fcf9" type="java.util.Map">
+		<result column="Carrier" property="carrier"/>
+		<result column="COUNT(*)" property="phoneCount"/>
+	</resultMap>
+</mapper>

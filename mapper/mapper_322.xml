@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.store1.mapper.EmployeesMapper">
+    
+
+    
+    <select id="getEmployeeDetails_6149f860-78e6-4217-ab40-281b112d40f0" parameterType="com.store1.entity.EmployeesEntity" resultMap="getEmployeeDetailsMap_f7896001-8a31-4214-84de-2e119bf16cd4">
+        SELECT title , phone , hire_date
+        FROM employees
+        WHERE first_name = #{firstName} AND last_name = #{lastName}
+    </select>
+    
+
+
+    <resultMap id="getEmployeeDetailsMap_f7896001-8a31-4214-84de-2e119bf16cd4" type="com.store1.entity.EmployeesEntity">
+        <result column="title" property="title"/>
+        <result column="phone" property="phone"/>
+        <result column="hire_date" property="hireDate"/>
+    </resultMap>
+</mapper>

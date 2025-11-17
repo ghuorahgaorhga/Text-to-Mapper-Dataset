@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocworkflow.mapper.DocumentsMapper">
+    <select id="findAuthorsWithMultipleDocuments_afdb99fd-94ed-4566-9748-aa225ea6d8ca" resultType="java.lang.String">
+        SELECT author_name
+        FROM Documents
+        GROUP BY author_name
+        HAVING count(*) &gt;= 2
+    </select>
+</mapper>

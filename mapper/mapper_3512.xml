@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cityrecord.mapper.CityMapper">
+    
+    
+    <select id="selectLowestGDP_60201c5c-e80d-460d-bf76-b64d41696834" resultMap="selectLowestGDPMap_8d04f075-0859-43e4-a9d7-e079125ea710">
+        SELECT city, GDP
+        FROM city
+        ORDER BY GDP
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="selectLowestGDPMap_8d04f075-0859-43e4-a9d7-e079125ea710" type="com.cityrecord.entity.CityEntity">
+        <result column="city" property="city"/>
+        <result column="GDP" property="gDP"/>
+    </resultMap>
+</mapper>

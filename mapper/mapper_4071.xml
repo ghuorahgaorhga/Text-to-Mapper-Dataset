@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoctemplatemgt.mapper.DocumentsMapper">
+    <select id="countDocumentsByTemplateType_637f3c12-bbe4-444c-a340-89c8c254b0e1" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT count(*) 
+        FROM Documents AS T1 
+        JOIN Templates AS T2 
+        ON T1.Template_ID = T2.Template_ID 
+        WHERE T2.Template_Type_Code = #{templateTypeCode}
+    </select>
+</mapper>

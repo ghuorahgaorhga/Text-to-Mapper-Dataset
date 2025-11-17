@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.world1.mapper.CountryMapper">
+    
+    
+    <select id="selectTop5LargestCountries_42154081-828c-4756-846f-d0bd8687ba66" resultMap="selectTop5LargestCountriesMap_50449425-0621-4c3d-b3a1-a5a3e890b562">
+        SELECT Name, SurfaceArea
+        FROM country
+        ORDER BY SurfaceArea DESC
+        LIMIT 5
+    </select>
+    
+
+    <resultMap id="selectTop5LargestCountriesMap_50449425-0621-4c3d-b3a1-a5a3e890b562" type="com.world1.entity.CountryEntity">
+        <result column="Name" property="name"/>
+        <result column="SurfaceArea" property="surfaceArea"/>
+    </resultMap>
+</mapper>

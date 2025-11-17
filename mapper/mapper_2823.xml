@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer2.mapper.CollegeMapper">
+    <resultMap id="listAllOrderedByEnrMap_c745df86-c2c5-4b4f-97b3-7c76fe90fa9f" type="com.soccer2.entity.CollegeEntity">
+        <result column="cName" property="cName"/>
+        <result column="state" property="state"/>
+        <result column="enr" property="enr"/>
+    </resultMap>
+  
+    <select id="listAllOrderedByEnr_9efa2878-7d5f-4d0e-891a-b4cd37a589bf" resultMap="listAllOrderedByEnrMap_c745df86-c2c5-4b4f-97b3-7c76fe90fa9f">
+    SELECT * FROM College ORDER BY enr
+  </select>
+    
+
+</mapper>

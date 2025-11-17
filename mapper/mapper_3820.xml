@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight4.mapper.AirlinesMapper">
+	
+    
+	<select id="listCountriesAndAirlinesCount_7f0b364e-2a27-4905-b815-92586c59457e" resultMap="listCountriesAndAirlinesCountMap_2a2c8675-bc07-40aa-a3d1-55762f2d4268">
+        SELECT country , count(*)
+        FROM airlines
+        GROUP BY country
+        ORDER BY count(*) DESC
+    </select>
+	
+
+	<resultMap id="listCountriesAndAirlinesCountMap_2a2c8675-bc07-40aa-a3d1-55762f2d4268" type="java.util.Map">
+		<result column="country" property="country"/>
+		<result column="count(*)" property="airlineCount"/>
+	</resultMap>
+</mapper>

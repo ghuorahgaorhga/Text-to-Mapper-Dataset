@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.solvencyii.mapper.PartiesEntityMapper">
+    <resultMap id="PartyWithNestedEventsResultMap_3cfdeda2-d81c-4faa-a7bc-8e18e43a7f77" type="com.solvencyii.entity.PartiesEntity">
+        <id column="party_id" property="partyId"/>
+        <result column="party_details" property="partyDetails"/>
+        <collection ofType="com.solvencyii.entity.PartiesInEventsEntity" property="partiesInEventsList">
+            <result column="role_code" property="roleCode"/>
+            <association javaType="com.solvencyii.entity.EventsEntity" property="eventsEntity">
+                <id column="event_id" property="eventId"/>
+                <result column="event_type_code" property="eventTypeCode"/>
+                <association javaType="com.solvencyii.entity.LocationsEntity" property="locationsEntity">
+                    <id column="location_id" property="locationId"/>
+                    <result column="location_details" property="otherDetails"/>
+                </association>
+                <association javaType="com.solvencyii.entity.FinancesEntity" property="financesEntity">
+                    <id column="finance_id" property="financeId"/>
+                    <result column="finance_details" property="otherDetails"/>
+                </association>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findPartyWithEvents_a65c8846-228a-48e9-ab64-9c4297111306" parameterType="java.lang.String" resultMap="PartyWithNestedEventsResultMap_3cfdeda2-d81c-4faa-a7bc-8e18e43a7f77">
+        SELECT
+            p.Party_ID AS party_id,
+            p.Party_Details AS party_details,
+            pie.Role_Code AS role_code,
+            e.Event_ID AS event_id,
+            e.Event_Type_Code AS event_type_code,
+            l.Location_ID AS location_id,
+            l.Other_Details AS location_details,
+            f.Finance_ID AS finance_id,
+            f.Other_Details AS finance_details
+        FROM Parties p
+        LEFT JOIN Parties_in_Events pie ON p.Party_ID = pie.Party_ID
+        LEFT JOIN Events e ON pie.Event_ID = e.Event_ID
+        LEFT JOIN Locations l ON e.Location_ID = l.Location_ID
+        LEFT JOIN Finances f ON e.Finance_ID = f.Finance_ID
+        WHERE p.Party_Details = #{partyDetails}
+    </select>
+</mapper>

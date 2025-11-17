@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crestudentsinformationsystems.mapper.StudentMapper">
+    <resultMap id="getStudentBioAndTranscriptDateMap_0f0b88e4-00cc-4f77-af4e-4be261b1b86b" type="com.crestudentsinformationsystems.entity.StudentsEntity">
+        <result column="bio_data" property="bioData"/>
+        <collection ofType="com.crestudentsinformationsystems.entity.TranscriptsEntity" property="transcriptsList">
+            <result column="date_of_transcript" property="dateOfTranscript"/>
+        </collection>
+    </resultMap>
+    <select id="getStudentBioAndTranscriptDate_bfa6baf6-ee69-4024-8be8-f059c20d1030" resultMap="getStudentBioAndTranscriptDateMap_0f0b88e4-00cc-4f77-af4e-4be261b1b86b">
+        SELECT T1.bio_data, T2.date_of_transcript 
+        FROM Students AS T1 
+        JOIN Transcripts AS T2 ON T1.student_id = T2.student_id
+    </select>
+</mapper>

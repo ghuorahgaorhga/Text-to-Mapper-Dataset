@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.boat1.mapper.SailorsMapper">
+    <select id="getAverageAgeByRating_aed19328-5af0-47f5-9fef-7b4487fb3c18" parameterType="java.lang.Integer" resultType="java.lang.Double">
+        SELECT AVG(age) FROM Sailors WHERE rating = #{rating}
+    </select>
+</mapper>

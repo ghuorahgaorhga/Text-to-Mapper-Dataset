@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.solvencyii.mapper.ProductsMapper">
+
+    <select id="getProductNameWithHighestPrice_580d6f85-4a6d-4ee1-9928-702437d96125" resultType="java.lang.String">
+        SELECT Product_Name 
+        FROM Products 
+        ORDER BY Product_Price DESC 
+        LIMIT 1
+    </select>
+
+</mapper>

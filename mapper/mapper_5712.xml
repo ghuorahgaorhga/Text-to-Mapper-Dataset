@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.countypublicsafety.mapper.CountyPublicSafetyMapper">
+    <resultMap id="CountyWithCitiesResultMap_391fae3d-855b-405b-8d6b-cf388de56c95" type="com.countypublicsafety.entity.CountyPublicSafetyEntity">
+        <id column="cps_county_id" property="countyId"/>
+        <result column="cps_name" property="name"/>
+        <result column="cps_population" property="population"/>
+        <result column="cps_crime_rate" property="crimeRate"/>
+        <collection ofType="com.countypublicsafety.entity.CityEntity" property="cityList">
+            <id column="c_city_id" property="cityId"/>
+            <result column="c_name" property="name"/>
+        </collection>
+    </resultMap>
+
+    <select id="findCountiesByNamesInBatch_2c4cb753-6094-4695-b165-2f949788bdaa" parameterType="java.util.List" resultMap="CountyWithCitiesResultMap_391fae3d-855b-405b-8d6b-cf388de56c95">
+        SELECT
+            cps.County_ID as cps_county_id,
+            cps.Name as cps_name,
+            cps.Population as cps_population,
+            cps.Crime_rate as cps_crime_rate,
+            c.City_ID as c_city_id,
+            c.Name as c_name
+        FROM
+            county_public_safety cps
+        LEFT JOIN
+            city c ON cps.County_ID = c.County_ID
+        WHERE
+            cps.Name IN
+        <foreach close=")" collection="list" item="name" open="(" separator=",">
+            #{name}
+        </foreach>
+    </select>
+</mapper>

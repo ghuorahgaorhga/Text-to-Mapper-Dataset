@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.csu1.mapper.DisciplineEnrollmentsMapper">
+    <select id="getUndergraduateCountByCampusAndYear_50ab8d0d-392c-491b-9b6c-c3cbd94cb928" parameterType="java.util.Map" resultType="java.lang.Integer">
+        SELECT sum(t1.undergraduate)
+        FROM discipline_enrollments AS t1
+        JOIN campuses AS t2
+        ON t1.campus = t2.id
+        WHERE t1.year = #{year} AND t2.campus = #{campus}
+    </select>
+</mapper>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credramaworkshopgroups.mapper.StoresEntityMapper">
+    <resultMap id="InvoiceWithPaymentMethodResultMap_db075ab8-019c-41e0-bfe6-d8cf117c6b53" type="com.credramaworkshopgroups.entity.InvoicesEntity">
+        <id column="invoice_id" property="invoiceId"/>
+        <association javaType="com.credramaworkshopgroups.entity.RefPaymentMethodsEntity" property="refPaymentMethodsEntity">
+            <id column="payment_code" property="paymentMethodCode"/>
+            <result column="payment_desc" property="paymentMethodDescription"/>
+        </association>
+    </resultMap>
+
+    <resultMap id="OrderWithInvoicesResultMap_56cd80af-3e1e-45d8-a9d0-a14a956b52b4" type="com.credramaworkshopgroups.entity.CustomerOrdersEntity">
+        <id column="order_id" property="orderId"/>
+        <result column="order_date" property="orderDate"/>
+        <collection ofType="com.credramaworkshopgroups.entity.InvoicesEntity" property="invoicesList" resultMap="InvoiceWithPaymentMethodResultMap_db075ab8-019c-41e0-bfe6-d8cf117c6b53"/>
+    </resultMap>
+
+    <resultMap id="StoreWithOrdersResultMap_e79abd07-7cbe-47ff-a3f7-0ea5557c9513" type="com.credramaworkshopgroups.entity.StoresEntity">
+        <id column="store_id" property="storeId"/>
+        <result column="store_name" property="storeName"/>
+        <collection ofType="com.credramaworkshopgroups.entity.CustomerOrdersEntity" property="customerOrdersList" resultMap="OrderWithInvoicesResultMap_56cd80af-3e1e-45d8-a9d0-a14a956b52b4"/>
+    </resultMap>
+
+    <select id="findStoresWithNestedOrdersAndInvoices_e5be3d15-83ae-4547-8b72-6625dbb05ce1" parameterType="map" resultMap="StoreWithOrdersResultMap_e79abd07-7cbe-47ff-a3f7-0ea5557c9513">
+        SELECT
+            s.Store_ID as store_id,
+            s.Store_Name as store_name,
+            co.Order_ID as order_id,
+            co.Order_Date as order_date,
+            i.Invoice_ID as invoice_id,
+            rpm.payment_method_code as payment_code,
+            rpm.payment_method_description as payment_desc
+        FROM Stores s
+        LEFT JOIN Customer_Orders co ON s.Store_ID = co.Store_ID
+        LEFT JOIN Invoices i ON co.Order_ID = i.Order_ID
+        LEFT JOIN Ref_Payment_Methods rpm ON i.payment_method_code = rpm.payment_method_code
+        <where>
+            <if test="regionCodes != null and !regionCodes.isEmpty()">
+                s.Marketing_Region_Code IN
+                <foreach close=")" collection="regionCodes" item="regionCode" open="(" separator=",">
+                    #{regionCode}
+                </foreach>
+            </if>
+        </where>
+    </select>
+</mapper>

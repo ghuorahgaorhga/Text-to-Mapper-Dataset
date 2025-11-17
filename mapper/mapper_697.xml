@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.apartmentrentals.mapper.ApartmentBookingsMapper">
+    
+
+  
+    <select id="selectConfirmedGuestNames_9b18193f-d4a4-40e7-a80d-d6836bf3de49" parameterType="java.lang.String" resultMap="selectConfirmedGuestNamesMap_2c417639-5c70-493a-95ee-af72b9353db2">
+    SELECT T2.guest_first_name, T2.guest_last_name
+    FROM Apartment_Bookings AS T1
+    JOIN Guests AS T2 ON T1.guest_id = T2.guest_id
+    WHERE T1.booking_status_code = #{bookingStatusCode}
+  </select>
+    
+
+
+    <resultMap id="selectConfirmedGuestNamesMap_2c417639-5c70-493a-95ee-af72b9353db2" type="com.apartmentrentals.entity.GuestsEntity">
+        <result column="guest_first_name" property="guestFirstName"/>
+        <result column="guest_last_name" property="guestLastName"/>
+    </resultMap>
+</mapper>

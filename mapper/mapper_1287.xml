@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.localgovtinalabama.mapper.ParticipantsMapper">
+    
+    
+    <select id="selectParticipants_306e8c45-edcb-466b-84f5-41edec0a6482" resultMap="selectParticipantsMap_e4ba9983-b853-4509-8f67-1e605047b3f4">
+        SELECT Participant_ID, Participant_Type_Code, Participant_Details FROM Participants
+    </select>
+    
+
+    <resultMap id="selectParticipantsMap_e4ba9983-b853-4509-8f67-1e605047b3f4" type="com.localgovtinalabama.entity.ParticipantsEntity">
+        <result column="Participant_ID" property="participantId"/>
+        <result column="Participant_Type_Code" property="participantTypeCode"/>
+        <result column="Participant_Details" property="participantDetails"/>
+    </resultMap>
+</mapper>

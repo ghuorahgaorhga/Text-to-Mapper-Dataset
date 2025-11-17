@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.allergy1.mapper.AllergyTypeMapper">
+    
+    
+    <select id="getAllAllergies_5516255d-3480-41be-8a1b-d7d928fd3025" resultMap="getAllAllergiesMap_b1a446c1-a1f2-4840-9129-00aaaec9e24c">
+        SELECT allergy, allergytype FROM Allergy_type
+    </select>
+    
+
+    <resultMap id="getAllAllergiesMap_b1a446c1-a1f2-4840-9129-00aaaec9e24c" type="com.allergy1.entity.AllergyTypeEntity">
+        <result column="allergy" property="allergy"/>
+        <result column="allergytype" property="allergyType"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college2.mapper.SectionMapper">
+    
+    
+    <select id="findCoursesNotInSpring2010_ac689286-dc5a-4f2a-a6fe-385d2441c8c2" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT course_id
+        FROM SECTION
+        WHERE semester = #{semester1} 
+          AND year = #{year1}
+        EXCEPT
+        SELECT course_id
+        FROM SECTION
+        WHERE semester = #{semester2}
+          AND year = #{year2}
+    </select>
+
+</mapper>

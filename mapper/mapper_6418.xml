@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.car1.mapper.ContinentsEntityMapper">
+    <resultMap id="ContinentWithCountriesAndMakersMap_ba1f2275-37a3-42e6-b4ca-66c1e5f63ac5" type="com.car1.entity.ContinentsEntity">
+        <id column="cont_id" property="contId"/>
+        <result column="continent_name" property="continent"/>
+        <collection ofType="com.car1.entity.CountriesEntity" property="countriesList">
+            <id column="country_id" property="countryId"/>
+            <result column="country_name" property="countryName"/>
+            <collection ofType="com.car1.entity.CarMakersEntity" property="carMakersList">
+                <id column="maker_id" property="id"/>
+                <result column="maker_short_name" property="maker"/>
+                <result column="maker_full_name" property="fullName"/>
+            </collection>
+        </collection>
+    </resultMap>
+
+    <select id="findContinentsWithDetails_f4a02b8e-fea9-4cc4-a8b5-e4ef8dd83fe1" parameterType="map" resultMap="ContinentWithCountriesAndMakersMap_ba1f2275-37a3-42e6-b4ca-66c1e5f63ac5">
+        SELECT
+            c.ContId as cont_id,
+            c.Continent as continent_name,
+            co.CountryId as country_id,
+            co.CountryName as country_name,
+            cm.Id as maker_id,
+            cm.Maker as maker_short_name,
+            cm.FullName as maker_full_name
+        FROM
+            continents c
+        LEFT JOIN
+            countries co ON c.ContId = co.Continent
+        LEFT JOIN
+            car_makers cm ON co.CountryId = cm.Country
+        <where>
+            <if test="continentName != null and continentName != ''">
+                c.Continent = #{continentName}
+            </if>
+            <if test="makerName != null and makerName != ''">
+                AND cm.Maker = #{makerName}
+            </if>
+        </where>
+        ORDER BY c.Continent, co.CountryName, cm.Maker
+    </select>
+</mapper>

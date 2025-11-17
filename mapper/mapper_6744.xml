@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.realestaterentals.mapper.UsersEntityMapper">
+    <resultMap id="UserWithPropertiesAndHistoryMap_1425f69e-8477-41a1-9577-8081e477f9c0" type="com.realestaterentals.entity.UsersEntity">
+        <id column="user_id" property="userId"/>
+        <result column="first_name" property="firstName"/>
+        <result column="last_name" property="lastName"/>
+        <result column="login_name" property="loginName"/>
+        <collection ofType="com.realestaterentals.entity.PropertiesEntity" property="propertiesList">
+            <id column="property_id" property="propertyId"/>
+            <result column="property_name" property="propertyName"/>
+            <result column="date_on_market" property="dateOnMarket"/>
+        </collection>
+        <collection column="user_id" ofType="com.realestaterentals.entity.UserPropertyHistoryEntity" property="userPropertyHistoryList" select="findRecentPropertyHistoryForUser_a7b358d0-0ef7-41f6-999d-482cffff5c21"/>
+    </resultMap>
+
+    <select id="findUserWithPropertiesById_9b524e08-ee4a-4948-a77e-22af584ae337" parameterType="java.lang.Integer" resultMap="UserWithPropertiesAndHistoryMap_1425f69e-8477-41a1-9577-8081e477f9c0">
+        SELECT
+            u.user_id, u.first_name, u.last_name, u.login_name,
+            p.property_id, p.property_name, p.date_on_market
+        FROM
+            Users u
+        LEFT JOIN
+            Properties p ON u.user_id = p.owner_user_id
+        WHERE
+            u.user_id = #{userId}
+    </select>
+
+    <select id="findRecentPropertyHistoryForUser_a7b358d0-0ef7-41f6-999d-482cffff5c21" resultType="com.realestaterentals.entity.UserPropertyHistoryEntity">
+        SELECT user_id, property_id, datestamp FROM User_Property_History
+        WHERE user_id = #{userId}
+        ORDER BY datestamp DESC
+    </select>
+</mapper>

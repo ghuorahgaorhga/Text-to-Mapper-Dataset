@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.twitter1.mapper.UserProfilesMapper">
+    
+    
+    <select id="findUsersWithFollowersGreaterThan_66fc321c-8d75-4df0-a9b1-c71bc1cd15c8" parameterType="java.lang.Integer" resultMap="findUsersWithFollowersGreaterThanMap_4cb29da8-6820-4874-8b06-7b6c5ffe0983">
+        SELECT name, email
+        FROM user_profiles
+        WHERE followers &gt; #{followers}
+    </select>
+    
+
+    <resultMap id="findUsersWithFollowersGreaterThanMap_4cb29da8-6820-4874-8b06-7b6c5ffe0983" type="com.twitter1.entity.UserProfilesEntity">
+        <result column="name" property="name"/>
+        <result column="email" property="email"/>
+    </resultMap>
+</mapper>

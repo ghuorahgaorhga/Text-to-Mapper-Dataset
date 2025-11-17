@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.aan1.mapper.PaperMapper">
+    <resultMap id="PaperBaseResultMap_78477cde-a868-447f-912f-8922c8990fdd" type="com.aan1.entity.PaperEntity">
+        <id column="paper_id" property="paperId"/>
+        <result column="title" property="title"/>
+        <result column="venue" property="venue"/>
+        <result column="year" property="year"/>
+    </resultMap>
+
+    <select id="findPapersByAuthorIds_ce9c396f-6873-48ad-a8c3-f409744f25e1" parameterType="java.util.List" resultMap="PaperBaseResultMap_78477cde-a868-447f-912f-8922c8990fdd">
+        SELECT DISTINCT p.paper_id, p.title, p.venue, p.year 
+        FROM Paper p 
+        JOIN Author_list al ON p.paper_id = al.paper_id 
+        WHERE al.author_id IN
+        <foreach close=")" collection="list" item="authorId" open="(" separator=",">
+            #{authorId}
+        </foreach>
+    </select>
+</mapper>

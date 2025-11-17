@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.departmentmanagement.mapper.ManagementMapper">
+    <select id="getDistinctAges_919c27f2-641c-4e30-9b11-c4aa2074ca2d" parameterType="java.lang.String" resultType="java.lang.Double">
+        SELECT DISTINCT T1.age 
+        FROM management AS T2
+        JOIN head AS T1 
+        ON T1.head_id = T2.head_id 
+        WHERE T2.temporary_acting = #{temporaryActing}
+    </select>
+</mapper>

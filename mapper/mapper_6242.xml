@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.assetsmaintenance.mapper.PartFaultsMapper">
+    <resultMap id="PartFaultWithSkills_44b18513-e3dc-4727-a967-f23b62707df7" type="com.assetsmaintenance.entity.PartFaultsEntity">
+        <id column="pf_part_fault_id" property="partFaultId"/>
+        <result column="pf_fault_short_name" property="faultShortName"/>
+        <result column="pf_fault_description" property="faultDescription"/>
+        <association javaType="com.assetsmaintenance.entity.PartsEntity" property="partsEntity">
+            <id column="p_part_id" property="partId"/>
+            <result column="p_part_name" property="partName"/>
+        </association>
+        <collection ofType="com.assetsmaintenance.entity.SkillsEntity" property="skillsList">
+            <id column="s_skill_id" property="skillId"/>
+            <result column="s_skill_code" property="skillCode"/>
+            <result column="s_skill_description" property="skillDescription"/>
+        </collection>
+    </resultMap>
+
+    <select id="findPartFaultsByCriteria_f2f978a8-36e7-445d-aae4-58fae45624f5" parameterType="map" resultMap="PartFaultWithSkills_44b18513-e3dc-4727-a967-f23b62707df7">
+        SELECT
+            pf.part_fault_id as pf_part_fault_id,
+            pf.fault_short_name as pf_fault_short_name,
+            pf.fault_description as pf_fault_description,
+            p.part_id as p_part_id,
+            p.part_name as p_part_name,
+            s.skill_id as s_skill_id,
+            s.skill_code as s_skill_code,
+            s.skill_description as s_skill_description
+        FROM
+            Part_Faults pf
+        JOIN Parts p ON pf.part_id = p.part_id
+        LEFT JOIN Skills_Required_To_Fix srtf ON pf.part_fault_id = srtf.part_fault_id
+        LEFT JOIN Skills s ON srtf.skill_id = s.skill_id
+        <where>
+            <choose>
+                <when test="searchBy == 'partName'">
+                    p.part_name = #{searchTerm}
+                </when>
+                <when test="searchBy == 'faultName'">
+                    pf.fault_short_name = #{searchTerm}
+                </when>
+                <otherwise>
+                    AND 1=0
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

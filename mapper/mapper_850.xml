@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.debate.mapper.DebateMapper">
+    <select id="listDebatesWithAudienceCountGreaterThan_04528aea-0f9c-40ed-9105-f3df374521b8" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT Date FROM debate WHERE Num_of_Audience &gt; #{numOfAudience}
+    </select>
+</mapper>

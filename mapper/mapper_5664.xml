@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.csu1.mapper.CampusesEntityMapper">
+    <resultMap id="CampusWithDisciplineEnrollmentsMap_22f7fc4b-48ee-443b-80a8-407fe1cb8a3d" type="com.csu1.entity.CampusesEntity">
+        <id column="c_id" property="id"/>
+        <result column="c_campus" property="campus"/>
+        <result column="c_year" property="year"/>
+        <collection ofType="com.csu1.entity.DisciplineEnrollmentsEntity" property="disciplineEnrollmentsList">
+            <result column="de_discipline" property="discipline"/>
+            <result column="de_undergraduate" property="undergraduate"/>
+            <result column="de_graduate" property="graduate"/>
+        </collection>
+    </resultMap>
+
+    <select id="searchCampuses_8b043a82-0e82-4722-bd5b-83ee4d9f9f79" parameterType="map" resultMap="CampusWithDisciplineEnrollmentsMap_22f7fc4b-48ee-443b-80a8-407fe1cb8a3d">
+        SELECT
+            c.Id as c_id,
+            c.Campus as c_campus,
+            c.Year as c_year,
+            de.Discipline as de_discipline,
+            de.Undergraduate as de_undergraduate,
+            de.Graduate as de_graduate
+        FROM
+            Campuses c
+        JOIN
+            enrollments e ON c.Id = e.Campus
+        LEFT JOIN
+            discipline_enrollments de ON c.Id = de.Campus AND e.Year = de.Year
+        <where>
+            e.Year = #{enrollmentYear}
+            <if test="county != null and county != ''">
+                AND c.County = #{county}
+            </if>
+            <if test="minTotalEnrollment != null">
+                AND e.TotalEnrollment_AY &gt;= #{minTotalEnrollment}
+            </if>
+            <if test="startYear != null">
+                AND c.Year &gt;= #{startYear}
+            </if>
+        </where>
+    </select>
+</mapper>

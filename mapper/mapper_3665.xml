@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wine1.mapper.WineMapper">
+
+  <select id="findDistinctWineNamesByPriceGreaterThan_fd7e227b-775b-4cfe-993b-26e33be1ea21" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT DISTINCT Name
+    FROM WINE
+    WHERE Price &gt;
+      (SELECT MIN(Price) FROM WINE WHERE Winery = #{winery})
+  </select>
+
+</mapper>

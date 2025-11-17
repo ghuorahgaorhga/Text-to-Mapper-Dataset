@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pilotrecord.mapper.PilotMapper">
+    
+  
+    <select id="getPositionsAndTeams_d54d497c-5e93-4f23-af49-24ee8ea6d8b2" resultMap="getPositionsAndTeamsMap_1ebded94-ddf8-48e6-9185-0f12070df78d">
+    SELECT Position, Team
+    FROM pilot
+  </select>
+    
+
+    <resultMap id="getPositionsAndTeamsMap_1ebded94-ddf8-48e6-9185-0f12070df78d" type="com.pilotrecord.entity.PilotEntity">
+        <result column="Position" property="position"/>
+        <result column="Team" property="team"/>
+    </resultMap>
+</mapper>

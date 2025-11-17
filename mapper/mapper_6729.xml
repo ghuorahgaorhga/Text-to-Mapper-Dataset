@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.onlineexams.mapper.StudentAnswersMapper">
+    <resultMap id="StudentAnswerDetailResultMap_55c49c08-2c15-4b32-941e-ece91c68719e" type="com.onlineexams.entity.StudentAnswersEntity">
+        <id column="sa_student_answer_id" property="studentAnswerId"/>
+        <result column="sa_date_of_answer" property="dateOfAnswer"/>
+        <result column="sa_student_answer_text" property="studentAnswerText"/>
+        <result column="sa_satisfactory_yn" property="satisfactoryYn"/>
+        <association javaType="com.onlineexams.entity.StudentsEntity" property="studentsEntity">
+            <id column="s_student_id" property="studentId"/>
+            <result column="s_first_name" property="firstName"/>
+            <result column="s_last_name" property="lastName"/>
+        </association>
+        <association javaType="com.onlineexams.entity.QuestionsInExamsEntity" property="questionsInExamsEntity">
+            <association javaType="com.onlineexams.entity.QuestionsEntity" property="questionsEntity">
+            <id column="q_question_id" property="questionId"/>
+            <result column="q_question_text" property="questionText"/>
+        </association>
+        </association>
+    </resultMap>
+
+    <select id="findAnswerWithStudentAndQuestion_bdfdadda-7bcb-40e3-be1e-61a7425fd643" parameterType="java.lang.Integer" resultMap="StudentAnswerDetailResultMap_55c49c08-2c15-4b32-941e-ece91c68719e">
+        SELECT
+            sa.Student_Answer_ID as sa_student_answer_id,
+            sa.Date_of_Answer as sa_date_of_answer,
+            sa.Student_Answer_Text as sa_student_answer_text,
+            sa.Satisfactory_YN as sa_satisfactory_yn,
+            s.Student_ID as s_student_id,
+            s.First_Name as s_first_name,
+            s.Last_Name as s_last_name,
+            q.Question_ID as q_question_id,
+            q.Question_Text as q_question_text
+        FROM Student_Answers sa
+        JOIN Students s ON sa.Student_ID = s.Student_ID
+        JOIN Questions q ON sa.Question_ID = q.Question_ID
+        WHERE sa.Student_Answer_ID = #{studentAnswerId}
+    </select>
+</mapper>

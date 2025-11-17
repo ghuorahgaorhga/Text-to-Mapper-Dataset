@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.egovernment.mapper.IndividualsMapper">
+    
+    
+    <select id="findAllSortedByLastName_4406097b-1e02-478d-8960-90efbabe266e" resultMap="findAllSortedByLastNameMap_5718bc58-f9ef-43ac-bed4-bfc1f005f99c">
+        SELECT individual_first_name, individual_middle_name, individual_last_name
+        FROM individuals
+        ORDER BY individual_last_name
+    </select>
+    
+
+    <resultMap id="findAllSortedByLastNameMap_5718bc58-f9ef-43ac-bed4-bfc1f005f99c" type="com.egovernment.entity.IndividualsEntity">
+        <result column="individual_first_name" property="individualFirstName"/>
+        <result column="individual_middle_name" property="individualMiddleName"/>
+        <result column="individual_last_name" property="individualLastName"/>
+    </resultMap>
+</mapper>

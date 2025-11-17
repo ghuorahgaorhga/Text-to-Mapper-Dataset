@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trainstation.mapper.StationMapper">
+    
+    
+    <select id="getStationsNotInLondon_65a1df36-c6ec-4880-9221-e730737d7d52" parameterType="java.lang.String" resultMap="getStationsNotInLondonMap_0a3d9aec-36e4-4093-9bae-c3408582d957">
+        SELECT name, total_passengers
+        FROM station
+        WHERE LOCATION != #{location}
+    </select>
+    
+
+    <resultMap id="getStationsNotInLondonMap_0a3d9aec-36e4-4093-9bae-c3408582d957" type="com.trainstation.entity.StationEntity">
+        <result column="name" property="name"/>
+        <result column="total_passengers" property="totalPassengers"/>
+    </resultMap>
+</mapper>

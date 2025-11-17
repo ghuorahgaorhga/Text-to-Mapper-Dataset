@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.activity1.mapper.FacultyMapper">
+    
+    
+    <select id="getFacultyWithMostActivities_2ce8298f-a4fb-487a-b6b4-6fc6ecd91217" resultMap="getFacultyWithMostActivitiesMap_be78aa8a-ba31-4df3-a576-595f4a45bc5e">
+        SELECT T1.fname, T1.lname
+        FROM Faculty AS T1
+        JOIN Faculty_participates_in AS T2 ON T1.facID = T2.facID
+        GROUP BY T1.facID
+        ORDER BY COUNT(*) DESC
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="getFacultyWithMostActivitiesMap_be78aa8a-ba31-4df3-a576-595f4a45bc5e" type="com.activity1.entity.FacultyEntity">
+        <result column="fname" property="fname"/>
+        <result column="lname" property="lname"/>
+    </resultMap>
+</mapper>

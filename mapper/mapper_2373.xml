@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.filmrank.mapper.MarketMapper">
+    <select id="getAverageNumberOfCities_2034e8ef-82b3-4678-bef1-8bdfccc3f5d2" parameterType="java.lang.Integer" resultType="java.lang.Double">
+        SELECT avg(T2.Number_cities) 
+        FROM film_market_estimation AS T1 
+        JOIN market AS T2 
+        ON T1.Market_ID = T2.Market_ID 
+        WHERE T1.Low_Estimate &gt; #{lowEstimate}
+    </select>
+</mapper>

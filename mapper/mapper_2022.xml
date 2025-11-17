@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hr1.mapper.JobsMapper">
+    <select id="selectJobTitlesByMinSalary_9e15d638-f9c8-4eb7-ba1f-b5d35e7970b5" parameterType="java.lang.Double" resultType="java.lang.String">
+        SELECT job_title
+        FROM jobs
+        WHERE min_salary  &gt;  #{minSalary}
+    </select>
+</mapper>

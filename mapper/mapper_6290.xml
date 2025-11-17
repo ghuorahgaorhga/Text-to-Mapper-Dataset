@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.egovernment.mapper.IndividualsMapper">
+    <resultMap id="IndividualsResultMap_9262da28-9256-4cec-acb1-21ee365cdb65" type="com.egovernment.entity.IndividualsEntity">
+        <id column="individual_id" property="individualId"/>
+        <result column="individual_first_name" property="individualFirstName"/>
+        <result column="individual_middle_name" property="individualMiddleName"/>
+        <result column="inidividual_phone" property="inidividualPhone"/>
+        <result column="individual_email" property="individualEmail"/>
+        <result column="individual_address" property="individualAddress"/>
+        <result column="individual_last_name" property="individualLastName"/>
+    </resultMap>
+
+    <select id="findIndividualsDynamically_c7b696e9-dd88-4aca-922d-8a38815a30f5" parameterType="map" resultMap="IndividualsResultMap_9262da28-9256-4cec-acb1-21ee365cdb65">
+        SELECT
+            individual_id,
+            individual_first_name,
+            individual_middle_name,
+            inidividual_phone,
+            individual_email,
+            individual_address,
+            individual_last_name
+        FROM
+            Individuals
+        <where>
+            <if test="firstName != null and firstName != ''">
+                individual_first_name = #{firstName}
+            </if>
+            <if test="lastName != null and lastName != ''">
+                AND individual_last_name = #{lastName}
+            </if>
+            <if test="email != null and email != ''">
+                AND individual_email = #{email}
+            </if>
+        </where>
+    </select>
+</mapper>

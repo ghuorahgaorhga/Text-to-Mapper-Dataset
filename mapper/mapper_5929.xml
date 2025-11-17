@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pets1.mapper.StudentEntityMapper">
+    <resultMap id="StudentWithPetsResultMap_d1154711-0a76-4e41-be5f-64795bbc9cbb" type="com.pets1.entity.StudentEntity">
+        <id column="s_stuID" property="stuID"/>
+        <result column="s_lName" property="lName"/>
+        <result column="s_fname" property="fname"/>
+        <result column="s_age" property="age"/>
+        <result column="s_sex" property="sex"/>
+        <result column="s_major" property="major"/>
+        <collection ofType="com.pets1.entity.PetsEntity" property="petsList">
+            <id column="p_petID" property="petID"/>
+            <result column="p_petType" property="petType"/>
+            <result column="p_pet_age" property="petAge"/>
+            <result column="p_weight" property="weight"/>
+        </collection>
+    </resultMap>
+
+    <select id="findStudentsWithPetsByCriteria_6334334e-31df-4246-8a03-02f0d7462995" parameterType="map" resultMap="StudentWithPetsResultMap_d1154711-0a76-4e41-be5f-64795bbc9cbb">
+        SELECT
+            s.StuID as s_stuID, s.LName as s_lName, s.Fname as s_fname, s.Age as s_age, s.Sex as s_sex, s.Major as s_major,
+            p.PetID as p_petID, p.PetType as p_petType, p.pet_age as p_pet_age, p.weight as p_weight
+        FROM
+            Student s
+        LEFT JOIN
+            Has_Pet hp ON s.StuID = hp.StuID
+        LEFT JOIN
+            Pets p ON hp.PetID = p.PetID
+        <where>
+            <if test="lName != null and lName != ''">
+                s.LName = #{lName}
+            </if>
+            <if test="major != null">
+                AND s.Major = #{major}
+            </if>
+        </where>
+        ORDER BY s.StuID
+    </select>
+</mapper>

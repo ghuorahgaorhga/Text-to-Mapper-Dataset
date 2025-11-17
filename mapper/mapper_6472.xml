@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.concertsinger.mapper.ConcertEntityMapper">
+    <resultMap id="ConcertWithStadiumResultMap_be8dd969-7abf-4f89-9dc1-d010970ec538" type="com.concertsinger.entity.ConcertEntity">
+        <id column="concert_id" property="concertId"/>
+        <result column="concert_name" property="concertName"/>
+        <result column="concert_year" property="year"/>
+        <association javaType="com.concertsinger.entity.StadiumEntity" property="stadiumEntity">
+            <id column="stadium_id" property="stadiumId"/>
+            <result column="stadium_name" property="name"/>
+            <result column="stadium_location" property="location"/>
+        </association>
+    </resultMap>
+
+    <select id="findConcertsByStadiumNames_fa9cf17f-61bc-4e8a-b35c-c151c562483c" parameterType="java.util.List" resultMap="ConcertWithStadiumResultMap_be8dd969-7abf-4f89-9dc1-d010970ec538">
+        SELECT
+            c.concert_ID as concert_id,
+            c.concert_Name as concert_name,
+            c.Year as concert_year,
+            s.Stadium_ID as stadium_id,
+            s.Name as stadium_name,
+            s.Location as stadium_location
+        FROM concert c
+        JOIN stadium s ON c.Stadium_ID = s.Stadium_ID
+        WHERE s.Name IN
+        <foreach close=")" collection="list" item="name" open="(" separator=",">
+            #{name}
+        </foreach>
+    </select>
+</mapper>

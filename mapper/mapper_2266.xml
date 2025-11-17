@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hospital1.mapper.MedicationMapper">
+
+    <select id="findMedicationByRoom_d4e412d8-211a-4645-970c-66359efe077c" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT T4.name
+        FROM stay AS T1
+        JOIN patient AS T2 ON T1.Patient = T2.SSN
+        JOIN Prescribes AS T3 ON T3.Patient = T2.SSN
+        JOIN Medication AS T4 ON T3.Medication = T4.Code
+        WHERE T1.room = #{room}
+    </select>
+
+</mapper>

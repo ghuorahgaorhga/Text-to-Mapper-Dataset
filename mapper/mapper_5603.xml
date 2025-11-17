@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocworkflow.mapper.DocumentsProcessesMapper">
+    <resultMap id="getProcessDescriptionsByDocumentIdMap_714c57cd-8b4c-4106-a525-792f191bf47f" type="com.credocworkflow.entity.ProcessOutcomesEntity">
+        <result column="process_outcome_description" property="processOutcomeDescription"/>
+        <collection ofType="com.credocworkflow.entity.DocumentsProcessesEntity" property="documentsProcessesList">
+            <association javaType="com.credocworkflow.entity.ProcessStatusEntity" property="processStatusEntity">
+            <result column="process_status_description" property="processStatusDescription"/>
+            </association>
+        </collection>
+    </resultMap>
+    <select id="getProcessDescriptionsByDocumentId_1a0042fb-88a1-476f-b0ba-2044d46a98eb" parameterType="java.lang.Integer" resultMap="getProcessDescriptionsByDocumentIdMap_714c57cd-8b4c-4106-a525-792f191bf47f">
+        SELECT T2.process_outcome_description, T3.process_status_description
+        FROM Documents_processes AS T1
+        JOIN Process_outcomes AS T2
+        ON T1.process_outcome_code = T2.process_outcome_code
+        JOIN Process_Status AS T3
+        ON T1.process_status_code = T3.process_status_code
+        WHERE T1.document_id = #{documentId}
+    </select>
+</mapper>

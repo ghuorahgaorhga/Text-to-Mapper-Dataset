@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.machinerepair.mapper.TechnicianMapper">
+	
+    
+	<select id="getTeamCounts_d295b3a2-7649-4dfa-ae15-160faea0caf2" resultMap="getTeamCountsMap_548becff-814f-4a70-8413-ea3025d3b6a3">
+        SELECT Team, COUNT(*)
+        FROM technician
+        GROUP BY Team
+    </select>
+	
+
+	<resultMap id="getTeamCountsMap_548becff-814f-4a70-8413-ea3025d3b6a3" type="java.util.Map">
+		<result column="Team" property="team"/>
+		<result column="COUNT(*)" property="technicianCount"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.partypeople.mapper.MemberMapper">
+    <resultMap id="MemberWithPartyMap_8a88fe0d-54e5-4462-8a0e-46f8743e04aa" type="com.partypeople.entity.MemberEntity">
+        <id column="member_id" property="memberId"/>
+        <result column="member_name" property="memberName"/>
+        <result column="party_id" property="partyId"/>
+        <collection ofType="com.partypeople.entity.PartyEventsEntity" property="partyEventsList">
+            <association javaType="com.partypeople.entity.PartyEntity" property="partyEntity">
+                <result column="party_name" property="partyName"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="listMembersWithParty_526ddbe2-6101-4cb6-8836-14e42c905caf" resultMap="MemberWithPartyMap_8a88fe0d-54e5-4462-8a0e-46f8743e04aa">
+        SELECT T1.member_name, T2.party_name
+        FROM Member AS T1
+        JOIN party AS T2 ON T1.party_id = T2.party_id
+    </select>
+</mapper>

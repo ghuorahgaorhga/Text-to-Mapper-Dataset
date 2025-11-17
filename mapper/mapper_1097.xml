@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.schoolfinance.mapper.EndowmentMapper">
+    
+    
+    <select id="listSchoolsWithSmallEndowment_564b5297-2c3a-4367-8a39-c698986fb1ea" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT T2.school_name
+        FROM endowment AS T1
+        JOIN school AS T2 ON T1.school_id = T2.school_id
+        GROUP BY T1.school_id
+        HAVING SUM(T1.amount) &lt;= #{amountThreshold}
+    </select>
+    
+
+
+</mapper>

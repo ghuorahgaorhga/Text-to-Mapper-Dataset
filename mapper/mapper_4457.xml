@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.singer.mapper.SingerMapper">
+    <select id="selectMostCommonCitizenship_d908808b-a741-4e50-9fbb-04a8ab1f10ff" resultType="java.lang.String">
+        SELECT citizenship
+        FROM singer
+        GROUP BY citizenship
+        ORDER BY COUNT(*) DESC
+        LIMIT 1
+    </select>
+</mapper>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.companyemployee.mapper.CompanyMapper">
+	
+    
+    
+    
+	<select id="getCompanyEmployeeCount_aab555db-8f19-4515-b8e5-24c314c9b48a" resultMap="getCompanyEmployeeCountMap_996bff8d-9144-4f6f-b755-d89e1d3e3f44">
+        SELECT T3.Name, COUNT(*)
+        FROM employment AS T1
+        JOIN people AS T2 ON T1.People_ID = T2.People_ID
+        JOIN company AS T3 ON T1.Company_ID = T3.Company_ID
+        GROUP BY T3.Name
+    </select>
+	
+
+	<resultMap id="getCompanyEmployeeCountMap_996bff8d-9144-4f6f-b755-d89e1d3e3f44" type="java.util.Map">
+		<result column="Name" property="name"/>
+		<result column="COUNT(*)" property="employeeCount"/>
+	</resultMap>
+</mapper>

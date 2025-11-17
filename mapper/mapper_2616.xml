@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.entertainmentawards.mapper.FestivalDetailMapper">
+
+  <select id="getFestivalsByYear_77201d06-b509-4ae1-b4a7-b9e2677218ae" parameterType="java.lang.Integer" resultType="java.lang.String">
+    SELECT Festival_Name
+    FROM festival_detail
+    WHERE YEAR = #{year}
+  </select>
+
+</mapper>

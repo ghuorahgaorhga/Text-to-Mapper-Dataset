@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.newsreport.mapper.NewsReportEntityMapper">
+    <resultMap id="NewsReportDetailedMap_2d156848-8aba-4447-93eb-fac21f486a6c" type="com.newsreport.entity.NewsReportEntity">
+        <result column="work_type" property="workType"/>
+        <association javaType="com.newsreport.entity.EventEntity" property="eventEntity">
+            <id column="event_id" property="eventId"/>
+            <result column="event_name" property="name"/>
+            <result column="event_venue" property="venue"/>
+        </association>
+        <association javaType="com.newsreport.entity.JournalistEntity" property="journalistEntity">
+            <id column="journalist_id" property="journalistId"/>
+            <result column="journalist_name" property="name"/>
+            <result column="journalist_nationality" property="nationality"/>
+        </association>
+    </resultMap>
+
+    <select id="findNewsReportsByCriteria_3cc120e8-c3b0-4103-9a5a-ed71dee18602" parameterType="map" resultMap="NewsReportDetailedMap_2d156848-8aba-4447-93eb-fac21f486a6c">
+        SELECT
+            nr.Work_Type as work_type,
+            e.Event_ID as event_id,
+            e.Name AS event_name,
+            e.Venue AS event_venue,
+            j.journalist_ID as journalist_id,
+            j.Name AS journalist_name,
+            j.Nationality AS journalist_nationality
+        FROM
+            news_report nr
+        JOIN
+            event e ON nr.Event_ID = e.Event_ID
+        JOIN
+            journalist j ON nr.journalist_ID = j.journalist_ID
+        <where>
+            <if test="nationality != null and nationality != ''">
+                j.Nationality = #{nationality}
+            </if>
+            <if test="workType != null and workType != ''">
+                AND nr.Work_Type = #{workType}
+            </if>
+        </where>
+    </select>
+</mapper>

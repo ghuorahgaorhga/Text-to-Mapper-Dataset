@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wine1.mapper.WineMapper">
+	
+
+    
+	<select id="getAveragePriceByYear_8f0cbe3d-e063-45ea-9838-dc7ed171f6b5" resultMap="getAveragePriceByYearMap_e41cfc41-a8e5-480d-a3b7-4e94e1a4aa30">
+        SELECT avg(Price), YEAR
+        FROM WINE 
+        GROUP BY YEAR
+    </select>
+	
+
+
+	<resultMap id="getAveragePriceByYearMap_e41cfc41-a8e5-480d-a3b7-4e94e1a4aa30" type="java.util.Map">
+		<result column="avg(Price)" property="averagePrice"/>
+		<result column="YEAR" property="year"/>
+	</resultMap>
+</mapper>

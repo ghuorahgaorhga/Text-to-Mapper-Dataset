@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bodybuilder.mapper.PeopleMapper">
+    <select id="countDistinctBirthPlace_227b3460-5377-4968-827c-6cb3efd8eb21" resultType="java.lang.Integer">
+        SELECT count(DISTINCT Birth_Place) FROM people
+    </select>
+</mapper>

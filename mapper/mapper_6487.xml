@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.partyhost.mapper.PartyMapper">
+    <resultMap id="PartyWithMainHostResultMap_5e8e4a22-b926-47c9-847e-cfe928e43937" type="com.partyhost.entity.PartyEntity">
+        <id column="p_party_id" property="partyId"/>
+        <result column="p_party_theme" property="partyTheme"/>
+        <result column="p_location" property="location"/>
+        <collection ofType="com.partyhost.entity.PartyHostEntity" property="partyHostList">
+            <association javaType="com.partyhost.entity.HostEntity" property="hostEntity">
+                <id column="h_host_id" property="hostId"/>
+                <result column="h_name" property="name"/>
+                <result column="h_nationality" property="nationality"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findPartiesWithMainHostsByLocation_37bebfaf-f339-4ccd-87ad-65a0ce79beaf" parameterType="map" resultMap="PartyWithMainHostResultMap_5e8e4a22-b926-47c9-847e-cfe928e43937">
+        SELECT 
+            p.Party_ID as p_party_id,
+            p.Party_Theme as p_party_theme,
+            p.Location as p_location,
+            h.Host_ID as h_host_id,
+            h.Name as h_name,
+            h.Nationality as h_nationality
+        FROM party p
+        LEFT JOIN party_host ph ON p.Party_ID = ph.Party_ID AND ph.Is_Main_in_Charge = 'T'
+        LEFT JOIN host h ON ph.Host_ID = h.Host_ID
+        <where>
+            <if test="location != null and location != ''">
+                p.Location LIKE #{location}
+            </if>
+        </where>
+    </select>
+</mapper>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.manufactory1.mapper.ProductsMapper">
+    <resultMap id="productWithManufacturerResultMap_f4830edb-82d5-432d-9437-eb681e532ee8" type="com.manufactory1.entity.ProductsEntity">
+        <id column="p_code" property="code"/>
+        <result column="p_name" property="name"/>
+        <result column="p_price" property="price"/>
+        <association javaType="com.manufactory1.entity.ManufacturersEntity" property="manufacturersEntity">
+            <id column="m_code" property="code"/>
+            <result column="m_name" property="name"/>
+        </association>
+    </resultMap>
+    
+    <select id="findProductsByManufacturerCodes_666a9ad4-2d41-4f24-b831-6fe44401da84" parameterType="java.util.List" resultMap="productWithManufacturerResultMap_f4830edb-82d5-432d-9437-eb681e532ee8">
+        SELECT 
+            p.Code as p_code, p.Name as p_name, p.Price as p_price,
+            m.Code as m_code, m.Name as m_name
+        FROM 
+            Products p
+        JOIN
+            Manufacturers m ON p.Manufacturer = m.Code
+        WHERE 
+            p.Manufacturer IN
+        <foreach close=")" collection="list" item="code" open="(" separator=",">
+            #{code}
+        </foreach>
+    </select>
+</mapper>

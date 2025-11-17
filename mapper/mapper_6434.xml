@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoctrackingdb.mapper.DocumentsToBeDestroyedEntityMapper">
+    <resultMap id="DestructionDetailsResultMap_331d6e0f-8351-4d5d-8426-8c815028e255" type="com.credoctrackingdb.entity.DocumentsToBeDestroyedEntity">
+        <id column="Document_ID" property="documentId"/>
+        <result column="Planned_Destruction_Date" property="plannedDestructionDate"/>
+        <association javaType="com.credoctrackingdb.entity.AllDocumentsEntity" property="allDocumentsEntity">
+            <result column="ad_doc_name" property="documentName"/>
+            <result column="ad_doc_type_code" property="documentTypeCode"/>
+        </association>
+        <association javaType="com.credoctrackingdb.entity.EmployeesEntity" property="employeesEntity">
+            <id column="emp_id" property="employeeId"/>
+            <result column="emp_name" property="employeeName"/>
+        </association>
+    </resultMap>
+    
+    <select id="findDestructionTasksByAuthorizer_97a6495f-0a72-4c76-9518-f290b6d85abf" parameterType="int" resultMap="DestructionDetailsResultMap_331d6e0f-8351-4d5d-8426-8c815028e255">
+        SELECT
+            dtd.Document_ID, dtd.Planned_Destruction_Date,
+            ad.Document_Name as ad_doc_name, ad.Document_Type_Code as ad_doc_type_code,
+            e.Employee_ID as emp_id, e.Employee_Name as emp_name
+        FROM Documents_to_be_Destroyed dtd
+        JOIN All_Documents ad ON dtd.Document_ID = ad.Document_ID
+        JOIN Employees e ON dtd.Destruction_Authorised_by_Employee_ID = e.Employee_ID
+        WHERE dtd.Destruction_Authorised_by_Employee_ID = #{employeeId}
+    </select>
+</mapper>

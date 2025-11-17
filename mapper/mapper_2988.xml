@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.manufactory1.mapper.ProductMapper">
+    
+    
+    <select id="countDistinctProductsByHeadquarter_c62585c4-0961-4a9f-a805-28476cbe52c9" resultType="java.util.HashMap">
+        SELECT count(DISTINCT T1.name) AS productCount, T2.Headquarter AS headquarter
+        FROM products AS T1 
+        JOIN manufacturers AS T2 
+        ON T1.Manufacturer = T2.code 
+        GROUP BY T2.Headquarter
+    </select>
+</mapper>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.csu1.mapper.CampusMapper">
+    <select id="selectCampuses_4c7bc6f1-dabc-48ea-b6b1-fd8588236e1d" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT T1.campus 
+        FROM campuses AS t1 
+        JOIN enrollments AS t2 
+        ON t1.id = t2.campus 
+        WHERE t2.year = #{year} 
+        AND totalenrollment_ay &gt; #{totalEnrollmentAy} 
+        AND FTE_AY &gt; #{fTEAy}
+    </select>
+</mapper>

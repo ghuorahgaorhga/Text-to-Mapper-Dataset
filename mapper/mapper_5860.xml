@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dogkennels.mapper.OwnersEntityMapper">
+    <resultMap id="OwnerWithNestedDogsAndTreatments_87769db4-05f0-437e-9ddd-c47c9e9eb71d" type="com.dogkennels.entity.OwnersEntity">
+        <id column="owner_id" property="ownerId"/>
+        <result column="owner_first_name" property="firstName"/>
+        <result column="owner_last_name" property="lastName"/>
+        <collection ofType="com.dogkennels.entity.DogsEntity" property="dogsList">
+        <id column="dog_id" property="dogId"/>
+        <result column="dog_name" property="name"/>
+        <collection ofType="com.dogkennels.entity.TreatmentsEntity" property="treatmentsList">
+            <id column="treatment_id" property="treatmentId"/>
+            <result column="date_of_treatment" property="dateOfTreatment"/>
+            <result column="cost_of_treatment" property="costOfTreatment"/>
+        </collection>
+        </collection>
+        </resultMap>
+
+    <select id="findOwnerWithFullHierarchy_bd2cc70a-f478-4fd4-b730-bf58230b5545" parameterType="java.lang.Integer" resultMap="OwnerWithNestedDogsAndTreatments_87769db4-05f0-437e-9ddd-c47c9e9eb71d">
+        SELECT
+            o.owner_id, o.first_name as owner_first_name, o.last_name as owner_last_name,
+            d.dog_id, d.name as dog_name,
+            t.treatment_id, t.date_of_treatment, t.cost_of_treatment
+        FROM Owners o
+        LEFT JOIN Dogs d ON o.owner_id = d.owner_id
+        LEFT JOIN Treatments t ON d.dog_id = t.dog_id
+        WHERE o.owner_id = #{id}
+        ORDER BY d.dog_id
+    </select>
+</mapper>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wta1.mapper.PlayersMapper">
+    <select id="findCountryWithGreatestPlayers_684e7307-686d-4426-9892-e7f030598dd8" resultType="java.lang.String">
+        SELECT country_code FROM players
+        GROUP BY country_code
+        ORDER BY count(*) DESC
+        LIMIT 1
+    </select>
+</mapper>

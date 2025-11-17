@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoctrackingdb.mapper.EmployeesMapper">
+    <select id="getRoleCodesWithAtLeastThreeEmployees_8b6ac955-a5f4-439d-bdf6-51f48a673a48" resultType="java.lang.String">
+      SELECT role_code 
+      FROM Employees 
+      GROUP BY role_code 
+      HAVING count(*) &gt;= 3
+    </select>
+  </mapper>

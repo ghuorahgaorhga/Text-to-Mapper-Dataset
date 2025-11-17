@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandorders.mapper.CustomersEntityMapper">
+    <resultMap id="CustomerResultMap_1ff906b1-071b-4662-80fa-3685890aace7" type="com.customersandorders.entity.CustomersEntity">
+        <id column="customer_id" property="customerId"/>
+        <result column="address_id" property="addressId"/>
+        <result column="payment_method_code" property="paymentMethodCode"/>
+        <result column="customer_number" property="customerNumber"/>
+        <result column="customer_name" property="customerName"/>
+        <result column="customer_address" property="customerAddress"/>
+        <result column="customer_phone" property="customerPhone"/>
+        <result column="customer_email" property="customerEmail"/>
+    </resultMap>
+
+    <select id="findCustomersByCriteria_d975e068-1405-4369-8358-57ed7d73c949" parameterType="map" resultMap="CustomerResultMap_1ff906b1-071b-4662-80fa-3685890aace7">
+        SELECT * FROM Customers
+        <where>
+            <if test="customerName != null and customerName != ''">
+                customer_name LIKE '%' || #{customerName} || '%'
+            </if>
+            <if test="paymentMethodCode != null and paymentMethodCode != ''">
+                AND payment_method_code = #{paymentMethodCode}
+            </if>
+            <if test="customerNumber != null">
+                AND customer_number = #{customerNumber}
+            </if>
+        </where>
+    </select>
+</mapper>

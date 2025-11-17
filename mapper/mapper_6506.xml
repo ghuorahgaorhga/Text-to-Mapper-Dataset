@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.realestateproperties.mapper.PropertiesEntityMapper">
+    <resultMap id="PropertyWithDetailsResultMap_e50ba3c4-67d7-45e9-8fc6-a781d2e6fa63" type="com.realestateproperties.entity.PropertiesEntity">
+        <id column="property_id" property="propertyId"/>
+        <result column="property_name" property="propertyName"/>
+        <result column="property_address" property="propertyAddress"/>
+        <association javaType="com.realestateproperties.entity.RefPropertyTypesEntity" property="refPropertyTypesEntity">
+            <id column="property_type_code" property="propertyTypeCode"/>
+            <result column="property_type_description" property="propertyTypeDescription"/>
+        </association>
+    </resultMap>
+
+    <select id="findPropertiesByIds_d8e24551-4f63-426d-9f78-02d494376eed" parameterType="java.util.List" resultMap="PropertyWithDetailsResultMap_e50ba3c4-67d7-45e9-8fc6-a781d2e6fa63">
+        SELECT
+            p.property_id, p.property_name, p.property_address,
+            rpt.property_type_code, rpt.property_type_description
+        FROM
+            Properties p
+        JOIN
+            Ref_Property_Types rpt ON p.property_type_code = rpt.property_type_code
+        WHERE
+            p.property_id IN
+        <foreach close=")" collection="list" item="id" open="(" separator=",">
+            #{id}
+        </foreach>
+    </select>
+</mapper>

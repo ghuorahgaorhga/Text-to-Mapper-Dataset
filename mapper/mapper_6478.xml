@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.companyoffice.mapper.BuildingsEntityMapper">
+    <resultMap id="BuildingWithFilteredCompaniesResultMap_4bd4598e-b90e-4b95-b340-96233a4a93d4" type="com.companyoffice.entity.BuildingsEntity">
+        <id column="b_id" property="id"/>
+        <result column="b_name" property="name"/>
+        <result column="b_status" property="status"/>
+        <collection ofType="com.companyoffice.entity.OfficeLocationsEntity" property="officeLocationsList">
+            <association javaType="com.companyoffice.entity.CompaniesEntity" property="companiesEntity">
+                <id column="c_id" property="id"/>
+                <result column="c_name" property="name"/>
+                <result column="c_hq" property="headquarters"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findBuildingsByStatusWithCompanyHqFilter_31249e3b-490b-4778-beae-0c64a148c0f2" parameterType="map" resultMap="BuildingWithFilteredCompaniesResultMap_4bd4598e-b90e-4b95-b340-96233a4a93d4">
+        SELECT
+            b.id as b_id, b.name as b_name, b.Status as b_status,
+            c.id as c_id, c.name as c_name, c.Headquarters as c_hq
+        FROM buildings b
+        LEFT JOIN Office_locations ol ON b.id = ol.building_id
+        LEFT JOIN Companies c ON ol.company_id = c.id
+        <where>
+            <if test="status != null">
+                b.Status = #{status}
+            </if>
+            <if test="hqList != null and !hqList.isEmpty()">
+                AND c.Headquarters IN
+                <foreach close=")" collection="hqList" item="hq" open="(" separator=",">
+                    #{hq}
+                </foreach>
+            </if>
+        </where>
+    </select>
+</mapper>

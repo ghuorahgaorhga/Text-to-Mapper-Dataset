@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.formula1.mapper.RacesMapper">
+    
+
+    
+    <select id="getRacesByDriverForename_3a2948f4-b1da-4d0b-b7f8-61f08053ba3d" parameterType="java.lang.String" resultMap="getRacesByDriverForenameMap_932623a9-a5f7-4c2e-b1b8-29c083a1e5eb">
+        SELECT T2.name, T2.year 
+        FROM results AS T1 
+        JOIN races AS T2 ON T1.raceid = T2.raceid 
+        JOIN drivers AS T3 ON T1.driverid = T3.driverid 
+        WHERE T3.forename = #{forename}
+    </select>
+    
+
+    <resultMap id="getRacesByDriverForenameMap_932623a9-a5f7-4c2e-b1b8-29c083a1e5eb" type="com.formula1.entity.RacesEntity">
+        <result column="name" property="name"/>
+        <result column="year" property="year"/>
+    </resultMap>
+</mapper>

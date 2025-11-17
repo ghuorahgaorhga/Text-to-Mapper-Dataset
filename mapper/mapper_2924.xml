@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music2.mapper.SongsMapper">
+    <select id="countSongs_fd0d87cb-8d89-4669-b4b0-847ebb5ad2ad" resultType="java.lang.Integer">
+        SELECT count(*) FROM Songs
+    </select>
+</mapper>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bike1.mapper.StationMapper">
+
+  <select id="selectAvailableStations_2d188780-29ad-4cdd-9cfc-a32fb999ad5d" parameterType="java.util.Map" resultType="java.lang.String">
+    SELECT name FROM station 
+    WHERE city = #{city} 
+    EXCEPT 
+    SELECT end_station_name FROM trip 
+    GROUP BY end_station_name 
+    HAVING count(*) &gt; #{minimumCount}
+  </select>
+
+</mapper>

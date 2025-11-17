@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.musical.mapper.ActorMapper">
+  <select id="listActorsByNameAsc_47784991-be7a-4a8b-a7ec-d16b7068bcc1" resultType="java.lang.String">
+    SELECT Name FROM actor ORDER BY Name ASC
+  </select>
+</mapper>

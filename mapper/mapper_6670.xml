@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocandcollections.mapper.DocumentSubsetsEntityMapper">
+    <resultMap id="SubsetWithMembersAndTheirCollections_403d1c9f-feb5-4997-b8bb-060374a3e0ce" type="com.credocandcollections.entity.DocumentSubsetsEntity">
+        <id column="subset_id" property="documentSubsetId"/>
+        <result column="subset_name" property="documentSubsetName"/>
+        <collection ofType="com.credocandcollections.entity.DocumentSubsetMembersEntity" property="documentSubsetMembersEntityList">
+            <id column="doc_obj_id" property="documentObjectId"/>
+            <association javaType="com.credocandcollections.entity.DocumentObjectsEntity" property="documentObjectsEntity">
+                <id column="doc_obj_id" property="documentObjectId"/>
+                <result column="doc_owner" property="owner"/>
+                <result column="doc_description" property="description"/>
+                 <collection ofType="com.credocandcollections.entity.CollectionsEntity" property="collectionsList">
+                    <id column="coll_id" property="collectionId"/>
+                    <result column="coll_name" property="collectionName"/>
+                </collection>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findSubsetAndMembersWithCollections_f01c89df-9556-494d-98b3-8590454b6a94" parameterType="java.lang.String" resultMap="SubsetWithMembersAndTheirCollections_403d1c9f-feb5-4997-b8bb-060374a3e0ce">
+        SELECT 
+            ds.Document_Subset_ID as subset_id,
+            ds.Document_Subset_Name as subset_name,
+            do.Document_Object_ID as doc_obj_id,
+            do.Owner as doc_owner,
+            do.Description as doc_description,
+            c.Collection_ID as coll_id,
+            c.Collection_Name as coll_name
+        FROM Document_Subsets ds
+        JOIN Document_Subset_Members dsm ON ds.Document_Subset_ID = dsm.Document_Subset_ID
+        JOIN Document_Objects do ON dsm.Document_Object_ID = do.Document_Object_ID
+        LEFT JOIN Documents_in_Collections dic ON do.Document_Object_ID = dic.Document_Object_ID
+        LEFT JOIN Collections c ON dic.Collection_ID = c.Collection_ID
+        WHERE ds.Document_Subset_Name = #{subsetName}
+    </select>
+</mapper>

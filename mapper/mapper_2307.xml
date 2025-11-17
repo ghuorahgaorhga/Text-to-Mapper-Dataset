@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shipmission.mapper.ShipMapper">
+    
+    
+    <select id="selectShipsByNationality_9b396ce5-b1ee-4a61-9349-b9c07d74c891" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT Name 
+        FROM ship 
+        WHERE Nationality = #{country1} OR Nationality = #{country2}
+    </select>
+</mapper>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.schoolplayer.mapper.SchoolMapper">
+	
+    
+	<select id="getDenominationCountOrder_a99b8d01-0744-4d15-8ac1-52f6337a609c" resultMap="getDenominationCountOrderMap_757bbd74-76b3-46d4-a772-b790de741d7f">
+        SELECT Denomination, COUNT(*)
+        FROM school
+        GROUP BY Denomination
+        ORDER BY COUNT(*) DESC
+    </select>
+	
+
+	<resultMap id="getDenominationCountOrderMap_757bbd74-76b3-46d4-a772-b790de741d7f" type="java.util.Map">
+		<result column="Denomination" property="denomination"/>
+		<result column="COUNT(*)" property="denominationCount"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.aan1.mapper.AffiliationMapper">
+
+    <select id="listAllAffiliations_701cf92a-38c0-4934-a818-c3b39dafad7f" resultType="java.lang.String">
+        SELECT T1.name
+        FROM Affiliation AS T1
+        JOIN Author_list AS T2 ON T1.affiliation_id = T2.affiliation_id
+        GROUP BY T1.affiliation_id
+        ORDER BY count(*) ASC
+    </select>
+
+</mapper>

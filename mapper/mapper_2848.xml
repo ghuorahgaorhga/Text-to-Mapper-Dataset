@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer2.mapper.TryoutMapper">
+
+  <select id="findSchoolNamesByPositions_44632db9-2c6e-4703-821f-703d849fbed0" parameterType="java.util.Map" resultType="java.lang.String">
+    SELECT cName
+    FROM tryout
+    WHERE pPos = #{pos1}
+    INTERSECT
+    SELECT cName
+    FROM tryout
+    WHERE pPos = #{pos2}
+  </select>
+
+</mapper>

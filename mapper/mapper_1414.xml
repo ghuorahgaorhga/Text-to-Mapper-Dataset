@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.csu1.mapper.FacultyMapper">
+  <select id="getFacultyCount_6ccd423e-e405-4bfe-a9d7-45aaa28e290d" parameterType="java.util.Map" resultType="java.lang.Integer">
+    SELECT COUNT(T1.faculty) 
+    FROM faculty AS T1 
+    JOIN campuses AS T2 ON T1.campus = T2.id 
+    WHERE T1.year = #{year} 
+    AND T2.campus = #{campusName}
+  </select>
+</mapper>

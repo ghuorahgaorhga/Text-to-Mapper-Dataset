@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.clubleader.mapper.MemberMapper">
+    <select id="countMembers_cebf8f82-239d-4493-a57e-ce0e2b2afb4a" resultType="java.lang.Integer">
+        SELECT count(*) FROM member
+    </select>
+</mapper>

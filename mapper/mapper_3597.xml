@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocsandepenses.mapper.DocumentsMapper">
+  <select id="getDocumentTypeCodesWithLessThanThreeDocuments_2070f446-4bdc-4d73-8983-6d02db7c46eb" resultType="java.lang.String">
+    SELECT document_type_code 
+    FROM Documents 
+    GROUP BY document_type_code 
+    HAVING count(*) &lt; 3
+  </select>
+</mapper>

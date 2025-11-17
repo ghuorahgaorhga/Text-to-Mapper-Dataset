@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wine1.dao.WineMapper">
+    
+    
+    <select id="selectWinesByScore_e4db1366-1eb1-43e4-a8c8-979a43450878" parameterType="java.lang.Integer" resultMap="selectWinesByScoreMap_d6d9bc53-dd17-4859-88bc-cc1a583af36b">
+        SELECT Grape, Appelation, Name
+        FROM WINE
+        WHERE Score &gt; #{score}
+        ORDER BY Name
+    </select>
+    
+
+    <resultMap id="selectWinesByScoreMap_d6d9bc53-dd17-4859-88bc-cc1a583af36b" type="com.wine1.entity.WineEntity">
+        <result column="Grape" property="grape"/>
+        <result column="Appelation" property="appelation"/>
+        <result column="Name" property="name"/>
+    </resultMap>
+</mapper>

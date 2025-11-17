@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.entrepreneur.mapper.PeopleMapper">
+    <resultMap id="PersonWithEntrepreneurResultMap_3c4b5430-045c-48e3-883b-e4c571003b61" type="com.entrepreneur.entity.PeopleEntity">
+        <id column="p_people_id" property="peopleId"/>
+        <result column="p_name" property="name"/>
+        <result column="p_height" property="height"/>
+        <result column="p_weight" property="weight"/>
+        <result column="p_date_of_birth" property="dateOfBirth"/>
+        <association javaType="com.entrepreneur.entity.EntrepreneurEntity" property="entrepreneurEntity">
+            <id column="e_entrepreneur_id" property="entrepreneurId"/>
+            <result column="e_company" property="company"/>
+            <result column="e_money_requested" property="moneyRequested"/>
+            <result column="e_investor" property="investor"/>
+        </association>
+    </resultMap>
+
+    <select id="findPersonWithEntrepreneurInfoById_f94dbe0a-e2b9-4589-9b1b-01555b03d279" parameterType="java.lang.Integer" resultMap="PersonWithEntrepreneurResultMap_3c4b5430-045c-48e3-883b-e4c571003b61">
+        SELECT
+            p.People_ID as p_people_id,
+            p.Name as p_name,
+            p.Height as p_height,
+            p.Weight as p_weight,
+            p.Date_of_Birth as p_date_of_birth,
+            e.Entrepreneur_ID as e_entrepreneur_id,
+            e.Company as e_company,
+            e.Money_Requested as e_money_requested,
+            e.Investor as e_investor
+        FROM
+            people p
+        LEFT JOIN
+            entrepreneur e ON p.People_ID = e.People_ID
+        WHERE
+            p.People_ID = #{peopleId}
+    </select>
+</mapper>

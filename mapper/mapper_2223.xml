@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.elearning.mapper.StudentsMapper">
+    <resultMap id="findStudentWithMostEnrollmentsMap_c8cf5cf7-bc72-4d8f-821d-27315fb894c7" type="com.elearning.entity.StudentsEntity">
+        <result column="student_id" property="studentId"/>
+        <result column="login_name" property="loginName"/>
+    </resultMap>
+    <select id="findStudentWithMostEnrollments_1faee3df-653c-43f3-b3b4-09078c93e7ea" resultMap="findStudentWithMostEnrollmentsMap_c8cf5cf7-bc72-4d8f-821d-27315fb894c7">
+        SELECT T1.student_id ,  T2.login_name 
+        FROM Student_Course_Enrolment AS T1 
+        JOIN Students AS T2 ON T1.student_id  =  T2.student_id 
+        GROUP BY T1.student_id 
+        ORDER BY COUNT(*) DESC 
+        LIMIT 1
+    </select>
+
+</mapper>

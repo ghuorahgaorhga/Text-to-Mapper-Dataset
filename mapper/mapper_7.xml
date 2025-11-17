@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.departmentmanagement.mapper.DepartmentMapper">
+  <select id="getDistinctCreationYears_c461860a-188d-433e-8693-f8bdd744045e" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT DISTINCT T1.creation 
+    FROM department AS T1 
+    JOIN management AS T2 ON T1.department_id = T2.department_id 
+    JOIN head AS T3 ON T2.head_id = T3.head_id 
+    WHERE T3.born_state = #{bornState}
+  </select>
+</mapper>

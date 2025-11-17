@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.warehouse1.mapper.WareHousesMapper">
+	
+    
+	<select id="selectAverageAndTotalCapacity_16dcc17f-10d3-4a5f-a06d-6f1e1ced60f9" resultMap="selectAverageAndTotalCapacityMap_09f10b1b-aaa9-47e7-a2f9-25c3c9957cdb">
+        SELECT avg(capacity), sum(capacity) FROM warehouses
+    </select>
+	
+
+	<resultMap id="selectAverageAndTotalCapacityMap_09f10b1b-aaa9-47e7-a2f9-25c3c9957cdb" type="java.util.Map">
+		<result column="avg(capacity)" property="avgCapacity"/>
+		<result column="sum(capacity)" property="totalCapacity"/>
+	</resultMap>
+</mapper>

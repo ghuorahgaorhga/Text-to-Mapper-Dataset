@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.behaviormonitoring.mapper.AddressMapper">
+    
+    
+    <select id="getMonthlyRentalsByState_c6476f53-021b-4fb8-92c6-4278746646e1" parameterType="java.util.Map" resultType="java.lang.Double">
+        SELECT T2.monthly_rental 
+        FROM Addresses AS T1 
+        JOIN Student_Addresses AS T2 
+        ON T1.address_id = T2.address_id 
+        WHERE T1.state_province_county = #{stateProvinceCounty}
+    </select>
+</mapper>

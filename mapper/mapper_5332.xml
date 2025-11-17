@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bakery1.mapper.GoodsMapper">
+    <select id="selectGoodsByFoodAndPriceRange_e92cb4b9-55fa-4d31-ad07-9c7bed896068" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT id FROM goods 
+        WHERE (food = #{food1} OR food = #{food2})
+        AND price BETWEEN #{priceLow} AND #{priceHigh}
+    </select>
+</mapper>

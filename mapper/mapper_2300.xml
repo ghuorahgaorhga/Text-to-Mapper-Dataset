@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hospital1.mapper.PatientMapper">
+    <select id="countPatientsNotUsingMedication_6b7ecbe7-6b76-42cb-84dd-b051994e7d8d" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT count(*)
+        FROM patient
+        WHERE SSN NOT IN (
+            SELECT T1.patient
+            FROM Prescribes AS T1
+            JOIN Medication AS T2 ON T1.Medication = T2.Code
+            WHERE T2.name = #{medicationName}
+        )
+    </select>
+</mapper>

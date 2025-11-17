@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ship1.mapper.ShipMapper">
+    <resultMap id="ShipWithCaptainsResultMap_44c8e1d7-d7b6-467c-8769-dcc600d57c7d" type="com.ship1.entity.ShipEntity">
+        <id column="ship_id" property="shipId"/>
+        <result column="ship_name" property="name"/>
+        <collection ofType="com.ship1.entity.CaptainEntity" property="captainList">
+            <id column="captain_id" property="captainId"/>
+            <result column="captain_name" property="name"/>
+            <result column="captain_rank" property="rank"/>
+        </collection>
+    </resultMap>
+
+    <select id="findShipsWithCaptainsInIdList_feffc9ba-e277-4800-8ddf-5f6a872737b6" parameterType="java.util.List" resultMap="ShipWithCaptainsResultMap_44c8e1d7-d7b6-467c-8769-dcc600d57c7d">
+        SELECT
+            s.Ship_ID as ship_id,
+            s.Name as ship_name,
+            c.Captain_ID as captain_id,
+            c.Name as captain_name,
+            c.Rank as captain_rank
+        FROM
+            Ship s
+        LEFT JOIN
+            captain c ON s.Ship_ID = c.Ship_ID
+        WHERE
+            s.Ship_ID IN
+        <foreach close=")" collection="list" item="id" open="(" separator=",">
+            #{id}
+        </foreach>
+    </select>
+</mapper>

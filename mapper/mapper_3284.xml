@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackingsharetransactions.mapper.TransactionsMapper">
+
+  <select id="getMinTransactionAmount_026c4b6f-0b57-45d7-91c0-decad24213fe" parameterType="com.trackingsharetransactions.entity.TransactionsEntity" resultType="java.lang.Double">
+    SELECT min(amount_of_transaction) 
+    FROM TRANSACTIONS 
+    WHERE transaction_type_code = #{transactionTypeCode} 
+    AND share_count &gt; #{shareCount}
+  </select>
+
+</mapper>

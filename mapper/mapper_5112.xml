@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pilot1.mapper.PilotskillsMapper">
+	
+    
+	<select id="selectAverageAgeByPlaneName_5172c265-6d0d-443e-8586-4617a3402038" resultMap="selectAverageAgeByPlaneNameMap_72c9f87c-6109-441e-be49-06c0beacab66">
+        SELECT avg(age),
+               plane_name
+        FROM pilotskills
+        GROUP BY plane_name
+    </select>
+	
+
+	<resultMap id="selectAverageAgeByPlaneNameMap_72c9f87c-6109-441e-be49-06c0beacab66" type="java.util.Map">
+		<result column="avg(age)" property="averageAge"/>
+		<result column="plane_name" property="planeName"/>
+	</resultMap>
+</mapper>

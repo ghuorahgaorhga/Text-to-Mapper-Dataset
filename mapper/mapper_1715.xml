@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.icfp1.mapper.AuthorsMapper">
+  <select id="selectAllLastNames_b990d988-952c-4916-9de3-84e5ca03a2d0" resultType="java.lang.String">
+    SELECT lname 
+    FROM authors 
+    ORDER BY lname
+  </select>
+</mapper>

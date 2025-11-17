@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.entrepreneur.mapper.EntrepreneurMapper">
+    <select id="getTotalMoneyRequestedByHeight_4733f7c1-3ede-41ec-a211-a01d683f6479" parameterType="java.lang.Double" resultType="java.lang.Double">
+        SELECT sum(T1.Money_Requested) 
+        FROM entrepreneur AS T1 
+        JOIN people AS T2 
+        ON T1.People_ID = T2.People_ID 
+        WHERE T2.Height &gt; #{height}
+    </select>
+</mapper>

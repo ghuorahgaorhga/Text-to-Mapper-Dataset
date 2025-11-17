@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shipmission.mapper.ShipMapper">
+    <select id="countShips_18dd7e86-fc1f-42e1-a3f9-8f7b9bfb4217" resultType="java.lang.Integer">
+        SELECT count(*) FROM ship
+    </select>
+</mapper>

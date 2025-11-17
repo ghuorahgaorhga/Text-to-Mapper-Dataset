@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gascompany.mapper.CompanyMapper">
+    <select id="findHeadquartersByIndustries_ba47f29f-414a-41c8-a7f8-cbbbea8fb51c" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT headquarters FROM company WHERE main_industry = #{industry1} INTERSECT SELECT headquarters FROM company WHERE main_industry = #{industry2}
+    </select>
+</mapper>

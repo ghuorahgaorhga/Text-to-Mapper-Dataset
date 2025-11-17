@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.schoolfinance.mapper.EndowmentMapper">
+    <resultMap id="EndowmentWithSchoolResultMap_903babbb-5267-4fdf-9c81-13bc406e4439" type="com.schoolfinance.entity.EndowmentEntity">
+        <id column="e_endowment_id" property="endowmentId"/>
+        <result column="e_donator_name" property="donatorName"/>
+        <result column="e_amount" property="amount"/>
+        <association javaType="com.schoolfinance.entity.SchoolEntity" property="schoolEntity">
+            <id column="s_school_id" property="schoolId"/>
+            <result column="s_school_name" property="schoolName"/>
+        </association>
+    </resultMap>
+
+    <select id="findEndowmentsForSchools_c6e60f01-99ae-46fb-b0b5-1f50eb3557f1" parameterType="map" resultMap="EndowmentWithSchoolResultMap_903babbb-5267-4fdf-9c81-13bc406e4439">
+        SELECT
+            e.endowment_id AS e_endowment_id,
+            e.donator_name AS e_donator_name,
+            e.amount AS e_amount,
+            s.School_id AS s_school_id,
+            s.School_name AS s_school_name
+        FROM
+            endowment e
+        JOIN
+            School s ON e.School_id = s.School_id
+        WHERE
+            e.School_id IN
+            <foreach close=")" collection="schoolIds" item="id" open="(" separator=",">
+                #{id}
+            </foreach>
+            <if test="minAmount != null">
+                AND e.amount &gt;= #{minAmount}
+            </if>
+    </select>
+</mapper>

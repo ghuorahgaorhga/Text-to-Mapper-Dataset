@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shipmission.mapper.ShipMapper">
+    <resultMap id="ShipWithMissionsResultMap_b7b80813-b593-4a0e-b7cc-5f7c5068cc0d" type="com.shipmission.entity.ShipEntity">
+        <id column="Ship_ID" property="shipId"/>
+        <result column="Name" property="name"/>
+        <result column="Type" property="type"/>
+        <result column="Nationality" property="nationality"/>
+        <result column="Tonnage" property="tonnage"/>
+        <collection ofType="com.shipmission.entity.MissionEntity" property="missionList">
+            <id column="mission_Mission_ID" property="missionId"/>
+            <result column="mission_Code" property="code"/>
+        </collection>
+    </resultMap>
+
+    <select id="findShipsByComplexCriteria_b49474b7-2591-49e8-9a50-289a1e5fe8ee" parameterType="map" resultMap="ShipWithMissionsResultMap_b7b80813-b593-4a0e-b7cc-5f7c5068cc0d">
+        SELECT
+            s.Ship_ID, s.Name, s.Type, s.Nationality, s.Tonnage,
+            m.Mission_ID as mission_Mission_ID, m.Code as mission_Code
+        FROM
+            ship s
+        LEFT JOIN
+            mission m ON s.Ship_ID = m.Ship_ID
+        <where>
+            <if test="nationality != null and nationality != ''">
+                s.Nationality = #{nationality}
+            </if>
+            <if test="minTonnage != null">
+                AND s.Tonnage &gt; #{minTonnage}
+            </if>
+            <if test="types != null and !types.isEmpty()">
+                AND s.Type IN
+                <foreach close=")" collection="types" item="type" open="(" separator=",">
+                    #{type}
+                </foreach>
+            </if>
+        </where>
+    </select>
+</mapper>

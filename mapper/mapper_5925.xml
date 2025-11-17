@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandaddresses.mapper.CustomersEntityMapper">
+    <resultMap id="CustomerWithBillingAddressMap_10421969-3e97-4d5e-bd86-404ef1c3a4e2" type="com.customersandaddresses.entity.CustomersEntity">
+        <id column="c_customer_id" property="customerId"/>
+        <result column="c_customer_name" property="customerName"/>
+        <collection ofType="com.customersandaddresses.entity.CustomerAddressesEntity" property="customerAddressesList">
+            <result column="ca_address_type" property="addressType"/>
+            <association javaType="com.customersandaddresses.entity.AddressesEntity" property="addressesEntity">
+                <id column="a_address_id" property="addressId"/>
+                <result column="a_address_content" property="addressContent"/>
+                <result column="a_city" property="city"/>
+                <result column="a_country" property="country"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findCustomersByNamesWithBillingAddress_9c66f4f0-047e-41fc-b378-601dddfd1f52" parameterType="java.util.List" resultMap="CustomerWithBillingAddressMap_10421969-3e97-4d5e-bd86-404ef1c3a4e2">
+        SELECT
+            c.customer_id as c_customer_id,
+            c.customer_name as c_customer_name,
+            ca.address_type as ca_address_type,
+            a.address_id as a_address_id,
+            a.address_content as a_address_content,
+            a.city as a_city,
+            a.country as a_country
+        FROM
+            Customers c
+        LEFT JOIN
+            Customer_Addresses ca ON c.customer_id = ca.customer_id
+        LEFT JOIN
+            Addresses a ON ca.address_id = a.address_id
+        WHERE ca.address_type = 'Billing' AND c.customer_name IN
+        <foreach close=")" collection="list" item="name" open="(" separator=",">
+            #{name}
+        </foreach>
+    </select>
+</mapper>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.themegallery.mapper.ExhibitionMapper">
+    <select id="getArtistsWithHighAttendance_f4033083-9c27-4fa8-a27f-3754f39abae3" resultType="java.lang.String">
+        SELECT T3.name 
+        FROM exhibition_record AS T1 
+        JOIN exhibition AS T2 ON T1.exhibition_id = T2.exhibition_id 
+        JOIN artist AS T3 ON T3.artist_id = T2.artist_id 
+        GROUP BY T3.artist_id 
+        HAVING avg(T1.attendance) &gt; 200
+    </select>
+</mapper>

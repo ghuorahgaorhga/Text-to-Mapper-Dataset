@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.manufacturer.mapper.ManufacturerMapper">
+	
+    
+    
+    
+	<select id="countFurnitureTypesByManufacturer_ce64b263-b4e4-4bf3-a65f-85f5439c6ce3" resultMap="countFurnitureTypesByManufacturerMap_8458372b-7e67-471c-97fb-b79a55882f98">
+        SELECT count(*), t1.name 
+        FROM manufacturer AS t1 
+        JOIN furniture_manufacte AS t2 
+        ON t1.manufacturer_id = t2.manufacturer_id 
+        GROUP BY t1.manufacturer_id
+    </select>
+	
+
+	<resultMap id="countFurnitureTypesByManufacturerMap_8458372b-7e67-471c-97fb-b79a55882f98" type="java.util.Map">
+		<result column="count(*)" property="furnitureCount"/>
+		<result column="name" property="name"/>
+	</resultMap>
+</mapper>

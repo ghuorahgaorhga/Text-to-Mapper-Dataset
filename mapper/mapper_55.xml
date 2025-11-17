@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.studentassessment.mapper.AddressesMapper">
+
+    <select id="findDistinctCities_c67979f4-3ada-4ec9-925d-b7f5662718e5" resultType="java.lang.String">
+        SELECT DISTINCT T1.city 
+        FROM addresses AS T1 
+        JOIN people_addresses AS T2 
+        ON T1.address_id = T2.address_id
+    </select>
+
+</mapper>

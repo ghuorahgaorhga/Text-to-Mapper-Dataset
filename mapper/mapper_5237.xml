@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.countrylanguage.mapper.CountryLanguageMapper">
+    <resultMap id="selectCountryAndLanguageNamesMap_194a8c5a-5bae-4e3a-98cd-69e8f96c544b" type="com.countrylanguage.entity.CountriesEntity">
+        <result column="countryName" property="name"/>
+        <collection ofType="com.countrylanguage.entity.LanguagesEntity" property="languagesList">
+            <result column="languageName" property="name"/>
+        </collection>
+    </resultMap>
+    <select id="selectCountryAndLanguageNames_57a10f82-8071-407d-9f83-71fcf2f4a103" resultMap="selectCountryAndLanguageNamesMap_194a8c5a-5bae-4e3a-98cd-69e8f96c544b">
+        SELECT T1.name AS countryName, T3.name AS languageName
+        FROM countries AS T1
+        JOIN official_languages AS T2 ON T1.id = T2.country_id
+        JOIN languages AS T3 ON T2.language_id = T3.id
+    </select>
+
+</mapper>

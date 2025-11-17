@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music4.mapper.ArtistMapper">
+    <resultMap id="ArtistWithVolumesResultMap_c92b17d0-7228-44a3-8c09-93277d6a09c7" type="com.music4.entity.ArtistEntity">
+        <id column="artist_id" property="artistId"/>
+        <result column="artist_name" property="artist"/>
+        <result column="artist_age" property="age"/>
+        <collection ofType="com.music4.entity.VolumeEntity" property="volumeList">
+            <id column="volume_id" property="volumeId"/>
+            <result column="volume_issue" property="volumeIssue"/>
+            <result column="song_title" property="song"/>
+        </collection>
+    </resultMap>
+
+    <select id="findArtistWithVolumesByName_3ce3b1ca-67b0-480c-8e49-c6e056227753" parameterType="java.lang.String" resultMap="ArtistWithVolumesResultMap_c92b17d0-7228-44a3-8c09-93277d6a09c7">
+        SELECT
+            a.Artist_ID as artist_id,
+            a.Artist as artist_name,
+            a.Age as artist_age,
+            v.Volume_ID as volume_id,
+            v.Volume_Issue as volume_issue,
+            v.Song as song_title
+        FROM
+            artist AS a
+        LEFT JOIN
+            volume AS v ON a.Artist_ID = v.Artist_ID
+        WHERE
+            a.Artist = #{artistName}
+    </select>
+</mapper>

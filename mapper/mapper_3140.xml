@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swimming.mapper.SwimmerMapper">
+    <select id="countDistinctNationalities_bb0903d2-8496-4a53-b345-05eed48518df" resultType="java.lang.Integer">
+        SELECT count(DISTINCT nationality) FROM swimmer
+    </select>
+</mapper>

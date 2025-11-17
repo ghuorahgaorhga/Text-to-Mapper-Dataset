@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sportscompetition.mapper.CompetitionMapper">
+	
+    
+	<select id="listCompetitionTypes_7c6318a2-4b40-49f0-bfff-ef679bc6f710" resultMap="listCompetitionTypesMap_89ee5f6c-9b17-4dd2-b73f-0cab8f35787f">
+        SELECT Competition_type ,  COUNT(*) FROM competition
+        GROUP BY Competition_type
+    </select>
+	
+
+	<resultMap id="listCompetitionTypesMap_89ee5f6c-9b17-4dd2-b73f-0cab8f35787f" type="java.util.Map">
+		<result column="Competition_type" property="competitionType"/>
+		<result column="COUNT(*)" property="competitionCount"/>
+	</resultMap>
+</mapper>

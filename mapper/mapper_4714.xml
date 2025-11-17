@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vehiclerent.mapper.VehiclesMapper">
+	
+    
+	<select id="findAverageFuelEconomyRatesByPowertrain_61b0db96-d444-4f2b-a4dd-83f2afa51b7b" resultMap="findAverageFuelEconomyRatesByPowertrainMap_a827e30c-e947-4ab6-8721-30e91d8c4bbf">
+        SELECT 
+            AVG(City_fuel_economy_rate), 
+            AVG(Highway_fuel_economy_rate), 
+            Type_of_powertrain 
+        FROM vehicles 
+        GROUP BY Type_of_powertrain
+    </select>
+	
+
+	<resultMap id="findAverageFuelEconomyRatesByPowertrainMap_a827e30c-e947-4ab6-8721-30e91d8c4bbf" type="java.util.Map">
+		<result column="AVG(City_fuel_economy_rate)" property="avgCityFuelRate"/>
+		<result column="AVG(Highway_fuel_economy_rate)" property="avgHighwayFuelRate"/>
+		<result column="Type_of_powertrain" property="typeOfPowertrain"/>
+	</resultMap>
+</mapper>

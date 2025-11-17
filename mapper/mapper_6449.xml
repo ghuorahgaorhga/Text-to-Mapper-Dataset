@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackingorders.mapper.ProductsEntityMapper">
+    <resultMap id="ProductWithOrderItemsMap_a98eb8c1-e321-4f7a-9820-e58fe1190873" type="com.trackingorders.entity.ProductsEntity">
+        <id column="p_product_id" property="productId"/>
+        <result column="p_product_name" property="productName"/>
+        <result column="p_product_details" property="productDetails"/>
+        <collection ofType="com.trackingorders.entity.OrderItemsEntity" property="orderItemsList">
+            <id column="oi_order_item_id" property="orderItemId"/>
+            <result column="oi_order_item_status" property="orderItemStatus"/>
+        </collection>
+    </resultMap>
+
+    <select id="findProductsByOrderAndCustomerCriteria_7472dc2a-4455-4a60-8879-ae8c572def2f" parameterType="map" resultMap="ProductWithOrderItemsMap_a98eb8c1-e321-4f7a-9820-e58fe1190873">
+        SELECT DISTINCT
+            p.product_id as p_product_id,
+            p.product_name as p_product_name,
+            p.product_details as p_product_details,
+            oi.order_item_id as oi_order_item_id,
+            oi.order_item_status as oi_order_item_status
+        FROM Products p
+        JOIN Order_Items oi ON p.product_id = oi.product_id
+        JOIN Orders o ON oi.order_id = o.order_id
+        JOIN Customers c ON o.customer_id = c.customer_id
+        <where>
+            <if test="orderStatus != null and orderStatus != ''">
+                o.order_status = #{orderStatus}
+            </if>
+            <if test="customerDetails != null and customerDetails != ''">
+                AND c.customer_details = #{customerDetails}
+            </if>
+        </where>
+    </select>
+</mapper>

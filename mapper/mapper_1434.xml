@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.candidatepoll.mapper.CandidateMapper">
+  <resultMap id="findCandidatesWithLowestOpposeRateBySexMap_0fd64093-ef62-4659-b0fc-c6978ef5c244" type="com.candidatepoll.entity.CandidateEntity">
+    <result column="oppose_rate" property="opposeRate"/>
+    <association javaType="com.candidatepoll.entity.PeopleEntity" property="peopleEntity">
+      <result column="name" property="name"/>
+      <result column="sex" property="sex"/>
+    </association>
+  </resultMap>
+  <select id="findCandidatesWithLowestOpposeRateBySex_60799910-99ad-412a-97e4-b356e8445fd7" resultMap="findCandidatesWithLowestOpposeRateBySexMap_0fd64093-ef62-4659-b0fc-c6978ef5c244">
+    SELECT t1.name, t1.sex, MIN(t2.oppose_rate) AS oppose_rate
+    FROM people AS t1
+    JOIN candidate AS t2 ON t1.people_id = t2.people_id
+    GROUP BY t1.sex
+  </select>
+
+</mapper>

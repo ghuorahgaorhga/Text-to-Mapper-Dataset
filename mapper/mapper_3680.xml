@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wine1.mapper.GrapesWineMapper">
+    <select id="findTopWineriesByWhiteGrapes_ae7f17ec-82ea-468a-8c60-b13bed4ba11b" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT T2.Winery
+        FROM GRAPES AS T1
+        JOIN WINE AS T2
+        ON T1.GRAPE = T2.GRAPE
+        WHERE T1.Color = #{color}
+        GROUP BY T2.Winery
+        ORDER BY count(*) DESC
+        LIMIT 3
+    </select>
+</mapper>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.stormrecord.mapper.StormMapper">
+	
+  
+	<select id="listStormsWithRegionCount_bf310037-9bd0-49e9-8960-0558cd2e2cb2" resultMap="listStormsWithRegionCountMap_62702f07-95c7-4680-b93b-2756fae5424f">
+    SELECT T1.name, count(*)
+    FROM storm AS T1
+    JOIN affected_region AS T2
+    ON T1.storm_id = T2.storm_id
+    GROUP BY T1.storm_id
+  </select>
+	
+
+	<resultMap id="listStormsWithRegionCountMap_62702f07-95c7-4680-b93b-2756fae5424f" type="java.util.Map">
+		<result column="name" property="name"/>
+		<result column="count(*)" property="affectedRegionsCount"/>
+	</resultMap>
+</mapper>

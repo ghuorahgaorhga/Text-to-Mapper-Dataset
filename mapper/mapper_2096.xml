@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music1.mapper.ArtistMapper">
+  <select id="getUKArtistsWithEnglishSongs_e2b4c448-785d-4b41-aeeb-043268ded981" parameterType="java.util.Map" resultType="java.lang.String">
+    SELECT artist_name
+    FROM artist
+    WHERE country = #{country1}
+    INTERSECT
+    SELECT T1.artist_name
+    FROM artist AS T1
+    JOIN song AS T2 ON T1.artist_name = T2.artist_name
+    WHERE T2.languages = #{language}
+  </select>
+</mapper>

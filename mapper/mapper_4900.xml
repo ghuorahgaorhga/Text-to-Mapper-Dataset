@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.singcontest.mapper.ParticipantsMapper">
+    
+  
+    <select id="getParticipantsWithAtLeastTwoPerformances_61c745a9-d9dd-4a23-9cdc-2d712df3fb08" resultMap="getParticipantsWithAtLeastTwoPerformancesMap_d514fa96-d22d-4ae0-a61a-c8aa4b051d25">
+    SELECT T1.id, T1.Name
+    FROM participants AS T1
+    JOIN performance_score AS T2 ON T2.participant_id = T1.id
+    GROUP BY T1.id
+    HAVING COUNT(*) &gt;= 2
+  </select>
+    
+
+    <resultMap id="getParticipantsWithAtLeastTwoPerformancesMap_d514fa96-d22d-4ae0-a61a-c8aa4b051d25" type="com.singcontest.entity.ParticipantsEntity">
+        <result column="id" property="id"/>
+        <result column="Name" property="name"/>
+    </resultMap>
+</mapper>

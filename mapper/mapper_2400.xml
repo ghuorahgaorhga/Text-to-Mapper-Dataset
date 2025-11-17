@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoctrackingdb.mapper.RolesMapper">
+
+  <resultMap id="RoleResultMap_2f684345-16a9-4ac3-b47a-a27aef00f829" type="com.credoctrackingdb.entity.RolesEntity">
+    <result column="role_code" property="roleCode"/>
+    <result column="role_name" property="roleName"/>
+    <result column="role_description" property="roleDescription"/>
+  </resultMap>
+
+  <select id="listRoles_f4a39de2-7e1e-46ee-9a36-310891f6e80c" resultMap="RoleResultMap_2f684345-16a9-4ac3-b47a-a27aef00f829">
+    SELECT role_code, role_name, role_description FROM ROLES
+  </select>
+
+</mapper>

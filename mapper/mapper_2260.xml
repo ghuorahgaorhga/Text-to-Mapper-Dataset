@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hospital1.mapper.PhysicianMapper">
+
+  <select id="listPhysicianNamesWithAppointments_d22008a1-8d3d-411d-a39c-2a5e470cb543" resultType="java.lang.String">
+    SELECT T2.name 
+    FROM appointment AS T1 
+    JOIN physician AS T2 
+    ON T1.Physician = T2.EmployeeID
+  </select>
+
+</mapper>

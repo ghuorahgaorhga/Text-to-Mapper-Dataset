@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.climbing.mapper.MountainMapper">
+    <select id="getHighestMountainName_ab3cc0de-48c3-4e1c-92a1-83bdd8b33bdc" resultType="java.lang.String">
+        SELECT Name FROM mountain ORDER BY Height DESC LIMIT 1
+    </select>
+</mapper>

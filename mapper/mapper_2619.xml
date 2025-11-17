@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.entertainmentawards.mapper.NominationMapper">
+    <resultMap id="getArtworkAndFestivalNamesMap_bb6a3b32-98e4-47f2-abd1-fc8453903530" type="com.entertainmentawards.entity.NominationEntity">
+        <association javaType="com.entertainmentawards.entity.ArtworkEntity" property="artworkEntity">
+            <result column="artworkName" property="name"/>
+        </association>
+        <association javaType="com.entertainmentawards.entity.FestivalDetailEntity" property="festivalDetailEntity">
+            <result column="festivalName" property="festivalName"/>
+        </association>
+    </resultMap>
+    <select id="getArtworkAndFestivalNames_6553f2cd-f80b-405d-a08d-e8f48a28c37f" resultMap="getArtworkAndFestivalNamesMap_bb6a3b32-98e4-47f2-abd1-fc8453903530">
+        SELECT T2.Name AS artworkName, T3.Festival_Name AS festivalName 
+        FROM nomination AS T1 
+        JOIN artwork AS T2 ON T1.Artwork_ID = T2.Artwork_ID 
+        JOIN festival_detail AS T3 ON T1.Festival_ID = T3.Festival_ID
+    </select>
+</mapper>

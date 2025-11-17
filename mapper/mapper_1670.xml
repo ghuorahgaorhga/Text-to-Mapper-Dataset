@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.restaurant1.mapper.StudentMapper">
+    
+
+  
+    <select id="getMostFrequentRestaurantVisitor_2c33e9db-ff98-491d-a95b-0362823dc72e" resultMap="getMostFrequentRestaurantVisitorMap_6a7524a5-5a23-4033-a56b-e20828dce2ae">
+    SELECT Student.Fname, Student.Lname
+    FROM Student
+    JOIN Visits_Restaurant ON Student.StuID = Visits_Restaurant.StuID
+    GROUP BY Student.StuID
+    ORDER BY count(*) DESC
+    LIMIT 1
+  </select>
+    
+
+
+    <resultMap id="getMostFrequentRestaurantVisitorMap_6a7524a5-5a23-4033-a56b-e20828dce2ae" type="com.restaurant1.entity.StudentEntity">
+        <result column="Fname" property="fname"/>
+        <result column="Lname" property="lname"/>
+    </resultMap>
+</mapper>

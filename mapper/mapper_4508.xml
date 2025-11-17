@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ecommerce.mapper.InvoiceMapper">
+  <select id="getInvoicesStatusNotShipped_44200420-bb6d-462f-a02f-cbb6de808cac" resultType="java.lang.String">
+    SELECT invoice_status_code
+    FROM Invoices
+    WHERE invoice_number NOT IN (
+      SELECT invoice_number
+      FROM Shipments
+    )
+  </select>
+</mapper>

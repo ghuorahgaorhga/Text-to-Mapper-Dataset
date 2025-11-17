@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.companyemployee.mapper.CompanyMapper">
+    
+  
+    <select id="selectHeadquartersAndIndustries_979f6846-9112-4234-b098-a9df1ba37163" resultMap="selectHeadquartersAndIndustriesMap_b08e23aa-3e3e-44de-850d-9be4229e6493">
+    SELECT Headquarters , Industry FROM company
+  </select>
+    
+
+    <resultMap id="selectHeadquartersAndIndustriesMap_b08e23aa-3e3e-44de-850d-9be4229e6493" type="com.companyemployee.entity.CompanyEntity">
+        <result column="Headquarters" property="headquarters"/>
+        <result column="Industry" property="industry"/>
+    </resultMap>
+</mapper>

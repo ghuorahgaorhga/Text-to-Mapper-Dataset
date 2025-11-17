@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackingsharetransactions.mapper.TransactionsMapper">
+    <select id="getMostFrequentTransactionType_73e07d81-9a74-4525-979f-91257509be73" resultType="java.lang.String">
+        SELECT transaction_type_code 
+        FROM TRANSACTIONS 
+        GROUP BY transaction_type_code 
+        ORDER BY COUNT(*) DESC 
+        LIMIT 1
+    </select>
+</mapper>

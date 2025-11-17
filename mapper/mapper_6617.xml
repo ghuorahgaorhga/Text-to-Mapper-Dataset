@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bikeracing.mapper.CyclistEntityMapper">
+    <resultMap id="CyclistWithFilteredBikesResultMap_e0a85e34-c92f-440c-8390-522cebe1741f" type="com.bikeracing.entity.CyclistEntity">
+        <id column="cyclist_id" property="id"/>
+        <result column="cyclist_name" property="name"/>
+        <result column="cyclist_nation" property="nation"/>
+        <collection ofType="com.bikeracing.entity.CyclistsOwnBikesEntity" property="cyclistsOwnBikesList">
+            <result column="cob_purchase_year" property="purchaseYear"/>
+            <association javaType="com.bikeracing.entity.BikeEntity" property="bikeEntity">
+                <id column="bike_id" property="id"/>
+                <result column="bike_product_name" property="productName"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findCyclistsWithBikesPurchasedAfterYear_3cf05404-6452-4d3f-af3c-295eac0a8945" parameterType="map" resultMap="CyclistWithFilteredBikesResultMap_e0a85e34-c92f-440c-8390-522cebe1741f">
+        SELECT
+            c.id as cyclist_id,
+            c.name as cyclist_name,
+            c.nation as cyclist_nation,
+            cob.purchase_year as cob_purchase_year,
+            b.id as bike_id,
+            b.product_name as bike_product_name
+        FROM
+            cyclist c
+        JOIN
+            cyclists_own_bikes cob ON c.id = cob.cyclist_id
+        JOIN
+            bike b ON cob.bike_id = b.id
+        WHERE
+            cob.purchase_year &gt; #{year}
+            <if test="nation != null and nation != ''">
+                AND c.nation = #{nation}
+            </if>
+    </select>
+</mapper>

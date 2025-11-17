@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.clubleader.mapper.MemberEntityMapper">
+    <resultMap id="MemberResultMap_720569f8-ee93-4793-935a-0e3f8b29ddb8" type="com.clubleader.entity.MemberEntity">
+        <id column="Member_ID" property="memberId"/>
+        <result column="Name" property="name"/>
+        <result column="Nationality" property="nationality"/>
+        <result column="Age" property="age"/>
+    </resultMap>
+
+    <select id="findMembersByNationalityInBatch_a753de8f-8e80-49e1-b925-83c44bf64d76" parameterType="map" resultMap="MemberResultMap_720569f8-ee93-4793-935a-0e3f8b29ddb8">
+        SELECT
+            Member_ID, Name, Nationality, Age
+        FROM
+            member
+        WHERE
+            Nationality IN
+            <foreach close=")" collection="nationalities" item="nation" open="(" separator=",">
+                #{nation}
+            </foreach>
+            <if test="minAge != null">
+                AND Age &gt;= #{minAge}
+            </if>
+    </select>
+</mapper>

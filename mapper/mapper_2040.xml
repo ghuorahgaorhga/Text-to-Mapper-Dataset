@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hr1.mapper.EmployeesMapper">
+    
+
+  
+    <select id="selectEmployeesByManagerFirstName_c05cc27e-be17-4db8-9c80-576c16e86125" parameterType="java.lang.String" resultMap="selectEmployeesByManagerFirstNameMap_72153060-cefe-40aa-af2b-68d19c289cb9">
+    SELECT employee_id, salary 
+    FROM employees 
+    WHERE manager_id = (SELECT employee_id 
+                        FROM employees 
+                        WHERE first_name = #{firstName})
+  </select>
+    
+
+
+    <resultMap id="selectEmployeesByManagerFirstNameMap_72153060-cefe-40aa-af2b-68d19c289cb9" type="com.hr1.entity.EmployeesEntity">
+        <result column="employee_id" property="employeeId"/>
+        <result column="salary" property="salary"/>
+    </resultMap>
+</mapper>

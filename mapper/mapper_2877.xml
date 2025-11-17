@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.device.mapper.ShopMapper">
+
+  <select id="getIntersectionLocations_cd7d13a9-7d4e-46a9-b0ed-99c552343767" parameterType="java.util.Map" resultType="java.lang.String">
+    SELECT LOCATION FROM shop
+    WHERE Open_Year &gt; #{openYearAfter}
+    INTERSECT
+    SELECT LOCATION FROM shop
+    WHERE Open_Year &lt; #{openYearBefore}
+  </select>
+
+</mapper>

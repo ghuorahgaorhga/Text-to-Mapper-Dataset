@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.climbing.mapper.ClimberMapper">
+    <resultMap id="ClimberWithMountainResultMap_e6dccff7-017a-4259-9b4c-b4beed1fcf63" type="com.climbing.entity.ClimberEntity">
+        <id column="climber_id" property="climberId"/>
+        <result column="climber_name" property="name"/>
+        <result column="climber_country" property="country"/>
+        <association javaType="com.climbing.entity.MountainEntity" property="mountainEntity">
+            <id column="mountain_id" property="mountainId"/>
+            <result column="mountain_name" property="name"/>
+        </association>
+    </resultMap>
+
+    <select id="findClimbersByNamesWithMountain_d9aaad92-6455-4797-b4ac-9a24d38b6992" parameterType="list" resultMap="ClimberWithMountainResultMap_e6dccff7-017a-4259-9b4c-b4beed1fcf63">
+        SELECT
+            c.Climber_ID as climber_id,
+            c.Name as climber_name,
+            c.Country as climber_country,
+            m.Mountain_ID as mountain_id,
+            m.Name as mountain_name
+        FROM
+            climber c
+        LEFT JOIN
+            mountain m ON c.Mountain_ID = m.Mountain_ID
+        WHERE
+            c.Name IN
+            <foreach close=")" collection="list" item="climberName" open="(" separator=",">
+                #{climberName}
+            </foreach>
+    </select>
+</mapper>

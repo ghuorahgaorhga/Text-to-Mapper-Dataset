@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.productsforhire.mapper.CustomersEntityMapper">
+    <resultMap id="CustomerWithNestedBookingsResultMap_52d1d7f8-debc-4ac5-a9de-d81b9bfc453e" type="com.productsforhire.entity.CustomersEntity">
+        <id column="c_customer_id" property="customerId"/>
+        <result column="c_first_name" property="firstName"/>
+        <result column="c_last_name" property="lastName"/>
+        <collection ofType="com.productsforhire.entity.BookingsEntity" property="bookingsList">
+            <id column="b_booking_id" property="bookingId"/>
+            <result column="b_booking_status_code" property="bookingStatusCode"/>
+            <result column="b_booking_start_date" property="bookingStartDate"/>
+            <result column="b_booking_end_date" property="bookingEndDate"/>
+            <collection ofType="com.productsforhire.entity.ProductsBookedEntity" property="productsBookedList">
+                <result column="pb_product_id" property="productId"/>
+                <result column="pb_booked_count" property="bookedCount"/>
+                <association javaType="com.productsforhire.entity.ProductsForHireEntity" property="productsForHireEntity">
+                   <id column="pfh_product_id" property="productId"/>
+                   <result column="pfh_product_name" property="productName"/>
+                </association>
+            </collection>
+        </collection>
+    </resultMap>
+
+    <select id="findCustomerWithNestedBookingsAndProducts_ae52fdd1-e391-4736-b40d-e330f282fbf3" parameterType="map" resultMap="CustomerWithNestedBookingsResultMap_52d1d7f8-debc-4ac5-a9de-d81b9bfc453e">
+        SELECT
+            c.customer_id as c_customer_id, c.first_name as c_first_name, c.last_name as c_last_name,
+            b.booking_id as b_booking_id, b.booking_status_code as b_booking_status_code, b.booking_start_date as b_booking_start_date, b.booking_end_date as b_booking_end_date,
+            pb.product_id as pb_product_id, pb.booked_count as pb_booked_count,
+            pfh.product_id as pfh_product_id, pfh.product_name as pfh_product_name
+        FROM Customers c
+        JOIN Bookings b ON c.customer_id = b.customer_id
+        JOIN Products_Booked pb ON b.booking_id = pb.booking_id
+        JOIN Products_for_Hire pfh ON pb.product_id = pfh.product_id
+        WHERE c.customer_id = #{customerId}
+        <choose>
+            <when test="sortBy == 'startDate'">
+                ORDER BY b.booking_start_date DESC
+            </when>
+            <when test="sortBy == 'productName'">
+                ORDER BY pfh.product_name ASC
+            </when>
+            <otherwise>
+                ORDER BY b.booking_end_date DESC
+            </otherwise>
+        </choose>
+    </select>
+</mapper>

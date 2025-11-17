@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college2.mapper.CourseMapper">
+    
+  
+    <select id="selectCoursesByDept_f23ec1db-c976-41dd-a88d-006047eb797b" parameterType="java.lang.String" resultMap="selectCoursesByDeptMap_8b85882f-7bef-4164-be91-9601d59ea135">
+    SELECT T2.building, T2.room_number, T2.semester, T2.year 
+    FROM course AS T1 
+    JOIN SECTION AS T2 ON T1.course_id = T2.course_id 
+    WHERE T1.dept_name = #{dept_name} 
+    ORDER BY T1.title
+  </select>
+    
+
+    <resultMap id="selectCoursesByDeptMap_8b85882f-7bef-4164-be91-9601d59ea135" type="com.college2.entity.SectionEntity">
+        <result column="building" property="building"/>
+        <result column="room_number" property="roomNumber"/>
+        <result column="semester" property="semester"/>
+        <result column="year" property="year"/>
+    </resultMap>
+</mapper>

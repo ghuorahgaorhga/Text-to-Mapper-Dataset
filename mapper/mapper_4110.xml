@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.courseteach.mapper.TeacherMapper">
+    
+    
+    <select id="selectTeacherAgeAndHometown_64a8ee23-29ca-4b7d-8287-baca4c925e16" resultMap="selectTeacherAgeAndHometownMap_6871d46b-1520-45b0-9263-43a5ac5e1c23">
+        SELECT Age, Hometown FROM teacher
+    </select>
+    
+
+    <resultMap id="selectTeacherAgeAndHometownMap_6871d46b-1520-45b0-9263-43a5ac5e1c23" type="com.courseteach.entity.TeacherEntity">
+        <result column="Age" property="age"/>
+        <result column="Hometown" property="hometown"/>
+    </resultMap>
+</mapper>

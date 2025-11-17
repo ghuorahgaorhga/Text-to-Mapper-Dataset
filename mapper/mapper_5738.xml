@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gameinjury.mapper.GameMapper">
+    <resultMap id="GameWithStadiumResultMap_48cab70f-3936-4e33-a061-90086a34cc5d" type="com.gameinjury.entity.GameEntity">
+        <id column="game_id" property="id"/>
+        <result column="game_season" property="season"/>
+        <result column="home_team" property="homeTeam"/>
+        <result column="away_team" property="awayTeam"/>
+        <association javaType="com.gameinjury.entity.StadiumEntity" property="stadiumEntity">
+            <id column="stadium_id" property="id"/>
+            <result column="stadium_name" property="name"/>
+        </association>
+    </resultMap>
+
+    <select id="findGamesByFlexibleCriteria_cb099205-5cf7-4123-9ef7-ac53a222cdbe" parameterType="map" resultMap="GameWithStadiumResultMap_48cab70f-3936-4e33-a061-90086a34cc5d">
+        SELECT
+            g.id as game_id, g.Season as game_season,
+            g.Home_team as home_team, g.Away_team as away_team,
+            s.id as stadium_id, s.name as stadium_name
+        FROM game g
+        JOIN stadium s ON g.stadium_id = s.id
+        <where>
+            <choose>
+                <when test="teamName != null and teamName != ''">
+                    g.Home_team = #{teamName} OR g.Away_team = #{teamName}
+                </when>
+                <when test="competition != null and competition != ''">
+                    g.Competition = #{competition}
+                </when>
+                <when test="season != null">
+                    g.Season = #{season}
+                </when>
+                <otherwise>
+                    1=0 
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

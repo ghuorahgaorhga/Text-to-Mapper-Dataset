@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tvshow.mapper.TvSeriesMapper">
+    <select id="selectAirDateByEpisode_5f3fc552-7ca3-4411-ab15-00bd045d0fbb" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT Air_Date
+        FROM TV_series
+        WHERE Episode = #{episode}
+    </select>
+</mapper>

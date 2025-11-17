@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.insurancepolicies.mapper.SettlementsMapper">
+    
+  
+    <select id="selectClaimAndSettlementDates_06b6f5dd-a427-4457-9e88-8cb079033e72" resultMap="selectClaimAndSettlementDatesMap_ddfe1fe1-6d2c-4ad3-90f2-2ccea2c8a8d1">
+    SELECT Date_Claim_Made, Date_Claim_Settled
+    FROM Settlements
+  </select>
+    
+
+    <resultMap id="selectClaimAndSettlementDatesMap_ddfe1fe1-6d2c-4ad3-90f2-2ccea2c8a8d1" type="com.insurancepolicies.entity.SettlementsEntity">
+        <result column="date_claim_made" property="dateClaimMade"/>
+        <result column="date_claim_settled" property="dateClaimSettled"/>
+    </resultMap>
+</mapper>

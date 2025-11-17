@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocandcollections.mapper.CollectionMapper">
+    <select id="getCollectionSubsetsByCollectionName_a6f5e198-be9a-4ee1-90fc-04f2cc65adfb" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT DISTINCT T1.Collection_Subset_Name 
+        FROM Collection_Subsets AS T1 
+        JOIN Collection_Subset_Members AS T2 ON T1.Collection_Subset_ID = T2.Collection_Subset_ID 
+        JOIN Collections AS T3 ON T2.Collection_ID = T3.Collection_ID 
+        WHERE T3.Collection_Name = #{collectionName}
+    </select>
+</mapper>

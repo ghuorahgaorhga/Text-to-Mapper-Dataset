@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hospital1.mapper.RoomMapper">
+  <select id="countDistinctRoomTypes_86a72e88-c84b-4511-9d57-c0e831040dac" resultType="java.lang.Integer">
+    SELECT COUNT(DISTINCT roomType) FROM room
+  </select>
+</mapper>

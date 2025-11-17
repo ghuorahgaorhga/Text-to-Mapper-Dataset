@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.game1.mapper.GameMapper">
+    <select id="getGamesByStudentName_a14aeb2f-f503-4c83-a7ac-7ab640651d8d" parameterType="com.game1.entity.StudentEntity" resultType="java.lang.String">
+        SELECT Gname 
+        FROM Plays_games AS T1 
+        JOIN Video_games AS T2 ON T1.gameid = T2.gameid 
+        JOIN Student AS T3 ON T3.Stuid = T1.Stuid 
+        WHERE T3.Lname = #{lname} AND T3.Fname = #{fname}
+    </select>
+</mapper>

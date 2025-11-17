@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music2.mapper.InstrumentsMapper">
+
+   <select id="selectInstrumentsByLastName_46b527a1-3c73-4c8f-bb96-02c54d329560" parameterType="java.lang.String" resultType="java.lang.String">
+      SELECT instrument 
+      FROM instruments AS T1 
+      JOIN Band AS T2 
+      ON T1.bandmateid = T2.id 
+      WHERE T2.lastname = #{lastname}
+   </select>
+
+</mapper>

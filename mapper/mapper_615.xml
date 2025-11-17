@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.climbing.mapper.ClimberMapper">
+    <select id="getMaxPointsByCountry_947e1de1-a38f-481f-9aa9-201c795ecc77" parameterType="java.lang.String" resultType="java.lang.Double">
+        SELECT max(Points) FROM climber WHERE Country = #{country}
+    </select>
+</mapper>

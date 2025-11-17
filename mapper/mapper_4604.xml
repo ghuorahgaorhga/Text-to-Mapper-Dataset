@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.onlineexams.mapper.StudentAnswersMapper">
+    <select id="selectIntersectStudentAnswers_ddb62081-2373-4161-9c5d-8d6cbe5d2b9e" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT Student_Answer_Text 
+        FROM Student_Answers 
+        WHERE Comments = #{comments1} 
+        INTERSECT 
+        SELECT Student_Answer_Text 
+        FROM Student_Answers 
+        WHERE Comments = #{comments2}
+    </select>
+</mapper>

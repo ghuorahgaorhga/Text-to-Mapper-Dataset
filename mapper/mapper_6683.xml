@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crestudentsinformationsystems.mapper.TeachersEntityMapper">
+    <resultMap id="TeacherWithStudentDetails_052d9eef-222c-440d-9ba3-a1eb8ab95600" type="com.crestudentsinformationsystems.entity.TeachersEntity">
+        <id column="t_teacher_id" property="teacherId"/>
+        <result column="t_teacher_details" property="teacherDetails"/>
+        <collection ofType="com.crestudentsinformationsystems.entity.ClassesEntity" property="classesList">
+            <id column="c_class_id" property="classId"/>
+            <result column="c_class_details" property="classDetails"/>
+            <association javaType="com.crestudentsinformationsystems.entity.StudentsEntity" property="studentsEntity">
+                <id column="s_student_id" property="studentId"/>
+                <result column="s_bio_data" property="bioData"/>
+                <collection ofType="com.crestudentsinformationsystems.entity.TranscriptsEntity" property="transcriptsList">
+                    <id column="tr_transcript_id" property="transcriptId"/>
+                    <result column="tr_transcript_details" property="transcriptDetails"/>
+                    <result column="tr_date" property="dateOfTranscript"/>
+                </collection>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findTeacherAndStudentsByTeacherName_628e94d7-5ce7-4a8b-a9be-7f6993741d81" parameterType="java.lang.String" resultMap="TeacherWithStudentDetails_052d9eef-222c-440d-9ba3-a1eb8ab95600">
+        SELECT
+            t.teacher_id as t_teacher_id,
+            t.teacher_details as t_teacher_details,
+            c.class_id as c_class_id,
+            c.class_details as c_class_details,
+            s.student_id as s_student_id,
+            s.bio_data as s_bio_data,
+            tr.transcript_id as tr_transcript_id,
+            tr.transcript_details as tr_transcript_details,
+            tr.date_of_transcript as tr_date
+        FROM Teachers t
+        JOIN Classes c ON t.teacher_id = c.teacher_id
+        JOIN Students s ON c.student_id = s.student_id
+        LEFT JOIN Transcripts tr ON s.student_id = tr.student_id
+        WHERE t.teacher_details = #{teacherName}
+    </select>
+</mapper>

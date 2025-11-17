@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wedding.mapper.WeddingMapper">
+  
+  <select id="countWeddingsByYear_fd41e42a-fd86-4f9d-bf31-1955ddd636ec" parameterType="java.lang.Integer" resultType="java.lang.Integer">
+    SELECT count(*) FROM wedding WHERE YEAR = #{year}
+  </select>
+
+</mapper>

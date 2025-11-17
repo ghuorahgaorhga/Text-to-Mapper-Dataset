@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crethemepark.mapper.HotelMapper">
+    
+    
+    <select id="selectHotelDetails_8e845d73-bccf-4b9c-9071-b1c0ba3c9861" resultMap="selectHotelDetailsMap_29383a6a-462c-4b63-89e2-b8e52a15bca5">
+        SELECT 
+            hotel_id,
+            star_rating_code 
+        FROM 
+            HOTELS 
+        ORDER BY 
+            price_range ASC
+    </select>
+    
+
+    <resultMap id="selectHotelDetailsMap_29383a6a-462c-4b63-89e2-b8e52a15bca5" type="com.crethemepark.entity.HotelsEntity">
+        <result column="hotel_id" property="hotelId"/>
+        <result column="star_rating_code" property="starRatingCode"/>
+    </resultMap>
+</mapper>

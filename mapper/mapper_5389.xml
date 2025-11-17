@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.institutionsports.mapper.ChampionshipMapper">
+    <select id="listInstitutionNamesWithChampionships_8c02bfb7-6eaa-49a9-a6ef-8910504aa5e9" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT T2.Name 
+        FROM championship AS T1 
+        JOIN institution AS T2 ON T1.Institution_ID = T2.Institution_ID 
+        WHERE T1.Number_of_Championships &gt;= #{numberOfChampionships}
+    </select>
+</mapper>

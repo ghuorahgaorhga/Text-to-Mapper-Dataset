@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocworkflow.mapper.DocumentsProcessesMapper">
+    <select id="countDistinctDocumentsWithProcess_f9426807-0123-42f8-9017-c120b567720e" resultType="java.lang.Integer">
+        SELECT count(DISTINCT document_id) FROM Documents_processes
+    </select>
+</mapper>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dorm1.mapper.DormMapper">
+    <select id="findDormsWithoutAmenityByName_a2441105-89d5-40b6-a403-e0dda9922f45" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT dorm_name FROM dorm
+        EXCEPT
+        SELECT T1.dorm_name
+        FROM dorm AS T1
+        JOIN has_amenity AS T2 ON T1.dormid = T2.dormid
+        JOIN dorm_amenity AS T3 ON T2.amenid = T3.amenid
+        WHERE T3.amenity_name = #{amenityName}
+    </select>
+</mapper>

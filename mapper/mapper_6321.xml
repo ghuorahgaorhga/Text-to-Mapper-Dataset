@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.courseteach.mapper.CourseArrangeMapper">
+    <resultMap id="FullCourseArrangementMap_797932b0-f01f-4893-b2f4-d46674c48e16" type="com.courseteach.entity.CourseArrangeEntity">
+        <result column="ca_grade" property="grade"/>
+        <association javaType="com.courseteach.entity.CourseEntity" property="courseEntity">
+            <id column="c_id" property="courseId"/>
+            <result column="c_staring_date" property="staringDate"/>
+            <result column="c_course_name" property="course"/>
+        </association>
+        <association javaType="com.courseteach.entity.TeacherEntity" property="teacherEntity">
+            <id column="t_id" property="teacherId"/>
+            <result column="t_name" property="name"/>
+            <result column="t_age" property="age"/>
+        </association>
+    </resultMap>
+
+    <select id="findArrangementsByTeacherAndGrade_0f75b79a-01e1-41b7-81d7-e8c589f26846" parameterType="map" resultMap="FullCourseArrangementMap_797932b0-f01f-4893-b2f4-d46674c48e16">
+        SELECT
+            ca.Grade as ca_grade,
+            c.Course_ID as c_id,
+            c.Staring_Date as c_staring_date,
+            c.Course as c_course_name,
+            t.Teacher_ID as t_id,
+            t.Name as t_name,
+            t.Age as t_age
+        FROM
+            course_arrange ca
+        JOIN
+            course c ON ca.Course_ID = c.Course_ID
+        JOIN
+            teacher t ON ca.Teacher_ID = t.Teacher_ID
+        <where>
+            <if test="teacherName != null and teacherName != ''">
+                t.Name = #{teacherName}
+            </if>
+            <if test="minGrade != null">
+                AND ca.Grade &gt;= #{minGrade}
+            </if>
+        </where>
+    </select>
+</mapper>

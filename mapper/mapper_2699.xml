@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.departmentstore.mapper.DepartmentStoresMapper">
+    <select id="selectTopTwoStoreChains_5a5f35e2-bc0f-4940-b67b-f41e47bc7f90" resultType="java.lang.Integer">
+        SELECT dept_store_chain_id 
+        FROM department_stores 
+        GROUP BY dept_store_chain_id 
+        ORDER BY COUNT(*) DESC 
+        LIMIT 2
+    </select>
+</mapper>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music1.mapper.ArtistMapper">
+  <select id="findTopArtistsByLanguage_2c271603-afd0-4069-b185-7d1c527a1b23" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT T1.artist_name 
+    FROM artist AS T1 
+    JOIN song AS T2 
+    ON T1.artist_name = T2.artist_name 
+    WHERE T2.languages = #{language} 
+    GROUP BY T2.artist_name 
+    ORDER BY count(*) DESC 
+    LIMIT 3
+  </select>
+</mapper>

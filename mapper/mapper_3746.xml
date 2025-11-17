@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.drivingschool.mapper.CustomerPaymentsMapper">
+	
+    
+	<select id="listAllPaymentMethodsAndCount_ea445385-4199-4438-b8c6-5a4d7ca8bc1f" resultMap="listAllPaymentMethodsAndCountMap_5ca1c630-b2b9-45d4-94ac-96628bceb250">
+        SELECT payment_method_code, count(*)
+        FROM Customer_Payments 
+        GROUP BY payment_method_code;
+    </select>
+	
+
+	<resultMap id="listAllPaymentMethodsAndCountMap_5ca1c630-b2b9-45d4-94ac-96628bceb250" type="java.util.Map">
+		<result column="payment_method_code" property="paymentMethodCode"/>
+		<result column="count(*)" property="paymentMethodCount"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.formula1.mapper.RacesMapper">
+  <select id="findRacesByTime_f7cf1998-34a9-4b5c-b8f9-77a71f3d3ac8" parameterType="java.util.Map" resultType="java.lang.String">
+    SELECT name FROM races
+    WHERE TIME &gt; #{timeAfter} OR TIME &lt; #{timeBefore}
+  </select>
+</mapper>

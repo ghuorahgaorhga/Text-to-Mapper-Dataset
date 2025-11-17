@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.loan1.mapper.BankMapper">
+  <select id="getTotalCustomers_52fc08f7-e7c2-457a-9f5c-061ceb02ae3f" resultType="java.lang.Integer">
+    SELECT sum(no_of_customers) FROM bank
+  </select>
+</mapper>

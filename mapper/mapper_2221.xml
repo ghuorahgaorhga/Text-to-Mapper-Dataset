@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.elearning.mapper.StudentCourseEnrolmentMapper">
+    
+    
+    <select id="getStudentCourseEnrolmentDates_ff3b6fb3-d24f-4cfc-9d10-2e3e2b4bb057" parameterType="java.lang.String" resultMap="getStudentCourseEnrolmentDatesMap_9afd5c55-b6d6-48f7-96ab-4f47855ec26b">
+        SELECT T1.date_of_enrolment, T1.date_of_completion
+        FROM Student_Course_Enrolment AS T1
+        JOIN Students AS T2 ON T1.student_id = T2.student_id
+        WHERE T2.personal_name = #{personalName}
+    </select>
+    
+
+    <resultMap id="getStudentCourseEnrolmentDatesMap_9afd5c55-b6d6-48f7-96ab-4f47855ec26b" type="com.elearning.entity.StudentCourseEnrolmentEntity">
+        <result column="date_of_enrolment" property="dateOfEnrolment"/>
+        <result column="date_of_completion" property="dateOfCompletion"/>
+    </resultMap>
+</mapper>

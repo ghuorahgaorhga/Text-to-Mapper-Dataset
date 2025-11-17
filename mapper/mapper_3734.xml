@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.drivingschool.mapper.CustomersMapper">
+	
+  
+	<select id="listCustomerStatusCodes_d8fae88c-1000-42f5-8e6d-74eae9740555" resultMap="listCustomerStatusCodesMap_9522d561-4b54-4882-86a1-7577ff69ba88">
+    SELECT customer_status_code, count(*)
+    FROM Customers
+    GROUP BY customer_status_code
+  </select>
+	
+
+	<resultMap id="listCustomerStatusCodesMap_9522d561-4b54-4882-86a1-7577ff69ba88" type="java.util.Map">
+		<result column="customer_status_code" property="customerStatusCode"/>
+		<result column="count(*)" property="customerCount"/>
+	</resultMap>
+</mapper>

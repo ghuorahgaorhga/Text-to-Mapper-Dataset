@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crethemepark.mapper.TouristAttractionsMapper">
+    
+  
+    <select id="getTouristAttractions_8e90671f-3c57-411c-a9b8-bda4125a73b4" parameterType="java.util.Map" resultMap="getTouristAttractionsMap_33d0e69d-22c1-4773-8782-d30d0fc9246e">
+    SELECT Name, Opening_Hours 
+    FROM TOURIST_ATTRACTIONS 
+    WHERE How_to_Get_There = #{transportationType1} 
+       OR How_to_Get_There = #{transportationType2}
+  </select>
+    
+
+    <resultMap id="getTouristAttractionsMap_33d0e69d-22c1-4773-8782-d30d0fc9246e" type="com.crethemepark.entity.TouristAttractionsEntity">
+        <result column="Name" property="name"/>
+        <result column="Opening_Hours" property="openingHours"/>
+    </resultMap>
+</mapper>

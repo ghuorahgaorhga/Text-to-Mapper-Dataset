@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocworkflow.mapper.DocumentsMapper">
+    
+    
+    <select id="selectAuthorDetailsByDocumentName_ef4a6614-16b7-477c-ad87-63036e8f37fe" parameterType="java.lang.String" resultMap="selectAuthorDetailsByDocumentNameMap_d6aba357-d042-4218-9e85-bda556b7a2be">
+        SELECT 
+            T2.author_name, 
+            T2.other_details 
+        FROM 
+            Documents AS T1 
+        JOIN 
+            Authors AS T2 
+        ON 
+            T1.author_name = T2.author_name 
+        WHERE 
+            document_name = #{documentName}
+    </select>
+    
+
+    <resultMap id="selectAuthorDetailsByDocumentNameMap_d6aba357-d042-4218-9e85-bda556b7a2be" type="com.credocworkflow.entity.AuthorsEntity">
+        <result column="author_name" property="authorName"/>
+        <result column="other_details" property="otherDetails"/>
+    </resultMap>
+</mapper>

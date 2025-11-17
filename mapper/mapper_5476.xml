@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.movie2.mapper.MovieTheatersMapper">
+  <select id="findTheaterWithMostMovies_f9398163-a8d4-4abb-bfd0-7573c89d2026" resultType="java.lang.String">
+    SELECT name FROM movietheaters
+    GROUP BY name
+    ORDER BY count(*) DESC
+    LIMIT 1
+  </select>
+</mapper>

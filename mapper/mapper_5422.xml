@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.warehouse1.mapper.BoxesMapper">
+    
+    
+    <select id="findBoxesValuesHigherThanScissors_315c9a96-24ac-41f3-b29c-25cc90ca9ca0" parameterType="java.lang.String" resultMap="findBoxesValuesHigherThanScissorsMap_cbf2653f-4660-4fd8-90fe-0bc2d7aba73f">
+        SELECT code, CONTENTS 
+        FROM boxes 
+        WHERE value &gt; (SELECT max(value) 
+                       FROM boxes 
+                       WHERE CONTENTS = #{contents})
+    </select>
+    
+
+    <resultMap id="findBoxesValuesHigherThanScissorsMap_cbf2653f-4660-4fd8-90fe-0bc2d7aba73f" type="com.warehouse1.entity.BoxesEntity">
+        <result column="code" property="code"/>
+        <result column="CONTENTS" property="contents"/>
+    </resultMap>
+</mapper>

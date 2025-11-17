@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.onlineexams.mapper.ExamsMapper">
+    <resultMap id="ExamWithQuestionsAndAnswersResultMap_dac1ced3-fc45-4af1-bd00-298db4e18c1d" type="com.onlineexams.entity.ExamsEntity">
+        <id column="exam_id" property="examId"/>
+        <result column="subject_code" property="subjectCode"/>
+        <result column="exam_date" property="examDate"/>
+        <result column="exam_name" property="examName"/>
+        <collection ofType="com.onlineexams.entity.QuestionsInExamsEntity" property="questionsInExamsList">
+            <association javaType="com.onlineexams.entity.QuestionsEntity" property="questionsEntity">
+            <id column="question_id" property="questionId"/>
+            <result column="type_of_question_code" property="typeOfQuestionCode"/>
+            <result column="question_text" property="questionText"/>
+            <collection ofType="com.onlineexams.entity.ValidAnswersEntity" property="validAnswersList">
+                <id column="valid_answer_id" property="validAnswerId"/>
+                <result column="valid_answer_text" property="validAnswerText"/>
+            </collection>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findExamDetailsWithQuestionsAndValidAnswers_c76dbd69-a5fd-47b1-8235-1ad6303e16da" parameterType="java.lang.Integer" resultMap="ExamWithQuestionsAndAnswersResultMap_dac1ced3-fc45-4af1-bd00-298db4e18c1d">
+        SELECT
+            e.Exam_ID AS exam_id,
+            e.Subject_Code AS subject_code,
+            e.Exam_Date AS exam_date,
+            e.Exam_Name AS exam_name,
+            q.Question_ID AS question_id,
+            q.Type_of_Question_Code AS type_of_question_code,
+            q.Question_Text AS question_text,
+            va.Valid_Answer_ID AS valid_answer_id,
+            va.Valid_Answer_Text AS valid_answer_text
+        FROM Exams e
+        JOIN Questions_in_Exams qie ON e.Exam_ID = qie.Exam_ID
+        JOIN Questions q ON qie.Question_ID = q.Question_ID
+        LEFT JOIN Valid_Answers va ON q.Question_ID = va.Question_ID
+        WHERE e.Exam_ID = #{examId}
+    </select>
+</mapper>

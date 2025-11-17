@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.studentassessment.mapper.StudentMapper">
+    <select id="getMostRecentStudentDetails_d97f040e-cc82-42a6-aea7-2a0dfd3e70e9" resultType="java.lang.String">
+        SELECT T2.student_details
+        FROM student_course_registrations AS T1
+        JOIN students AS T2 ON T1.student_id = T2.student_id
+        ORDER BY T1.registration_date DESC
+        LIMIT 1
+    </select>
+</mapper>

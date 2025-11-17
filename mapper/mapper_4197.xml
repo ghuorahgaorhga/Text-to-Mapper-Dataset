@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.studenttranscriptstracking.mapper.SectionsMapper">
+    
+    
+    <select id="getAllSectionNamesAndDescriptions_8005902c-9856-4acf-a0e3-d7c501a482b1" resultMap="getAllSectionNamesAndDescriptionsMap_7898cbd1-d83b-44c1-a4f2-990a5b32919a">
+        SELECT section_name, section_description FROM Sections
+    </select>
+    
+
+    <resultMap id="getAllSectionNamesAndDescriptionsMap_7898cbd1-d83b-44c1-a4f2-990a5b32919a" type="com.studenttranscriptstracking.entity.SectionsEntity">
+        <result column="section_name" property="sectionName"/>
+        <result column="section_description" property="sectionDescription"/>
+    </resultMap>
+</mapper>

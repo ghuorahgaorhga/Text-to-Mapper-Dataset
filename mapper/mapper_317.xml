@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.store1.mapper.CustomersMapper">
+  
+  <select id="countCustomersByCity_d9e8982b-4a1f-450f-bf4a-60df7c54d727" parameterType="java.lang.String" resultType="java.lang.Integer">
+    SELECT count(*) 
+    FROM customers 
+    WHERE city = #{city}
+  </select>
+  
+</mapper>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.assetsmaintenance.mapper.MaintenanceMapper">
+    <resultMap id="getStaffAndEngineersMap_a5fe1406-9026-45dc-ad64-3b79d324d8d3" type="com.assetsmaintenance.entity.EngineerVisitsEntity">
+        <association javaType="com.assetsmaintenance.entity.StaffEntity" property="staffEntity">
+            <result column="staff_name" property="staffName"/>
+        </association>
+        <association javaType="com.assetsmaintenance.entity.MaintenanceEngineersEntity" property="maintenanceEngineersEntity">
+            <result column="first_name" property="firstName"/>
+            <result column="last_name" property="lastName"/>
+        </association>
+    </resultMap>
+
+    <select id="getStaffAndEngineers_b29480e8-79ab-47b7-81ea-bcb28ac3b3ae" resultMap="getStaffAndEngineersMap_a5fe1406-9026-45dc-ad64-3b79d324d8d3">
+        SELECT T1.staff_name, T3.first_name, T3.last_name
+        FROM Staff AS T1
+        JOIN Engineer_Visits AS T2 ON T1.staff_id = T2.contact_staff_id
+        JOIN Maintenance_Engineers AS T3 ON T2.engineer_id = T3.engineer_id
+    </select>
+</mapper>

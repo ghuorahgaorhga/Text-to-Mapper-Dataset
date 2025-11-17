@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sakila1.mapper.StoreEntityMapper">
+    <resultMap id="StoreDetailsWithStaffAndInventory_71d579ad-65a3-4acb-802f-011b91e2625f" type="com.sakila1.entity.StoreEntity">
+        <id column="store_id" property="storeId"/>
+        <association javaType="com.sakila1.entity.StaffEntity" property="staffEntity">
+            <id column="staff_id" property="staffId"/>
+            <result column="staff_first_name" property="firstName"/>
+            <result column="staff_last_name" property="lastName"/>
+            <result column="staff_email" property="email"/>
+        </association>
+        <collection ofType="com.sakila1.entity.InventoryEntity" property="inventoryList">
+            <id column="inventory_id" property="inventoryId"/>
+            <association javaType="com.sakila1.entity.FilmEntity" property="filmEntity">
+                <id column="film_id" property="filmId"/>
+                <result column="film_title" property="title"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="getStoreDetails_041dd3eb-21ac-4954-95d9-9816c3158b29" parameterType="java.lang.Integer" resultMap="StoreDetailsWithStaffAndInventory_71d579ad-65a3-4acb-802f-011b91e2625f">
+        SELECT
+            st.store_id,
+            s.staff_id, s.first_name as staff_first_name, s.last_name as staff_last_name, s.email as staff_email,
+            i.inventory_id, i.film_id, f.title as film_title
+        FROM store st
+        LEFT JOIN staff s ON st.store_id = s.store_id
+        LEFT JOIN inventory i ON st.store_id = i.store_id
+        LEFT JOIN film f ON i.film_id = f.film_id
+        WHERE st.store_id = #{storeId}
+    </select>
+</mapper>

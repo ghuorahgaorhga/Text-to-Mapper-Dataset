@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.railway.mapper.ManagerMapper">
+    <select id="getMaxLevel_2ab9dc4d-da48-4350-b04b-ab0352452b08" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT max(LEVEL) 
+        FROM manager 
+        WHERE Country != #{country}
+    </select>
+</mapper>

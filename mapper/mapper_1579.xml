@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.stormrecord.mapper.RegionMapper">
+    <select id="selectRegionNamesExceptRegionName_570540bd-432f-4dfa-918a-ee48aecd5144" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT region_name 
+        FROM region 
+        WHERE region_name != #{regionName}
+    </select>
+</mapper>

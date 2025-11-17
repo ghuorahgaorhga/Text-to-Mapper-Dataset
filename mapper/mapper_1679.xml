@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customerdeliveries.mapper.CustomerMapper">
+    
+    
+    <select id="findCustomersByState_68610733-22df-4cbb-b461-8b9f77bfbeb3" parameterType="java.lang.String" resultMap="findCustomersByStateMap_9c032faf-543a-42cc-9f7d-68d3e52e6d1d">
+        SELECT t1.customer_name, t1.customer_phone
+        FROM customers AS t1
+        JOIN customer_addresses AS t2 ON t1.customer_id = t2.customer_id
+        JOIN addresses AS t3 ON t2.address_id = t3.address_id
+        WHERE t3.state_province_county = #{stateProvinceCounty}
+    </select>
+    
+
+    <resultMap id="findCustomersByStateMap_9c032faf-543a-42cc-9f7d-68d3e52e6d1d" type="com.customerdeliveries.entity.CustomersEntity">
+        <result column="customer_name" property="customerName"/>
+        <result column="customer_phone" property="customerPhone"/>
+    </resultMap>
+</mapper>

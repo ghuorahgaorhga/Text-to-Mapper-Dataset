@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.phone1.mapper.PhoneMapper">
+  <select id="getAverageROMSizeByCompany_49d78135-eae6-4740-ba18-ee83bb334423" parameterType="java.lang.String" resultType="java.lang.Double">
+    SELECT avg(T1.ROM_MiB) 
+    FROM chip_model AS T1 
+    JOIN phone AS T2 
+    ON T1.Model_name = T2.chip_model 
+    WHERE T2.Company_name = #{companyName}
+  </select>
+</mapper>

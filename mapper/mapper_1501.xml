@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.countypublicsafety.mapper.CityMapper">
+    <resultMap id="getCityAndCountyNamesMap_9bc7fd49-5920-40dc-8086-853014b776b9" type="com.countypublicsafety.entity.CityEntity">
+        <result column="cityName" property="name"/>
+        <association javaType="com.countypublicsafety.entity.CountyPublicSafetyEntity" property="countyPublicSafetyEntity">
+            <result column="countryName" property="name"/>
+        </association>
+    </resultMap>
+    <select id="getCityAndCountyNames_da09979f-9d46-4a0b-974e-ea0a8a33072b" resultMap="getCityAndCountyNamesMap_9bc7fd49-5920-40dc-8086-853014b776b9">
+        SELECT T1.Name AS cityName, T2.Name AS countyName
+        FROM city AS T1
+        JOIN county_public_safety AS T2
+        ON T1.County_ID  =  T2.County_ID
+    </select>
+</mapper>

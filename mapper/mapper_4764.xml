@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.book1.mapper.AuthorMapper">
+	
+    
+	<select id="selectAuthorAndBookCount_bd9a441f-6382-495b-9f19-93fcb98396f0" resultMap="selectAuthorAndBookCountMap_aa0961bc-ab2b-448f-85b2-e3acbaa152c9">
+        SELECT T1.name, count(*)
+        FROM Author AS T1
+        JOIN Author_Book AS T2 ON T1.idAuthor = T2.Author
+        GROUP BY T1.idAuthor
+    </select>
+	
+
+	<resultMap id="selectAuthorAndBookCountMap_aa0961bc-ab2b-448f-85b2-e3acbaa152c9" type="java.util.Map">
+		<result column="name" property="name"/>
+		<result column="count(*)" property="bookCount"/>
+	</resultMap>
+</mapper>

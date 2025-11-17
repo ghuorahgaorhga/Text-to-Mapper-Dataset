@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.partyhost.mapper.HostMapper">
+    <select id="selectHostsNotInAnyParty_6c4f4a25-3bb6-48c2-bb14-f5207fb7e546" resultType="java.lang.String">
+        SELECT Name 
+        FROM HOST 
+        WHERE Host_ID NOT IN (
+            SELECT Host_ID 
+            FROM party_host
+        )
+    </select>
+</mapper>

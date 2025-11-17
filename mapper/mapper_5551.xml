@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bookpress.mapper.PressMapper">
+  <select id="findPressWithMinMaxMonthlyProfits_dd71b48d-4ba0-4898-a4d0-551166ec7d27" resultType="java.lang.String">
+    SELECT name FROM press 
+    WHERE Month_Profits_billion = (SELECT min(Month_Profits_billion) FROM press)
+    OR Month_Profits_billion = (SELECT max(Month_Profits_billion) FROM press)
+  </select>
+</mapper>

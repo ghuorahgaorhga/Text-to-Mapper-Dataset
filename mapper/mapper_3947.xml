@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pets1.mapper.PetsMapper">
+	
+    
+	<select id="findAverageWeightByPetType_2d882ad1-cbb4-4899-9dd3-f85fe7b17f4d" resultMap="findAverageWeightByPetTypeMap_d199eaef-8c9f-4c0a-9cba-153f66f44a4f">
+        SELECT avg(weight), pettype
+        FROM pets
+        GROUP BY pettype
+    </select>
+	
+
+	<resultMap id="findAverageWeightByPetTypeMap_d199eaef-8c9f-4c0a-9cba-153f66f44a4f" type="java.util.Map">
+		<result column="avg(weight)" property="avgWeight"/>
+		<result column="pettype" property="pettype"/>
+	</resultMap>
+</mapper>

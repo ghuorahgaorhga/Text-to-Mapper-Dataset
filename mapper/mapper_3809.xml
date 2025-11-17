@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight4.mapper.AirportsMapper">
+    <select id="countDistinctCities_b761c1b2-0774-457b-9df4-a4413cc91cf0" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT count(DISTINCT city) FROM airports WHERE country = #{country}
+    </select>
+</mapper>

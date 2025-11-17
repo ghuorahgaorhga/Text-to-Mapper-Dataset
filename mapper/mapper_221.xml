@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight1.mapper.FlightMapper">
+    
+  
+    <select id="getFlightsOrderedByOrigin_a8faf601-c4d1-44de-ab0d-7dd223a4fa15" resultMap="getFlightsOrderedByOriginMap_fc859bc9-eebc-4e0d-bf15-5278efadbf23">
+    SELECT flno, origin, destination
+    FROM Flight
+    ORDER BY origin
+  </select>
+    
+
+    <resultMap id="getFlightsOrderedByOriginMap_fc859bc9-eebc-4e0d-bf15-5278efadbf23" type="com.flight1.entity.FlightEntity">
+        <result column="flno" property="flno"/>
+        <result column="origin" property="origin"/>
+        <result column="destination" property="destination"/>
+    </resultMap>
+</mapper>

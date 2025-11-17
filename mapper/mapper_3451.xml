@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music4.mapper.ArtistMapper">
+  <select id="selectAvgWeeksOnTopByAge_338d051c-e574-4aec-a449-d87380f00c6f" parameterType="java.lang.Integer" resultType="java.lang.Double">
+    SELECT avg(T2.Weeks_on_Top) 
+    FROM artist AS T1 
+    JOIN volume AS T2 
+    ON T1.Artist_ID = T2.Artist_ID 
+    WHERE T1.age &lt;= #{age}
+  </select>
+</mapper>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.advertisingagencies.mapper.AgencyMapper">
+    <select id="getAgencyDetailsByClientDetails_70c4c869-50bc-466c-8450-f9d50699cc7d" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT T2.agency_details 
+        FROM Clients AS T1 
+        JOIN Agencies AS T2 
+        ON T1.agency_id = T2.agency_id 
+        WHERE T1.client_details = #{clientDetails}
+    </select>
+</mapper>

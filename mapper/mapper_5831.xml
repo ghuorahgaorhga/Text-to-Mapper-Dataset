@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.geo.mapper.RiverEntityMapper">
+    <resultMap id="RiverResult_d254df22-309f-4730-8a0e-e8e909b93703" type="com.geo.entity.RiverEntity">
+        <id column="river_name" property="riverName"/>
+        <result column="length" property="length"/>
+        <result column="traverse" property="traverse"/>
+    </resultMap>
+
+    <select id="findRiversWithDynamicOrdering_cb28a764-00f4-4dc2-97bf-aa3d390bdd0d" parameterType="map" resultMap="RiverResult_d254df22-309f-4730-8a0e-e8e909b93703">
+        SELECT
+            river_name, length, traverse
+        FROM
+            river
+        WHERE country_name = #{countryName}
+        ORDER BY
+        <choose>
+            <when test="orderBy == 'length'">
+                length DESC
+            </when>
+            <when test="orderBy == 'name'">
+                river_name ASC
+            </when>
+            <otherwise>
+                river_name ASC
+            </otherwise>
+        </choose>
+    </select>
+</mapper>

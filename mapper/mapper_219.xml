@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight1.mapper.EmployeeMapper">
+    
+  
+    <select id="getEmployeeDetailsByName_c5c1be51-a00c-4a1e-a403-3ffd5d1a579d" parameterType="java.lang.String" resultMap="getEmployeeDetailsByNameMap_cb36af4d-66c3-4bd3-b271-e1bbc84461ae">
+    SELECT eid ,  salary FROM Employee WHERE name  =  #{name}
+  </select>
+    
+
+    <resultMap id="getEmployeeDetailsByNameMap_cb36af4d-66c3-4bd3-b271-e1bbc84461ae" type="com.flight1.entity.EmployeeEntity">
+        <result column="eid" property="eid"/>
+        <result column="salary" property="salary"/>
+    </resultMap>
+</mapper>

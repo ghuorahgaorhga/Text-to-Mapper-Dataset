@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bakery1.mapper.ReceiptsMapper">
+    
+    
+    <select id="findReceiptsWithLatestDate_2d153971-b605-45bf-a9be-7ecc5914cd71" resultMap="findReceiptsWithLatestDateMap_73d107ae-5af9-446a-8d45-274065024db8">
+        SELECT ReceiptNumber, date 
+        FROM receipts 
+        WHERE date = (SELECT date FROM receipts ORDER BY date DESC LIMIT 1)
+    </select>
+    
+
+    <resultMap id="findReceiptsWithLatestDateMap_73d107ae-5af9-446a-8d45-274065024db8" type="com.bakery1.entity.ReceiptsEntity">
+        <result column="ReceiptNumber" property="receiptNumber"/>
+        <result column="date" property="date"/>
+    </resultMap>
+</mapper>

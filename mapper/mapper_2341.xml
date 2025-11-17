@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.student1.mapper.ListMapper">
+    <select id="getMostPopulatedClassroom_0c9aa38c-0f3a-4d42-9f45-031acd84d6f6" resultType="java.lang.String">
+        SELECT classroom
+        FROM list
+        GROUP BY classroom
+        ORDER BY count(*) DESC
+        LIMIT 1
+    </select>
+</mapper>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.performanceattendance.mapper.MemberAttendanceMapper">
+  <resultMap id="selectMemberNamesAndPerformanceLocationsMap_63431468-7396-48e1-9d7b-56969403ddc2" type="com.performanceattendance.entity.MemberEntity">
+    <result column="Name" property="name"/>
+    <collection ofType="com.performanceattendance.entity.MemberAttendanceEntity" property="memberAttendanceList">
+      <association javaType="com.performanceattendance.entity.PerformanceEntity" property="performanceEntity">
+        <result column="Location" property="location"/>
+      </association>
+    </collection>
+  </resultMap>
+  <select id="selectMemberNamesAndPerformanceLocations_a273936e-e33d-4fc2-a730-82720c7fbe23" resultMap="selectMemberNamesAndPerformanceLocationsMap_63431468-7396-48e1-9d7b-56969403ddc2">
+    SELECT T2.Name, T3.Location
+    FROM member_attendance AS T1
+    JOIN member AS T2 ON T1.Member_ID = T2.Member_ID
+    JOIN performance AS T3 ON T1.Performance_ID = T3.Performance_ID
+  </select>
+
+</mapper>

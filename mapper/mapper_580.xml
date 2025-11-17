@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.phone1.mapper.ChipModelMapper">
+  <select id="findAverageRamOfUnusedChipModels_9ffdf27f-adc7-42f5-83f1-8904da1f0df1" resultType="java.lang.Double">
+    SELECT avg(RAM_MiB) 
+    FROM chip_model 
+    WHERE model_name NOT IN (SELECT chip_model FROM phone)
+  </select>
+</mapper>

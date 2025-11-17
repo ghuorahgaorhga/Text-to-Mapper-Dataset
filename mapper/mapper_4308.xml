@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.world1.mapper.CityMapper">
+    <select id="getPopulationByDistrict_9a00992a-769b-4056-a389-ac5e08c157bb" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT sum(Population) FROM city WHERE District  = #{district}
+    </select>
+</mapper>

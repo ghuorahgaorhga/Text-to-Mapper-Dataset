@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hr1.mapper.EmployeesMapper">
+    
+    
+    <select id="getEmployeesByDepartments_9ff46044-e1a0-453b-a19a-cc1ab0dbb5c3" parameterType="java.util.Map" resultMap="getEmployeesByDepartmentsMap_25884568-920e-432a-89ae-d3022563990f">
+        SELECT first_name , last_name 
+        FROM employees 
+        WHERE department_id = #{departmentId1} OR department_id = #{departmentId2}
+    </select>
+    
+
+    <resultMap id="getEmployeesByDepartmentsMap_25884568-920e-432a-89ae-d3022563990f" type="com.hr1.entity.EmployeesEntity">
+        <result column="first_name" property="firstName"/>
+        <result column="last_name" property="lastName"/>
+    </resultMap>
+</mapper>

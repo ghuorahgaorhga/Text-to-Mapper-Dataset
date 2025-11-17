@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.farm.mapper.FarmCompetitionMapper">
+  <select id="selectThemes_00c72843-5ae7-4daf-910b-b486ac2fb1c2" resultType="java.lang.String">
+    SELECT Theme
+    FROM farm_competition
+    ORDER BY YEAR ASC
+  </select>
+</mapper>

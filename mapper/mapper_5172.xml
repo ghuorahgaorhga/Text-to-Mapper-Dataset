@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.art1.mapper.PaintingsMapper">
+	
+    
+	<select id="getPaintingCountsByLocationBeforeYear_e84a4f1f-2123-4571-81e8-61581a0f3845" parameterType="java.lang.Integer" resultMap="getPaintingCountsByLocationBeforeYearMap_e706ceb3-ddc4-4e50-9956-5bd172c6e807">
+        SELECT COUNT(*), LOCATION
+        FROM paintings
+        WHERE YEAR &lt; #{year}
+        GROUP BY LOCATION
+    </select>
+	
+
+	<resultMap id="getPaintingCountsByLocationBeforeYearMap_e706ceb3-ddc4-4e50-9956-5bd172c6e807" type="java.util.Map">
+		<result column="COUNT(*)" property="paintingcount"/>
+		<result column="LOCATION" property="location"/>
+	</resultMap>
+</mapper>

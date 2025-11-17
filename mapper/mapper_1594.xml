@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.stormrecord.mapper.StormMapper">
+    <select id="getStormsAffectingRegion_5997e01f-cd9c-409b-8713-750fe1e07249" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT
+            T3.name
+        FROM
+            affected_region AS T1
+            JOIN region AS T2 ON T1.region_id = T2.region_id
+            JOIN storm AS T3 ON T1.storm_id = T3.storm_id
+        WHERE
+            T2.region_name = #{regionName}
+    </select>
+</mapper>

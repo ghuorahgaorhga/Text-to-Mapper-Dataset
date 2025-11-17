@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandaddresses.mapper.AddressesMapper">
+    <select id="findCitiesWithoutCustomers_53730c81-0115-4c0e-9f90-626e6d2ac28a" resultType="java.lang.String">
+        SELECT city
+        FROM addresses
+        WHERE city NOT IN (
+            SELECT DISTINCT t3.city
+            FROM customers AS t1
+            JOIN customer_addresses AS t2 ON t1.customer_id = t2.customer_id
+            JOIN addresses AS t3 ON t2.address_id = t3.address_id
+        )
+    </select>
+</mapper>

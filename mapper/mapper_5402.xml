@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.warehouse1.mapper.BoxesMapper">
+	
+    
+	<select id="selectAvgAndSumOfValues_8da0a715-247c-4fda-8588-95bc050ba1d0" resultMap="selectAvgAndSumOfValuesMap_13b720db-a292-4c78-941e-eb54047dd517">
+        SELECT avg(value), sum(value) FROM boxes
+    </select>
+	
+
+	<resultMap id="selectAvgAndSumOfValuesMap_13b720db-a292-4c78-941e-eb54047dd517" type="java.util.Map">
+		<result column="avg(value)" property="avgValue"/>
+		<result column="sum(value)" property="totalValue"/>
+	</resultMap>
+</mapper>

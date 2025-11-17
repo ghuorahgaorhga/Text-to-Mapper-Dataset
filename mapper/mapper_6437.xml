@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.election.mapper.PartyEntityMapper">
+    <resultMap id="PartyWithElectionsResultMap_6fe49c48-cb3a-4c25-88e7-9d9f10e2a74c" type="com.election.entity.PartyEntity">
+        <id column="p_party_id" property="partyId"/>
+        <result column="p_party" property="party"/>
+        <result column="p_year" property="year"/>
+        <result column="p_governor" property="governor"/>
+        <collection ofType="com.election.entity.ElectionEntity" property="electionList">
+            <id column="e_election_id" property="electionId"/>
+            <result column="e_delegate" property="delegate"/>
+            <result column="e_first_elected" property="firstElected"/>
+            <result column="e_committee" property="committee"/>
+        </collection>
+    </resultMap>
+
+    <select id="findPartyAndElectionsByGovernor_e3750354-79ce-47ce-b92a-d0907b954375" parameterType="java.lang.String" resultMap="PartyWithElectionsResultMap_6fe49c48-cb3a-4c25-88e7-9d9f10e2a74c">
+        SELECT
+            p.Party_ID as p_party_id,
+            p.Party as p_party,
+            p.Year as p_year,
+            p.Governor as p_governor,
+            e.Election_ID as e_election_id,
+            e.Delegate as e_delegate,
+            e.First_Elected as e_first_elected,
+            e.Committee as e_committee
+        FROM
+            party p
+        LEFT JOIN
+            election e ON p.Party_ID = e.Party
+        WHERE
+            p.Governor = #{governor}
+    </select>
+</mapper>

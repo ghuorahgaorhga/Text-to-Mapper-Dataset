@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crestudentsinformationsystems.mapper.StudentsMapper">
+    
+  
+    <select id="selectStudentData_4f3d5ad1-e413-4bed-9cf7-66104d41e84a" parameterType="java.util.Map" resultMap="selectStudentDataMap_1c87b73b-dc0c-4416-b027-ba9e636e19c0">
+    SELECT T1.bio_data, T1.student_id 
+    FROM Students AS T1 
+    JOIN Classes AS T2 
+    ON T1.student_id = T2.student_id 
+    GROUP BY T1.student_id 
+    HAVING count(*) &gt;= #{minClasses} 
+    UNION 
+    SELECT T1.bio_data, T1.student_id 
+    FROM Students AS T1 
+    JOIN Detention AS T2 
+    ON T1.student_id = T2.student_id 
+    GROUP BY T1.student_id 
+    HAVING count(*) &lt; #{maxDetentions}
+  </select>
+    
+
+    <resultMap id="selectStudentDataMap_1c87b73b-dc0c-4416-b027-ba9e636e19c0" type="com.crestudentsinformationsystems.entity.StudentsEntity">
+        <result column="bio_data" property="bioData"/>
+        <result column="student_id" property="studentId"/>
+    </resultMap>
+</mapper>

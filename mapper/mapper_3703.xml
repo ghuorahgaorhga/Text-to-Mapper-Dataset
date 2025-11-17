@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trainstation.mapper.TrainStationMapper">
+    <select id="getStationsWithAtLeastTwoTrains_0e999475-bd57-44f1-af35-29b27519af0a" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT T2.name
+        FROM train_station AS T1
+        JOIN station AS T2 ON T1.station_id = T2.station_id
+        GROUP BY T1.station_id
+        HAVING count(*) &gt;= #{minTrainCount}
+    </select>
+</mapper>

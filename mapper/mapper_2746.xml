@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.aircraft.mapper.AirportMapper">
+
+    <resultMap id="getLeadingInternationalPassengerAirportMap_38377339-f009-4d54-89f1-c9501f0eb893" type="com.aircraft.entity.AirportEntity">
+        <id column="Airport_ID" property="airportId"/>
+        <result column="Airport_Name" property="airportName"/>
+        <result column="Total_Passengers" property="totalPassengers"/>
+        <result column="%_Change_2007" property="change2007"/>
+        <result column="International_Passengers" property="internationalPassengers"/>
+        <result column="Domestic_Passengers" property="domesticPassengers"/>
+        <result column="Transit_Passengers" property="transitPassengers"/>
+        <result column="Aircraft_Movements" property="aircraftMovements"/>
+        <result column="Freight_Metric_Tonnes" property="freightMetricTonnes"/>
+    </resultMap>
+
+    <select id="getLeadingInternationalPassengerAirport_f8685192-b53e-47ae-9ccf-81f9f6e44e3a" resultMap="getLeadingInternationalPassengerAirportMap_38377339-f009-4d54-89f1-c9501f0eb893">
+    SELECT * FROM airport ORDER BY International_Passengers DESC LIMIT 1
+  </select>
+    
+
+</mapper>

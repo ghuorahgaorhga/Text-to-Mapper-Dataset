@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.movie2.mapper.MovieMapper">
+    <select id="countDistinctMoviesInTheaters_e7111b91-5f2a-4e8d-afc5-ab7801c73798" resultType="java.lang.Integer">
+        SELECT count(DISTINCT T1.code)
+        FROM movies AS T1
+        JOIN movietheaters AS T2 ON T1.code = T2.movie
+    </select>
+</mapper>

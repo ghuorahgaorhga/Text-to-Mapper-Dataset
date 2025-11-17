@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pilot1.mapper.PilotskillsMapper">
+	
+    
+	<select id="findPlaneTypesWithYoungPilots_044f5a90-a65d-44e2-8c9b-eab9c2f0debf" resultMap="findPlaneTypesWithYoungPilotsMap_112c435d-b272-4d4a-b8ab-b975f9f58c67">
+        SELECT count(*), plane_name
+        FROM pilotskills 
+        GROUP BY plane_name 
+        HAVING avg(age) &lt; 35
+    </select>
+	
+
+	<resultMap id="findPlaneTypesWithYoungPilotsMap_112c435d-b272-4d4a-b8ab-b975f9f58c67" type="java.util.Map">
+		<result column="count(*)" property="pilotSkillCount"/>
+		<result column="plane_name" property="planeName"/>
+	</resultMap>
+</mapper>

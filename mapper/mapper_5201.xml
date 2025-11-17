@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.art1.mapper.ArtistsMapper">
+    
+    
+    <select id="findTopArtistsByMedium_58b0e4e2-eda3-4473-a08b-3b28aa07e687" parameterType="java.lang.String" resultMap="findTopArtistsByMediumMap_ba31803f-524c-46f1-bee6-3285cdef357b">
+        SELECT T1.lname, T1.fname
+        FROM artists AS T1
+        JOIN paintings AS T2 ON T1.artistID = T2.painterID
+        WHERE T2.medium = #{medium}
+        GROUP BY T2.painterID
+        ORDER BY count(*) DESC
+        LIMIT 3
+    </select>
+    
+
+    <resultMap id="findTopArtistsByMediumMap_ba31803f-524c-46f1-bee6-3285cdef357b" type="com.art1.entity.ArtistsEntity">
+        <result column="lname" property="lname"/>
+        <result column="fname" property="fname"/>
+    </resultMap>
+</mapper>

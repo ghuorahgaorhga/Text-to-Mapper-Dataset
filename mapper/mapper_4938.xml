@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.address1.mapper.CityStudentMapper">
+    <select id="selectMaleStudentIdsOutsideCountry_daa91685-43e2-48b7-b356-fb6038e9a245" parameterType="java.util.Map" resultType="java.lang.Integer">
+        SELECT T2.StuID 
+        FROM City AS T1 
+        JOIN Student AS T2 ON T1.city_code = T2.city_code 
+        WHERE T2.sex = #{sex} AND T1.country != #{country}
+    </select>
+</mapper>

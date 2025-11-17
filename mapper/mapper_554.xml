@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.universitybasketball.mapper.BasketballMatchMapper">
+    <resultMap id="selectAllBasketballMatchesMap_f72bf8d2-31af-4691-b7fc-09ce393cdc6a" type="com.universitybasketball.entity.BasketballMatchEntity">
+        <result column="Team_ID" property="teamId"/>
+        <result column="School_ID" property="schoolId"/>
+        <result column="Team_Name" property="teamName"/>
+        <result column="ACC_Regular_Season" property="aCCRegularSeason"/>
+        <result column="ACC_Percent" property="aCCPercent"/>
+        <result column="ACC_Home" property="aCCHome"/>
+        <result column="ACC_Road" property="aCCRoad"/>
+        <result column="All_Games" property="allGames"/>
+        <result column="All_Games_Percent" property="allGamesPercent"/>
+        <result column="All_Home" property="allHome"/>
+        <result column="All_Road" property="allRoad"/>
+        <result column="All_Neutral" property="allNeutral"/>
+    </resultMap>
+    
+    <select id="selectAllBasketballMatches_4ba39d11-a2e4-4cb8-8bb8-1a6d142d73bf" resultMap="selectAllBasketballMatchesMap_f72bf8d2-31af-4691-b7fc-09ce393cdc6a">
+        SELECT * FROM basketball_match
+    </select>
+    
+
+</mapper>

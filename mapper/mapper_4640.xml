@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandorders.mapper.CustomerOrdersMapper">
+    <select id="getMostCommonOrderStatusCode_3a4028c8-9265-43e7-9441-1c8530a657b5" resultType="java.lang.String">
+        SELECT order_status_code 
+        FROM Customer_orders 
+        GROUP BY order_status_code 
+        ORDER BY count(*) DESC 
+        LIMIT 1
+    </select>
+</mapper>

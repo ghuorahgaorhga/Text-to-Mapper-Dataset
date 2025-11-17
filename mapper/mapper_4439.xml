@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dogkennels.mapper.DogsMapper">
+    <select id="countDogsWithoutTreatments_3b8fa14a-74b2-4f30-9a11-122a128b7cdd" resultType="java.lang.Integer">
+        SELECT COUNT(*)
+        FROM dogs
+        WHERE dog_id NOT IN (
+            SELECT dog_id FROM treatments
+        )
+    </select>
+</mapper>

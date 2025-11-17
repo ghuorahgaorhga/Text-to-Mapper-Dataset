@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.activity1.mapper.FacultyMapper">
+    
+  
+    <select id="getFacultyWithMostStudents_0e03f036-4a9e-40b9-9130-01302b0e9bfb" resultMap="getFacultyWithMostStudentsMap_a9de2e1b-98e9-4026-8387-4110d506419b">
+    SELECT T1.fname , T1.lname 
+    FROM Faculty AS T1 
+    JOIN Student AS T2 ON T1.FacID = T2.advisor 
+    GROUP BY T1.FacID 
+    ORDER BY count(*) DESC 
+    LIMIT 1
+  </select>
+    
+
+    <resultMap id="getFacultyWithMostStudentsMap_a9de2e1b-98e9-4026-8387-4110d506419b" type="com.activity1.entity.FacultyEntity">
+        <result column="fname" property="fname"/>
+        <result column="lname" property="lname"/>
+    </resultMap>
+</mapper>

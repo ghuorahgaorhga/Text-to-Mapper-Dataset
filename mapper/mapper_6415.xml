@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.voter2.mapper.VotingRecordMapper">
+    <resultMap id="VotingRecordWithStudentMap_08e7cda3-33bc-4c4c-8052-046f84ba1d36" type="com.voter2.entity.VotingRecordEntity">
+        <result column="vr_stuID" property="stuID"/>
+        <result column="vr_registration_date" property="registrationDate"/>
+        <result column="vr_election_cycle" property="electionCycle"/>
+        <result column="vr_president_vote" property="presidentVote"/>
+        <association javaType="com.voter2.entity.StudentEntity" property="studentEntity">
+            <id column="s_stuID" property="stuID"/>
+            <result column="s_lName" property="lName"/>
+            <result column="s_fname" property="fname"/>
+            <result column="s_age" property="age"/>
+        </association>
+    </resultMap>
+
+    <select id="findVotingRecordsWithStudentInfo_985035d6-938b-403a-b467-13c36abaf147" parameterType="map" resultMap="VotingRecordWithStudentMap_08e7cda3-33bc-4c4c-8052-046f84ba1d36">
+        SELECT
+            vr.StuID as vr_stuID,
+            vr.Registration_Date as vr_registration_date,
+            vr.Election_Cycle as vr_election_cycle,
+            vr.President_Vote as vr_president_vote,
+            s.StuID as s_stuID,
+            s.LName as s_lName,
+            s.Fname as s_fname,
+            s.Age as s_age
+        FROM
+            Voting_record vr
+        JOIN
+            Student s ON vr.StuID = s.StuID
+        WHERE
+            vr.Election_Cycle = #{electionCycle}
+        AND
+            vr.Registration_Date = #{registrationDate}
+    </select>
+</mapper>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.employeehireevaluation.mapper.EmployeeMapper">
+    <resultMap id="employeeResultMap_dd81cc65-bf0a-4c38-b188-9a2cbb917e69" type="com.employeehireevaluation.entity.EmployeeEntity">
+        <id column="Employee_ID" property="employeeId"/>
+        <result column="Name" property="name"/>
+        <result column="Age" property="age"/>
+        <result column="City" property="city"/>
+    </resultMap>
+
+    <select id="findEmployeesByAdvancedCriteria_6748d767-3878-404d-80a3-845a6c62e87f" parameterType="map" resultMap="employeeResultMap_dd81cc65-bf0a-4c38-b188-9a2cbb917e69">
+        SELECT DISTINCT
+            e.Employee_ID, e.Name, e.Age, e.City
+        FROM
+            employee e
+        <where>
+            <if test="minAge != null">
+                e.Age &gt;= #{minAge}
+            </if>
+            <if test="cities != null and !cities.isEmpty()">
+                AND e.City IN
+                <foreach close=")" collection="cities" item="city" open="(" separator=",">
+                    #{city}
+                </foreach>
+            </if>
+            <if test="evaluationYear != null and evaluationYear != ''">
+                AND EXISTS (
+                    SELECT 1
+                    FROM evaluation ev
+                    WHERE ev.Employee_ID = e.Employee_ID
+                    AND ev.Year_awarded = #{evaluationYear}
+                )
+            </if>
+        </where>
+    </select>
+</mapper>

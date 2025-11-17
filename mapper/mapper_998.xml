@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ridingclub.mapper.PlayerCoachMapper">
+    
+
+
+  
+    <select id="getPlayersByCoachStartingYear_2a586cd8-fb4c-485d-954e-e6f6fac18f74" parameterType="java.lang.Integer" resultMap="getPlayersByCoachStartingYearMap_07b26bde-ac4b-44b9-9ea0-8753ab86f24a">
+    SELECT 
+      T3.Player_name,
+      T3.gender
+    FROM 
+      player_coach AS T1 
+      JOIN coach AS T2 ON T1.Coach_ID = T2.Coach_ID 
+      JOIN player AS T3 ON T1.Player_ID = T3.Player_ID 
+    WHERE 
+      T1.Starting_year &gt; #{startingYear}
+  </select>
+    
+
+
+    <resultMap id="getPlayersByCoachStartingYearMap_07b26bde-ac4b-44b9-9ea0-8753ab86f24a" type="com.ridingclub.entity.PlayerEntity">
+        <result column="Player_name" property="playerName"/>
+        <result column="gender" property="gender"/>
+    </resultMap>
+</mapper>

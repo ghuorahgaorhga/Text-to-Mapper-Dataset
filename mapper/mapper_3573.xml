@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flightcompany.mapper.AirportMapper">
+    <select id="countAirportsWithoutPilotThompson_3c6f3020-cb8a-48da-8878-b0f1737a4140" resultType="java.lang.Integer">
+        SELECT count(*) 
+        FROM airport 
+        WHERE id NOT IN ( 
+            SELECT airport_id FROM flight WHERE pilot = #{pilot} 
+        )
+    </select>
+</mapper>

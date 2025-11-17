@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.studentassessment.mapper.CandidatesEntityMapper">
+    <resultMap id="CandidateWithAssessmentsResultMap_cc129634-def6-4cea-af46-448771b3f952" type="com.studentassessment.entity.CandidatesEntity">
+        <id column="candidate_id" property="candidateId"/>
+        <result column="candidate_details" property="candidateDetails"/>
+        <association javaType="com.studentassessment.entity.PeopleEntity" property="peopleEntity">
+            <id column="person_id" property="personId"/>
+            <result column="first_name" property="firstName"/>
+            <result column="last_name" property="lastName"/>
+        </association>
+        <collection ofType="com.studentassessment.entity.CandidateAssessmentsEntity" property="candidateAssessmentsEntity">
+            <result column="qualification" property="qualification"/>
+            <result column="assessment_date" property="assessmentDate"/>
+            <result column="asessment_outcome_code" property="asessmentOutcomeCode"/>
+        </collection>
+    </resultMap>
+
+    <select id="findCandidateWithAssessments_22978450-df11-4f08-b6a2-92cd03590b1f" parameterType="int" resultMap="CandidateWithAssessmentsResultMap_cc129634-def6-4cea-af46-448771b3f952">
+        SELECT
+            c.candidate_id, c.candidate_details,
+            p.person_id, p.first_name, p.last_name,
+            ca.qualification, ca.assessment_date, ca.asessment_outcome_code
+        FROM Candidates c
+        JOIN People p ON c.candidate_id = p.person_id
+        LEFT JOIN Candidate_Assessments ca ON c.candidate_id = ca.candidate_id
+        WHERE c.candidate_id = #{candidateId}
+    </select>
+</mapper>

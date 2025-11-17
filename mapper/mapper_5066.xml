@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.conference.mapper.ConferenceMapper">
+    <select id="selectLocationsWithMultipleConferences_1637d3b8-6f84-47f1-9b18-59cc4e5ac3c2" resultType="java.lang.String">
+        SELECT LOCATION
+        FROM conference
+        GROUP BY LOCATION
+        HAVING count(*) &gt;= 2
+    </select>
+</mapper>

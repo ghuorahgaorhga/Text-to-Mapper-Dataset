@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.localgovtandlot.mapper.ThingsEntityMapper">
+    <resultMap id="ThingWithLatestStatusAndLocationMap_db07751b-43bb-49ee-8f23-c616fcf65cde" type="com.localgovtandlot.entity.ThingsEntity">
+        <id column="t_thing_id" property="thingId"/>
+        <result column="t_type_of_thing_code" property="typeOfThingCode"/>
+        <collection ofType="com.localgovtandlot.entity.TimedStatusOfThingsEntity" property="timedStatusOfThingsList">
+            <result column="latest_status_date" property="dateAndDate"/>
+            <result column="latest_status_code" property="statusOfThingCode"/>
+        </collection>
+        <collection ofType="com.localgovtandlot.entity.TimedLocationsOfThingsEntity" property="timedLocationsOfThingsList">
+            <result column="latest_location_date" property="dateAndTime"/>
+            <result column="latest_location_code" property="locationCode"/>
+        </collection>
+    </resultMap>
+
+    <select id="findThingsWithLatestInfo_44f1e87b-c534-43b3-a461-8445f6a947f4" parameterType="java.lang.String" resultMap="ThingWithLatestStatusAndLocationMap_db07751b-43bb-49ee-8f23-c616fcf65cde">
+        SELECT
+            t.thing_id AS t_thing_id,
+            t.Type_of_Thing_Code AS t_type_of_thing_code,
+            (SELECT ts.Status_of_Thing_Code FROM Timed_Status_of_Things ts WHERE ts.thing_id = t.thing_id ORDER BY ts.Date_and_Date DESC LIMIT 1) AS latest_status_code,
+            (SELECT ts.Date_and_Date FROM Timed_Status_of_Things ts WHERE ts.thing_id = t.thing_id ORDER BY ts.Date_and_Date DESC LIMIT 1) AS latest_status_date,
+            (SELECT tl.Location_Code FROM Timed_Locations_of_Things tl WHERE tl.thing_id = t.thing_id ORDER BY tl.Date_and_Time DESC LIMIT 1) AS latest_location_code,
+            (SELECT tl.Date_and_Time FROM Timed_Locations_of_Things tl WHERE tl.thing_id = t.thing_id ORDER BY tl.Date_and_Time DESC LIMIT 1) AS latest_location_date
+        FROM
+            Things t
+        WHERE
+            t.Type_of_Thing_Code = #{typeOfThingCode}
+    </select>
+</mapper>

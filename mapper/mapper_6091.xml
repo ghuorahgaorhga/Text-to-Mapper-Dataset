@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoccontrolsystems.mapper.DocumentsMapper">
+    <resultMap id="DocumentWithStatusResultMap_577538e8-2f40-41c7-89a5-c5249c53b44a" type="com.credoccontrolsystems.entity.DocumentsEntity">
+        <id column="doc_document_id" property="documentId"/>
+        <result column="doc_receipt_number" property="receiptNumber"/>
+        <result column="doc_receipt_date" property="receiptDate"/>
+        <association javaType="com.credoccontrolsystems.entity.RefDocumentStatusEntity" property="refDocumentStatusEntity">
+            <id column="rds_document_status_code" property="documentStatusCode"/>
+            <result column="rds_document_status_description" property="documentStatusDescription"/>
+        </association>
+    </resultMap>
+
+    <select id="findDocumentsByFlexibleDate_41af0ec4-8561-4091-983c-2f999aa91965" parameterType="map" resultMap="DocumentWithStatusResultMap_577538e8-2f40-41c7-89a5-c5249c53b44a">
+        SELECT
+            d.document_id as doc_document_id,
+            d.receipt_number as doc_receipt_number,
+            d.receipt_date as doc_receipt_date,
+            rds.document_status_code as rds_document_status_code,
+            rds.document_status_description as rds_document_status_description
+        FROM
+            Documents d
+        JOIN Ref_Document_Status rds ON d.document_status_code = rds.document_status_code
+        <where>
+            <choose>
+                <when test="exactDate != null">
+                    AND DATE(d.receipt_date) = DATE(#{exactDate})
+                </when>
+                <when test="startDate != null and endDate != null">
+                    AND d.receipt_date BETWEEN #{startDate} AND #{endDate}
+                </when>
+                <when test="startDate != null">
+                    AND d.receipt_date &gt;= #{startDate}
+                </when>
+            </choose>
+            <if test="statusCode != null">
+                AND d.document_status_code = #{statusCode}
+            </if>
+        </where>
+    </select>
+</mapper>

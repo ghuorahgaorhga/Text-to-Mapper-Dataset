@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.allergy1.mapper.StudentMapper">
+    
+  
+    <select id="selectFemaleStudents_4a2e42a5-43c5-4065-af59-ef0a69b57459" parameterType="java.lang.String" resultMap="selectFemaleStudentsMap_9f519e4d-70e2-4789-9cb0-6c9ff902e85f">
+    SELECT Fname , Lname , Age
+    FROM Student
+    WHERE Sex = #{sex}
+  </select>
+    
+
+    <resultMap id="selectFemaleStudentsMap_9f519e4d-70e2-4789-9cb0-6c9ff902e85f" type="com.allergy1.entity.StudentEntity">
+        <result column="Fname" property="fname"/>
+        <result column="Lname" property="lName"/>
+        <result column="age" property="age"/>
+    </resultMap>
+</mapper>

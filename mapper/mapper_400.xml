@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customerscardtransactions.mapper.CustomersMapper">
+    
+    
+    <select id="getCustomersWithoutCreditCard_1d91ac44-47b0-40da-be38-9137ad29ce7d" parameterType="java.lang.String" resultMap="getCustomersWithoutCreditCardMap_efe05ac8-e9cc-4888-8cf3-d49ba39040cf">
+        SELECT customer_id, customer_first_name
+        FROM Customers
+        EXCEPT
+        SELECT T1.customer_id, T2.customer_first_name
+        FROM Customers_cards AS T1
+        JOIN Customers AS T2 ON T1.customer_id = T2.customer_id
+        WHERE card_type_code = #{cardTypeCode}
+    </select>
+    
+
+    <resultMap id="getCustomersWithoutCreditCardMap_efe05ac8-e9cc-4888-8cf3-d49ba39040cf" type="com.customerscardtransactions.entity.CustomersEntity">
+        <result column="customer_id" property="customerId"/>
+        <result column="customer_first_name" property="customerFirstName"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.architecture.mapper.ArchitectMapper">
+    <resultMap id="ArchitectWithMillsResultMap_f240be90-6e80-4d8d-ad44-ce4935759845" type="com.architecture.entity.ArchitectEntity">
+        <id column="architect_id" property="id"/>
+        <result column="architect_name" property="name"/>
+        <result column="nationality" property="nationality"/>
+        <collection ofType="com.architecture.entity.MillEntity" property="millList">
+            <id column="mill_id" property="id"/>
+            <result column="mill_name" property="name"/>
+            <result column="built_year" property="builtYear"/>
+        </collection>
+    </resultMap>
+    <select id="findArchitectsAndMillsWithDynamicSort_8553ce3d-14e4-4aa2-845c-33a2a714534b" parameterType="map" resultMap="ArchitectWithMillsResultMap_f240be90-6e80-4d8d-ad44-ce4935759845">
+        SELECT
+            a.id as architect_id,
+            a.name as architect_name,
+            a.nationality,
+            m.id as mill_id,
+            m.name as mill_name,
+            m.built_year
+        FROM architect a
+        LEFT JOIN mill m ON a.id = m.architect_id
+        <where>
+            <if test="gender != null">
+                a.gender = #{gender}
+            </if>
+        </where>
+        <choose>
+            <when test="sortBy == 'name'">
+                ORDER BY a.name ASC
+            </when>
+            <when test="sortBy == 'nationality'">
+                ORDER BY a.nationality ASC, a.name ASC
+            </when>
+            <otherwise>
+                ORDER BY a.id ASC
+            </otherwise>
+        </choose>
+    </select>
+</mapper>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.warehouse1.mapper.BoxesMapper">
+	
+    
+	<select id="selectWarehouseAvgValue_b2a87104-10cd-4818-8710-4cb3f0f5c075" parameterType="java.lang.Double" resultMap="selectWarehouseAvgValueMap2_50d28a8d-571a-4d73-900d-6e95318c5d64">
+        SELECT warehouse, AVG(value)
+        FROM boxes
+        GROUP BY warehouse
+        HAVING AVG(value) &gt; #{valueThreshold}
+    </select>
+	
+
+	<resultMap id="selectWarehouseAvgValueMap2_50d28a8d-571a-4d73-900d-6e95318c5d64" type="java.util.Map">
+		<result column="warehouse" property="warehouse"/>
+		<result column="AVG(value)" property="avgValue"/>
+	</resultMap>
+</mapper>

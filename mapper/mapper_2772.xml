@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.schoolplayer.mapper.PlayerMapper">
+    <select id="findTeamOfOldestPlayer_1941f8c1-13fc-4392-b98e-dca3fed9acd9" resultType="java.lang.String">
+        SELECT Team
+        FROM player
+        ORDER BY Age DESC
+        LIMIT 1
+    </select>
+</mapper>

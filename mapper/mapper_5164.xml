@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.art1.mapper.PaintingMapper">
+  <select id="selectPaintingWidthsByBirthYear_dae6cf87-717f-4984-826c-c387e80b1b85" parameterType="java.lang.Integer" resultType="java.lang.Integer">
+    SELECT T2.width_mm FROM artists AS T1 JOIN paintings AS T2 ON T1.artistID = T2.painterID 
+    WHERE T1.birthYear &lt; #{birthYear}
+  </select>
+</mapper>

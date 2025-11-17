@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.singer.mapper.SongMapper">
+    <resultMap id="SongWithSingerResultMap_60996d4c-82f3-4d75-984a-3b91c712d977" type="com.singer.entity.SongEntity">
+        <id column="song_id" property="songId"/>
+        <result column="song_title" property="title"/>
+        <result column="sales" property="sales"/>
+        <association javaType="com.singer.entity.SingerEntity" property="singerEntity">
+            <id column="singer_id" property="singerId"/>
+            <result column="singer_name" property="name"/>
+            <result column="citizenship" property="citizenship"/>
+        </association>
+    </resultMap>
+
+    <select id="findSongsByDynamicCriteria_57740642-2dfa-4d8f-90ff-e3733221c512" parameterType="map" resultMap="SongWithSingerResultMap_60996d4c-82f3-4d75-984a-3b91c712d977">
+        SELECT
+            sg.Song_ID AS song_id,
+            sg.Title AS song_title,
+            sg.Sales AS sales,
+            s.Singer_ID AS singer_id,
+            s.Name AS singer_name,
+            s.Citizenship AS citizenship
+        FROM
+            song sg
+        JOIN
+            singer s ON sg.Singer_ID = s.Singer_ID
+        <where>
+            <choose>
+                <when test="searchMode == 'byTitle' and title != null">
+                    sg.Title = #{title}
+                </when>
+                <when test="searchMode == 'bySales' and minSales != null">
+                    sg.Sales &gt; #{minSales}
+                </when>
+                <otherwise>
+                    sg.Highest_Position = 1
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music2.mapper.PerformanceMapper">
+    <select id="getLastNameOfMusicianAtBackPositionMost_698e5e30-b9bf-4269-bbb5-5b5a7dfcec26" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT T2.lastname
+        FROM Performance AS T1
+        JOIN Band AS T2 ON T1.bandmate = T2.id
+        WHERE stageposition = #{stagePosition}
+        GROUP BY lastname
+        ORDER BY count(*) DESC
+        LIMIT 1
+    </select>
+</mapper>

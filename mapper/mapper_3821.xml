@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight4.mapper.AirportsMapper">
+	
+
+    
+	<select id="countAirportsByCountry_ef592a5a-0955-47c1-87a6-6d21b23893e3" resultMap="countAirportsByCountryMap_1c5ed20f-a1e5-4197-a56f-f75ddfefb298">
+        SELECT count(*), country
+        FROM airports
+        GROUP BY country
+        ORDER BY count(*) DESC
+    </select>
+	
+
+
+	<resultMap id="countAirportsByCountryMap_1c5ed20f-a1e5-4197-a56f-f75ddfefb298" type="java.util.Map">
+		<result column="count(*)" property="airportCount"/>
+		<result column="country" property="country"/>
+	</resultMap>
+</mapper>

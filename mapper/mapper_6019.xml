@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.student1.mapper.ListEntityMapper">
+    <resultMap id="StudentWithTeacherResultMap_b738dd1e-63cf-4577-9f91-2e6d14429796" type="com.student1.entity.ListEntity">
+        <result column="student_lastName" property="lastName"/>
+        <result column="student_firstName" property="firstName"/>
+        <result column="grade" property="grade"/>
+        <result column="classroom" property="classroom"/>
+        <association javaType="com.student1.entity.TeachersEntity" property="teachersEntity">
+            <result column="teacher_lastName" property="lastName"/>
+            <result column="teacher_firstName" property="firstName"/>
+            <result column="classroom" property="classroom"/>
+        </association>
+    </resultMap>
+
+    <select id="findStudentsByLastNames_b546fe91-4020-4be9-a37a-c6fb9a2e5537" parameterType="java.util.List" resultMap="StudentWithTeacherResultMap_b738dd1e-63cf-4577-9f91-2e6d14429796">
+        SELECT
+            l.LastName as student_lastName,
+            l.FirstName as student_firstName,
+            l.Grade as grade,
+            l.Classroom as classroom,
+            t.LastName as teacher_lastName,
+            t.FirstName as teacher_firstName
+        FROM
+            list l
+        JOIN
+            teachers t ON l.Classroom = t.Classroom
+        WHERE
+            l.LastName IN
+        <foreach close=")" collection="list" item="lastName" open="(" separator=",">
+            #{lastName}
+        </foreach>
+    </select>
+</mapper>

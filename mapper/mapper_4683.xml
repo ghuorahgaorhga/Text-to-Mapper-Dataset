@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.governmentshift.mapper.ServicesMapper">
+    <select id="selectServiceDetailsByChannelDetails_65eac3e6-3d97-414c-aaf4-6085c0302b59" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT DISTINCT t1.service_details 
+        FROM services AS t1 
+        JOIN customer_interactions AS t2 
+        ON t1.service_id = t2.service_id 
+        JOIN channels AS t3 
+        ON t2.channel_id = t3.channel_id 
+        WHERE t3.channel_details = #{channelDetails}
+    </select>
+</mapper>

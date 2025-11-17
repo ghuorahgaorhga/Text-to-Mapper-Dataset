@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocsandepenses.mapper.DocumentsMapper">
+    
+    
+    <select id="selectDocumentsByTypeCode_98ca38aa-8082-4b30-9816-73b29df98276" parameterType="java.lang.String" resultMap="selectDocumentsByTypeCodeMap_47ceadbf-123e-4bb0-961f-dbf88cf8c804">
+        SELECT document_name, document_id FROM Documents WHERE document_type_code = #{documentTypeCode}
+    </select>
+    
+
+    <resultMap id="selectDocumentsByTypeCodeMap_47ceadbf-123e-4bb0-961f-dbf88cf8c804" type="com.credocsandepenses.entity.DocumentsEntity">
+        <result column="document_name" property="documentName"/>
+        <result column="document_id" property="documentId"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bookpress.mapper.BookEntityMapper">
+    <select id="findBooksByTitles_900d83e8-05f5-4a60-a532-59e600ecd4ca" parameterType="map" resultType="com.bookpress.entity.BookEntity">
+        SELECT
+            Book_ID as bookId,
+            Title as title,
+            Book_Series as bookSeries,
+            Author_ID as authorId,
+            Press_ID as pressId,
+            Sale_Amount as saleAmount,
+            Release_date as releaseDate
+        FROM
+            book
+        WHERE
+            Title IN
+        <foreach close=")" collection="titleList" item="title" open="(" separator=",">
+            #{title}
+        </foreach>
+    </select>
+</mapper>

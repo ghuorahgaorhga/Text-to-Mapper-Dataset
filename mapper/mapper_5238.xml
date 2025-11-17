@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.countrylanguage.mapper.LanguageMapper">
+	
+
+    
+	<select id="getOfficialLanguagesWithCount_1cf70792-5b00-41cc-922a-2cf27f45f627" resultMap="getOfficialLanguagesWithCountMap_e8e4ba9a-5004-4877-a7c3-2968c88ed0e7">
+        SELECT T2.name, COUNT(*) 
+        FROM official_languages AS T1 
+        JOIN languages AS T2 ON T1.language_id = T2.id 
+        GROUP BY T2.name
+    </select>
+	
+
+
+	<resultMap id="getOfficialLanguagesWithCountMap_e8e4ba9a-5004-4877-a7c3-2968c88ed0e7" type="java.util.Map">
+		<result column="name" property="name"/>
+		<result column="COUNT(*)" property="countryCount"/>
+	</resultMap>
+</mapper>

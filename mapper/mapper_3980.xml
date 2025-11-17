@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.car1.mapper.CarMapper">
+    <select id="selectCarModelWithHighestMPG_ddc49d80-fb25-4aec-983d-f5fc637535aa" resultType="java.lang.String">
+        SELECT t1.model 
+        FROM car_names AS t1 
+        JOIN cars_data AS t2 ON t1.makeid = t2.id 
+        ORDER BY t2.mpg DESC 
+        LIMIT 1
+    </select>
+</mapper>

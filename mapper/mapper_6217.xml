@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandinvoices.mapper.CustomersEntityMapper">
+    <resultMap id="CustomerWithAccountsAndTransactionsMap_d9d5b2f9-0521-4287-a8c7-623394b11c21" type="com.customersandinvoices.entity.CustomersEntity">
+        <id column="c_customer_id" property="customerId"/>
+        <result column="c_customer_first_name" property="customerFirstName"/>
+        <result column="c_customer_last_name" property="customerLastName"/>
+        <collection ofType="com.customersandinvoices.entity.AccountsEntity" property="accountsList">
+            <id column="a_account_id" property="accountId"/>
+            <result column="a_account_name" property="accountName"/>
+            <result column="a_date_account_opened" property="dateAccountOpened"/>
+            <collection ofType="com.customersandinvoices.entity.FinancialTransactionsEntity" property="financialTransactionsList">
+                <id column="ft_transaction_id" property="transactionId"/>
+                <result column="ft_transaction_type" property="transactionType"/>
+                <result column="ft_transaction_amount" property="transactionAmount"/>
+                <result column="ft_transaction_date" property="transactionDate"/>
+            </collection>
+        </collection>
+    </resultMap>
+
+    <select id="findCustomerWithFullFinancials_766aece5-bc4d-41e0-b205-390b7f58c12e" parameterType="java.lang.Integer" resultMap="CustomerWithAccountsAndTransactionsMap_d9d5b2f9-0521-4287-a8c7-623394b11c21">
+        SELECT
+            c.customer_id as c_customer_id,
+            c.customer_first_name as c_customer_first_name,
+            c.customer_last_name as c_customer_last_name,
+            a.account_id as a_account_id,
+            a.account_name as a_account_name,
+            a.date_account_opened as a_date_account_opened,
+            ft.transaction_id as ft_transaction_id,
+            ft.transaction_type as ft_transaction_type,
+            ft.transaction_amount as ft_transaction_amount,
+            ft.transaction_date as ft_transaction_date
+        FROM
+            Customers c
+        LEFT JOIN
+            Accounts a ON c.customer_id = a.customer_id
+        LEFT JOIN
+            Financial_Transactions ft ON a.account_id = ft.account_id
+        WHERE
+            c.customer_id = #{customerId}
+        ORDER BY a.date_account_opened, ft.transaction_date DESC
+    </select>
+</mapper>

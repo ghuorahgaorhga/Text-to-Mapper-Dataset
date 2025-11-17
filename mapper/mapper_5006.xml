@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.headphonestore.mapper.StoreMapper">
+    <select id="getSortedStoreNames_1c4fe737-1b96-46fe-888f-5a2d837b1d8d" resultType="java.lang.String">
+        SELECT name FROM store ORDER BY date_opened
+    </select>
+</mapper>

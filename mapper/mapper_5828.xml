@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.twitter1.mapper.UserProfilesEntityMapper">
+    <resultMap id="UserWithFollowingMap_39848a71-4f2a-4331-94dd-75a4084eeede" type="com.twitter1.entity.UserProfilesEntity">
+        <id column="follower_uid" property="uid"/>
+        <result column="follower_name" property="name"/>
+        <collection ofType="com.twitter1.entity.UserProfilesEntity" property="userProfilesList">
+            <id column="followed_uid" property="uid"/>
+            <result column="followed_name" property="name"/>
+            <result column="followed_email" property="email"/>
+        </collection>
+    </resultMap>
+
+    <select id="findUserWithFollowing_4ee6eeb2-c464-466b-a153-98cda77c755e" parameterType="java.lang.Integer" resultMap="UserWithFollowingMap_39848a71-4f2a-4331-94dd-75a4084eeede">
+        SELECT
+            u1.uid AS follower_uid,
+            u1.name AS follower_name,
+            u2.uid AS followed_uid,
+            u2.name AS followed_name,
+            u2.email AS followed_email
+        FROM
+            user_profiles u1
+        JOIN
+            follows f ON u1.uid = f.f1
+        JOIN
+            user_profiles u2 ON f.f2 = u2.uid
+        WHERE
+            u1.uid = #{uid}
+    </select>
+</mapper>

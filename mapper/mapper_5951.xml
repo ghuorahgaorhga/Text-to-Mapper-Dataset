@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.singer.mapper.SongMapper">
+    <resultMap id="SongWithSingerResultMap_e1acf566-98ba-4412-90dc-1dc97bd448da" type="com.singer.entity.SongEntity">
+        <id column="song_id" property="songId"/>
+        <result column="song_title" property="title"/>
+        <association javaType="com.singer.entity.SingerEntity" property="singerEntity">
+            <id column="singer_id" property="singerId"/>
+            <result column="singer_name" property="name"/>
+        </association>
+    </resultMap>
+
+    <select id="findSongsByTitles_3eef61ab-bcf0-4798-9955-2ff287f7f9ee" parameterType="java.util.List" resultMap="SongWithSingerResultMap_e1acf566-98ba-4412-90dc-1dc97bd448da">
+        SELECT
+            sg.Song_ID AS song_id,
+            sg.Title AS song_title,
+            s.Singer_ID AS singer_id,
+            s.Name AS singer_name
+        FROM
+            song sg
+        JOIN
+            singer s ON sg.Singer_ID = s.Singer_ID
+        WHERE sg.Title IN
+        <foreach close=")" collection="list" item="title" open="(" separator=",">
+            #{title}
+        </foreach>
+    </select>
+</mapper>

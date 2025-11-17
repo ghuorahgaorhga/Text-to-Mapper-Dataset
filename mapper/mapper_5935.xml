@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.insurancepolicies.mapper.SettlementsMapper">
+    <resultMap id="SettlementWithPaymentsMap_a69baa29-44f7-4f46-bdec-76d343100133" type="com.insurancepolicies.entity.SettlementsEntity">
+        <id column="settle_id" property="settlementId"/>
+        <result column="amount_settled" property="amountSettled"/>
+        <result column="date_settled" property="dateClaimSettled"/>
+        <association javaType="com.insurancepolicies.entity.ClaimsEntity" property="claimsEntity">
+            <id column="claim_id" property="claimId"/>
+            <result column="amount_claimed" property="amountClaimed"/>
+        </association>
+        <collection ofType="com.insurancepolicies.entity.PaymentsEntity" property="paymentsList">
+            <id column="payment_id" property="paymentId"/>
+            <result column="payment_method" property="paymentMethodCode"/>
+            <result column="payment_amount" property="amountPayment"/>
+            <result column="payment_date" property="datePaymentMade"/>
+        </collection>
+    </resultMap>
+
+    <select id="findSettlementsByPaymentMethod_acbd6792-7efc-43c8-a8b5-f652f6a0064b" parameterType="java.util.List" resultMap="SettlementWithPaymentsMap_a69baa29-44f7-4f46-bdec-76d343100133">
+        SELECT DISTINCT
+            s.Settlement_ID as settle_id,
+            s.Amount_Settled as amount_settled,
+            s.Date_Claim_Settled as date_settled,
+            c.Claim_ID as claim_id,
+            c.Amount_Claimed as amount_claimed,
+            p.Payment_ID as payment_id,
+            p.Payment_Method_Code as payment_method,
+            p.Amount_Payment as payment_amount,
+            p.Date_Payment_Made as payment_date
+        FROM
+            Settlements s
+        JOIN
+            Claims c ON s.Claim_ID = c.Claim_ID
+        JOIN
+            Payments p ON s.Settlement_ID = p.Settlement_ID
+        WHERE
+            p.Payment_Method_Code IN
+            <foreach close=")" collection="list" item="method" open="(" separator=",">
+                #{method}
+            </foreach>
+    </select>
+</mapper>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college1.mapper.StudentMapper">
+    
+    
+    <select id="findStudentsWithGpaLowerThanAverage_fe4194fa-8c56-4e5a-bf45-b310668330f3" resultMap="findStudentsWithGpaLowerThanAverageMap_4d5c22e7-6376-4014-9067-a9c4f5041f09">
+        SELECT stu_fname, stu_gpa 
+        FROM student 
+        WHERE stu_gpa &lt; (SELECT avg(stu_gpa) FROM student)
+    </select>
+    
+
+    <resultMap id="findStudentsWithGpaLowerThanAverageMap_4d5c22e7-6376-4014-9067-a9c4f5041f09" type="com.college1.entity.StudentEntity">
+        <result column="stu_fname" property="stuFname"/>
+        <result column="stu_gpa" property="stuGpa"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoctrackingdb.mapper.EmployeesMapper">
+    <select id="getEmployeeIdByName_05c82d2a-ea5b-4233-8956-bdca635bee6f" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT employee_ID
+        FROM Employees
+        WHERE employee_name = #{employeeName}
+    </select>
+</mapper>

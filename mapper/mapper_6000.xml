@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customercomplaints.mapper.ProductsEntityMapper">
+    <resultMap id="ProductResultMap_3ac1ed5f-9165-48b1-b74c-94bcb8946585" type="com.customercomplaints.entity.ProductsEntity">
+        <id column="product_id" property="productId"/>
+        <result column="product_name" property="productName"/>
+        <result column="product_category_code" property="productCategoryCode"/>
+        <result column="product_price" property="productPrice"/>
+        <result column="date_product_discontinued" property="dateProductDiscontinued"/>
+    </resultMap>
+
+    <select id="findProductsByDynamicCriteria_50248026-f464-4f8f-bc68-6d13f0be7a20" parameterType="map" resultMap="ProductResultMap_3ac1ed5f-9165-48b1-b74c-94bcb8946585">
+        SELECT
+            product_id, product_name, product_category_code, product_price, date_product_discontinued
+        FROM
+            Products
+        <where>
+            <if test="productName != null and productName != ''">
+                product_name LIKE #{productName}
+            </if>
+            <choose>
+                <when test="status == 'DISCONTINUED'">
+                    AND date_product_discontinued IS NOT NULL
+                </when>
+                <when test="status == 'ACTIVE'">
+                    AND date_product_discontinued IS NULL
+                </when>
+            </choose>
+        </where>
+    </select>
+</mapper>

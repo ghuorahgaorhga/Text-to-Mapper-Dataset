@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college1.mapper.StudentDepartmentMapper">
+	
+  
+	<select id="getDeptWithHighestAvgGpa_b5f9fdfe-b3c5-4a63-8fef-aad69346ac4e" resultMap="getDeptWithHighestAvgGpaMap_69b589b7-accb-470a-b798-0f0fe6466f5c">
+    SELECT T2.dept_name, avg(T1.stu_gpa)
+    FROM student AS T1 
+    JOIN department AS T2 
+    ON T1.dept_code = T2.dept_code 
+    GROUP BY T1.dept_code 
+    ORDER BY avg(T1.stu_gpa) DESC 
+    LIMIT 1
+  </select>
+	
+
+	<resultMap id="getDeptWithHighestAvgGpaMap_69b589b7-accb-470a-b798-0f0fe6466f5c" type="java.util.Map">
+		<result column="dept_name" property="deptName"/>
+		<result column="avg(T1.stu_gpa)" property="avgGpa"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.employeehireevaluation.mapper.ShopMapper">
+    <select id="countDistinctLocations_41ac194f-7028-40e1-a859-41d0de6b3d7a" resultType="java.lang.Integer">
+        SELECT COUNT(DISTINCT LOCATION) FROM shop
+    </select>
+</mapper>

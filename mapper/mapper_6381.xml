@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.phonemarket.mapper.PhoneEntityMapper">
+    <resultMap id="BasePhoneResultMap_05863039-5633-4475-898d-f23e686e3060" type="com.phonemarket.entity.PhoneEntity">
+        <id column="Phone_ID" property="phoneId"/>
+        <result column="Name" property="name"/>
+        <result column="Memory_in_G" property="memoryInG"/>
+        <result column="Carrier" property="carrier"/>
+        <result column="Price" property="price"/>
+    </resultMap>
+
+    <select id="findPhonesByNames_7b769748-e859-4889-a578-63955db833ab" parameterType="java.util.List" resultMap="BasePhoneResultMap_05863039-5633-4475-898d-f23e686e3060">
+        SELECT
+            Phone_ID, Name, Memory_in_G, Carrier, Price
+        FROM
+            phone
+        WHERE
+            Name IN
+        <foreach close=")" collection="list" item="name" open="(" separator=",">
+            #{name}
+        </foreach>
+    </select>
+</mapper>

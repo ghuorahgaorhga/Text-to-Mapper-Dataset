@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.allergy1.mapper.StudentMapper">
+  <select id="getLastNameOfYoungestStudent_32424f29-53fb-4206-b061-a3879739e06b" resultType="java.lang.String">
+    SELECT LName
+    FROM Student
+    WHERE age = (SELECT min(age) FROM Student)
+  </select>
+</mapper>

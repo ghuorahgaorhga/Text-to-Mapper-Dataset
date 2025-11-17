@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.universitybasketball.mapper.UniversityMapper">
+    
+    <select id="getMaxEnrollment_1109e6fb-6863-47fb-a047-64635d668aa0" resultType="java.lang.Double">
+        SELECT max(Enrollment) FROM university
+    </select>
+    
+</mapper>

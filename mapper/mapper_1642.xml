@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.newsreport.mapper.NewsReportMapper">
+    <resultMap id="selectJournalistsAndEventsMap_12a8dc60-0196-436f-87e4-8cdb14dbd59b" type="com.newsreport.entity.JournalistEntity">
+        <result column="journalistName" property="name"/>
+        <collection ofType="com.newsreport.entity.NewsReportEntity" property="newsReportList">
+            <association javaType="com.newsreport.entity.EventEntity" property="eventEntity">
+                <result column="eventName" property="name"/>
+            </association>
+        </collection>
+    </resultMap>
+    <select id="selectJournalistsAndEvents_3e9346e4-4487-4ea8-977d-e1441f46f72f" resultMap="selectJournalistsAndEventsMap_12a8dc60-0196-436f-87e4-8cdb14dbd59b">
+        SELECT T3.Name AS journalistName, T2.Name AS eventName
+        FROM news_report AS T1
+        JOIN event AS T2 ON T1.Event_ID = T2.Event_ID
+        JOIN journalist AS T3 ON T1.journalist_ID = T3.journalist_ID
+        ORDER BY T2.Event_Attendance ASC
+    </select>
+</mapper>

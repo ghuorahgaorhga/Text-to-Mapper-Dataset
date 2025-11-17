@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college2.mapper.StudentMapper">
+  <select id="selectStudentsByDeptName_aa78cc65-28c7-4b4b-8aa0-df22551960ea" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT T3.name
+    FROM course AS T1
+    JOIN takes AS T2 ON T1.course_id = T2.course_id
+    JOIN student AS T3 ON T2.id = T3.id
+    WHERE T1.dept_name = #{deptName}
+  </select>
+</mapper>

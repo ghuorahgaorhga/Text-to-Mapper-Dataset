@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.apartmentrentals.mapper.ApartmentsMapper">
+    <select id="getTopApartmentTypeCodes_8c828d4a-8069-44b7-a2a9-1d24d8977c00" resultType="java.lang.String">
+        SELECT apt_type_code
+        FROM Apartments
+        GROUP BY apt_type_code
+        ORDER BY avg(room_count) DESC
+        LIMIT 3
+    </select>
+</mapper>

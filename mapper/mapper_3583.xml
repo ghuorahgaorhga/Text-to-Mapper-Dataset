@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocsandepenses.mapper.AccountsMapper">
+    <resultMap id="getAccountDetailsWithStatementsMap_99fd6ecc-1258-44fa-a881-b533dd56bcbb" type="com.credocsandepenses.entity.AccountsEntity">
+        <id column="statement_id" property="statementId"/>
+        <result column="account_details" property="accountDetails"/>
+        <association javaType="com.credocsandepenses.entity.StatementsEntity" property="statementsEntity">
+            <result column="statement_details" property="statementDetails"/>
+        </association>
+    </resultMap>
+
+    <select id="getAccountDetailsWithStatements_0ce7ae98-f796-45bc-985c-1b6982a8bbd2" resultMap="getAccountDetailsWithStatementsMap_99fd6ecc-1258-44fa-a881-b533dd56bcbb">
+        SELECT T1.statement_id ,  T2.statement_details ,  T1.account_details 
+        FROM Accounts AS T1 
+        JOIN Statements AS T2 ON T1.statement_id = T2.statement_id
+    </select>
+</mapper>

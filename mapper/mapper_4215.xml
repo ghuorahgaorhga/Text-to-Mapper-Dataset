@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.studenttranscriptstracking.mapper.StudentsMapper">
+    
+    
+    <select id="getEarliestGraduate_835b78e5-a1fb-4d5d-b33a-161ee73ea9cb" resultMap="getEarliestGraduateMap_4e39a6a2-a35b-4047-ac0d-ba3c9ae9a129">
+        SELECT first_name ,  middle_name ,  last_name
+        FROM Students
+        ORDER BY date_left ASC
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="getEarliestGraduateMap_4e39a6a2-a35b-4047-ac0d-ba3c9ae9a129" type="com.studenttranscriptstracking.entity.StudentsEntity">
+        <result column="first_name" property="firstName"/>
+        <result column="middle_name" property="middleName"/>
+        <result column="last_name" property="lastName"/>
+    </resultMap>
+</mapper>

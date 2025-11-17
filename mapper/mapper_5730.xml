@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer1.mapper.LeagueEntityMapper">
+    <resultMap id="LeagueWithCountryResultMap_be0ab32e-544f-45d1-892c-4d0144b944b2" type="com.soccer1.entity.LeagueEntity">
+        <id column="league_id" property="id"/>
+        <result column="league_name" property="name"/>
+        <association javaType="com.soccer1.entity.CountryEntity" property="countryEntity">
+            <id column="country_id" property="id"/>
+            <result column="country_name" property="name"/>
+        </association>
+    </resultMap>
+
+    <select id="findLeaguesByNamesWithCountry_4677eec0-adc4-4263-ae5c-43669084d296" parameterType="list" resultMap="LeagueWithCountryResultMap_be0ab32e-544f-45d1-892c-4d0144b944b2">
+        SELECT
+            l.id as league_id, l.name as league_name, c.id as country_id, c.name as country_name
+        FROM
+            League l
+        JOIN
+            Country c ON l.country_id = c.id
+        WHERE
+            l.name IN
+        <foreach close=")" collection="list" item="name" open="(" separator=",">
+            #{name}
+        </foreach>
+    </select>
+</mapper>

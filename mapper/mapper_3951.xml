@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pets1.mapper.StudentMapper">
+	
+    
+	<select id="countPetsByStudentId_7ca30c8e-fcf0-489b-a5a0-13b44837a435" resultMap="countPetsByStudentIdMap_c342eaf7-dbe8-453a-b11e-b665544f5c0a">
+        SELECT COUNT(*), t1.stuid
+        FROM student AS t1
+        JOIN has_pet AS t2 ON t1.stuid = t2.stuid
+        GROUP BY t1.stuid
+    </select>
+	
+
+	<resultMap id="countPetsByStudentIdMap_c342eaf7-dbe8-453a-b11e-b665544f5c0a" type="java.util.Map">
+		<result column="COUNT(*)" property="petCount"/>
+		<result column="stuid" property="stuId"/>
+	</resultMap>
+</mapper>

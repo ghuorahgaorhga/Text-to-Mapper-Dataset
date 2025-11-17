@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.entrepreneur.mapper.EntrepreneurMapper">
+	
+    
+  
+  
+    
+	<select id="getInvestorsGroupByEntrepreneurs_7bde8e35-d9cd-4bf7-8ba7-a42ade543820" resultMap="getInvestorsGroupByEntrepreneursMap_e4d3cbe3-3615-4713-891a-b7a9fecb13ab">
+    SELECT Investor, COUNT(*)
+    FROM entrepreneur
+    GROUP BY Investor
+  </select>
+	
+
+
+	<resultMap id="getInvestorsGroupByEntrepreneursMap_e4d3cbe3-3615-4713-891a-b7a9fecb13ab" type="java.util.Map">
+		<result column="Investor" property="investor"/>
+		<result column="COUNT(*)" property="entrepreneurCount"/>
+	</resultMap>
+</mapper>

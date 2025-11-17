@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.planet1.mapper.PackageMapper">
+	
+
+    
+	<select id="findTopSender_516d88d5-1179-4ed1-9879-32cd918e688b" resultMap="findTopSenderMap_aa6c2b89-acdc-4af1-bed7-41c583b08514">
+        SELECT T2.Name, count(*)
+        FROM PACKAGE AS T1 
+        JOIN Client AS T2 ON T1.Sender  =  T2.AccountNumber 
+        GROUP BY T1.Sender 
+        ORDER BY count(*) DESC
+        LIMIT 1
+    </select>
+	
+
+
+	<resultMap id="findTopSenderMap_aa6c2b89-acdc-4af1-bed7-41c583b08514" type="java.util.Map">
+		<result column="Name" property="name"/>
+		<result column="count(*)" property="packageCount"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.car1.mapper.CarNamesMapper">
+    <select id="findMostCommonModel_04dbb74a-c7b6-4bbd-9406-7706784579d4" resultType="java.lang.String">
+        SELECT Model FROM CAR_NAMES
+        GROUP BY Model
+        ORDER BY count(*) DESC
+        LIMIT 1
+    </select>
+</mapper>

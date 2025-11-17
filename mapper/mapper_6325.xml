@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.elearning.mapper.CoursesEntityMapper">
+    <resultMap id="CourseWithSubjectAndAuthorMap_1d2d14af-e8c3-45f1-8a7c-e2b57f84562a" type="com.elearning.entity.CoursesEntity">
+        <id column="c_course_id" property="courseId"/>
+        <result column="c_course_name" property="courseName"/>
+        <association javaType="com.elearning.entity.SubjectsEntity" property="subjectsEntity">
+            <id column="s_subject_id" property="subjectId"/>
+            <result column="s_subject_name" property="subjectName"/>
+        </association>
+        <association javaType="com.elearning.entity.CourseAuthorsAndTutorsEntity" property="courseAuthorsAndTutorsEntity">
+            <id column="ca_author_id" property="authorId"/>
+            <result column="ca_login_name" property="loginName"/>
+        </association>
+    </resultMap>
+
+    <select id="findCoursesByDynamicCriteria_249d0d41-4bf9-43e9-be90-a84625ac9f96" parameterType="map" resultMap="CourseWithSubjectAndAuthorMap_1d2d14af-e8c3-45f1-8a7c-e2b57f84562a">
+        SELECT 
+            c.course_id as c_course_id,
+            c.course_name as c_course_name,
+            s.subject_id as s_subject_id,
+            s.subject_name as s_subject_name,
+            ca.author_id as ca_author_id,
+            ca.login_name as ca_login_name
+        FROM Courses c
+        JOIN Subjects s ON c.subject_id = s.subject_id
+        JOIN Course_Authors_and_Tutors ca ON c.author_id = ca.author_id
+        <where>
+            <if test="authorLoginName != null and authorLoginName != ''">
+                ca.login_name = #{authorLoginName}
+            </if>
+            <if test="courseNameKeyword != null and courseNameKeyword != ''">
+                AND c.course_name LIKE '%' || #{courseNameKeyword} || '%'
+            </if>
+        </where>
+    </select>
+</mapper>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.inn1.mapper.ReservationsMapper">
+    <select id="findPopularRooms_6cb8b60c-efb9-4a72-ab69-0848a311a6d7" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT T2.roomName 
+        FROM Reservations AS T1 
+        JOIN Rooms AS T2 ON T1.Room = T2.RoomId 
+        GROUP BY T1.Room 
+        HAVING count(*) &gt; #{reservationThreshold}
+    </select>
+</mapper>

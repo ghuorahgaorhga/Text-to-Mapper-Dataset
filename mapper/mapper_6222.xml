@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackingorders.mapper.InvoicesEntityMapper">
+    <resultMap id="InvoiceDrilldownMap_056f6852-efc1-4606-b24e-9a279abb9b1d" type="com.trackingorders.entity.InvoicesEntity">
+        <id column="i_invoice_number" property="invoiceNumber"/>
+        <result column="i_invoice_date" property="invoiceDate"/>
+        <collection ofType="com.trackingorders.entity.ShipmentsEntity" property="shipmentsList">
+            <id column="s_shipment_id" property="shipmentId"/>
+            <result column="s_tracking_number" property="shipmentTrackingNumber"/>
+            <association javaType="com.trackingorders.entity.OrdersEntity" property="ordersEntity">
+                <id column="o_order_id" property="orderId"/>
+                <result column="o_order_status" property="orderStatus"/>
+                <association javaType="com.trackingorders.entity.CustomersEntity" property="customersEntity">
+                    <id column="c_customer_id" property="customerId"/>
+                    <result column="c_customer_name" property="customerName"/>
+                </association>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findInvoiceAndAllRelatedData_c16ef982-5c69-4621-8155-617e05e7403f" parameterType="java.lang.Integer" resultMap="InvoiceDrilldownMap_056f6852-efc1-4606-b24e-9a279abb9b1d">
+        SELECT
+            i.invoice_number as i_invoice_number,
+            i.invoice_date as i_invoice_date,
+            s.shipment_id as s_shipment_id,
+            s.shipment_tracking_number as s_tracking_number,
+            o.order_id as o_order_id,
+            o.order_status as o_order_status,
+            c.customer_id as c_customer_id,
+            c.customer_name as c_customer_name
+        FROM
+            Invoices i
+        JOIN Shipments s ON i.invoice_number = s.invoice_number
+        JOIN Orders o ON s.order_id = o.order_id
+        JOIN Customers c ON o.customer_id = c.customer_id
+        WHERE
+            i.invoice_number = #{invoiceNumber}
+    </select>
+</mapper>

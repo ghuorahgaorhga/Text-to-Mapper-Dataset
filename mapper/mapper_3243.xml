@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customercomplaints.mapper.ProductMapper">
+  <select id="selectProductWithLeastComplaints_cf99449a-162f-4317-847b-4ceaf9044a10" resultType="java.lang.String">
+    SELECT DISTINCT t1.product_name 
+    FROM products AS t1 
+    JOIN complaints AS t2 ON t1.product_id = t2.product_id 
+    JOIN customers AS t3 ON t2.customer_id = t3.customer_id
+    GROUP BY t3.customer_id 
+    ORDER BY COUNT(*) 
+    LIMIT 1
+  </select>
+</mapper>

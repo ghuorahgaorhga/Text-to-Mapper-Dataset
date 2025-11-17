@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.twitter1.mapper.FollowsMapper">
+
+  <select id="countFollowers_b91aa2a1-0a89-4814-848b-5a82c5c954fa" resultType="java.lang.Integer">
+    SELECT count(*) FROM follows
+  </select>
+
+</mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.insuranceandeclaims.mapper.ClaimsProcessingStagesMapper">
+    <select id="getClaimStatusDescription_84b91e82-7325-4919-b328-bd78a4474e1e" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT claim_status_description FROM claims_processing_stages WHERE claim_status_name = #{claimStatusName}
+    </select>
+</mapper>

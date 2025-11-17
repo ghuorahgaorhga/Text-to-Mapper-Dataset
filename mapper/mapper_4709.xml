@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vehiclerent.mapper.RentingMapper">
+    <select id="getCustomersWithAtLeastTwoRentingRecords_338cf675-0b82-4d0e-b198-40ba5b4d7bea" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT T2.name 
+        FROM renting_history AS T1 
+        JOIN customers AS T2 ON T1.customer_id = T2.id 
+        GROUP BY T2.id 
+        HAVING count(*) &gt;= #{minRentingHistory}
+    </select>
+</mapper>

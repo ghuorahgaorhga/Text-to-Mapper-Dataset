@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hr1.mapper.EmployeesMapper">
+    
+    
+    <select id="selectEmployeesBySalaryAndJobId_c486c3e1-3abd-4228-b194-2c78bef593bc" parameterType="java.lang.String" resultMap="selectEmployeesBySalaryAndJobIdMap_7ad1425c-87dd-469f-965d-e914375e19e1">
+        SELECT employee_id, first_name, last_name, job_id
+        FROM employees
+        WHERE salary &gt; (
+            SELECT max(salary)
+            FROM employees
+            WHERE job_id = #{jobId}
+        )
+    </select>
+    
+
+    <resultMap id="selectEmployeesBySalaryAndJobIdMap_7ad1425c-87dd-469f-965d-e914375e19e1" type="com.hr1.entity.EmployeesEntity">
+        <result column="employee_id" property="employeeId"/>
+        <result column="first_name" property="firstName"/>
+        <result column="last_name" property="lastName"/>
+        <result column="job_id" property="jobId"/>
+    </resultMap>
+</mapper>

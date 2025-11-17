@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.aircraft.mapper.AircraftMapper">
+    <resultMap id="getLocationAndWinningAircraftMap_8420bd0b-e348-4600-9799-7ae7dae190a8" type="com.aircraft.entity.AircraftEntity">
+        <result column="Aircraft" property="aircraft"/>
+        <collection ofType="com.aircraft.entity.MatchEntity" property="matchList">
+            <result column="Location" property="location"/>
+        </collection>
+    </resultMap>
+    <select id="getLocationAndWinningAircraft_73a72843-c772-45de-b5b6-61adf4d19abf" resultMap="getLocationAndWinningAircraftMap_8420bd0b-e348-4600-9799-7ae7dae190a8">
+        SELECT T2.Location, T1.Aircraft 
+        FROM aircraft AS T1 
+        JOIN MATCH AS T2 
+        ON T1.Aircraft_ID = T2.Winning_Aircraft
+    </select>
+</mapper>

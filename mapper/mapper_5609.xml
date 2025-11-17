@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocworkflow.mapper.StaffInProcessesMapper">
+    <select id="countDistinctStaffRoleCodesByStaffId_daddcbe1-6d1d-4076-86f5-d1bccf01b5af" parameterType="java.lang.Integer" resultType="java.lang.Integer">
+        SELECT count(DISTINCT staff_role_code)
+        FROM Staff_in_processes
+        WHERE staff_id = #{staffId}
+    </select>
+</mapper>

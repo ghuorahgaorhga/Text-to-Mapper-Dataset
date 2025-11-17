@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.icfp1.mapper.PapersMapper">
+    <select id="findPapersByInstitution_754b0f93-4d47-458c-b9fb-103c36ce676e" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT DISTINCT t1.title 
+        FROM papers AS t1 
+        JOIN authorship AS t2 ON t1.paperid  =  t2.paperid 
+        JOIN inst AS t3 ON t2.instid  =  t3.instid 
+        WHERE t3.name  =  #{institutionName}
+    </select>
+</mapper>

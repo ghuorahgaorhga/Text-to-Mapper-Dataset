@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.schoolfinance.mapper.SchoolMapper">
+    <resultMap id="SchoolWithBudgetsResultMap_894ae2ea-3cd8-44b1-bd05-a829de710510" type="com.schoolfinance.entity.SchoolEntity">
+        <id column="s_school_id" property="schoolId"/>
+        <result column="s_school_name" property="schoolName"/>
+        <result column="s_location" property="location"/>
+        <result column="s_county" property="county"/>
+        <collection ofType="com.schoolfinance.entity.BudgetEntity" property="budgetList">
+            <result column="b_year" property="year"/>
+            <result column="b_budgeted" property="budgeted"/>
+            <result column="b_invested" property="invested"/>
+        </collection>
+    </resultMap>
+
+    <select id="findSchoolsWithBudgetsByCountyAndYear_342e052a-cec9-4121-8e73-70cfe1cdd155" parameterType="map" resultMap="SchoolWithBudgetsResultMap_894ae2ea-3cd8-44b1-bd05-a829de710510">
+        SELECT
+            s.School_id AS s_school_id,
+            s.School_name AS s_school_name,
+            s.Location AS s_location,
+            s.County AS s_county,
+            b.Year AS b_year,
+            b.Budgeted AS b_budgeted,
+            b.Invested AS b_invested
+        FROM
+            School s
+        LEFT JOIN
+            budget b ON s.School_id = b.School_id
+        <where>
+            <if test="county != null and county != ''">
+                s.County = #{county}
+            </if>
+            <if test="startYear != null">
+                AND b.Year &gt;= #{startYear}
+            </if>
+        </where>
+        ORDER BY s.School_name, b.Year DESC
+    </select>
+</mapper>

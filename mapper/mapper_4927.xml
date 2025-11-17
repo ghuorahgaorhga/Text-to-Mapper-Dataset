@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.CityMapper">
+    
+    
+    <select id="getStudentsInState_3edc5c32-ea6f-49be-a6fc-d3f304ed1b01" parameterType="java.lang.String" resultMap="getStudentsInStateMap_1f017afa-2e38-44dd-bfef-b3de4dd0fb5e">
+        SELECT T2.Fname, T2.Lname 
+        FROM City AS T1 
+        JOIN Student AS T2 ON T1.city_code = T2.city_code 
+        WHERE T1.state = #{state}
+    </select>
+    
+
+    <resultMap id="getStudentsInStateMap_1f017afa-2e38-44dd-bfef-b3de4dd0fb5e" type="com.address1.entity.StudentEntity">
+        <result column="Fname" property="fname"/>
+        <result column="Lname" property="lname"/>
+    </resultMap>
+</mapper>

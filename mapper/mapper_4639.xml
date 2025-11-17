@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandorders.mapper.CustomerOrdersMapper">
+	
+    
+	<select id="getOrderStatusesAndCounts_b06fae0c-494e-44b1-b183-1ac09a94eb8b" resultMap="getOrderStatusesAndCountsMap_17336f28-e8bd-4cd7-9c2c-625fb4ea3498">
+        SELECT order_status_code, count(*)
+        FROM Customer_orders
+        GROUP BY order_status_code
+    </select>
+	
+
+	<resultMap id="getOrderStatusesAndCountsMap_17336f28-e8bd-4cd7-9c2c-625fb4ea3498" type="java.util.Map">
+		<result column="order_status_code" property="orderStateCode"/>
+		<result column="count(*)" property="orderCount"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chinook1.mapper.CustomerMapper">
+    
+
+  
+    <select id="selectEmployeeByCustomerFirstName_1536bf31-e7f7-4afc-aacd-1b742a94f31c" parameterType="java.lang.String" resultMap="selectEmployeeByCustomerFirstNameMap_e08c1348-3512-4a2c-8e0a-cd9018bb7524">
+    SELECT
+      T2.FirstName,
+      T2.LastName
+    FROM
+      CUSTOMER AS T1
+      JOIN EMPLOYEE AS T2 ON T1.SupportRepId = T2.EmployeeId
+    WHERE
+      T1.FirstName = #{firstName}
+  </select>
+    
+
+
+    <resultMap id="selectEmployeeByCustomerFirstNameMap_e08c1348-3512-4a2c-8e0a-cd9018bb7524" type="com.chinook1.entity.EmployeeEntity">
+        <result column="FirstName" property="firstName"/>
+        <result column="LastName" property="lastName"/>
+    </resultMap>
+</mapper>

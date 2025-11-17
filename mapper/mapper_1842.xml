@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.assetsmaintenance.mapper.PartsMapper">
+    
+  
+    <select id="getPartsWithMoreThanTwoFaults_b7cdaf5e-e96f-4463-abb9-25cd53dc5a66" resultMap="getPartsWithMoreThanTwoFaultsMap_7abd5b01-8a55-4dca-8354-5f4a66802cbd">
+    SELECT T1.part_name, T1.part_id
+    FROM Parts AS T1
+    JOIN Part_Faults AS T2 ON T1.part_id = T2.part_id
+    GROUP BY T1.part_id
+    HAVING count(*) &gt; 2
+  </select>
+    
+
+    <resultMap id="getPartsWithMoreThanTwoFaultsMap_7abd5b01-8a55-4dca-8354-5f4a66802cbd" type="com.assetsmaintenance.entity.PartsEntity">
+        <result column="part_name" property="partName"/>
+        <result column="part_id" property="partId"/>
+    </resultMap>
+</mapper>

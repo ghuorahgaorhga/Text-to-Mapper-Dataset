@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.scientist1.mapper.ScientistsEntityMapper">
+    <resultMap id="scientistWithProjectsResultMap_fcc82505-3034-4232-a136-a047e9ecb941" type="com.scientist1.entity.ScientistsEntity">
+        <id column="scientist_ssn" property="sSN"/>
+        <result column="scientist_name" property="name"/>
+        <collection ofType="com.scientist1.entity.ProjectsEntity" property="projectsList">
+            <id column="project_code" property="code"/>
+            <result column="project_name" property="name"/>
+            <result column="project_hours" property="hours"/>
+        </collection>
+    </resultMap>
+
+    <select id="findScientistWithProjectsBySsn_166263ea-9f2c-47c8-a689-ed189ec69145" parameterType="java.lang.Integer" resultMap="scientistWithProjectsResultMap_fcc82505-3034-4232-a136-a047e9ecb941">
+        SELECT
+            s.SSN AS scientist_ssn,
+            s.Name AS scientist_name,
+            p.Code AS project_code,
+            p.Name AS project_name,
+            p.Hours AS project_hours
+        FROM
+            Scientists s
+        LEFT JOIN
+            AssignedTo a ON s.SSN = a.Scientist
+        LEFT JOIN
+            Projects p ON a.Project = p.Code
+        WHERE
+            s.SSN = #{sSN}
+    </select>
+</mapper>

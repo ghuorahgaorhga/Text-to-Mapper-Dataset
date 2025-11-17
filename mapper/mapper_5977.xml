@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.decorationcompetition.mapper.CollegeMapper">
+    <resultMap id="CollegeResult_cebaf5a9-915a-4ce4-b77e-6a10b58dd5ab" type="com.decorationcompetition.entity.CollegeEntity">
+        <id column="College_ID" property="collegeId"/>
+        <result column="Name" property="name"/>
+        <result column="Leader_Name" property="leaderName"/>
+        <result column="College_Location" property="collegeLocation"/>
+    </resultMap>
+
+    <select id="findCollegesByLeaderLocationPairs_44726b3a-418c-42bd-a437-047788b67e37" parameterType="java.util.List" resultMap="CollegeResult_cebaf5a9-915a-4ce4-b77e-6a10b58dd5ab">
+        SELECT
+            College_ID,
+            Name,
+            Leader_Name,
+            College_Location
+        FROM
+            college
+        <where>
+            <foreach collection="list" item="item" separator=" OR ">
+                (Leader_Name = #{item.leader} AND College_Location = #{item.location})
+            </foreach>
+        </where>
+    </select>
+</mapper>

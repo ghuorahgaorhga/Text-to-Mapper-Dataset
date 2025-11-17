@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swimming.mapper.SwimmerMapper">
+    
+  
+    <select id="findSwimmersWithoutRecord_e91b2c0b-a72e-4161-9842-d0d1895dfb5d" resultType="java.lang.String">
+    SELECT name FROM swimmer WHERE id NOT IN (SELECT swimmer_id FROM record)
+  </select>
+
+</mapper>

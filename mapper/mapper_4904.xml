@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.singcontest.mapper.SongsMapper">
+    
+    
+    <select id="getSongWithMostParticipants_241bf70b-3bf8-4647-a729-e1d26afed65f" resultMap="getSongWithMostParticipantsMap_829c98f8-ed8e-4a76-b3e9-12465710474d">
+        SELECT T1.id, T1.name
+        FROM songs AS T1
+        JOIN performance_score AS T2 ON T1.id = T2.songs_id
+        GROUP BY T1.id
+        ORDER BY COUNT(*) DESC
+        LIMIT 1
+</select>
+    
+
+    <resultMap id="getSongWithMostParticipantsMap_829c98f8-ed8e-4a76-b3e9-12465710474d" type="com.singcontest.entity.SongsEntity">
+        <result column="id" property="id"/>
+        <result column="name" property="name"/>
+    </resultMap>
+</mapper>

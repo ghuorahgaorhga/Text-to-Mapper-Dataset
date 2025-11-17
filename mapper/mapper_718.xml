@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gameinjury.entity.GameEntity">
+    
+  
+    <select id="listAllGames_2ae967fc-b741-4647-8c1e-a481992d07d7" resultMap="listAllGamesMap_8e5c7991-b0bc-4ede-a0c8-c9e7bf6f7902">
+    SELECT season ,  home_team ,  away_team 
+    FROM game
+  </select>
+    
+
+    <resultMap id="listAllGamesMap_8e5c7991-b0bc-4ede-a0c8-c9e7bf6f7902" type="com.gameinjury.entity.GameEntity">
+        <result column="season" property="season"/>
+        <result column="home_team" property="homeTeam"/>
+        <result column="away_team" property="awayTeam"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yelp.mapper.UserMapper">
+    <resultMap id="UserWithReviewsAndTipsResultMap_e1acd259-8742-42a3-aed9-310d3ed510e8" type="com.yelp.entity.UserEntity">
+        <id column="u_uid" property="uid"/>
+        <result column="u_name" property="name"/>
+        <collection ofType="com.yelp.entity.ReviewEntity" property="reviewList">
+            <id column="r_rid" property="rid"/>
+            <result column="r_rating" property="rating"/>
+            <result column="r_text" property="text"/>
+            <association javaType="com.yelp.entity.BusinessEntity" property="businessEntity">
+                 <result column="b_name_review" property="name"/>
+            </association>
+        </collection>
+        <collection ofType="com.yelp.entity.TipEntity" property="tipList">
+            <id column="t_tip_id" property="tipId"/>
+            <result column="t_text" property="text"/>
+            <result column="t_likes" property="likes"/>
+             <association javaType="com.yelp.entity.BusinessEntity" property="businessEntity">
+                 <result column="b_name_tip" property="name"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findUserContributions_5ceef66c-09c6-41d0-99a8-4d2b76515cf7" parameterType="java.lang.String" resultMap="UserWithReviewsAndTipsResultMap_e1acd259-8742-42a3-aed9-310d3ed510e8">
+        SELECT 
+            u.uid as u_uid, u.name as u_name,
+            r.rid as r_rid, r.rating as r_rating, r.text as r_text, rb.name as b_name_review,
+            t.tip_id as t_tip_id, t.text as t_text, t.likes as t_likes, tb.name as b_name_tip
+        FROM user u
+        LEFT JOIN review r ON u.user_id = r.user_id
+        LEFT JOIN business rb ON r.business_id = rb.business_id
+        LEFT JOIN tip t ON u.user_id = t.user_id
+        LEFT JOIN business tb ON t.business_id = tb.business_id
+        WHERE u.user_id = #{userId}
+    </select>
+</mapper>

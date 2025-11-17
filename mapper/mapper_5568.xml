@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bookpress.mapper.AuthorMapper">
+    <select id="findAuthorsWithoutAccorPress_326b1cb9-55bf-4ff2-b1b4-7690e17acdbb" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT name
+        FROM author
+        EXCEPT
+        SELECT t1.name
+        FROM author AS t1
+        JOIN book AS t2 ON t1.author_id = t2.author_id
+        JOIN press AS t3 ON t2.press_id = t3.press_id
+        WHERE t3.name = #{pressName}
+    </select>
+</mapper>

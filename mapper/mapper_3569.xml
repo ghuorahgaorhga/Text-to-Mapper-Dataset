@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flightcompany.mapper.OperateCompanyMapper">
+    
+    
+    <select id="selectCompaniesWithMultipleFlights_ab77e733-e74a-4f8f-9465-0ed021a01db3" resultMap="selectCompaniesWithMultipleFlightsMap_35a747b4-0243-4a73-a887-39afa6d26802">
+        SELECT T1.id, T1.name
+        FROM operate_company AS T1
+        JOIN flight AS T2 ON T1.id = T2.company_id
+        GROUP BY T1.id
+        HAVING COUNT(*) &gt; 1
+    </select>
+    
+
+    <resultMap id="selectCompaniesWithMultipleFlightsMap_35a747b4-0243-4a73-a887-39afa6d26802" type="com.flightcompany.entity.OperateCompanyEntity">
+        <result column="id" property="id"/>
+        <result column="name" property="name"/>
+    </resultMap>
+</mapper>

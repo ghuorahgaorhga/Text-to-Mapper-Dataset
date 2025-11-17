@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer2.mapper.CollegeMapper">
+	
+    
+    
+    
+	<select id="selectSchoolsWithSmallestEnrollmentByState_10f4c7b3-86c9-4d2d-8c8a-8b55a96518e5" resultMap="selectSchoolsWithSmallestEnrollmentByStateMap_0a39d695-4c6b-44b2-bb76-c581f3bc6446">
+        SELECT cName, state, MIN(enr) FROM college GROUP BY state
+    </select>
+	
+    
+
+
+	<resultMap id="selectSchoolsWithSmallestEnrollmentByStateMap_0a39d695-4c6b-44b2-bb76-c581f3bc6446" type="java.util.Map">
+		<result column="cName" property="cName"/>
+		<result column="state" property="state"/>
+		<result column="MIN(enr)" property="minEnr"/>
+	</resultMap>
+</mapper>

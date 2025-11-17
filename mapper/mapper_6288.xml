@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.racetrack.mapper.TrackMapper">
+    <resultMap id="TrackWithRacesResultMap_36c24f56-365f-405e-b615-7ece5c7cb05d" type="com.racetrack.entity.TrackEntity">
+        <id column="track_id" property="trackId"/>
+        <result column="track_name" property="name"/>
+        <result column="track_location" property="location"/>
+        <collection ofType="com.racetrack.entity.RaceEntity" property="raceList">
+            <id column="race_id" property="raceId"/>
+            <result column="race_name" property="name"/>
+        </collection>
+    </resultMap>
+
+    <select id="findTracksByDynamicCriterion_38d6b009-0f45-4cc9-a714-8617b0deab74" parameterType="map" resultMap="TrackWithRacesResultMap_36c24f56-365f-405e-b615-7ece5c7cb05d">
+        SELECT
+            t.Track_ID AS track_id,
+            t.Name AS track_name,
+            t.Location AS track_location,
+            r.Race_ID AS race_id,
+            r.Name AS race_name
+        FROM
+            track t
+        LEFT JOIN
+            race r ON t.Track_ID = r.Track_ID
+        <where>
+            <choose>
+                <when test="searchType == 'name'">
+                    t.Name = #{searchValue}
+                </when>
+                <when test="searchType == 'location'">
+                    t.Location = #{searchValue}
+                </when>
+                <otherwise>
+                    AND 1=0
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

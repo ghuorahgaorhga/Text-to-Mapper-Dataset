@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tvshow.mapper.TvSeriesMapper">
+    <select id="listEpisodesSortedByRating_d5253130-87a3-49e6-95b1-255e2854a624" resultType="java.lang.String">
+        SELECT Episode FROM TV_series ORDER BY rating
+    </select>
+</mapper>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.car1.mapper.CarsMapper">
+    
+    
+    <select id="getCarsMakeIdsAndNames_80b6e39d-657c-47f5-8a5d-13af45ff74e1" resultMap="getCarsMakeIdsAndNamesMap_73bc9f29-b927-4489-8141-95da6dc9fe82">
+        SELECT t2.makeid, t2.make
+        FROM cars_data AS t1
+        JOIN car_names AS t2
+        ON t1.id = t2.makeid
+        WHERE t1.horsepower &gt; (SELECT MIN(horsepower) FROM cars_data)
+        AND t1.cylinders &lt; 4
+    </select>
+    
+
+    <resultMap id="getCarsMakeIdsAndNamesMap_73bc9f29-b927-4489-8141-95da6dc9fe82" type="com.car1.entity.CarNamesEntity">
+        <result column="makeid" property="makeId"/>
+        <result column="make" property="make"/>
+    </resultMap>
+</mapper>

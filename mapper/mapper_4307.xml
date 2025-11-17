@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.world1.mapper.CountryMapper">
+  <select id="selectSumSurfaceAreaByContinents_3c05fe91-4980-45bc-887e-5e2a90e72fd1" parameterType="java.util.Map" resultType="java.lang.Float">
+    SELECT SUM(SurfaceArea) 
+    FROM country 
+    WHERE Continent = #{continent1} OR Continent = #{continent2}
+  </select>
+</mapper>

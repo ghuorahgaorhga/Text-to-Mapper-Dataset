@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bodybuilder.mapper.PeopleMapper">
+  <select id="selectSharedBirthPlaces_1a624881-af19-44e9-9d91-027f0f2f0581" parameterType="java.lang.Integer" resultType="java.lang.String">
+    SELECT Birth_Place FROM people GROUP BY Birth_Place HAVING COUNT(*) &gt;= #{number}
+  </select>
+</mapper>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackinggrantsforresearch.mapper.TaskMapper">
+  <resultMap id="getTaskDetailsMap_5472cd69-ae2a-461b-9ae2-ac299d975ac1" type="com.trackinggrantsforresearch.entity.TasksEntity">
+    <result column="task_details" property="taskDetails"/>
+    <result column="task_id" property="taskId"/>
+    <association javaType="com.trackinggrantsforresearch.entity.ProjectsEntity" property="projectsEntity">
+      <result column="project_id" property="projectId"/>
+    </association>
+  </resultMap>
+  <select id="getTaskDetails_3f35fe5c-e630-42f4-94bc-32c0c097a16c" parameterType="java.util.Map" resultMap="getTaskDetailsMap_5472cd69-ae2a-461b-9ae2-ac299d975ac1">
+    SELECT T1.task_details, T1.task_id, T2.project_id 
+    FROM Tasks AS T1 
+    JOIN Projects AS T2 ON T1.project_id = T2.project_id 
+    WHERE T2.project_details = #{projectDetails}
+    UNION 
+    SELECT T1.task_details, T1.task_id, T2.project_id 
+    FROM Tasks AS T1 
+    JOIN Projects AS T2 ON T1.project_id = T2.project_id 
+    JOIN Project_outcomes AS T3 ON T2.project_id = T3.project_id 
+    GROUP BY T2.project_id 
+    HAVING count(*) &gt; #{outcomeCount}
+  </select>
+</mapper>

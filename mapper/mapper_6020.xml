@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.device.mapper.StockEntityMapper">
+    <resultMap id="FullStockInfoResultMap_18ef0bd3-1302-4920-b91a-7834a0a2e340" type="com.device.entity.StockEntity">
+        <result column="shop_id" property="shopId"/>
+        <result column="device_id" property="deviceId"/>
+        <result column="quantity" property="quantity"/>
+        <association javaType="com.device.entity.DeviceEntity" property="deviceEntity">
+            <id column="device_id" property="deviceId"/>
+            <result column="device_name" property="device"/>
+            <result column="carrier" property="carrier"/>
+            <result column="software_platform" property="softwarePlatform"/>
+        </association>
+        <association javaType="com.device.entity.ShopEntity" property="shopEntity">
+            <id column="shop_id" property="shopId"/>
+            <result column="shop_name" property="shopName"/>
+            <result column="location" property="location"/>
+        </association>
+    </resultMap>
+
+    <select id="findStockWithDetails_935afb4e-acec-4b7d-acba-b58bb163d040" parameterType="map" resultMap="FullStockInfoResultMap_18ef0bd3-1302-4920-b91a-7834a0a2e340">
+        SELECT
+            s.Shop_ID,
+            s.Device_ID,
+            s.Quantity,
+            d.Device as device_name,
+            d.Carrier,
+            d.Software_Platform,
+            sh.Shop_Name,
+            sh.Location
+        FROM stock s
+        JOIN device d ON s.Device_ID = d.Device_ID
+        JOIN shop sh ON s.Shop_ID = sh.Shop_ID
+        <where>
+            <if test="minQuantity != null">
+                s.Quantity &gt;= #{minQuantity}
+            </if>
+            <if test="location != null and location != ''">
+                AND sh.Location = #{location}
+            </if>
+        </where>
+    </select>
+</mapper>

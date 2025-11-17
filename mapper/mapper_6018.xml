@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.documentmanagement.mapper.FunctionalAreasMapper">
+    <resultMap id="FunctionalAreaWithParentMap_4aafe264-880e-48e1-8cab-a54dbf7f16c4" type="com.documentmanagement.entity.FunctionalAreasEntity">
+        <id column="child_code" property="functionalAreaCode"/>
+        <result column="child_desc" property="functionalAreaDescription"/>
+        <result column="child_parent_code" property="parentFunctionalAreaCode"/>
+        <association javaType="com.documentmanagement.entity.FunctionalAreasEntity" property="parentFunctionalAreasEntity">
+            <id column="parent_code" property="functionalAreaCode"/>
+            <result column="parent_desc" property="functionalAreaDescription"/>
+        </association>
+    </resultMap>
+
+    <select id="findAreaWithParent_f0c43517-ece0-437d-a692-a9321a9b86ee" parameterType="java.lang.String" resultMap="FunctionalAreaWithParentMap_4aafe264-880e-48e1-8cab-a54dbf7f16c4">
+        SELECT
+            child.functional_area_code as child_code,
+            child.functional_area_description as child_desc,
+            child.parent_functional_area_code as child_parent_code,
+            parent.functional_area_code as parent_code,
+            parent.functional_area_description as parent_desc
+        FROM
+            Functional_Areas AS child
+        LEFT JOIN
+            Functional_Areas AS parent ON child.parent_functional_area_code = parent.functional_area_code
+        WHERE
+            child.functional_area_code = #{functionalAreaCode}
+    </select>
+</mapper>

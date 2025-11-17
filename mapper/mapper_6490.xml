@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.electionrepresentative.mapper.ElectionMapper">
+    <resultMap id="ElectionWithRepInfoMap_b7c6eab4-f789-4809-81c4-d65f920be3f4" type="com.electionrepresentative.entity.ElectionEntity">
+        <id column="election_id" property="electionId"/>
+        <result column="election_date" property="date"/>
+        <result column="votes" property="votes"/>
+        <result column="vote_percent" property="votePercent"/>
+        <association javaType="com.electionrepresentative.entity.RepresentativeEntity" property="representativeEntity">
+            <id column="rep_id" property="representativeId"/>
+            <result column="rep_name" property="name"/>
+            <result column="rep_state" property="state"/>
+            <result column="rep_party" property="party"/>
+        </association>
+    </resultMap>
+
+    <select id="findElectionsWithDynamicFilters_b20fc63f-2daa-440d-82c4-9d3c8a7d32b7" parameterType="map" resultMap="ElectionWithRepInfoMap_b7c6eab4-f789-4809-81c4-d65f920be3f4">
+        SELECT
+            e.Election_ID as election_id,
+            e.Date as election_date,
+            e.Votes as votes,
+            e.Vote_Percent as vote_percent,
+            r.Representative_ID as rep_id,
+            r.Name as rep_name,
+            r.State as rep_state,
+            r.Party as rep_party
+        FROM
+            election e
+        JOIN
+            representative r ON e.Representative_ID = r.Representative_ID
+        <where>
+            <if test="state != null and state != ''">
+                r.State = #{state}
+            </if>
+            <if test="party != null and party != ''">
+                AND r.Party = #{party}
+            </if>
+            <if test="minVotePercent != null">
+                AND e.Vote_Percent &gt;= #{minVotePercent}
+            </if>
+        </where>
+    </select>
+</mapper>

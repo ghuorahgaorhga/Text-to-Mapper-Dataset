@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.studentassessment.mapper.StudentsEntityMapper">
+    <resultMap id="StudentWithPersonInfoResultMap_77ceeeb3-e0d2-4da9-851c-80c356749ede" type="com.studentassessment.entity.StudentsEntity">
+        <id column="student_id" property="studentId"/>
+        <result column="student_details" property="studentDetails"/>
+        <association javaType="com.studentassessment.entity.PeopleEntity" property="peopleEntity">
+            <id column="person_id" property="personId"/>
+            <result column="first_name" property="firstName"/>
+            <result column="last_name" property="lastName"/>
+        </association>
+    </resultMap>
+
+    <select id="findStudentsByCourseIds_a0db65f2-0ba0-4fdc-bf40-e90e8faef3f6" parameterType="map" resultMap="StudentWithPersonInfoResultMap_77ceeeb3-e0d2-4da9-851c-80c356749ede">
+        SELECT DISTINCT
+            s.student_id, s.student_details,
+            p.person_id, p.first_name, p.last_name
+        FROM Students s
+        JOIN People p ON s.student_id = p.person_id
+        JOIN Student_Course_Registrations scr ON s.student_id = scr.student_id
+        WHERE scr.course_id IN
+        <foreach close=")" collection="courseIdList" item="courseId" open="(" separator=",">
+            #{courseId}
+        </foreach>
+    </select>
+</mapper>

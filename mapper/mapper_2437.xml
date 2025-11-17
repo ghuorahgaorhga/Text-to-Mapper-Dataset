@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.club1.mapper.ClubMapper">
+    
+    
+    <select id="findFemaleMembersByClubName_460cd658-61fe-4810-b0f3-dc90139c0243" parameterType="java.util.Map" resultMap="findFemaleMembersByClubNameMap_f39abd46-04e4-4f1d-90e5-26a5e31c025f">
+        SELECT t3.fname, t3.lname
+        FROM club AS t1
+        JOIN member_of_club AS t2 ON t1.clubid = t2.clubid
+        JOIN student AS t3 ON t2.stuid = t3.stuid
+        WHERE t1.clubname = #{clubName} AND t3.sex = #{sex}
+    </select>
+    
+
+    <resultMap id="findFemaleMembersByClubNameMap_f39abd46-04e4-4f1d-90e5-26a5e31c025f" type="com.club1.entity.StudentEntity">
+        <result column="fname" property="fname"/>
+        <result column="lname" property="lname"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smallbank1.mapper.AccountsMapper">
+    <select id="findAccountsByBalanceComparison_21ca7256-1674-460c-87c7-aaf982c794cb" resultType="java.lang.String">
+        SELECT T1.name
+        FROM accounts AS T1
+        JOIN checking AS T2 ON T1.custid = T2.custid
+        JOIN savings AS T3 ON T1.custid = T3.custid
+        WHERE T2.balance &gt; T3.balance
+    </select>
+</mapper>

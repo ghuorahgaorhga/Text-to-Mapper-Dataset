@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.club1.mapper.ClubMapper">
+    
+    
+    <select id="findMostFemaleStudentsClub_d5a549e1-94de-4f3b-81f9-7b13192baa58" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT t1.clubname
+        FROM club AS t1
+        JOIN member_of_club AS t2 ON t1.clubid = t2.clubid
+        JOIN student AS t3 ON t2.stuid = t3.stuid
+        WHERE t3.sex = #{sex}
+        GROUP BY t1.clubname
+        ORDER BY count(*) DESC
+        LIMIT 1
+    </select>
+</mapper>

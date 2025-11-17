@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.countypublicsafety.mapper.CountyPublicSafetyMapper">
+    <resultMap id="CountyWithCitiesResultMap_8830de56-06e9-4480-a55f-becde2071614" type="com.countypublicsafety.entity.CountyPublicSafetyEntity">
+        <id column="cps_county_id" property="countyId"/>
+        <result column="cps_name" property="name"/>
+        <result column="cps_population" property="population"/>
+        <result column="cps_police_officers" property="policeOfficers"/>
+        <result column="cps_police_force" property="policeForce"/>
+        <collection ofType="com.countypublicsafety.entity.CityEntity" property="cityList">
+            <id column="c_city_id" property="cityId"/>
+            <result column="c_county_id" property="countyId"/>
+            <result column="c_name" property="name"/>
+            <result column="c_hispanic" property="hispanic"/>
+        </collection>
+    </resultMap>
+
+    <select id="findCountiesWithCitiesByCriteria_f62e68db-82ec-4bef-a319-9c46170d98f7" parameterType="map" resultMap="CountyWithCitiesResultMap_8830de56-06e9-4480-a55f-becde2071614">
+        SELECT
+            cps.County_ID as cps_county_id,
+            cps.Name as cps_name,
+            cps.Population as cps_population,
+            cps.Police_officers as cps_police_officers,
+            cps.Police_force as cps_police_force,
+            c.City_ID as c_city_id,
+            c.County_ID as c_county_id,
+            c.Name as c_name,
+            c.Hispanic as c_hispanic
+        FROM
+            county_public_safety cps
+        LEFT JOIN
+            city c ON cps.County_ID = c.County_ID
+        <where>
+            <if test="policeForce != null and policeForce != ''">
+                cps.Police_force = #{policeForce}
+            </if>
+            <if test="minPopulation != null">
+                AND cps.Population &gt; #{minPopulation}
+            </if>
+        </where>
+        ORDER BY cps.Name, c.Name
+    </select>
+</mapper>

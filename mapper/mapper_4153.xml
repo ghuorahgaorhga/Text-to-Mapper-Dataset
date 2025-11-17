@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wta1.mapper.PlayersMapper">
+    
+
+  
+    <select id="selectOldestPlayer_82b2e63d-95e6-4992-a86b-794bad26d7ee" resultMap="selectOldestPlayerMap_46c2b5a8-48cc-4b06-94b5-e538c26e1236">
+    SELECT first_name, country_code
+    FROM players
+    ORDER BY birth_date
+    LIMIT 1
+  </select>
+    
+
+
+    <resultMap id="selectOldestPlayerMap_46c2b5a8-48cc-4b06-94b5-e538c26e1236" type="com.wta1.entity.PlayersEntity">
+        <result column="first_name" property="firstName"/>
+        <result column="country_code" property="countryCode"/>
+    </resultMap>
+</mapper>

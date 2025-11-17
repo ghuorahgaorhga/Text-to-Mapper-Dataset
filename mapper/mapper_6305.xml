@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.localgovtmdm.mapper.CustomerMasterIndexMapper">
+    <resultMap id="CustomerWithReferencesSimpleResultMap_881dbb94-82e6-43c3-9add-181887b8b8b6" type="com.localgovtmdm.entity.CustomerMasterIndexEntity">
+        <id column="cmi_master_customer_id" property="masterCustomerId"/>
+        <result column="cmi_cmi_details" property="cmiDetails"/>
+        <collection ofType="com.localgovtmdm.entity.CmiCrossReferencesEntity" property="cmiCrossReferencesList">
+            <id column="ccr_cmi_cross_ref_id" property="cmiCrossRefId"/>
+            <result column="ccr_source_system_code" property="sourceSystemCode"/>
+        </collection>
+    </resultMap>
+
+    <select id="findCustomersByMasterIdList_3fa15c73-f1c7-42e8-9ccf-afbfb9ea201a" parameterType="java.util.List" resultMap="CustomerWithReferencesSimpleResultMap_881dbb94-82e6-43c3-9add-181887b8b8b6">
+        SELECT
+            cmi.master_customer_id as cmi_master_customer_id,
+            cmi.cmi_details as cmi_cmi_details,
+            ccr.cmi_cross_ref_id as ccr_cmi_cross_ref_id,
+            ccr.source_system_code as ccr_source_system_code
+        FROM
+            Customer_Master_Index cmi
+        LEFT JOIN CMI_Cross_References ccr ON cmi.master_customer_id = ccr.master_customer_id
+        WHERE
+            cmi.master_customer_id IN
+        <foreach close=")" collection="list" item="id" open="(" separator=",">
+            #{id}
+        </foreach>
+    </select>
+</mapper>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music4.mapper.MusicFestivalMapper">
+  <select id="getDateOfCeremonyByCategoryAndResult_95815a1d-bf97-438e-830b-73a138555e4f" parameterType="java.util.Map" resultType="java.lang.String">
+    SELECT Date_of_ceremony 
+    FROM music_festival 
+    WHERE Category  =  #{category} 
+    AND RESULT  =  #{result}
+  </select>
+</mapper>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mountainphotos.mapper.PhotosMapper">
+    <resultMap id="PhotoWithDetailsResultMap_1d6dfd5f-bc43-4879-a4de-c09675ff81c2" type="com.mountainphotos.entity.PhotosEntity">
+        <id column="p_id" property="id"/>
+        <result column="p_color" property="color"/>
+        <result column="p_name" property="name"/>
+        <association javaType="com.mountainphotos.entity.MountainEntity" property="mountainEntity">
+            <id column="m_id" property="id"/>
+            <result column="m_name" property="name"/>
+            <result column="m_range" property="range"/>
+            <result column="m_country" property="country"/>
+        </association>
+        <association javaType="com.mountainphotos.entity.CameraLensEntity" property="cameraLensEntity">
+            <id column="cl_id" property="id"/>
+            <result column="cl_brand" property="brand"/>
+            <result column="cl_name" property="name"/>
+        </association>
+    </resultMap>
+
+    <select id="findPhotosByCriteria_92373e57-c764-4417-951a-9f4ebd2976f6" parameterType="map" resultMap="PhotoWithDetailsResultMap_1d6dfd5f-bc43-4879-a4de-c09675ff81c2">
+        SELECT
+            p.id as p_id, p.color as p_color, p.name as p_name,
+            m.id as m_id, m.name as m_name, m.Range as m_range, m.Country as m_country,
+            cl.id as cl_id, cl.brand as cl_brand, cl.name as cl_name
+        FROM
+            photos p
+        JOIN mountain m ON p.mountain_id = m.id
+        JOIN camera_lens cl ON p.camera_lens_id = cl.id
+        <where>
+            <if test="color != null and color != ''">
+                p.color = #{color}
+            </if>
+            <if test="photoName != null and photoName != ''">
+                AND p.name LIKE '%' || #{photoName} || '%'
+            </if>
+            <if test="mountainRange != null and mountainRange != ''">
+                AND m.Range = #{mountainRange}
+            </if>
+        </where>
+        ORDER BY m.name, p.name
+    </select>
+</mapper>

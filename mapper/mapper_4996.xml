@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.headphonestore.mapper.HeadphoneMapper">
+    <select id="selectMostCommonClass_7937055a-0564-49fa-a9c9-42f7533f4278" resultType="java.lang.String">
+        SELECT CLASS FROM headphone 
+        GROUP BY CLASS 
+        ORDER BY count(*) DESC 
+        LIMIT 1
+    </select>
+</mapper>

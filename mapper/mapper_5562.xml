@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bookpress.mapper.AuthorMapper">
+    <select id="findAuthorsWithMultipleBooks_b843f3b7-0b0e-49ab-97cd-c92e1fbbe5cd" resultType="java.lang.String">
+        SELECT t1.name 
+        FROM author AS t1 
+        JOIN book AS t2 ON t1.author_id = t2.author_id
+        GROUP BY t2.author_id 
+        HAVING count(*) &gt; 1
+    </select>
+</mapper>

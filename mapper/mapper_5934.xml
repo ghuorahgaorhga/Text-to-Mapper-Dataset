@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.apartmentrentals.mapper.ApartmentsMapper">
+    <resultMap id="ApartmentDetailsResultMap_13539073-8a27-4aef-b241-d62db5c459a1" type="com.apartmentrentals.entity.ApartmentsEntity">
+        <id column="apt_id" property="aptId"/>
+        <result column="apt_number" property="aptNumber"/>
+        <result column="apt_type_code" property="aptTypeCode"/>
+        <association javaType="com.apartmentrentals.entity.ApartmentBuildingsEntity" property="apartmentBuildingsEntity">
+            <id column="building_id" property="buildingId"/>
+            <result column="building_short_name" property="buildingShortName"/>
+            <result column="building_address" property="buildingAddress"/>
+        </association>
+        <collection ofType="com.apartmentrentals.entity.ApartmentBookingsEntity" property="apartmentBookingsList">
+            <id column="apt_booking_id" property="aptBookingId"/>
+            <result column="booking_status_code" property="bookingStatusCode"/>
+            <result column="booking_start_date" property="bookingStartDate"/>
+            <result column="booking_end_date" property="bookingEndDate"/>
+            <association javaType="com.apartmentrentals.entity.GuestsEntity" property="guestsEntity">
+                <id column="guest_id" property="guestId"/>
+                <result column="guest_first_name" property="guestFirstName"/>
+                <result column="guest_last_name" property="guestLastName"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findApartmentDetailsById_6e4699d8-4996-4319-9494-ab126534cbf0" parameterType="java.lang.Integer" resultMap="ApartmentDetailsResultMap_13539073-8a27-4aef-b241-d62db5c459a1">
+        SELECT
+            a.apt_id, a.apt_number, a.apt_type_code,
+            b.building_id, b.building_short_name, b.building_address,
+            ab.apt_booking_id, ab.booking_status_code, ab.booking_start_date, ab.booking_end_date,
+            g.guest_id, g.guest_first_name, g.guest_last_name
+        FROM Apartments a
+        LEFT JOIN Apartment_Buildings b ON a.building_id = b.building_id
+        LEFT JOIN Apartment_Bookings ab ON a.apt_id = ab.apt_id
+        LEFT JOIN Guests g ON ab.guest_id = g.guest_id
+        WHERE a.apt_id = #{aptId}
+    </select>
+</mapper>

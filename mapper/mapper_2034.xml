@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hr1.mapper.JobHistoryMapper">
+
+    <resultMap id="getJobsWithHighSalaryEmployeesMap_b5525229-7035-4bf3-a9f3-d59265b245c7" type="com.hr1.entity.JobHistoryEntity">
+        <result column="EMPLOYEE_ID" property="employeeId"/>
+        <result column="START_DATE" property="startDate"/>
+        <result column="END_DATE" property="endDate"/>
+        <result column="JOB_ID" property="jobId"/>
+        <result column="DEPARTMENT_ID" property="departmentId"/>
+    </resultMap>
+
+    <select id="getJobsWithHighSalaryEmployees_3351c92e-db18-4b6f-8338-1b35f163a788" parameterType="java.lang.Integer" resultMap="getJobsWithHighSalaryEmployeesMap_b5525229-7035-4bf3-a9f3-d59265b245c7">
+    SELECT * 
+    FROM job_history AS T1 
+    JOIN employees AS T2 ON T1.employee_id = T2.employee_id 
+    WHERE T2.salary &gt;= #{salary}
+  </select>
+    
+
+</mapper>

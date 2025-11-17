@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gascompany.mapper.CompanyMapper">
+    
+      
+    <select id="selectAllCompanies_81739f4a-8366-4438-96c6-5cf060728bfb" resultMap="selectAllCompaniesMap_8644a20f-2e9f-4fc8-b40e-2c44975df7f3">
+        SELECT company, headquarters
+        FROM company
+        ORDER BY market_value DESC
+      </select>
+    
+    
+    <resultMap id="selectAllCompaniesMap_8644a20f-2e9f-4fc8-b40e-2c44975df7f3" type="com.gascompany.entity.CompanyEntity">
+        <result column="company" property="company"/>
+        <result column="headquarters" property="headquarters"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dorm1.mapper.StudentMapper">
+	
+  
+	<select id="findMaleStudentStatsByCity_67733f25-68d6-4a29-829d-4f8b5c7991c4" parameterType="java.lang.String" resultMap="findMaleStudentStatsByCityMap_d2447c31-94d4-4251-b216-e711781ceaa2">
+    SELECT count(*), avg(age), city_code
+    FROM student
+    WHERE sex = 'M'
+    GROUP BY city_code
+  </select>
+	
+
+	<resultMap id="findMaleStudentStatsByCityMap_d2447c31-94d4-4251-b216-e711781ceaa2" type="java.util.Map">
+		<result column="count(*)" property="studenCount"/>
+		<result column="avg(age)" property="averageAge"/>
+		<result column="city_code" property="cityCode"/>
+	</resultMap>
+</mapper>

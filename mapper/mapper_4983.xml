@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.boat1.mapper.ReservesMapper">
+	
+    
+	<select id="findBoatsWithMultipleReservations_d4a20d7e-948a-40c9-b7b0-82bb7f07d2cd" parameterType="java.lang.Integer" resultMap="findBoatsWithMultipleReservationsMap_a711a965-341e-47f9-9529-0ad73c64a94f">
+        SELECT bid , count(*)
+        FROM Reserves
+        GROUP BY bid
+        HAVING count(*) &gt; #{count}
+    </select>
+	
+
+	<resultMap id="findBoatsWithMultipleReservationsMap_a711a965-341e-47f9-9529-0ad73c64a94f" type="java.util.Map">
+		<result column="bid" property="bid"/>
+		<result column="count(*)" property="reservationCount"/>
+	</resultMap>
+</mapper>

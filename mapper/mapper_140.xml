@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.musical.mapper.ActorMapper">
+    <select id="selectActorsNotAge20_3931c1b9-2b31-4c19-91fe-a0a6d0ca11c8" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT Name FROM actor WHERE Age != #{age}
+    </select>
+</mapper>

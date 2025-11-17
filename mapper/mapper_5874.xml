@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crethemepark.mapper.TouristAttractionsEntityMapper">
+
+    <resultMap id="attractionWithLocationAndFeatures_2cb1245b-a5f1-40b8-aaa3-36788b065e2d" type="com.crethemepark.entity.TouristAttractionsEntity">
+        <id column="ta_id" property="touristAttractionId"/>
+        <result column="ta_name" property="name"/>
+        <result column="ta_description" property="description"/>
+        <association javaType="com.crethemepark.entity.LocationsEntity" property="locationsEntity">
+            <id column="loc_id" property="locationId"/>
+            <result column="loc_name" property="locationName"/>
+            <result column="loc_address" property="address"/>
+        </association>
+        <collection ofType="com.crethemepark.entity.FeaturesEntity" property="featuresList">
+            <id column="feat_id" property="featureId"/>
+            <result column="feat_details" property="featureDetails"/>
+        </collection>
+    </resultMap>
+
+    <select id="findAttractionsByFeatures_ee0d7936-ace4-4f97-894e-7fe9d26b1ebe" parameterType="map" resultMap="attractionWithLocationAndFeatures_2cb1245b-a5f1-40b8-aaa3-36788b065e2d">
+        SELECT
+            ta.Tourist_Attraction_ID AS ta_id,
+            ta.Name AS ta_name,
+            ta.Description AS ta_description,
+            l.Location_ID AS loc_id,
+            l.Location_Name AS loc_name,
+            l.Address AS loc_address,
+            f.Feature_ID AS feat_id,
+            f.Feature_Details AS feat_details
+        FROM
+            Tourist_Attractions ta
+        JOIN
+            Locations l ON ta.Location_ID = l.Location_ID
+        JOIN
+            Tourist_Attraction_Features taf ON ta.Tourist_Attraction_ID = taf.Tourist_Attraction_ID
+        JOIN
+            Features f ON taf.Feature_ID = f.Feature_ID
+        <where>
+            <if test="attractionTypeCode != null and attractionTypeCode != ''">
+                ta.Attraction_Type_Code = #{attractionTypeCode}
+            </if>
+            <if test="featureDetailsList != null and !featureDetailsList.isEmpty()">
+                AND f.Feature_Details IN
+                <foreach close=")" collection="featureDetailsList" item="item" open="(" separator=",">
+                    #{item}
+                </foreach>
+            </if>
+        </where>
+        ORDER BY ta.Name
+    </select>
+</mapper>

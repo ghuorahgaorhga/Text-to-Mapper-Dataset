@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.browserweb.mapper.AcceleratorMapper">
+  <select id="getDistinctAcceleratorNames_5a163cea-597c-435c-9baa-5e0817dc5492" parameterType="java.lang.Double" resultType="java.lang.String">
+    SELECT DISTINCT T1.name 
+    FROM web_client_accelerator AS T1 
+    JOIN accelerator_compatible_browser AS T2 ON T2.accelerator_id = T1.id 
+    JOIN browser AS T3 ON T2.browser_id = T3.id 
+    WHERE T3.market_share &gt; #{marketShare}
+  </select>
+</mapper>

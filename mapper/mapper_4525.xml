@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ecommerce.mapper.CustomersMapper">
+    
+    
+    <select id="getCustomersWithLeastCommonGender_88636000-12e0-4653-b225-5f8e0fe4cdbd" resultMap="getCustomersWithLeastCommonGenderMap_34abc9ee-d44c-48fe-95a9-fda5ffe1eda7">
+        SELECT email_address, town_city, county 
+        FROM Customers 
+        WHERE gender_code = (
+            SELECT gender_code 
+            FROM Customers 
+            GROUP BY gender_code 
+            ORDER BY count(*) ASC 
+            LIMIT 1
+        )
+    </select>
+    
+
+    <resultMap id="getCustomersWithLeastCommonGenderMap_34abc9ee-d44c-48fe-95a9-fda5ffe1eda7" type="com.ecommerce.entity.CustomersEntity">
+        <result column="email_address" property="emailAddress"/>
+        <result column="town_city" property="townCity"/>
+        <result column="county" property="county"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mountainphotos.mapper.CameraLensMapper">
+    
+    
+    <select id="selectCameraLens_4471cf83-2e91-4075-9d11-d69f30010c76" resultMap="selectCameraLensMap_b162a87c-3555-4c1d-95fa-32b760d3a6b8">
+        SELECT brand, name
+        FROM camera_lens
+        ORDER BY max_aperture DESC
+    </select>
+    
+
+    <resultMap id="selectCameraLensMap_b162a87c-3555-4c1d-95fa-32b760d3a6b8" type="com.mountainphotos.entity.CameraLensEntity">
+        <result column="brand" property="brand"/>
+        <result column="name" property="name"/>
+    </resultMap>
+</mapper>

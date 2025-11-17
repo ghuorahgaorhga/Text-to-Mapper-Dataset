@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bookpress.mapper.BookEntityMapper">
+    <resultMap id="BookWithDetailsResultMap_f48f2404-7c3f-4f94-8bba-0625809907d1" type="com.bookpress.entity.BookEntity">
+        <id column="book_id" property="bookId"/>
+        <result column="book_title" property="title"/>
+        <result column="book_series" property="bookSeries"/>
+        <result column="release_date" property="releaseDate"/>
+        <association javaType="com.bookpress.entity.AuthorEntity" property="authorEntity">
+            <id column="author_id" property="authorId"/>
+            <result column="author_name" property="name"/>
+            <result column="author_gender" property="gender"/>
+        </association>
+        <association javaType="com.bookpress.entity.PressEntity" property="pressEntity">
+            <id column="press_id" property="pressId"/>
+            <result column="press_name" property="name"/>
+        </association>
+    </resultMap>
+
+    <select id="findBooksWithDetails_b9df1fc0-b07d-4cec-8f04-a26413d457ec" parameterType="map" resultMap="BookWithDetailsResultMap_f48f2404-7c3f-4f94-8bba-0625809907d1">
+        SELECT
+            b.Book_ID as book_id,
+            b.Title as book_title,
+            b.Book_Series as book_series,
+            b.Release_date as release_date,
+            a.Author_ID as author_id,
+            a.Name as author_name,
+            a.Gender as author_gender,
+            p.Press_ID as press_id,
+            p.Name as press_name
+        FROM
+            book b
+        JOIN author a ON b.Author_ID = a.Author_ID
+        JOIN press p ON b.Press_ID = p.Press_ID
+        <where>
+            <if test="authorName != null and authorName != ''">
+                a.Name = #{authorName}
+            </if>
+            <if test="bookSeries != null and bookSeries != ''">
+                AND b.Book_Series = #{bookSeries}
+            </if>
+        </where>
+    </select>
+</mapper>

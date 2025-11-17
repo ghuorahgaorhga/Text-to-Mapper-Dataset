@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocandcollections.mapper.DocumentMapper">
+    <select id="getDocumentIdsNotInSubset_ac1498ee-ced0-47a5-ba3f-242a340f1340" parameterType="java.util.Map" resultType="java.lang.Integer">
+        SELECT DISTINCT T2.Document_Object_ID 
+        FROM Collections AS T1 
+        JOIN Documents_in_Collections AS T2 ON T1.Collection_ID = T2.Collection_ID 
+        WHERE T1.Collection_Name = #{collectionName} 
+        EXCEPT 
+        SELECT DISTINCT T3.Document_Object_ID 
+        FROM Document_Subset_Members AS T3 
+        JOIN Document_Subsets AS T4 ON T3.Document_Subset_ID =  T4.Document_Subset_ID 
+        WHERE T4.Document_Subset_Name = #{documentSubsetName}
+    </select>
+</mapper>

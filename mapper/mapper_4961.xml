@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.boat1.mapper.SailorsMapper">
+    <select id="getUniqueSailorNamesOlderThanMinAgeWithRating_2a08f98d-b53a-4814-afc3-7dfa3105d3cb" resultType="java.lang.String">
+        SELECT DISTINCT name FROM Sailors
+        WHERE age &gt; (SELECT min(age) FROM Sailors WHERE rating &gt; 7)
+    </select>
+</mapper>

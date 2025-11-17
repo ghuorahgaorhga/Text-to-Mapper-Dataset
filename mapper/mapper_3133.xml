@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swimming.mapper.StadiumMapper">
+    <select id="getCountriesWithAtMost3Stadiums_385cb917-467e-423d-aa14-e7e13481de30" resultType="java.lang.String">
+        SELECT country FROM stadium GROUP BY country HAVING count(*) &lt;= 3
+    </select>
+</mapper>

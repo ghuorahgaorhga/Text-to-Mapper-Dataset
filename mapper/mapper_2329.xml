@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.student1.mapper.ListMapper">
+    
+    
+    <select id="selectDistinctFirstAndLastName_e6aa9a12-3662-41d6-8c46-32dbfbbf5748" resultMap="selectDistinctFirstAndLastNameMap_d2f4f854-4820-4d99-88c9-485e0aa69209">
+        SELECT DISTINCT firstname , lastname FROM list
+    </select>
+    
+
+    <resultMap id="selectDistinctFirstAndLastNameMap_d2f4f854-4820-4d99-88c9-485e0aa69209" type="com.student1.entity.ListEntity">
+        <result column="distinct firstname" property="distinct firstName"/>
+        <result column="lastname" property="lastName"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sakila1.mapper.PaymentMapper">
+
+    <select id="selectLargestPayment_1bb6e033-1236-4c74-b45a-fa9f8975c5db" resultType="java.lang.Double">
+        SELECT amount
+        FROM payment
+        ORDER BY amount DESC
+        LIMIT 1
+    </select>
+
+</mapper>

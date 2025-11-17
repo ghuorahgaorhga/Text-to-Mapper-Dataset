@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chinook1.mapper.AlbumTrackMapper">
+    
+    
+    <select id="selectAlbumsWithTrackPriceGreaterThan_1daa1ac8-d5fd-461e-a159-d5ee79055245" parameterType="java.lang.Integer" resultMap="selectAlbumsWithTrackPriceGreaterThanMap_c17d7d05-fc8c-45b8-952c-b98bc0e51a87">
+        SELECT T1.Title, T2.AlbumId
+        FROM ALBUM AS T1
+        JOIN TRACK AS T2 ON T1.AlbumId = T2.AlbumId
+        WHERE T2.UnitPrice &gt; #{unitPrice}
+        GROUP BY T2.AlbumID
+    </select>
+    
+
+    <resultMap id="selectAlbumsWithTrackPriceGreaterThanMap_c17d7d05-fc8c-45b8-952c-b98bc0e51a87" type="com.chinook1.entity.AlbumEntity">
+        <result column="Title" property="title"/>
+        <result column="AlbumId" property="albumId"/>
+    </resultMap>
+</mapper>

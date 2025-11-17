@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.restaurantbills.mapper.CustomerMapper">
+	
+    
+	<select id="getTotalQuantitiesByCustomer_21419a6a-1942-4571-967c-0909ee153581" resultMap="getTotalQuantitiesByCustomerMap_03f4a5ba-b152-4e83-829e-c6a7c2dab99a">
+        SELECT t1.name, SUM(t2.quantity)
+        FROM customer AS t1
+        JOIN customer_order AS t2 ON t1.customer_id = t2.customer_id
+        GROUP BY t1.name
+    </select>
+	
+
+	<resultMap id="getTotalQuantitiesByCustomerMap_03f4a5ba-b152-4e83-829e-c6a7c2dab99a" type="java.util.Map">
+		<result column="name" property="name"/>
+		<result column="SUM(t2.quantity)" property="totalQuantity"/>
+	</resultMap>
+</mapper>

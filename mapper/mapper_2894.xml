@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credramaworkshopgroups.mapper.StoreMapper">
+  <select id="selectCityByStoreName_169467ec-ff9a-4d02-8ce1-cd1773622638" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT T1.City_Town
+    FROM Addresses AS T1
+    JOIN Stores AS T2 ON T1.Address_ID = T2.Address_ID
+    WHERE T2.Store_Name = #{storeName}
+  </select>
+</mapper>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.departmentstore.mapper.CustomerOrdersMapper">
+
+  <select id="findDistinctCustomerIdsAfterOrdersByStatus_7a498c49-60a2-464f-87a1-9ae638758c27" parameterType="java.lang.String" resultType="java.lang.Integer">
+    SELECT DISTINCT customer_id
+    FROM Customer_Orders
+    WHERE order_date  &gt; (SELECT min(order_date)
+                        FROM Customer_Orders
+                        WHERE order_status_code = #{statusCode})
+  </select>
+
+</mapper>

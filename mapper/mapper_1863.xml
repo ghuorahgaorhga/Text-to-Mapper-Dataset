@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.assetsmaintenance.mapper.StaffMapper">
+
+    <select id="selectMajorityGender_15089ca1-f9b2-45eb-9666-7320fcce0ad7" resultType="java.lang.String">
+        SELECT gender
+        FROM staff
+        GROUP BY gender
+        ORDER BY COUNT(*) DESC
+        LIMIT 1
+    </select>
+
+</mapper>

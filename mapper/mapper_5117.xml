@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pilot1.mapper.PilotMapper">
+	
+  
+	<select id="findNumberAndAverageAgeOfPilotsByCity_cf190bb6-f2d3-4dfd-b54f-54dc7729a002" resultMap="findNumberAndAverageAgeOfPilotsByCityMap_c900f0f9-b9d8-447a-9e44-8cd5047504dd">
+    SELECT count(T1.pilot_name),
+           avg(T1.age),
+           T2.location
+    FROM pilotskills AS T1
+    JOIN hangar AS T2 ON T1.plane_name = T2.plane_name
+    GROUP BY T2.location
+  </select>
+	
+
+	<resultMap id="findNumberAndAverageAgeOfPilotsByCityMap_c900f0f9-b9d8-447a-9e44-8cd5047504dd" type="java.util.Map">
+		<result column="count(T1.pilot_name)" property="numberOfPilots"/>
+		<result column="avg(T1.age)" property="averageAge"/>
+		<result column="location" property="location"/>
+	</resultMap>
+</mapper>

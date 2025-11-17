@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="UniversityMapper">
+    
+  
+    <select id="selectPublicUniversities_5cd215bf-c911-4781-b732-50e7856bbdcd" parameterType="java.lang.String" resultMap="selectPublicUniversitiesMap_8fbbe459-c755-4d2a-907f-5a09ce5aaabf">
+    SELECT school, location
+    FROM university
+    WHERE affiliation = #{affiliation}
+  </select>
+    
+
+    <resultMap id="selectPublicUniversitiesMap_8fbbe459-c755-4d2a-907f-5a09ce5aaabf" type="com.universitybasketball.entity.UniversityEntity">
+        <result column="school" property="school"/>
+        <result column="location" property="location"/>
+    </resultMap>
+</mapper>

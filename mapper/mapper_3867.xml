@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackingorders.dao.CustomersMapper">
+    
+  
+    <select id="findCustomersWithAtMostTwoOrders_a0f04170-e39e-43ba-affd-4469647c572e" resultType="java.lang.String">
+    SELECT T2.customer_name 
+    FROM orders AS T1 
+    JOIN customers AS T2 
+    ON T1.customer_id = T2.customer_id 
+    GROUP BY T2.customer_id 
+    HAVING count(*)  &lt;=  2
+  </select>
+</mapper>

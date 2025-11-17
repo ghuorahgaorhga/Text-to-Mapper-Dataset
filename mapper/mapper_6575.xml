@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.movie1.mapper.MovieMapper">
+    <resultMap id="MovieWithRatingsResultMap_0b0b6713-666c-48e3-8654-64be606c7cd0" type="com.movie1.entity.MovieEntity">
+        <id column="m_id" property="mID"/>
+        <result column="m_title" property="title"/>
+        <result column="m_director" property="director"/>
+        <collection ofType="com.movie1.entity.RatingEntity" property="ratingList">
+            <result column="r_stars" property="stars"/>
+            <result column="r_ratingDate" property="ratingDate"/>
+        </collection>
+    </resultMap>
+
+    <select id="findMoviesWithFilteredRatings_23e57dc4-f52c-4158-974c-a8b5271f679c" parameterType="map" resultMap="MovieWithRatingsResultMap_0b0b6713-666c-48e3-8654-64be606c7cd0">
+        SELECT
+            m.mID as m_id,
+            m.title as m_title,
+            m.director as m_director,
+            r.stars as r_stars,
+            r.ratingDate as r_ratingDate
+        FROM
+            Movie m
+        LEFT JOIN
+            Rating r ON m.mID = r.mID
+        <where>
+            <if test="director != null and director != ''">
+                m.director = #{director}
+            </if>
+            <choose>
+                <when test="minStars != null">
+                    AND r.stars &gt;= #{minStars}
+                </when>
+                <otherwise>
+                    AND (r.stars IS NOT NULL OR NOT EXISTS (SELECT 1 FROM Rating r2 WHERE r2.mID = m.mID))
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

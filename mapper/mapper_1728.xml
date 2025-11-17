@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sakila1.mapper.CustomerMapper">
+  <select id="countActiveCustomers_6e4cbba1-c4d1-44e0-a9db-8da183e3a290" parameterType="java.lang.Integer" resultType="java.lang.Integer">
+    SELECT count(*) 
+    FROM customer 
+    WHERE active = #{active}
+  </select>
+</mapper>

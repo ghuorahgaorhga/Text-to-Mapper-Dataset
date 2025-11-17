@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.behaviormonitoring.mapper.StudentMapper">
+  <select id="getStudentWithLowestRental_546c68b2-cb12-4747-a550-6e06fad3a656" resultType="java.lang.String">
+    SELECT T2.cell_mobile_number
+    FROM Student_Addresses AS T1
+    JOIN Students AS T2 ON T1.student_id = T2.student_id
+    ORDER BY T1.monthly_rental ASC
+    LIMIT 1
+  </select>
+</mapper>

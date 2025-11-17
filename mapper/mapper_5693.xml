@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.stationweather.mapper.TrainMapper">
+    <resultMap id="TrainWithStationsResultMap_8b901ff7-ee88-4ca3-b5be-a1ad5033b69e" type="com.stationweather.entity.TrainEntity">
+        <id column="train_id" property="id"/>
+        <result column="train_number" property="trainNumber"/>
+        <result column="train_name" property="name"/>
+        <result column="train_origin" property="origin"/>
+        <result column="train_destination" property="destination"/>
+        <collection ofType="com.stationweather.entity.StationEntity" property="stationList">
+            <id column="station_id" property="id"/>
+            <result column="station_network_name" property="networkName"/>
+            <result column="station_services" property="services"/>
+            <result column="station_local_authority" property="localAuthority"/>
+        </collection>
+    </resultMap>
+
+    <select id="findTrainWithStationsByNumber_29f4860f-b51a-4eb5-8646-aeb7994b8a2a" parameterType="java.lang.Integer" resultMap="TrainWithStationsResultMap_8b901ff7-ee88-4ca3-b5be-a1ad5033b69e">
+        SELECT
+            t.id AS train_id,
+            t.train_number,
+            t.name AS train_name,
+            t.origin AS train_origin,
+            t.destination AS train_destination,
+            s.id AS station_id,
+            s.network_name AS station_network_name,
+            s.services AS station_services,
+            s.local_authority AS station_local_authority
+        FROM
+            train t
+        JOIN
+            route r ON t.id = r.train_id
+        JOIN
+            station s ON r.station_id = s.id
+        WHERE
+            t.train_number = #{trainNumber}
+    </select>
+</mapper>

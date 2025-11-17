@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.companyoffice.mapper.CompaniesMapper">
+    <select id="getAverageProfits_984ebe22-8c35-4e3e-a6ad-8a0a26eb764e" resultType="java.lang.Double">
+        SELECT avg(Profits_billion) FROM Companies
+    </select>
+</mapper>

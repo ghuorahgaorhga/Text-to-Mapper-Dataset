@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.art1.mapper.PaintingsEntityMapper">
+    <resultMap id="PaintingWithArtistResultMap_b74e7edc-3c4b-45b6-b818-6c550148e247" type="com.art1.entity.PaintingsEntity">
+        <id column="paintingID" property="paintingID"/>
+        <result column="painting_title" property="title"/>
+        <result column="painting_year" property="year"/>
+        <result column="painting_medium" property="medium"/>
+        <association javaType="com.art1.entity.ArtistsEntity" property="artistsEntity">
+            <id column="artistID" property="artistID"/>
+            <result column="artist_lname" property="lname"/>
+            <result column="artist_fname" property="fname"/>
+        </association>
+    </resultMap>
+
+    <select id="findPaintingsByCriteria_0d863836-d628-4f07-88e4-d91679332ae5" parameterType="map" resultMap="PaintingWithArtistResultMap_b74e7edc-3c4b-45b6-b818-6c550148e247">
+        SELECT
+            p.paintingID, p.title as painting_title, p.year as painting_year, p.medium as painting_medium,
+            a.artistID, a.lname as artist_lname, a.fname as artist_fname
+        FROM
+            Paintings p
+        JOIN
+            Artists a ON p.painterID = a.artistID
+        <where>
+            <if test="artistLname != null and artistLname != ''">
+                a.lname = #{artistLname}
+            </if>
+            <if test="minYear != null">
+                AND p.year &gt;= #{minYear}
+            </if>
+            <if test="medium != null and medium != ''">
+                AND p.medium = #{medium}
+            </if>
+        </where>
+        ORDER BY p.year DESC
+    </select>
+</mapper>

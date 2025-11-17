@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.racetrack.mapper.TrackMapper">
+
+  <select id="selectDistinctLocations_488b6fd0-2dcf-4826-9382-4e0c600e9486" resultType="java.lang.String">
+    SELECT DISTINCT LOCATION FROM track
+  </select>
+
+</mapper>

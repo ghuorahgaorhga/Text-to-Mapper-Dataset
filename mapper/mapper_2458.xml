@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.club1.mapper.ClubMapper">
+    <select id="findAverageAge_8353bb92-82de-4755-b01a-f385b95b6fb2" parameterType="java.lang.String" resultType="java.lang.Float">
+        SELECT avg(t3.age)
+        FROM club AS t1
+        JOIN member_of_club AS t2 ON t1.clubid = t2.clubid
+        JOIN student AS t3 ON t2.stuid = t3.stuid
+        WHERE t1.clubname = #{clubName}
+    </select>
+</mapper>

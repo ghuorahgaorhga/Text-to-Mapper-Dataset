@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music2.mapper.VocalsMapper">
+
+    <select id="findAllVocalTypes_a84a148e-df12-4a35-9305-53805396b450" resultType="java.lang.String">
+        SELECT DISTINCT TYPE
+        FROM vocals
+    </select>
+
+</mapper>

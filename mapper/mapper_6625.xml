@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.book1.mapper.AuthorEntityMapper">
+    <resultMap id="AuthorWithBooksResultMap_7c185b7d-0e19-4c66-9f91-5678e0573f2f" type="com.book1.entity.AuthorEntity">
+        <id column="author_id" property="idAuthor"/>
+        <result column="author_name" property="name"/>
+        <collection ofType="com.book1.entity.BookEntity" property="bookList">
+            <id column="book_isbn" property="iSBN"/>
+            <result column="book_title" property="title"/>
+            <result column="book_saleprice" property="salePrice"/>
+        </collection>
+    </resultMap>
+
+    <select id="findAuthorsAndTheirBooks_4e51d1fd-33fe-4053-82a6-e729d3f99a43" parameterType="java.util.List" resultMap="AuthorWithBooksResultMap_7c185b7d-0e19-4c66-9f91-5678e0573f2f">
+        SELECT
+            a.idAuthor as author_id,
+            a.Name as author_name,
+            b.ISBN as book_isbn,
+            b.Title as book_title,
+            b.SalePrice as book_saleprice
+        FROM
+            Author a
+        JOIN Author_Book ab ON a.idAuthor = ab.Author
+        JOIN Book b ON ab.ISBN = b.ISBN
+        WHERE
+            a.Name IN
+        <foreach close=")" collection="list" item="name" open="(" separator=",">
+            #{name}
+        </foreach>
+    </select>
+</mapper>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music1.mapper.ArtistMapper">
+  <select id="findArtistsFromBangladeshWithoutHighRating_876f553b-6978-4df9-bee4-3548a50a3d28" parameterType="java.util.Map" resultType="java.lang.String">
+    SELECT DISTINCT artist_name 
+    FROM artist 
+    WHERE country = #{country1}
+    EXCEPT 
+    SELECT DISTINCT artist_name 
+    FROM song 
+    WHERE rating &gt; #{rating}
+  </select>
+</mapper>

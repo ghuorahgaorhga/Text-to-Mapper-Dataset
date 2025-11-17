@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chinook1.mapper.ArtistEntityMapper">
+    <resultMap id="ArtistWithAlbumsAndTracksResultMap_42b0cc2e-15ec-4faf-a71f-6f62be4deeb3" type="com.chinook1.entity.ArtistEntity">
+        <id column="artist_id" property="artistId"/>
+        <result column="artist_name" property="name"/>
+        <collection ofType="com.chinook1.entity.AlbumEntity" property="albumList">
+            <id column="album_id" property="albumId"/>
+            <result column="album_title" property="title"/>
+            <collection ofType="com.chinook1.entity.TrackEntity" property="trackList">
+                <id column="track_id" property="trackId"/>
+                <result column="track_name" property="name"/>
+                <result column="track_composer" property="composer"/>
+                <result column="track_milliseconds" property="milliseconds"/>
+            </collection>
+        </collection>
+    </resultMap>
+
+    <select id="findArtistDetailsByName_c973a81c-8f2d-4216-ae25-3f2ca752249a" parameterType="java.lang.String" resultMap="ArtistWithAlbumsAndTracksResultMap_42b0cc2e-15ec-4faf-a71f-6f62be4deeb3">
+        SELECT
+            ar.ArtistId as artist_id,
+            ar.Name as artist_name,
+            al.AlbumId as album_id,
+            al.Title as album_title,
+            t.TrackId as track_id,
+            t.Name as track_name,
+            t.Composer as track_composer,
+            t.Milliseconds as track_milliseconds
+        FROM Artist ar
+        LEFT JOIN Album al ON ar.ArtistId = al.ArtistId
+        LEFT JOIN Track t ON al.AlbumId = t.AlbumId
+        WHERE ar.Name = #{artistName}
+        ORDER BY al.Title, t.TrackId;
+    </select>
+</mapper>

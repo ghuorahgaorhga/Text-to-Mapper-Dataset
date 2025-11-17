@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flightcompany.mapper.OperateCompanyMapper">
+    <select id="getDistinctCompanyTypesByVelocity_f5c37460-78f4-437f-a9a4-22d849f9fe41" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT DISTINCT T1.type
+        FROM operate_company AS T1
+        JOIN flight AS T2 ON T1.id = T2.company_id
+        WHERE T2.velocity &lt; #{velocity}
+    </select>
+</mapper>

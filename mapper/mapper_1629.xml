@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.election.dao.PartyMapper">
+    <select id="getPartyNamesByCommittees_d3f06cb8-43c1-429a-9ab1-0a7a86615b57" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT T2.Party 
+        FROM election AS T1 
+        JOIN party AS T2 
+        ON T1.Party = T2.Party_ID 
+        WHERE T1.Committee = #{committee1} 
+        INTERSECT 
+        SELECT T2.Party 
+        FROM election AS T1 
+        JOIN party AS T2 
+        ON T1.Party = T2.Party_ID 
+        WHERE T1.Committee = #{committee2}
+    </select>
+</mapper>

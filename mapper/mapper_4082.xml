@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoctemplatemgt.mapper.TemplatesMapper">
+	
+    
+	<select id="getTemplateTypeCounts_ec2faff0-181c-44ed-8d17-dfb33cf22a5b" resultMap="getTemplateTypeCountsMap_04e4530f-0e65-4bc0-b094-ed83165137ab">
+        SELECT template_type_code, count(*)
+        FROM Templates
+        GROUP BY template_type_code
+    </select>
+	
+
+	<resultMap id="getTemplateTypeCountsMap_04e4530f-0e65-4bc0-b094-ed83165137ab" type="java.util.Map">
+		<result column="template_type_code" property="templateTypeCode"/>
+		<result column="count(*)" property="templateCount"/>
+	</resultMap>
+</mapper>

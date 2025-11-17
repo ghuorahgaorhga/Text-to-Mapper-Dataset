@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bookpress.mapper.BookMapper">
+    <select id="findBookSeriesBySaleAmount_1051ebc6-e2e9-4ca2-a5a1-1b73f5caacfc" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT book_series
+        FROM book
+        WHERE sale_amount  &gt;  #{minSaleAmount}
+        INTERSECT
+        SELECT book_series
+        FROM book
+        WHERE sale_amount  &lt;  #{maxSaleAmount}
+    </select>
+</mapper>

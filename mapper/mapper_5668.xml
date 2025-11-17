@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.partyhost.mapper.PartyMapper">
+    <resultMap id="PartyWithHostsResultMap_721b4723-d1f4-48e2-a081-51c83895c72e" type="com.partyhost.entity.PartyEntity">
+        <id column="p_party_id" property="partyId"/>
+        <result column="p_party_theme" property="partyTheme"/>
+        <result column="p_location" property="location"/>
+        <result column="p_first_year" property="firstYear"/>
+        <collection ofType="com.partyhost.entity.PartyHostEntity" property="partyHostList">
+            <result column="ph_is_main_in_charge" property="isMainInCharge"/>
+            <association javaType="com.partyhost.entity.HostEntity" property="hostEntity">
+                <id column="h_host_id" property="hostId"/>
+                <result column="h_name" property="name"/>
+                <result column="h_nationality" property="nationality"/>
+                <result column="h_age" property="age"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findPartyWithHostsByTheme_ecaa3109-3f57-4ffd-87c1-45d71a990d66" parameterType="java.lang.String" resultMap="PartyWithHostsResultMap_721b4723-d1f4-48e2-a081-51c83895c72e">
+        SELECT 
+            p.Party_ID as p_party_id,
+            p.Party_Theme as p_party_theme,
+            p.Location as p_location,
+            p.First_year as p_first_year,
+            ph.Is_Main_in_Charge as ph_is_main_in_charge,
+            h.Host_ID as h_host_id,
+            h.Name as h_name,
+            h.Nationality as h_nationality,
+            h.Age as h_age
+        FROM party p
+        LEFT JOIN party_host ph ON p.Party_ID = ph.Party_ID
+        LEFT JOIN host h ON ph.Host_ID = h.Host_ID
+        WHERE p.Party_Theme = #{partyTheme}
+    </select>
+</mapper>

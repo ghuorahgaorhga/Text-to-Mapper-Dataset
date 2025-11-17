@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crethemepark.mapper.TouristAttractionsMapper">
+  <select id="getTouristAttractionsByCriteria_ce5bdc65-a5a6-4526-b236-7e04a2e9f045" parameterType="java.util.Map" resultType="java.lang.String">
+    SELECT T2.Name 
+    FROM Locations AS T1 
+    JOIN Tourist_Attractions AS T2 
+    ON T1.Location_ID = T2.Location_ID 
+    WHERE T1.Address = #{address} 
+    OR T2.How_to_Get_There = #{howToGetThere}
+  </select>
+</mapper>

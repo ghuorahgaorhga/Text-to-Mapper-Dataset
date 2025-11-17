@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.phonemarket.mapper.PhoneMapper">
+
+  <select id="listPhonesNotInAnyMarket_6f72d226-15d2-4ba9-8b28-f812abdbcbc2" resultType="java.lang.String">
+    SELECT Name FROM phone WHERE Phone_id NOT IN (SELECT Phone_ID FROM phone_market)
+  </select>
+
+</mapper>

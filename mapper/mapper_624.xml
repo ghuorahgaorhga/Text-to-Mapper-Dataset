@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.climbing.mapper.ClimberMapper">
+    <select id="selectDistinctMountainNamesByCountry_f1c9d595-cf02-4ef9-8246-afe6d3b3b976" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT DISTINCT T2.Name 
+        FROM climber AS T1 
+        JOIN mountain AS T2 
+        ON T1.Mountain_ID = T2.Mountain_ID 
+        WHERE T1.Country = #{country}
+    </select>
+</mapper>

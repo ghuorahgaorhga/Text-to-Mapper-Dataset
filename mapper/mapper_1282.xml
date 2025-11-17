@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.company1.mapper.EmployeeMapper">
+	
+  
+	<select id="countEmployeesByGenderWithSalaryBelow_fd5728eb-bd84-4405-ac6e-579378a0ec1a" parameterType="java.lang.Integer" resultMap="countEmployeesByGenderWithSalaryBelowMap_f3ef98d1-ac00-4e2a-bd61-f2bb9791b565">
+    SELECT count(*), sex
+    FROM employee
+    WHERE salary &lt; #{salary}
+    GROUP BY sex
+  </select>
+	
+
+	<resultMap id="countEmployeesByGenderWithSalaryBelowMap_f3ef98d1-ac00-4e2a-bd61-f2bb9791b565" type="java.util.Map">
+		<result column="count(*)" property="employeeNum"/>
+		<result column="sex" property="sex"/>
+	</resultMap>
+</mapper>

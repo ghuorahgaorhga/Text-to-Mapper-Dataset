@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackingsharetransactions.mapper.TransactionsMapper">
+    <select id="getMaxTransactionAmount_85bbf685-c9f4-40da-8ab1-9fce82ab8a72" resultType="java.lang.Double">
+        SELECT max(amount_of_transaction) FROM TRANSACTIONS
+    </select>
+</mapper>

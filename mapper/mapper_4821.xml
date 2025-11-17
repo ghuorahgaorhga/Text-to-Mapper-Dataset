@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.restaurantbills.mapper.CustomerMapper">
+	
+    
+	<select id="selectCustomerNationalityCount_5cc0510a-b052-430a-8f18-d1ae04d6450d" resultMap="selectCustomerNationalityCountMap_79f20fbc-381d-4ad1-9b31-6334545621c3">
+        SELECT Nationality, COUNT(*)
+        FROM customer
+        GROUP BY Nationality
+    </select>
+	
+
+	<resultMap id="selectCustomerNationalityCountMap_79f20fbc-381d-4ad1-9b31-6334545621c3" type="java.util.Map">
+		<result column="Nationality" property="nationality"/>
+		<result column="COUNT(*)" property="customerCount"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trainstation.mapper.StationMapper">
+    <select id="selectStationsWithoutTrains_ba915b08-2fce-4624-9813-686bc37afa5b" resultType="java.lang.String">
+        SELECT name FROM station WHERE station_id NOT IN (
+          SELECT station_id FROM train_station
+        )
+    </select>
+</mapper>

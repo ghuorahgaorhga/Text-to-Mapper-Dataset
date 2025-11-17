@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandaddresses.dao.CustomersMapper">
+
+  <select id="findCustomersByName_02caa1ff-e84a-4e33-a775-9800d22e9c92" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT customer_name
+    FROM customers
+    WHERE customer_name LIKE '%'|| #{name} || '%'
+  </select>
+
+</mapper>

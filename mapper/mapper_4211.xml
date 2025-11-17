@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.studenttranscriptstracking.mapper.TranscriptMapper">
+    
+    
+    <select id="getTranscriptsWithAtLeastTwoCourseResults_66c9c4f0-4d43-4cb8-9ef2-e13b53f40767" resultMap="getTranscriptsWithAtLeastTwoCourseResultsMap_c973f80d-f900-45a1-95fe-8cbf00a124fd">
+        SELECT T2.transcript_date, T1.transcript_id 
+        FROM Transcript_Contents AS T1 
+        JOIN Transcripts AS T2 ON T1.transcript_id = T2.transcript_id 
+        GROUP BY T1.transcript_id 
+        HAVING COUNT(*) &gt;= 2
+    </select>
+    
+
+    <resultMap id="getTranscriptsWithAtLeastTwoCourseResultsMap_c973f80d-f900-45a1-95fe-8cbf00a124fd" type="com.studenttranscriptstracking.entity.TranscriptsEntity">
+        <result column="transcript_date" property="transcriptDate"/>
+        <result column="transcript_id" property="transcriptId"/>
+    </resultMap>
+</mapper>

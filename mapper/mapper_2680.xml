@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college3.mapper.CourseMapper">
+  <select id="findCourseNames_8f9e90d9-2937-4f31-a88c-3a67cd03c7df" parameterType="java.util.Map" resultType="java.lang.String">
+    SELECT CName 
+    FROM COURSE 
+    WHERE Credits = #{credits1} 
+    UNION 
+    SELECT CName 
+    FROM COURSE 
+    WHERE Credits = #{credits2} AND Hours = #{hours}
+  </select>
+</mapper>

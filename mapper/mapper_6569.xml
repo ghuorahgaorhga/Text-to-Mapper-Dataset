@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.companyemployee.mapper.CompanyMapper">
+    <resultMap id="CompanyWithEmployeesResultMap_85ed2f93-0cb7-4598-9752-7c690a3abace" type="com.companyemployee.entity.CompanyEntity">
+        <id column="c_company_id" property="companyId"/>
+        <result column="c_name" property="name"/>
+        <result column="c_headquarters" property="headquarters"/>
+        <result column="c_industry" property="industry"/>
+                <collection ofType="com.companyemployee.entity.EmploymentEntity" property="employmentsList">
+            <association javaType="com.companyemployee.entity.PeopleEntity" property="peopleEntity">
+            <id column="p_people_id" property="peopleId"/>
+            <result column="p_name" property="name"/>
+            <result column="p_age" property="age"/>
+            <result column="p_nationality" property="nationality"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findCompanyWithEmployees_e823313b-025d-44ab-87b9-abb3a5602fa2" parameterType="map" resultMap="CompanyWithEmployeesResultMap_85ed2f93-0cb7-4598-9752-7c690a3abace">
+        SELECT
+            c.Company_ID as c_company_id,
+            c.Name as c_name,
+            c.Headquarters as c_headquarters,
+            c.Industry as c_industry,
+            p.People_ID as p_people_id,
+            p.Name as p_name,
+            p.Age as p_age,
+            p.Nationality as p_nationality
+        FROM
+            company c
+        LEFT JOIN employment e ON c.Company_ID = e.Company_ID
+        LEFT JOIN people p ON e.People_ID = p.People_ID
+        <where>
+            <if test="name != null and name != ''">
+                c.Name = #{name}
+            </if>
+            <if test="headquarters != null and headquarters != ''">
+                AND c.Headquarters = #{headquarters}
+            </if>
+        </where>
+    </select>
+</mapper>

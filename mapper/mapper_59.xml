@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.studentassessment.mapper.StudentMapper">
+  <select id="getStudentIds_829f5783-55c8-4c92-b3e6-18043c6c8122" resultType="java.lang.Integer">
+    SELECT student_id FROM student_course_registrations
+    UNION
+    SELECT student_id FROM student_course_attendance
+  </select>
+</mapper>

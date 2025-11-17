@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.warehouse1.mapper.BoxesMapper">
+	
+    
+	<select id="findAverageAndMaxValueByContents_8c7b4464-94c8-4241-a7c0-e9983aaa15a4" resultMap="findAverageAndMaxValueByContentsMap_8e174fc3-166e-4e4e-9dd5-19e894caff48">
+        SELECT avg(value), max(value), CONTENTS
+        FROM boxes
+        GROUP BY CONTENTS
+    </select>
+	
+
+	<resultMap id="findAverageAndMaxValueByContentsMap_8e174fc3-166e-4e4e-9dd5-19e894caff48" type="java.util.Map">
+		<result column="avg(value)" property="avgValue"/>
+		<result column="max(value)" property="maxValue"/>
+		<result column="CONTENTS" property="CONTENTS"/>
+	</resultMap>
+</mapper>

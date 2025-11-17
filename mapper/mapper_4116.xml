@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.courseteach.mapper.HometownMapper">
+    <select id="selectHometownsSharedByTeachers_b3b869a8-d725-4caf-a727-34d91bb635d5" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT Hometown
+        FROM teacher
+        GROUP BY Hometown
+        HAVING COUNT(*) &gt;= #{count}
+    </select>
+</mapper>

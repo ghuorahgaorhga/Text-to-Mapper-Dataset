@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.railway.mapper.RailwayMapper">
+    
+  
+    <select id="getBuildersWithRailwayCount_4861d932-ca38-439c-bb90-97a438ed8081" resultMap="getBuildersWithRailwayCountMap_e8211fca-dbc2-45d6-b6d1-b3a30f5a9e1b">
+    SELECT Builder ,  COUNT(*) AS railwayCount
+    FROM railway
+    GROUP BY Builder
+  </select>
+    
+
+    <resultMap id="getBuildersWithRailwayCountMap_e8211fca-dbc2-45d6-b6d1-b3a30f5a9e1b" type="java.util.HashMap">
+        <result column="Builder" property="builder"/>
+        <result column="COUNT(*)" property="railwayCount"/>
+    </resultMap>
+</mapper>

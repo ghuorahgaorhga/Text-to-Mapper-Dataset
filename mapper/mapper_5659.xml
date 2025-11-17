@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.restaurants.mapper.RestaurantMapper">
+    <resultMap id="RestaurantBaseResult_b0cd4335-2b41-4d06-8305-e194168fc25d" type="com.restaurants.entity.RestaurantEntity">
+        <id column="ID" property="iD"/>
+        <result column="NAME" property="nAME"/>
+        <result column="FOOD_TYPE" property="fOODType"/>
+        <result column="CITY_NAME" property="cITYName"/>
+        <result column="RATING" property="rATING"/>
+    </resultMap>
+    <resultMap extends="RestaurantBaseResult_b0cd4335-2b41-4d06-8305-e194168fc25d" id="RestaurantWithLocationsResult_58d45dff-87be-465b-aba3-05c22338d621" type="com.restaurants.entity.RestaurantEntity">
+        <collection column="ID" ofType="com.restaurants.entity.LocationEntity" property="locationList" select="findLocationsForRestaurant_fdc22df1-d331-4fdd-87b4-9b5718b813a1"/>
+    </resultMap>
+
+    <select id="findRestaurantsByCityWithConditionalLocations_6e9eae01-69cc-4cc0-917a-25f1a21338bf" parameterType="map" resultMap="RestaurantWithLocationsResult_58d45dff-87be-465b-aba3-05c22338d621">
+        SELECT ID, NAME, FOOD_TYPE, CITY_NAME, RATING
+        FROM RESTAURANT
+        <where>
+            <if test="cityName != null">
+                CITY_NAME = #{cityName}
+            </if>
+            <choose>
+                <when test="ratingThreshold != null">
+                    AND RATING &gt; #{ratingThreshold}
+                </when>
+                <otherwise>
+                    AND RATING &gt; 3.0
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+
+    <select id="findLocationsForRestaurant_fdc22df1-d331-4fdd-87b4-9b5718b813a1" resultType="com.restaurants.entity.LocationEntity">
+        SELECT RESTAURANT_ID, HOUSE_NUMBER, STREET_NAME, CITY_NAME FROM LOCATION WHERE RESTAURANT_ID = #{id}
+    </select>
+</mapper>

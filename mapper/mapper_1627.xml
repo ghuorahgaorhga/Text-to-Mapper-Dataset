@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.election.mapper.PartyMapper">
+	
+    
+	<select id="getTopComptroller_6efd2c6e-86d9-4c0a-a9c2-6b123ad703bc" resultMap="getTopComptrollerMap_36b7353a-46da-49ee-bf22-ad7d314e972f">
+        SELECT Comptroller, COUNT(*) 
+        FROM party 
+        GROUP BY Comptroller 
+        ORDER BY COUNT(*) DESC
+        LIMIT 1
+    </select>
+	
+
+	<resultMap id="getTopComptrollerMap_36b7353a-46da-49ee-bf22-ad7d314e972f" type="java.util.Map">
+		<result column="Comptroller" property="Comptroller"/>
+		<result column="COUNT(*)" property="count"/>
+	</resultMap>
+</mapper>

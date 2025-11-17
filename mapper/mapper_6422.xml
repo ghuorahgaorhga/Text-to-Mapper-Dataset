@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.voter1.mapper.VotesMapper">
+    <resultMap id="SimpleVotesResultMap_dad7093e-77b7-4c24-b804-4d61ea06784e" type="com.voter1.entity.VotesEntity">
+        <id column="vote_id" property="voteId"/>
+        <result column="phone_number" property="phoneNumber"/>
+        <result column="state" property="state"/>
+        <result column="contestant_number" property="contestantNumber"/>
+        <result column="created" property="created"/>
+    </resultMap>
+
+    <select id="searchVotes_f0e3f464-363f-4364-ab71-dbe10a311ef1" parameterType="map" resultMap="SimpleVotesResultMap_dad7093e-77b7-4c24-b804-4d61ea06784e">
+        SELECT * FROM VOTES
+        <where>
+            <if test="state != null and state != ''">
+                state = #{state}
+            </if>
+            <if test="contestantNumber != null">
+                AND contestant_number = #{contestantNumber}
+            </if>
+            <if test="startDate != null">
+                AND created &gt;= #{startDate}
+            </if>
+            <if test="endDate != null">
+                AND created &lt;= #{endDate}
+            </if>
+        </where>
+        ORDER BY created DESC
+    </select>
+</mapper>

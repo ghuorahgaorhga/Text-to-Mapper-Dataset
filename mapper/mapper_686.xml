@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.apartmentrentals.mapper.ApartmentsMapper">
+
+    <select id="selectAptNumberByTypeCode_ec322122-0f2d-4e0f-9e06-57ec0cc9e2bb" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT apt_number FROM Apartments WHERE apt_type_code = #{aptTypeCode}
+    </select>
+
+</mapper>

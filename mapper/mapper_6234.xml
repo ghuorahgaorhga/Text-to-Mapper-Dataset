@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shopmembership.mapper.MemberMapper">
+    <resultMap id="MemberResult_6a4ae00c-ce33-415b-8606-25ace44287a6" type="com.shopmembership.entity.MemberEntity">
+        <id column="Member_ID" property="memberId"/>
+        <result column="Card_Number" property="cardNumber"/>
+        <result column="Name" property="name"/>
+        <result column="Hometown" property="hometown"/>
+        <result column="Level" property="level"/>
+    </resultMap>
+
+    <select id="findMembersByCardNumbers_1a65b46c-92d0-4e2c-a682-da215a73ab9c" parameterType="java.util.List" resultMap="MemberResult_6a4ae00c-ce33-415b-8606-25ace44287a6">
+        SELECT
+            Member_ID, Card_Number, Name, Hometown, Level
+        FROM
+            member
+        WHERE
+            Card_Number IN
+        <foreach close=")" collection="list" item="cardNumber" open="(" separator=",">
+            #{cardNumber}
+        </foreach>
+    </select>
+</mapper>

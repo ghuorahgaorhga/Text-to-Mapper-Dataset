@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college1.mapper.StudentEntityMapper">
+    <resultMap id="StudentWithAdvisorResultMap_71a9587d-f6ba-4ce1-b736-cf032f710ec4" type="com.college1.entity.StudentEntity">
+        <id column="stu_num" property="stuNum"/>
+        <result column="stu_fname" property="stuFname"/>
+        <result column="stu_lname" property="stuLname"/>
+        <result column="stu_gpa" property="stuGpa"/>
+        <association javaType="com.college1.entity.DepartmentEntity" property="departmentEntity">
+            <result column="dept_name" property="deptName"/>
+        </association>
+    </resultMap>
+
+    <select id="findStudentsByDeptAndGpa_9d3672e6-f0db-4bd8-bafd-eda9ecdce468" parameterType="map" resultMap="StudentWithAdvisorResultMap_71a9587d-f6ba-4ce1-b736-cf032f710ec4">
+        SELECT
+            s.STU_NUM as stu_num,
+            s.STU_FNAME as stu_fname,
+            s.STU_LNAME as stu_lname,
+            s.STU_GPA as stu_gpa,
+            d.DEPT_NAME as dept_name
+        FROM
+            STUDENT s
+        JOIN
+            DEPARTMENT d ON s.DEPT_CODE = d.DEPT_CODE
+        <where>
+            <if test="deptCodes != null and !deptCodes.isEmpty()">
+                s.DEPT_CODE IN
+                <foreach close=")" collection="deptCodes" item="code" open="(" separator=",">
+                    #{code}
+                </foreach>
+            </if>
+            <if test="minGpa != null">
+                AND s.STU_GPA &gt;= #{minGpa}
+            </if>
+        </where>
+        ORDER BY s.STU_LNAME ASC
+    </select>
+</mapper>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bike1.mapper.WeatherMapper">
+	
+    
+	<select id="countMaxWindSpeed_27b871f0-1f42-4215-9662-fb6e379805a8" parameterType="java.lang.Integer" resultMap="countMaxWindSpeedMap_fc338179-1723-4160-ac52-1a049e469c1c">
+        SELECT zip_code, count(*)
+        FROM weather
+        WHERE max_wind_speed_mph &gt;= #{maxWindSpeedMph}
+        GROUP BY zip_code
+    </select>
+	
+
+	<resultMap id="countMaxWindSpeedMap_fc338179-1723-4160-ac52-1a049e469c1c" type="java.util.Map">
+		<result column="zip_code" property="zipCode"/>
+		<result column="count(*)" property="windSpeedCount"/>
+	</resultMap>
+</mapper>

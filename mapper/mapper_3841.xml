@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackingorders.mapper.OrdersMapper">
+    
+  
+    <select id="getOldestOrder_182a04fd-6872-42ed-a320-5734e8866e52" resultMap="getOldestOrderMap_f5db4cda-c7b4-4aa6-990a-c2e7d0fcadb2">
+    SELECT order_id, customer_id 
+    FROM orders 
+    ORDER BY date_order_placed 
+    LIMIT 1
+  </select>
+    
+
+    <resultMap id="getOldestOrderMap_f5db4cda-c7b4-4aa6-990a-c2e7d0fcadb2" type="com.trackingorders.entity.OrdersEntity">
+        <result column="order_id" property="orderId"/>
+        <result column="customer_id" property="customerId"/>
+    </resultMap>
+</mapper>

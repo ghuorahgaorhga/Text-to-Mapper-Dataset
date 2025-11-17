@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.coffeeshop.mapper.HappyHourMemberMapper">
+    <resultMap id="HappyHourMemberWithMemberResultMap_b9320e22-fcf4-4730-b93d-2b34aa0701e0" type="com.coffeeshop.entity.HappyHourMemberEntity">
+        <result column="hhm_HH_ID" property="hHId"/>
+        <result column="hhm_Member_ID" property="memberId"/>
+        <result column="hhm_Total_amount" property="totalAmount"/>
+        <association javaType="com.coffeeshop.entity.MemberEntity" property="memberEntity">
+            <id column="m_Member_ID" property="memberId"/>
+            <result column="m_Name" property="name"/>
+            <result column="m_Membership_card" property="membershipCard"/>
+            <result column="m_Age" property="age"/>
+        </association>
+    </resultMap>
+
+    <select id="findParticipationsWithMemberDetails_31e4877d-bb01-413b-ab78-5707ebbee88b" parameterType="java.lang.String" resultMap="HappyHourMemberWithMemberResultMap_b9320e22-fcf4-4730-b93d-2b34aa0701e0">
+        SELECT
+            hhm.HH_ID as hhm_HH_ID,
+            hhm.Member_ID as hhm_Member_ID,
+            hhm.Total_amount as hhm_Total_amount,
+            m.Member_ID as m_Member_ID,
+            m.Name as m_Name,
+            m.Membership_card as m_Membership_card,
+            m.Age as m_Age
+        FROM
+            happy_hour_member hhm
+        JOIN
+            member m ON hhm.Member_ID = m.Member_ID
+        WHERE
+            m.Membership_card = #{membershipCard}
+    </select>
+</mapper>

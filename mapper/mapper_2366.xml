@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.filmrank.mapper.FilmMarketEstimationMapper">
+    <select id="getFilmMarketEstimationsByYear_606b943a-23d2-4f5e-82dc-02e87f4d053f" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT TYPE
+        FROM film_market_estimation
+        WHERE YEAR = #{year}
+    </select>
+</mapper>

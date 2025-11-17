@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackingorders.mapper.ShipmentsMapper">
+
+    <select id="findOrderIdsShippedAfterDate_db64d887-72ae-4564-9fa9-6e643bde90f1" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT order_id FROM shipments WHERE shipment_date &gt; #{shipmentDate}
+    </select>
+
+</mapper>

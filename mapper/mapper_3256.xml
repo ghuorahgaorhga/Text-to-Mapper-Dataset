@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customercomplaints.mapper.ComplaintsMapper">
+    <select id="countDistinctComplaintTypeCodes_c1850cca-84eb-45ee-8303-e3b8a0088578" resultType="java.lang.Integer">
+        SELECT count(DISTINCT complaint_type_code) FROM complaints
+    </select>
+</mapper>

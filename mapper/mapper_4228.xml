@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.studenttranscriptstracking.mapper.StudentsMapper">
+    <select id="findStudentsByCountryOrCellNumber_664c5fd5-5ed3-44e2-aaae-fb588e1bd0ea" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT t1.first_name
+        FROM students AS t1
+        JOIN addresses AS t2 ON t1.permanent_address_id = t2.address_id
+        WHERE t2.country = #{country} OR t1.cell_mobile_number = #{cellMobileNumber}
+    </select>
+</mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.baseball1.mapper.ParkMapper">
+    <select id="countParksByCity_14d9c502-75e8-4f79-92a0-c9fa88a1d512" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT count(*) FROM park WHERE city = #{city}
+    </select>
+</mapper>

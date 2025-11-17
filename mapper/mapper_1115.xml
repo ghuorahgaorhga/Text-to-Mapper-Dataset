@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.proteininstitute.mapper.BuildingMapper">
+
+  <select id="selectBuildings_9241d89b-8759-4eb1-b220-3ca307cf6282" parameterType="java.util.Map" resultType="java.lang.String">
+    SELECT name
+    FROM building
+    WHERE height_feet &gt;= #{heightFeet} AND floors &gt;= #{floors}
+  </select>
+
+</mapper>

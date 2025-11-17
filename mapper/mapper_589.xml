@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.matchseason.mapper.MatchSeasonMapper">
+    
+  
+    <select id="selectDefenderDraftDetails_3b866235-4a0c-42d9-a792-ce5e15a7bd5c" parameterType="java.util.Map" resultMap="selectDefenderDraftDetailsMap_db44787c-4f3d-47fd-9610-051bea268485">
+    SELECT Draft_Pick_Number, Draft_Class 
+    FROM match_season 
+    WHERE POSITION =  #{position}
+  </select>
+    
+
+    <resultMap id="selectDefenderDraftDetailsMap_db44787c-4f3d-47fd-9610-051bea268485" type="com.matchseason.entity.MatchSeasonEntity">
+        <result column="Draft_Pick_Number" property="draftPickNumber"/>
+        <result column="Draft_Class" property="draftClass"/>
+    </resultMap>
+</mapper>

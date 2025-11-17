@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.store1.mapper.InvoicesEntityMapper">
+    <resultMap id="InvoiceWithCustomerMap_8897d378-2f47-4a12-a04d-fe1018251ea0" type="com.store1.entity.InvoicesEntity">
+        <id column="invoice_id" property="id"/>
+        <result column="invoice_date" property="invoiceDate"/>
+        <result column="billing_country" property="billingCountry"/>
+        <result column="invoice_total" property="total"/>
+        <association javaType="com.store1.entity.CustomersEntity" property="customersEntity">
+            <id column="customer_id" property="id"/>
+            <result column="customer_first_name" property="firstName"/>
+            <result column="customer_last_name" property="lastName"/>
+        </association>
+    </resultMap>
+
+    <select id="findInvoicesByDynamicFilter_9cae8555-bf8a-4acf-aea9-9fb9463738e4" parameterType="map" resultMap="InvoiceWithCustomerMap_8897d378-2f47-4a12-a04d-fe1018251ea0">
+        SELECT
+            i.id as invoice_id, i.invoice_date, i.billing_country, i.total as invoice_total,
+            c.id as customer_id, c.first_name as customer_first_name, c.last_name as customer_last_name
+        FROM invoices i
+        JOIN customers c ON i.customer_id = c.id
+        <where>
+            <choose>
+                <when test="filterType == 'byCountry' and country != null">
+                    i.billing_country = #{country}
+                </when>
+                <when test="filterType == 'byValue' and value == 'high'">
+                    i.total &gt; 10.0
+                </when>
+                <when test="filterType == 'byValue' and value == 'low'">
+                    i.total &lt; 1.0
+                </when>
+            </choose>
+        </where>
+        ORDER BY i.total DESC
+    </select>
+</mapper>

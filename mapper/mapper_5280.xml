@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.realestaterentals.mapper.AddressesMapper">
+    <select id="selectCountryByFirstName_4c4f68f9-a398-440b-84d5-9dfa8022a76d" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT T1.country
+        FROM Addresses AS T1
+        JOIN Users AS T2 ON T1.address_id = T2.user_address_id
+        WHERE T2.first_name = #{firstName}
+    </select>
+</mapper>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.epinions1.mapper.ItemEntityMapper">
+    <resultMap id="ItemWithReviewsBatchResultMap_5d3fdb27-9feb-40a2-9a7a-f9993fdea6d6" type="com.epinions1.entity.ItemEntity">
+        <id column="item_id" property="iId"/>
+        <result column="item_title" property="title"/>
+        <collection ofType="com.epinions1.entity.ReviewEntity" property="reviewList">
+            <id column="review_aid" property="aId"/>
+            <result column="review_rating" property="rating"/>
+            <result column="user_id" property="uId"/>
+        </collection>
+    </resultMap>
+
+    <select id="findItemsByTitleInBatch_6bea781a-7dbc-4abe-ab6b-048100a17605" parameterType="java.util.List" resultMap="ItemWithReviewsBatchResultMap_5d3fdb27-9feb-40a2-9a7a-f9993fdea6d6">
+        SELECT
+            i.i_id as item_id,
+            i.title as item_title,
+            r.a_id as review_aid,
+            r.rating as review_rating,
+            r.u_id as user_id
+        FROM
+            item i
+        LEFT JOIN
+            review r ON i.i_id = r.i_id
+        WHERE
+            i.title IN
+        <foreach close=")" collection="list" item="title" open="(" separator=",">
+            #{title}
+        </foreach>
+        ORDER BY i.title, r.rating DESC
+    </select>
+</mapper>

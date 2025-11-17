@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.address1.mapper.CityMapper">
+    <resultMap id="CityWithStudentsResultMap_5f80614d-3d74-4c10-bcad-769c03627ac6" type="com.address1.entity.CityEntity">
+        <id column="c_city_code" property="cityCode"/>
+        <result column="c_city_name" property="cityName"/>
+        <result column="c_state" property="state"/>
+        <result column="c_country" property="country"/>
+        <collection ofType="com.address1.entity.StudentEntity" property="studentList">
+            <id column="s_stu_id" property="stuID"/>
+            <result column="s_lname" property="lname"/>
+            <result column="s_fname" property="fname"/>
+            <result column="s_age" property="age"/>
+        </collection>
+    </resultMap>
+
+    <select id="findCityWithStudents_8deade8b-3ecb-4a99-9a41-dbf5d33d441a" parameterType="java.lang.String" resultMap="CityWithStudentsResultMap_5f80614d-3d74-4c10-bcad-769c03627ac6">
+        SELECT
+            c.city_code as c_city_code,
+            c.city_name as c_city_name,
+            c.state as c_state,
+            c.country as c_country,
+            s.StuID as s_stu_id,
+            s.LName as s_lname,
+            s.Fname as s_fname,
+            s.Age as s_age
+        FROM City c
+        LEFT JOIN Student s ON c.city_code = s.city_code
+        WHERE c.city_code = #{cityCode}
+    </select>
+</mapper>

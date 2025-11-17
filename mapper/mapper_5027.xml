@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.aan1.mapper.PaperMapper">
+    
+    
+    <select id="findPapersByAuthors_994c6536-91ee-4b1e-84c9-7eb25e09692d" parameterType="java.util.Map" resultMap="findPapersByAuthorsMap_f1cc5175-88ee-4c02-8c92-25ed88f00720">
+        SELECT DISTINCT T1.title, T1.paper_id 
+        FROM Paper AS T1 
+        JOIN Author_list AS T2 ON T1.paper_id = T2.paper_id 
+        JOIN Author AS T3 ON T2.author_id = T3.author_id 
+        WHERE T3.name LIKE '%' || #{authorName1} || '%'
+           OR T3.name LIKE '%' || #{authorName2} || '%'
+    </select>
+    
+
+    <resultMap id="findPapersByAuthorsMap_f1cc5175-88ee-4c02-8c92-25ed88f00720" type="com.aan1.entity.PaperEntity">
+        <result column="title" property="title"/>
+        <result column="paper_id" property="paperId"/>
+    </resultMap>
+</mapper>

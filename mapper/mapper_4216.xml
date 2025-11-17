@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.studenttranscriptstracking.mapper.StudentMapper">
+    <select id="selectStudentsWithDifferentAddresses_2b57b50f-5def-4fc3-aad3-1711843509a6" resultType="java.lang.String">
+        SELECT first_name
+        FROM Students
+        WHERE current_address_id != permanent_address_id
+    </select>
+</mapper>

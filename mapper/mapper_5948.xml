@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.debate.mapper.PeopleMapper">
+    <resultMap id="PeopleResultMap_e6a2dce5-fc0b-4a84-86c4-fe2bb94f80a5" type="com.debate.entity.PeopleEntity">
+        <id column="People_ID" property="peopleId"/>
+        <result column="District" property="district"/>
+        <result column="Name" property="name"/>
+        <result column="Party" property="party"/>
+        <result column="Age" property="age"/>
+    </resultMap>
+
+    <select id="findPeopleByIds_7f30152d-b90d-4dcd-bc04-87230671bc15" parameterType="list" resultMap="PeopleResultMap_e6a2dce5-fc0b-4a84-86c4-fe2bb94f80a5">
+        SELECT People_ID, District, Name, Party, Age
+        FROM people
+        WHERE People_ID IN
+        <foreach close=")" collection="list" item="id" open="(" separator=",">
+            #{id}
+        </foreach>
+    </select>
+</mapper>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college2.mapper.StudentMapper">
+    <select id="findDepartmentWithHighestCount_1666e4c4-5bb6-4e49-9ee6-07e2f4c3d592" resultType="java.lang.String">
+        SELECT dept_name 
+        FROM student 
+        GROUP BY dept_name 
+        ORDER BY count(*) DESC 
+        LIMIT 1
+    </select>
+</mapper>

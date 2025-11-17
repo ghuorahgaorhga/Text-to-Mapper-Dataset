@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wedding.mapper.PeopleMapper">
+    <select id="getCountriesByAge_41a79f80-7039-4494-ad7f-94e33a93cb4c" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT country FROM people WHERE age &lt; #{age1}
+        INTERSECT
+        SELECT country FROM people WHERE age &gt; #{age2}
+    </select>
+</mapper>

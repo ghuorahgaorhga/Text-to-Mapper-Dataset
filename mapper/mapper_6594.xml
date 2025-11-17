@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.advertisingagencies.mapper.InvoicesMapper">
+    <resultMap id="InvoiceWithParentsResultMap_eb987d4f-d79b-454e-a551-07b42eff31e3" type="com.advertisingagencies.entity.InvoicesEntity">
+        <id column="invoice_id" property="invoiceId"/>
+        <result column="invoice_status" property="invoiceStatus"/>
+        <result column="invoice_details" property="invoiceDetails"/>
+        <association columnPrefix="client_" javaType="com.advertisingagencies.entity.ClientsEntity" property="clientsEntity">
+            <id column="id" property="clientId"/>
+            <result column="sic_code" property="sicCode"/>
+            <result column="details" property="clientDetails"/>
+            <association columnPrefix="agency_" javaType="com.advertisingagencies.entity.AgenciesEntity" property="agenciesEntity">
+                <id column="id" property="agencyId"/>
+                <result column="details" property="agencyDetails"/>
+            </association>
+        </association>
+    </resultMap>
+
+    <select id="findInvoiceWithClientAndAgency_be69a59c-154d-4c5e-8470-dab424221f25" parameterType="java.lang.Integer" resultMap="InvoiceWithParentsResultMap_eb987d4f-d79b-454e-a551-07b42eff31e3">
+        SELECT
+            i.invoice_id, i.invoice_status, i.invoice_details,
+            c.client_id as client_id, c.sic_code as client_sic_code, c.client_details as client_details,
+            a.agency_id as agency_id, a.agency_details as agency_details
+        FROM Invoices i
+        JOIN Clients c ON i.client_id = c.client_id
+        JOIN Agencies a ON c.agency_id = a.agency_id
+        WHERE i.invoice_id = #{invoiceId}
+    </select>
+</mapper>

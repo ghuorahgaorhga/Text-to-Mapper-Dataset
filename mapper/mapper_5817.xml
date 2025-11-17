@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackinggrantsforresearch.mapper.DocumentsMapper">
+    <resultMap id="documentWithGrantResultMap_7291dc22-4ebb-4cac-a683-c3ded3438975" type="com.trackinggrantsforresearch.entity.DocumentsEntity">
+        <id column="doc_id" property="documentId"/>
+        <result column="doc_type" property="documentTypeCode"/>
+        <result column="sent_date" property="sentDate"/>
+        <association javaType="com.trackinggrantsforresearch.entity.GrantsEntity" property="grantsEntity">
+            <id column="grant_id" property="grantId"/>
+            <result column="grant_amount" property="grantAmount"/>
+            <result column="org_id" property="organisationId"/>
+        </association>
+    </resultMap>
+
+    <select id="findDocsByGrantOrganisation_89e1fcda-9e5f-4ba6-b2fc-69d0b23df2da" parameterType="map" resultMap="documentWithGrantResultMap_7291dc22-4ebb-4cac-a683-c3ded3438975">
+        SELECT
+            d.document_id as doc_id,
+            d.document_type_code as doc_type,
+            d.sent_date,
+            g.grant_id,
+            g.grant_amount,
+            g.organisation_id as org_id
+        FROM
+            Documents d
+        JOIN
+            Grants g ON d.grant_id = g.grant_id
+        <where>
+            <if test="documentTypeCode != null">
+                d.document_type_code = #{documentTypeCode}
+            </if>
+            <if test="organisationId != null">
+                AND g.organisation_id = #{organisationId}
+            </if>
+        </where>
+    </select>
+</mapper>

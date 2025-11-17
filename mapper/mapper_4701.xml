@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vehiclerent.mapper.VehiclesMapper">
+    
+    
+    <select id="selectVehiclesWithBetterHighwayFuelEconomy_a3d8e667-93dc-4af7-8e96-f3e48489b39e" resultMap="selectVehiclesWithBetterHighwayFuelEconomyMap_df1b64da-b961-4847-920d-c62a9237b7ea">
+        SELECT name, model_year
+        FROM vehicles
+        WHERE city_fuel_economy_rate &lt;= highway_fuel_economy_rate
+    </select>
+    
+
+    <resultMap id="selectVehiclesWithBetterHighwayFuelEconomyMap_df1b64da-b961-4847-920d-c62a9237b7ea" type="com.vehiclerent.entity.VehiclesEntity">
+        <result column="name" property="name"/>
+        <result column="model_year" property="modelYear"/>
+    </resultMap>
+</mapper>

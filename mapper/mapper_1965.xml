@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sportscompetition.dao.ClubMapper">
+
+    <select id="listDistinctRegion_0abcf84b-6875-4eb7-bb95-fa50c129aa79" resultType="java.lang.String">
+        SELECT DISTINCT Region 
+        FROM club 
+        ORDER BY Region ASC
+    </select>
+
+</mapper>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college3.mapper.CourseMapper">
+  <select id="getCoursesWithAtLeastFiveEnrollments_b4fcfa3d-20d1-4cea-89cd-bde80cb018de" resultType="java.lang.String">
+    SELECT T1.CName 
+    FROM COURSE AS T1 
+    JOIN ENROLLED_IN AS T2 
+    ON T1.CID  =  T2.CID 
+    GROUP BY T2.CID 
+    HAVING COUNT(*)  &gt;=  5
+  </select>
+</mapper>

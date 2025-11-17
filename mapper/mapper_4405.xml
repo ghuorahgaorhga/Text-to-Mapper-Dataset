@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.network1.mapper">
+  <select id="countLikesByStudentName_efba248e-fa09-420f-b429-b9499fa01a48" parameterType="java.lang.String" resultType="java.lang.Integer">
+    SELECT count(*) 
+    FROM Likes AS T1 
+    JOIN Highschooler AS T2 ON T1.student_id = T2.id 
+    WHERE T2.name = #{name}
+  </select>
+</mapper>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.warehouse1.mapper.WarehousesMapper">
+    <resultMap id="WarehouseWithBoxesResultMap_a0881322-1676-49fa-988e-e4c17f607611" type="com.warehouse1.entity.WarehousesEntity">
+        <id column="w_code" property="code"/>
+        <result column="w_location" property="location"/>
+        <collection ofType="com.warehouse1.entity.BoxesEntity" property="boxesList">
+            <id column="b_code" property="code"/>
+            <result column="b_contents" property="contents"/>
+            <result column="b_value" property="value"/>
+        </collection>
+    </resultMap>
+
+    <select id="findWarehousesByLocationsWithBoxes_5b31af4c-c9c0-4fff-9e6f-ef71dfb5319b" parameterType="list" resultMap="WarehouseWithBoxesResultMap_a0881322-1676-49fa-988e-e4c17f607611">
+        SELECT
+            w.Code as w_code,
+            w.Location as w_location,
+            b.Code as b_code,
+            b.Contents as b_contents,
+            b.Value as b_value
+        FROM
+            Warehouses w
+        LEFT JOIN
+            Boxes b ON w.Code = b.Warehouse
+        WHERE
+            w.Location IN
+        <foreach close=")" collection="list" item="loc" open="(" separator=",">
+            #{loc}
+        </foreach>
+        ORDER BY w.Location, b.Code
+    </select>
+</mapper>

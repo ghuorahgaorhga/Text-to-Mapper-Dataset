@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.countrylanguage.mapper.LanguagesMapper">
+    <select id="selectLanguagesSpokenByAtLeastTwoCountries_b58db8ad-f1f7-4c83-8aac-2f5499134113" resultType="java.lang.String">
+        SELECT T2.name
+        FROM official_languages AS T1
+        JOIN languages AS T2 ON T1.language_id = T2.id
+        GROUP BY T2.id
+        HAVING COUNT(*) &gt;= 2
+    </select>
+</mapper>

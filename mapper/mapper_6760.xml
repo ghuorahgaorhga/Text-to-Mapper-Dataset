@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.singcontest.mapper.ParticipantsMapper">
+    <resultMap id="ParticipantResultMap_b37ea16d-7a5a-4297-9189-3a735682419b" type="com.singcontest.entity.ParticipantsEntity">
+        <id column="id" property="id"/>
+        <result column="name" property="name"/>
+        <result column="popularity" property="popularity"/>
+    </resultMap>
+
+    <select id="findParticipantsByCriteria_30e7e7dc-c1b7-431e-beca-3478feeb4849" parameterType="map" resultMap="ParticipantResultMap_b37ea16d-7a5a-4297-9189-3a735682419b">
+        SELECT DISTINCT
+            p.id, p.name, p.popularity
+        FROM
+            participants p
+        JOIN
+            performance_score ps ON p.id = ps.participant_id
+        JOIN
+            songs s ON ps.songs_id = s.id
+        <where>
+            <if test="artist != null and artist != ''">
+                s.original_artist = #{artist}
+            </if>
+            <if test="language != null and language != ''">
+                AND s.language LIKE #{language}
+            </if>
+        </where>
+    </select>
+</mapper>

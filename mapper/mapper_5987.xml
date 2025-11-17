@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hospital1.mapper.PatientEntityMapper">
+    <resultMap id="PatientDetailsResultMap_ace771bf-4d56-484d-a20b-8719319efb0b" type="com.hospital1.entity.PatientEntity">
+        <id column="patient_ssn" property="sSN"/>
+        <result column="patient_name" property="name"/>
+        <result column="patient_address" property="address"/>
+        <collection ofType="com.hospital1.entity.AppointmentEntity" property="appointmentList">
+            <id column="appt_id" property="appointmentID"/>
+            <result column="appt_start" property="start"/>
+            <result column="appt_room" property="examinationRoom"/>
+            <association javaType="com.hospital1.entity.PhysicianEntity" property="physicianEntity">
+                <id column="physician_id" property="employeeID"/>
+                <result column="physician_name" property="name"/>
+            </association>
+            </collection>
+            <collection ofType="com.hospital1.entity.PrescribesEntity" property="prescribesList">
+                <result column="pres_dose" property="dose"/>
+                <result column="pres_date" property="date"/>
+                <association javaType="com.hospital1.entity.MedicationEntity" property="medicationEntity">
+                    <id column="med_code" property="code"/>
+                    <result column="med_name" property="name"/>
+                    <result column="med_brand" property="brand"/>
+                </association>
+        </collection>
+    </resultMap>
+
+    <select id="findPatientDetailsBySSN_2ac2a0f1-05cc-494d-ac4f-7c434af440a6" parameterType="java.lang.Integer" resultMap="PatientDetailsResultMap_ace771bf-4d56-484d-a20b-8719319efb0b">
+        SELECT
+            pt.SSN as patient_ssn,
+            pt.Name as patient_name,
+            pt.Address as patient_address,
+            a.AppointmentID as appt_id,
+            a.Start as appt_start,
+            a.ExaminationRoom as appt_room,
+            ph.EmployeeID as physician_id,
+            ph.Name as physician_name,
+            pr.Dose as pres_dose,
+            pr.Date as pres_date,
+            m.Code as med_code,
+            m.Name as med_name,
+            m.Brand as med_brand
+        FROM
+            Patient pt
+        LEFT JOIN Appointment a ON pt.SSN = a.Patient
+        LEFT JOIN Physician ph ON a.Physician = ph.EmployeeID
+        LEFT JOIN Prescribes pr ON a.AppointmentID = pr.Appointment
+        LEFT JOIN Medication m ON pr.Medication = m.Code
+        WHERE
+            pt.SSN = #{sSN}
+        ORDER BY
+            a.Start DESC
+    </select>
+</mapper>

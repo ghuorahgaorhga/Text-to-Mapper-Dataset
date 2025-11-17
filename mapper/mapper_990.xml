@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ridingclub.mapper.PlayerMapper">
+    
+
+    
+    <select id="selectPlayersByNotOccupation_3593ed77-eaca-4d0c-b16f-2db26432f00b" parameterType="java.lang.String" resultMap="selectPlayersByNotOccupationMap_aa7e9411-911e-4189-9b8d-376eb6f8458e">
+        SELECT Player_name, residence 
+        FROM player
+        WHERE Occupation != #{occupation}
+    </select>
+    
+
+
+    <resultMap id="selectPlayersByNotOccupationMap_aa7e9411-911e-4189-9b8d-376eb6f8458e" type="com.ridingclub.entity.PlayerEntity">
+        <result column="Player_name" property="playerName"/>
+        <result column="residence" property="residence"/>
+    </resultMap>
+</mapper>

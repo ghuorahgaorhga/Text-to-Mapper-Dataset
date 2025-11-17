@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.productsgencharacteristics.mapper.RefProductCategoriesMapper">
+
+    <select id="selectUnitOfMeasureByProductCategoryCode_5960cf10-8dcd-49ef-8a69-0257e53f13ee" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT unit_of_measure
+        FROM ref_product_categories
+        WHERE product_category_code = #{productCategoryCode}
+    </select>
+
+</mapper>

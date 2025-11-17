@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.architecture.mapper.ArchitectMapper">
+    
+    
+    <select id="getDistinctArchitects_5754b858-7fd4-48dc-ab85-61704212b1f7" resultMap="getDistinctArchitectsMap_4fab980f-c747-4899-8020-b9c8d4fc646c">
+        SELECT DISTINCT T1.name, T1.nationality 
+        FROM architect AS T1 
+        JOIN mill AS T2 ON T1.id = T2.architect_id
+    </select>
+    
+
+    <resultMap id="getDistinctArchitectsMap_4fab980f-c747-4899-8020-b9c8d4fc646c" type="com.architecture.entity.ArchitectEntity">
+        <result column="name" property="name"/>
+        <result column="nationality" property="nationality"/>
+    </resultMap>
+</mapper>

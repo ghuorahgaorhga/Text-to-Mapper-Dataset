@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college2.mapper.DepartmentMapper">
+    
+    
+    <select id="findDepartmentWithHighestBudget_e303b45e-e529-4288-a954-0549f9583e93" resultMap="findDepartmentWithHighestBudgetMap_001ba863-ee1c-4ee9-bedb-0887c3c12867">
+        SELECT dept_name ,  building 
+        FROM department 
+        ORDER BY budget DESC 
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="findDepartmentWithHighestBudgetMap_001ba863-ee1c-4ee9-bedb-0887c3c12867" type="com.college2.entity.DepartmentEntity">
+        <result column="dept_name" property="deptName"/>
+        <result column="building" property="building"/>
+    </resultMap>
+</mapper>

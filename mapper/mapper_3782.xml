@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.activity1.mapper.ActivityMapper">
+    <select id="countActivities_3fbdd977-1ab0-435b-9bac-6ba405e0fb4a" resultType="java.lang.Integer">
+        SELECT count(*) FROM Activity
+    </select>
+</mapper>

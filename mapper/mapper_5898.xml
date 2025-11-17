@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.journalcommittee.mapper.JournalMapper">
+    <resultMap id="JournalDetailResultMap_d4729e68-4e49-4ab1-82af-5104d5cac7f0" type="com.journalcommittee.entity.JournalEntity">
+        <id column="journal_id" property="journalId"/>
+        <result column="journal_date" property="date"/>
+        <result column="journal_theme" property="theme"/>
+        <result column="journal_sales" property="sales"/>
+        <association javaType="com.journalcommittee.entity.JournalCommitteeEntity" property="journalCommitteeEntity">
+            <result column="work_type" property="workType"/>
+            <association javaType="com.journalcommittee.entity.EditorEntity" property="editorEntity">
+                <id column="editor_id" property="editorId"/>
+                <result column="editor_name" property="name"/>
+                <result column="editor_age" property="age"/>
+            </association>
+        </association>
+    </resultMap>
+
+    <select id="findJournalWithTitleEditorById_e0fe772c-a068-46a8-93bf-cf621b5ffe5d" parameterType="int" resultMap="JournalDetailResultMap_d4729e68-4e49-4ab1-82af-5104d5cac7f0">
+        SELECT
+            j.Journal_ID as journal_id,
+            j.Date as journal_date,
+            j.Theme as journal_theme,
+            j.Sales as journal_sales,
+            jc.Work_Type as work_type,
+            e.Editor_ID as editor_id,
+            e.Name as editor_name,
+            e.Age as editor_age
+        FROM
+            journal j
+        JOIN
+            journal_committee jc ON j.Journal_ID = jc.Journal_ID
+        JOIN
+            editor e ON jc.Editor_ID = e.Editor_ID
+        WHERE
+            j.Journal_ID = #{journalId} AND jc.Work_Type = 'Title'
+    </select>
+</mapper>

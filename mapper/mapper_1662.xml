@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.restaurant1.mapper.StudentMapper">
+	
+    
+	<select id="selectMajorWithStudentCounts_0785a320-4625-443b-b0cb-b529b2cc7814" parameterType="java.util.Map" resultMap="selectMajorWithStudentCountsMap_a00ba665-a63f-407d-bb41-73f720032129">
+        SELECT Major, count(*)
+        FROM Student
+        GROUP BY Major
+        HAVING count(Major) BETWEEN #{minCount} AND #{maxCount}
+    </select>
+	
+
+	<resultMap id="selectMajorWithStudentCountsMap_a00ba665-a63f-407d-bb41-73f720032129" type="java.util.Map">
+		<result column="Major" property="major"/>
+		<result column="count(*)" property="studentCount"/>
+	</resultMap>
+</mapper>

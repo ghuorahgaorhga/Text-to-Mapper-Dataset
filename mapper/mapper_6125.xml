@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music1.mapper.ArtistEntityMapper">
+    <resultMap id="ArtistResultMap_c12f942f-4157-4647-a951-ab210da68327" type="com.music1.entity.ArtistEntity">
+        <id column="artist_name" property="artistName"/>
+        <result column="country" property="country"/>
+        <result column="gender" property="gender"/>
+        <result column="preferred_genre" property="preferredGenre"/>
+    </resultMap>
+
+    <select id="findArtistsByCountries_4e8c03f5-c56f-4fb3-a0bd-039d33a12562" parameterType="map" resultMap="ArtistResultMap_c12f942f-4157-4647-a951-ab210da68327">
+        SELECT
+            artist_name, country, gender, preferred_genre
+        FROM
+            artist
+        WHERE
+            country IN
+        <foreach close=")" collection="countryList" item="country" open="(" separator=",">
+            #{country}
+        </foreach>
+    </select>
+</mapper>

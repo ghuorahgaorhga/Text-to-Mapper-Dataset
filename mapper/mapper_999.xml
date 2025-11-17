@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ridingclub.mapper.PlayerCoachMapper">
+
+  <resultMap id="selectPlayerAndCoachNamesMap_0cb949bb-7794-47d4-b2f1-cd986f83433e" type="com.ridingclub.entity.PlayerEntity">
+    <result column="Player_name" property="playerName"/>
+    <association javaType="com.ridingclub.entity.PlayerCoachEntity" property="playerCoachEntity">
+    <association javaType="com.ridingclub.entity.CoachEntity" property="coachEntity">
+      <result column="coach_name" property="coachName"/>
+    </association>
+    </association>
+  </resultMap>
+  <select id="selectPlayerAndCoachNames_acadadff-c4e0-4d87-b323-bf5cf18fd79f" resultMap="selectPlayerAndCoachNamesMap_0cb949bb-7794-47d4-b2f1-cd986f83433e">
+    SELECT T3.Player_name, T2.coach_name
+    FROM player_coach AS T1
+    JOIN coach AS T2 ON T1.Coach_ID = T2.Coach_ID
+    JOIN player AS T3 ON T1.Player_ID = T3.Player_ID
+    ORDER BY T3.Votes DESC
+  </select>
+</mapper>

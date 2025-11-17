@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.advertisingagencies.mapper.AgenciesMapper">
+    <resultMap id="AgencyWithClientsAndInvoicesResultMap_6b40e097-3e4a-422c-ad42-0ed17cf64ffa" type="com.advertisingagencies.entity.AgenciesEntity">
+        <id column="agency_id" property="agencyId"/>
+        <result column="agency_details" property="agencyDetails"/>
+        <collection columnPrefix="client_" ofType="com.advertisingagencies.entity.ClientsEntity" property="clientsList">
+            <id column="id" property="clientId"/>
+            <result column="agency_id" property="agencyId"/>
+            <result column="sic_code" property="sicCode"/>
+            <result column="details" property="clientDetails"/>
+            <collection columnPrefix="invoice_" ofType="com.advertisingagencies.entity.InvoicesEntity" property="invoicesList">
+                <id column="id" property="invoiceId"/>
+                <result column="client_id" property="clientId"/>
+                <result column="status" property="invoiceStatus"/>
+                <result column="details" property="invoiceDetails"/>
+            </collection>
+        </collection>
+    </resultMap>
+
+    <select id="findAgencyWithFilteredClients_7cb67ff6-da09-45e2-b598-d9192113a306" parameterType="map" resultMap="AgencyWithClientsAndInvoicesResultMap_6b40e097-3e4a-422c-ad42-0ed17cf64ffa">
+        SELECT
+            a.agency_id,
+            a.agency_details,
+            c.client_id as client_id,
+            c.agency_id as client_agency_id,
+            c.sic_code as client_sic_code,
+            c.client_details as client_details,
+            i.invoice_id as invoice_id,
+            i.client_id as invoice_client_id,
+            i.invoice_status as invoice_status,
+            i.invoice_details as invoice_details
+        FROM
+            Agencies a
+        LEFT JOIN Clients c ON a.agency_id = c.agency_id
+        LEFT JOIN Invoices i ON c.client_id = i.client_id
+        <where>
+            a.agency_id = #{agencyId}
+            <if test="sicCode != null and sicCode != ''">
+                AND c.sic_code = #{sicCode}
+            </if>
+            <if test="invoiceStatuses != null and !invoiceStatuses.isEmpty()">
+                AND i.invoice_status IN
+                <foreach close=")" collection="invoiceStatuses" item="status" open="(" separator=",">
+                    #{status}
+                </foreach>
+            </if>
+        </where>
+        ORDER BY c.client_id, i.invoice_id
+    </select>
+</mapper>

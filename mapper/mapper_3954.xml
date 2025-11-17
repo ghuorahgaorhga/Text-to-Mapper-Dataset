@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pets1.mapper.StudentMapper">
+    <select id="findAverageAgeOfStudentsWithoutPets_066c4897-9526-49a7-80ee-8fca0737f4b3" resultType="java.lang.Double">
+        SELECT AVG(age) 
+        FROM student 
+        WHERE stuid NOT IN (SELECT stuid FROM has_pet)
+    </select>
+</mapper>

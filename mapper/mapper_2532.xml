@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.network2.mapper.PersonMapper">
+    
+  
+    <select id="selectFriendsOlderThanAverage_58d3bb96-c74f-451f-8014-b81d86fc3e67" resultMap="selectFriendsOlderThanAverageMap_76ad7260-9308-4c4b-9d76-c7e33622796d">
+    SELECT DISTINCT T2.name, T2.friend, T1.age
+    FROM Person AS T1
+    JOIN PersonFriend AS T2 ON T1.name = T2.friend
+    WHERE T1.age &gt; (SELECT avg(age) FROM person)
+  </select>
+    
+
+    <resultMap id="selectFriendsOlderThanAverageMap_76ad7260-9308-4c4b-9d76-c7e33622796d" type="com.network2.entity.PersonfriendEntity">
+        <result column="name" property="name"/>
+        <result column="friend" property="friend"/>
+        <association javaType="com.network2.entity.PersonEntity" property="personEntity">
+            <result column="age" property="age"/>
+        </association>
+    </resultMap>
+</mapper>

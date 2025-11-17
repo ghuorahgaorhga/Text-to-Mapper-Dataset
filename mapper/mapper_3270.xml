@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.workshoppaper.mapper.AcademicMapper">
+    <select id="getTopSubmissionResult_d234277f-016c-44b1-ba2c-e2cc7d54eb19" resultType="java.lang.String">
+        SELECT T1.Result 
+        FROM acceptance AS T1 
+        JOIN submission AS T2 
+        ON T1.Submission_ID = T2.Submission_ID 
+        ORDER BY T2.Scores DESC 
+        LIMIT 1
+    </select>
+</mapper>

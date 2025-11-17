@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.decorationcompetition.mapper.CollegeMapper">
+    <resultMap id="CollegeDetailsResultMap_d3acf92f-c1b5-4e2d-afb6-cac4a76166c8" type="com.decorationcompetition.entity.CollegeEntity">
+        <id column="c_college_id" property="collegeId"/>
+        <result column="c_name" property="name"/>
+        <collection ofType="com.decorationcompetition.entity.MemberEntity" property="memberList">
+            <id column="m_member_id" property="memberId"/>
+            <result column="m_name" property="name"/>
+            <association javaType="com.decorationcompetition.entity.RoundEntity" property="roundEntity">
+                <id column="r_round_id" property="roundId"/>
+                <result column="r_decoration_theme" property="decorationTheme"/>
+                <result column="r_rank_in_round" property="rankInRound"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findFullCollegeDetailsByLocation_c8fef78a-dce9-41b8-918a-f8f94b60ff23" parameterType="java.lang.String" resultMap="CollegeDetailsResultMap_d3acf92f-c1b5-4e2d-afb6-cac4a76166c8">
+        SELECT
+            c.College_ID as c_college_id,
+            c.Name as c_name,
+            m.Member_ID as m_member_id,
+            m.Name as m_name,
+            r.Round_ID as r_round_id,
+            r.Decoration_Theme as r_decoration_theme,
+            r.Rank_in_Round as r_rank_in_round
+        FROM
+            college c
+        LEFT JOIN
+            member m ON c.College_ID = m.College_ID
+        LEFT JOIN
+            round r ON m.Member_ID = r.Member_ID
+        WHERE
+            c.College_Location = #{location}
+    </select>
+</mapper>

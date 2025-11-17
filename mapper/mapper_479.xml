@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chinook1.mapper.CustomerMapper">
+
+  <resultMap id="selectEmployeesServingAtLeastTenCustomersMap_143a7629-814d-4f96-a522-d974db062b66" type="com.chinook1.entity.CustomerEntity">
+    <result column="FirstName" property="firstName"/>
+    <result column="SupportRepId" property="supportRepId"/>
+  </resultMap>
+  <select id="selectEmployeesServingAtLeastTenCustomers_475474a9-2bc5-40dd-a9b2-a3846987936e" resultMap="selectEmployeesServingAtLeastTenCustomersMap_143a7629-814d-4f96-a522-d974db062b66">
+    SELECT T1.FirstName , T1.SupportRepId 
+    FROM CUSTOMER AS T1 
+    JOIN EMPLOYEE AS T2 ON T1.SupportRepId = T2.EmployeeId 
+    GROUP BY T1.SupportRepId
+    HAVING COUNT(*) &gt;= 10
+  </select>
+
+</mapper>

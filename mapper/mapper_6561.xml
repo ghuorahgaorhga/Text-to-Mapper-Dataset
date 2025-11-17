@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.programshare.mapper.ProgramMapper">
+    <resultMap id="ProgramWithBroadcastsResultMap_019c4044-5ce5-4fdc-ab98-9ec3362f46c9" type="com.programshare.entity.ProgramEntity">
+        <id column="p_program_id" property="programId"/>
+        <result column="p_name" property="name"/>
+        <result column="p_origin" property="origin"/>
+        <collection ofType="com.programshare.entity.BroadcastEntity" property="broadcastList">
+            <result column="b_time_of_day" property="timeOfDay"/>
+            <association javaType="com.programshare.entity.ChannelEntity" property="channelEntity">
+                <id column="c_channel_id" property="channelId"/>
+                <result column="c_name" property="name"/>
+                <result column="c_owner" property="owner"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findProgramWithBroadcasts_8d3e072c-1d91-4013-8259-0592e036b82f" parameterType="map" resultMap="ProgramWithBroadcastsResultMap_019c4044-5ce5-4fdc-ab98-9ec3362f46c9">
+        SELECT
+            p.Program_ID as p_program_id,
+            p.Name as p_name,
+            p.Origin as p_origin,
+            b.Time_of_day as b_time_of_day,
+            c.Channel_ID as c_channel_id,
+            c.Name as c_name,
+            c.Owner as c_owner
+        FROM
+            program p
+        LEFT JOIN
+            broadcast b ON p.Program_ID = b.Program_ID
+        LEFT JOIN
+            channel c ON b.Channel_ID = c.Channel_ID
+        <where>
+            <if test="programName != null and programName != ''">
+                p.Name = #{programName}
+            </if>
+            <if test="timeOfDay != null and timeOfDay != ''">
+                AND b.Time_of_day = #{timeOfDay}
+            </if>
+        </where>
+    </select>
+</mapper>

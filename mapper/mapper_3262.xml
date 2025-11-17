@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.workshoppaper.mapper.SubmissionMapper">
+    
+
+  
+    <select id="getAuthorsAndColleges_e9453551-9ad7-4e02-a85a-cd1dccafd544" resultMap="getAuthorsAndCollegesMap_69620015-6a2e-47dd-be4e-5de2b196ece6">
+    SELECT Author, College FROM submission
+  </select>
+    
+
+
+    <resultMap id="getAuthorsAndCollegesMap_69620015-6a2e-47dd-be4e-5de2b196ece6" type="com.workshoppaper.entity.SubmissionEntity">
+        <result column="Author" property="author"/>
+        <result column="College" property="college"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.planet1.mapper.PlanetMapper">
+  <select id="selectPlanetsWithOneClearance_6385546a-0879-4eaa-9314-27a8b3789eac" resultType="java.lang.String">
+    SELECT T3.Name
+    FROM Has_Clearance AS T1
+    JOIN Employee AS T2 ON T1.Employee = T2.EmployeeID
+    JOIN Planet AS T3 ON T1.Planet = T3.PlanetID
+    GROUP BY T1.Planet
+    HAVING count(*) = 1
+  </select>
+</mapper>

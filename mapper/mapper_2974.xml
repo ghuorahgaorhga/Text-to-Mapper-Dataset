@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.manufactory1.mapper.ManufacturersMapper">
+    <select id="selectDistinctHeadquarters_a9d7a656-4ead-47df-bacc-c673a6394095" resultType="java.lang.String">
+        SELECT DISTINCT headquarter FROM manufacturers
+    </select>
+</mapper>

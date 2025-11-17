@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bakery1.mapper.GoodsMapper">
+	
+    
+	<select id="countGoodsByFood_f674a601-60b8-4236-b910-6064dc1dc15b" resultMap="countGoodsByFoodMap_66a20744-f8ce-4a8b-812d-428ccde2a9f7">
+        SELECT count(*),food FROM goods GROUP BY food
+    </select>
+	
+
+	<resultMap id="countGoodsByFoodMap_66a20744-f8ce-4a8b-812d-428ccde2a9f7" type="java.util.Map">
+		<result column="count(*)" property="goodCount"/>
+		<result column="food" property="food"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smallbank1.mapper.AccountMapper">
+    <select id="getCheckingBalanceByOwnerName_654914ea-fdec-4532-abed-6e495683ce84" parameterType="java.lang.String" resultType="java.lang.Float">
+        SELECT T2.balance FROM accounts AS T1 
+        JOIN checking AS T2 ON T1.custid = T2.custid 
+        WHERE T1.name LIKE '%' || #{name} || '%'
+    </select>
+</mapper>

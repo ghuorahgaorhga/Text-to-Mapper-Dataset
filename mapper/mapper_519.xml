@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.medicineenzymeinteraction.mapper.MedicineMapper">
+    
+  
+    <select id="getMedicinesWithEnzymeInteractions_5055a148-8745-4511-99a1-961fc9f230ab" resultMap="getMedicinesWithEnzymeInteractionsMap_187b82e1-bb2d-4805-829c-5672288221f0">
+    SELECT T1.id, T1.Name
+    FROM medicine AS T1
+    JOIN medicine_enzyme_interaction AS T2 ON T2.medicine_id = T1.id
+    GROUP BY T1.id
+    HAVING COUNT(*) &gt;= 2
+  </select>
+    
+
+    <resultMap id="getMedicinesWithEnzymeInteractionsMap_187b82e1-bb2d-4805-829c-5672288221f0" type="com.medicineenzymeinteraction.entity.MedicineEntity">
+        <result column="id" property="id"/>
+        <result column="Name" property="name"/>
+    </resultMap>
+</mapper>

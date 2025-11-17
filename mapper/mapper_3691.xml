@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trainstation.mapper.StationMapper">
+	
+    
+	<select id="selectAverageAndMaxPassengers_1ca6534e-356d-4720-a629-bc93a3901ef5" parameterType="java.util.Map" resultMap="selectAverageAndMaxPassengersMap_2ce34d1e-820d-4226-a038-81e272d02841">
+        SELECT avg(total_passengers),
+               max(total_passengers)
+        FROM station
+        WHERE LOCATION = #{location1}
+           OR LOCATION = #{location2}
+    </select>
+	
+
+	<resultMap id="selectAverageAndMaxPassengersMap_2ce34d1e-820d-4226-a038-81e272d02841" type="java.util.Map">
+		<result column="avg(total_passengers)" property="avgTotalPassengers"/>
+		<result column="max(total_passengers)" property="maxTotalPassengers"/>
+	</resultMap>
+</mapper>

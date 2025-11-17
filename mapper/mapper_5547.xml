@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bookpress.mapper.PressMapper">
+
+  <select id="listAllPressNamesByYearlyProfits_23d1e001-fa86-48d1-b55f-bfbacf30ec5c" resultType="java.lang.String">
+    SELECT name
+    FROM press
+    ORDER BY year_profits_billion DESC
+  </select>
+
+</mapper>

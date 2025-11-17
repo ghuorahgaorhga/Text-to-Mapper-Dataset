@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.partypeople.mapper.PartyMapper">
+    <select id="selectMinistersByOfficeDates_5013527a-39a1-43d2-a460-eb6c89a53cf3" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT minister 
+        FROM party 
+        WHERE took_office  &gt;  #{tookOfficeAfter} 
+        OR took_office  &lt;  #{tookOfficeBefore}
+    </select>
+</mapper>

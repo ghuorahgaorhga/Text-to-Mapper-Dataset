@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.loan1.mapper.BankMapper">
+    
+    
+    <select id="findCityAndStateByBranchName_3d8eb8b5-bdb2-421e-b522-b1486313bce3" parameterType="java.lang.String" resultMap="findCityAndStateByBranchNameMap_9ccf593f-b92f-43f6-822d-7ed9beb7f5cd">
+        SELECT city, state FROM bank WHERE bname = #{bname}
+    </select>
+    
+
+    <resultMap id="findCityAndStateByBranchNameMap_9ccf593f-b92f-43f6-822d-7ed9beb7f5cd" type="com.loan1.entity.BankEntity">
+        <result column="city" property="city"/>
+        <result column="state" property="state"/>
+    </resultMap>
+</mapper>

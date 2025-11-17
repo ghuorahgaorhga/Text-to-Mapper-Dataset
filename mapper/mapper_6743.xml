@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.realestaterentals.mapper.PropertiesEntityMapper">
+    <resultMap id="PropertyDetailsResultMap_267955dd-9df3-4b6b-9aa3-148d9d8474d3" type="com.realestaterentals.entity.PropertiesEntity">
+        <id column="property_id" property="propertyId"/>
+        <result column="property_name" property="propertyName"/>
+        <result column="property_description" property="propertyDescription"/>
+        <result column="price_min" property="priceMin"/>
+        <result column="price_max" property="priceMax"/>
+        <result column="room_count" property="roomCount"/>
+        <association javaType="com.realestaterentals.entity.AddressesEntity" property="addressesEntity">
+            <id column="address_id" property="addressId"/>
+            <result column="line_1_number_building" property="line1NumberBuilding"/>
+            <result column="line_2_number_street" property="line2NumberStreet"/>
+            <result column="town_city" property="townCity"/>
+            <result column="country" property="country"/>
+        </association>
+        <association javaType="com.realestaterentals.entity.RefPropertyTypesEntity" property="refPropertyTypesEntity">
+            <id column="property_type_code" property="propertyTypeCode"/>
+            <result column="property_type_description" property="propertyTypeDescription"/>
+        </association>
+    </resultMap>
+
+    <select id="findPropertiesByDynamicCriteria_b864e680-5980-4ef3-8746-2503c1a3dd06" parameterType="map" resultMap="PropertyDetailsResultMap_267955dd-9df3-4b6b-9aa3-148d9d8474d3">
+        SELECT
+            p.property_id, p.property_name, p.property_description, p.price_min, p.price_max, p.room_count,
+            a.address_id, a.line_1_number_building, a.line_2_number_street, a.town_city, a.country,
+            rpt.property_type_code, rpt.property_type_description
+        FROM
+            Properties p
+        JOIN
+            Addresses a ON p.property_address_id = a.address_id
+        JOIN
+            Ref_Property_Types rpt ON p.property_type_code = rpt.property_type_code
+        <where>
+            <if test="minPrice != null">
+                p.price_min &gt;= #{minPrice}
+            </if>
+            <if test="maxPrice != null">
+                AND p.price_max &lt;= #{maxPrice}
+            </if>
+            <if test="townCity != null and townCity != ''">
+                AND a.town_city = #{townCity}
+            </if>
+            <if test="propertyTypeCode != null">
+                AND p.property_type_code = #{propertyTypeCode}
+            </if>
+        </where>
+        ORDER BY p.price_min ASC
+    </select>
+</mapper>

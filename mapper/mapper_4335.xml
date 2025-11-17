@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.world1.mapper.CountryMapper">
+    <select id="selectAsianCountriesWithLargePopulation_44af01bf-a983-4338-9535-b1ab4caf798a" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT Name 
+        FROM country 
+        WHERE Continent = #{continent1} 
+        AND population &gt; (
+            SELECT min(population) 
+            FROM country 
+            WHERE Continent = #{continent2}
+        )
+    </select>
+</mapper>

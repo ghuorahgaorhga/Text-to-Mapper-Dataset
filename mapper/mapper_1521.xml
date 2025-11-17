@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.inn1.mapper.RoomsMapper">
+    
+    
+    <select id="selectRoomsByBedType_eddb9f30-1e80-4cb0-ba24-99e480835694" parameterType="java.lang.String" resultMap="selectRoomsByBedTypeMap_fef05b90-05c6-4fc2-b259-78cdeed2213b">
+        SELECT roomName, decor
+        FROM Rooms
+        WHERE bedType = #{bedType}
+        ORDER BY basePrice;
+    </select>
+    
+
+    <resultMap id="selectRoomsByBedTypeMap_fef05b90-05c6-4fc2-b259-78cdeed2213b" type="com.inn1.entity.RoomsEntity">
+        <result column="roomName" property="roomName"/>
+        <result column="decor" property="decor"/>
+    </resultMap>
+</mapper>

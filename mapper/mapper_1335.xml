@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.formula1.mapper.RaceMapper">
+	
+
+  
+	<select id="getAverageFastestLapSpeedByRace_6bd968ab-7387-483d-acc4-56eb9ce11152" parameterType="java.util.Map" resultMap="getAverageFastestLapSpeedByRaceMap_9acbe548-294f-4fd9-9ca2-dee72a6a2d8b">
+    SELECT avg(T2.fastestlapspeed), T1.name, T1.year 
+    FROM races AS T1 
+    JOIN results AS T2 ON T1.raceid = T2.raceid 
+    WHERE T1.year &gt; #{yearThreshold} 
+    GROUP BY T1.name 
+    ORDER BY T1.year
+  </select>
+	
+
+
+	<resultMap id="getAverageFastestLapSpeedByRaceMap_9acbe548-294f-4fd9-9ca2-dee72a6a2d8b" type="java.util.Map">
+		<result column="avg(T2.fastestlapspeed)" property="avgSpeed"/>
+		<result column="name" property="name"/>
+		<result column="year" property="year"/>
+	</resultMap>
+</mapper>

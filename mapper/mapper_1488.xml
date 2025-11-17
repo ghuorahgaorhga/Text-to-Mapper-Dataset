@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.movie1.mapper.MovieMapper">
+
+  <select id="getMoviesByCriteria_9749f851-c7dd-4941-adbf-40b42c714b5b" parameterType="java.util.Map" resultType="java.lang.String">
+    SELECT DISTINCT T2.title 
+    FROM Rating AS T1 
+    JOIN Movie AS T2 ON T1.mID = T2.mID 
+    JOIN Reviewer AS T3 ON T1.rID = T3.rID 
+    WHERE T3.name = #{name} 
+    OR T2.year &gt; #{year}
+  </select>
+
+</mapper>

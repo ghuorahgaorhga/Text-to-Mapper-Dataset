@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.car1.mapper.CarMakersMapper">
+    <select id="countCarMakersByCountryName_581a6b3e-5369-4955-a4f8-3b1e578c72e8" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT count(*) 
+        FROM CAR_MAKERS AS T1 
+        JOIN COUNTRIES AS T2 
+        ON T1.Country = T2.CountryId 
+        WHERE T2.CountryName = #{countryName}
+    </select>
+</mapper>

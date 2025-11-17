@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ecommerce.mapper.ProductsMapper">
+    <select id="getAverageProductPrice_b1ac1945-0453-4e71-9aba-935e02c7e2d5" resultType="java.lang.Double">
+        SELECT avg(product_price) FROM Products
+    </select>
+</mapper>

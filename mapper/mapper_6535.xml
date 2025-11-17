@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.geo.mapper.StateEntityMapper">
+    <resultMap id="StateResult_93dcb372-f00b-4bfe-99e7-fc53c632f2eb" type="com.geo.entity.StateEntity">
+        <id column="state_name" property="stateName"/>
+        <result column="population" property="population"/>
+        <result column="area" property="area"/>
+        <result column="country_name" property="countryName"/>
+        <result column="capital" property="capital"/>
+    </resultMap>
+
+    <select id="findStatesByDynamicCriteria_004a3bd9-a367-40e0-b408-15ab47fb1c80" parameterType="map" resultMap="StateResult_93dcb372-f00b-4bfe-99e7-fc53c632f2eb">
+        SELECT
+            state_name, population, area, country_name, capital
+        FROM
+            state
+        <where>
+            <if test="minPopulation != null">
+                population &gt; #{minPopulation}
+            </if>
+            <if test="maxArea != null">
+                AND area &lt; #{maxArea}
+            </if>
+            <if test="capitals != null and !capitals.isEmpty()">
+                AND capital IN
+                <foreach close=")" collection="capitals" item="item" open="(" separator=",">
+                    #{item}
+                </foreach>
+            </if>
+        </where>
+        ORDER BY population DESC
+    </select>
+</mapper>

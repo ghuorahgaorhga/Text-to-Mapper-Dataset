@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.warehouse1.mapper.WarehouseMapper">
+    <select id="findDistinctLocationCountByContents_79ec2cf1-8d22-4eb5-bc22-5d633b7b0246" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT count(DISTINCT T2.location) 
+        FROM boxes AS T1 
+        JOIN warehouses AS T2 
+        ON T1.warehouse = T2.code 
+        WHERE T1.contents = #{contents} 
+    </select>
+</mapper>

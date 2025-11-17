@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.departmentstore.mapper.CustomerOrdersEntityMapper">
+    <resultMap id="OrderDetailsResultMap_0adeaa93-4d81-43aa-b555-5341eb3a1e4e" type="com.departmentstore.entity.CustomerOrdersEntity">
+        <id column="co_order_id" property="orderId"/>
+        <result column="co_order_date" property="orderDate"/>
+        <result column="co_order_status_code" property="orderStatusCode"/>
+        <association javaType="com.departmentstore.entity.CustomersEntity" property="customersEntity">
+            <id column="c_customer_id" property="customerId"/>
+            <result column="c_customer_name" property="customerName"/>
+            <result column="c_customer_email" property="customerEmail"/>
+        </association>
+        <collection ofType="com.departmentstore.entity.OrderItemsEntity" property="orderItemsList">
+            <id column="oi_order_item_id" property="orderItemId"/>
+            <association javaType="com.departmentstore.entity.ProductsEntity" property="productsEntity">
+                <id column="p_product_id" property="productId"/>
+                <result column="p_product_name" property="productName"/>
+                <result column="p_product_price" property="productPrice"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findOrdersByStatusAndDate_b4946832-15e7-4d17-b629-bcb87cdc83fb" parameterType="map" resultMap="OrderDetailsResultMap_0adeaa93-4d81-43aa-b555-5341eb3a1e4e">
+        SELECT
+            co.order_id as co_order_id, co.order_date as co_order_date, co.order_status_code as co_order_status_code,
+            c.customer_id as c_customer_id, c.customer_name as c_customer_name, c.customer_email as c_customer_email,
+            oi.order_item_id as oi_order_item_id,
+            p.product_id as p_product_id, p.product_name as p_product_name, p.product_price as p_product_price
+        FROM Customer_Orders co
+        JOIN Customers c ON co.customer_id = c.customer_id
+        JOIN Order_Items oi ON co.order_id = oi.order_id
+        JOIN Products p ON oi.product_id = p.product_id
+        <where>
+            <if test="status != null">
+                co.order_status_code = #{status}
+            </if>
+            <if test="startDate != null">
+                AND co.order_date &gt;= #{startDate}
+            </if>
+            <if test="endDate != null">
+                AND co.order_date &lt;= #{endDate}
+            </if>
+        </where>
+    </select>
+</mapper>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.insurancepolicies.mapper.ClaimsMapper">
+    
+    
+    <select id="getClaimsWithMoreThanTwoSettlementsOrMaxClaimValue_5c836208-3c93-43f6-afc7-6026a80cf608" resultMap="getClaimsWithMoreThanTwoSettlementsOrMaxClaimValueMap_d368bf89-78aa-4c5b-91f0-4e0780505b1a">
+        SELECT T1.Date_Claim_Made, T1.Claim_id 
+        FROM Claims AS T1 
+        JOIN Settlements AS T2 ON T1.Claim_id = T2.Claim_id 
+        GROUP BY T1.Claim_id 
+        HAVING count(*) &gt; 2 
+        UNION 
+        SELECT T1.Date_Claim_Made, T1.Claim_id 
+        FROM Claims AS T1 
+        JOIN Settlements AS T2 ON T1.Claim_id = T2.Claim_id 
+        WHERE T1.Amount_Claimed = ( 
+            SELECT max(Amount_Claimed) 
+            FROM Claims 
+        )
+    </select>
+    
+
+    <resultMap id="getClaimsWithMoreThanTwoSettlementsOrMaxClaimValueMap_d368bf89-78aa-4c5b-91f0-4e0780505b1a" type="com.insurancepolicies.entity.ClaimsEntity">
+        <result column="date_claim_made" property="dateClaimMade"/>
+        <result column="claim_id" property="claimId"/>
+    </resultMap>
+</mapper>

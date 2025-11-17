@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.departmentstore.mapper.DepartmentStoreChainEntityMapper">
+    <resultMap id="ChainWithDepartmentsAndStaffResultMap_b2435a3c-0861-4fd2-aeeb-817fec5a4510" type="com.departmentstore.entity.DepartmentStoreChainEntity">
+        <id column="chain_id" property="deptStoreChainId"/>
+        <result column="chain_name" property="deptStoreChainName"/>
+        <collection ofType="com.departmentstore.entity.DepartmentStoresEntity" property="departmentStoresList">
+            <id column="store_id" property="deptStoreId"/>
+            <result column="store_name" property="storeName"/>
+            <collection ofType="com.departmentstore.entity.DepartmentsEntity" property="departmentsList">
+                <id column="dept_id" property="departmentId"/>
+                <result column="dept_name" property="departmentName"/>
+                <collection ofType="com.departmentstore.entity.StaffDepartmentAssignmentsEntity" property="staffDepartmentAssignmentsList">
+                    <association javaType="com.departmentstore.entity.StaffEntity" property="staffEntity">
+                        <id column="staff_id" property="staffId"/>
+                        <result column="staff_name" property="staffName"/>
+                        <result column="staff_gender" property="staffGender"/>
+                    </association>
+                </collection>
+            </collection>
+        </collection>
+    </resultMap>
+
+    <select id="findChainWithStaffInDepartment_09c0af07-4a24-40fd-88ad-fce2e7241290" parameterType="java.lang.String" resultMap="ChainWithDepartmentsAndStaffResultMap_b2435a3c-0861-4fd2-aeeb-817fec5a4510">
+        SELECT
+            dsc.dept_store_chain_id as chain_id, dsc.dept_store_chain_name as chain_name,
+            ds.dept_store_id as store_id, ds.store_name as store_name,
+            d.department_id as dept_id, d.department_name as dept_name,
+            s.staff_id as staff_id, s.staff_name as staff_name, s.staff_gender as staff_gender
+        FROM Department_Store_Chain dsc
+        JOIN Department_Stores ds ON dsc.dept_store_chain_id = ds.dept_store_chain_id
+        JOIN Departments d ON ds.dept_store_id = d.dept_store_id
+        JOIN Staff_Department_Assignments sda ON d.department_id = sda.department_id
+        JOIN Staff s ON sda.staff_id = s.staff_id
+        WHERE d.department_name = #{departmentName}
+    </select>
+</mapper>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.carracing.mapper.CountryMapper">
+    <resultMap id="CountryWithDriversResultMap_a16a4f5e-4472-48a7-bfc0-74e038e844b0" type="com.carracing.entity.CountryEntity">
+        <id column="c_id" property="countryId"/>
+        <result column="c_name" property="country"/>
+        <result column="c_region" property="regoin"/>
+        <collection ofType="com.carracing.entity.DriverEntity" property="driverList">
+            <id column="d_id" property="driverId"/>
+            <result column="d_name" property="driver"/>
+            <result column="d_age" property="age"/>
+            <result column="d_make" property="make"/>
+        </collection>
+    </resultMap>
+
+    <select id="findCountryWithDriversById_f32a4396-755f-4b7c-8c3e-306cae403010" parameterType="java.lang.Integer" resultMap="CountryWithDriversResultMap_a16a4f5e-4472-48a7-bfc0-74e038e844b0">
+        SELECT
+            c.Country_Id as c_id, c.Country as c_name, c.Regoin as c_region,
+            d.Driver_ID as d_id, d.Driver as d_name, d.Age as d_age, d.Make as d_make
+        FROM country c
+        LEFT JOIN driver d ON c.Country_Id = d.Country
+        WHERE c.Country_Id = #{countryId}
+    </select>
+</mapper>

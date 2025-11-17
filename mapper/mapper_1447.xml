@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.movie1.mapper.ReviewerMapper">
+    <select id="countReviewers_925fd05c-2c6a-41c9-895f-9e4536bdd13e" resultType="java.lang.Integer">
+        SELECT count(*) FROM Reviewer
+    </select>
+</mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.conference.mapper.ConferenceMapper">
+    <select id="listDistinctConferenceNames_e135f881-5554-4ac4-8cd6-24f612d96f53" resultType="java.lang.String">
+        SELECT DISTINCT conference_name FROM conference
+    </select>
+</mapper>

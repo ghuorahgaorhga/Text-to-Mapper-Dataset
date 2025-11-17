@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandinvoices.mapper.ProductsMapper">
+    <select id="selectProductNamesWithoutOrder_1ae6df5a-66f3-4ebf-bcc6-452ebb63d65d" resultType="java.lang.String">
+        SELECT product_name 
+        FROM Products 
+        EXCEPT 
+        SELECT T1.product_name 
+        FROM Products AS T1 
+        JOIN Order_items AS T2 
+        ON T1.product_id = T2.product_id
+    </select>
+</mapper>

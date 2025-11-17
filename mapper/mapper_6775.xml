@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tvshows.mapper.RadioMapper">
+    <resultMap id="RadioBaseResultMap_91e984fd-c2fc-4446-81f5-9f329c63b648" type="com.tvshows.entity.RadioEntity">
+        <id column="Radio_ID" property="radioId"/>
+        <result column="Transmitter" property="transmitter"/>
+        <result column="Radio_MHz" property="radioMhz"/>
+        <result column="2FM_MHz" property="FMMhz"/>
+        <result column="RnaG_MHz" property="rnaGMhz"/>
+        <result column="Lyric_FM_MHz" property="lyricFmMhz"/>
+        <result column="ERP_kW" property="eRPKw"/>
+    </resultMap>
+
+    <select id="findRadioByTransmitterOrMHz_c3b9b13a-a36b-4203-a512-837b3dc401f9" parameterType="map" resultMap="RadioBaseResultMap_91e984fd-c2fc-4446-81f5-9f329c63b648">
+        SELECT * FROM radio
+        <where>
+            <choose>
+                <when test="transmitter != null and transmitter != ''">
+                    Transmitter = #{transmitter}
+                </when>
+                <when test="radioMhz != null and radioMhz != ''">
+                    Radio_MHz = #{radioMhz}
+                </when>
+                <otherwise>
+                    
+                    AND 1 = 0
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

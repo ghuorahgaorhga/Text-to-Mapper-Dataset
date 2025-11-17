@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.studenttranscriptstracking.mapper.TranscriptContentsMapper">
+	
+    
+	<select id="selectMostFrequentEnrollment_fd9ffd3f-e2dd-42db-a961-828d7a2f7ca0" resultMap="selectMostFrequentEnrollmentMap_4e9596c0-c2c8-41b5-a6e8-e68e566c636c">
+        SELECT 
+            count(*),
+            student_course_id
+        FROM 
+            Transcript_Contents 
+        GROUP BY 
+            student_course_id 
+        ORDER BY
+            count(*) DESC
+        LIMIT 1
+    </select>
+	
+
+	<resultMap id="selectMostFrequentEnrollmentMap_4e9596c0-c2c8-41b5-a6e8-e68e566c636c" type="java.util.Map">
+		<result column="count(*)" property="transcriptContentCount"/>
+		<result column="student_course_id" property="studentCourseId"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.performanceattendance.mapper.PerformanceMapper">
+	
+    
+	<select id="getPerformanceCountByLocation_828c21b2-e294-460e-82cb-19366032fa9d" resultMap="getPerformanceCountByLocationMap_abd87d8d-f677-4d2d-92e3-d7c18fa8485b">
+        SELECT LOCATION, COUNT(*)
+        FROM performance
+        GROUP BY LOCATION
+    </select>
+	
+
+	<resultMap id="getPerformanceCountByLocationMap_abd87d8d-f677-4d2d-92e3-d7c18fa8485b" type="java.util.Map">
+		<result column="LOCATION" property="location"/>
+		<result column="COUNT(*)" property="performanceCount"/>
+	</resultMap>
+</mapper>

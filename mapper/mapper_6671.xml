@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocandcollections.mapper.DocumentObjectsEntityMapper">
+  <resultMap id="findDocumentsByDynamicCriteriaResultMap_44e34ac9-8ffb-4f6b-b255-c956d5ea91df" type="com.credocandcollections.entity.DocumentObjectsEntity">
+    <id column="Document_Object_ID" property="documentObjectId"/>
+    <result column="Owner" property="owner"/>
+    <result column="Description" property="description"/>
+    <result column="Other_Details" property="otherDetails"/>
+  </resultMap>
+    <select id="findDocumentsByDynamicCriteria_326346a1-7e3c-426e-b852-3a3b01f5ffd5" parameterType="map" resultMap="findDocumentsByDynamicCriteriaResultMap_44e34ac9-8ffb-4f6b-b255-c956d5ea91df">
+      SELECT
+        DISTINCT do.Document_Object_ID,
+        do.Owner,
+        do.Description,
+        do.Other_Details
+      FROM
+        Document_Objects do
+      <if test="collectionName != null and collectionName != ''">
+        JOIN Documents_in_Collections dic ON do.Document_Object_ID = dic.Document_Object_ID
+        JOIN Collections c ON dic.Collection_ID = c.Collection_ID
+      </if>
+      <where>
+        <if test="owner != null and owner != ''">
+          do.Owner = #{owner}
+        </if>
+        <if test="descriptionPattern != null and descriptionPattern != ''">
+          AND do.Description LIKE #{descriptionPattern}
+        </if>
+        <if test="collectionName != null and collectionName != ''">
+          AND c.Collection_Name = #{collectionName}
+        </if>
+      </where>
+    </select>
+</mapper>

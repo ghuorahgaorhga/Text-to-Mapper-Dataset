@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.apartmentrentals.mapper.ApartmentsMapper">
+  <select id="selectLargestBedroomAptNumber_3f6dc740-6d3a-4756-be42-86e18e1789e2" resultType="java.lang.String">
+    SELECT apt_number FROM Apartments ORDER BY bedroom_count DESC LIMIT 1
+  </select>
+</mapper>

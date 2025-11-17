@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.climbing.mapper.MountainMapper">
+    
+    
+    <select id="selectMountainsByHeightOrProminence_a9a4024e-c12e-4ed1-9284-7e8034d5aff8" parameterType="com.climbing.entity.MountainEntity" resultType="java.lang.String">
+        SELECT Name 
+        FROM mountain 
+        WHERE Height &gt; #{height} 
+        OR Prominence &gt; #{prominence}
+    </select>
+
+</mapper>

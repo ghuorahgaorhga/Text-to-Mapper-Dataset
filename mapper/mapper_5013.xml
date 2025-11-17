@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.headphonestore.mapper.HeadphoneMapper">
+    <select id="getModelWithLargestStock_2e1a4e06-2510-46cf-9c33-e98c591b6f90" resultType="java.lang.String">
+        SELECT t1.model 
+        FROM headphone AS t1 
+        JOIN stock AS t2 ON t1.headphone_id  =  t2.headphone_id 
+        GROUP BY t1.model 
+        ORDER BY SUM(t2.quantity) DESC 
+        LIMIT 1
+    </select>
+</mapper>

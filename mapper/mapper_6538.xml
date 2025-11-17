@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.game1.mapper.StudentMapper">
+    <resultMap id="StudentWithDetailsResultMap_a432f762-a643-4626-b92e-79cae33daf03" type="com.game1.entity.StudentEntity">
+        <id column="s_stuID" property="stuID"/>
+        <result column="s_lname" property="lname"/>
+        <result column="s_fname" property="fname"/>
+        <result column="s_age" property="age"/>
+        <collection ofType="com.game1.entity.PlaysGamesEntity" property="playsGamesList">
+            <result column="pg_hours_played" property="hoursPlayed"/>
+            <association javaType="com.game1.entity.VideoGamesEntity" property="videoGamesEntity">
+                <id column="vg_gameID" property="gameID"/>
+                <result column="vg_gname" property="gName"/>
+                <result column="vg_gtype" property="gType"/>
+            </association>
+        </collection>
+        <collection ofType="com.game1.entity.SportsinfoEntity" property="sportsinfoList">
+            <result column="si_sportname" property="sportName"/>
+            <result column="si_hoursperweek" property="hoursPerWeek"/>
+            <result column="si_onscholarship" property="onScholarship"/>
+        </collection>
+    </resultMap>
+
+    <select id="findStudentWithDetails_51d63c8d-e4ed-449c-a552-62d0b63219e2" parameterType="map" resultMap="StudentWithDetailsResultMap_a432f762-a643-4626-b92e-79cae33daf03">
+        SELECT
+            s.StuID as s_stuID, s.LName as s_lname, s.Fname as s_fname, s.Age as s_age,
+            pg.Hours_Played as pg_hours_played,
+            vg.GameID as vg_gameID, vg.GName as vg_gname, vg.GType as vg_gtype,
+            si.SportName as si_sportname, si.HoursPerWeek as si_hoursperweek, si.OnScholarship as si_onscholarship
+        FROM
+            Student s
+        LEFT JOIN Plays_Games pg ON s.StuID = pg.StuID
+        LEFT JOIN Video_Games vg ON pg.GameID = vg.GameID
+        LEFT JOIN SportsInfo si ON s.StuID = si.StuID
+        <where>
+            <if test="lname != null and lname != ''">
+                s.LName = #{lname}
+            </if>
+            <if test="gname != null and gname != ''">
+                AND vg.GName = #{gname}
+            </if>
+        </where>
+        ORDER BY s.StuID
+    </select>
+</mapper>

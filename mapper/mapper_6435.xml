@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.battledeath.mapper.ShipMapper">
+    <resultMap id="ShipWithDeathsResultMap_697cec8b-3631-4c1d-bc51-229b746373cc" type="com.battledeath.entity.ShipEntity">
+        <id column="s_id" property="id"/>
+        <result column="s_name" property="name"/>
+        <result column="s_ship_type" property="shipType"/>
+        <collection ofType="com.battledeath.entity.DeathEntity" property="deathList">
+            <id column="d_id" property="id"/>
+            <result column="d_note" property="note"/>
+            <result column="d_killed" property="killed"/>
+            <result column="d_injured" property="injured"/>
+        </collection>
+    </resultMap>
+
+    <select id="findShipsAndDeathsByIds_e512434e-133e-43d9-8e2a-81c5a6e87918" parameterType="java.util.List" resultMap="ShipWithDeathsResultMap_697cec8b-3631-4c1d-bc51-229b746373cc">
+        SELECT
+            s.id AS s_id, s.name AS s_name, s.ship_type AS s_ship_type,
+            d.id AS d_id, d.note AS d_note, d.killed AS d_killed, d.injured AS d_injured
+        FROM
+            ship s
+        LEFT JOIN
+            death d ON s.id = d.caused_by_ship_id
+        WHERE s.id IN
+        <foreach close=")" collection="list" item="id" open="(" separator=",">
+            #{id}
+        </foreach>
+    </select>
+</mapper>

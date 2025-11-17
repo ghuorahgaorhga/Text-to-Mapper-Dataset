@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ship1.mapper.CaptainMapper">
+	
+    
+	<select id="getCaptainCountByRank_eeaccdb4-4ffb-426b-bed1-444d03ceba34" resultMap="getCaptainCountByRankMap_1b0b87f1-66eb-4485-b903-afa7b33d7c10">
+        SELECT count(*), rank
+        FROM captain 
+        GROUP BY rank
+    </select>
+	
+
+	<resultMap id="getCaptainCountByRankMap_1b0b87f1-66eb-4485-b903-afa7b33d7c10" type="java.util.Map">
+		<result column="count(*)" property="captainCount"/>
+		<result column="rank" property="rank"/>
+	</resultMap>
+</mapper>

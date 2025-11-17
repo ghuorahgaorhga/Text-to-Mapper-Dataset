@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.rollercoaster.mapper.CountryMapper">
+    <select id="countCountriesWithoutLongRollerCoasters_b32fc5e3-3655-48a1-bebf-3af6c3b28be4" resultType="java.lang.Integer">
+        SELECT count(*) 
+          FROM country 
+         WHERE country_id NOT IN (
+               SELECT country_id 
+                 FROM roller_coaster 
+                WHERE LENGTH  &gt;  3000 
+           )
+    </select>
+</mapper>

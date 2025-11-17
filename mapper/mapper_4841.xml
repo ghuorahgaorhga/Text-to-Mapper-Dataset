@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.clubleader.mapper.ClubLeaderMapper">
+    <resultMap id="selectClubLeadersWithHighRankingMap_721dcdeb-c521-433e-ad87-25316bbf92cb" type="com.clubleader.entity.ClubLeaderEntity">
+        <association javaType="com.clubleader.entity.ClubEntity" property="clubEntity">
+            <result column="Club_Name" property="clubName"/>
+        </association>
+        <association javaType="com.clubleader.entity.MemberEntity" property="memberEntity">
+            <result column="Name" property="name"/>
+        </association>
+    </resultMap>
+    <select id="selectClubLeadersWithHighRanking_28abf4ba-dddf-4bc8-825e-0e51c10703e1" parameterType="java.lang.Integer" resultMap="selectClubLeadersWithHighRankingMap_721dcdeb-c521-433e-ad87-25316bbf92cb">
+        SELECT T3.Name, T2.Club_Name
+        FROM club_leader AS T1
+        JOIN club AS T2 ON T1.Club_ID = T2.Club_ID
+        JOIN member AS T3 ON T1.Member_ID = T3.Member_ID
+        WHERE T2.Overall_Ranking &lt; #{rankingCriterion}
+    </select>
+</mapper>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight1.mapper.AircraftEntityMapper">
+    <resultMap id="AircraftWithFlightsResultMap_8f525f25-f7ca-49aa-9de5-911f619514c2" type="com.flight1.entity.AircraftEntity">
+        <id column="aircraft_aid" property="aid"/>
+        <result column="aircraft_name" property="name"/>
+        <result column="aircraft_distance" property="distance"/>
+        <collection ofType="com.flight1.entity.FlightEntity" property="flightList">
+            <id column="flight_flno" property="flno"/>
+            <result column="flight_origin" property="origin"/>
+            <result column="flight_destination" property="destination"/>
+            <result column="flight_price" property="price"/>
+        </collection>
+    </resultMap>
+
+    <select id="findAircraftAndFlightsByName_d4023036-17cc-4de1-ad9b-8f1b65420b5c" parameterType="java.lang.String" resultMap="AircraftWithFlightsResultMap_8f525f25-f7ca-49aa-9de5-911f619514c2">
+        SELECT
+            a.aid as aircraft_aid,
+            a.name as aircraft_name,
+            a.distance as aircraft_distance,
+            f.flno as flight_flno,
+            f.origin as flight_origin,
+            f.destination as flight_destination,
+            f.price as flight_price
+        FROM
+            aircraft a
+        LEFT JOIN
+            flight f ON a.aid = f.aid
+        WHERE
+            a.name = #{name}
+    </select>
+</mapper>

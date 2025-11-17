@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sakila1.mapper.ActorMapper">
+    
+  
+    <select id="getActorsWithMoreThan30Films_abfa7898-e221-4f13-abe9-a94464c20db0" parameterType="java.lang.Integer" resultMap="getActorsWithMoreThan30FilmsMap_5850c5eb-793e-4c43-a5aa-ee00a546846c">
+    SELECT T2.first_name, T2.last_name
+    FROM film_actor AS T1
+    JOIN actor AS T2 ON T1.actor_id = T2.actor_id
+    GROUP BY T2.actor_id
+    HAVING COUNT(*) &gt; #{minFilmCount}
+  </select>
+    
+
+    <resultMap id="getActorsWithMoreThan30FilmsMap_5850c5eb-793e-4c43-a5aa-ee00a546846c" type="com.sakila1.entity.ActorEntity">
+        <result column="first_name" property="firstName"/>
+        <result column="last_name" property="lastName"/>
+    </resultMap>
+</mapper>

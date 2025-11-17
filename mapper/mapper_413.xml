@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.racetrack.mapper.TrackMapper">
+    
+    
+    
+    <select id="selectMostRecentlyOpenedTrack_27ae8886-91d7-42bb-892f-126a6ea4ed72" resultMap="selectMostRecentlyOpenedTrackMap_3f8e61f4-3159-46c6-b67f-2a6371fee1a6">
+        SELECT name ,  LOCATION ,  seating 
+        FROM track 
+        ORDER BY year_opened DESC 
+        LIMIT 1
+    </select>
+    
+
+
+    <resultMap id="selectMostRecentlyOpenedTrackMap_3f8e61f4-3159-46c6-b67f-2a6371fee1a6" type="com.racetrack.entity.TrackEntity">
+        <result column="name" property="name"/>
+        <result column="location" property="location"/>
+        <result column="seating" property="seating"/>
+    </resultMap>
+</mapper>

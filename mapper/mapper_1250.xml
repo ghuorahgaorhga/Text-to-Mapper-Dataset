@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoccontrolsystems.mapper.RolesMapper">
+    <select id="getAllRoleCodes_175238c6-ac84-4a81-8e1c-3690741853e1" resultType="java.lang.String">
+        SELECT role_code FROM ROLES;
+    </select>
+</mapper>

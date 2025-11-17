@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tvshows.mapper.CityChannelMapper">
+    <resultMap id="CityChannelWithRadiosResultMap_9e434eef-86b5-4955-adc4-da8833679e21" type="com.tvshows.entity.CityChannelEntity">
+        <id column="cc_id" property="iD"/>
+        <result column="cc_city" property="city"/>
+        <result column="cc_station_name" property="stationName"/>
+        <collection ofType="com.tvshows.entity.CityChannelRadioEntity" property="cityChannelRadioList">
+            <result column="ccr_is_online" property="isOnline"/>
+            <association javaType="com.tvshows.entity.RadioEntity" property="radioEntity">
+                <id column="r_radio_id" property="radioId"/>
+                <result column="r_transmitter" property="transmitter"/>
+                <result column="r_radio_mhz" property="radioMhz"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findCityChannelsByIdsWithRadios_1b72d335-9436-450f-a8c0-0b97ba97cd1b" parameterType="java.util.List" resultMap="CityChannelWithRadiosResultMap_9e434eef-86b5-4955-adc4-da8833679e21">
+        SELECT
+            cc.ID as cc_id,
+            cc.City as cc_city,
+            cc.Station_name as cc_station_name,
+            ccr.Is_online as ccr_is_online,
+            r.Radio_ID as r_radio_id,
+            r.Transmitter as r_transmitter,
+            r.Radio_MHz as r_radio_mhz
+        FROM city_channel cc
+        LEFT JOIN city_channel_radio ccr ON cc.ID = ccr.City_channel_ID
+        LEFT JOIN radio r ON ccr.Radio_ID = r.Radio_ID
+        WHERE cc.ID IN
+        <foreach close=")" collection="list" item="id" open="(" separator=",">
+            #{id}
+        </foreach>
+    </select>
+</mapper>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.address1.mapper.DirectDistanceMapper">
+    
+    
+    <select id="selectCityCodesByDistance_4c738470-4e23-432c-b39d-b5f8825067e4" parameterType="java.lang.Integer" resultMap="selectCityCodesByDistanceMap_1742d5f7-ba33-44b0-9391-961d9dae76ee">
+        SELECT city1_code, city2_code
+        FROM Direct_distance
+        WHERE distance &lt; #{distance}
+    </select>
+    
+
+    <resultMap id="selectCityCodesByDistanceMap_1742d5f7-ba33-44b0-9391-961d9dae76ee" type="com.address1.entity.DirectDistanceEntity">
+        <result column="city1_code" property="city1Code"/>
+        <result column="city2_code" property="city2Code"/>
+    </resultMap>
+</mapper>

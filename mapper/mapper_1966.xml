@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sportscompetition.mapper.CompetitionMapper">
+    
+  
+    <select id="getCompetitionsTypesAndCountries_4e87765f-0070-4a36-9dc6-f8601a738b65" resultMap="getCompetitionsTypesAndCountriesMap_5c10f113-3c19-49ca-811f-b3749ed083db">
+    SELECT Competition_type , Country FROM competition
+  </select>
+    
+
+    <resultMap id="getCompetitionsTypesAndCountriesMap_5c10f113-3c19-49ca-811f-b3749ed083db" type="com.sportscompetition.entity.CompetitionEntity">
+        <result column="Competition_type" property="competitionType"/>
+        <result column="Country" property="country"/>
+    </resultMap>
+</mapper>

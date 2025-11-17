@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.world1.mapper.CountryMapper">
+    <select id="getNonEnglishNonRepublicCountries_a2de2b21-0e50-4042-acc1-6bf30626a49a" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT Code 
+        FROM country 
+        WHERE GovernmentForm != #{governmentForm}
+        EXCEPT 
+        SELECT CountryCode 
+        FROM countrylanguage 
+        WHERE Language = #{language}
+    </select>
+</mapper>

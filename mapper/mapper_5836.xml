@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.departmentmanagement.mapper.DepartmentMapper">
+    <resultMap id="DepartmentWithManagementResultMap_7c7a03f2-b29b-46e8-9333-d198d0dd3b41" type="com.departmentmanagement.entity.DepartmentEntity">
+        <id column="dept_id" property="departmentId"/>
+        <result column="dept_name" property="name"/>
+        <result column="dept_creation" property="creation"/>
+        <result column="dept_ranking" property="ranking"/>
+        <result column="dept_budget" property="budgetInBillions"/>
+        <collection ofType="com.departmentmanagement.entity.ManagementEntity" property="managementList">
+            <result column="mgmt_temporary_acting" property="temporaryActing"/>
+            <association javaType="com.departmentmanagement.entity.HeadEntity" property="headEntity">
+                <id column="head_id" property="headId"/>
+                <result column="head_name" property="name"/>
+                <result column="head_age" property="age"/>
+                <result column="head_born_state" property="bornState"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findDepartmentsByCriteria_0b30d3b2-9812-4f69-96fa-81ccc2b95e3b" parameterType="map" resultMap="DepartmentWithManagementResultMap_7c7a03f2-b29b-46e8-9333-d198d0dd3b41">
+        SELECT
+            d.Department_ID as dept_id, d.Name as dept_name, d.Creation as dept_creation, d.Ranking as dept_ranking, d.Budget_in_Billions as dept_budget,
+            m.temporary_acting as mgmt_temporary_acting,
+            h.head_ID as head_id, h.name as head_name, h.age as head_age, h.born_state as head_born_state
+        FROM
+            department d
+        LEFT JOIN management m ON d.Department_ID = m.department_ID
+        LEFT JOIN head h ON m.head_ID = h.head_ID
+        <where>
+            <if test="creationYear != null and creationYear != ''">
+                d.Creation = #{creationYear}
+            </if>
+            <if test="minBudget != null">
+                AND d.Budget_in_Billions &gt;= #{minBudget}
+            </if>
+            <if test="headBornState != null and headBornState != ''">
+                AND h.born_state = #{headBornState}
+            </if>
+        </where>
+        ORDER BY d.Ranking ASC
+    </select>
+</mapper>

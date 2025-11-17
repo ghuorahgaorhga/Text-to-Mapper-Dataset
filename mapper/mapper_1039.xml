@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smallbank1.mapper.SavingsMapper">
+	
+    
+	<resultMap id="AccountsEntityResult_934f23fe-655a-4c82-a391-2ecbed551997" type="com.smallbank1.entity.AccountsEntity">
+		
+        
+		<id column="custid" property="custid"/>
+		
+        
+		<result column="name" property="name"/>
+		
+    
+	</resultMap>
+	
+
+    
+	<resultMap id="SavingsEntityResult_7b4dfda7-a60f-4e90-87a7-9f70218a72bd" type="com.smallbank1.entity.SavingsEntity">
+		
+        
+		<id column="custid" property="custid"/>
+		
+        
+		<result column="balance" property="balance"/>
+		
+        
+		<collection ofType="com.smallbank1.entity.AccountsEntity" property="aCCOUNTSList" resultMap="AccountsEntityResult_934f23fe-655a-4c82-a391-2ecbed551997"/>
+		
+    
+	</resultMap>
+	
+
+    
+	<select id="findTotalSavingBalanceForEachAccountName_8d689a4a-aafb-47b1-a3aa-57c80167daec" parameterType="java.util.Map" resultMap="findTotalSavingBalanceForEachAccountNameMap_4930aec3-a63d-46c6-bd53-54980164db7e">
+        SELECT sum(T2.balance), T1.name
+        FROM accounts AS T1
+        JOIN savings AS T2
+        ON T1.custid = T2.custid
+        GROUP BY T1.name
+    </select>
+	
+
+	<resultMap id="findTotalSavingBalanceForEachAccountNameMap_4930aec3-a63d-46c6-bd53-54980164db7e" type="java.util.Map">
+		<result column="sum(T2.balance)" property="total_balance"/>
+		<result column="name" property="name"/>
+	</resultMap>
+</mapper>

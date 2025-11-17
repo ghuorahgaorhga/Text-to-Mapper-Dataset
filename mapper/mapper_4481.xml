@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer3.mapper.ClubMapper">
+<resultMap id="ClubCountByManufacturerResult_ffa86856-4aee-4b06-806d-4199407cb260" type="java.util.Map">
+    <result column="Manufacturer" property="manufacturer"/>
+    <result column="COUNT(*)" property="clubCount"/>
+</resultMap>
+
+<select id="selectClubCountByManufacturer_6cd3c37b-0971-4bf5-9df0-2c954c20e658" resultMap="ClubCountByManufacturerResult_ffa86856-4aee-4b06-806d-4199407cb260">
+    SELECT Manufacturer, COUNT(*) FROM club GROUP BY Manufacturer
+</select>
+</mapper>

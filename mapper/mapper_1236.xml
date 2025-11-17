@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pilotrecord.mapper.PilotMapper">
+	
+  
+	<select id="getNationalitiesAndCount_13467766-c978-4982-ac7e-a84ad323ab1c" resultMap="getNationalitiesAndCountMap_bf034751-14a1-47f4-b2a4-afc8e37e0869">
+    SELECT Nationality, COUNT(*)
+    FROM pilot
+    GROUP BY Nationality
+  </select>
+	
+
+	<resultMap id="getNationalitiesAndCountMap_bf034751-14a1-47f4-b2a4-afc8e37e0869" type="java.util.Map">
+		<result column="Nationality" property="nationality"/>
+		<result column="COUNT(*)" property="pilotCount"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.productsforhire.mapper.DiscountCouponsMapper">
+    
+    
+    <select id="getDiscountCouponsByCustomerType_06a37858-d1f0-47dd-8554-55665a5c7a98" parameterType="java.util.Map" resultType="java.lang.Double">
+        SELECT T1.coupon_amount 
+        FROM Discount_Coupons AS T1 
+        JOIN customers AS T2 ON T1.coupon_id = T2.coupon_id 
+        WHERE T2.good_or_bad_customer = #{customerType1} 
+        INTERSECT 
+        SELECT T1.coupon_amount 
+        FROM Discount_Coupons AS T1 
+        JOIN customers AS T2 ON T1.coupon_id = T2.coupon_id 
+        WHERE T2.good_or_bad_customer = #{customerType2}
+    </select>
+
+</mapper>

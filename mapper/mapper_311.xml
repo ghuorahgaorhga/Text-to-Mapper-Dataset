@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.store1.mapper.InvoicesMapper">
+	
+    
+	<select id="selectStateWithMostInvoices_e53017d9-cf28-4574-b8d3-f56ef29d207b" parameterType="java.lang.String" resultMap="selectStateWithMostInvoicesMap_4f406f49-0874-4f9f-a4ad-105c5fa1c0f8">
+        SELECT billing_state, COUNT(*)
+        FROM invoices
+        WHERE billing_country = #{billingCountry}
+        GROUP BY billing_state
+        ORDER BY COUNT(*) DESC
+        LIMIT 1
+    </select>
+	
+
+	<resultMap id="selectStateWithMostInvoicesMap_4f406f49-0874-4f9f-a4ad-105c5fa1c0f8" type="java.util.Map">
+		<result column="billing_state" property="billingState"/>
+		<result column="COUNT(*)" property="invoiceCount"/>
+	</resultMap>
+</mapper>

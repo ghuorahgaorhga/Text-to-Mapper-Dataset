@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocworkflow.mapper.BusinessProcessesMapper">
+    <select id="selectProcessIdsWithNoDocument_4182f3b6-60a4-4b0c-934f-30c63168ad14" resultType="java.lang.Integer">
+        SELECT process_id FROM Business_processes 
+        EXCEPT 
+        SELECT process_id FROM Documents_processes
+    </select>
+</mapper>

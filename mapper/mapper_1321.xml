@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.formula1.mapper.PitstopMapper">
+    
+    
+    <select id="selectDistinctDriverIds_fcf263ef-1240-40d1-b7f0-6fdcaba6d696" parameterType="java.util.Map" resultMap="selectDistinctDriverIdsMap_03d8c8f5-6afd-4e99-a8e3-5b8dd582d529">
+        SELECT DISTINCT driverId, stop
+        FROM pitstops
+        WHERE duration  &gt;  (SELECT min(duration) FROM pitstops WHERE raceid = #{raceid})
+    </select>
+    
+
+    <resultMap id="selectDistinctDriverIdsMap_03d8c8f5-6afd-4e99-a8e3-5b8dd582d529" type="com.formula1.entity.PitstopsEntity">
+        <result column="driverId" property="driverId"/>
+        <result column="stop" property="stop"/>
+    </resultMap>
+</mapper>

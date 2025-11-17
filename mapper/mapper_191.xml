@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.productcatalog.mapper.CatalogContentsMapper">
+  <select id="selectMostExpensiveCatalogEntry_9b8f1a64-7985-413c-aeb4-4527a9c475e4" resultType="java.lang.String">
+    SELECT catalog_entry_name 
+    FROM catalog_contents 
+    ORDER BY price_in_dollars DESC 
+    LIMIT 1
+  </select>
+</mapper>

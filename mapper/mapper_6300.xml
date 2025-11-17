@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.club1.mapper.ClubMapper">
+    <resultMap id="ClubWithFilteredMembersResultMap_b14fd513-ded9-494a-8723-360e7e8b7eb6" type="com.club1.entity.ClubEntity">
+        <id column="club_id" property="clubID"/>
+        <result column="club_name" property="clubName"/>
+        <result column="club_location" property="clubLocation"/>
+        <collection ofType="com.club1.entity.MemberOfClubEntity" property="memberOfClubList">
+            <result column="member_position" property="position"/>
+            <association javaType="com.club1.entity.StudentEntity" property="studentEntity">
+                <id column="student_id" property="stuID"/>
+                <result column="student_fname" property="fname"/>
+                <result column="student_lname" property="lname"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findClubsAndTheirSeniorMembers_f729e00b-5d4d-4dc1-a731-566299e7ab3a" parameterType="map" resultMap="ClubWithFilteredMembersResultMap_b14fd513-ded9-494a-8723-360e7e8b7eb6">
+        SELECT
+            c.ClubID as club_id,
+            c.ClubName as club_name,
+            c.ClubLocation as club_location,
+            mc.Position as member_position,
+            s.StuID as student_id,
+            s.Fname as student_fname,
+            s.LName as student_lname
+        FROM
+            Club c
+        LEFT JOIN
+            Member_of_club mc ON c.ClubID = mc.ClubID
+        LEFT JOIN
+            Student s ON mc.StuID = s.StuID
+        <where>
+            <if test="clubLocation != null and clubLocation != ''">
+                c.ClubLocation = #{clubLocation}
+            </if>
+            <if test="positions != null and !positions.isEmpty()">
+                AND mc.Position IN
+                <foreach close=")" collection="positions" item="pos" open="(" separator=",">
+                    #{pos}
+                </foreach>
+            </if>
+        </where>
+        ORDER BY c.ClubID
+    </select>
+</mapper>

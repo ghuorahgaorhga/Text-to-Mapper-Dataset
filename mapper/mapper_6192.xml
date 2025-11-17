@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.courseteach.mapper.TeacherMapper">
+    <resultMap id="TeacherResultMap_e23fdd6a-e193-4a9e-ad58-b02d199138b0" type="com.courseteach.entity.TeacherEntity">
+        <id column="Teacher_ID" property="teacherId"/>
+        <result column="Name" property="name"/>
+        <result column="Age" property="age"/>
+        <result column="Hometown" property="hometown"/>
+    </resultMap>
+
+    <select id="findTeachersByIds_3106b5e1-4367-41d5-be9e-0d687e65387d" parameterType="java.util.List" resultMap="TeacherResultMap_e23fdd6a-e193-4a9e-ad58-b02d199138b0">
+        SELECT
+            Teacher_ID, Name, Age, Hometown
+        FROM
+            teacher
+        WHERE
+            Teacher_ID IN
+        <foreach close=")" collection="list" item="id" open="(" separator=",">
+            #{id}
+        </foreach>
+    </select>
+</mapper>

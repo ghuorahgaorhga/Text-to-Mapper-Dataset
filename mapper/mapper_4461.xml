@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.singer.mapper.SingerMapper">
+  <select id="getSingersWithMultipleSongs_e5212cff-f0ba-4b74-b70e-4b7951d08ccf" resultType="java.lang.String">
+    SELECT T1.Name 
+    FROM singer AS T1 
+    JOIN song AS T2 ON T1.Singer_ID = T2.Singer_ID 
+    GROUP BY T1.Name 
+    HAVING COUNT(*) &gt; 1
+  </select>
+</mapper>

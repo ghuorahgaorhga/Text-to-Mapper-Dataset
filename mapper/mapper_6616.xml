@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bikeracing.mapper.CyclistEntityMapper">
+    <resultMap id="CyclistWithBikesResultMap_6f6ebbf7-dbe5-4aa0-9aee-1dd2e606f0c4" type="com.bikeracing.entity.CyclistEntity">
+        <id column="cyclist_id" property="id"/>
+        <result column="cyclist_name" property="name"/>
+        <result column="cyclist_nation" property="nation"/>
+        <result column="cyclist_result" property="result"/>
+    </resultMap>
+
+    <select id="findCyclistsWithDynamicSorting_4f83ed22-6bd6-4bbb-aea8-6ad51a635ee2" parameterType="map" resultMap="CyclistWithBikesResultMap_6f6ebbf7-dbe5-4aa0-9aee-1dd2e606f0c4">
+        SELECT
+            id as cyclist_id,
+            name as cyclist_name,
+            nation as cyclist_nation,
+            result as cyclist_result
+        FROM
+            cyclist
+        <where>
+            <if test="nation != null and nation != ''">
+                nation = #{nation}
+            </if>
+        </where>
+        <choose>
+            <when test="sortBy == 'name'">
+                ORDER BY name ASC
+            </when>
+            <when test="sortBy == 'result'">
+                ORDER BY result DESC
+            </when>
+            <otherwise>
+                ORDER BY id ASC
+            </otherwise>
+        </choose>
+    </select>
+</mapper>

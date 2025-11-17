@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.storeproduct.mapper.StoreMapper">
+    <select id="getStoreNamesByDistrict_b85dccb9-09a5-439e-8618-946c1d7381ed" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT t1.store_name
+        FROM store AS t1
+        JOIN store_district AS t2 ON t1.store_id = t2.store_id
+        JOIN district AS t3 ON t2.district_id = t3.district_id
+        WHERE t3.district_name = #{districtName}
+    </select>
+</mapper>

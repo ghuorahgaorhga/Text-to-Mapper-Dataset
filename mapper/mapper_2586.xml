@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.companyoffice.mapper.OfficeLocationsMapper">
+    <resultMap id="getBuildingAndCompanyNamesMap_1d50820d-1037-4020-b03f-bdec2553da84" type="com.companyoffice.entity.CompaniesEntity">
+        <result column="companyName" property="name"/>
+        <collection ofType="com.companyoffice.entity.OfficeLocationsEntity" property="officeLocationsList">
+            <association javaType="com.companyoffice.entity.BuildingsEntity" property="buildingsEntity">
+                <result column="buildingName" property="name"/>
+            </association>
+        </collection>
+    </resultMap>
+    <select id="getBuildingAndCompanyNames_75c4278e-d277-4ebb-b843-72766900832f" resultMap="getBuildingAndCompanyNamesMap_1d50820d-1037-4020-b03f-bdec2553da84">
+        SELECT T3.name AS companyName, T2.name AS buildingName
+        FROM Office_locations AS T1
+        JOIN buildings AS T2 ON T1.building_id = T2.id
+        JOIN Companies AS T3 ON T1.company_id = T3.id
+    </select>
+</mapper>

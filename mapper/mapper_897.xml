@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandinvoices.mapper.FinancialTransactionsMapper">
+    <select id="selectTransactionIdsAboveAverage_fd2f84c9-89d7-41df-a06f-937d1c6386ca" resultType="java.lang.Integer">
+        SELECT transaction_id
+        FROM Financial_transactions
+        WHERE transaction_amount &gt; (
+            SELECT AVG(transaction_amount)
+            FROM Financial_transactions
+        )
+    </select>
+</mapper>

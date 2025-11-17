@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.art1.mapper.PaintingsMapper">
+    <select id="listDistinctPaintingTitlesOrderedByLength_c459c0f9-ee10-4429-8146-15a042ea7282" resultType="java.lang.String">
+        SELECT DISTINCT title FROM paintings ORDER BY height_mm
+    </select>
+</mapper>

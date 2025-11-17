@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.behaviormonitoring.mapper.StudentsMapper">
+  <select id="countStudentsNotInvolvedInIncidents_95b7119b-b988-4efb-80d5-3178285c9a8b" resultType="java.lang.Integer">
+    SELECT count(*) 
+    FROM STUDENTS 
+    WHERE student_id NOT IN ( SELECT student_id FROM Behavior_Incident )
+  </select>
+</mapper>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.partyhost.mapper.HostMapper">
+    <resultMap id="HostResultMap_8316ac7b-8459-4ad8-a0f8-c3f004aef4de" type="com.partyhost.entity.HostEntity">
+        <id column="Host_ID" property="hostId"/>
+        <result column="Name" property="name"/>
+        <result column="Nationality" property="nationality"/>
+        <result column="Age" property="age"/>
+    </resultMap>
+
+    <select id="findHostsByNames_6f1ea965-10b2-46f1-9c43-9b72c4e8f1c4" parameterType="map" resultMap="HostResultMap_8316ac7b-8459-4ad8-a0f8-c3f004aef4de">
+        SELECT 
+            Host_ID, Name, Nationality, Age
+        FROM 
+            host
+        WHERE
+            Name IN
+        <foreach close=")" collection="nameList" item="name" open="(" separator=",">
+            #{name}
+        </foreach>
+    </select>
+</mapper>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.departmentmanagement.mapper.DepartmentMapper">
+    <select id="selectBornStateIntersection_0a9c7c54-6aa3-41f7-aad1-26141b6148fa" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT T3.born_state 
+        FROM department AS T1 
+        JOIN management AS T2 ON T1.department_id = T2.department_id 
+        JOIN head AS T3 ON T2.head_id = T3.head_id 
+        WHERE T1.name = #{departmentName1}
+        INTERSECT
+        SELECT T3.born_state 
+        FROM department AS T1 
+        JOIN management AS T2 ON T1.department_id = T2.department_id 
+        JOIN head AS T3 ON T2.head_id = T3.head_id 
+        WHERE T1.name = #{departmentName2}
+    </select>
+</mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swimming.mapper.StadiumMapper">
+	<select id="countDistinctCitiesBeforeYear_1a222bdb-3371-48fe-ad69-d025c65d57f9" parameterType="java.lang.Integer" resultType="java.lang.Integer">
+		SELECT count(DISTINCT city) FROM stadium WHERE opening_year  &lt;  #{year}
+	</select>
+</mapper>

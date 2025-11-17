@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sportscompetition.mapper.ClubMapper">
+    <resultMap id="ClubWithResultsMap_db640cf7-336d-4e13-8a13-f1a561893a7d" type="com.sportscompetition.entity.ClubEntity">
+        <id column="c_club_id" property="clubId"/>
+        <result column="c_name" property="name"/>
+        <collection ofType="com.sportscompetition.entity.CompetitionResultEntity" property="competitionResultList">
+            <result column="cr_competition_id" property="competitionId"/>
+            <result column="cr_score" property="score"/>
+            <association javaType="com.sportscompetition.entity.CompetitionEntity" property="competitionEntity">
+                <result column="comp_year" property="year"/>
+                <result column="comp_country" property="country"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="getClubWithCompetitionHistory_70714635-68ae-4c48-b5c1-6c08240ddcef" parameterType="int" resultMap="ClubWithResultsMap_db640cf7-336d-4e13-8a13-f1a561893a7d">
+        SELECT 
+            c.Club_ID as c_club_id,
+            c.name as c_name,
+            cr.Competition_ID as cr_competition_id,
+            cr.Score as cr_score,
+            comp.Year as comp_year,
+            comp.Country as comp_country
+        FROM club c
+        LEFT JOIN competition_result cr ON c.Club_ID = cr.Club_ID_1 OR c.Club_ID = cr.Club_ID_2
+        LEFT JOIN competition comp ON cr.Competition_ID = comp.Competition_ID
+        WHERE c.Club_ID = #{clubId}
+    </select>
+</mapper>

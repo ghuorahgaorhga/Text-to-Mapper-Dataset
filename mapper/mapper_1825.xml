@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.behaviormonitoring.mapper.DetentionMapper">
+    
+    
+    <select id="findDetentionsByTeacherLastName_885c3e78-808d-4eb7-9f09-e3ad6c9dd03d" parameterType="java.util.Map" resultMap="findDetentionsByTeacherLastNameMap_ec70e337-a61e-4eb6-b8a4-9f6e9cb45922">
+        SELECT T1.datetime_detention_start, T1.datetime_detention_end 
+        FROM Detention AS T1 
+        JOIN Teachers AS T2 ON T1.teacher_id = T2.teacher_id 
+        WHERE T2.last_name = #{lastName}
+    </select>
+    
+
+    <resultMap id="findDetentionsByTeacherLastNameMap_ec70e337-a61e-4eb6-b8a4-9f6e9cb45922" type="com.behaviormonitoring.entity.DetentionEntity">
+        <result column="datetime_detention_start" property="datetimeDetentionStart"/>
+        <result column="datetime_detention_end" property="datetimeDetentionEnd"/>
+    </resultMap>
+</mapper>

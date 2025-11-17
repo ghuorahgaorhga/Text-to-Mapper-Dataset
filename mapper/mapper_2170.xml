@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mountainphotos.mapper.CameraLensMapper">
+	
+
+    
+	<select id="getCameraLensPhotoCounts_b1b186ef-877b-446a-ac30-3b151c284794" resultMap="getCameraLensPhotoCountsMap_754c88b8-121d-4b20-8d9c-eff53ce2a35e">
+        SELECT T1.name, count(*) 
+        FROM camera_lens AS T1 
+        JOIN photos AS T2 ON T1.id = T2.camera_lens_id 
+        GROUP BY T1.id 
+        ORDER BY count(*)
+    </select>
+	
+
+
+	<resultMap id="getCameraLensPhotoCountsMap_754c88b8-121d-4b20-8d9c-eff53ce2a35e" type="java.util.Map">
+		<result column="name" property="name"/>
+		<result column="count(*)" property="photoCount"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.movie1.mapper.MovieMapper">
+	
+
+
+    
+	<select id="getLowestAverageRatedMovies_fa4988e6-a26a-473f-9cad-723225a172b2" resultMap="getLowestAverageRatedMoviesMap_6ea981c0-8061-4ee1-98fb-7cc678392c12">
+        SELECT T2.title , avg(T1.stars)
+        FROM Rating AS T1
+        JOIN Movie AS T2 ON T1.mID = T2.mID
+        GROUP BY T1.mID
+        ORDER BY avg(T1.stars)
+        LIMIT 1
+    </select>
+	
+
+
+	<resultMap id="getLowestAverageRatedMoviesMap_6ea981c0-8061-4ee1-98fb-7cc678392c12" type="java.util.Map">
+		<result column="title" property="title"/>
+		<result column="avg(T1.stars)" property="averageStars"/>
+	</resultMap>
+</mapper>

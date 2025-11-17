@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crestudentsinformationsystems.mapper.StudentsMapper">
+    <resultMap id="selectDistinctStudentDetailsAndAddressTypeDescriptionsMap_c17aed75-be8c-406b-b044-096d9b43c4bc" type="com.crestudentsinformationsystems.entity.StudentsEntity">
+        <result column="student_details" property="studentDetails"/>
+        <collection ofType="com.crestudentsinformationsystems.entity.StudentsAddressesEntity" property="studentsAddressesList">
+            <association javaType="com.crestudentsinformationsystems.entity.RefAddressTypesEntity" property="refAddressTypesEntity">
+                <result column="address_type_description" property="addressTypeDescription"/>
+            </association>
+        </collection>
+    </resultMap>
+    <select id="selectDistinctStudentDetailsAndAddressTypeDescriptions_83a48cb9-848c-45ae-95d3-0565a9d045de" resultMap="selectDistinctStudentDetailsAndAddressTypeDescriptionsMap_c17aed75-be8c-406b-b044-096d9b43c4bc">
+        SELECT DISTINCT T1.student_details, T3.address_type_description
+        FROM Students AS T1
+        JOIN Students_Addresses AS T2 ON T1.student_id = T2.student_id
+        JOIN Ref_Address_Types AS T3 ON T2.address_type_code = T3.address_type_code
+    </select>
+</mapper>

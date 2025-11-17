@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sportscompetition.mapper.ClubRankMapper">
+	
+  
+	<select id="selectMaxMinSilver_24d6e57b-2e4a-43ab-aee4-5f0052faacaa" resultMap="selectMaxMinSilverMap_86455517-67ee-482a-8440-79dcc53ef9f6">
+    SELECT max(Silver), min(Silver) FROM club_rank
+  </select>
+	
+
+	<resultMap id="selectMaxMinSilverMap_86455517-67ee-482a-8440-79dcc53ef9f6" type="java.util.Map">
+		<result column="max(Silver)" property="maxSilver"/>
+		<result column="min(Silver)" property="minSilver"/>
+	</resultMap>
+</mapper>

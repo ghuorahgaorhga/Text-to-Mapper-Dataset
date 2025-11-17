@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.company1.mapper.DepartmentMapper">
+    <resultMap id="DepartmentWithLocationsMap_6a557082-0699-4417-bfc4-139e3639e533" type="com.company1.entity.DepartmentEntity">
+        <id column="dnumber" property="dnumber"/>
+        <result column="dname" property="dname"/>
+        <collection ofType="com.company1.entity.DeptLocationsEntity" property="deptLocationsList">
+            <result column="dlocation" property="dlocation"/>
+        </collection>
+    </resultMap>
+
+    <select id="findDepartmentsByManagerStartDate_e90dabd6-a19e-44c2-b65b-8e9f374f4de4" parameterType="map" resultMap="DepartmentWithLocationsMap_6a557082-0699-4417-bfc4-139e3639e533">
+        SELECT
+            d.Dnumber, d.Dname, dl.Dlocation
+        FROM
+            department d
+        JOIN
+            dept_locations dl ON d.Dnumber = dl.Dnumber
+        <where>
+            <choose>
+                <when test="startDate != null">
+                    AND d.Mgr_start_date &gt; #{startDate}
+                </when>
+                <otherwise>
+                    AND d.Dnumber IN (1, 4, 5) 
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

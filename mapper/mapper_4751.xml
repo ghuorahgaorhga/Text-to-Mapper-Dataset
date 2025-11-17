@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crestudentsinformationsystems.mapper.StudentAddressesMapper">
+<resultMap id="getMostCommonStudentAddressTypeMap_c766679f-dec3-4065-a36c-77b4e292bded" type="com.crestudentsinformationsystems.entity.StudentsAddressesEntity">
+    <result column="address_type_code" property="addressTypeCode"/>
+    <association javaType="com.crestudentsinformationsystems.entity.RefAddressTypesEntity" property="refAddressTypesEntity">
+        <result column="address_type_description" property="addressTypeDescription"/>
+    </association>
+</resultMap>
+    <select id="getMostCommonStudentAddressType_c0e248d9-8a61-490f-8270-dfafa4b75905" resultMap="getMostCommonStudentAddressTypeMap_c766679f-dec3-4065-a36c-77b4e292bded">
+        SELECT T1.address_type_code, T2.address_type_description
+        FROM Students_Addresses AS T1
+        JOIN Ref_Address_Types AS T2 ON T1.address_type_code = T2.address_type_code
+        GROUP BY T1.address_type_code
+        ORDER BY count(*) DESC
+        LIMIT 1
+    </select>
+</mapper>

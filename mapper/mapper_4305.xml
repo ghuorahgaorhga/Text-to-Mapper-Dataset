@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.world1.mapper.CountryMapper">
+	
+    
+	<select id="selectTotalPopulationAndMaxGnpByContinent_07faf09e-23d1-4849-8c6c-1bc4c0290a77" parameterType="java.lang.String" resultMap="selectTotalPopulationAndMaxGnpByContinentMap_7fc83fe5-e090-4d14-9b4a-36f37ae0c5da">
+        SELECT SUM(Population), MAX(GNP)
+        FROM country
+        WHERE Continent = #{continent}
+    </select>
+	
+
+	<resultMap id="selectTotalPopulationAndMaxGnpByContinentMap_7fc83fe5-e090-4d14-9b4a-36f37ae0c5da" type="java.util.Map">
+		<result column="SUM(Population)" property="totalPopulation"/>
+		<result column="MAX(GNP)" property="maxGNP"/>
+	</resultMap>
+</mapper>

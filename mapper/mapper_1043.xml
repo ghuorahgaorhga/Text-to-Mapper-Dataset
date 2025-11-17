@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smallbank1.mapper.AccountMapper">
+    <resultMap id="findNameAndCheckingBalanceWithLowestSavingBalanceMap_eaa37d87-a80b-4db9-921d-a0d543cdafda" type="com.smallbank1.entity.AccountsEntity">
+        <result column="name" property="name"/>
+        <association javaType="com.smallbank1.entity.CheckingEntity" property="checkingEntity">
+            <result column="balance" property="balance"/>
+        </association>
+    </resultMap>
+    <select id="findNameAndCheckingBalanceWithLowestSavingBalance_1299d474-71f1-4e71-9ca7-ac022a26b2cf" resultMap="findNameAndCheckingBalanceWithLowestSavingBalanceMap_eaa37d87-a80b-4db9-921d-a0d543cdafda">
+        SELECT 
+            T2.balance, 
+            T1.name 
+        FROM 
+            accounts AS T1 
+        JOIN checking AS T2 ON T1.custid = T2.custid 
+        JOIN savings AS T3 ON T1.custid = T3.custid 
+        ORDER BY T3.balance 
+        LIMIT 1
+    </select>
+</mapper>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.solvencyii.mapper.EventsEntityMapper">
+    <resultMap id="EventWithLocationAndAddressResultMap_5e39ffe3-45f5-4d00-88b4-761cfffba8d6" type="com.solvencyii.entity.EventsEntity">
+        <id column="event_id" property="eventId"/>
+        <result column="event_type_code" property="eventTypeCode"/>
+        <association javaType="com.solvencyii.entity.AddressesEntity" property="addressesEntity">
+            <id column="address_id" property="addressId"/>
+            <result column="address_details" property="addressDetails"/>
+        </association>
+        <association javaType="com.solvencyii.entity.LocationsEntity" property="locationsEntity">
+            <id column="location_id" property="locationId"/>
+            <result column="location_details" property="otherDetails"/>
+        </association>
+    </resultMap>
+
+    <select id="findEventsByIds_320dbff1-52b0-4d58-ad9a-429ceb448555" parameterType="java.util.List" resultMap="EventWithLocationAndAddressResultMap_5e39ffe3-45f5-4d00-88b4-761cfffba8d6">
+        SELECT
+            e.Event_ID AS event_id,
+            e.Event_Type_Code AS event_type_code,
+            a.Address_ID AS address_id,
+            a.address_details AS address_details,
+            l.Location_ID AS location_id,
+            l.Other_Details AS location_details
+        FROM Events e
+        JOIN Addresses a ON e.Address_ID = a.Address_ID
+        JOIN Locations l ON e.Location_ID = l.Location_ID
+        WHERE e.Event_ID IN
+        <foreach close=")" collection="list" item="id" open="(" separator=",">
+            #{id}
+        </foreach>
+    </select>
+</mapper>

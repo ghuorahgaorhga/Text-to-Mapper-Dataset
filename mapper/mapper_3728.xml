@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.drivingschool.mapper.CustomersMapper">
+    
+  
+    <select id="selectEmailAndBirthdayByFirstName_6f8b23c6-35e7-443c-b72a-a436c71839c1" parameterType="java.lang.String" resultMap="selectEmailAndBirthdayByFirstNameMap_6fa47c5e-0b5f-4a5b-a975-1c2d4d2f5666">
+    SELECT email_address , date_of_birth
+    FROM Customers
+    WHERE first_name = #{firstName}
+  </select>
+    
+
+    <resultMap id="selectEmailAndBirthdayByFirstNameMap_6fa47c5e-0b5f-4a5b-a975-1c2d4d2f5666" type="com.drivingschool.entity.CustomersEntity">
+        <result column="email_address" property="emailAddress"/>
+        <result column="date_of_birth" property="dateOfBirth"/>
+    </resultMap>
+</mapper>

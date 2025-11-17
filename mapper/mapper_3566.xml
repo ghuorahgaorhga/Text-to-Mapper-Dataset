@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flightcompany.mapper.CompanyMapper">
+    
+
+    
+    <select id="selectCompaniesWithFlights_984bf110-8df2-4f13-b43e-57c148ff5bf7" resultMap="selectCompaniesWithFlightsMap_93ac8270-b91a-497b-845d-3b3ee6f3f909">
+        SELECT T1.name, T1.type
+        FROM operate_company AS T1
+        JOIN flight AS T2 ON T1.id = T2.company_id
+    </select>
+    
+
+
+    <resultMap id="selectCompaniesWithFlightsMap_93ac8270-b91a-497b-845d-3b3ee6f3f909" type="com.flightcompany.entity.OperateCompanyEntity">
+        <result column="name" property="name"/>
+        <result column="type" property="type"/>
+    </resultMap>
+</mapper>

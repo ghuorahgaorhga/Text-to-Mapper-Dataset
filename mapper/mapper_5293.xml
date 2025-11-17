@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bikeracing.mapper.BikeMapper">
+
+    <select id="findDistinctProductNamesByCyclistNations_89dd1522-285d-47c7-a400-cb8eb0864c5e" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT DISTINCT T3.product_name
+        FROM cyclist AS T1
+        JOIN cyclists_own_bikes AS T2 ON T1.id = T2.cyclist_id
+        JOIN bike AS T3 ON T2.bike_id = T3.id
+        WHERE T1.nation = #{nation1}
+        OR T1.nation = #{nation2}
+    </select>
+
+</mapper>

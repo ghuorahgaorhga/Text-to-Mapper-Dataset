@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bike1.mapper.TripMapper">
+
+    <select id="findStationsWithMinTrips_793553ea-dcb2-4dcf-9386-8e00ddb9ea24" parameterType="java.lang.Integer" resultMap="stationResultMap_9790e547-8201-4a68-9bf8-e5e773e3528f">
+        SELECT start_station_id, start_station_name 
+        FROM trip 
+        GROUP BY start_station_name 
+        HAVING COUNT(*) &gt;= #{minTripCount}
+    </select>
+
+    <resultMap id="stationResultMap_9790e547-8201-4a68-9bf8-e5e773e3528f" type="com.bike1.entity.TripEntity">
+        <result column="start_station_id" property="startStationId"/>
+        <result column="start_station_name" property="startStationName"/>
+    </resultMap>
+
+</mapper>

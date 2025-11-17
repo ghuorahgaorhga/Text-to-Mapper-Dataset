@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.headphonestore.mapper.HeadphoneMapper">
+    <select id="findMostExpensiveModel_ef054915-95ab-4c14-b121-0822ed991edf" resultType="java.lang.String">
+        SELECT model FROM headphone ORDER BY price DESC LIMIT 1
+    </select>
+</mapper>

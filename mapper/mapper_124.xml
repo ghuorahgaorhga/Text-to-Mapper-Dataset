@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.book2.mapper.PublicationMapper">
+
+  <select id="selectPublisherWithHighestPrice_3c6c4921-69b6-41ff-a291-6332e93566c8" resultType="java.lang.String">
+    SELECT Publisher FROM publication ORDER BY Price DESC LIMIT 1
+  </select>
+
+</mapper>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.rollercoaster.mapper.RollerCoasterMapper">
+  <select id="selectRollerCoastersByLength_592e8faf-a2de-436e-9644-8e40bd552d6a" resultType="java.lang.String">
+    SELECT Name 
+    FROM roller_coaster 
+    ORDER BY LENGTH ASC
+  </select>
+</mapper>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.solvencyii.mapper.ProductsEntityMapper">
+    <resultMap id="ProductResultMap_e91b2dec-91a3-4cdc-a08b-24d3f5060703" type="com.solvencyii.entity.ProductsEntity">
+        <id column="Product_ID" property="productId"/>
+        <result column="Product_Type_Code" property="productTypeCode"/>
+        <result column="Product_Name" property="productName"/>
+        <result column="Product_Price" property="productPrice"/>
+    </resultMap>
+
+    <select id="findProductsDynamically_3477d44c-cbd4-4fa9-8981-2252a26a0397" parameterType="map" resultMap="ProductResultMap_e91b2dec-91a3-4cdc-a08b-24d3f5060703">
+        SELECT
+            Product_ID,
+            Product_Type_Code,
+            Product_Name,
+            Product_Price
+        FROM Products
+        <where>
+            <choose>
+                <when test="searchType == 'BY_NAME' and productName != null">
+                    Product_Name LIKE #{productName}
+                </when>
+                <when test="searchType == 'BY_PRICE_RANGE' and minPrice != null and maxPrice != null">
+                    Product_Price BETWEEN #{minPrice} AND #{maxPrice}
+                </when>
+                <when test="searchType == 'BY_TYPE' and productTypeCode != null">
+                    Product_Type_Code = #{productTypeCode}
+                </when>
+            </choose>
+        </where>
+    </select>
+</mapper>

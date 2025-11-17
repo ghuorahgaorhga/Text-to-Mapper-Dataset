@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.universityrank.mapper.MajorMapper">
+    <resultMap id="MajorWithUniversitiesResultMap_ae74c5a8-dc0b-4297-8252-b4c7a17c35ff" type="com.universityrank.entity.MajorEntity">
+        <id column="m_id" property="majorId"/>
+        <result column="m_name" property="majorName"/>
+        <collection ofType="com.universityrank.entity.MajorRankingEntity" property="majorRankingList">
+            <result column="mr_rank" property="rank"/>
+            <association javaType="com.universityrank.entity.UniversityEntity" property="universityEntity">
+                <id column="u_id" property="universityId"/>
+                <result column="u_name" property="universityName"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findMajorWithRankedUniversities_4ccd145f-88c8-474c-9900-50b1022d6e95" parameterType="java.lang.String" resultMap="MajorWithUniversitiesResultMap_ae74c5a8-dc0b-4297-8252-b4c7a17c35ff">
+        SELECT
+            m.Major_ID as m_id,
+            m.Major_Name as m_name,
+            mr.Rank as mr_rank,
+            u.University_ID as u_id,
+            u.University_Name as u_name
+        FROM
+            major m
+        LEFT JOIN
+            major_ranking mr ON m.Major_ID = mr.Major_ID
+        LEFT JOIN
+            university u ON mr.University_ID = u.University_ID
+        WHERE
+            m.Major_Name = #{majorName}
+    </select>
+</mapper>

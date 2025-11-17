@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.loan1.mapper.CustomerLoanMapper">
+    <select id="listCustomersWithLoanSortedByTotalAmount_cf5dcd08-3309-4730-9d66-ae24db7a71af" resultType="java.lang.String">
+        SELECT T1.cust_name
+        FROM customer AS T1
+        JOIN loan AS T2 ON T1.cust_id = T2.cust_id
+        GROUP BY T1.cust_name
+        ORDER BY SUM(T2.amount)
+    </select>
+</mapper>

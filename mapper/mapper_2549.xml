@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.decorationcompetition.mapper.CollegeMapper">
+    <resultMap id="selectMemberAndCollegeNamesMap_8c099aec-10ed-489f-a91b-b4be90c1cd35" type="com.decorationcompetition.entity.MemberEntity">
+        <result column="memberName" property="name"/>
+        <association javaType="com.decorationcompetition.entity.CollegeEntity" property="collegeEntity">
+            <result column="collegeName" property="name"/>
+        </association>
+    </resultMap>
+    <select id="selectMemberAndCollegeNames_fc94943e-f1d4-4106-b28b-28b715205f73" resultMap="selectMemberAndCollegeNamesMap_8c099aec-10ed-489f-a91b-b4be90c1cd35">
+        SELECT T2.Name AS memberName, T1.Name AS collegeName
+        FROM college AS T1
+        JOIN member AS T2 ON T1.College_ID = T2.College_ID
+    </select>
+</mapper>

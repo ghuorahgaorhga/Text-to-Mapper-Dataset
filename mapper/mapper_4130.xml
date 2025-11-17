@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.museumvisit.mapper.MuseumMapper">
+    <select id="findMuseumsByStaffComparison_53feeba5-cceb-4d7a-a7c0-a54d8e42665c" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT name
+        FROM museum
+        WHERE num_of_staff  &gt;
+        (SELECT min(num_of_staff)
+         FROM museum
+         WHERE open_year  &gt;  #{openYear})
+    </select>
+</mapper>

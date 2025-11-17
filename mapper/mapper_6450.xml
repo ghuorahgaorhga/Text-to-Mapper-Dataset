@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.baseball1.mapper.ParkEntityMapper">
+    <resultMap id="ParkWithGamesResultMap_a020771b-c8b2-4c86-92cf-f60af08fd97c" type="com.baseball1.entity.ParkEntity">
+        <id column="pk_park_id" property="parkId"/>
+        <result column="pk_park_name" property="parkName"/>
+        <result column="pk_city" property="city"/>
+        <result column="pk_state" property="state"/>
+        <collection ofType="com.baseball1.entity.HomeGameEntity" property="homeGameList">
+            <id column="hg_park_id" property="parkId"/>
+            <id column="hg_year" property="year"/>
+            <id column="hg_team_id" property="teamId"/>
+            <result column="hg_attendance" property="attendance"/>
+            <association javaType="com.baseball1.entity.TeamEntity" property="teamEntity">
+                <id column="t_team_id" property="teamId"/>
+                <id column="t_year" property="year"/>
+                <result column="t_name" property="name"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findParksWithFilteredGames_dcbd47b8-f5db-4ca9-bb6e-095981880071" parameterType="map" resultMap="ParkWithGamesResultMap_a020771b-c8b2-4c86-92cf-f60af08fd97c">
+        SELECT 
+            pk.park_id as pk_park_id, pk.park_name as pk_park_name, pk.city as pk_city, pk.state as pk_state,
+            hg.park_id as hg_park_id, hg.year as hg_year, hg.team_id as hg_team_id, hg.attendance as hg_attendance,
+            t.team_id as t_team_id, t.year as t_year, t.name as t_name
+        FROM 
+            park pk
+        JOIN 
+            home_game hg ON pk.park_id = hg.park_id
+        JOIN 
+            team t ON hg.team_id = t.team_id AND hg.year = t.year
+        <where>
+            <if test="minAttendance != null">
+                hg.attendance &gt;= #{minAttendance}
+            </if>
+            <if test="teamId != null and teamId != ''">
+                AND hg.team_id = #{teamId}
+            </if>
+        </where>
+        ORDER BY pk.park_name, hg.year
+    </select>
+</mapper>

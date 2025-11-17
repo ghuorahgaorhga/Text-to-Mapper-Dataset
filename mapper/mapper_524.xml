@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.medicineenzymeinteraction.mapper.MedicineMapper">
+    <select id="getCountOfNonFDAApprovedMedicines_799e77a7-4015-4521-ac8d-95aff6a8ae4a" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT count(*) FROM medicine WHERE FDA_approved = #{fDAApproved}
+    </select>
+</mapper>

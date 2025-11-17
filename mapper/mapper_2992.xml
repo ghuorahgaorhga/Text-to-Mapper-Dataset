@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.manufactory1.mapper.ProductsMapper">
+  <select id="selectProductNames_6ab27211-0b3c-484b-90a8-a97200e2bb91" resultType="java.lang.String">
+    SELECT Name FROM Products
+  </select>
+</mapper>

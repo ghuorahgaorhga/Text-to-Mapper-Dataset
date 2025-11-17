@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.advertisingagencies.mapper.InvoicesMapper">
+    <select id="selectClientIdsWithMinimumInvoices_bf4a0344-8e08-4e68-87c7-915a93d5ef35" parameterType="java.lang.Integer" resultType="java.lang.Integer">
+        SELECT client_id
+        FROM Invoices
+        GROUP BY client_id
+        HAVING count(*) &gt;= #{invoiceCount}
+    </select>
+</mapper>

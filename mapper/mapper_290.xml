@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.allergy1.mapper.AllergyMapper">
+    
+	
+    <select id="getAllergiesByStudentName_0a267cd2-c7aa-45e7-a969-1013ee58da12" parameterType="java.util.Map" resultMap="getAllergiesByStudentNameMap_9dd6fc25-4175-4834-b802-90eba635fe39">
+		SELECT T1.Allergy, T1.AllergyType
+		FROM Allergy_type AS T1
+		JOIN Has_allergy AS T2 ON T1.Allergy = T2.Allergy
+		JOIN Student AS T3 ON T3.StuID = T2.StuID
+		WHERE T3.Fname = #{fname}
+		ORDER BY T1.Allergy
+	</select>
+    
+
+    <resultMap id="getAllergiesByStudentNameMap_9dd6fc25-4175-4834-b802-90eba635fe39" type="com.allergy1.entity.AllergyTypeEntity">
+        <result column="Allergy" property="allergy"/>
+        <result column="AllergyType" property="allergyType"/>
+    </resultMap>
+</mapper>

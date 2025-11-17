@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.documentmanagement.mapper.DocumentsMapper">
+    
+    
+    <select id="findMostAccessedDocument_6dcff439-eef2-4792-8a36-42eb9f6f603c" resultMap="findMostAccessedDocumentMap_cd80378d-5d0b-4460-af12-646477dc5fec">
+        SELECT document_name, access_count
+        FROM documents
+        ORDER BY access_count DESC
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="findMostAccessedDocumentMap_cd80378d-5d0b-4460-af12-646477dc5fec" type="com.documentmanagement.entity.DocumentsEntity">
+        <result column="document_name" property="documentName"/>
+        <result column="access_count" property="accessCount"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wedding.mapper.PeopleMapper">
+    <resultMap id="PeopleWithWeddingResultMap_26306736-2763-4b8a-b2dc-42bc4b1398cb" type="com.wedding.entity.PeopleEntity">
+        <id column="people_id" property="peopleId"/>
+        <result column="people_name" property="name"/>
+        <result column="people_country" property="country"/>
+        <association javaType="com.wedding.entity.WeddingEntity" property="weddingEntity">
+            <result column="wedding_year" property="year"/>
+            <association javaType="com.wedding.entity.ChurchEntity" property="churchEntity">
+                <id column="church_id" property="churchId"/>
+                <result column="church_name" property="name"/>
+            </association>
+        </association>
+    </resultMap>
+
+    <select id="findPeopleAndTheirWeddings_525a8e1e-4326-48bb-9bd1-89daca01a965" parameterType="java.util.List" resultMap="PeopleWithWeddingResultMap_26306736-2763-4b8a-b2dc-42bc4b1398cb">
+        SELECT
+            p.People_ID as people_id,
+            p.Name as people_name,
+            p.Country as people_country,
+            w.Year as wedding_year,
+            c.Church_ID as church_id,
+            c.Name as church_name
+        FROM
+            people p
+        LEFT JOIN wedding w ON p.People_ID = w.Male_ID OR p.People_ID = w.Female_ID
+        LEFT JOIN church c ON w.Church_ID = c.Church_ID
+        WHERE
+            p.People_ID IN
+            <foreach close=")" collection="list" item="id" open="(" separator=",">
+                #{id}
+            </foreach>
+        ORDER BY p.Name, w.Year DESC
+    </select>
+</mapper>

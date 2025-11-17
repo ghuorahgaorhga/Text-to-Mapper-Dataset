@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.storeproduct.mapper.StoreMapper">
+    <resultMap id="StoreWithProductsResultMap_3a732494-8e0c-4fb3-8acb-4e2aaea2585f" type="com.storeproduct.entity.StoreEntity">
+        <id column="store_id" property="storeId"/>
+        <result column="store_name" property="storeName"/>
+        <result column="area_size" property="areaSize"/>
+        <result column="ranking" property="ranking"/>
+        <collection ofType="com.storeproduct.entity.ProductEntity" property="productList">
+            <id column="product_id" property="productId"/>
+            <result column="product_name" property="product"/>
+        </collection>
+    </resultMap>
+
+    <select id="findAllStoresWithDynamicOrdering_9de07f67-fce1-4dd4-ab1f-314d14ee7f6e" parameterType="map" resultMap="StoreWithProductsResultMap_3a732494-8e0c-4fb3-8acb-4e2aaea2585f">
+        SELECT
+            s.Store_ID as store_id,
+            s.Store_Name as store_name,
+            s.Area_size as area_size,
+            s.Ranking as ranking,
+            p.product_id as product_id,
+            p.product as product_name
+        FROM store s
+        LEFT JOIN store_product sp ON s.Store_ID = sp.Store_ID
+        LEFT JOIN product p ON sp.Product_ID = p.product_id
+        <choose>
+            <when test="orderBy == 'ranking'">
+                ORDER BY s.Ranking ASC, s.Store_Name ASC
+            </when>
+            <when test="orderBy == 'area'">
+                ORDER BY s.Area_size DESC, s.Store_Name ASC
+            </when>
+            <otherwise>
+                ORDER BY s.Store_Name ASC
+            </otherwise>
+        </choose>
+    </select>
+</mapper>

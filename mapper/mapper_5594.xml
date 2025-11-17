@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocworkflow.mapper.StaffMapper">
+    
+    
+    <select id="selectAllStaff_57ec9866-4644-4453-ac98-d295d4615f32" resultMap="selectAllStaffMap_4f60fe78-13ed-46e1-9010-241f9c93e24b">
+        SELECT staff_id, staff_details FROM Staff
+    </select>
+    
+
+    <resultMap id="selectAllStaffMap_4f60fe78-13ed-46e1-9010-241f9c93e24b" type="com.credocworkflow.entity.StaffEntity">
+        <result column="staff_id" property="staffId"/>
+        <result column="staff_details" property="staffDetails"/>
+    </resultMap>
+</mapper>

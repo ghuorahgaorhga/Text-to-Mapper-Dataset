@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.debate.mapper.PeopleMapper">
+    <resultMap id="PeopleResultMapBasic_9a948105-c972-4335-9066-bbfee49a13c4" type="com.debate.entity.PeopleEntity">
+        <id column="People_ID" property="peopleId"/>
+        <result column="Name" property="name"/>
+        <result column="Party" property="party"/>
+        <result column="Age" property="age"/>
+    </resultMap>
+
+    <select id="findPeopleWithDynamicSort_492faeeb-9b39-42d0-bfb7-c04890e53aaf" parameterType="map" resultMap="PeopleResultMapBasic_9a948105-c972-4335-9066-bbfee49a13c4">
+        SELECT People_ID, Name, Party, Age
+        FROM people
+        <where>
+            <if test="minAge != null">
+                Age &gt;= #{minAge}
+            </if>
+        </where>
+        ORDER BY
+        <choose>
+            <when test="sortBy == 'name'">
+                Name ASC
+            </when>
+            <when test="sortBy == 'age'">
+                Age DESC
+            </when>
+            <otherwise>
+                People_ID ASC
+            </otherwise>
+        </choose>
+    </select>
+</mapper>

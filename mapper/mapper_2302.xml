@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hospital1.mapper.NurseMapper">
+
+  <select id="findNursesOnCall_802a3f4a-1a50-4503-8704-dab3247962bf" resultType="java.lang.String">
+    SELECT DISTINCT T1.name
+    FROM nurse AS T1
+    JOIN on_call AS T2 ON T1.EmployeeID = T2.nurse
+  </select>
+
+</mapper>

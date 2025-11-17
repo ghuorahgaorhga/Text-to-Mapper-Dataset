@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.ParkMapper">
+    <select id="getCitiesWithTwoToFourParks_c8d23399-c795-4971-909c-53a09d6f7dfa" resultType="java.lang.String">
+        SELECT city
+        FROM park
+        GROUP BY city
+        HAVING count(*) BETWEEN 2 AND 4
+    </select>
+</mapper>

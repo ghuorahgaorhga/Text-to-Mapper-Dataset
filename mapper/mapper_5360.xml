@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.carracing.mapper.DriverMapper">
+	
+    
+	<select id="selectMaxMinPoints_8457cd34-4f17-4704-8df8-8fc617062ee4" resultMap="selectMaxMinPointsMap_991dbc3e-3e83-461f-874d-c61bd541b278">
+        SELECT max(Points), min(Points)
+        FROM driver
+    </select>
+	
+
+	<resultMap id="selectMaxMinPointsMap_991dbc3e-3e83-461f-874d-c61bd541b278" type="java.util.Map">
+		<result column="max(Points)" property="maxPoints"/>
+		<result column="min(Points)" property="minPoints"/>
+	</resultMap>
+</mapper>

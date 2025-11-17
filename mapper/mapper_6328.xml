@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.performanceattendance.mapper.MemberMapper">
+    <resultMap id="MemberWithPerformancesResultMap_76ec2b43-6065-4d67-a9fc-1555ab1e0e0a" type="com.performanceattendance.entity.MemberEntity">
+        <id column="m_member_id" property="memberId"/>
+        <result column="m_name" property="name"/>
+        <result column="m_nationality" property="nationality"/>
+        <result column="m_role" property="role"/>
+        <collection ofType="com.performanceattendance.entity.MemberAttendanceEntity" property="memberAttendanceList">
+            <result column="p_performance_id" property="performanceId"/>
+            <result column="ma_num_of_pieces" property="numOfPieces"/>
+        </collection>
+    </resultMap>
+
+    <select id="findMembersByRoleInBatch_cb092014-1173-4f48-87d9-45d371341afe" parameterType="java.util.List" resultMap="MemberWithPerformancesResultMap_76ec2b43-6065-4d67-a9fc-1555ab1e0e0a">
+        SELECT
+            m.Member_ID as m_member_id,
+            m.Name as m_name,
+            m.Nationality as m_nationality,
+            m.Role as m_role,
+            ma.Performance_ID as p_performance_id,
+            ma.Num_of_Pieces as ma_num_of_pieces
+        FROM
+            member m
+        LEFT JOIN
+            member_attendance ma ON m.Member_ID = ma.Member_ID
+        WHERE
+            m.Role IN
+        <foreach close=")" collection="list" item="role" open="(" separator=",">
+            #{role}
+        </foreach>
+    </select>
+</mapper>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.inn1.mapper.RoomsMapper">
+	
+      
+	<select id="findAverageAndMinimumPricesByDecor_bc03dc56-7d9f-4a01-82fa-57d1971750fb" resultMap="findAverageAndMinimumPricesByDecorMap_f15a18e4-ee0c-4c8b-a453-bb7025cd3fbf">
+          SELECT decor, AVG(basePrice), MIN(basePrice)
+          FROM Rooms
+          GROUP BY decor
+      </select>
+	
+  
+	<resultMap id="findAverageAndMinimumPricesByDecorMap_f15a18e4-ee0c-4c8b-a453-bb7025cd3fbf" type="java.util.Map">
+		<result column="decor" property="decor"/>
+		<result column="AVG(basePrice)" property="avgBasePrice"/>
+		<result column="MIN(basePrice)" property="minBasePrice"/>
+	</resultMap>
+</mapper>

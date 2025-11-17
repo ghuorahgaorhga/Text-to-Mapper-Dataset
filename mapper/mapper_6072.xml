@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swimming.mapper.EventMapper">
+    <resultMap id="EventDetailsMap_6947e9d7-8354-42c0-bdde-3e0be73ff53a" type="com.swimming.entity.EventEntity">
+        <id column="event_id" property="iD"/>
+        <result column="event_name" property="name"/>
+        <result column="event_year" property="year"/>
+        <association javaType="com.swimming.entity.StadiumEntity" property="stadiumEntity">
+            <id column="stadium_id" property="iD"/>
+            <result column="stadium_name" property="name"/>
+            <result column="stadium_city" property="city"/>
+            <result column="stadium_country" property="country"/>
+        </association>
+        <collection ofType="com.swimming.entity.RecordEntity" property="recordList">
+            <id column="record_id" property="iD"/>
+            <result column="record_result" property="result"/>
+            <association javaType="com.swimming.entity.SwimmerEntity" property="swimmerEntity">
+                <id column="swimmer_id" property="iD"/>
+                <result column="swimmer_name" property="name"/>
+                <result column="swimmer_nationality" property="nationality"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="getEventDetailsByName_1b2a2c0d-d5db-4ae9-acb1-34dc4e010aee" parameterType="java.lang.String" resultMap="EventDetailsMap_6947e9d7-8354-42c0-bdde-3e0be73ff53a">
+        SELECT
+            e.ID as event_id, e.Name as event_name, e.Year as event_year,
+            st.ID as stadium_id, st.name as stadium_name, st.City as stadium_city, st.Country as stadium_country,
+            r.ID as record_id, r.Result as record_result,
+            s.ID as swimmer_id, s.name as swimmer_name, s.Nationality as swimmer_nationality
+        FROM
+            event e
+        LEFT JOIN
+            stadium st ON e.Stadium_ID = st.ID
+        LEFT JOIN
+            record r ON e.ID = r.Event_ID
+        LEFT JOIN
+            swimmer s ON r.Swimmer_ID = s.ID
+        WHERE
+            e.Name = #{eventName}
+    </select>
+</mapper>

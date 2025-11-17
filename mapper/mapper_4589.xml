@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.onlineexams.mapper.ExamsMapper">
+    
+
+  
+    <select id="selectExamsBySubjectCode_ae4bb6a0-0f04-40b5-b417-b9ba8e8c8ee2" parameterType="java.lang.String" resultMap="selectExamsBySubjectCodeMap_ff849fe4-d327-4bc5-9ea2-2d7cf0056065">
+    SELECT Exam_Date , Exam_Name
+    FROM Exams
+    WHERE Subject_Code != #{subjectCode}
+  </select>
+    
+
+
+    <resultMap id="selectExamsBySubjectCodeMap_ff849fe4-d327-4bc5-9ea2-2d7cf0056065" type="com.onlineexams.entity.ExamsEntity">
+        <result column="Exam_Date" property="examDate"/>
+        <result column="Exam_Name" property="examName"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dorm1.mapper.DormMapper">
+    
+    
+    <select id="findDormByNameSubstring_8c92af57-2bad-4935-8e41-37bbba6f6601" parameterType="java.lang.String" resultMap="findDormByNameSubstringMap_19601a3a-fd44-4b9d-a1c8-fa4452daa702">
+        SELECT student_capacity, gender
+        FROM dorm
+        WHERE dorm_name LIKE '%' || #{substring} || '%'
+    </select>
+    
+
+    <resultMap id="findDormByNameSubstringMap_19601a3a-fd44-4b9d-a1c8-fa4452daa702" type="com.dorm1.entity.DormEntity">
+        <result column="student_capacity" property="studentCapacity"/>
+        <result column="gender" property="gender"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.entrepreneur.mapper.PeopleMapper">
+
+    <select id="listNonEntrepreneurs_30234a14-e8f8-4096-8fbf-2065ff8bf8db" resultType="java.lang.String">
+        SELECT Name FROM people WHERE People_ID NOT IN (SELECT People_ID FROM entrepreneur)
+    </select>
+
+</mapper>

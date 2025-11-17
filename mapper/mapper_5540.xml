@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.videogame.mapper.GameMapper">
+    
+    
+    <select id="listFranchiseGameCount_904893f1-3091-48ef-96a9-ac295c191c1a" resultMap="listFranchiseGameCountMap_5c2c7e98-c4b5-4b46-83b3-0f99e10efa64">
+        SELECT Franchise, COUNT(*)
+        FROM game
+        GROUP BY Franchise
+    </select>
+    
+
+    <resultMap id="listFranchiseGameCountMap_5c2c7e98-c4b5-4b46-83b3-0f99e10efa64" type="java.util.Map">
+        <result column="Franchise" property="franchise"/>
+        <result column=" COUNT(*)" property="gameCount"/>
+    </resultMap>
+</mapper>

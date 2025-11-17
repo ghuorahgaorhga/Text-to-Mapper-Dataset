@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sakila1.mapper.PaymentMapper">
+    
+
+  
+    <select id="getFirstPaymentDate_5c6ae19c-3479-4f31-8180-fcf8c86f77d8" resultType="java.lang.String">
+    SELECT payment_date 
+    FROM payment 
+    ORDER BY payment_date ASC 
+    LIMIT 1
+  </select>
+
+</mapper>

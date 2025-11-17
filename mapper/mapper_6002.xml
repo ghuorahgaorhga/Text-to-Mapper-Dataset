@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight4.mapper.RoutesEntityMapper">
+    <resultMap id="RouteWithAirlineAndAirportMap_6ebb750d-30d4-436e-ae52-101140a58bc5" type="com.flight4.entity.RoutesEntity">
+        <id column="r_rid" property="rid"/>
+        <result column="r_dst_ap" property="dstAp"/>
+        <result column="r_src_ap" property="srcAp"/>
+        <association javaType="com.flight4.entity.AirlinesEntity" property="airlinesEntity">
+            <id column="al_alid" property="alid"/>
+            <result column="al_name" property="name"/>
+            <result column="al_country" property="country"/>
+        </association>
+        <association javaType="com.flight4.entity.AirportsEntity" property="airportsEntity">
+            <id column="ap_apid" property="apid"/>
+            <result column="ap_name" property="name"/>
+            <result column="ap_city" property="city"/>
+        </association>
+    </resultMap>
+
+    <select id="findRoutesByDynamicCriteria_52be6d9c-bbc3-4bf7-ab95-cd2637643a6f" parameterType="map" resultMap="RouteWithAirlineAndAirportMap_6ebb750d-30d4-436e-ae52-101140a58bc5">
+        SELECT
+            r.rid as r_rid, r.dst_ap as r_dst_ap, r.src_ap as r_src_ap,
+            al.alid as al_alid, al.name as al_name, al.country as al_country,
+            ap.apid as ap_apid, ap.name as ap_name, ap.city as ap_city
+        FROM
+            routes r
+        JOIN
+            airlines al ON r.alid = al.alid
+        JOIN
+            airports ap ON r.dst_apid = ap.apid
+        <where>
+            <if test="sourceAirportCode != null and sourceAirportCode != ''">
+                r.src_ap = #{sourceAirportCode}
+            </if>
+            <if test="destinationCity != null and destinationCity != ''">
+                AND ap.city = #{destinationCity}
+            </if>
+            <if test="airlineName != null and airlineName != ''">
+                AND al.name = #{airlineName}
+            </if>
+        </where>
+    </select>
+</mapper>

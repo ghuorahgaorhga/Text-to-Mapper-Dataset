@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dorm1.mapper.StudentMapper">
+    <select id="countFemaleStudentsBelowAge_733abd08-f18b-4e86-bafa-38a4122d7e6f" parameterType="java.util.Map" resultType="java.lang.Integer">
+        SELECT count(*) FROM student WHERE sex = #{sex} AND age &lt; #{age}
+    </select>
+</mapper>

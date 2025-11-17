@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pets1.mapper.StudentMapper">
+    
+  
+    <select id="findStudentsWithoutCat_05840722-1c1e-4c4f-9ae4-aa273d72607f" parameterType="java.lang.String" resultMap="findStudentsWithoutCatMap_ad2c1fb3-dc24-4dcb-a340-3c715122a918">
+    SELECT major, age FROM student WHERE stuid NOT IN
+        (SELECT T1.stuid FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid = T2.stuid JOIN pets AS T3 ON T3.petid = T2.petid WHERE T3.pettype = #{pettype})
+  </select>
+    
+
+    <resultMap id="findStudentsWithoutCatMap_ad2c1fb3-dc24-4dcb-a340-3c715122a918" type="com.pets1.entity.StudentEntity">
+        <result column="major" property="major"/>
+        <result column="age" property="age"/>
+    </resultMap>
+</mapper>

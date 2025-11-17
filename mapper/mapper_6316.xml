@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.countypublicsafety.mapper.CountyPublicSafetyMapper">
+    <resultMap id="CountyWithCitiesResultMap_ed147d45-b163-475d-9128-8dad36abe9e2" type="com.countypublicsafety.entity.CountyPublicSafetyEntity">
+        <id column="cps_county_id" property="countyId"/>
+        <result column="cps_name" property="name"/>
+        <result column="cps_location" property="location"/>
+        <collection ofType="com.countypublicsafety.entity.CityEntity" property="cityList">
+            <id column="c_city_id" property="cityId"/>
+            <result column="c_name" property="name"/>
+            <result column="c_white" property="white"/>
+            <result column="c_black" property="black"/>
+        </collection>
+    </resultMap>
+
+    <select id="findCountyByIdWithCities_243cf187-1fc9-4ed8-8251-385bca4e426e" parameterType="int" resultMap="CountyWithCitiesResultMap_ed147d45-b163-475d-9128-8dad36abe9e2">
+        SELECT
+            cps.County_ID as cps_county_id,
+            cps.Name as cps_name,
+            cps.Location as cps_location,
+            c.City_ID as c_city_id,
+            c.Name as c_name,
+            c.White as c_white,
+            c.Black as c_black
+        FROM
+            county_public_safety cps
+        LEFT JOIN
+            city c ON cps.County_ID = c.County_ID
+        WHERE
+            cps.County_ID = #{countyId}
+    </select>
+</mapper>

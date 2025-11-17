@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wine1.mapper.WineMapper">
+    
+  
+    <select id="selectWinesByGrapeColor_e27b582a-2584-47f9-9036-c5d81ab6fb23" parameterType="java.lang.String" resultMap="selectWinesByGrapeColorMap_c0fcb24f-76cf-4c4d-bee6-126cd6dae737">
+    SELECT T2.Name, T2.Score
+    FROM GRAPES AS T1
+    JOIN WINE AS T2 ON T1.Grape = T2.Grape
+    WHERE T1.Color = #{color}
+  </select>
+    
+
+    <resultMap id="selectWinesByGrapeColorMap_c0fcb24f-76cf-4c4d-bee6-126cd6dae737" type="com.wine1.entity.WineEntity">
+        <result column="Name" property="name"/>
+        <result column="Score" property="score"/>
+    </resultMap>
+</mapper>

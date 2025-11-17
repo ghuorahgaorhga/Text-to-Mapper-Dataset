@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.aan1.mapper.AuthorMapper">
+    <resultMap id="AuthorBaseResultMap_7244f8fb-a0e0-4712-ad11-7cbe55c21734" type="com.aan1.entity.AuthorEntity">
+        <id column="author_id" property="authorId"/>
+        <result column="name" property="name"/>
+        <result column="email" property="email"/>
+    </resultMap>
+
+    <select id="findAuthorsByAffiliationStatus_594d7a50-c4bf-4ad7-8e04-f100fb196308" parameterType="map" resultMap="AuthorBaseResultMap_7244f8fb-a0e0-4712-ad11-7cbe55c21734">
+        SELECT DISTINCT a.author_id, a.name, a.email
+        FROM Author a
+        JOIN Author_list al ON a.author_id = al.author_id
+        <where>
+            <choose>
+                <when test="affiliationName != null and affiliationName != ''">
+                    al.affiliation_id IN (SELECT affiliation_id FROM Affiliation WHERE name = #{affiliationName})
+                </when>
+                <otherwise>
+                    al.affiliation_id IS NULL
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

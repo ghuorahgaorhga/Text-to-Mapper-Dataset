@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.medicineenzymeinteraction.mapper.EnzymeMapper">
+    
+    
+    <select id="getEnzymeWithMostActivatorInteractions_ea600469-349e-4c21-a969-42259f94a752" resultMap="getEnzymeWithMostActivatorInteractionsMap_2550367b-fdc3-43b3-95b7-2a7cd4accfb8">
+        SELECT T1.id, T1.name
+        FROM enzyme AS T1
+        JOIN medicine_enzyme_interaction AS T2 ON T1.id = T2.enzyme_id
+        WHERE T2.interaction_type = #{interaction_type}
+        GROUP BY T1.id
+        ORDER BY COUNT(*) DESC
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="getEnzymeWithMostActivatorInteractionsMap_2550367b-fdc3-43b3-95b7-2a7cd4accfb8" type="com.medicineenzymeinteraction.entity.EnzymeEntity">
+        <result column="id" property="id"/>
+        <result column="name" property="name"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight4.mapper.AirlinesMapper">
+    
+    
+    <select id="getRoutesCountByCountryAndName_7ae7a7d2-21c8-4093-ba55-0ddff772960f" resultMap="getRoutesCountByCountryAndNameMap_4baa0236-b4b4-406b-9a0d-e8128b6e1fc0">
+        SELECT T1.country , T1.name , count(*) AS routeCount
+        FROM airlines AS T1
+        JOIN routes AS T2 ON T1.alid  =  T2.alid
+        GROUP BY T1.country, T1.name
+    </select>
+    
+
+    <resultMap id="getRoutesCountByCountryAndNameMap_4baa0236-b4b4-406b-9a0d-e8128b6e1fc0" type="java.util.Map">
+        <result column="country" property="country"/>
+        <result column="name" property="name"/>
+        <result column="count(*)" property="routeCount"/>
+    </resultMap>
+</mapper>

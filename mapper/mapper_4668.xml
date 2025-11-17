@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.governmentshift.mapper.ChannelsMapper">
+    <select id="listAllChannelDetails_2ef6c8c1-2a66-4003-a7b1-601633a87a91" resultType="java.lang.String">
+        SELECT channel_details FROM channels ORDER BY channel_details
+    </select>
+</mapper>

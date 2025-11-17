@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.insurancepolicies.mapper.CustomersMapper">
+    <resultMap id="CustomerWithPoliciesAndClaimsMap_79299a4e-7334-4053-acb6-91a29b6a3180" type="com.insurancepolicies.entity.CustomersEntity">
+        <id column="cust_id" property="customerId"/>
+        <result column="cust_details" property="customerDetails"/>
+        <collection ofType="com.insurancepolicies.entity.CustomerPoliciesEntity" property="customerPoliciesList">
+            <id column="pol_id" property="policyId"/>
+            <result column="cust_id" property="customerId"/>
+            <result column="pol_type_code" property="policyTypeCode"/>
+            <result column="pol_start_date" property="startDate"/>
+            <result column="pol_end_date" property="endDate"/>
+            <collection ofType="com.insurancepolicies.entity.ClaimsEntity" property="claimsList">
+                <id column="claim_id" property="claimId"/>
+                <result column="pol_id" property="policyId"/>
+                <result column="claim_made_date" property="dateClaimMade"/>
+                <result column="claim_amount" property="amountClaimed"/>
+            </collection>
+        </collection>
+    </resultMap>
+
+    <select id="findCustomerWithPoliciesAndClaims_de70bbaa-dce4-489d-be0d-f5e1a5dee523" parameterType="java.lang.Integer" resultMap="CustomerWithPoliciesAndClaimsMap_79299a4e-7334-4053-acb6-91a29b6a3180">
+        SELECT
+            c.Customer_ID AS cust_id,
+            c.Customer_Details AS cust_details,
+            cp.Policy_ID AS pol_id,
+            cp.Policy_Type_Code AS pol_type_code,
+            cp.Start_Date AS pol_start_date,
+            cp.End_Date AS pol_end_date,
+            cl.Claim_ID AS claim_id,
+            cl.Date_Claim_Made AS claim_made_date,
+            cl.Amount_Claimed AS claim_amount
+        FROM
+            Customers c
+        LEFT JOIN Customer_Policies cp ON c.Customer_ID = cp.Customer_ID
+        LEFT JOIN Claims cl ON cp.Policy_ID = cl.Policy_ID
+        WHERE
+            c.Customer_ID = #{customerId}
+        ORDER BY
+            cp.Start_Date DESC, cl.Date_Claim_Made DESC
+    </select>
+</mapper>

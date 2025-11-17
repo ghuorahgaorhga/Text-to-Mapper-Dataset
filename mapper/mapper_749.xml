@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.performanceattendance.mapper.PerformanceMapper">
+    <select id="listHostsOrderedByAttendance_1cbdb274-d254-40c1-8247-90da02a4440a" resultType="java.lang.String">
+        SELECT HOST 
+        FROM performance 
+        ORDER BY Attendance ASC
+    </select>
+</mapper>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bakery1.mapper.CustomersMapper">
+    
+
+    
+    <select id="findEarliestVisitedCustomer_6e576ffa-2b67-4466-ba65-a05241b2a4e9" resultMap="findEarliestVisitedCustomerMap_11acb531-4943-47f3-9c94-0def09a91536">
+        SELECT T1.FirstName, T1.LastName
+        FROM customers AS T1
+        JOIN receipts AS T2 ON T1.id = T2.CustomerId
+        ORDER BY T2.date ASC
+        LIMIT 1
+    </select>
+    
+
+
+    <resultMap id="findEarliestVisitedCustomerMap_11acb531-4943-47f3-9c94-0def09a91536" type="com.bakery1.entity.CustomersEntity">
+        <result column="FirstName" property="firstName"/>
+        <result column="LastName" property="lastName"/>
+    </resultMap>
+</mapper>

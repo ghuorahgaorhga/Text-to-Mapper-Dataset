@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sakila1.mapper.FilmMapper">
+
+    <select id="countDistinctRatings_f841677b-fd4b-4b89-9dd3-71d7b95b36d4" resultType="java.lang.Integer">
+        SELECT count(DISTINCT rating) FROM film
+    </select>
+
+</mapper>

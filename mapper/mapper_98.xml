@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bike1.mapper.WeatherMapper">
+    
+    
+    <select id="getTop3DaysWithLargestMaxGustSpeeds_1c7d5605-df72-4424-92a1-913c65415ca1" resultMap="getTop3DaysWithLargestMaxGustSpeedsMap_ed183bea-32b4-45a1-ad3d-da071cf93027">
+        SELECT date, mean_temperature_f, mean_humidity
+        FROM weather
+        ORDER BY max_gust_speed_mph DESC
+        LIMIT 3
+    </select>
+    
+
+    <resultMap id="getTop3DaysWithLargestMaxGustSpeedsMap_ed183bea-32b4-45a1-ad3d-da071cf93027" type="com.bike1.entity.WeatherEntity">
+        <result column="date" property="date"/>
+        <result column="mean_temperature_f" property="meanTemperatureF"/>
+        <result column="mean_humidity" property="meanHumidity"/>
+    </resultMap>
+</mapper>

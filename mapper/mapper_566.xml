@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.phone1.mapper.PhoneMapper">
+	
+  
+	<select id="findCompanyWithLeastPhoneModels_0605966d-6547-46de-9910-f34933af5a0e" resultMap="findCompanyWithLeastPhoneModelsMap_ab190256-0f2b-4888-a7db-9c77cc0fc399">
+    SELECT Company_name,  count(*)
+    FROM phone
+    GROUP BY Company_name
+    ORDER BY count(*) ASC
+    LIMIT 1
+  </select>
+	
+
+	<resultMap id="findCompanyWithLeastPhoneModelsMap_ab190256-0f2b-4888-a7db-9c77cc0fc399" type="java.util.Map">
+		<result column="Company_name" property="companyName"/>
+		<result column="count(*)" property="modelCount"/>
+	</resultMap>
+</mapper>

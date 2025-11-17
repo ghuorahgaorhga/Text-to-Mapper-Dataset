@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gascompany.mapper.GasStationMapper">
+    
+    
+    <select id="selectGasStations_416bbc22-551b-4dc4-9a2a-cdab8d9acba0" resultMap="selectGasStationsMap_7609f9ac-cf09-405e-86b7-119809fc95d1">
+        SELECT 
+            station_id ,  
+            location ,
+            manager_name 
+        FROM 
+            gas_station 
+        ORDER BY 
+            open_year
+    </select>
+    
+
+    <resultMap id="selectGasStationsMap_7609f9ac-cf09-405e-86b7-119809fc95d1" type="com.gascompany.entity.GasStationEntity">
+        <result column="station_id" property="stationId"/>
+        <result column="location" property="location"/>
+        <result column="manager_name" property="managerName"/>
+    </resultMap>
+</mapper>

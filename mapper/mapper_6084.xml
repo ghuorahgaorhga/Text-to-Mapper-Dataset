@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight4.mapper.AirlinesEntityMapper">
+    <resultMap id="AirlineWithRoutesMap_752cbeaa-243d-40a1-8b55-9465906bc82c" type="com.flight4.entity.AirlinesEntity">
+        <id column="al_alid" property="alid"/>
+        <result column="al_name" property="name"/>
+        <result column="al_iata" property="iata"/>
+        <result column="al_country" property="country"/>
+        <collection ofType="com.flight4.entity.RoutesEntity" property="routesList">
+            <id column="r_rid" property="rid"/>
+            <result column="r_dst_ap" property="dstAp"/>
+            <result column="r_src_ap" property="srcAp"/>
+            <result column="r_airline" property="airline"/>
+        </collection>
+    </resultMap>
+
+    <select id="findAirlineAndItsRoutesByCountry_87dc2f8d-5f95-4b42-9b49-66ada4a065f3" parameterType="java.lang.String" resultMap="AirlineWithRoutesMap_752cbeaa-243d-40a1-8b55-9465906bc82c">
+        SELECT
+            a.alid AS al_alid,
+            a.name AS al_name,
+            a.iata AS al_iata,
+            a.country AS al_country,
+            r.rid AS r_rid,
+            r.dst_ap AS r_dst_ap,
+            r.src_ap AS r_src_ap,
+            r.airline AS r_airline
+        FROM
+            airlines a
+        LEFT JOIN
+            routes r ON a.alid = r.alid
+        WHERE
+            a.country = #{country}
+    </select>
+</mapper>

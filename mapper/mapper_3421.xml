@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandaddresses.mapper.CustomerMapper">
+    
+    <select id="getCustomerWithLargestOrderQuantity_0076f870-e613-48db-bb55-858dc66aaeec" resultType="java.lang.String">
+        SELECT t1.customer_name 
+        FROM customers AS t1 
+        JOIN customer_orders AS t2 ON t1.customer_id  =  t2.customer_id 
+        JOIN order_items AS t3 ON t2.order_id  =  t3.order_id 
+        WHERE t3.order_quantity  =  ( SELECT max(order_quantity) FROM order_items)
+    </select>
+
+</mapper>

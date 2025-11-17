@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.icfp1.mapper.PapersMapper">
+    <select id="countPapersByInstitution_599cfc2f-bcce-4937-a709-a51487fa2738" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT count(DISTINCT t1.title) 
+        FROM papers AS t1 
+        JOIN authorship AS t2 ON t1.paperid = t2.paperid 
+        JOIN inst AS t3 ON t2.instid = t3.instid 
+        WHERE t3.name = #{institutionName}
+    </select>
+</mapper>

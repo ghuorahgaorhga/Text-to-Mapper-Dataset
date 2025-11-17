@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.apartmentrentals.mapper.ApartmentBuildingsMapper">
+    <resultMap id="BuildingWithApartmentsResultMap_39c7c7a5-121a-4f7b-bb51-a50423d97213" type="com.apartmentrentals.entity.ApartmentBuildingsEntity">
+        <id column="building_id" property="buildingId"/>
+        <result column="building_short_name" property="buildingShortName"/>
+        <result column="building_full_name" property="buildingFullName"/>
+        <result column="building_address" property="buildingAddress"/>
+        <collection ofType="com.apartmentrentals.entity.ApartmentsEntity" property="apartmentsList">
+            <id column="apt_id" property="aptId"/>
+            <result column="apt_number" property="aptNumber"/>
+            <result column="apt_type_code" property="aptTypeCode"/>
+            <result column="bathroom_count" property="bathroomCount"/>
+            <result column="bedroom_count" property="bedroomCount"/>
+        </collection>
+    </resultMap>
+
+    <select id="findBuildingsWithFilteredApartments_41d5bbfd-cf97-4742-86d6-865033a5ceaf" parameterType="map" resultMap="BuildingWithApartmentsResultMap_39c7c7a5-121a-4f7b-bb51-a50423d97213">
+        SELECT
+            b.building_id, b.building_short_name, b.building_full_name, b.building_address,
+            a.apt_id, a.apt_number, a.apt_type_code, a.bathroom_count, a.bedroom_count
+        FROM Apartment_Buildings b
+        LEFT JOIN Apartments a ON b.building_id = a.building_id
+        <where>
+            <if test="buildingName != null and buildingName != ''">
+                b.building_short_name = #{buildingName}
+            </if>
+            <if test="aptTypeCode != null and aptTypeCode != ''">
+                AND a.apt_type_code = #{aptTypeCode}
+            </if>
+            <if test="minBedrooms != null">
+                AND a.bedroom_count &gt;= #{minBedrooms}
+            </if>
+        </where>
+        ORDER BY b.building_short_name, a.apt_number
+    </select>
+</mapper>

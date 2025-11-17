@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.studenttranscriptstracking.mapper.DegreeMapper"> 
+   <select id="findCommonEnrolmentSemesters_fcb588f6-4f8f-4512-8813-0868479ced7f" parameterType="java.util.Map" resultType="java.lang.Integer"> 
+     SELECT DISTINCT T2.semester_id 
+     FROM Degree_Programs AS T1 
+     JOIN Student_Enrolment AS T2 ON T1.degree_program_id = T2.degree_program_id 
+     WHERE degree_summary_name = #{degreeName1} 
+     INTERSECT 
+     SELECT DISTINCT T2.semester_id 
+     FROM Degree_Programs AS T1 
+     JOIN Student_Enrolment AS T2 ON T1.degree_program_id = T2.degree_program_id 
+     WHERE degree_summary_name = #{degreeName2} 
+   </select> 
+ </mapper>

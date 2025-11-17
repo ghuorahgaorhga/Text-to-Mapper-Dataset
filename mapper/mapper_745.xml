@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer1.mapper.PlayerMapper">
+    <select id="selectPlayerApiIdsByAttributes_bcfbfaa2-0064-41e9-a8eb-a35555224d2e" parameterType="java.util.Map" resultType="java.lang.Integer">
+      SELECT player_api_id 
+      FROM Player 
+      WHERE height &gt;= #{minHeight} AND height &lt;= #{maxHeight}
+      INTERSECT 
+      SELECT player_api_id 
+      FROM Player_Attributes 
+      WHERE preferred_foot = #{preferredFoot}
+    </select>
+  </mapper>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college2.mapper.SectionMapper">
+	
+    
+	<select id="findCoursesCountBySemesterAndYear_3e403689-cbc9-4b6a-9dfe-e43d84581b5f" resultMap="findCoursesCountBySemesterAndYearMap_aec55fe8-e71c-40a9-a30e-daca74705449">
+        SELECT count(*), semester, year
+        FROM SECTION
+        GROUP BY semester, YEAR
+    </select>
+	
+
+	<resultMap id="findCoursesCountBySemesterAndYearMap_aec55fe8-e71c-40a9-a30e-daca74705449" type="java.util.Map">
+		<result column="count(*)" property="courseCount"/>
+		<result column="semester" property="semester"/>
+		<result column="year" property="year"/>
+	</resultMap>
+</mapper>

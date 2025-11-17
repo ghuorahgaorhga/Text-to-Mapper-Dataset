@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer1.mapper.PlayerAttributesEntityMapper">
+    <resultMap id="AttributesWithPlayerResultMap_329ff39a-43d7-4a38-bc26-772625314e2e" type="com.soccer1.entity.PlayerAttributesEntity">
+        <id column="attr_id" property="id"/>
+        <result column="player_api_id" property="playerApiId"/>
+        <result column="attr_date" property="date"/>
+        <result column="overall_rating" property="overallRating"/>
+        <result column="potential" property="potential"/>
+        <association javaType="com.soccer1.entity.PlayerEntity" property="playerEntity">
+            <id column="player_id" property="id"/>
+            <result column="player_api_id" property="playerApiId"/>
+            <result column="player_name" property="playerName"/>
+            <result column="birthday" property="birthday"/>
+        </association>
+    </resultMap>
+
+    <select id="findHighRatedAttributesWithPlayer_9d0357e2-c287-4340-8a6f-02d13aedf2a7" parameterType="map" resultMap="AttributesWithPlayerResultMap_329ff39a-43d7-4a38-bc26-772625314e2e">
+        SELECT
+            pa.id as attr_id, pa.player_api_id, pa.date as attr_date, pa.overall_rating, pa.potential,
+            p.id as player_id, p.player_name, p.birthday
+        FROM
+            Player_Attributes pa
+        JOIN
+            Player p ON pa.player_api_id = p.player_api_id
+        <where>
+            <if test="minOverallRating != null">
+                pa.overall_rating &gt;= #{minOverallRating}
+            </if>
+            <if test="minPotential != null">
+                AND pa.potential &gt;= #{minPotential}
+            </if>
+        </where>
+        ORDER BY pa.potential DESC, pa.overall_rating DESC
+    </select>
+</mapper>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.drivingschool.mapper.CustomersMapper">
+    
+
+    
+    <select id="selectCustomersNameByAmountOutstanding_dd8279e5-b8d1-4945-a2c3-239bb949fe74" parameterType="java.util.Map" resultMap="selectCustomersNameByAmountOutstandingMap_308fe970-3c2e-4be4-b006-c0998ac8136f">
+        SELECT first_name, last_name
+        FROM Customers
+        WHERE amount_outstanding BETWEEN #{minAmount} AND #{maxAmount}
+    </select>
+    
+
+
+    <resultMap id="selectCustomersNameByAmountOutstandingMap_308fe970-3c2e-4be4-b006-c0998ac8136f" type="com.drivingschool.entity.CustomersEntity">
+        <result column="first_name" property="firstName"/>
+        <result column="last_name" property="lastName"/>
+    </resultMap>
+</mapper>

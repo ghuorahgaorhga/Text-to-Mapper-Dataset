@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flightcompany.mapper.FlightEntityMapper">
+    <resultMap id="FlightDetailsResultMap_119d4672-04ed-450a-a6c0-a1a12d785783" type="com.flightcompany.entity.FlightEntity">
+        <id column="flight_id" property="id"/>
+        <result column="vehicle_flight_number" property="vehicleFlightNumber"/>
+        <result column="flight_date" property="date"/>
+        <result column="flight_pilot" property="pilot"/>
+        <association javaType="com.flightcompany.entity.OperateCompanyEntity" property="operateCompanyEntity">
+            <id column="company_id" property="id"/>
+            <result column="company_name" property="name"/>
+            <result column="company_type" property="type"/>
+        </association>
+        <association javaType="com.flightcompany.entity.AirportEntity" property="airportEntity">
+            <id column="airport_id" property="id"/>
+            <result column="airport_name" property="name"/>
+            <result column="airport_city" property="city"/>
+            <result column="airport_country" property="country"/>
+        </association>
+    </resultMap>
+
+    <select id="findFlightDetailsByNumber_7df9eaff-fd56-498c-a8b8-ae07acf3bfd6" parameterType="java.lang.String" resultMap="FlightDetailsResultMap_119d4672-04ed-450a-a6c0-a1a12d785783">
+        SELECT
+            f.id as flight_id,
+            f.Vehicle_Flight_number as vehicle_flight_number,
+            f.Date as flight_date,
+            f.Pilot as flight_pilot,
+            oc.id as company_id,
+            oc.name as company_name,
+            oc.Type as company_type,
+            a.id as airport_id,
+            a.name as airport_name,
+            a.City as airport_city,
+            a.Country as airport_country
+        FROM
+            flight f
+        JOIN
+            operate_company oc ON f.company_id = oc.id
+        JOIN
+            airport a ON f.airport_id = a.id
+        WHERE
+            f.Vehicle_Flight_number = #{value}
+    </select>
+</mapper>

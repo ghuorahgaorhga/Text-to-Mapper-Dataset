@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.insurancefnol.mapper.CustomersEntityMapper">
+    <resultMap id="CustomerWithPoliciesResultMap_d325387c-0cd9-499c-811a-149a1ae1852b" type="com.insurancefnol.entity.CustomersEntity">
+        <id column="c_customer_id" property="customerId"/>
+        <result column="c_customer_name" property="customerName"/>
+        <collection ofType="com.insurancefnol.entity.CustomersPoliciesEntity" property="customersPoliciesList">
+            <id column="cp_policy_id" property="policyId"/>
+            <result column="cp_date_opened" property="dateOpened"/>
+            <association javaType="com.insurancefnol.entity.AvailablePoliciesEntity" property="availablePoliciesEntity">
+                <id column="ap_policy_id" property="policyId"/>
+                <result column="ap_policy_type_code" property="policyTypeCode"/>
+                <result column="ap_customer_phone" property="customerPhone"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findCustomersInBulk_39202a5a-5f16-4657-b8e3-5ca50994be12" parameterType="java.util.List" resultMap="CustomerWithPoliciesResultMap_d325387c-0cd9-499c-811a-149a1ae1852b">
+        SELECT
+            c.Customer_ID AS c_customer_id,
+            c.Customer_name AS c_customer_name,
+            cp.Policy_ID AS cp_policy_id,
+            cp.Date_Opened AS cp_date_opened,
+            ap.Policy_ID AS ap_policy_id,
+            ap.policy_type_code AS ap_policy_type_code,
+            ap.Customer_Phone AS ap_customer_phone
+        FROM
+            Customers c
+        LEFT JOIN
+            Customers_Policies cp ON c.Customer_ID = cp.Customer_ID
+        LEFT JOIN
+            Available_Policies ap ON cp.Policy_ID = ap.Policy_ID
+        WHERE
+            c.Customer_ID IN
+        <foreach close=")" collection="list" item="id" open="(" separator=",">
+            #{id}
+        </foreach>
+    </select>
+</mapper>

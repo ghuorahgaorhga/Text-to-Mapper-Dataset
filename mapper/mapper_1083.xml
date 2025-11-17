@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wrestler.mapper.EliminationMapper">
+  <select id="getTeamsEliminatedByWrestlers_284c3ba7-7c97-40c4-ad6f-89f012ac238a" parameterType="java.util.Map" resultType="java.lang.String">
+    SELECT Team 
+    FROM Elimination 
+    WHERE Eliminated_By = #{eliminatedBy1} 
+    INTERSECT 
+    SELECT Team 
+    FROM Elimination 
+    WHERE Eliminated_By = #{eliminatedBy2}
+  </select>
+</mapper>

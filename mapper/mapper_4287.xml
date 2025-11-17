@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.voter1.mapper.ContestantsMapper">
+    
+    
+    <select id="selectContestantsWithTwoVotes_bfd31040-ccd0-464d-99ff-595b36232f9c" resultMap="selectContestantsWithTwoVotesMap_5cab6eda-d0d4-4df5-84a2-207f9210e668">
+        SELECT T1.contestant_number, T1.contestant_name 
+        FROM contestants AS T1 
+        JOIN votes AS T2 
+        ON T1.contestant_number = T2.contestant_number 
+        GROUP BY T1.contestant_number 
+        HAVING count(*) &gt;= 2
+    </select>
+    
+
+    <resultMap id="selectContestantsWithTwoVotesMap_5cab6eda-d0d4-4df5-84a2-207f9210e668" type="com.voter1.entity.ContestantsEntity">
+        <result column="contestant_number" property="contestantNumber"/>
+        <result column="contestant_name" property="contestantName"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flightcompany.mapper.AirportMapper">
+    
+  
+    <select id="listAirports_959076be-70f7-4553-ad9a-f5daaee0ad12" resultMap="listAirportsMap_57358d06-002f-4511-be64-ac25e8f15acb">
+    SELECT id, country, city, name
+    FROM airport
+    ORDER BY name
+  </select>
+    
+
+    <resultMap id="listAirportsMap_57358d06-002f-4511-be64-ac25e8f15acb" type="com.flightcompany.entity.AirportEntity">
+        <result column="id" property="id"/>
+        <result column="country" property="country"/>
+        <result column="city" property="city"/>
+        <result column="name" property="name"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.schoolbus.mapper.SchoolBusMapper">
+	<resultMap id="getSchoolAndDriverNamesMap_66fdc91f-1d46-418b-b6f5-1f9d2f08db66" type="com.schoolbus.entity.SchoolBusEntity">
+		<association javaType="com.schoolbus.entity.SchoolEntity" property="schoolEntity">
+			<result column="school" property="school"/>
+		</association>
+		<association javaType="com.schoolbus.entity.DriverEntity" property="driverEntity">
+			<result column="name" property="name"/>
+		</association>
+	</resultMap>
+	<select id="getSchoolAndDriverNames_b6ba1c82-1dee-403d-8994-40f001e27267" resultMap="getSchoolAndDriverNamesMap_66fdc91f-1d46-418b-b6f5-1f9d2f08db66">
+		SELECT T2.school, T3.name 
+		FROM school_bus AS T1 
+		JOIN school AS T2 ON T1.school_id = T2.school_id 
+		JOIN driver AS T3 ON T1.driver_id = T3.driver_id
+	</select>
+</mapper>

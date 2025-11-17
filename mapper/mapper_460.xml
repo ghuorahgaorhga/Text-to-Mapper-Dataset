@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chinook1.mapper.TrackMapper">
+    <select id="selectAverageUnitPrice_2fa34679-758b-4c79-9450-548d8e7df824" resultType="java.lang.Double">
+        SELECT AVG(UnitPrice) FROM TRACK
+    </select>
+</mapper>

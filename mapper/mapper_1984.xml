@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sportscompetition.mapper.PlayerMapper">
+	
+    
+	<select id="findPlayersWithLowPointsByPosition_15feb3a4-c94b-4e9a-af57-49079afbf36c" parameterType="java.lang.Integer" resultMap="findPlayersWithLowPointsByPositionMap_43dc7914-23fc-47e8-b146-2940b48166cf">
+        SELECT count(*), POSITION
+        FROM player 
+        WHERE points &lt; #{pointsThreshold} 
+        GROUP BY POSITION
+    </select>
+	
+
+	<resultMap id="findPlayersWithLowPointsByPositionMap_43dc7914-23fc-47e8-b146-2940b48166cf" type="java.util.Map">
+		<result column="count(*)" property="playerCount"/>
+		<result column="POSITION" property="position"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer2.mapper.CollegeMapper">
+    <select id="countStatesByPosition_786b2748-3f9f-4302-83d2-863538eff2ea" parameterType="java.util.Map" resultType="java.lang.Integer">
+        SELECT COUNT(*) 
+        FROM (SELECT T1.state 
+              FROM college AS T1 
+              JOIN tryout AS T2 
+              ON T1.cName = T2.cName 
+              WHERE T2.pPos = #{position1} 
+              EXCEPT 
+              SELECT T1.state 
+              FROM college AS T1 
+              JOIN tryout AS T2 
+              ON T1.cName = T2.cName 
+              WHERE T2.pPos = #{position2}) AS temp
+    </select>
+</mapper>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.workshoppaper.mapper.SubmissionMapper">
+	
+    
+	<select id="selectCollegesWithSubmissionCount_93fa0958-3d54-40b3-9fbd-4e7f144a72f2" resultMap="selectCollegesWithSubmissionCountMap_663c79e3-b07b-4f26-a3e4-2277aff4c772">
+        SELECT College,  COUNT(*)
+        FROM submission
+        GROUP BY College
+    </select>
+	
+
+	<resultMap id="selectCollegesWithSubmissionCountMap_663c79e3-b07b-4f26-a3e4-2277aff4c772" type="java.util.Map">
+		<result column="College" property="college"/>
+		<result column="COUNT(*)" property="submissionCount"/>
+	</resultMap>
+</mapper>

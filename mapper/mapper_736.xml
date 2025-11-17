@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer1.entity.PlayerEntity">
+  <select id="getAverageWeight_6716562f-208f-4056-85a1-440d0a662444" resultType="java.lang.Double">
+    SELECT avg(weight) FROM Player
+  </select>
+</mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.aan1.mapper.AffiliationMapper">
+    <select id="countAffiliations_7e7a27bf-8fea-423e-97dd-f680f51f72e3" resultType="java.lang.Integer">
+        SELECT count(*) FROM Affiliation
+    </select>
+</mapper>

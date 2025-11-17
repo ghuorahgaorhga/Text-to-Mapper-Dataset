@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crethemepark.mapper.HotelsMapper">
+
+    <select id="selectTop3ExpensiveHotels_0e755bdd-1e6c-4e02-8ce3-24375b5b19fe" resultType="java.lang.String">
+        SELECT other_hotel_details
+        FROM HOTELS
+        ORDER BY price_range DESC
+        LIMIT 3
+    </select>
+
+</mapper>

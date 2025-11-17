@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.architecture.mapper.ArchitectMapper">
+    <select id="countFemaleArchitects_210f9dbd-f4f1-4a7d-824a-1a64533a8932" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT count(*) FROM architect WHERE gender = #{gender}
+    </select>
+</mapper>

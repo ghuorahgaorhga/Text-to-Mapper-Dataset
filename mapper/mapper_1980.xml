@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sportscompetition.mapper.ClubMapper">
+
+  <select id="listClubsWithoutPlayers_7378135f-4a12-42e0-a242-e25a21d56136" resultType="java.lang.String">
+    SELECT name
+    FROM Club
+    WHERE Club_ID NOT IN (
+      SELECT Club_ID
+      FROM Player
+    )
+  </select>
+
+</mapper>

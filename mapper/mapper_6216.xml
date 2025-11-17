@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.employeehireevaluation.mapper.EmployeeMapper">
+    <resultMap id="employeeWithEvaluationsResultMap_fbeb191c-85e3-4049-8972-881dd97f1465" type="com.employeehireevaluation.entity.EmployeeEntity">
+        <id column="emp_id" property="employeeId"/>
+        <result column="emp_name" property="name"/>
+        <result column="emp_age" property="age"/>
+        <result column="emp_city" property="city"/>
+        <collection ofType="com.employeehireevaluation.entity.EvaluationEntity" property="evaluationList">
+            <id column="eval_emp_id" property="employeeId"/>
+            <result column="eval_year" property="yearAwarded"/>
+            <result column="eval_bonus" property="bonus"/>
+        </collection>
+    </resultMap>
+
+    <select id="findEmployeeWithEvaluations_09bb9bc2-3023-4bf9-8437-d26d66ecbdd2" parameterType="java.lang.Integer" resultMap="employeeWithEvaluationsResultMap_fbeb191c-85e3-4049-8972-881dd97f1465">
+        SELECT
+            e.Employee_ID as emp_id,
+            e.Name as emp_name,
+            e.Age as emp_age,
+            e.City as emp_city,
+            ev.Employee_ID as eval_emp_id,
+            ev.Year_awarded as eval_year,
+            ev.Bonus as eval_bonus
+        FROM
+            employee e
+        LEFT JOIN
+            evaluation ev ON e.Employee_ID = ev.Employee_ID
+        WHERE
+            e.Employee_ID = #{employeeId}
+    </select>
+</mapper>

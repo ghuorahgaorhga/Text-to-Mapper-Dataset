@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.world1.mapper.CountryMapper">
+    
+    
+    <select id="selectPopulationAndLifeExpectancy_2d75e126-9c6a-48ff-af8d-31dd33851126" parameterType="java.lang.String" resultMap="selectPopulationAndLifeExpectancyMap_905345b1-a3f4-4dc5-a02f-1bd38fd2f468">
+        SELECT Population, LifeExpectancy
+        FROM country
+        WHERE Name = #{name}
+    </select>
+    
+
+    <resultMap id="selectPopulationAndLifeExpectancyMap_905345b1-a3f4-4dc5-a02f-1bd38fd2f468" type="com.world1.entity.CountryEntity">
+        <result column="Population" property="population"/>
+        <result column="LifeExpectancy" property="lifeExpectancy"/>
+    </resultMap>
+</mapper>

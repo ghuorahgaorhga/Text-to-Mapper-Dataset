@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.inn1.mapper.ReservationsEntityMapper">
+    <resultMap id="ReservationWithRoomResultMap_6c774c06-1a74-48c8-a704-19b64b413185" type="com.inn1.entity.ReservationsEntity">
+        <id column="res_Code" property="code"/>
+        <result column="res_Room" property="room"/>
+        <result column="res_CheckIn" property="checkIn"/>
+        <result column="res_CheckOut" property="checkOut"/>
+        <result column="res_LastName" property="lastName"/>
+        <result column="res_Adults" property="adults"/>
+        <association javaType="com.inn1.entity.RoomsEntity" property="roomsEntity">
+            <id column="r_RoomId" property="roomId"/>
+            <result column="r_roomName" property="roomName"/>
+            <result column="r_bedType" property="bedType"/>
+            <result column="r_basePrice" property="basePrice"/>
+        </association>
+    </resultMap>
+
+    <select id="findReservationsByCriteria_746eeeb6-bf1b-4481-874c-4efd80c58abb" parameterType="map" resultMap="ReservationWithRoomResultMap_6c774c06-1a74-48c8-a704-19b64b413185">
+        SELECT
+            res.Code as res_Code,
+            res.Room as res_Room,
+            res.CheckIn as res_CheckIn,
+            res.CheckOut as res_CheckOut,
+            res.LastName as res_LastName,
+            res.Adults as res_Adults,
+            r.RoomId as r_RoomId,
+            r.roomName as r_roomName,
+            r.bedType as r_bedType,
+            r.basePrice as r_basePrice
+        FROM
+            Reservations res
+        JOIN
+            Rooms r ON res.Room = r.RoomId
+        <where>
+            <if test="lastName != null and lastName != ''">
+                res.LastName = #{lastName}
+            </if>
+            <if test="roomCode != null and roomCode != ''">
+                AND res.Room = #{roomCode}
+            </if>
+            <if test="minAdults != null">
+                AND res.Adults &gt;= #{minAdults}
+            </if>
+        </where>
+    </select>
+</mapper>

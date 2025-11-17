@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.phone1.mapper.ChipModelEntityMapper">
+    <resultMap id="ChipModelWithPhonesResultMap_6302e694-626e-4c82-9059-c75332d7847f" type="com.phone1.entity.ChipModelEntity">
+        <id column="chip_model_name" property="modelName"/>
+        <result column="chip_launch_year" property="launchYear"/>
+        <result column="chip_ram_mib" property="rAMMib"/>
+        <collection ofType="com.phone1.entity.PhoneEntity" property="phoneList">
+            <id column="phone_hardware_model_name" property="hardwareModelName"/>
+            <result column="phone_company_name" property="companyName"/>
+            <result column="phone_date" property="date"/>
+        </collection>
+    </resultMap>
+
+    <select id="findChipModelsByCriteria_eb2bc86b-b367-444a-918e-c89a8324785a" parameterType="map" resultMap="ChipModelWithPhonesResultMap_6302e694-626e-4c82-9059-c75332d7847f">
+        SELECT
+            cm.Model_name as chip_model_name,
+            cm.Launch_year as chip_launch_year,
+            cm.RAM_MiB as chip_ram_mib,
+            p.Hardware_Model_name as phone_hardware_model_name,
+            p.Company_name as phone_company_name,
+            p.Date as phone_date
+        FROM
+            chip_model cm
+        LEFT JOIN phone p ON cm.Model_name = p.chip_model
+        <where>
+            <if test="minRamMib != null">
+                cm.RAM_MiB &gt;= #{minRamMib}
+            </if>
+            <if test="slots != null and slots != ''">
+                AND cm.Slots = #{slots}
+            </if>
+        </where>
+        ORDER BY cm.Launch_year DESC, p.Company_name ASC
+    </select>
+</mapper>

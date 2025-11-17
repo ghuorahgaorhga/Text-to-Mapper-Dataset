@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoctrackingdb.mapper.EmployeesMapper">
+    <select id="selectRoleCodeWithLeastEmployees_1799f3ed-07da-4d37-a3fe-4bf43bba736a" resultType="java.lang.String">
+        SELECT role_code 
+        FROM Employees 
+        GROUP BY role_code 
+        ORDER BY count(*) ASC 
+        LIMIT 1
+    </select>
+</mapper>

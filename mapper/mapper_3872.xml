@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.architecture.mapper.BridgeMapper">
+	
+    
+	<select id="getMaxBridgeLengthAndArchitectNames_d6a2f8c6-eb90-400f-ab11-db196c570891" resultMap="getMaxBridgeLengthAndArchitectNamesMap_6aa6e862-95c2-450d-bc15-2c0cde0bb749">
+        SELECT max(T1.length_meters), T2.name
+        FROM bridge AS T1
+        JOIN architect AS T2 ON T1.architect_id = T2.id
+    </select>
+	
+
+	<resultMap id="getMaxBridgeLengthAndArchitectNamesMap_6aa6e862-95c2-450d-bc15-2c0cde0bb749" type="java.util.Map">
+		<result column="max(T1.length_meters)" property="maxLength"/>
+		<result column="name" property="name"/>
+	</resultMap>
+</mapper>

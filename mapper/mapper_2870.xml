@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.device.mapper.ShopMapper">
+    <select id="selectShopsWithMultipleDevices_132da662-6cc3-4970-9e20-5d4ef0c6dc79" resultType="java.lang.String">
+        SELECT T2.Shop_Name 
+        FROM stock AS T1 
+        JOIN shop AS T2 
+        ON T1.Shop_ID = T2.Shop_ID 
+        GROUP BY T1.Shop_ID 
+        HAVING COUNT(*) &gt; 1
+    </select>
+</mapper>

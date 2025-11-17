@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credramaworkshopgroups.mapper.OrderItemsMapper">
+    <select id="getTotalOrderQuantities_375ea7fe-84ee-4546-bca6-361a217e0806" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT sum(T1.Order_Quantity) 
+        FROM ORDER_ITEMS AS T1 
+        JOIN Products AS T2 
+        ON T1.Product_ID = T2.Product_ID 
+        WHERE T2.Product_Name = #{productName}
+    </select>
+</mapper>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackingsoftwareproblems.mapper.ProblemLogMapper">
+    <resultMap id="ProblemLogResultMap_af2ce22b-f786-46ee-acf5-d397abb793c3" type="com.trackingsoftwareproblems.entity.ProblemLogEntity">
+        <id column="problem_log_id" property="problemLogId"/>
+        <result column="log_entry_description" property="logEntryDescription"/>
+    </resultMap>
+
+    <select id="selectLogIdsAndDescriptions_2f4d565d-2ad7-4b30-84d1-d822ded2429b" resultMap="ProblemLogResultMap_af2ce22b-f786-46ee-acf5-d397abb793c3">
+        SELECT problem_log_id, log_entry_description 
+        FROM problem_log
+    </select>
+</mapper>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bookpress.mapper.BookMapper">
+    
+    
+    <select id="findTop5BestSaleBooks_a7934c48-547f-448a-9f28-157048603e31" resultMap="findTop5BestSaleBooksMap_34bd9573-56fb-470d-a50f-29315cea2e87">
+        SELECT title, release_date FROM book ORDER BY sale_amount DESC LIMIT 5
+    </select>
+    
+
+    <resultMap id="findTop5BestSaleBooksMap_34bd9573-56fb-470d-a50f-29315cea2e87" type="com.bookpress.entity.BookEntity">
+        <result column="title" property="title"/>
+        <result column="release_date" property="releaseDate"/>
+    </resultMap>
+</mapper>

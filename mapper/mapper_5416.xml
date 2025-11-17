@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.warehouse1.mapper.WarehouseMapper">
+
+  <select id="findCommonLocations_9e6b3387-f9a8-4111-902e-4cebf539668b" parameterType="java.util.Map" resultType="java.lang.String">
+    SELECT T2.location FROM boxes AS T1
+    JOIN warehouses AS T2 ON T1.warehouse = T2.code
+    WHERE T1.contents = #{content1}
+    INTERSECT
+    SELECT T2.location FROM boxes AS T1
+    JOIN warehouses AS T2 ON T1.warehouse = T2.code
+    WHERE T1.contents = #{content2}
+  </select>
+
+</mapper>

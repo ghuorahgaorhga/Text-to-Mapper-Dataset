@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.baseball1.mapper.PlayerMapper">
+    <select id="getOriginCountriesOfLeastPlayers_c9bf7651-e318-494c-a2b9-1c0a2b430bac" resultType="java.lang.String">
+        SELECT birth_country 
+        FROM player 
+        GROUP BY birth_country 
+        ORDER BY count(*) ASC 
+        LIMIT 3;
+    </select>
+</mapper>

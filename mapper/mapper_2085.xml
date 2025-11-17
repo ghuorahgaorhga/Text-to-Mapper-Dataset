@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music1.mapper.ArtistMapper">
+    
+    
+    <select id="selectArtistBySongNameLike_0b18582b-69c4-4c81-8d0c-cf04c3b58bed" parameterType="java.lang.String" resultMap="selectArtistBySongNameLikeMap_ef42cb76-ef14-4f47-be94-6544106efe37">
+        SELECT T1.artist_name , T1.country
+        FROM artist AS T1
+        JOIN song AS T2 ON T1.artist_name  = T2.artist_name
+        WHERE T2.song_name LIKE '%' || #{songName} || '%'
+    </select>
+    
+
+    <resultMap id="selectArtistBySongNameLikeMap_ef42cb76-ef14-4f47-be94-6544106efe37" type="com.music1.entity.ArtistEntity">
+        <result column="artist_name" property="artistName"/>
+        <result column="country" property="country"/>
+    </resultMap>
+</mapper>

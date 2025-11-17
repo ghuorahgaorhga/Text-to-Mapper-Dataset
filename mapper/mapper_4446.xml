@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dogkennels.mapper.ChargesMapper">
+    <select id="selectMaxChargeAmount_3da7d5af-9434-48d0-98ad-50d3ab1f9703" resultType="java.lang.Double">
+        SELECT max(charge_amount) FROM Charges
+    </select>
+</mapper>

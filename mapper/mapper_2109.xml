@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music1.mapper.SongMapper">
+    
+    
+    <select id="getEnglishSongs_9c273394-6194-49ac-8015-37ca3d56880f" parameterType="java.lang.String" resultMap="getEnglishSongsMap_4b6d6d52-d1d7-4b96-baae-fa661ce1ee48">
+        SELECT f_id, genre_is, artist_name
+        FROM song
+        WHERE languages = #{languages}
+        ORDER BY rating
+    </select>
+    
+
+    <resultMap id="getEnglishSongsMap_4b6d6d52-d1d7-4b96-baae-fa661ce1ee48" type="com.music1.entity.SongEntity">
+        <result column="f_id" property="fId"/>
+        <result column="genre_is" property="genreIs"/>
+        <result column="artist_name" property="artistName"/>
+    </resultMap>
+</mapper>

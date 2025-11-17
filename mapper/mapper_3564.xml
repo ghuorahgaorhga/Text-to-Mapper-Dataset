@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flightcompany.mapper.OperateCompanyMapper">
+    <select id="selectMaxGroupEquityShareholding_a57b98bd-2113-417a-ac5e-8a863211046c" resultType="java.lang.Double">
+        SELECT max(group_equity_shareholding) FROM operate_company
+    </select>
+</mapper>

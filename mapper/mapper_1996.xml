@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.manufacturer.mapper.ManufacturerMapper">
+    
+    
+    <select id="selectAllManufacturers_75a6ff3b-296b-4db6-90e0-ae97101db57b" resultMap="selectAllManufacturersMap_e21a86d9-5f30-4926-b8dd-5b8727fe5abf">
+        SELECT name, manufacturer_id
+        FROM manufacturer
+        ORDER BY open_year
+    </select>
+    
+
+    <resultMap id="selectAllManufacturersMap_e21a86d9-5f30-4926-b8dd-5b8727fe5abf" type="com.manufacturer.entity.ManufacturerEntity">
+        <result column="name" property="name"/>
+        <result column="manufacturer_id" property="manufacturerId"/>
+    </resultMap>
+</mapper>

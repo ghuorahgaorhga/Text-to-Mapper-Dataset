@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.headphonestore.mapper.HeadphoneMapper">
+  <select id="findTopEarpads_f014dcbb-fc88-4180-b268-696ffaba19aa" resultType="java.lang.String">
+    SELECT earpads 
+    FROM headphone 
+    GROUP BY earpads 
+    ORDER BY count(*) DESC 
+    LIMIT 2
+  </select>
+</mapper>

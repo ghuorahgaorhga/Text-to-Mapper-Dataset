@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.game1.mapper.StudentMapper">
+    <resultMap id="StudentBaseResultMap_ab70dca7-2af3-4a8f-bcdb-5ce98febd3b4" type="com.game1.entity.StudentEntity">
+        <id column="StuID" property="stuID"/>
+        <result column="LName" property="lname"/>
+        <result column="Fname" property="fname"/>
+        <result column="Age" property="age"/>
+        <result column="Major" property="major"/>
+    </resultMap>
+
+    <select id="findStudentsBySearchMode_daba2cda-2648-48c9-92e9-6402ef6151c7" parameterType="map" resultMap="StudentBaseResultMap_ab70dca7-2af3-4a8f-bcdb-5ce98febd3b4">
+        SELECT s.StuID, s.LName, s.Fname, s.Age, s.Major
+        FROM Student s
+        <if test="searchMode == 'bySport'">
+             JOIN SportsInfo si ON s.StuID = si.StuID
+        </if>
+        WHERE
+        <choose>
+            <when test="searchMode == 'byName'">
+                s.LName = #{searchValue}
+            </when>
+            <when test="searchMode == 'byMajor'">
+                s.Major = #{searchValue}
+            </when>
+            <when test="searchMode == 'bySport'">
+                si.SportName = #{searchValue}
+            </when>
+            <otherwise>
+                1=0
+            </otherwise>
+        </choose>
+    </select>
+</mapper>

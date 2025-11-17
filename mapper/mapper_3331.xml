@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crethemepark.mapper.RoyalFamilyMapper">
+  <resultMap id="getRoyalFamilyDetailsAndTouristAttractionsMap_1c2970b9-3863-420d-a766-d51ee3ea8366" type="com.crethemepark.entity.RoyalFamilyEntity">
+    <result column="Royal_Family_Details" property="royalFamilyDetails"/>
+    <association javaType="com.crethemepark.entity.TouristAttractionsEntity" property="touristAttractionsEntity">
+      <result column="How_to_Get_There" property="howToGetThere"/>
+    </association>
+  </resultMap>
+  <select id="getRoyalFamilyDetailsAndTouristAttractions_377807d5-b07c-4d21-b148-28ca4d307d72" resultMap="getRoyalFamilyDetailsAndTouristAttractionsMap_1c2970b9-3863-420d-a766-d51ee3ea8366">
+    SELECT 
+      T1.Royal_Family_Details, 
+      T2.How_to_Get_There 
+    FROM 
+      ROYAL_FAMILY AS T1 
+      JOIN TOURIST_ATTRACTIONS AS T2 
+      ON T1.Royal_Family_ID = T2.Tourist_Attraction_ID
+  </select>
+
+</mapper>

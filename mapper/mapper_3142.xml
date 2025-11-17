@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swimming.mapper.SwimmerMapper">
+    
+  
+    <select id="findResultsByNationality_e62adc0a-4438-49b1-bb48-aaa368926917" parameterType="java.lang.String" resultMap="findResultsByNationalityMap_8d23d35a-e4f8-47e9-a4cc-9e204214210e">
+    SELECT meter_200, meter_300
+    FROM swimmer
+    WHERE nationality = #{nationality}
+  </select>
+    
+
+    <resultMap id="findResultsByNationalityMap_8d23d35a-e4f8-47e9-a4cc-9e204214210e" type="com.swimming.entity.SwimmerEntity">
+        <result column="meter_200" property="meter200"/>
+        <result column="meter_300" property="meter300"/>
+    </resultMap>
+</mapper>

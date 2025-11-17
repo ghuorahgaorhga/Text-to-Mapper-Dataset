@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.restaurant1.mapper">
+    <select id="sumSpentByStudentName_56891de1-d1b5-4cf5-b649-c5c78d88742c" parameterType="com.restaurant1.entity.StudentEntity" resultType="java.lang.Float">
+        SELECT sum(Spent) 
+        FROM Student 
+        JOIN Visits_Restaurant 
+        ON Student.StuID = Visits_Restaurant.StuID 
+        WHERE Student.Fname = #{fname} 
+        AND Student.Lname = #{lname}
+    </select>
+</mapper>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credramaworkshopgroups.mapper.BookingsEntityMapper">
+    <resultMap id="DetailedBookingResultMap_fdfc67fd-2aa8-4331-bc09-5c44daed58cf" type="com.credramaworkshopgroups.entity.BookingsEntity">
+        <id column="booking_id" property="bookingId"/>
+        <result column="order_date" property="orderDate"/>
+        <result column="status_code" property="statusCode"/>
+        <association javaType="com.credramaworkshopgroups.entity.ClientsEntity" property="clientsEntity">
+            <id column="client_id" property="clientId"/>
+            <result column="client_name" property="customerName"/>
+        </association>
+        <association javaType="com.credramaworkshopgroups.entity.DramaWorkshopGroupsEntity" property="dramaWorkshopGroupsEntity">
+            <id column="workshop_group_id" property="workshopGroupId"/>
+            <result column="store_name" property="storeName"/>
+        </association>
+        <collection ofType="com.credramaworkshopgroups.entity.PerformersEntity" property="performersList">
+            <id column="performer_id" property="performerId"/>
+            <result column="performer_name" property="customerName"/>
+            <result column="performer_phone" property="customerPhone"/>
+        </collection>
+    </resultMap>
+
+    <select id="findBookingsWithDetails_e3948e30-7867-4e60-acc1-af47694ac536" parameterType="map" resultMap="DetailedBookingResultMap_fdfc67fd-2aa8-4331-bc09-5c44daed58cf">
+        SELECT
+            b.Booking_ID as booking_id,
+            b.Order_Date as order_date,
+            b.Status_Code as status_code,
+            c.Client_ID as client_id,
+            c.Customer_Name as client_name,
+            dwg.Workshop_Group_ID as workshop_group_id,
+            dwg.Store_Name as store_name,
+            p.Performer_ID as performer_id,
+            p.Customer_Name as performer_name,
+            p.Customer_Phone as performer_phone
+        FROM Bookings b
+        LEFT JOIN Clients c ON b.Customer_ID = c.Client_ID
+        LEFT JOIN Drama_Workshop_Groups dwg ON b.Workshop_Group_ID = dwg.Workshop_Group_ID
+        LEFT JOIN Performers_in_Bookings pib ON b.Booking_ID = pib.Order_ID
+        LEFT JOIN Performers p ON pib.Performer_ID = p.Performer_ID
+        <where>
+            <if test="statusCode != null and statusCode != ''">
+                b.Status_Code = #{statusCode}
+            </if>
+            <if test="orderDateAfter != null">
+                AND b.Order_Date &gt; #{orderDateAfter}
+            </if>
+        </where>
+    </select>
+</mapper>

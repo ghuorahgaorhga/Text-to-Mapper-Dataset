@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college3.mapper.FacultyEntityMapper">
+    <resultMap id="FacultyResultMap_7cdb5f1b-172f-4d54-8ccc-1e122be92830" type="com.college3.entity.FacultyEntity">
+        <id column="FacID" property="facID"/>
+        <result column="Lname" property="lname"/>
+        <result column="Fname" property="fname"/>
+        <result column="Rank" property="rank"/>
+        <result column="Sex" property="sex"/>
+        <result column="Phone" property="phone"/>
+        <result column="Room" property="room"/>
+        <result column="Building" property="building"/>
+    </resultMap>
+
+    <select id="findFacultyByDepartmentList_d23601b9-c192-411d-8a38-540806efef55" parameterType="map" resultMap="FacultyResultMap_7cdb5f1b-172f-4d54-8ccc-1e122be92830">
+        SELECT
+            f.*
+        FROM
+            Faculty f
+        JOIN
+            Member_of mo ON f.FacID = mo.FacID
+        <where>
+            <if test="dnoList != null and !dnoList.isEmpty()">
+                mo.DNO IN
+                <foreach close=")" collection="dnoList" item="dno" open="(" separator=",">
+                    #{dno}
+                </foreach>
+            </if>
+            <if test="apptType != null and apptType != ''">
+                AND mo.Appt_Type = #{apptType}
+            </if>
+        </where>
+    </select>
+</mapper>

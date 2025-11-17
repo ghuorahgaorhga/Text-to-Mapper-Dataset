@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.drivingschool.mapper.VehicleMapper">
+    <select id="listAllVehicleIds_5fd6d38f-39fe-45c7-898e-a48ca231ccb7" resultType="java.lang.Integer">
+        SELECT vehicle_id FROM Vehicles;
+    </select>
+</mapper>

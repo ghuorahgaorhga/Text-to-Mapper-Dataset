@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.allergy1.mapper.StudentMapper">
+    <resultMap id="StudentWithAllergiesResultMap_991c6b7f-33d8-497d-a057-24d07ac99742" type="com.allergy1.entity.StudentEntity">
+        <id column="s_stuID" property="stuID"/>
+        <result column="s_lName" property="lName"/>
+        <result column="s_fname" property="fname"/>
+        <result column="s_age" property="age"/>
+        <collection ofType="com.allergy1.entity.AllergyTypeEntity" property="allergyTypeList">
+            <result column="at_allergy" property="allergy"/>
+            <result column="at_allergyType" property="allergyType"/>
+        </collection>
+    </resultMap>
+
+    <select id="findStudentsByIds_79fc7de3-4ea5-4b2d-91ca-7e2ca553d5ec" parameterType="java.util.List" resultMap="StudentWithAllergiesResultMap_991c6b7f-33d8-497d-a057-24d07ac99742">
+        SELECT
+            s.StuID as s_stuID,
+            s.LName as s_lName,
+            s.Fname as s_fname,
+            s.Age as s_age,
+            at.Allergy as at_allergy,
+            at.AllergyType as at_allergyType
+        FROM
+            Student s
+        LEFT JOIN
+            Has_Allergy ha ON s.StuID = ha.StuID
+        LEFT JOIN
+            Allergy_Type at ON ha.Allergy = at.Allergy
+        WHERE
+            s.StuID IN
+            <foreach close=")" collection="list" item="id" open="(" separator=",">
+                #{id}
+            </foreach>
+    </select>
+</mapper>

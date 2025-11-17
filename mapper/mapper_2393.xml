@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoctrackingdb.mapper.AllDocumentsMapper">
+  <resultMap id="getDayNumberAndDateOfAllDocuments_cf5c10f6-e36e-4ff3-ace5-d5fc0e0be077" type="com.credoctrackingdb.entity.AllDocumentsEntity">
+    <result column="Date_Stored" property="dateStored"/>
+    <association javaType="com.credoctrackingdb.entity.RefCalendarEntity" property="refCalendarEntity">
+      <result column="day_Number" property="dayNumber"/>
+    </association>
+  </resultMap>
+  <select id="getDayNumberAndDateOfAllDocuments_7aa752af-a7a9-4892-8873-efd223b5d0c6" resultMap="getDayNumberAndDateOfAllDocuments_cf5c10f6-e36e-4ff3-ace5-d5fc0e0be077">
+    SELECT 
+      T2.day_Number,
+      T1.Date_Stored
+    FROM 
+      All_documents AS T1 
+    JOIN 
+      Ref_calendar AS T2 
+    ON 
+      T1.date_stored = T2.calendar_date
+  </select>
+</mapper>

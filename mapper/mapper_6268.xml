@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cinema.mapper.ScheduleMapper">
+    <resultMap id="FullScheduleResultMap_2337a0bd-3462-4622-82dc-4a3bfd795b5d" type="com.cinema.entity.ScheduleEntity">
+        <result column="schedule_date" property="date"/>
+        <result column="schedule_price" property="price"/>
+        <association javaType="com.cinema.entity.CinemaEntity" property="cinemaEntity">
+            <id column="cinema_id" property="cinemaId"/>
+            <result column="cinema_name" property="name"/>
+            <result column="cinema_location" property="location"/>
+        </association>
+        <association javaType="com.cinema.entity.FilmEntity" property="filmEntity">
+            <id column="film_id" property="filmId"/>
+            <result column="film_title" property="title"/>
+        </association>
+    </resultMap>
+
+    <select id="findSchedulesWithFullContext_90b7fb53-6788-46ee-9ede-55f9ae39955a" parameterType="map" resultMap="FullScheduleResultMap_2337a0bd-3462-4622-82dc-4a3bfd795b5d">
+        SELECT
+            s.Date as schedule_date,
+            s.Price as schedule_price,
+            c.Cinema_ID as cinema_id,
+            c.Name as cinema_name,
+            c.Location as cinema_location,
+            f.Film_ID as film_id,
+            f.Title as film_title
+        FROM
+            schedule s
+        JOIN
+            cinema c ON s.Cinema_ID = c.Cinema_ID
+        JOIN
+            film f ON s.Film_ID = f.Film_ID
+        <where>
+            <if test="date != null and date != ''">
+                s.Date = #{date}
+            </if>
+            <if test="maxPrice != null">
+                AND s.Price &lt;= #{maxPrice}
+            </if>
+            <if test="location != null and location != ''">
+                AND c.Location = #{location}
+            </if>
+        </where>
+    </select>
+</mapper>

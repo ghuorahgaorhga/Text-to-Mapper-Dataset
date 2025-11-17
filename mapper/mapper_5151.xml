@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.art1.mapper.SculpturesMapper">
+    
+    
+    <select id="listSculptures_1ddc307b-f0fc-4ebf-a825-8d4493618403" resultMap="listSculpturesMap_3760c29d-4a51-46d2-87d7-97ab4c78e885">
+        SELECT title, location FROM sculptures
+    </select>
+    
+
+    <resultMap id="listSculpturesMap_3760c29d-4a51-46d2-87d7-97ab4c78e885" type="com.art1.entity.SculpturesEntity">
+        <result column="title" property="title"/>
+        <result column="location" property="location"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocsandepenses.mapper.DocumentsMapper">
+    <resultMap id="selectBudgetTypeAndDocumentIdMap_071c312a-d255-405a-8ea2-0a88b98bac65" type="com.credocsandepenses.entity.DocumentsWithExpensesEntity">
+        <result column="document_id" property="documentId"/>
+        <association javaType="com.credocsandepenses.entity.RefBudgetCodesEntity" property="refBudgetCodesEntity">
+            <result column="budget_type_code" property="budgetTypeCode"/>
+            <result column="budget_type_description" property="budgetTypeDescription"/>
+        </association>
+    </resultMap>
+    <select id="selectBudgetTypeAndDocumentId_987206a5-fce9-4b5d-94e1-bc8ed5c1d0a3" resultMap="selectBudgetTypeAndDocumentIdMap_071c312a-d255-405a-8ea2-0a88b98bac65">
+        SELECT T2.budget_type_code, T2.budget_type_description, T1.document_id 
+        FROM Documents_with_expenses AS T1 
+        JOIN Ref_budget_codes AS T2 
+        ON T1.budget_type_code = T2.budget_type_code
+    </select>
+</mapper>

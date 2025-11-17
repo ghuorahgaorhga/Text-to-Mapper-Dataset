@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shopmembership.mapper.MemberMapper">
+    <select id="selectMembersWithoutRegisteredBranch_8a5989f3-d62a-434f-95f4-dd13255b04c3" resultType="java.lang.String">
+        SELECT name
+        FROM member
+        WHERE member_id NOT IN (
+            SELECT member_id
+            FROM membership_register_branch
+        )
+    </select>
+</mapper>

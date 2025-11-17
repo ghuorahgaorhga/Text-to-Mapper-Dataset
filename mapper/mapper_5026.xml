@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.aan1.mapper.PaperMapper">
+    
+    
+    <select id="findPapersWithMckeownAndNotRambow_400b06eb-cf4d-4b22-8e2c-db8ec575cb64" resultMap="findPapersWithMckeownAndNotRambowMap_901848c7-9e3d-4729-bb3d-6a61f003a24d">
+        SELECT T1.title, T1.paper_id 
+        FROM Paper AS T1 
+        JOIN Author_list AS T2 ON T1.paper_id = T2.paper_id 
+        JOIN Author AS T3 ON T2.author_id = T3.author_id 
+        WHERE T3.name LIKE '%' || #{author1} || '%'
+        EXCEPT 
+        SELECT T1.title, T1.paper_id 
+        FROM Paper AS T1 
+        JOIN Author_list AS T2 ON T1.paper_id = T2.paper_id 
+        JOIN Author AS T3 ON T2.author_id = T3.author_id 
+        WHERE T3.name LIKE '%' || #{author2} || '%'
+    </select>
+    
+
+    <resultMap id="findPapersWithMckeownAndNotRambowMap_901848c7-9e3d-4729-bb3d-6a61f003a24d" type="com.aan1.entity.PaperEntity">
+        <result column="title" property="title"/>
+        <result column="paper_id" property="paperId"/>
+    </resultMap>
+</mapper>

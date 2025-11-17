@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.art1.mapper.ArtistsMapper">
+
+    <select id="getPaintingCountByLongestLivedArtist_4d775c58-e7fd-4f30-9d71-754ec4082236" resultType="java.lang.Integer">
+        SELECT COUNT(*) 
+        FROM artists AS t1 
+        JOIN paintings AS t2 ON t1.artistID = t2.painterID 
+        GROUP BY t2.painterID 
+        ORDER BY t1.deathYear - t1.birthYear DESC 
+        LIMIT 1
+    </select>
+
+</mapper>

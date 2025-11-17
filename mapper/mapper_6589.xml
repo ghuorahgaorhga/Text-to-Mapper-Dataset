@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.address1.mapper.StudentMapper">
+    <select id="findStudentsByCityCodes_9b7ca226-cc5d-4782-b20a-f4fc9a7e51cd" parameterType="map" resultType="com.address1.entity.StudentEntity">
+        SELECT StuID, LName, Fname, Age, Sex, city_code
+        FROM Student
+        WHERE city_code IN
+        <foreach close=")" collection="cityCodes" item="code" open="(" separator=",">
+            #{code}
+        </foreach>
+    </select>
+</mapper>

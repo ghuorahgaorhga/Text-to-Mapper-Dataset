@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight2.mapper.AirlinesMapper">
+    <select id="getAbbreviationByAirline_4f3c33c8-8701-4209-97fb-fd5494801d96" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT Abbreviation FROM AIRLINES WHERE Airline = #{airline}
+    </select>
+</mapper>

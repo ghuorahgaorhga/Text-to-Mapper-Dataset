@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.studenttranscriptstracking.mapper.AddressesMapper">
+    
+
+    
+    <select id="findMostPopularAddress_f861bf76-5b76-4c34-ba2c-1fd55b187a15" resultMap="findMostPopularAddressMap_7dd5fc3d-4a99-4565-a542-3b8a336e8ad7">
+        SELECT
+            T1.address_id,
+            T1.line_1,
+            T1.line_2
+        FROM
+            Addresses AS T1
+        JOIN
+            Students AS T2
+        ON
+            T1.address_id = T2.current_address_id
+        GROUP BY
+            T1.address_id
+        ORDER BY
+            count(*) DESC
+        LIMIT 1
+    </select>
+    
+
+
+    <resultMap id="findMostPopularAddressMap_7dd5fc3d-4a99-4565-a542-3b8a336e8ad7" type="com.studenttranscriptstracking.entity.AddressesEntity">
+        <result column="address_id" property="addressId"/>
+        <result column="line_1" property="line1"/>
+        <result column="line_2" property="line2"/>
+    </resultMap>
+</mapper>

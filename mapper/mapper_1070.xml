@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wrestler.mapper.WrestlerMapper">
+  <select id="getDistinctReigns_7e841ce0-19ba-41db-a17b-1b9e172fc15a" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT DISTINCT Reign
+    FROM wrestler
+    WHERE LOCATION != #{location}
+  </select>
+</mapper>

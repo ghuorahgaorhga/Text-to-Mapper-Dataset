@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.rollercoaster.mapper.RollerCoasterMapper">
+  <resultMap id="selectRollerCoastersWithCountriesMap_ee21fc26-6f2d-4039-92ea-f253ff7eaafd" type="com.rollercoaster.entity.RollerCoasterEntity">
+    <result column="rollerCoasterName" property="name"/>
+    <association javaType="com.rollercoaster.entity.CountryEntity" property="countryEntity">
+      <result column="countryName" property="name"/>
+    </association>
+  </resultMap>
+
+  <select id="selectRollerCoastersWithCountries_98096091-9b79-4e35-a3b9-0979930d31f8" resultMap="selectRollerCoastersWithCountriesMap_ee21fc26-6f2d-4039-92ea-f253ff7eaafd">
+    SELECT T2.Name as rollerCoasterName, T1.Name as countryName
+    FROM country AS T1
+    JOIN roller_coaster AS T2
+    ON T1.Country_ID = T2.Country_ID
+  </select>
+</mapper>

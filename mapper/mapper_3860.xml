@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackingorders.mapper.ProductsMapper">
+    <select id="selectDistinctProductNames_cf5c8d8e-fe74-4080-8af1-bcd2b070b4dc" resultType="java.lang.String">
+        SELECT DISTINCT product_name
+        FROM products
+        ORDER BY product_name
+    </select>
+</mapper>

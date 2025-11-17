@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.governmentshift.mapper.CustomersMapper">
+    <select id="findCustomersWithLeastUsedService_0efaca2b-a7af-478b-b397-14fa98fd2adb" resultType="java.lang.String">
+        SELECT DISTINCT t1.customer_details 
+        FROM customers AS t1 
+        JOIN customers_and_services AS t2 
+        ON t1.customer_id = t2.customer_id 
+        WHERE t2.service_id = (
+            SELECT service_id 
+            FROM services 
+            GROUP BY service_id 
+            ORDER BY COUNT(*) ASC 
+            LIMIT 1
+        )
+    </select>
+</mapper>

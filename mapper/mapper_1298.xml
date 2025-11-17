@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.localgovtinalabama.mapper.ParticipantsInEventsMapper">
+    <select id="countDistinctParticipantIds_a2608563-898f-4081-ab0e-d9ba0a5ae9a7" resultType="java.lang.Integer">
+        SELECT count(DISTINCT participant_id) FROM participants_in_Events
+    </select>
+</mapper>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.election.mapper.PartyMapper">
+    <select id="getNonDelegateParties_74afb618-1880-4061-928f-0dc6b64bfcbc" resultType="java.lang.String">
+        SELECT Party 
+        FROM party 
+        WHERE Party_ID NOT IN 
+              (SELECT Party 
+               FROM election)
+    </select>
+</mapper>

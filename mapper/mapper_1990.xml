@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.manufacturer.mapper.FurnitureMapper">
+    <select id="findTop2MarketRateSum_9c1ea73b-4b14-40cd-a66d-e48623eea377" resultType="java.lang.Double">
+        SELECT SUM(market_rate) 
+        FROM furniture 
+        ORDER BY market_rate DESC 
+        LIMIT 2
+    </select>
+</mapper>

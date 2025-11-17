@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.elearning.mapper.SubjectsEntityMapper">
+    <resultMap id="SubjectWithCoursesAndAuthorMap_2f5dd194-6b6d-42d2-bbd2-ff8847c9b080" type="com.elearning.entity.SubjectsEntity">
+        <id column="subject_id" property="subjectId"/>
+        <result column="subject_name" property="subjectName"/>
+        <collection ofType="com.elearning.entity.CoursesEntity" property="coursesList">
+            <id column="course_id" property="courseId"/>
+            <result column="course_name" property="courseName"/>
+            <result column="course_description" property="courseDescription"/>
+            <association javaType="com.elearning.entity.CourseAuthorsAndTutorsEntity" property="courseAuthorsAndTutorsEntity">
+                <id column="author_id" property="authorId"/>
+                <result column="author_personal_name" property="personalName"/>
+                <result column="author_family_name" property="familyName"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findSubjectWithCoursesAndAuthor_45ec5b46-cf69-48d7-acc1-d9e4e2466299" parameterType="java.lang.String" resultMap="SubjectWithCoursesAndAuthorMap_2f5dd194-6b6d-42d2-bbd2-ff8847c9b080">
+        SELECT 
+            s.subject_id, 
+            s.subject_name, 
+            c.course_id, 
+            c.course_name, 
+            c.course_description, 
+            ca.author_id, 
+            ca.personal_name as author_personal_name, 
+            ca.family_name as author_family_name
+        FROM Subjects s
+        LEFT JOIN Courses c ON s.subject_id = c.subject_id
+        LEFT JOIN Course_Authors_and_Tutors ca ON c.author_id = ca.author_id
+        <where>
+            <if test="_parameter != null and _parameter != ''">
+                s.subject_name = #{subjectName}
+            </if>
+        </where>
+    </select>
+</mapper>

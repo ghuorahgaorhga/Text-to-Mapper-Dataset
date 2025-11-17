@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.scientist1.mapper.AssignedtoMapper">
+    <select id="findScientistsWhoWorkedOnBothProjects_0d6f8a1f-6013-4c30-b617-229c12d89ed5" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT T3.name 
+        FROM assignedto AS T1 
+        JOIN projects AS T2 ON T1.project = T2.code 
+        JOIN scientists AS T3 ON T1.scientist = T3.SSN 
+        WHERE T2.name = #{projectName1} 
+        INTERSECT 
+        SELECT T3.name 
+        FROM assignedto AS T1 
+        JOIN projects AS T2 ON T1.project = T2.code 
+        JOIN scientists AS T3 ON T1.scientist = T3.SSN 
+        WHERE T2.name = #{projectName2}
+    </select>
+</mapper>

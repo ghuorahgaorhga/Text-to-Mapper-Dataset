@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.club1.mapper.ClubMapper">
+    
+    
+    <select id="findMembersByClubAndMajor_d9aec516-b05e-4501-8dce-43bc93ee9b5b" parameterType="java.util.Map" resultMap="findMembersByClubAndMajorMap_ae8b6fe0-8c0a-4ff2-ac69-dc637e7bbe8a">
+        SELECT 
+            t3.fname, 
+            t3.lname 
+        FROM 
+            club AS t1 
+        JOIN 
+            member_of_club AS t2 
+        ON 
+            t1.clubid = t2.clubid 
+        JOIN 
+            student AS t3 
+        ON 
+            t2.stuid = t3.stuid 
+        WHERE 
+            t1.clubname = #{clubname} 
+            AND t3.major = #{major}
+    </select>
+    
+
+    <resultMap id="findMembersByClubAndMajorMap_ae8b6fe0-8c0a-4ff2-ac69-dc637e7bbe8a" type="com.club1.entity.StudentEntity">
+        <result column="fname" property="fname"/>
+        <result column="lname" property="lname"/>
+    </resultMap>
+</mapper>

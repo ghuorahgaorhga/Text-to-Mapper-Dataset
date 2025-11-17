@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.carroadrace.mapper.DriverMapper">
+    <select id="selectAgeOfTopDriverByRaceParticipation_b0da0f73-8ea5-4d14-bf73-c69aedbf3436" resultType="java.lang.Integer">
+        SELECT T1.Age
+        FROM driver AS T1
+        JOIN race AS T2 ON T1.Driver_ID = T2.Driver_ID
+        GROUP BY T1.Driver_ID
+        ORDER BY COUNT(*) DESC
+        LIMIT 1
+    </select>
+</mapper>

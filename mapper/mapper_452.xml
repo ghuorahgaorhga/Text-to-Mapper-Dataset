@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chinook1.mapper.EmployeeMapper">
+    
+    
+    <select id="selectEmployeesByCity_d22c0dfc-9c6a-408c-9f2f-4e0bb43012c3" parameterType="java.lang.String" resultMap="selectEmployeesByCityMap_4a2fc7c0-1602-49aa-9bd2-6a93759d072a">
+        SELECT FirstName, LastName
+        FROM EMPLOYEE
+        WHERE City = #{city}
+    </select>
+    
+
+    <resultMap id="selectEmployeesByCityMap_4a2fc7c0-1602-49aa-9bd2-6a93759d072a" type="com.chinook1.entity.EmployeeEntity">
+        <result column="FirstName" property="firstName"/>
+        <result column="LastName" property="lastName"/>
+    </resultMap>
+</mapper>

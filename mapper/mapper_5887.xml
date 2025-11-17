@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college3.mapper.DepartmentEntityMapper">
+    <resultMap id="DepartmentWithFacultyMap_9fd8136b-2830-4a0c-b573-328561ebbed5" type="com.college3.entity.DepartmentEntity">
+        <id column="d_dno" property="dNO"/>
+        <result column="d_dname" property="dName"/>
+        <result column="d_division" property="division"/>
+        <collection ofType="com.college3.entity.MemberOfEntity" property="memberOfList">
+            <result column="mo_appt_type" property="apptType"/>
+            <association javaType="com.college3.entity.FacultyEntity" property="facultyEntity">
+                <id column="f_facid" property="facID"/>
+                <result column="f_fname" property="fname"/>
+                <result column="f_lname" property="lname"/>
+                <result column="f_rank" property="rank"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findDepartmentsByCriteria_d55661c5-ea46-4fda-9a68-db141d8ee815" parameterType="map" resultMap="DepartmentWithFacultyMap_9fd8136b-2830-4a0c-b573-328561ebbed5">
+        SELECT
+            d.DNO as d_dno, d.DName as d_dname, d.Division as d_division,
+            mo.Appt_Type as mo_appt_type,
+            f.FacID as f_facid, f.Fname as f_fname, f.Lname as f_lname, f.Rank as f_rank
+        FROM
+            Department d
+        LEFT JOIN Member_of mo ON d.DNO = mo.DNO
+        LEFT JOIN Faculty f ON mo.FacID = f.FacID
+        <where>
+            <if test="division != null and division != ''">
+                d.Division = #{division}
+            </if>
+            <if test="dName != null and dName != ''">
+                AND d.DName LIKE #{dName}
+            </if>
+        </where>
+        ORDER BY d.DName, f.Lname
+    </select>
+</mapper>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gascompany.mapper.CompanyMapper">
+	
+    
+	<select id="getCompanyMarketValues_bae7c6eb-9b29-4053-916f-dc25b68ec12d" resultMap="getCompanyMarketValuesMap_5da41cfc-4703-4d8d-8129-59763f1d108b">
+        SELECT 
+            min(market_value), 
+            max(market_value), 
+            avg(market_value) 
+        FROM company
+    </select>
+	
+
+	<resultMap id="getCompanyMarketValuesMap_5da41cfc-4703-4d8d-8129-59763f1d108b" type="java.util.Map">
+		<result column="min(market_value)" property="minMarketValue"/>
+		<result column="max(market_value)" property="maxMarketValue"/>
+		<result column="avg(market_value)" property="avgMarketValue"/>
+	</resultMap>
+</mapper>

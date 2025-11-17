@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dorm1.mapper.StudentMapper">
+    
+
+    
+    <select id="findYoungStudents_f4b30947-14d8-4e8a-ac3d-56bc56035768" resultMap="findYoungStudentsMap_618e3247-2490-4c70-9db3-1e5c0d3ab3e2">
+        SELECT fname, lname
+        FROM student
+        WHERE age &lt; (
+            SELECT avg(age) FROM student
+        )
+    </select>
+    
+
+
+    <resultMap id="findYoungStudentsMap_618e3247-2490-4c70-9db3-1e5c0d3ab3e2" type="com.dorm1.entity.StudentEntity">
+        <result column="fname" property="fname"/>
+        <result column="lname" property="lname"/>
+    </resultMap>
+</mapper>

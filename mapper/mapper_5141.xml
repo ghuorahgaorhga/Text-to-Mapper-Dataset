@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.districtspokesman.mapper.DistrictMapper">
+    <select id="getDistrictsBySpokesmanRankPositions_c803d833-d249-4799-b9fb-a80d208123a3" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT t3.name
+        FROM spokesman AS t1
+        JOIN spokesman_district AS t2 ON t1.Spokesman_ID = t2.Spokesman_ID
+        JOIN district AS t3 ON t3.district_id = t2.district_id
+        WHERE t1.rank_position = #{rankPosition1}
+        INTERSECT
+        SELECT t3.name
+        FROM spokesman AS t1
+        JOIN spokesman_district AS t2 ON t1.Spokesman_ID = t2.Spokesman_ID
+        JOIN district AS t3 ON t3.district_id = t2.district_id
+        WHERE t1.rank_position = #{rankPosition2}
+    </select>
+</mapper>

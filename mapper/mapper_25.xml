@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.farm.mapper.CityMapper">
+    
+  
+    <select id="getLargestPopulationCity_ccc58e79-f13e-49c6-8812-b3e583f44596" resultMap="getLargestPopulationCityMap_4d768047-b8f8-468a-b1a3-db909a88673a">
+    SELECT
+      Official_Name,
+      Status
+    FROM
+      city
+    ORDER BY
+      Population DESC
+    LIMIT 1
+  </select>
+    
+
+    <resultMap id="getLargestPopulationCityMap_4d768047-b8f8-468a-b1a3-db909a88673a" type="com.farm.entity.CityEntity">
+        <result column="Official_Name" property="officialName"/>
+        <result column="Status" property="status"/>
+    </resultMap>
+</mapper>

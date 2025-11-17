@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.governmentshift.mapper.ServicesEntityMapper">
+    <resultMap id="ServiceWithCustomersMap_3c2033c5-132f-4658-9388-1d46c347dc33" type="com.governmentshift.entity.ServicesEntity">
+        <id column="service_id" property="serviceId"/>
+        <result column="service_details" property="serviceDetails"/>
+        <collection ofType="com.governmentshift.entity.CustomersAndServicesEntity" property="customersAndServicesList">
+            <id column="cas_id" property="customersAndServicesId"/>
+            <association javaType="com.governmentshift.entity.CustomersEntity" property="customersEntity">
+                <id column="customer_id" property="customerId"/>
+                <result column="customer_details" property="customerDetails"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findServicesAndSubscribedCustomersByIds_fcfe1597-4b65-4fd3-9451-a7f93a865b4d" parameterType="java.util.List" resultMap="ServiceWithCustomersMap_3c2033c5-132f-4658-9388-1d46c347dc33">
+        SELECT
+            s.Service_ID AS service_id,
+            s.Service_Details AS service_details,
+            cs.Customers_and_Services_ID as cas_id,
+            c.Customer_ID AS customer_id,
+            c.Customer_Details AS customer_details
+        FROM
+            Services s
+        LEFT JOIN
+            Customers_and_Services cs ON s.Service_ID = cs.Service_ID
+        LEFT JOIN
+            Customers c ON cs.Customer_ID = c.Customer_ID
+        WHERE
+            s.Service_ID IN
+        <foreach close=")" collection="list" item="id" open="(" separator=",">
+            #{id}
+        </foreach>
+    </select>
+</mapper>

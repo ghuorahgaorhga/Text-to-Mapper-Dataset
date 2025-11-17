@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.machinerepair.mapper.TechnicianMapper">
+    <select id="selectStartingYearOfOldestTechnicians_4c044144-003b-411b-aaef-5196b7b97df3" resultType="java.lang.Double">
+        SELECT Starting_Year 
+        FROM technician 
+        ORDER BY Age DESC 
+        LIMIT 1
+    </select>
+</mapper>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wrestler.mapper.WrestlerMapper">
+    
+    
+    <select id="getWrestlersNameAndLocation_8db41f7f-a460-43ec-ad93-cd6d42892f19" resultMap="getWrestlersNameAndLocationMap_3584181b-105a-46fd-b50c-0aa75000e8bd">
+        SELECT Name, LOCATION
+        FROM wrestler
+    </select>
+    
+
+    <resultMap id="getWrestlersNameAndLocationMap_3584181b-105a-46fd-b50c-0aa75000e8bd" type="com.wrestler.entity.WrestlerEntity">
+        <result column="Name" property="name"/>
+        <result column="LOCATION" property="location"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.aan1.mapper.PaperMapper">
+    <select id="countPapers_6dd37241-3630-4f07-b83a-e9479e0b773e" resultType="java.lang.Integer">
+        SELECT count(*) FROM Paper
+    </select>
+</mapper>

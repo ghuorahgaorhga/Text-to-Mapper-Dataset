@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.book1.mapper.BookMapper">
+    <select id="listTitlesByAuthorName_7105c07a-ca1b-41c0-be10-39fd83bab0ef" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT T1.title FROM Book AS T1
+        JOIN Author_book AS T2 ON T1.isbn = T2.isbn
+        JOIN Author AS T3 ON T2.Author = T3.idAuthor
+        WHERE T3.name LIKE '%' || #{authorName} || '%'
+    </select>
+</mapper>

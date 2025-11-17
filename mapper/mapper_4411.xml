@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dogkennels.mapper.DogsMapper">
+    <select id="selectDogsNotCostingMoreThan_dce50629-8473-4be4-9ea6-412d314e651b" parameterType="java.lang.Double" resultType="java.lang.String">
+        SELECT name
+        FROM dogs
+        WHERE dog_id NOT IN (
+            SELECT dog_id
+            FROM treatments
+            GROUP BY dog_id
+            HAVING SUM(cost_of_treatment) &gt; #{maxCost}
+        )
+    </select>
+</mapper>

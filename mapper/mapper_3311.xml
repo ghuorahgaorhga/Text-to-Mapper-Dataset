@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackingsharetransactions.mapper.TransactionsMapper">
+    
+
+  
+  
+    <select id="selectTransactionDates_24138132-9ec9-4a99-8490-d1d6a8b7ed1b" parameterType="com.trackingsharetransactions.entity.TransactionsEntity" resultType="java.lang.String">
+    SELECT date_of_transaction
+    FROM TRANSACTIONS
+    WHERE share_count &gt;= #{shareCount}
+      OR amount_of_transaction &gt;= #{amountOfTransaction}
+  </select>
+
+</mapper>

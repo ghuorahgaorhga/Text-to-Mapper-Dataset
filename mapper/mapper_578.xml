@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.phone1.mapper.ChipModelMapper">
+    <select id="countWithoutWifi_7acdc7a6-ff9a-4072-8b56-4a962bcf8308" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT count(*) FROM chip_model WHERE wifi = #{wifi}
+    </select>
+</mapper>

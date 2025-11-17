@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mountainphotos.mapper.PhotosMapper">
+    
+  
+    <select id="selectPhotos_b1377585-4578-451a-a518-2f03054e700c" resultMap="selectPhotosMap_7c0053cc-55ca-4322-a55c-8a39b5a47cf0">
+    SELECT id, color, name FROM photos
+  </select>
+    
+
+    <resultMap id="selectPhotosMap_7c0053cc-55ca-4322-a55c-8a39b5a47cf0" type="com.mountainphotos.entity.PhotosEntity">
+        <result column="id" property="id"/>
+        <result column="color" property="color"/>
+        <result column="name" property="name"/>
+    </resultMap>
+</mapper>

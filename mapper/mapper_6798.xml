@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.warehouse1.mapper.BoxesMapper">
+    <resultMap id="BoxWithWarehouseResultMap_6f4311ad-8dde-454a-b791-43af3426a16e" type="com.warehouse1.entity.BoxesEntity">
+        <id column="b_code" property="code"/>
+        <result column="b_contents" property="contents"/>
+        <result column="b_value" property="value"/>
+        <association javaType="com.warehouse1.entity.WarehousesEntity" property="warehousesEntity">
+            <id column="w_code" property="code"/>
+            <result column="w_location" property="location"/>
+            <result column="w_capacity" property="capacity"/>
+        </association>
+    </resultMap>
+
+    <select id="findBoxesAndTheirWarehouse_bdc7f0d6-1452-4150-87ba-c013a7dbf9bc" parameterType="java.lang.String" resultMap="BoxWithWarehouseResultMap_6f4311ad-8dde-454a-b791-43af3426a16e">
+        SELECT
+            b.Code as b_code,
+            b.Contents as b_contents,
+            b.Value as b_value,
+            w.Code as w_code,
+            w.Location as w_location,
+            w.Capacity as w_capacity
+        FROM
+            Boxes b
+        JOIN
+            Warehouses w ON b.Warehouse = w.Code
+        WHERE
+            b.Code = #{code}
+    </select>
+</mapper>

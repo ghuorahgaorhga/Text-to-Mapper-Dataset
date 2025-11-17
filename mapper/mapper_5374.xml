@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.carracing.mapper.DriverMapper">
+	
+    
+	<select id="getTotalAndAveragePoints_d3c18587-5977-4b98-8a95-712988794d11" resultMap="getTotalAndAveragePointsMap_6566cd60-bd11-4ec8-b079-1331a81a9521">
+        SELECT sum(Points), avg(Points) FROM driver
+    </select>
+	
+
+	<resultMap id="getTotalAndAveragePointsMap_6566cd60-bd11-4ec8-b079-1331a81a9521" type="java.util.Map">
+		<result column="sum(Points)" property="totalPoints"/>
+		<result column="avg(Points)" property="averagePoints"/>
+	</resultMap>
+</mapper>

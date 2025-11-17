@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wta1.mapper.MatchesMapper">
+    <select id="countDistinctLeftHandedWinners_bad6195f-9a82-428c-bd1f-ed9c8fa2e78e" parameterType="com.wta1.entity.MatchesEntity" resultType="java.lang.Integer">
+        SELECT count(DISTINCT winner_name)
+        FROM matches
+        WHERE tourney_name = #{tourneyName}
+          AND winner_hand = #{winnerHand}
+    </select>
+</mapper>

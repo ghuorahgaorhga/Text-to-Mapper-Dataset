@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pokerplayer.mapper.PokerPlayerMapper">
+    <resultMap id="PokerPlayerWithPeopleResultMap_10685334-af10-4782-9042-90ce4fc33d8e" type="com.pokerplayer.entity.PokerPlayerEntity">
+        <id column="pp_poker_player_id" property="pokerPlayerId"/>
+        <result column="pp_earnings" property="earnings"/>
+        <association javaType="com.pokerplayer.entity.PeopleEntity" property="peopleEntity">
+            <id column="p_people_id" property="peopleId"/>
+            <result column="p_name" property="name"/>
+        </association>
+    </resultMap>
+
+    <select id="findPlayersByPeopleIds_81c0bddf-a025-47ad-a48b-65638c8a9dec" parameterType="java.util.List" resultMap="PokerPlayerWithPeopleResultMap_10685334-af10-4782-9042-90ce4fc33d8e">
+        SELECT
+            T1.Poker_Player_ID as pp_poker_player_id,
+            T1.Earnings as pp_earnings,
+            T2.People_ID as p_people_id,
+            T2.Name as p_name
+        FROM
+            poker_player T1
+        JOIN
+            people T2 ON T1.People_ID = T2.People_ID
+        WHERE T1.People_ID IN
+        <foreach close=")" collection="list" item="id" open="(" separator=",">
+            #{id}
+        </foreach>
+    </select>
+</mapper>

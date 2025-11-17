@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.art1.mapper.PaintingsMapper">
+	
+  
+	<select id="getMaxHeightAndWidthPerYear_8420f3d8-7be8-44e2-84cb-82734ef42cb1" resultMap="getMaxHeightAndWidthPerYearMap_20802780-4520-40aa-9bff-dbb857b9d509">
+    SELECT max(height_mm), max(width_mm), YEAR
+    FROM paintings
+    GROUP BY YEAR
+    ORDER BY YEAR
+  </select>
+	
+
+	<resultMap id="getMaxHeightAndWidthPerYearMap_20802780-4520-40aa-9bff-dbb857b9d509" type="java.util.Map">
+		<result column="max(height_mm)" property="maxHeight"/>
+		<result column="max(width_mm)" property="maxWidth"/>
+		<result column="YEAR" property="year"/>
+	</resultMap>
+</mapper>

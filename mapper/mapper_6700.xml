@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ecommerce.mapper.ShipmentsEntityMapper">
+    <resultMap id="ShipmentWithProductsResultMap_ec4815d5-ba9f-4236-a96e-efccb64a5fff" type="com.ecommerce.entity.ShipmentsEntity">
+        <id column="s_shipment_id" property="shipmentId"/>
+        <result column="s_tracking_number" property="shipmentTrackingNumber"/>
+        <result column="s_shipment_date" property="shipmentDate"/>
+        <collection ofType="com.ecommerce.entity.OrderItemsEntity" property="orderItemsList">
+            <id column="oi_order_item_id" property="orderItemId"/>
+            <association javaType="com.ecommerce.entity.ProductsEntity" property="productsEntity">
+                <id column="p_product_id" property="productId"/>
+                <result column="p_product_name" property="productName"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findShipmentsByDateRange_4063c08e-a5e5-43d4-875b-a50a194d7207" parameterType="map" resultMap="ShipmentWithProductsResultMap_ec4815d5-ba9f-4236-a96e-efccb64a5fff">
+        SELECT
+            s.shipment_id as s_shipment_id, s.shipment_tracking_number as s_tracking_number, s.shipment_date as s_shipment_date,
+            oi.order_item_id as oi_order_item_id,
+            p.product_id as p_product_id, p.product_name as p_product_name
+        FROM Shipments s
+        JOIN Shipment_Items si ON s.shipment_id = si.shipment_id
+        JOIN Order_Items oi ON si.order_item_id = oi.order_item_id
+        JOIN Products p ON oi.product_id = p.product_id
+        <where>
+            <if test="startDate != null">
+                s.shipment_date &gt;= #{startDate}
+            </if>
+            <if test="endDate != null">
+                AND s.shipment_date &lt;= #{endDate}
+            </if>
+        </where>
+        ORDER BY s.shipment_date DESC
+    </select>
+</mapper>

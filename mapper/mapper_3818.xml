@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight4.mapper.AirlinesMapper">
+    <select id="getCountryWithMostAirlines_0d80bc30-9a10-421d-8223-4e4d2a55b26c" resultType="java.lang.String">
+        SELECT country 
+        FROM airlines
+        GROUP BY country
+        ORDER BY count(*) DESC
+        LIMIT 1
+    </select>
+</mapper>

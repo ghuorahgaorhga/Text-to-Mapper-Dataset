@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.departmentmanagement.mapper.DepartmentMapper">
+
+    <select id="selectMaxCreationYear_9bcdb1a9-cea0-42f6-a5ab-1a7b821259af" resultType="java.lang.String">
+        SELECT creation 
+        FROM department 
+        GROUP BY creation 
+        ORDER BY count(*) DESC 
+        LIMIT 1
+    </select>
+
+</mapper>

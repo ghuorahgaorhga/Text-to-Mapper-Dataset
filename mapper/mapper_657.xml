@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.electionrepresentative.mapper.ElectionMapper">
+
+  <select id="listVotesInDescendingOrder_c8bde83b-ef98-49ef-8a75-4047a81ca48f" resultType="java.lang.Double">
+    SELECT Votes FROM election ORDER BY Votes DESC
+  </select>
+
+</mapper>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.departmentstore.mapper.ProductSuppliersMapper">
+	
+    
+    
+    
+	<select id="getAveragePurchaseDetails_00fcde42-6e7b-4142-8c83-faa8f2191c1c" resultMap="getAveragePurchaseDetailsMap_39d8aae1-d1f4-40b4-b5c7-272590e33770">
+        SELECT avg(total_amount_purchased),  avg(total_value_purchased)
+        FROM Product_Suppliers 
+        WHERE supplier_id  =  (SELECT supplier_id 
+                                FROM Product_Suppliers 
+                                GROUP BY supplier_id 
+                                ORDER BY count(*) DESC 
+                                LIMIT 1)
+    </select>
+	
+
+	<resultMap id="getAveragePurchaseDetailsMap_39d8aae1-d1f4-40b4-b5c7-272590e33770" type="java.util.Map">
+		<result column="avg(total_amount_purchased)" property="avgTotalAmountPurchased"/>
+		<result column="avg(total_value_purchased)" property="avgTotalValuePurchased"/>
+	</resultMap>
+</mapper>

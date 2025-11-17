@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.matchseason.mapper.MatchSeasonMapper">
+    <select id="selectTopColleges_bc93f2f2-63dd-4dae-be52-6fe9bde8af71" resultType="java.lang.String">
+        SELECT College
+        FROM match_season
+        GROUP BY College
+        ORDER BY count(*) DESC
+        LIMIT 3
+    </select>
+</mapper>

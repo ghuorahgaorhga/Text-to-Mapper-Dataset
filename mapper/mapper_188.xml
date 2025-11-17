@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.productcatalog.mapper.CatalogsMapper">
+    <select id="getTopCatalogPublisher_eff339ff-441b-4424-ba63-923f217c9975" resultType="java.lang.String">
+        SELECT catalog_publisher 
+        FROM catalogs 
+        GROUP BY catalog_publisher 
+        ORDER BY count(*) DESC 
+        LIMIT 1
+    </select>
+</mapper>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.student1.mapper.TeachersEntityMapper">
+    <resultMap id="TeacherWithStudentsResultMap_b3ae615d-d18d-449b-9a8d-7dccdd514964" type="com.student1.entity.TeachersEntity">
+        <id column="teacher_classroom" property="classroom"/>
+        <result column="teacher_lastName" property="lastName"/>
+        <result column="teacher_firstName" property="firstName"/>
+        <collection ofType="com.student1.entity.ListEntity" property="listList">
+            <result column="student_lastName" property="lastName"/>
+            <result column="student_firstName" property="firstName"/>
+            <result column="student_grade" property="grade"/>
+            <result column="student_classroom" property="classroom"/>
+        </collection>
+    </resultMap>
+
+    <select id="findTeachersWithStudents_cdcb924a-8903-4c81-9f19-eb8c880fd2c3" parameterType="map" resultMap="TeacherWithStudentsResultMap_b3ae615d-d18d-449b-9a8d-7dccdd514964">
+        SELECT
+            t.LastName AS teacher_lastName,
+            t.FirstName AS teacher_firstName,
+            t.Classroom AS teacher_classroom,
+            s.LastName AS student_lastName,
+            s.FirstName AS student_firstName,
+            s.Grade AS student_grade,
+            s.Classroom AS student_classroom
+        FROM
+            teachers t
+        LEFT JOIN
+            list s ON t.Classroom = s.Classroom
+        <where>
+            <if test="lastName != null and lastName != ''">
+                t.LastName = #{lastName}
+            </if>
+            <if test="classroom != null">
+                AND t.Classroom = #{classroom}
+            </if>
+        </where>
+    </select>
+</mapper>

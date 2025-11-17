@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dogkennels.mapper.DogsMapper">
+    
+    
+    <select id="selectArrivingAndDepartingDates_de3f635a-c874-440e-be71-dbf09fef1910" resultMap="selectArrivingAndDepartingDatesMap_ab279a71-bc2a-4f80-afb9-e928f4291a3f">
+        SELECT date_arrived, date_departed
+        FROM Dogs
+    </select>
+    
+
+    <resultMap id="selectArrivingAndDepartingDatesMap_ab279a71-bc2a-4f80-afb9-e928f4291a3f" type="com.dogkennels.entity.DogsEntity">
+        <result column="date_arrived" property="dateArrived"/>
+        <result column="date_departed" property="dateDeparted"/>
+    </resultMap>
+</mapper>

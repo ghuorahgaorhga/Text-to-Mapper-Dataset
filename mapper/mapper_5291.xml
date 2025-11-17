@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bikeracing.mapper.BikeMapper">
+    
+    
+    <select id="selectBikesPurchasedByAtLeastFourCyclists_c9c6b0e7-f660-46cc-98cc-fc80b3672f08" resultMap="selectBikesPurchasedByAtLeastFourCyclistsMap_301887af-b253-498f-b8f7-0a9fabdb925c">
+        SELECT T1.id, T1.product_name 
+        FROM bike AS T1 
+        JOIN cyclists_own_bikes AS T2 ON T1.id = T2.bike_id 
+        GROUP BY T1.id 
+        HAVING count(*) &gt;= 4
+    </select>
+    
+
+    <resultMap id="selectBikesPurchasedByAtLeastFourCyclistsMap_301887af-b253-498f-b8f7-0a9fabdb925c" type="com.bikeracing.entity.BikeEntity">
+        <result column="id" property="id"/>
+        <result column="product_name" property="productName"/>
+    </resultMap>
+</mapper>

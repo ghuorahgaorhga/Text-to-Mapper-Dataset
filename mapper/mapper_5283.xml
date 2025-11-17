@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.realestaterentals.mapper.UsersMapper">
+    
+    
+    <select id="listUsersWithPropertiesAndSearches_1d50e88a-0013-485f-9fba-6daa8d07d5d8" resultMap="listUsersWithPropertiesAndSearchesMap_53f4faa9-057e-4ea9-9d40-dc334d226649">
+        SELECT T1.last_name, T1.user_id
+        FROM Users AS T1
+        JOIN User_Searches AS T2 ON T1.user_id = T2.user_id
+        GROUP BY T1.user_id
+        HAVING count(*) &lt;= 2
+        INTERSECT
+        SELECT T3.last_name, T3.user_id
+        FROM Users AS T3
+        JOIN Properties AS T4 ON T3.user_id = T4.owner_user_id
+        GROUP BY T3.user_id
+        HAVING count(*) &gt;= 2
+    </select>
+    
+
+    <resultMap id="listUsersWithPropertiesAndSearchesMap_53f4faa9-057e-4ea9-9d40-dc334d226649" type="com.realestaterentals.entity.UsersEntity">
+        <result column="last_name" property="lastName"/>
+        <result column="user_id" property="userId"/>
+    </resultMap>
+</mapper>

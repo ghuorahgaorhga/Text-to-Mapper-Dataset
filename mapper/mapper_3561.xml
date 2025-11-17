@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flightcompany.mapper.FlightMapper">
+    <select id="countFlightsByVelocity_6d780cfb-a088-41d6-849c-a68f8353d974" parameterType="java.lang.Double" resultType="java.lang.Integer">
+        SELECT count(*) FROM flight WHERE velocity &gt; #{velocity}
+    </select>
+</mapper>

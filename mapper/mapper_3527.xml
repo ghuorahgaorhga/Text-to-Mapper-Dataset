@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.egovernment.mapper.PartiesMapper">
+    
+
+    
+    <select id="findPaymentMethodAndPhoneByEmail_d0c769af-ad26-408d-a112-e0dc76372669" parameterType="java.lang.String" resultMap="findPaymentMethodAndPhoneByEmailMap_b14ad2f5-4ac8-4b6f-bc58-71c764e29e7a">
+        SELECT payment_method_code, party_phone
+        FROM parties
+        WHERE party_email = #{partyEmail}
+    </select>
+    
+
+
+    <resultMap id="findPaymentMethodAndPhoneByEmailMap_b14ad2f5-4ac8-4b6f-bc58-71c764e29e7a" type="com.egovernment.entity.PartiesEntity">
+        <result column="payment_method_code" property="paymentMethodCode"/>
+        <result column="party_phone" property="partyPhone"/>
+    </resultMap>
+</mapper>

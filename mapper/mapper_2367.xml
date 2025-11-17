@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.filmrank.mapper.MarketMapper">
+	
+    
+	<select id="getMarketCityStatistics_2429979c-75ae-4100-8270-241acf46fb70" resultMap="getMarketCityStatisticsMap_3cd6dabe-1731-438f-9a93-0ccb89a8dc85">
+        SELECT max(Number_cities), min(Number_cities) FROM market
+    </select>
+	
+
+	<resultMap id="getMarketCityStatisticsMap_3cd6dabe-1731-438f-9a93-0ccb89a8dc85" type="java.util.Map">
+		<result column="max(Number_cities)" property="maxCities"/>
+		<result column="min(Number_cities)" property="minCities"/>
+	</resultMap>
+</mapper>

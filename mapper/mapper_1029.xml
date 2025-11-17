@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smallbank1.mapper.AccountsMapper">
+    
+    
+    <select id="findAccountsBelowMaxBalance_3765c025-a2b3-4223-adfc-eb2820dc7d8a" resultMap="findAccountsBelowMaxBalanceMap_a3c08f1b-7944-4b80-b435-8d66655ee13d">
+        SELECT T1.custid, T1.name 
+        FROM accounts AS T1 
+        JOIN checking AS T2 
+        ON T1.custid = T2.custid 
+        WHERE T2.balance &lt; (SELECT max(balance) FROM checking)
+    </select>
+    
+
+    <resultMap id="findAccountsBelowMaxBalanceMap_a3c08f1b-7944-4b80-b435-8d66655ee13d" type="com.smallbank1.entity.AccountsEntity">
+        <result column="custid" property="custid"/>
+        <result column="name" property="name"/>
+    </resultMap>
+</mapper>

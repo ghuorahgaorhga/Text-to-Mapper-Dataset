@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackingsharetransactions.mapper.TransactionsMapper">
+	
+    
+	<select id="getTransactionTypesWithShareCounts_a6b0c904-f774-456f-a90e-4205c9244840" resultMap="getTransactionTypesWithShareCountsMap_3fce1fdc-aa2c-4d64-a0e5-09ae89bc101e">
+        SELECT transaction_type_code , max(share_count), min(share_count)
+        FROM TRANSACTIONS
+        GROUP BY transaction_type_code
+    </select>
+	
+
+	<resultMap id="getTransactionTypesWithShareCountsMap_3fce1fdc-aa2c-4d64-a0e5-09ae89bc101e" type="java.util.Map">
+		<result column="transaction_type_code" property="transcationTypeCode"/>
+		<result column="max(share_count)" property="maxShareCount"/>
+		<result column="min(share_count)" property="minShareCount"/>
+	</resultMap>
+</mapper>

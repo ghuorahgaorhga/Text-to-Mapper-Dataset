@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.universitybasketball.mapper.UniversityMapper">
+    
+  
+    <select id="selectOldestCollege_942ead48-2f1e-449d-adb3-631cc59b5504" resultMap="selectOldestCollegeMap_3361a9ba-e697-4f79-92e5-86ef06947ab4">
+    SELECT enrollment, primary_conference 
+    FROM university 
+    ORDER BY founded 
+    LIMIT 1
+  </select>
+    
+
+    <resultMap id="selectOldestCollegeMap_3361a9ba-e697-4f79-92e5-86ef06947ab4" type="com.universitybasketball.entity.UniversityEntity">
+        <result column="enrollment" property="enrollment"/>
+        <result column="primary_conference" property="primaryConference"/>
+    </resultMap>
+</mapper>

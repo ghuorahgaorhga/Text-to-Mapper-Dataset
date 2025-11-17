@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ecommerce.mapper.OrdersMapper">
+	
+    
+	<select id="selectOrderSummary_5c77ce23-c350-496a-b365-9bcc1cbb44ef" resultMap="selectOrderSummaryMap_e9af02c6-381c-42c7-81a8-e861b67a489a">
+        SELECT T1.order_id, T1.date_order_placed, SUM(T3.product_price)
+        FROM Orders AS T1
+        JOIN Order_items AS T2 ON T1.order_id = T2.order_id
+        JOIN Products AS T3 ON T2.product_id = T3.product_id
+        GROUP BY T1.order_id
+    </select>
+	
+
+	<resultMap id="selectOrderSummaryMap_e9af02c6-381c-42c7-81a8-e861b67a489a" type="java.util.Map">
+		<result column="order_id" property="orderId"/>
+		<result column="date_order_placed" property="dateOrderPlaced"/>
+		<result column="SUM(T3.product_price)" property="totalAmount"/>
+	</resultMap>
+</mapper>

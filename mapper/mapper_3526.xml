@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.egovernment.mapper.FormsMapper">
+    <select id="findMostPopularPartyForm_7073368f-f4d3-4b4b-af94-1fbe56bc2ddd" resultType="java.lang.String">
+        SELECT t1.form_name
+        FROM forms AS t1
+        JOIN party_forms AS t2 ON t1.form_id = t2.form_id
+        GROUP BY t2.form_id
+        ORDER BY count(*) DESC
+        LIMIT 1
+    </select>
+</mapper>

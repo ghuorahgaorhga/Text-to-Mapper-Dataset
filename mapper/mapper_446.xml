@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.coffeeshop.mapper.HappyHourMapper">
+	
+  
+	<select id="getShopWithMostHappyHours_fbe57698-478f-4577-aaa4-e43f43410bc0" resultMap="getShopWithMostHappyHoursMap_b213257b-1ff2-4b1c-9755-29d5f854aaea">
+    SELECT shop_id, count(*)
+    FROM happy_hour
+    GROUP BY shop_id
+    ORDER BY COUNT(*) DESC
+    LIMIT 1
+  </select>
+	
+
+	<resultMap id="getShopWithMostHappyHoursMap_b213257b-1ff2-4b1c-9755-29d5f854aaea" type="java.util.Map">
+		<result column="shop_id" property="shopId"/>
+		<result column="count(*)" property="happyHourCount"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.store1.mapper.GenresMapper">
+	
+  
+	<select id="getTopGenresByTracks_d01aeb51-51c2-47f8-b8ea-bbe74160801a" parameterType="java.util.Map" resultMap="getTopGenresByTracksMap_94f7bfbe-a7cc-4f72-9c16-bf24f1e18ea7">
+    SELECT T1.name, COUNT(*)
+    FROM genres AS T1
+    JOIN tracks AS T2 ON T2.genre_id = T1.id
+    GROUP BY T1.id
+    ORDER BY COUNT(*) DESC
+    LIMIT 5
+  </select>
+	
+
+	<resultMap id="getTopGenresByTracksMap_94f7bfbe-a7cc-4f72-9c16-bf24f1e18ea7" type="java.util.Map">
+		<result column="name" property="name"/>
+		<result column="COUNT(*)" property="trackCount"/>
+	</resultMap>
+</mapper>

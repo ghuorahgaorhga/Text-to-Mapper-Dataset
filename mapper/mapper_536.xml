@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.universitybasketball.mapper.UniversityMapper">
+    <select id="findNewestNonAffiliationSchoolYear_352be8a1-4808-4f49-8fcf-0df351b3464c" resultType="java.lang.Double">
+        SELECT founded FROM university WHERE affiliation != #{affiliation} ORDER BY founded DESC LIMIT 1
+    </select>
+</mapper>

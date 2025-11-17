@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.movie1.mapper.ReviewerMapper">
+    <select id="getReviewerIdByName_037e9240-1ba7-4d1e-b432-02ee5eff968b" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT rID FROM Reviewer WHERE name = #{name}
+    </select>
+</mapper>

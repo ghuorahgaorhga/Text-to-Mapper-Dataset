@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.proteininstitute.mapper.BuildingMapper">
+    <select id="countBuildings_09fc799f-713d-4158-b258-ccc753617222" resultType="java.lang.Integer">
+        SELECT count(*) FROM building
+    </select>
+</mapper>

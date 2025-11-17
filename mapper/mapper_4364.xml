@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.orchestra.mapper.ShowMapper">
+    <select id="getAverageAttendance_04518c0f-ade1-4168-bd09-331d3c64f595" resultType="java.lang.Double">
+        SELECT avg(Attendance) FROM SHOW
+    </select>
+</mapper>

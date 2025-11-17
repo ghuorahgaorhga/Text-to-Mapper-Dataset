@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.art1.mapper.PaintingsMapper">
+    <select id="findDistinctTitlesForTallerPaintings_7ef21752-ba16-42a4-9a4c-0db002d1089f" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT DISTINCT title
+        FROM paintings
+        WHERE height_mm &gt;
+        (SELECT MIN(height_mm) FROM paintings WHERE mediumOn = #{mediumOn})
+    </select>
+</mapper>

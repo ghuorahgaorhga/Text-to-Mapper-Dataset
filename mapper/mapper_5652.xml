@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.advertisingagencies.mapper.ClientsMapper">
+    
+  
+    <select id="findClientWithOneMeetingAndAnyInvoice_5d57bfca-7c07-44a5-8310-cb1dc5878cd2" parameterType="java.lang.Integer" resultMap="findClientWithOneMeetingAndAnyInvoiceMap_b066c1d1-3155-4d17-9a62-beb976de584a">
+    SELECT T1.client_id, T1.sic_code, T1.agency_id
+    FROM clients AS T1
+    JOIN meetings AS T2 ON T1.client_id = T2.client_id
+    GROUP BY T1.client_id
+    HAVING count(*) = #{meetingCount}
+    INTERSECT
+    SELECT T1.client_id, T1.sic_code, T1.agency_id
+    FROM clients AS T1
+    JOIN invoices AS T2 ON T1.client_id = T2.client_id
+  </select>
+    
+
+    <resultMap id="findClientWithOneMeetingAndAnyInvoiceMap_b066c1d1-3155-4d17-9a62-beb976de584a" type="com.advertisingagencies.entity.ClientsEntity">
+        <result column="client_id" property="clientId"/>
+        <result column="sic_code" property="sicCode"/>
+        <result column="agency_id" property="agencyId"/>
+    </resultMap>
+</mapper>

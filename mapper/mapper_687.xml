@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.apartmentrentals.mapper.GuestsMapper">
+    
+
+  
+    <select id="selectGuestNames_61b19425-c13f-4153-998c-c5adbc79be61" resultMap="selectGuestNamesMap_ad1d4aca-e895-4066-8112-42623101f5bd">
+    SELECT guest_first_name , guest_last_name FROM Guests
+  </select>
+    
+
+
+    <resultMap id="selectGuestNamesMap_ad1d4aca-e895-4066-8112-42623101f5bd" type="com.apartmentrentals.entity.GuestsEntity">
+        <result column="guest_first_name" property="guestFirstName"/>
+        <result column="guest_last_name" property="guestLastName"/>
+    </resultMap>
+</mapper>

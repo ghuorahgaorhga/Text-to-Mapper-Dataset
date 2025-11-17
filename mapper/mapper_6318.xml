@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.imdb.mapper.MovieEntityMapper">
+    <select id="findMoviesByCriteriaWithDynamicSort_799d3b3c-e937-487d-b214-001e874a9c06" parameterType="map" resultType="com.imdb.entity.MovieEntity">
+        SELECT
+            mid,
+            title,
+            release_year,
+            budget
+        FROM
+            movie
+        <where>
+            <if test="title != null and title != ''">
+                title LIKE '%' || #{title} || '%'
+            </if>
+            <if test="minReleaseYear != null">
+                AND release_year &gt;= #{minReleaseYear}
+            </if>
+        </where>
+        <choose>
+            <when test="sortBy == 'title_asc'">
+                ORDER BY title ASC
+            </when>
+            <when test="sortBy == 'year_desc'">
+                ORDER BY release_year DESC
+            </when>
+            <otherwise>
+                ORDER BY release_year DESC, title ASC
+            </otherwise>
+        </choose>
+    </select>
+</mapper>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.stationweather.dao.TrainMapper">
+    <select id="findOriginsWithMoreThanOneTrain_93f7f739-8603-4384-8cfb-8286f5cf2125" resultType="java.lang.String">
+        SELECT origin 
+        FROM train 
+        GROUP BY origin 
+        HAVING COUNT(*) &gt; 1
+    </select>
+</mapper>

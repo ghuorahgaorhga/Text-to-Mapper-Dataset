@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vehicledriver.mapper.VehicleMapper">
+    <select id="listDistinctTypesOfPowertrain_9ce9b3dc-295c-4580-88e0-901ac91867f8" resultType="java.lang.String">
+        SELECT DISTINCT type_of_powertrain FROM vehicles
+    </select>
+</mapper>

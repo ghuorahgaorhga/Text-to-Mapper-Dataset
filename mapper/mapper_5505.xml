@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.planet1.mapper.PlanetMapper">
+    
+    
+    <select id="listAllPlanets_f29d435c-7176-4429-9d79-c7f616095514" resultMap="listAllPlanetsMap_5f04e285-503f-4275-a60e-1e9a0f45ce90">
+        SELECT Name, Coordinates
+        FROM Planet
+        ORDER BY Name
+    </select>
+    
+
+    <resultMap id="listAllPlanetsMap_5f04e285-503f-4275-a60e-1e9a0f45ce90" type="com.planet1.entity.PlanetEntity">
+        <result column="Name" property="name"/>
+        <result column="Coordinates" property="coordinates"/>
+    </resultMap>
+</mapper>

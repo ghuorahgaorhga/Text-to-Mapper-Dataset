@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crethemepark.mapper.VisitsMapper">
+    
+  
+    <select id="selectDistinctVisitDates_1e99eca0-39aa-4ac1-b529-66e2068c47cd" resultType="java.lang.String">
+    SELECT DISTINCT Visit_Date FROM VISITS
+  </select>
+</mapper>

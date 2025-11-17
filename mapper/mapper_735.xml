@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer1.mapper.LeagueMapper">
+    <select id="countLeaguesByCountry_61c678c2-995c-4dfb-adef-8d5c18db346b" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT count(*)
+        FROM Country AS T1
+        JOIN League AS T2 ON T1.id = T2.country_id
+        WHERE T1.name = #{countryName}
+    </select>
+</mapper>

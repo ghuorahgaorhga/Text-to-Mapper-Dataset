@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.address1.mapper.CityMapper">
+    <select id="listStatesWithAtLeastTwoCities_1fa0d1e2-bf85-4e7e-8d4f-a7eb019e4b6a" resultType="java.lang.String">
+        SELECT state FROM City 
+        GROUP BY state 
+        HAVING count(*) &gt;= 2
+    </select>
+</mapper>

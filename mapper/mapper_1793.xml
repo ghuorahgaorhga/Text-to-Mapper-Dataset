@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.loan1.mapper.LoanMapper">
+    
+    
+    <select id="findBanksProvidingBusinessLoans_22ef036d-8277-4794-8fb0-beb199a25d9e" parameterType="java.lang.String" resultMap="findBanksProvidingBusinessLoansMap_64b446e2-a8bf-4c8f-bb47-23ef42aac70a">
+        SELECT T1.bname, T1.city 
+        FROM bank AS T1 
+        JOIN loan AS T2 
+        ON T1.branch_id = T2.branch_id 
+        WHERE T2.loan_type = #{loanType}
+    </select>
+    
+
+    <resultMap id="findBanksProvidingBusinessLoansMap_64b446e2-a8bf-4c8f-bb47-23ef42aac70a" type="com.loan1.entity.BankEntity">
+        <result column="bname" property="bname"/>
+        <result column="city" property="city"/>
+    </resultMap>
+</mapper>

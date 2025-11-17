@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wrestler.mapper.WrestlerEntityMapper">
+    <resultMap id="WrestlerWithEliminationResultMap_05ed1e76-37c8-4663-adb9-27d8e47f6523" type="com.wrestler.entity.WrestlerEntity">
+        <id column="w_id" property="wrestlerId"/>
+        <result column="w_name" property="name"/>
+        <result column="w_reign" property="reign"/>
+        <result column="w_days_held" property="daysHeld"/>
+        <result column="w_location" property="location"/>
+        <result column="w_event" property="event"/>
+        <association javaType="com.wrestler.entity.EliminationEntity" property="eliminationEntity">
+            <id column="e_id" property="eliminationId"/>
+            <result column="e_wrestler_id" property="wrestlerId"/>
+            <result column="e_team" property="team"/>
+            <result column="e_eliminated_by" property="eliminatedBy"/>
+            <result column="e_elimination_move" property="eliminationMove"/>
+            <result column="e_time" property="time"/>
+        </association>
+    </resultMap>
+
+    <select id="findWrestlersByCriteria_f2e8967b-24a7-4bed-8bfb-015f42663f9c" parameterType="map" resultMap="WrestlerWithEliminationResultMap_05ed1e76-37c8-4663-adb9-27d8e47f6523">
+        SELECT
+            w.Wrestler_ID as w_id,
+            w.Name as w_name,
+            w.Reign as w_reign,
+            w.Days_held as w_days_held,
+            w.Location as w_location,
+            w.Event as w_event,
+            e.Elimination_ID as e_id,
+            e.Wrestler_ID as e_wrestler_id,
+            e.Team as e_team,
+            e.Eliminated_By as e_eliminated_by,
+            e.Elimination_Move as e_elimination_move,
+            e.Time as e_time
+        FROM
+            wrestler w
+        LEFT JOIN
+            Elimination e ON w.Wrestler_ID = e.Wrestler_ID
+        <where>
+            <if test="name != null and name != ''">
+                w.Name = #{name}
+            </if>
+            <if test="team != null and team != ''">
+                AND e.Team = #{team}
+            </if>
+        </where>
+    </select>
+</mapper>

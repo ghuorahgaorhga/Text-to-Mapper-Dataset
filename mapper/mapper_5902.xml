@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandinvoices.mapper.CustomersEntityMapper">
+    <resultMap id="CustomerWithOrdersResultMap_149539cd-82a8-4dcf-a4ae-3759b36a80ad" type="com.customersandinvoices.entity.CustomersEntity">
+        <id column="c_customer_id" property="customerId"/>
+        <result column="c_customer_first_name" property="customerFirstName"/>
+        <result column="c_customer_last_name" property="customerLastName"/>
+        <result column="c_email_address" property="emailAddress"/>
+        <collection ofType="com.customersandinvoices.entity.OrdersEntity" property="ordersList">
+            <id column="o_order_id" property="orderId"/>
+            <result column="o_date_order_placed" property="dateOrderPlaced"/>
+            <result column="o_order_details" property="orderDetails"/>
+        </collection>
+    </resultMap>
+
+    <select id="findCustomersByNamesWithOrders_0bb3f096-d403-4f04-a23f-42cb66500370" parameterType="java.util.List" resultMap="CustomerWithOrdersResultMap_149539cd-82a8-4dcf-a4ae-3759b36a80ad">
+        SELECT
+            c.customer_id as c_customer_id,
+            c.customer_first_name as c_customer_first_name,
+            c.customer_last_name as c_customer_last_name,
+            c.email_address as c_email_address,
+            o.order_id as o_order_id,
+            o.date_order_placed as o_date_order_placed,
+            o.order_details as o_order_details
+        FROM
+            Customers c
+        LEFT JOIN
+            Orders o ON c.customer_id = o.customer_id
+        WHERE
+            c.customer_first_name IN
+            <foreach close=")" collection="list" item="firstName" open="(" separator=",">
+                #{firstName}
+            </foreach>
+        ORDER BY c.customer_id, o.date_order_placed DESC
+    </select>
+</mapper>

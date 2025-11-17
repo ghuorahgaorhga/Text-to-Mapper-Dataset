@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.manufacturer.mapper.FurnitureMapper">
+    <resultMap id="FurnitureWithManufacturerResultMap_d4d11da9-332d-40e0-92ce-a8f0c8cb3178" type="com.manufacturer.entity.FurnitureEntity">
+        <id column="f_furniture_id" property="furnitureId"/>
+        <result column="f_name" property="name"/>
+        <association javaType="com.manufacturer.entity.FurnitureManufacteEntity" property="furnitureManufacteEntity">
+            <association javaType="com.manufacturer.entity.ManufacturerEntity" property="manufacturerEntity">
+                <id column="m_manufacturer_id" property="manufacturerId"/>
+                <result column="m_name" property="name"/>
+            </association>
+        </association>
+    </resultMap>
+
+    <select id="findFurnitureByNames_fe68880f-7037-469e-9a70-89a203f6cea0" parameterType="list" resultMap="FurnitureWithManufacturerResultMap_d4d11da9-332d-40e0-92ce-a8f0c8cb3178">
+        SELECT
+            f.Furniture_ID as f_furniture_id,
+            f.Name as f_name,
+            m.Manufacturer_ID as m_manufacturer_id,
+            m.Name as m_name
+        FROM
+            furniture f
+        JOIN
+            furniture_manufacte fm ON f.Furniture_ID = fm.Furniture_ID
+        JOIN
+            manufacturer m ON fm.Manufacturer_ID = m.Manufacturer_ID
+        WHERE
+            f.Name IN
+        <foreach close=")" collection="list" item="name" open="(" separator=",">
+            #{name}
+        </foreach>
+    </select>
+</mapper>

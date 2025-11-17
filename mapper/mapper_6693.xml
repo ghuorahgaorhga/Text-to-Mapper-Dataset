@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.districtspokesman.mapper.SpokesmanDistrictMapper">
+    <resultMap id="SpokesmanDistrictWithDetailsResultMap_2fbe82ff-1265-41a5-a49a-b032c74a418e" type="com.districtspokesman.entity.SpokesmanDistrictEntity">
+        <id column="sd_spokesman_id" property="spokesmanId"/>
+        <id column="sd_district_id" property="districtId"/>
+        <result column="sd_start_year" property="startYear"/>
+        <association javaType="com.districtspokesman.entity.SpokesmanEntity" property="spokesmanEntity">
+            <id column="s_spokesman_id" property="spokesmanId"/>
+            <result column="s_name" property="name"/>
+            <result column="s_age" property="age"/>
+        </association>
+        <association javaType="com.districtspokesman.entity.DistrictEntity" property="districtEntity">
+            <id column="d_district_id" property="districtId"/>
+            <result column="d_name" property="name"/>
+        </association>
+    </resultMap>
+
+    <select id="findAssignmentsForSpokesmen_c8411903-bfd8-4eb3-a6ca-da370fed8299" parameterType="java.util.List" resultMap="SpokesmanDistrictWithDetailsResultMap_2fbe82ff-1265-41a5-a49a-b032c74a418e">
+        SELECT
+            sd.Spokesman_ID as sd_spokesman_id,
+            sd.District_ID as sd_district_id,
+            sd.Start_year as sd_start_year,
+            s.Spokesman_ID as s_spokesman_id,
+            s.Name as s_name,
+            s.Age as s_age,
+            d.District_ID as d_district_id,
+            d.Name as d_name
+        FROM
+            spokesman_district sd
+        JOIN spokesman s ON sd.Spokesman_ID = s.Spokesman_ID
+        JOIN district d ON sd.District_ID = d.District_ID
+        WHERE
+            sd.Spokesman_ID IN
+        <foreach close=")" collection="list" item="id" open="(" separator=",">
+            #{id}
+        </foreach>
+    </select>
+</mapper>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.browserweb.mapper.WebClientAcceleratorMapper">
+    <select id="findAcceleratorsByIds_9c736739-84a3-4bd8-8338-20ff81ff1549" parameterType="java.util.List" resultType="com.browserweb.entity.WebClientAcceleratorEntity">
+        SELECT
+            id, name, Operating_system, Client, Connection
+        FROM
+            Web_client_accelerator
+        <where>
+            <if test="list != null and !list.isEmpty()">
+                id IN
+                <foreach close=")" collection="list" item="acceleratorId" open="(" separator=",">
+                    #{acceleratorId}
+                </foreach>
+            </if>
+        </where>
+    </select>
+</mapper>

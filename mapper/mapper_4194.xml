@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.studenttranscriptstracking.mapper.DegreeProgramsMapper">
+    <select id="countDistinctDepartments_f2d3e744-59a5-4fcf-90a2-e2559846dc23" resultType="java.lang.Integer">
+        SELECT count(DISTINCT department_id) FROM Degree_Programs
+    </select>
+</mapper>

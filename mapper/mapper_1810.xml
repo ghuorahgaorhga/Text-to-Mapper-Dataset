@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.behaviormonitoring.mapper.AssessmentNotesMapper">
+
+    <resultMap id="listAssessmentNotesOrderedByDateMap_32abae68-1dd6-4b93-8b21-8139e43d7ae5" type="com.behaviormonitoring.entity.AssessmentNotesEntity">
+        <result column="notes_id" property="notesId"/>
+        <result column="student_id" property="studentId"/>
+        <result column="teacher_id" property="teacherId"/>
+        <result column="data_of_notes" property="dateOfNotes"/>
+        <result column="text_of_notes" property="textOfNotes"/>
+        <result column="other_details" property="otherDetails"/>
+    </resultMap>
+    
+    <select id="listAssessmentNotesOrderedByDate_1de5f47e-9756-47a2-a1f1-bf5bf1416caf" resultMap="listAssessmentNotesOrderedByDateMap_32abae68-1dd6-4b93-8b21-8139e43d7ae5">
+        SELECT * FROM Assessment_Notes ORDER BY date_of_notes ASC
+    </select>
+    
+
+</mapper>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.store1.mapper.TrackMapper">
+    <select id="selectComposerByName_f17b8661-a75a-4ca6-a30d-dd48e876a147" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT composer
+        FROM tracks
+        WHERE name = #{name}
+    </select>
+</mapper>

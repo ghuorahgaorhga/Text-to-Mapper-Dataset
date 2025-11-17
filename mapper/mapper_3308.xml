@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackingsharetransactions.mapper.InvestorsMapper">
+    
+
+    
+    <select id="getTopInvestorsByTransactionCount_916159cf-b61e-4094-81e0-7949db075b0f" resultMap="getTopInvestorsByTransactionCountMap_0682abaf-4ada-47eb-987b-091ff6470165">
+        SELECT T2.investor_id, T1.investor_details
+        FROM INVESTORS AS T1
+        JOIN TRANSACTIONS AS T2 ON T1.investor_id = T2.investor_id
+        GROUP BY T2.investor_id
+        ORDER BY COUNT(*) DESC
+        LIMIT 3
+    </select>
+    
+
+
+    <resultMap id="getTopInvestorsByTransactionCountMap_0682abaf-4ada-47eb-987b-091ff6470165" type="com.trackingsharetransactions.entity.InvestorsEntity">
+        <result column="investor_id" property="investorId"/>
+        <result column="investor_details" property="investorDetails"/>
+    </resultMap>
+</mapper>

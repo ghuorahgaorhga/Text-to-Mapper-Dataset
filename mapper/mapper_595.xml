@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.matchseason.mapper.MatchSeasonMapper">
+
+    <select id="getDistinctPositionsByCapital_5a4f3da6-7923-4ecf-a021-f5f78337bbe6" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT DISTINCT T2.Position 
+        FROM country AS T1 
+        JOIN match_season AS T2 
+        ON T1.Country_id = T2.Country 
+        WHERE T1.Capital = #{capital}
+    </select>
+
+</mapper>

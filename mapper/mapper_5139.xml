@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.districtspokesman.mapper.SpokesmanMapper">
+    <select id="findSpokesmenBeforeYear_e461f6e1-ce84-43c0-8fbe-297c1aa88cdc" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT t1.name FROM spokesman AS t1
+        JOIN spokesman_district AS t2 ON t1.Spokesman_ID = t2.Spokesman_ID
+        WHERE t2.start_year &lt; #{startYear}
+    </select>
+</mapper>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bike1.mapper.StationMapper">
+    
+    
+    <select id="getStationWithLowestLatitude_b4800e4f-0e34-4459-b85d-cd7185e6f54f" resultMap="getStationWithLowestLatitudeMap_d99780b2-c329-410b-8be9-0c3d6b18f619">
+        SELECT name, lat, city
+        FROM station
+        ORDER BY lat
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="getStationWithLowestLatitudeMap_d99780b2-c329-410b-8be9-0c3d6b18f619" type="com.bike1.entity.StationEntity">
+        <result column="name" property="name"/>
+        <result column="lat" property="lat"/>
+        <result column="city" property="city"/>
+    </resultMap>
+</mapper>

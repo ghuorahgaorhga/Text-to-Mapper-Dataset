@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer2.mapper.CollegeMapper">
+    <select id="getCollegesWithMoreThanEnr_a5647eba-7822-427c-8f2e-bb2ff5c1720d" parameterType="java.lang.Integer" resultType="java.lang.Integer">
+        SELECT count(*) FROM College WHERE enr &gt; #{enrollmentThreshold}
+    </select>
+</mapper>

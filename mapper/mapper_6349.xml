@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight2.mapper.FlightsEntityMapper">
+    <resultMap id="FlightWithAirlineResultMap_f03620ec-cfb2-4bb0-9c78-d18299ec5f15" type="com.flight2.entity.FlightsEntity">
+        <id column="flight_no" property="flightNo"/>
+        <result column="airline_id" property="airline"/>
+        <association javaType="com.flight2.entity.AirlinesEntity" property="airlinesEntity">
+            <id column="al_uid" property="uid"/>
+            <result column="al_name" property="airline"/>
+            <result column="al_abbr" property="abbreviation"/>
+        </association>
+    </resultMap>
+
+    <select id="findFlightsByExclusiveCriteria_89b8b4b6-ef4f-4fec-aa90-07595c9640bf" parameterType="map" resultMap="FlightWithAirlineResultMap_f03620ec-cfb2-4bb0-9c78-d18299ec5f15">
+        SELECT
+            fl.FlightNo as flight_no,
+            fl.Airline as airline_id,
+            al.uid as al_uid,
+            al.Airline as al_name,
+            al.Abbreviation as al_abbr
+        FROM
+            flights fl
+        JOIN
+            airlines al ON fl.Airline = al.uid
+        <where>
+            <if test="airlineAbbr != null and airlineAbbr != ''">
+                al.Abbreviation = #{airlineAbbr}
+            </if>
+            <choose>
+                <when test="sourceAirportCodes != null and !sourceAirportCodes.isEmpty()">
+                    AND fl.SourceAirport IN
+                    <foreach close=")" collection="sourceAirportCodes" item="code" open="(" separator=",">
+                        #{code}
+                    </foreach>
+                </when>
+                <when test="destAirportCodes != null and !destAirportCodes.isEmpty()">
+                    AND fl.DestAirport IN
+                    <foreach close=")" collection="destAirportCodes" item="code" open="(" separator=",">
+                        #{code}
+                    </foreach>
+                </when>
+            </choose>
+        </where>
+    </select>
+</mapper>

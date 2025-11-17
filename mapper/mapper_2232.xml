@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.insurancepolicies.mapper.PaymentsMapper">
+    
+  
+    <select id="selectPayments_a30f5af8-f938-4b5d-b67c-b9857bca51b5" resultMap="selectPaymentsMap_d4eef111-517f-4dfb-b5b3-d79258d01e6d">
+    SELECT Payment_Method_Code, Date_Payment_Made, Amount_Payment
+    FROM Payments
+    ORDER BY Date_Payment_Made ASC
+  </select>
+    
+
+    <resultMap id="selectPaymentsMap_d4eef111-517f-4dfb-b5b3-d79258d01e6d" type="com.insurancepolicies.entity.PaymentsEntity">
+        <result column="payment_method_code" property="paymentMethodCode"/>
+        <result column="date_payment_made" property="datePaymentMade"/>
+        <result column="amount_payment" property="amountPayment"/>
+    </resultMap>
+</mapper>

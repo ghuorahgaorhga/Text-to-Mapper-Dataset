@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.boat1.mapper.SailorsMapper">
+  <select id="getSailorsNamesByBoatId_517b8c4e-cbd5-40ce-a183-c415dce0e29e" parameterType="java.lang.Integer" resultType="java.lang.String">
+    SELECT DISTINCT T1.name
+    FROM Sailors AS T1
+    JOIN Reserves AS T2
+    ON T1.sid = T2.sid
+    WHERE T2.bid = #{bid}
+  </select>
+</mapper>

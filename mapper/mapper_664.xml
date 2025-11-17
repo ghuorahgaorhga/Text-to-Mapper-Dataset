@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.electionrepresentative.mapper.ElectionMapper">
+    <select id="selectRepresentativesByVotes_3d0717c9-cc0c-401e-932f-0105c1113563" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT T2.Name 
+        FROM election AS T1 
+        JOIN representative AS T2 
+        ON T1.Representative_ID = T2.Representative_ID 
+        WHERE Votes &gt; #{votesThreshold}
+    </select>
+</mapper>

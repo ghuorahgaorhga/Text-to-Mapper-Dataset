@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.headphonestore.mapper.StockMapper">
+    <select id="selectHeadphoneQuantityByStoreName_87505d3f-8109-4571-a5bc-93fb62bda16c" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT sum(t2.quantity)
+        FROM store AS t1
+        JOIN stock AS t2 ON t1.store_id = t2.store_id
+        WHERE t1.name = #{storeName}
+    </select>
+</mapper>

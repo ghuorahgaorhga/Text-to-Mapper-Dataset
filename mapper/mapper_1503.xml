@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.countypublicsafety.mapper.CityMapper">
+    
+
+  
+    <select id="findCityNamesByLargestPoliceOfficers_cea2c590-8765-472f-9f67-767b14599752" resultType="java.lang.String">
+    SELECT name 
+    FROM city 
+    WHERE county_ID = (
+      SELECT county_ID 
+      FROM county_public_safety 
+      ORDER BY Police_officers DESC 
+      LIMIT 1
+    )
+  </select>
+
+</mapper>

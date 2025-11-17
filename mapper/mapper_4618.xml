@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandorders.mapper.ProductsMapper">
+    
+    
+    <select id="selectCheapestProductByTypeCode_ed27d1cf-097c-4eb4-857e-91f4ac23f589" parameterType="java.lang.String" resultMap="selectCheapestProductByTypeCodeMap_b71061f8-45ce-44b2-9311-ee87b372becb">
+        SELECT product_id, product_name
+        FROM Products
+        WHERE product_type_code = #{productTypeCode}
+        ORDER BY product_price ASC
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="selectCheapestProductByTypeCodeMap_b71061f8-45ce-44b2-9311-ee87b372becb" type="com.customersandorders.entity.ProductsEntity">
+        <result column="product_id" property="productId"/>
+        <result column="product_name" property="productName"/>
+    </resultMap>
+</mapper>

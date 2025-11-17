@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shopmembership.mapper.BranchMapper">
+    <select id="getCityWithoutHighMembership_26b88670-b504-4b25-a7e1-906d79f4fad2" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT city FROM branch
+        EXCEPT
+        SELECT city FROM branch WHERE membership_amount &gt; #{membershipAmount}
+    </select>
+</mapper>

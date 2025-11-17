@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.network1.mapper.HighSchoolerMapper">
+    <select id="selectHighschoolerById_30fe7d07-8d00-4c55-a676-6311cc22e83a" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT ID FROM Highschooler WHERE name = #{name}
+    </select>
+</mapper>

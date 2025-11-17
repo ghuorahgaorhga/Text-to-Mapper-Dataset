@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hr1.mapper.EmployeesMapper">
+	
+	
+	<select id="getJobTitleAndAverageSalary_8dcde76f-d04f-41a3-acab-4be29ca98e47" resultMap="getJobTitleAndAverageSalaryMap_876eb353-8fbf-4f85-9547-91ce7b2a3bd5">
+		SELECT job_title, AVG(salary)
+		FROM employees AS T1 
+		JOIN jobs AS T2 ON T1.job_id = T2.job_id 
+		GROUP BY T2.job_title
+	</select>
+	
+
+	<resultMap id="getJobTitleAndAverageSalaryMap_876eb353-8fbf-4f85-9547-91ce7b2a3bd5" type="java.util.Map">
+		<result column="job_title" property="jobTitle"/>
+		<result column="AVG(salary)" property="avgSalary"/>
+	</resultMap>
+</mapper>

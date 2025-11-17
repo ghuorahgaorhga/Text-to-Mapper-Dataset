@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackingsharetransactions.mapper.LotsMapper">
+    
+    
+    <select id="getLotDetailsAndInvestorIds_2cb3fc35-1b43-45ed-a63e-e042c3271a2e" resultMap="getLotDetailsAndInvestorIdsMap_b6ac1624-ae79-4ac5-9d42-d25c2e3752e3">
+        SELECT lot_details, investor_id FROM LOTS
+    </select>
+    
+
+    <resultMap id="getLotDetailsAndInvestorIdsMap_b6ac1624-ae79-4ac5-9d42-d25c2e3752e3" type="com.trackingsharetransactions.entity.LotsEntity">
+        <result column="lot_details" property="lotDetails"/>
+        <result column="investor_id" property="investorId"/>
+    </resultMap>
+</mapper>

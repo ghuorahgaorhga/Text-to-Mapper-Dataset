@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight2.mapper.FightsMapper">
+    <select id="countFlightsFromSource_f2627278-a613-432c-9b4f-d3eb94f66318" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT count(*) FROM FLIGHTS WHERE SourceAirport = #{sourceAirport}
+    </select>
+</mapper>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.videogame.mapper.PlayerMapper">
+    <resultMap id="PlayerResultMap_aa53f125-2bc2-4541-806b-faed720623dc" type="com.videogame.entity.PlayerEntity">
+        <id column="Player_ID" property="playerId"/>
+        <result column="Rank_of_the_year" property="rankOfTheYear"/>
+        <result column="Player_name" property="playerName"/>
+        <result column="Position" property="position"/>
+        <result column="College" property="college"/>
+    </resultMap>
+
+    <select id="findPlayersByDynamicCriteria_54eb308c-1e5b-4cbb-9214-c40b5ed13ab0" parameterType="map" resultMap="PlayerResultMap_aa53f125-2bc2-4541-806b-faed720623dc">
+        SELECT Player_ID, Rank_of_the_year, Player_name, Position, College
+        FROM player
+        <where>
+            <choose>
+                <when test="searchType == 'position'">
+                    Position = #{searchValue}
+                </when>
+                <when test="searchType == 'college'">
+                    College = #{searchValue}
+                </when>
+                <otherwise>
+                    Player_name LIKE '%' || #{searchValue} || '%'
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

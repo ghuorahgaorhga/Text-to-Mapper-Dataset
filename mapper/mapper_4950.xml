@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.address1.mapper.CityMapper">
+	
+    
+	<select id="getCityNamesAndAverageDistances_2b56c958-bdc8-4f86-a9e2-4d84e148e494" resultMap="getCityNamesAndAverageDistancesMap_3aaebd1d-0f68-40f4-a744-c7c7e25e216c">
+        SELECT T2.city_name, avg(distance)
+        FROM Direct_distance AS T1
+        JOIN City AS T2 ON T1.city1_code = T2.city_code
+        GROUP BY T1.city1_code
+    </select>
+	
+
+	<resultMap id="getCityNamesAndAverageDistancesMap_3aaebd1d-0f68-40f4-a744-c7c7e25e216c" type="java.util.Map">
+		<result column="city_name" property="cityName"/>
+		<result column="avg(distance)" property="averageDistance"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.insuranceandeclaims.mapper.StaffEntityMapper">
+    <resultMap id="StaffWithClaimsMap_efd39769-b032-49c4-a618-3d3dbeee312c" type="com.insuranceandeclaims.entity.StaffEntity">
+        <id column="staff_id" property="staffId"/>
+        <result column="staff_details" property="staffDetails"/>
+        <collection ofType="com.insuranceandeclaims.entity.ClaimsProcessingEntity" property="claimsProcessingList">
+            <id column="claim_processing_id" property="claimProcessingId"/>
+            <result column="claim_outcome_code" property="claimOutcomeCode"/>
+            <association javaType="com.insuranceandeclaims.entity.ClaimHeadersEntity" property="claimHeadersEntity">
+                <id column="claim_header_id" property="claimHeaderId"/>
+                <result column="claim_status_code" property="claimStatusCode"/>
+                <result column="amount_claimed" property="amountClaimed"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findStaffAndProcessedClaims_68a0e2a4-c82b-4419-96bd-5d749277a467" parameterType="map" resultMap="StaffWithClaimsMap_efd39769-b032-49c4-a618-3d3dbeee312c">
+        SELECT
+            s.Staff_ID AS staff_id,
+            s.Staff_Details AS staff_details,
+            cp.Claim_Processing_ID AS claim_processing_id,
+            cp.Claim_Outcome_Code AS claim_outcome_code,
+            ch.Claim_Header_ID AS claim_header_id,
+            ch.Claim_Status_Code AS claim_status_code,
+            ch.Amount_Claimed AS amount_claimed
+        FROM Staff s
+        JOIN Claims_Processing cp ON s.Staff_ID = cp.Staff_ID
+        JOIN Claim_Headers ch ON cp.Claim_ID = ch.Claim_Header_ID
+        <where>
+            <if test="staffId != null">
+                s.Staff_ID = #{staffId}
+            </if>
+            <if test="claimOutcomeCode != null and claimOutcomeCode != ''">
+                AND cp.Claim_Outcome_Code = #{claimOutcomeCode}
+            </if>
+        </where>
+    </select>
+</mapper>

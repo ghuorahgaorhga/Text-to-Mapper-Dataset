@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.voter2.mapper.StudentMapper">
+  <select id="selectAverageAgeOfFemaleStudents_f7b9b70d-a2c6-4daa-bf7f-6100f9b1b93e" parameterType="java.lang.String" resultType="java.lang.Double">
+    SELECT avg(Age) FROM STUDENT WHERE Sex = #{sex}
+  </select>
+</mapper>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credramaworkshopgroups.mapper.ProductMapper">
+    <select id="selectMostExpensiveProductName_9456b4a5-e921-430e-9d2b-3c9dffeda906" resultType="java.lang.String">
+        SELECT Product_Name 
+        FROM PRODUCTS 
+        ORDER BY Product_Price DESC 
+        LIMIT 1
+    </select>
+</mapper>

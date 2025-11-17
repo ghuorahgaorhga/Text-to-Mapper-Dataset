@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight4.mapper.RoutesMapper">
+  <select id="countRoutesUSAToCanada_51b476fd-d5a6-4644-921c-682690644e3f" parameterType="java.util.Map" resultType="java.lang.Integer">
+    SELECT count(*) 
+    FROM routes 
+    WHERE dst_apid IN (SELECT apid FROM airports WHERE country = #{country2}) 
+    AND src_apid IN (SELECT apid FROM airports WHERE country = #{country1})
+  </select>
+</mapper>

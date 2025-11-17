@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shipmission.mapper.MissionMapper">
+    
+  
+    <select id="getMissionsAndShips_ce9342de-e7ea-4fe1-844f-3f043160e210" resultMap="getMissionsAndShipsMap_31e7fb4e-f150-49f9-8f03-515302d074e9">
+    SELECT T1.Code , T1.Fate , T2.Name 
+    FROM mission AS T1 
+    JOIN ship AS T2 ON T1.Ship_ID = T2.Ship_ID
+  </select>
+    
+
+    <resultMap id="getMissionsAndShipsMap_31e7fb4e-f150-49f9-8f03-515302d074e9" type="com.shipmission.entity.MissionEntity">
+        <result column="Code" property="code"/>
+        <result column="Fate" property="fate"/>
+        <association javaType="com.shipmission.entity.ShipEntity" property="shipEntity">
+            <result column="Name" property="name"/>
+        </association>
+    </resultMap>
+</mapper>

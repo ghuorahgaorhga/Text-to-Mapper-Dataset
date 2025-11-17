@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.videogame.mapper.PlayerMapper">
+	
+    
+	<select id="getMaxMinRankOfTheYear_e8268621-1aac-4b11-bb0e-ae74243817c3" resultMap="getMaxMinRankOfTheYearMap_325edf47-49d2-40bd-b8e7-03156f6f7465">
+        SELECT max(Rank_of_the_year), min(Rank_of_the_year) FROM player
+    </select>
+	
+
+	<resultMap id="getMaxMinRankOfTheYearMap_325edf47-49d2-40bd-b8e7-03156f6f7465" type="java.util.Map">
+		<result column="max(Rank_of_the_year)" property="maxRank"/>
+		<result column="min(Rank_of_the_year)" property="minRank"/>
+	</resultMap>
+</mapper>

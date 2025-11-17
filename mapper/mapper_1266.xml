@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoccontrolsystems.mapper.DocumentsMailedMapper">
+    
+
+  
+    <select id="getMailingDateByDocumentId_f6468914-56d4-43ee-8eb8-125d094bd590" parameterType="java.lang.Integer" resultType="java.lang.String">
+    SELECT mailing_date
+    FROM Documents_Mailed
+    WHERE document_id = #{documentId}
+  </select>
+
+</mapper>

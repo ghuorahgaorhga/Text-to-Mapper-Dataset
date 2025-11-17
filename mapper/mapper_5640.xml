@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.advertisingagencies.mapper.StaffMapper">
+	
+    
+	<select id="getAgencyStaffCount_e958293b-fb68-4805-8680-3be7bc39c9ba" resultMap="getAgencyStaffCountMap_02737ea9-ae4c-4d93-95ae-8d57a7e29cc9">
+        SELECT agency_id, count(*)
+        FROM Staff
+        GROUP BY agency_id
+    </select>
+	
+
+	<resultMap id="getAgencyStaffCountMap_02737ea9-ae4c-4d93-95ae-8d57a7e29cc9" type="java.util.Map">
+		<result column="agency_id" property="agencyId"/>
+		<result column="count(*)" property="staffCount"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.stationweather.mapper.WeatherMapper">
+	
+    
+	<select id="getMaxLowTempAndAvgPrecipitation_9f9d65f8-b5e8-4cc5-a73e-f3480b8473fa" parameterType="java.util.Map" resultMap="getMaxLowTempAndAvgPrecipitationMap_20de5a58-e95b-4efa-8ee6-1acf860096a5">
+        SELECT max(t1.low_temperature), avg(t1.precipitation) 
+        FROM weekly_weather AS t1 
+        JOIN station AS t2 ON t1.station_id = t2.id 
+        WHERE t2.network_name = #{networkName}
+    </select>
+	
+
+	<resultMap id="getMaxLowTempAndAvgPrecipitationMap_20de5a58-e95b-4efa-8ee6-1acf860096a5" type="java.util.Map">
+		<result column="max(t1.low_temperature)" property="maxLowTemperature"/>
+		<result column="avg(t1.precipitation)" property="avgPrecipitation"/>
+	</resultMap>
+</mapper>

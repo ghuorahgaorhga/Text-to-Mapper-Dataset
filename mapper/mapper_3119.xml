@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.productsgencharacteristics.mapper.ProductsMapper">
+    
+  
+  
+    <select id="findUnitOfMeasureAndProductCategoryCodeByProductName_bfb6c8ca-6da5-4160-a6d1-7aa396173006" parameterType="java.lang.String" resultMap="findUnitOfMeasureAndProductCategoryCodeByProductNameMap_8d5a5e96-5b22-4878-8f08-5f04be423f12">
+    SELECT t2.unit_of_measure , t2.product_category_code
+    FROM products AS t1
+    JOIN ref_product_categories AS t2
+      ON t1.product_category_code = t2.product_category_code
+    WHERE t1.product_name = #{productName}
+  </select>
+    
+
+
+    <resultMap id="findUnitOfMeasureAndProductCategoryCodeByProductNameMap_8d5a5e96-5b22-4878-8f08-5f04be423f12" type="com.productsgencharacteristics.entity.RefProductCategoriesEntity">
+        <result column="unit_of_measure" property="unitOfMeasure"/>
+        <result column="product_category_code" property="productCategoryCode"/>
+    </resultMap>
+</mapper>

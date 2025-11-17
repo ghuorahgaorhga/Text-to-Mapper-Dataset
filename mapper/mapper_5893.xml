@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.entertainmentawards.mapper.ArtworkMapper">
+    <resultMap id="ArtworkWithNominationsAndFestivalsMap_d54efe9e-5a78-4669-af06-6a5fdd88ad86" type="com.entertainmentawards.entity.ArtworkEntity">
+        <id column="a_id" property="artworkId"/>
+        <result column="a_type" property="type"/>
+        <result column="a_name" property="name"/>
+        <collection ofType="com.entertainmentawards.entity.NominationEntity" property="nominationsList">
+            <result column="n_result" property="result"/>
+            <association javaType="com.entertainmentawards.entity.FestivalDetailEntity" property="festivalDetailEntity">
+                <id column="f_id" property="festivalId"/>
+                <result column="f_name" property="festivalName"/>
+                <result column="f_year" property="year"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findArtworkByNameWithDetails_3d451af9-478e-4532-984f-838bc6756d68" parameterType="java.lang.String" resultMap="ArtworkWithNominationsAndFestivalsMap_d54efe9e-5a78-4669-af06-6a5fdd88ad86">
+        SELECT
+            a.Artwork_ID as a_id,
+            a.Type as a_type,
+            a.Name as a_name,
+            n.Result as n_result,
+            fd.Festival_ID as f_id,
+            fd.Festival_Name as f_name,
+            fd.Year as f_year
+        FROM
+            artwork a
+        LEFT JOIN nomination n ON a.Artwork_ID = n.Artwork_ID
+        LEFT JOIN festival_detail fd ON n.Festival_ID = fd.Festival_ID
+        WHERE
+            a.Name = #{value}
+    </select>
+</mapper>

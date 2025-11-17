@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wedding.mapper.PeopleMapper">
+  <select id="countFemaleOlderThan30_a36af76e-192a-4192-9a67-05217341b28b" parameterType="java.util.Map" resultType="java.lang.Integer">
+    SELECT count(*) FROM people 
+    WHERE is_male = #{isMale} 
+    AND age &gt; #{age}
+  </select>
+</mapper>

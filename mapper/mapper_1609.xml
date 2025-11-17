@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.election.mapper.ElectionMapper">
+    <resultMap id="selectDelegatesAndCountiesMap_1c1bfc24-11e0-47ed-a785-e32723d7d502" type="com.election.entity.ElectionEntity">
+        <result column="Delegate" property="delegate"/>
+        <association javaType="com.election.entity.CountyEntity" property="countyEntity">
+            <result column="Country_name" property="countryName"/>
+        </association>
+    </resultMap>
+    <select id="selectDelegatesAndCounties_2a1bca51-2061-4e1c-8456-db1e1a44e63e" resultMap="selectDelegatesAndCountiesMap_1c1bfc24-11e0-47ed-a785-e32723d7d502">
+        SELECT T2.Delegate, T1.County_name 
+        FROM county AS T1 
+        JOIN election AS T2 
+        ON T1.County_id = T2.District
+    </select>
+</mapper>

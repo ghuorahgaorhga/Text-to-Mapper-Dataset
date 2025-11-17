@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.themegallery.mapper.ArtistMapper">
+    
+    
+    <select id="selectArtistsNotFromUS_bf9fce1a-0847-4e9c-bf3e-f5085310e84f" parameterType="java.lang.String" resultMap="selectArtistsNotFromUSMap_83c647f8-8628-4080-8fe3-be595185df5e">
+        SELECT name, year_join 
+        FROM artist 
+        WHERE country != #{country}
+    </select>
+    
+
+    <resultMap id="selectArtistsNotFromUSMap_83c647f8-8628-4080-8fe3-be595185df5e" type="com.themegallery.entity.ArtistEntity">
+        <result column="name" property="name"/>
+        <result column="year_join" property="yearJoin"/>
+    </resultMap>
+</mapper>

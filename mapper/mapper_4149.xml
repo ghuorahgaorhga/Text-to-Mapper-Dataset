@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wta1.mapper.MatchesMapper">
+    <select id="findTournamentNamesWithMoreThanMatches_e2450b3b-1a68-4e62-8858-b5dc91b518a1" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT tourney_name FROM matches
+        GROUP BY tourney_name
+        HAVING count(*) &gt; #{matchCount}
+    </select>
+</mapper>

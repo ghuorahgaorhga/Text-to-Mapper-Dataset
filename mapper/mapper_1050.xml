@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.browserweb.mapper.BrowserMapper">
+    <select id="selectBrowsersByMarketShareDesc_2ad290a6-04e8-4907-9cce-f689eaed0a1f" resultType="java.lang.String">
+        SELECT name FROM browser ORDER BY market_share DESC
+    </select>
+</mapper>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.realestateproperties.mapper.PropertiesEntityMapper">
+    <select id="findPropertiesWithDynamicSort_89a63b42-14ee-45e9-b9c7-745b594c90be" parameterType="map" resultType="com.realestateproperties.entity.PropertiesEntity">
+        SELECT
+            property_id, property_name, room_count, vendor_requested_price, date_on_market
+        FROM
+            Properties
+        <where>
+            <if test="propertyName != null and propertyName != ''">
+                property_name LIKE #{propertyName}
+            </if>
+        </where>
+        <choose>
+            <when test="sortBy == 'price_asc'">
+                ORDER BY vendor_requested_price ASC
+            </when>
+            <when test="sortBy == 'price_desc'">
+                ORDER BY vendor_requested_price DESC
+            </when>
+            <when test="sortBy == 'date'">
+                ORDER BY date_on_market DESC
+            </when>
+            <otherwise>
+                ORDER BY property_name ASC
+            </otherwise>
+        </choose>
+    </select>
+</mapper>

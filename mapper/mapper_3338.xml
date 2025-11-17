@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crethemepark.mapper.HotelsMapper">
+	
+
+  
+	<select id="selectAvgPriceByStarRating_25abd220-e37b-4cb3-96c5-e37ca274c3e6" resultMap="selectAvgPriceByStarRatingMap_e85bcc22-69f3-4bcd-934c-72429fb29310">
+    SELECT star_rating_code, AVG(price_range)
+    FROM HOTELS
+    GROUP BY star_rating_code
+  </select>
+	
+
+
+	<resultMap id="selectAvgPriceByStarRatingMap_e85bcc22-69f3-4bcd-934c-72429fb29310" type="java.util.Map">
+		<result column="star_rating_code" property="starRatingCode"/>
+		<result column="AVG(price_range)" property="avgPrice"/>
+	</resultMap>
+</mapper>

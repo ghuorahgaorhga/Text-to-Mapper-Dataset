@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tvshow.mapper.TvChannelMapper">
+    <resultMap id="ChannelWithSeriesAndCartoonsResultMap_98a506bc-c395-41c6-a077-394c1670d9d9" type="com.tvshow.entity.TvChannelEntity">
+        <id column="channel_id" property="id"/>
+        <result column="channel_series_name" property="seriesName"/>
+        <result column="channel_country" property="country"/>
+        <collection ofType="com.tvshow.entity.TvSeriesEntity" property="tvSeriesList">
+            <id column="series_id" property="id"/>
+            <result column="series_episode" property="episode"/>
+            <result column="series_air_date" property="airDate"/>
+            <result column="series_rating" property="rating"/>
+        </collection>
+        <collection ofType="com.tvshow.entity.CartoonEntity" property="cartoonList">
+            <id column="cartoon_id" property="id"/>
+            <result column="cartoon_title" property="title"/>
+            <result column="cartoon_directed_by" property="directedBy"/>
+        </collection>
+    </resultMap>
+
+    <select id="findChannelWithContentById_bad5f98b-0170-4810-944f-3b01dc03b10b" parameterType="java.lang.String" resultMap="ChannelWithSeriesAndCartoonsResultMap_98a506bc-c395-41c6-a077-394c1670d9d9">
+        SELECT
+            c.id as channel_id,
+            c.series_name as channel_series_name,
+            c.Country as channel_country,
+            s.id as series_id,
+            s.Episode as series_episode,
+            s.Air_Date as series_air_date,
+            s.Rating as series_rating,
+            ca.id as cartoon_id,
+            ca.Title as cartoon_title,
+            ca.Directed_by as cartoon_directed_by
+        FROM
+            TV_Channel c
+        LEFT JOIN
+            TV_series s ON c.id = s.Channel
+        LEFT JOIN
+            Cartoon ca ON c.id = ca.Channel
+        WHERE
+            c.id = #{id}
+    </select>
+</mapper>

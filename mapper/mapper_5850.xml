@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customerscampaignsecommerce.mapper.CustomersMapper">
+    <resultMap id="PremisesResultMap_45dee259-f13e-4aab-a982-3ab869a38bea" type="com.customerscampaignsecommerce.entity.PremisesEntity">
+        <id column="p_premise_id" property="premiseId"/>
+        <result column="p_premises_type" property="premisesType"/>
+        <result column="p_premise_details" property="premiseDetails"/>
+    </resultMap>
+    
+    <resultMap id="CustomerWithAddressesResultMap_92a6da28-4423-49f0-84e3-f31d7123db32" type="com.customerscampaignsecommerce.entity.CustomersEntity">
+        <id column="c_customer_id" property="customerId"/>
+        <result column="c_customer_name" property="customerName"/>
+        <result column="c_payment_method" property="paymentMethod"/>
+        <collection property="customerAddressesList" resultMap="PremisesResultMap_45dee259-f13e-4aab-a982-3ab869a38bea"/>
+    </resultMap>
+    
+    <select id="findCustomersDynamicallyWithAddresses_3b3cf7b0-0236-423a-9d8e-9023e49041ba" parameterType="map" resultMap="CustomerWithAddressesResultMap_92a6da28-4423-49f0-84e3-f31d7123db32">
+        SELECT
+            c.customer_id AS c_customer_id,
+            c.customer_name AS c_customer_name,
+            c.payment_method AS c_payment_method,
+            p.premise_id AS p_premise_id,
+            p.premises_type AS p_premises_type,
+            p.premise_details AS p_premise_details
+        FROM Customers c
+        LEFT JOIN Customer_Addresses ca ON c.customer_id = ca.customer_id
+        LEFT JOIN Premises p ON ca.premise_id = p.premise_id
+        <where>
+            <if test="customerName != null and customerName != ''">
+                c.customer_name LIKE #{customerName}
+            </if>
+            <if test="paymentMethod != null and paymentMethod != ''">
+                AND c.payment_method = #{paymentMethod}
+            </if>
+        </where>
+    </select>
+</mapper>

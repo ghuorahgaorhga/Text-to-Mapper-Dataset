@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.car1.mapper.CarsDataMapper">
+    <select id="countCarsWithMoreThanSixCylinders_34d2296b-ac04-46fa-8983-f4b84364ed9a" parameterType="java.lang.Integer" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM CARS_DATA WHERE Cylinders &gt; #{cylinders}
+    </select>
+</mapper>

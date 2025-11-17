@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.assetsmaintenance.mapper.AssetsMapper">
+      <resultMap id="selectAllAssetsMap_7da7e8cb-3312-4678-993a-114ee15493e5" type="com.assetsmaintenance.entity.AssetsEntity">
+          <result column="asset_make" property="assetMake"/>
+          <result column="asset_model" property="assetModel"/>
+          <result column="asset_details" property="assetDetails"/>
+      </resultMap>
+
+      <select id="selectAllAssets_b335b987-a849-472a-a6c4-cad4915bbff3" resultMap="selectAllAssetsMap_7da7e8cb-3312-4678-993a-114ee15493e5">
+          SELECT asset_make, asset_model, asset_details
+          FROM Assets
+          ORDER BY asset_disposed_date ASC
+      </select>
+  </mapper>

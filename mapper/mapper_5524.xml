@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.planet1.mapper.EmployeeMapper">
+    <select id="getHighSalaryEmployees_adb74a82-2162-41e5-b968-74fa90fc75d8" parameterType="java.lang.Double" resultType="java.lang.String">
+        SELECT Name
+        FROM Employee
+        WHERE Salary &gt; #{salaryThreshold} OR Salary &gt; (SELECT avg(salary) FROM employee)
+    </select>
+</mapper>

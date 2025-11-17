@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.proteininstitute.mapper.InstitutionMapper">
+    
+    
+    <select id="selectByFoundedAndType_a0ced7b3-f901-4f90-8da4-edfbc09be1d4" parameterType="java.util.Map" resultMap="selectByFoundedAndTypeMap_ce9f2733-a1cc-4d99-a8cc-84e48cf28f53">
+        SELECT institution ,  LOCATION 
+        FROM institution 
+        WHERE founded  &gt;  #{founded} 
+          AND TYPE  =  #{type}
+    </select>
+    
+
+    <resultMap id="selectByFoundedAndTypeMap_ce9f2733-a1cc-4d99-a8cc-84e48cf28f53" type="com.proteininstitute.entity.InstitutionEntity">
+        <result column="institution" property="institution"/>
+        <result column="LOCATION" property="location"/>
+    </resultMap>
+</mapper>

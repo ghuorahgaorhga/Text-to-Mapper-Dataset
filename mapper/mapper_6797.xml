@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.warehouse1.mapper.WarehousesMapper">
+    <resultMap id="WarehouseWithBoxesResultMap_f7cf243c-bc3f-4107-80a1-751af98a5b73" type="com.warehouse1.entity.WarehousesEntity">
+        <id column="w_code" property="code"/>
+        <result column="w_location" property="location"/>
+        <result column="w_capacity" property="capacity"/>
+        <collection ofType="com.warehouse1.entity.BoxesEntity" property="boxesList">
+            <id column="b_code" property="code"/>
+            <result column="b_contents" property="contents"/>
+            <result column="b_value" property="value"/>
+        </collection>
+    </resultMap>
+
+    <select id="findWarehousesWithFilteredBoxes_3cc584a0-2700-4d45-8a9d-826627caabc3" parameterType="map" resultMap="WarehouseWithBoxesResultMap_f7cf243c-bc3f-4107-80a1-751af98a5b73">
+        SELECT
+            w.Code as w_code,
+            w.Location as w_location,
+            w.Capacity as w_capacity,
+            b.Code as b_code,
+            b.Contents as b_contents,
+            b.Value as b_value
+        FROM
+            Warehouses w
+        LEFT JOIN
+            Boxes b ON w.Code = b.Warehouse
+        <where>
+            <if test="location != null and location != ''">
+                w.Location = #{location}
+            </if>
+            <if test="minBoxValue != null">
+                AND b.Value &gt;= #{minBoxValue}
+            </if>
+        </where>
+        ORDER BY w.Code ASC, b.Value DESC
+    </select>
+</mapper>

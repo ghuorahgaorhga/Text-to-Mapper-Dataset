@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.activity1.mapper.FacultyMapper">
+    
+    
+    <select id="getFacultyRankWithStudentCount_488936a0-bfdb-4f2a-ad7a-f28098cc975c" resultMap="getFacultyRankWithStudentCountMap_980db437-8ff7-43d1-82aa-5d85ceb31b44">
+        SELECT T1.rank, count(*)
+        FROM Faculty AS T1 
+        JOIN Student AS T2 
+        ON T1.FacID = T2.advisor 
+        GROUP BY T1.rank
+    </select>
+
+
+    <resultMap id="getFacultyRankWithStudentCountMap_980db437-8ff7-43d1-82aa-5d85ceb31b44" type="java.util.HashMap">
+        <result column="rank" property="rank"/>
+        <result column="count(*)" property="studentCount"/>
+    </resultMap>
+</mapper>

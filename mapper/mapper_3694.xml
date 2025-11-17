@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trainstation.mapper.StationMapper">
+    <select id="selectLocationsExcludingLargeStations_0cedd0a1-44ac-4087-b513-e0a317611019" resultType="java.lang.String">
+        SELECT LOCATION 
+        FROM station 
+        EXCEPT 
+        SELECT LOCATION 
+        FROM station 
+        WHERE number_of_platforms &gt;= 15
+    </select>
+</mapper>

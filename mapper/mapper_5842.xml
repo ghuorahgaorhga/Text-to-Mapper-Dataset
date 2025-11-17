@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.decorationcompetition.mapper.RoundMapper">
+    <resultMap id="RoundWithMemberResultMap_19e512e0-81f7-452b-b8be-518326c25859" type="com.decorationcompetition.entity.RoundEntity">
+        <id column="r_round_id" property="roundId"/>
+        <result column="r_decoration_theme" property="decorationTheme"/>
+        <result column="r_rank_in_round" property="rankInRound"/>
+        <association javaType="com.decorationcompetition.entity.MemberEntity" property="memberEntity">
+            <id column="m_member_id" property="memberId"/>
+            <result column="m_name" property="name"/>
+            <result column="m_country" property="country"/>
+        </association>
+    </resultMap>
+
+    <select id="findRoundsByCriteria_e73ab88e-6820-49bc-8af1-ea94dc4ad06c" parameterType="map" resultMap="RoundWithMemberResultMap_19e512e0-81f7-452b-b8be-518326c25859">
+        SELECT
+            r.Round_ID as r_round_id,
+            r.Decoration_Theme as r_decoration_theme,
+            r.Rank_in_Round as r_rank_in_round,
+            m.Member_ID as m_member_id,
+            m.Name as m_name,
+            m.Country as m_country
+        FROM
+            round r
+        JOIN
+            member m ON r.Member_ID = m.Member_ID
+        JOIN
+            college c ON m.College_ID = c.College_ID
+        <where>
+            <if test="theme != null and theme != ''">
+                r.Decoration_Theme = #{theme}
+            </if>
+            <if test="country != null and country != ''">
+                AND m.Country = #{country}
+            </if>
+            <if test="leaderName != null and leaderName != ''">
+                AND c.Leader_Name = #{leaderName}
+            </if>
+        </where>
+    </select>
+</mapper>

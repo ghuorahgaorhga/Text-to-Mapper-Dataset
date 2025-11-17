@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.localgovtinalabama.mapper.ServiceMapper">
+    <select id="selectServiceTypeByEventDetails_0b59d3d9-f379-4522-bc68-e6486ef49cc0" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT T1.service_type_code 
+        FROM services AS T1 
+        JOIN EVENTS AS T2 
+        ON T1.service_id = T2.service_id 
+        WHERE T2.event_details = #{eventDetailsSuccess} 
+        INTERSECT 
+        SELECT T1.service_type_code 
+        FROM services AS T1 
+        JOIN EVENTS AS T2 
+        ON T1.service_id = T2.service_id 
+        WHERE T2.event_details = #{eventDetailsFail}
+    </select>
+</mapper>

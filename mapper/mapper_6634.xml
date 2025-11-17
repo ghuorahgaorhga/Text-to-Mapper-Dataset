@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bookpress.mapper.BookEntityMapper">
+    <resultMap id="BookWithAuthorResultMap_684152a9-f623-4d77-b691-11bc1192a16b" type="com.bookpress.entity.BookEntity">
+        <id column="book_id" property="bookId"/>
+        <result column="title" property="title"/>
+        <result column="release_date" property="releaseDate"/>
+        <association javaType="com.bookpress.entity.AuthorEntity" property="authorEntity">
+            <id column="author_id" property="authorId"/>
+            <result column="author_name" property="name"/>
+        </association>
+    </resultMap>
+
+    <select id="findBooksWithDynamicSort_263b0270-7949-4ffe-9a33-56a1758d1c7e" parameterType="map" resultMap="BookWithAuthorResultMap_684152a9-f623-4d77-b691-11bc1192a16b">
+        SELECT
+            b.Book_ID as book_id,
+            b.Title as title,
+            b.Release_date as release_date,
+            a.Author_ID as author_id,
+            a.Name as author_name
+        FROM
+            book b
+        JOIN author a ON b.Author_ID = a.Author_ID
+        WHERE a.Gender = #{gender}
+        <choose>
+            <when test="sortBy == 'release_asc'">
+                ORDER BY b.Release_date ASC
+            </when>
+            <when test="sortBy == 'release_desc'">
+                ORDER BY b.Release_date DESC
+            </when>
+            <otherwise>
+                ORDER BY b.Title ASC
+            </otherwise>
+        </choose>
+    </select>
+</mapper>

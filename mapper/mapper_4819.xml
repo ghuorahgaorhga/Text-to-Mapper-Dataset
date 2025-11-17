@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.restaurantbills.mapper.CustomerMapper">
+    <select id="getAverageCardCreditByMembershipLevel_9b90d681-1217-45e0-b840-5bdfd771083a" parameterType="java.lang.Integer" resultType="java.lang.Double">
+        SELECT avg(Card_Credit) FROM customer WHERE Level_of_Membership &gt; #{levelOfMembership}
+    </select>
+</mapper>

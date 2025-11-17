@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.districtspokesman.mapper.DistrictMapper">
+    <select id="findLargestAreaDistrictName_8c9a9b95-373d-4d72-9b63-219ebcbf3cc6" resultType="java.lang.String">
+        SELECT name FROM district ORDER BY area_km DESC LIMIT 1
+    </select>
+</mapper>

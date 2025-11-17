@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.climbing.mapper.ClimberMapper">
+  <select id="countDistinctCountries_ed80feba-25ed-4d71-9c6f-dbf66829f92e" resultType="java.lang.Integer">
+    SELECT COUNT(DISTINCT Country) FROM climber
+  </select>
+</mapper>

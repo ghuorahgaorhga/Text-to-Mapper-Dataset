@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.studenttranscriptstracking.mapper.SemestersMapper">
+    
+    
+    <select id="getMostRegisteredSemester_7f569e15-f6e0-4224-ae18-7d363895a195" resultMap="getMostRegisteredSemesterMap_73661d02-f0b7-4fcc-9b40-759d0e9f9755">
+        SELECT T1.semester_name, T1.semester_id 
+        FROM Semesters AS T1 
+        JOIN Student_Enrolment AS T2 
+        ON T1.semester_id = T2.semester_id 
+        GROUP BY T1.semester_id 
+        ORDER BY COUNT(*) DESC 
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="getMostRegisteredSemesterMap_73661d02-f0b7-4fcc-9b40-759d0e9f9755" type="com.studenttranscriptstracking.entity.SemestersEntity">
+        <result column="semester_name" property="semesterName"/>
+        <result column="semester_id" property="semesterId"/>
+    </resultMap>
+</mapper>

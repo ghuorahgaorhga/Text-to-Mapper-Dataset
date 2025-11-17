@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.world1.mapper.CityMapper">
+    <select id="selectCitiesInNonEnglishSpeakingEuropeanCountries_6cf0e2ae-7f81-46d2-8b1f-56f75688497f" parameterType="java.util.Map" resultType="java.lang.String">
+      SELECT DISTINCT T2.Name
+      FROM country AS T1
+      JOIN city AS T2 ON T2.CountryCode = T1.Code
+      WHERE T1.Continent = #{continent}
+      AND T1.Name NOT IN (
+        SELECT T3.Name
+        FROM country AS T3
+        JOIN countrylanguage AS T4 ON T3.Code = T4.CountryCode
+        WHERE T4.IsOfficial = #{isOfficial} AND T4.Language = #{language}
+      )
+    </select>
+</mapper>

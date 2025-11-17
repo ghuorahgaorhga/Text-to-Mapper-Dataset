@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight2.dao.FlightsMapper">
+    <select id="selectFlightNumbersByDestAirport_aeed3bc9-4ef4-4a9a-bcfe-ccc9d5e2d0d8" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT FlightNo FROM FLIGHTS WHERE DestAirport = #{destAirport}
+    </select>
+</mapper>

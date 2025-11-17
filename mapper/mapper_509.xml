@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.insurancefnol.mapper.CustomersMapper">
+    
+    
+    <select id="listAllCustomers_2dc68c94-2bfc-4b9d-8b82-80a9326e285e" resultMap="listAllCustomersMap_99923656-29d9-4e63-a525-1564f6803ba1">
+        SELECT customer_id, customer_name
+        FROM customers
+        ORDER BY customer_id ASC
+    </select>
+    
+
+    <resultMap id="listAllCustomersMap_99923656-29d9-4e63-a525-1564f6803ba1" type="com.insurancefnol.entity.CustomersEntity">
+        <result column="customer_id" property="customerId"/>
+        <result column="customer_name" property="customerName"/>
+    </resultMap>
+</mapper>

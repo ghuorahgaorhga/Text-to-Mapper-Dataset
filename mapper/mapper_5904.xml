@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.documentmanagement.mapper.DocumentsMapper">
+    <resultMap id="DocumentWithFunctionalAreasMap_ccb964b3-577c-455d-a702-c70ec54a1005" type="com.documentmanagement.entity.DocumentsEntity">
+        <id column="doc_code" property="documentCode"/>
+        <result column="doc_name" property="documentName"/>
+        <collection ofType="com.documentmanagement.entity.FunctionalAreasEntity" property="functionalAreasList">
+            <id column="fa_code" property="functionalAreaCode"/>
+            <result column="fa_desc" property="functionalAreaDescription"/>
+        </collection>
+    </resultMap>
+
+    <select id="findDocumentsByFunctionalArea_0e2befd2-443c-40a4-8865-d49b20e83485" parameterType="java.lang.String" resultMap="DocumentWithFunctionalAreasMap_ccb964b3-577c-455d-a702-c70ec54a1005">
+        SELECT
+            d.document_code AS doc_code,
+            d.document_name AS doc_name,
+            fa.functional_area_code AS fa_code,
+            fa.functional_area_description AS fa_desc
+        FROM
+            Documents d
+        JOIN
+            Document_Functional_Areas dfa_filter ON d.document_code = dfa_filter.document_code
+        LEFT JOIN
+            Document_Functional_Areas dfa_all ON d.document_code = dfa_all.document_code
+        LEFT JOIN
+            Functional_Areas fa ON dfa_all.functional_area_code = fa.functional_area_code
+        WHERE
+            dfa_filter.functional_area_code = #{functionalAreaCode}
+        ORDER BY
+            d.document_code
+    </select>
+</mapper>

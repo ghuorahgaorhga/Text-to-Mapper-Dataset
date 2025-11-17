@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.drivingschool.mapper.CustomersMapper">
+    
+    
+    <select id="listCustomerNames_895c3ec2-7569-44e6-b373-9b3f5a85d642" resultMap="listCustomerNamesMap_e80a39cb-5596-4d93-b5e1-13d4d4d3eb00">
+        SELECT first_name, last_name FROM Customers;
+    </select>
+    
+
+    <resultMap id="listCustomerNamesMap_e80a39cb-5596-4d93-b5e1-13d4d4d3eb00" type="com.drivingschool.entity.CustomersEntity">
+        <result column="first_name" property="firstName"/>
+        <result column="last_name" property="lastName"/>
+    </resultMap>
+</mapper>

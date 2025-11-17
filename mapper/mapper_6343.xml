@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mountainphotos.mapper.CameraLensMapper">
+    <resultMap id="MountainInfo_2cc8ec5e-5413-4d31-aecf-a2572488f4ee" type="com.mountainphotos.entity.MountainEntity">
+         <id column="m_id" property="id"/>
+         <result column="m_name" property="name"/>
+         <result column="m_range" property="range"/>
+    </resultMap>
+
+    <resultMap id="PhotoWithMountain_eb9085cf-6931-45eb-914b-97b46883926a" type="com.mountainphotos.entity.PhotosEntity">
+        <id column="p_id" property="id"/>
+        <result column="p_name" property="name"/>
+        <result column="p_color" property="color"/>
+        <association property="mountainEntity" resultMap="MountainInfo_2cc8ec5e-5413-4d31-aecf-a2572488f4ee"/>
+    </resultMap>
+
+    <resultMap id="LensWithPhotosAndMountainsResultMap_6d4e6d8a-b670-45e5-92f0-849afb35ade1" type="com.mountainphotos.entity.CameraLensEntity">
+        <id column="cl_id" property="id"/>
+        <result column="cl_brand" property="brand"/>
+        <result column="cl_name" property="name"/>
+        <collection property="photosList" resultMap="PhotoWithMountain_eb9085cf-6931-45eb-914b-97b46883926a"/>
+    </resultMap>
+
+    <select id="findLensesAndPhotosByBrand_da41ef41-71cc-4650-84ef-036d76e2353b" parameterType="java.lang.String" resultMap="LensWithPhotosAndMountainsResultMap_6d4e6d8a-b670-45e5-92f0-849afb35ade1">
+        SELECT
+            cl.id as cl_id, cl.brand as cl_brand, cl.name as cl_name,
+            p.id as p_id, p.name as p_name, p.color as p_color,
+            m.id as m_id, m.name as m_name, m.Range as m_range
+        FROM
+            camera_lens cl
+        LEFT JOIN photos p ON cl.id = p.camera_lens_id
+        LEFT JOIN mountain m ON p.mountain_id = m.id
+        WHERE
+            cl.brand = #{brand}
+        ORDER BY
+            cl.name, m.name
+    </select>
+</mapper>

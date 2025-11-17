@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.districtspokesman.mapper.SpokesmanDistrictMapper">
+    <resultMap id="SpokesmanDistrictWithDetailsResultMap_01e7fd83-6f94-4381-809f-6010b30c3dd9" type="com.districtspokesman.entity.SpokesmanDistrictEntity">
+        <id column="sd_spokesman_id" property="spokesmanId"/>
+        <id column="sd_district_id" property="districtId"/>
+        <result column="sd_start_year" property="startYear"/>
+        <association javaType="com.districtspokesman.entity.SpokesmanEntity" property="spokesmanEntity">
+            <id column="s_spokesman_id" property="spokesmanId"/>
+            <result column="s_name" property="name"/>
+        </association>
+        <association javaType="com.districtspokesman.entity.DistrictEntity" property="districtEntity">
+            <id column="d_district_id" property="districtId"/>
+            <result column="d_name" property="name"/>
+        </association>
+    </resultMap>
+    
+    <select id="findAssignmentsByCriteria_96f50974-8eef-432d-8ced-dcd96d785d3a" parameterType="map" resultMap="SpokesmanDistrictWithDetailsResultMap_01e7fd83-6f94-4381-809f-6010b30c3dd9">
+        SELECT
+            sd.Spokesman_ID as sd_spokesman_id,
+            sd.District_ID as sd_district_id,
+            sd.Start_year as sd_start_year,
+            s.Spokesman_ID as s_spokesman_id,
+            s.Name as s_name,
+            d.District_ID as d_district_id,
+            d.Name as d_name
+        FROM
+            spokesman_district sd
+        JOIN spokesman s ON sd.Spokesman_ID = s.Spokesman_ID
+        JOIN district d ON sd.District_ID = d.District_ID
+        <where>
+            <if test="spokesmanName != null and spokesmanName != ''">
+                s.Name = #{spokesmanName}
+            </if>
+            <if test="districtName != null and districtName != ''">
+                AND d.Name = #{districtName}
+            </if>
+            <if test="startYear != null">
+                AND sd.Start_year = #{startYear}
+            </if>
+        </where>
+    </select>
+</mapper>

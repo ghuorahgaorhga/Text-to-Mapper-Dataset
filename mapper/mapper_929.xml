@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wedding.mapper.PeopleMapper">
+    
+
+  
+    <select id="selectPeopleByAgeLessThanAverage_a5e0e74c-9e78-465e-a420-ced66fac87e2" resultMap="selectPeopleByAgeLessThanAverageMap_6ebeb401-a854-4f05-9b18-020738cdfc65">
+    SELECT name, country 
+    FROM people 
+    WHERE age &lt; (SELECT avg(age) FROM people)
+  </select>
+    
+
+
+    <resultMap id="selectPeopleByAgeLessThanAverageMap_6ebeb401-a854-4f05-9b18-020738cdfc65" type="com.wedding.entity.PeopleEntity">
+        <result column="name" property="name"/>
+        <result column="country" property="country"/>
+    </resultMap>
+</mapper>

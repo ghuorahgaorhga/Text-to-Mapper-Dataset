@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.network2.mapper.PersonMapper">
+	
+    
+	<select id="findPeopleUnder40ByGender_caa22ae4-d7ae-4630-a3e0-f90e89aed38b" parameterType="java.lang.Integer" resultMap="findPeopleUnder40ByGenderMap_c4925bc1-ddf4-47ae-bdfd-54e32f600e3d">
+        SELECT count(*), gender
+        FROM Person
+        WHERE age &lt; #{age}
+        GROUP BY gender
+    </select>
+	
+
+	<resultMap id="findPeopleUnder40ByGenderMap_c4925bc1-ddf4-47ae-bdfd-54e32f600e3d" type="java.util.Map">
+		<result column="count(*)" property="pepoleCount"/>
+		<result column="gender" property="gender"/>
+	</resultMap>
+</mapper>

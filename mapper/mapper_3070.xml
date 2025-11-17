@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.voter2.mapper.StudentMapper">
+    
+    
+    <select id="findFemalesWithPresidentVote_8441fe23-b2ea-411b-b2df-f0891a00600a" parameterType="java.lang.String" resultMap="findFemalesWithPresidentVoteMap_8549d5d6-bc31-477d-8006-8c7598823859">
+        SELECT DISTINCT T1.Fname, T1.LName
+        FROM STUDENT AS T1
+        JOIN VOTING_RECORD AS T2 ON T1.StuID = T2.President_VOTE
+        WHERE T1.sex = #{sex}
+    </select>
+    
+
+    <resultMap id="findFemalesWithPresidentVoteMap_8549d5d6-bc31-477d-8006-8c7598823859" type="com.voter2.entity.StudentEntity">
+        <result column="Fname" property="fname"/>
+        <result column="LName" property="lName"/>
+    </resultMap>
+</mapper>

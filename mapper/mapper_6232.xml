@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hr1.mapper.DepartmentsEntityMapper">
+    <resultMap id="DepartmentWithEmployeesResultMap_d2f0a408-e5a4-4b97-9008-ebd02d608a47" type="com.hr1.entity.DepartmentsEntity">
+        <id column="dept_id" property="departmentId"/>
+        <result column="dept_name" property="departmentName"/>
+        <collection ofType="com.hr1.entity.EmployeesEntity" property="employeesList">
+            <id column="emp_id" property="employeeId"/>
+            <result column="first_name" property="firstName"/>
+            <result column="last_name" property="lastName"/>
+            <result column="email" property="email"/>
+            <result column="salary" property="salary"/>
+        </collection>
+    </resultMap>
+
+    <select id="findDepartmentWithEmployees_df4e08b9-b9db-4bcd-844a-fabcc05f78a9" parameterType="java.lang.Double" resultMap="DepartmentWithEmployeesResultMap_d2f0a408-e5a4-4b97-9008-ebd02d608a47">
+        SELECT
+            d.DEPARTMENT_ID as dept_id,
+            d.DEPARTMENT_NAME as dept_name,
+            e.EMPLOYEE_ID as emp_id,
+            e.FIRST_NAME as first_name,
+            e.LAST_NAME as last_name,
+            e.EMAIL as email,
+            e.SALARY as salary
+        FROM
+            departments d
+        LEFT JOIN
+            employees e ON d.DEPARTMENT_ID = e.DEPARTMENT_ID
+        WHERE
+            d.DEPARTMENT_ID = #{departmentId}
+    </select>
+</mapper>

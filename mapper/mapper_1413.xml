@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.csu1.mapper.FacultyMapper">
+  <select id="selectFacultySumByYear_5ca74464-807e-40d3-b454-b7c98039f2aa" parameterType="java.lang.Integer" resultType="java.lang.Double">
+    SELECT sum(faculty) 
+    FROM faculty 
+    WHERE YEAR = #{year}
+  </select>
+</mapper>

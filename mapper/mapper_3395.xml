@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.game1.mapper.StudentMapper">
+    
+  
+    <select id="findStudentsBySports_7d49f1c7-fba3-494c-92c7-7f3890e8f030" parameterType="java.util.Map" resultMap="findStudentsBySportsMap_dc379c23-4bca-495a-bb89-83024cc3a16b">
+    SELECT fname, age 
+    FROM Student 
+    WHERE StuID IN (
+      SELECT StuID 
+      FROM Sportsinfo 
+      WHERE SportName = #{sportName1} 
+      INTERSECT 
+      SELECT StuID 
+      FROM Sportsinfo 
+      WHERE SportName = #{sportName2}
+    )
+  </select>
+    
+
+    <resultMap id="findStudentsBySportsMap_dc379c23-4bca-495a-bb89-83024cc3a16b" type="com.game1.entity.StudentEntity">
+        <result column="fname" property="fname"/>
+        <result column="age" property="age"/>
+    </resultMap>
+</mapper>

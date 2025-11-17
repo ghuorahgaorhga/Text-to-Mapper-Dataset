@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.filmrank.mapper.FilmMapper">
+  <resultMap id="getFilmTitlesAndMarketTypesMap_ba8dfd4d-ed8c-4440-a860-39e429aedfc4" type="com.filmrank.entity.FilmEntity">
+    <result column="Title" property="title"/>
+    <collection ofType="com.filmrank.entity.FilmMarketEstimationEntity" property="filmMarketEstimationList">
+      <result column="Type" property="type"/>
+    </collection>
+  </resultMap>
+  <select id="getFilmTitlesAndMarketTypes_ca2df1cc-f762-4e4f-8ca4-6f8cc7e09d3f" resultMap="getFilmTitlesAndMarketTypesMap_ba8dfd4d-ed8c-4440-a860-39e429aedfc4">
+    SELECT T1.Title, T2.Type
+    FROM film AS T1
+    JOIN film_market_estimation AS T2
+    ON T1.Film_ID = T2.Film_ID
+  </select>
+</mapper>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.drivingschool.mapper.StaffEntityMapper">
+    <resultMap id="StaffWithAddressResultMap_4e418658-b490-42d3-8094-03a1750fe22f" type="com.drivingschool.entity.StaffEntity">
+        <id column="s_staff_id" property="staffId"/>
+        <result column="s_nickname" property="nickname"/>
+        <result column="s_first_name" property="firstName"/>
+        <result column="s_last_name" property="lastName"/>
+        <association javaType="com.drivingschool.entity.AddressesEntity" property="addressesEntity">
+            <id column="a_address_id" property="addressId"/>
+            <result column="a_line_1_number_building" property="line1NumberBuilding"/>
+            <result column="a_city" property="city"/>
+            <result column="a_state_province_county" property="stateProvinceCounty"/>
+            <result column="a_country" property="country"/>
+        </association>
+    </resultMap>
+
+    <select id="findStaffByNicknamesInBatch_8fd2bd93-26b3-4b05-b932-919978cd2b7a" parameterType="map" resultMap="StaffWithAddressResultMap_4e418658-b490-42d3-8094-03a1750fe22f">
+        SELECT
+            s.staff_id as s_staff_id,
+            s.nickname as s_nickname,
+            s.first_name as s_first_name,
+            s.last_name as s_last_name,
+            a.address_id as a_address_id,
+            a.line_1_number_building as a_line_1_number_building,
+            a.city as a_city,
+            a.state_province_county as a_state_province_county,
+            a.country as a_country
+        FROM Staff s
+        JOIN Addresses a ON s.staff_address_id = a.address_id
+        <where>
+            <if test="nicknames != null and !nicknames.isEmpty()">
+                s.nickname IN
+                <foreach close=")" collection="nicknames" item="nickname" open="(" separator=",">
+                    #{nickname}
+                </foreach>
+            </if>
+        </where>
+    </select>
+</mapper>

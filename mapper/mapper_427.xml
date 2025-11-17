@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.racetrack.mapper.RaceMapper">
+    <select id="selectTrackWithMostRaces_a0ec6bed-1233-4151-87a8-a75fbae95087" resultType="java.lang.String">
+        SELECT T2.name 
+        FROM race AS T1 
+        JOIN track AS T2 ON T1.track_id = T2.track_id 
+        GROUP BY T1.track_id 
+        ORDER BY COUNT(*) DESC 
+        LIMIT 1
+    </select>
+</mapper>

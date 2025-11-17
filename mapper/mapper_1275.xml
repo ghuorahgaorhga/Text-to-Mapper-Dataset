@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoccontrolsystems.mapper.CirculationHistoryMapper">
+	
+    
+	<select id="getTopEmployeeInCirculationHistory_c77751a7-cada-47be-bd1c-b8a87ca86af8" resultMap="getTopEmployeeInCirculationHistoryMap_f863d566-51f7-485e-ac29-1370aacc93fb">
+        SELECT Employees.employee_name, count(*)
+        FROM Employees 
+        JOIN Circulation_History 
+        ON Circulation_History.employee_id = Employees.employee_id 
+        GROUP BY Circulation_History.document_id , Circulation_History.draft_number , Circulation_History.copy_number 
+        ORDER BY count(*) DESC 
+        LIMIT 1;
+    </select>
+	
+
+	<resultMap id="getTopEmployeeInCirculationHistoryMap_f863d566-51f7-485e-ac29-1370aacc93fb" type="java.util.Map">
+		<result column="employee_name" property="employeeName"/>
+		<result column="count(*)" property="circulationHistoryCount"/>
+	</resultMap>
+</mapper>

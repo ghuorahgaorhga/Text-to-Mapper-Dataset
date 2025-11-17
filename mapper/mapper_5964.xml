@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.filmrank.mapper.FilmMarketEstimationEntityMapper">
+    <resultMap id="EstimationWithDetailsResultMap_cf6d4528-44af-4c7d-90e2-d117616ba65b" type="com.filmrank.entity.FilmMarketEstimationEntity">
+        <id column="Estimation_ID" property="estimationId"/>
+        <result column="Low_Estimate" property="lowEstimate"/>
+        <result column="High_Estimate" property="highEstimate"/>
+        <result column="Type" property="type"/>
+        <result column="Year" property="year"/>
+        <association javaType="com.filmrank.entity.FilmEntity" property="filmEntity">
+            <id column="Film_ID" property="filmId"/>
+            <result column="Title" property="title"/>
+            <result column="Studio" property="studio"/>
+        </association>
+        <association javaType="com.filmrank.entity.MarketEntity" property="marketEntity">
+            <id column="Market_ID" property="marketId"/>
+            <result column="Country" property="country"/>
+        </association>
+    </resultMap>
+
+    <select id="findEstimationsByCountriesAndType_025be69e-0b98-4c51-99df-e99a704033c2" parameterType="map" resultMap="EstimationWithDetailsResultMap_cf6d4528-44af-4c7d-90e2-d117616ba65b">
+        SELECT 
+            fme.*, f.Title, f.Studio, m.Country
+        FROM 
+            film_market_estimation fme
+        JOIN 
+            film f ON fme.Film_ID = f.Film_ID
+        JOIN 
+            market m ON fme.Market_ID = m.Market_ID
+        <where>
+            <if test="countries != null and !countries.isEmpty()">
+                m.Country IN
+                <foreach close=")" collection="countries" item="country" open="(" separator=",">
+                    #{country}
+                </foreach>
+            </if>
+            <if test="type != null and type != ''">
+                AND fme.Type = #{type}
+            </if>
+        </where>
+    </select>
+</mapper>

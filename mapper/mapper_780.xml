@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college2.mapper.ClassroomMapper">
+  <select id="countRoomsByBuildingAndCapacity_3be2bf97-0b32-41ce-be86-b5d492886ebe" parameterType="java.util.Map" resultType="java.lang.Integer">
+    SELECT count(*)
+    FROM classroom
+    WHERE building = #{building}
+    AND capacity &lt; #{capacity}
+  </select>
+</mapper>

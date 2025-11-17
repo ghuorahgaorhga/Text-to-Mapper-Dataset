@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dorm1.mapper.DormMapper">
+    
+
+  
+    <select id="findDormWithLeastAmenities_a85bd315-d6cb-4d9a-8450-63c329cd5657" resultMap="findDormWithLeastAmenitiesMap_c42f30c5-2e5d-4558-a548-d8ddcf2cb962">
+    SELECT T1.dorm_name ,  T1.student_capacity
+    FROM dorm AS T1
+    JOIN has_amenity AS T2 ON T1.dormid  =  T2.dormid
+    JOIN dorm_amenity AS T3 ON T2.amenid  =  T3.amenid
+    GROUP BY T2.dormid
+    ORDER BY count(*)
+    LIMIT 1
+  </select>
+    
+
+
+    <resultMap id="findDormWithLeastAmenitiesMap_c42f30c5-2e5d-4558-a548-d8ddcf2cb962" type="com.dorm1.entity.DormEntity">
+        <result column="dorm_name" property="dormName"/>
+        <result column="student_capacity" property="studentCapacity"/>
+    </resultMap>
+</mapper>

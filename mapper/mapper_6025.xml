@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gascompany.mapper.GasStationMapper">
+    <resultMap id="GasStationWithCompaniesResultMap_7d86ad78-d63f-4579-8d8b-ceee77f906ec" type="com.gascompany.entity.GasStationEntity">
+        <id column="gs_station_id" property="stationId"/>
+        <result column="gs_open_year" property="openYear"/>
+        <result column="gs_location" property="location"/>
+        <collection ofType="com.gascompany.entity.StationCompanyEntity" property="stationCompanyList">
+            <result column="sc_rank_of_the_year" property="rankOfTheYear"/>
+            <association javaType="com.gascompany.entity.CompanyEntity" property="companyEntity">
+                <id column="c_company_id" property="companyId"/>
+                <result column="c_company" property="company"/>
+                <result column="c_headquarters" property="headquarters"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findStationsByManagerNames_ee91eb10-a372-4302-8ce9-2c7bdf8ee8e4" parameterType="java.util.List" resultMap="GasStationWithCompaniesResultMap_7d86ad78-d63f-4579-8d8b-ceee77f906ec">
+        SELECT
+            gs.Station_ID as gs_station_id, gs.Open_Year as gs_open_year, gs.Location as gs_location,
+            sc.Rank_of_the_Year as sc_rank_of_the_year,
+            c.Company_ID as c_company_id, c.Company as c_company, c.Headquarters as c_headquarters
+        FROM
+            gas_station gs
+        LEFT JOIN station_company sc ON gs.Station_ID = sc.Station_ID
+        LEFT JOIN company c ON sc.Company_ID = c.Company_ID
+        WHERE
+            gs.Manager_Name IN
+        <foreach close=")" collection="list" item="name" open="(" separator=",">
+            #{name}
+        </foreach>
+    </select>
+</mapper>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackingsoftwareproblems.mapper.ProblemLogEntityMapper">
+    <resultMap id="ProblemLogDetailsResultMap_cc8faa9a-4a3f-4279-bdc7-e1ac1a341180" type="com.trackingsoftwareproblems.entity.ProblemLogEntity">
+        <id column="problem_log_id" property="problemLogId"/>
+        <result column="log_entry_date" property="logEntryDate"/>
+        <result column="log_entry_description" property="logEntryDescription"/>
+        <association javaType="com.trackingsoftwareproblems.entity.ProblemsEntity" property="problemsEntity">
+            <id column="problem_id" property="problemId"/>
+            <result column="problem_description" property="problemDescription"/>
+        </association>
+        <association javaType="com.trackingsoftwareproblems.entity.ProblemStatusCodesEntity" property="problemStatusCodesEntity">
+            <id column="problem_status_code" property="problemStatusCode"/>
+            <result column="problem_status_description" property="problemStatusDescription"/>
+        </association>
+    </resultMap>
+
+    <select id="findProblemLogsByStatusOrCategory_5104fd8a-9416-445e-9cfc-5d506b4e4bd1" parameterType="map" resultMap="ProblemLogDetailsResultMap_cc8faa9a-4a3f-4279-bdc7-e1ac1a341180">
+        SELECT
+            pl.problem_log_id, pl.log_entry_date, pl.log_entry_description,
+            p.problem_id, p.problem_description,
+            psc.problem_status_code, psc.problem_status_description
+        FROM Problem_Log AS pl
+        JOIN Problems AS p ON pl.problem_id = p.problem_id
+        JOIN Problem_Status_Codes AS psc ON pl.problem_status_code = psc.problem_status_code
+        <where>
+            <choose>
+                <when test="statusCode != null and statusCode != ''">
+                    pl.problem_status_code = #{statusCode}
+                </when>
+                <when test="categoryCode != null and categoryCode != ''">
+                    pl.problem_category_code = #{categoryCode}
+                </when>
+            </choose>
+            <if test="startDate != null">
+                AND pl.log_entry_date &gt;= #{startDate}
+            </if>
+        </where>
+    </select>
+</mapper>

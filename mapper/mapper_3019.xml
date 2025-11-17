@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackingsoftwareproblems.mapper.ProblemMapper">
+	
+    
+	<select id="getProblemCountsByProduct_7913fe1f-f8d5-4c10-9134-a369b1b819d4" resultMap="getProblemCountsByProductMap_06b3e0c4-2488-424e-827d-02e34eadb952">
+        SELECT count(*), T2.product_id
+        FROM problems AS T1 
+        JOIN product AS T2 
+        ON T1.product_id = T2.product_id 
+        GROUP BY T2.product_id
+    </select>
+	
+
+	<resultMap id="getProblemCountsByProductMap_06b3e0c4-2488-424e-827d-02e34eadb952" type="java.util.Map">
+		<result column="count(*)" property="problemCount"/>
+		<result column="product_id" property="productId"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gymnast.mapper.GymnastMapper">
+  
+  <select id="selectAverageAgeForGymnasts_f14285fb-56f0-4bfa-b36f-7f01ef8d352f" resultType="java.lang.Double">
+    SELECT avg(T2.Age) 
+    FROM gymnast AS T1 
+    JOIN people AS T2 ON T1.Gymnast_ID  =  T2.People_ID
+  </select>
+
+</mapper>

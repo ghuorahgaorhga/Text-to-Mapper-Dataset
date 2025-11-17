@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.studenttranscriptstracking.mapper.DegreeProgramMapper">
+    
+
+  
+    <select id="findDepartmentWithMostDegrees_43e30ddf-e870-4806-9a62-eab7563a65c0" resultMap="findDepartmentWithMostDegreesMap_80b61cc1-99be-4a89-9382-ad429c9eea37">
+    SELECT T2.department_name, T1.department_id 
+    FROM Degree_Programs AS T1 
+    JOIN Departments AS T2 ON T1.department_id = T2.department_id 
+    GROUP BY T1.department_id 
+    ORDER BY count(*) DESC 
+    LIMIT 1
+  </select>
+    
+
+    <resultMap id="findDepartmentWithMostDegreesMap_80b61cc1-99be-4a89-9382-ad429c9eea37" type="com.studenttranscriptstracking.entity.DepartmentsEntity">
+        <result column="department_name" property="departmentName"/>
+        <result column="department_id" property="departmentId"/>
+    </resultMap>
+</mapper>

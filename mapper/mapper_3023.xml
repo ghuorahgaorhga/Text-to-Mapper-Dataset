@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackingsoftwareproblems.mapper.ProblemsMapper">
+  <select id="selectProblemIdsByStaffNames_fb6f23e7-90d3-4495-b975-cd0cee78b640" parameterType="java.util.Map" resultType="java.lang.Integer">
+    SELECT product_id FROM problems AS T1
+    JOIN staff AS T2
+    ON T1.reported_by_staff_id = T2.staff_id
+    WHERE (T2.staff_first_name = #{staffFirstName1} AND T2.staff_last_name = #{staffLastName1})
+    UNION
+    SELECT product_id FROM problems AS T1
+    JOIN staff AS T2
+    ON T1.reported_by_staff_id = T2.staff_id
+    WHERE (T2.staff_first_name = #{staffFirstName1} AND T2.staff_last_name = #{staffLastName1})
+  </select>
+</mapper>

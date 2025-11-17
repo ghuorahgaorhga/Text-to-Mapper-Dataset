@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.universitybasketball.mapper.UniversityMapper">
+    <select id="selectPrimaryConferenceByLowestAccPercent_70e808fe-7ffe-487b-809f-2da307269405" resultType="java.lang.String">
+        SELECT t1.primary_conference 
+        FROM university AS t1 
+        JOIN basketball_match AS t2 
+        ON t1.school_id = t2.school_id 
+        ORDER BY t2.acc_percent 
+        LIMIT 1
+    </select>
+</mapper>

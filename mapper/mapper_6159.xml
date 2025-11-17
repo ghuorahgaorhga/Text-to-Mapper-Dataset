@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sportscompetition.mapper.ClubMapper">
+    <resultMap id="ClubWithRankResultMap_fb3d0f87-ed07-46b1-aef4-a956d430e5be" type="com.sportscompetition.entity.ClubEntity">
+        <id column="c_club_id" property="clubId"/>
+        <result column="c_name" property="name"/>
+        <association javaType="com.sportscompetition.entity.ClubRankEntity" property="clubRankEntity">
+            <result column="cr_rank" property="rank"/>
+            <result column="cr_gold" property="gold"/>
+        </association>
+    </resultMap>
+
+    <select id="findClubsWithDynamicSorting_59913587-6c4b-4635-a637-4e1ae78c4839" parameterType="map" resultMap="ClubWithRankResultMap_fb3d0f87-ed07-46b1-aef4-a956d430e5be">
+        SELECT
+            c.Club_ID as c_club_id, c.name as c_name,
+            cr.Rank as cr_rank, cr.Gold as cr_gold
+        FROM
+            club c
+        JOIN club_rank cr ON c.Club_ID = cr.Club_ID
+        <if test="region != null">
+             WHERE c.Region = #{region}
+        </if>
+        <choose>
+            <when test="sortBy == 'rank'">
+                ORDER BY cr.Rank ASC
+            </when>
+            <when test="sortBy == 'gold'">
+                ORDER BY cr.Gold DESC
+            </when>
+            <otherwise>
+                ORDER BY c.name ASC
+            </otherwise>
+        </choose>
+    </select>
+</mapper>

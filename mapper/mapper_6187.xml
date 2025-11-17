@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college1.mapper.DepartmentEntityMapper">
+    <resultMap id="DepartmentWithCoursesResultMap_e873b828-9533-4154-9ad0-a0cb44e6a4ab" type="com.college1.entity.DepartmentEntity">
+        <id column="dept_code" property="deptCode"/>
+        <result column="dept_name" property="deptName"/>
+        <result column="school_code" property="schoolCode"/>
+        <collection ofType="com.college1.entity.CourseEntity" property="courseList">
+            <id column="course_code" property="crsCode"/>
+            <result column="course_description" property="crsDescription"/>
+            <result column="course_credit" property="crsCredit"/>
+        </collection>
+    </resultMap>
+
+    <select id="findDepartmentWithCourses_2ce3dd5a-599e-4de6-a0aa-90997af622b0" parameterType="java.lang.String" resultMap="DepartmentWithCoursesResultMap_e873b828-9533-4154-9ad0-a0cb44e6a4ab">
+        SELECT
+            d.DEPT_CODE as dept_code,
+            d.DEPT_NAME as dept_name,
+            d.SCHOOL_CODE as school_code,
+            c.CRS_CODE as course_code,
+            c.CRS_DESCRIPTION as course_description,
+            c.CRS_CREDIT as course_credit
+        FROM
+            DEPARTMENT d
+        LEFT JOIN
+            COURSE c ON d.DEPT_CODE = c.DEPT_CODE
+        WHERE
+            d.DEPT_CODE = #{deptCode}
+        ORDER BY
+            c.CRS_CREDIT DESC
+    </select>
+</mapper>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.climbing.mapper.MountainMapper">
+    <resultMap id="MountainResultMapForDynamicQuery_36392820-60f0-4c4f-a3c0-82f2f29ca814" type="com.climbing.entity.MountainEntity">
+        <id column="Mountain_ID" property="mountainId"/>
+        <result column="Name" property="name"/>
+        <result column="Height" property="height"/>
+        <result column="Range" property="range"/>
+        <result column="Country" property="country"/>
+    </resultMap>
+
+    <select id="findMountainsByCriteria_3e102208-bbeb-4a92-b17b-f65578a9fe02" parameterType="map" resultMap="MountainResultMapForDynamicQuery_36392820-60f0-4c4f-a3c0-82f2f29ca814">
+        SELECT
+            Mountain_ID, Name, Height, Range, Country
+        FROM
+            mountain
+        <where>
+            <if test="range != null and range != ''">
+                `Range` = #{range}
+            </if>
+            <if test="minHeight != null">
+                AND Height &gt;= #{minHeight}
+            </if>
+            <if test="country != null and country != ''">
+                AND Country = #{country}
+            </if>
+        </where>
+        <choose>
+            <when test="sortBy == 'height'">
+                ORDER BY Height DESC
+            </when>
+            <otherwise>
+                ORDER BY Name ASC
+            </otherwise>
+        </choose>
+    </select>
+</mapper>

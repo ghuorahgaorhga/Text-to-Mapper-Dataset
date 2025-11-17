@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.student1.mapper.ListMapper">
+    <select id="getLastNamesByClassroom_9b636d22-6f7c-46eb-981d-42c18b234b45" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT lastname FROM list WHERE classroom = #{classroom}
+    </select>
+</mapper>

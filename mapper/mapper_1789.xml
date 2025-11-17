@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.loan1.mapper.LoanMapper">
+
+  <select id="findBankWithGreatestLoansForLowCreditCustomers_1f26ea62-388f-4a1e-a015-9aae0952a960" resultType="java.lang.String">
+    SELECT T2.bname
+    FROM loan AS T1
+    JOIN bank AS T2 ON T1.branch_id = T2.branch_id
+    JOIN customer AS T3 ON T1.cust_id = T3.cust_id
+    WHERE T3.credit_score &lt; #{creditScore}
+    GROUP BY T2.bname
+    ORDER BY SUM(T1.amount) DESC
+    LIMIT 1
+  </select>
+
+</mapper>

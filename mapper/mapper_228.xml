@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight1.mapper.FlightMapper">
+    
+
+    
+    <select id="selectFlightByMaxPrice_644d9b27-8b65-4d15-af2a-9abcd1d78bff" resultMap="selectFlightByMaxPriceMap_a70c168d-e8c0-4057-b312-465940ac3273">
+        SELECT flno, distance 
+        FROM Flight
+        ORDER BY price DESC
+        LIMIT 1
+    </select>
+    
+
+
+    <resultMap id="selectFlightByMaxPriceMap_a70c168d-e8c0-4057-b312-465940ac3273" type="com.flight1.entity.FlightEntity">
+        <result column="flno" property="flno"/>
+        <result column="distance" property="distance"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college2.mapper.AdvisorMapper">
+
+  <select id="findAdvisorWithHighestTotalCredStudent_a1ba5c84-660d-4485-a6c2-ce4eecd167a8" resultType="java.lang.String">
+    SELECT T2.name
+    FROM advisor AS T1
+    JOIN instructor AS T2 ON T1.i_id = T2.id
+    JOIN student AS T3 ON T1.s_id = T3.id
+    ORDER BY T3.tot_cred DESC
+    LIMIT 1
+  </select>
+</mapper>

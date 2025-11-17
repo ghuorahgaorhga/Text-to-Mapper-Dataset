@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dorm1.mapper.StudentMapper">
+    
+
+  
+    <select id="findStudentInfoWithoutTVLounge_40022ec3-d370-4e4f-943d-dca52dd5d25d" parameterType="java.lang.String" resultMap="findStudentInfoWithoutTVLoungeMap_2c758946-cd4e-470e-baf2-1192f9201d98">
+    SELECT T1.fname, T1.age
+    FROM student AS T1
+    JOIN lives_in AS T2 ON T1.stuid = T2.stuid
+    WHERE T2.dormid NOT IN (
+      SELECT T3.dormid
+      FROM has_amenity AS T3
+      JOIN dorm_amenity AS T4 ON T3.amenid = T4.amenid
+      WHERE T4.amenity_name = #{amenityName}
+    )
+  </select>
+    
+
+
+    <resultMap id="findStudentInfoWithoutTVLoungeMap_2c758946-cd4e-470e-baf2-1192f9201d98" type="com.dorm1.entity.StudentEntity">
+        <result column="fname" property="fname"/>
+        <result column="age" property="age"/>
+    </resultMap>
+</mapper>

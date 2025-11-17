@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandinvoices.mapper.FinancialTransactionsMapper">
+	
+    
+	<select id="getTransactionStats_90f4f228-be41-4f63-9eb4-00568553e1b1" resultMap="getTransactionStatsMap_2ac6d787-4974-479a-a970-0459b522b187">
+        SELECT avg(transaction_amount),
+               min(transaction_amount),
+               max(transaction_amount),
+               sum(transaction_amount)
+        FROM Financial_transactions
+    </select>
+	
+
+	<resultMap id="getTransactionStatsMap_2ac6d787-4974-479a-a970-0459b522b187" type="java.util.Map">
+		<result column="avg(transaction_amount)" property="avgTransactionAmount"/>
+		<result column="min(transaction_amount)" property="minTransactionAmount"/>
+		<result column="max(transaction_amount)" property="maxTransactionAmount"/>
+		<result column="sum(transaction_amount)" property="totalTransactionAmount"/>
+	</resultMap>
+</mapper>

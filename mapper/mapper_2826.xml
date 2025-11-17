@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer2.mapper.TryoutMapper">
+    <select id="findDistinctColleges_649a0bf8-e911-49fd-8e19-e86d3ffb71a3" resultType="java.lang.String">
+        SELECT DISTINCT cName FROM tryout ORDER BY cName
+    </select>
+</mapper>

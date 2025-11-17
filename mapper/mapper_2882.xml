@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credramaworkshopgroups.mapper.BookingsMapper">
+    
+    
+    <select id="getPlannedAndActualDeliveryDates_9038e75f-4ec0-4307-bfc9-79ff6e495887" resultMap="getPlannedAndActualDeliveryDatesMap_02088140-245d-4c4c-9334-c9de14535959">
+        SELECT Planned_Delivery_Date, Actual_Delivery_Date FROM BOOKINGS
+    </select>
+
+
+    <resultMap id="getPlannedAndActualDeliveryDatesMap_02088140-245d-4c4c-9334-c9de14535959" type="com.credramaworkshopgroups.entity.BookingsEntity">
+        <result column="Planned_Delivery_Date" property="plannedDeliveryDate"/>
+        <result column="Actual_Delivery_Date" property="actualDeliveryDate"/>
+    </resultMap>
+</mapper>

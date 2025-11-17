@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.courseteach.mapper.CourseArrangeMapper">
+    <resultMap id="getTeachersAndCoursesMap_c2c3a232-1cbc-42cc-af93-03c4d30b0d57" type="com.courseteach.entity.TeacherEntity">
+        <result column="Name" property="name"/>
+        <collection ofType="com.courseteach.entity.CourseArrangeEntity" property="courseArrangeList">
+            <association javaType="com.courseteach.entity.CourseEntity" property="courseEntity">
+                <result column="Course" property="course"/>
+            </association>
+        </collection>
+    </resultMap>
+    <select id="getTeachersAndCourses_8edbbc58-f8f4-41ba-b659-3d00ba01159d" resultMap="getTeachersAndCoursesMap_c2c3a232-1cbc-42cc-af93-03c4d30b0d57">
+        SELECT T3.Name,  T2.Course 
+        FROM course_arrange AS T1 
+        JOIN course AS T2 ON T1.Course_ID = T2.Course_ID 
+        JOIN teacher AS T3 ON T1.Teacher_ID = T3.Teacher_ID 
+        ORDER BY T3.Name 
+    </select> 
+</mapper>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ecommerce.mapper.OrderItemsMapper">
+    <resultMap id="getOrderItemStatusAndTrackingNumberMap_2c9171e9-5c8b-468f-89cb-ec83814dce03" type="com.ecommerce.entity.OrderItemsEntity">
+        <result column="order_item_status_code" property="orderItemStatusCode"/>
+        <collection ofType="com.ecommerce.entity.ShipmentsEntity" property="shipmentsList">
+            <result column="shipment_tracking_number" property="shipmentTrackingNumber"/>
+        </collection>
+    </resultMap>
+    <select id="getOrderItemStatusAndTrackingNumber_5c15638a-1821-4bd5-9dba-2ea803509fa7" resultMap="getOrderItemStatusAndTrackingNumberMap_2c9171e9-5c8b-468f-89cb-ec83814dce03">
+        SELECT T1.order_item_status_code, T3.shipment_tracking_number
+        FROM Order_items AS T1
+        JOIN Shipment_Items AS T2 ON T1.order_item_id = T2.order_item_id
+        JOIN Shipments AS T3 ON T2.shipment_id = T3.shipment_id
+    </select>
+</mapper>

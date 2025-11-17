@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.coffeeshop.mapper.MemberMapper">
+    <select id="selectMembersWithAgeRestriction_29c78485-bb40-44ea-8499-13ba28c34c68" resultType="java.lang.String">
+        SELECT address FROM member WHERE age &lt; 30
+        INTERSECT
+        SELECT address FROM member WHERE age &gt; 40
+    </select>
+</mapper>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.csu1.mapper.CampusesEntityMapper">
+    <resultMap id="CampusWithFacultyAndDegreesMap_3266cbab-2ec4-40bc-ad88-6ba294ad8e11" type="com.csu1.entity.CampusesEntity">
+        <id column="campus_id" property="id"/>
+        <result column="campus_name" property="campus"/>
+        <result column="campus_location" property="location"/>
+        <collection ofType="com.csu1.entity.FacultyEntity" property="facultyList">
+            <result column="faculty_year" property="year"/>
+            <result column="faculty_count" property="faculty"/>
+        </collection>
+        <collection ofType="com.csu1.entity.DegreesEntity" property="degreesList">
+            <result column="degree_year" property="year"/>
+            <result column="degree_count" property="degrees"/>
+        </collection>
+    </resultMap>
+
+    <select id="getCampusStatsByYear_fffe938e-b8da-4eef-a3c5-96f18bf39f84" parameterType="java.lang.Integer" resultMap="CampusWithFacultyAndDegreesMap_3266cbab-2ec4-40bc-ad88-6ba294ad8e11">
+        SELECT
+            c.Id as campus_id,
+            c.Campus as campus_name,
+            c.Location as campus_location,
+            f.Year as faculty_year,
+            f.Faculty as faculty_count,
+            d.Year as degree_year,
+            d.Degrees as degree_count
+        FROM
+            Campuses c
+        LEFT JOIN faculty f ON c.Id = f.Campus AND f.Year = #{year}
+        LEFT JOIN degrees d ON c.Id = d.Campus AND d.Year = #{year}
+    </select>
+</mapper>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.conference.mapper.InstitutionMapper">
+    
+    
+    <select id="getInstitutionsWithoutStaffParticipationIn2004_a1820aa6-47e2-4ec7-91dd-32bc433cc81d" parameterType="java.lang.Integer" resultMap="getInstitutionsWithoutStaffParticipationIn2004Map_e0da911e-af3b-46d3-8bf9-64a223b46a10">
+        SELECT T1.Institution_Name, T1.location 
+        FROM institution AS T1 
+        JOIN staff AS T2 ON T1.institution_id = T2.institution_id 
+        WHERE T2.staff_id NOT IN 
+            (SELECT T4.staff_id 
+             FROM Conference AS T3 
+             JOIN Conference_participation AS T4 ON T3.conference_id = T4.conference_id 
+             WHERE T3.year = #{year})
+    </select>
+    
+
+    <resultMap id="getInstitutionsWithoutStaffParticipationIn2004Map_e0da911e-af3b-46d3-8bf9-64a223b46a10" type="com.conference.entity.InstitutionEntity">
+        <result column="institution_name" property="institutionName"/>
+        <result column="location" property="location"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.racetrack.mapper.RaceMapper">
+    
+    
+    <select id="selectAllRaces_a129f071-71d5-48a8-b9f1-63f5027b0fc9" resultMap="selectAllRacesMap_224edbc3-89db-4d55-856a-b7bd7a573af4">
+        SELECT name, CLASS, date
+        FROM race
+    </select>
+    
+
+    <resultMap id="selectAllRacesMap_224edbc3-89db-4d55-856a-b7bd7a573af4" type="com.racetrack.entity.RaceEntity">
+        <result column="name" property="name"/>
+        <result column="CLASS" property="clazz"/>
+        <result column="date" property="date"/>
+    </resultMap>
+</mapper>

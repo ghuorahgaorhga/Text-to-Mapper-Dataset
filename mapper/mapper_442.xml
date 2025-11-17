@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.coffeeshop.mapper.ShopMapper">
+	
+  
+	<select id="getAverageScoresAndStaffNumbers_bf2bd36e-62a4-40d1-ad3f-218f67db6db4" resultMap="getAverageScoresAndStaffNumbersMap_7e534cde-617a-4fcc-abef-0d6e3b87126f">
+    SELECT avg(num_of_staff), avg(score) FROM shop
+  </select>
+	
+
+	<resultMap id="getAverageScoresAndStaffNumbersMap_7e534cde-617a-4fcc-abef-0d6e3b87126f" type="java.util.Map">
+		<result column="avg(num_of_staff)" property="avgNumOfStaff"/>
+		<result column="avg(score)" property="avgScore"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.company1.mapper.ProjectMapper">
+    <resultMap id="ProjectResultMap_3430c0dd-1746-49b8-85e4-bf9b9cbfe94f" type="com.company1.entity.ProjectEntity">
+        <id column="Pnumber" property="pnumber"/>
+        <result column="Pname" property="pname"/>
+        <result column="Plocation" property="plocation"/>
+        <result column="Dnum" property="dnum"/>
+    </resultMap>
+
+    <select id="findProjectsByCriteria_027d1639-8d63-44e1-a852-897967d3dfa6" parameterType="map" resultMap="ProjectResultMap_3430c0dd-1746-49b8-85e4-bf9b9cbfe94f">
+        SELECT Pname, Pnumber, Plocation, Dnum
+        FROM project
+        <where>
+            <if test="pname != null and pname != ''">
+                Pname LIKE #{pname}
+            </if>
+            <if test="plocations != null and !plocations.isEmpty()">
+                AND Plocation IN
+                <foreach close=")" collection="plocations" item="loc" open="(" separator=",">
+                    #{loc}
+                </foreach>
+            </if>
+            <if test="dnum != null">
+                AND Dnum = #{dnum}
+            </if>
+        </where>
+    </select>
+</mapper>

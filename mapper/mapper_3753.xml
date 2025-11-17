@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.drivingschool.mapper.LastNameMapper">
+  <select id="findCommonLastNames_15007c7f-8f46-418d-86d1-9e26c47eaa45" resultType="java.lang.String">
+    SELECT last_name FROM Customers
+    INTERSECT
+    SELECT last_name FROM Staff
+  </select>
+</mapper>

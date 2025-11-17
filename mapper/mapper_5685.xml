@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.studenttranscriptstracking.mapper.StudentsEntityMapper">
+    <resultMap id="StudentWithEnrolmentsMap_6c4eee6e-07f9-473c-be85-7de680409347" type="com.studenttranscriptstracking.entity.StudentsEntity">
+        <id column="s_student_id" property="studentId"/>
+        <result column="s_first_name" property="firstName"/>
+        <result column="s_last_name" property="lastName"/>
+        <result column="s_email_address" property="emailAddress"/>
+        <association javaType="com.studenttranscriptstracking.entity.AddressesEntity" property="addressesEntity">
+            <id column="a_address_id" property="addressId"/>
+            <result column="a_line_1" property="line1"/>
+            <result column="a_city" property="city"/>
+            <result column="a_country" property="country"/>
+        </association>
+        <collection ofType="com.studenttranscriptstracking.entity.StudentEnrolmentEntity" property="studentEnrolmentList">
+            <id column="se_student_enrolment_id" property="studentEnrolmentId"/>
+            <association javaType="com.studenttranscriptstracking.entity.DegreeProgramsEntity" property="degreeProgramsEntity">
+                <id column="dp_degree_program_id" property="degreeProgramId"/>
+                <result column="dp_degree_summary_name" property="degreeSummaryName"/>
+            </association>
+            <association javaType="com.studenttranscriptstracking.entity.SemestersEntity" property="semestersEntity">
+                <id column="sem_semester_id" property="semesterId"/>
+                <result column="sem_semester_name" property="semesterName"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findStudentWithEnrolments_bac1408a-03b3-4f9e-9d77-3bb14e79dcc9" parameterType="map" resultMap="StudentWithEnrolmentsMap_6c4eee6e-07f9-473c-be85-7de680409347">
+        SELECT
+            s.student_id as s_student_id, s.first_name as s_first_name, s.last_name as s_last_name, s.email_address as s_email_address,
+            a.address_id as a_address_id, a.line_1 as a_line_1, a.city as a_city, a.country as a_country,
+            se.student_enrolment_id as se_student_enrolment_id,
+            dp.degree_program_id as dp_degree_program_id, dp.degree_summary_name as dp_degree_summary_name,
+            sem.semester_id as sem_semester_id, sem.semester_name as sem_semester_name
+        FROM
+            Students s
+        LEFT JOIN Addresses a ON s.permanent_address_id = a.address_id
+        LEFT JOIN Student_Enrolment se ON s.student_id = se.student_id
+        LEFT JOIN Degree_Programs dp ON se.degree_program_id = dp.degree_program_id
+        LEFT JOIN Semesters sem ON se.semester_id = sem.semester_id
+        <where>
+            <if test="firstName != null and firstName != ''">
+                s.first_name = #{firstName}
+            </if>
+            <if test="degreeName != null and degreeName != ''">
+                AND dp.degree_summary_name = #{degreeName}
+            </if>
+        </where>
+        ORDER BY s.student_id, sem.semester_name
+    </select>
+</mapper>

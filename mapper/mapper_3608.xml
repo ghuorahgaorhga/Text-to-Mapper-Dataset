@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocsandepenses.mapper.RefBudgetCodesMapper">
+    <select id="getBudgetTypeDescription_4818f5ae-8b22-4143-adc0-2da14e03fabc" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT budget_type_description
+        FROM Ref_budget_codes
+        WHERE budget_type_code = #{budgetTypeCode}
+    </select>
+</mapper>

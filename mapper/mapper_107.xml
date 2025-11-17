@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bike1.mapper.TripMapper">
+    <select id="selectDistinctStartStations_b21f9c4d-7f4b-4459-a9d7-c337bab46644" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT DISTINCT start_station_name FROM trip WHERE duration &lt; #{duration}
+    </select>
+</mapper>

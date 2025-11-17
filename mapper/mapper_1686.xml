@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customerdeliveries.mapper.CustomerMapper">
+	
+    
+	<select id="listStateWithCustomerCount_852449ae-a609-45af-9da7-e1e09bb4d405" resultMap="listStateWithCustomerCountMap_29d2a609-5f16-4ecb-a63c-075c84e0e308">
+        SELECT t2.state_province_county, count(*)
+        FROM customer_addresses AS t1
+        JOIN addresses AS t2
+        ON t1.address_id = t2.address_id
+        GROUP BY t2.state_province_county
+    </select>
+	
+
+	<resultMap id="listStateWithCustomerCountMap_29d2a609-5f16-4ecb-a63c-075c84e0e308" type="java.util.Map">
+		<result column="state_province_county" property="stateProvinceCountry"/>
+		<result column="count(*)" property="customerCount"/>
+	</resultMap>
+</mapper>

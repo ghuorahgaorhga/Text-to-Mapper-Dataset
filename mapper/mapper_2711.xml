@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.departmentstore.mapper.PhoneMapper">
+    <select id="getCustomerAndSupplierPhones_d076f9da-4c4c-495e-ac04-57235c47602e" resultType="java.lang.String">
+        SELECT customer_phone FROM customers
+        UNION
+        SELECT supplier_phone FROM suppliers
+    </select>
+</mapper>

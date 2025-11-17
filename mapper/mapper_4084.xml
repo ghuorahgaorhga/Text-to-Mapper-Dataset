@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoctemplatemgt.mapper.TemplatesMapper">
+    <select id="selectTemplateTypeCodesWithLessThanThreeTemplates_9d128fe7-5eb4-4f17-997a-f1e8f0887d5f" resultType="java.lang.String">
+        SELECT template_type_code 
+        FROM Templates 
+        GROUP BY template_type_code 
+        HAVING count(*) &lt; 3
+    </select>
+</mapper>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.store1.mapper.TrackMapper">
+  <select id="selectTrackNamesByGenreAndMediaType_2c3c8e86-5dd2-4fc1-ae35-be2cbd912c15" parameterType="java.util.Map" resultType="java.lang.String">
+    SELECT T2.name
+    FROM genres AS T1
+    JOIN tracks AS T2 ON T1.id = T2.genre_id
+    JOIN media_types AS T3 ON T3.id = T2.media_type_id
+    WHERE T1.name = #{country1}
+    AND T3.name = #{country2}
+  </select>
+</mapper>

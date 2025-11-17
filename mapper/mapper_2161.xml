@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mountainphotos.mapper.MountainMapper">
+    
+
+  
+    <select id="getMountainsWithAtLeastTwoPhotos_874b83f6-3c2c-45e3-8706-f6baadbba13e" resultMap="getMountainsWithAtLeastTwoPhotosMap_c8a94f6e-7955-4fe1-a738-e797b6985ad6">
+    SELECT T1.id, T1.name
+    FROM mountain AS T1
+    JOIN photos AS T2 ON T1.id = T2.mountain_id
+    GROUP BY T1.id
+    HAVING count(*) &gt;= 2
+  </select>
+    
+
+
+    <resultMap id="getMountainsWithAtLeastTwoPhotosMap_c8a94f6e-7955-4fe1-a738-e797b6985ad6" type="com.mountainphotos.entity.MountainEntity">
+        <result column="id" property="id"/>
+        <result column="name" property="name"/>
+    </resultMap>
+</mapper>

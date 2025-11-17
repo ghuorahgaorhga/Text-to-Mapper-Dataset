@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crestudentsinformationsystems.mapper.StudentLoansMapper">
+	
+    
+	<select id="getTotalLoanPerStudent_6b5ff332-ede3-405d-8d53-efcfcf0c848a" resultMap="getTotalLoanPerStudentMap_2dbda9d6-8727-4863-b84d-cba66443b089">
+        SELECT student_id, SUM(amount_of_loan)
+        FROM student_loans
+        GROUP BY student_id
+    </select>
+	
+
+	<resultMap id="getTotalLoanPerStudentMap_2dbda9d6-8727-4863-b84d-cba66443b089" type="java.util.Map">
+		<result column="student_id" property="studentId"/>
+		<result column="SUM(amount_of_loan)" property="totalAmount"/>
+	</resultMap>
+</mapper>

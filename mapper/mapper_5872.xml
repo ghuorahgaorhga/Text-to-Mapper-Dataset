@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college2.mapper.CourseEntityMapper">
+    <resultMap id="CourseWithDepartmentResultMap_f93b2f6d-325a-45a3-8234-c929844a5d67" type="com.college2.entity.CourseEntity">
+        <id column="c_course_id" property="courseId"/>
+        <result column="c_title" property="title"/>
+        <result column="c_credits" property="credits"/>
+        <association javaType="com.college2.entity.DepartmentEntity" property="departmentEntity">
+            <id column="d_dept_name" property="deptName"/>
+            <result column="d_building" property="building"/>
+            <result column="d_budget" property="budget"/>
+        </association>
+    </resultMap>
+
+    <select id="findCoursesByCriteria_ba65a336-9c4c-429b-9655-7aab31bf195e" parameterType="map" resultMap="CourseWithDepartmentResultMap_f93b2f6d-325a-45a3-8234-c929844a5d67">
+        SELECT
+            c.course_id as c_course_id,
+            c.title as c_title,
+            c.credits as c_credits,
+            d.dept_name as d_dept_name,
+            d.building as d_building,
+            d.budget as d_budget
+        FROM
+            course c
+        JOIN
+            department d ON c.dept_name = d.dept_name
+        <where>
+            <if test="deptName != null and deptName != ''">
+                c.dept_name = #{deptName}
+            </if>
+            <if test="minCredits != null">
+                AND c.credits &gt;= #{minCredits}
+            </if>
+        </where>
+    </select>
+</mapper>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.game1.mapper.StudentMapper">
+    
+  
+    <select id="getStudentWithMostSports_a5039713-80ff-4921-96f7-7d6f808ffc93" resultMap="getStudentWithMostSportsMap_3403f70f-fa7d-47de-9305-533eca7b093f">
+    SELECT T2.Fname , T2.Lname 
+    FROM Sportsinfo AS T1 
+    JOIN Student AS T2 
+    ON T1.StuID = T2.StuID 
+    GROUP BY T1.StuID 
+    ORDER BY count(*) DESC 
+    LIMIT 1
+  </select>
+    
+
+    <resultMap id="getStudentWithMostSportsMap_3403f70f-fa7d-47de-9305-533eca7b093f" type="com.game1.entity.StudentEntity">
+        <result column="Fname" property="fname"/>
+        <result column="Lname" property="lname"/>
+    </resultMap>
+</mapper>

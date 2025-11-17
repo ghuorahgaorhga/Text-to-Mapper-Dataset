@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.candidatepoll.mapper.CandidateMapper">
+    
+    
+    <select id="listRates_7d84e610-e1a2-40f3-943e-1d41c716b638" resultMap="listRatesMap_bc43a334-c920-472c-9787-5e33b64aaaab">
+        SELECT Support_rate, Consider_rate, Oppose_rate
+        FROM candidate
+        ORDER BY unsure_rate
+    </select>
+    
+
+    <resultMap id="listRatesMap_bc43a334-c920-472c-9787-5e33b64aaaab" type="com.candidatepoll.entity.CandidateEntity">
+        <result column="Support_rate" property="supportRate"/>
+        <result column="Consider_rate" property="considerRate"/>
+        <result column="Oppose_rate" property="opposeRate"/>
+    </resultMap>
+</mapper>

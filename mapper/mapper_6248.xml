@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackingsharetransactions.mapper.TransactionsMapper">
+    <resultMap id="TransactionWithLotsResultMap_fa9d1553-526f-437b-8150-6962515acae8" type="com.trackingsharetransactions.entity.TransactionsEntity">
+        <id column="trans_id" property="transactionId"/>
+        <result column="trans_date" property="dateOfTransaction"/>
+        <result column="trans_amount" property="amountOfTransaction"/>
+        <collection ofType="com.trackingsharetransactions.entity.LotsEntity" property="lotsList">
+            <id column="lot_id" property="lotId"/>
+            <result column="lot_details" property="lotDetails"/>
+        </collection>
+    </resultMap>
+
+    <select id="findTransactionsByLotDetails_30af4717-f3e1-428d-b7fa-7afbd5222849" parameterType="java.lang.String" resultMap="TransactionWithLotsResultMap_fa9d1553-526f-437b-8150-6962515acae8">
+        SELECT
+            t.transaction_id as trans_id,
+            t.date_of_transaction as trans_date,
+            t.amount_of_transaction as trans_amount,
+            l.lot_id,
+            l.lot_details
+        FROM
+            Transactions t
+        JOIN
+            Transactions_Lots tl ON t.transaction_id = tl.transaction_id
+        JOIN
+            Lots l ON tl.lot_id = l.lot_id
+        WHERE
+            l.lot_details = #{lotDetails}
+    </select>
+</mapper>

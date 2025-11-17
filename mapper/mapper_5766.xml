@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flightcompany.mapper.OperateCompanyEntityMapper">
+    <resultMap id="CompanyWithFlightsResultMap_aabf4213-3678-4e27-a6f9-9736770a33ee" type="com.flightcompany.entity.OperateCompanyEntity">
+        <id column="company_id" property="id"/>
+        <result column="company_name" property="name"/>
+        <result column="company_type" property="type"/>
+        <collection ofType="com.flightcompany.entity.FlightEntity" property="flightList">
+            <id column="flight_id" property="id"/>
+            <result column="Vehicle_Flight_number" property="vehicleFlightNumber"/>
+            <result column="Date" property="date"/>
+            <result column="Pilot" property="pilot"/>
+        </collection>
+    </resultMap>
+
+    <select id="findCompaniesByNameBatch_a43fe5d1-4b0e-4272-ab8f-37bba766c4c6" parameterType="java.util.List" resultMap="CompanyWithFlightsResultMap_aabf4213-3678-4e27-a6f9-9736770a33ee">
+        SELECT
+            oc.id as company_id,
+            oc.name as company_name,
+            oc.Type as company_type,
+            f.id as flight_id,
+            f.Vehicle_Flight_number,
+            f.Date,
+            f.Pilot
+        FROM
+            operate_company oc
+        LEFT JOIN
+            flight f ON oc.id = f.company_id
+        WHERE
+            oc.name IN
+        <foreach close=")" collection="list" item="companyName" open="(" separator=",">
+            #{companyName}
+        </foreach>
+    </select>
+</mapper>

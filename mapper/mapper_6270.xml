@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.device.mapper.ShopEntityMapper">
+    <resultMap id="ShopResultMap_a05e557e-71d5-44a3-a7ff-3082389bc7a2" type="com.device.entity.ShopEntity">
+        <id column="Shop_ID" property="shopId"/>
+        <result column="Shop_Name" property="shopName"/>
+        <result column="Location" property="location"/>
+        <result column="Open_Year" property="openYear"/>
+    </resultMap>
+
+    <select id="findShopsByDynamicCriteria_ec7c7217-7cbe-4b91-bd7d-e75b40187d67" parameterType="map" resultMap="ShopResultMap_a05e557e-71d5-44a3-a7ff-3082389bc7a2">
+        SELECT Shop_ID, Shop_Name, Location, Open_Year
+        FROM shop
+        <where>
+            <choose>
+                <when test="searchType == 'name'">
+                    Shop_Name = #{searchValue}
+                </when>
+                <when test="searchType == 'location'">
+                    Location = #{searchValue}
+                </when>
+                <when test="searchType == 'openYearAfter'">
+                    Open_Year &gt; #{searchValue}
+                </when>
+                <otherwise>
+                    -- No criteria, or invalid type, select nothing for safety
+                    1 = 0
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

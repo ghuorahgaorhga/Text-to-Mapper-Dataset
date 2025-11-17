@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.conference.mapper.StaffMapper">
+    <resultMap id="staffWithConferenceHistoryMap_b1ee31b5-0a1c-491b-8a07-bcb4927d392c" type="com.conference.entity.StaffEntity">
+        <id column="staff_id" property="staffId"/>
+        <result column="staff_name" property="name"/>
+        <collection ofType="com.conference.entity.ConferenceParticipationEntity" property="conferenceParticipationList">
+            <result column="part_role" property="role"/>
+            <association javaType="com.conference.entity.ConferenceEntity" property="conferenceEntity">
+                <id column="conf_id" property="conferenceId"/>
+                <result column="conf_name" property="conferenceName"/>
+                <result column="conf_year" property="year"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findStaffAndTheirConferenceHistoryByIds_19b2c2e2-a75c-4057-bf3b-64cf4f576564" parameterType="java.util.List" resultMap="staffWithConferenceHistoryMap_b1ee31b5-0a1c-491b-8a07-bcb4927d392c">
+        SELECT
+            s.staff_ID as staff_id,
+            s.name as staff_name,
+            cp.role as part_role,
+            c.Conference_ID as conf_id,
+            c.Conference_Name as conf_name,
+            c.Year as conf_year
+        FROM
+            staff s
+        LEFT JOIN
+            conference_participation cp ON s.staff_ID = cp.staff_ID
+        LEFT JOIN
+            conference c ON cp.Conference_ID = c.Conference_ID
+        WHERE
+            s.staff_ID IN
+        <foreach close=")" collection="list" item="id" open="(" separator=",">
+            #{id}
+        </foreach>
+    </select>
+</mapper>

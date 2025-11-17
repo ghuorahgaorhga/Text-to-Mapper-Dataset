@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bakery1.mapper.BakeryMapper">
+    <select id="getDatesWithSalesAbove_4d09bb91-93e3-498d-9da1-ca390415212b" parameterType="java.lang.Double" resultType="java.lang.String">
+        SELECT T3.date 
+        FROM goods AS T1 
+        JOIN items AS T2 ON T1.id = T2.item 
+        JOIN receipts AS T3 ON T2.receipt = T3.receiptNumber 
+        GROUP BY T3.date 
+        HAVING SUM(T1.price) &gt; #{amount}
+    </select>
+</mapper>

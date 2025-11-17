@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandaddresses.mapper.CustomersEntityMapper">
+    <resultMap id="CustomerWithDynamicAddressTypeMap_afc6d9d4-3964-4dd7-ae15-409133786fd9" type="com.customersandaddresses.entity.CustomersEntity">
+        <id column="c_customer_id" property="customerId"/>
+        <result column="c_customer_name" property="customerName"/>
+        <collection ofType="com.customersandaddresses.entity.CustomerAddressesEntity" property="customerAddressesList">
+            <result column="ca_date_address_from" property="dateAddressFrom"/>
+            <association javaType="com.customersandaddresses.entity.AddressesEntity" property="addressesEntity">
+                <id column="a_address_id" property="addressId"/>
+                <result column="a_address_content" property="addressContent"/>
+                <result column="a_city" property="city"/>
+            </association>
+            <discriminator column="ca_address_type" javaType="java.lang.String">
+                <case resultType="com.customersandaddresses.entity.CustomerAddressesEntity" value="Billing"/>
+                <case resultType="com.customersandaddresses.entity.CustomerAddressesEntity" value="Residential"/>
+            </discriminator>
+        </collection>
+    </resultMap>
+    
+    <select id="findCustomerWithSpecificAddressTypes_95e45d98-5cd8-4e4a-b108-20874f0e6a0e" parameterType="map" resultMap="CustomerWithDynamicAddressTypeMap_afc6d9d4-3964-4dd7-ae15-409133786fd9">
+        SELECT
+            c.customer_id as c_customer_id,
+            c.customer_name as c_customer_name,
+            ca.date_address_from as ca_date_address_from,
+            ca.address_type as ca_address_type,
+            a.address_id as a_address_id,
+            a.address_content as a_address_content,
+            a.city as a_city
+        FROM
+            Customers c
+        LEFT JOIN
+            Customer_Addresses ca ON c.customer_id = ca.customer_id
+        LEFT JOIN
+            Addresses a ON ca.address_id = a.address_id
+        WHERE c.customer_id = #{customerId}
+        <if test="addressTypes != null and !addressTypes.isEmpty()">
+            AND ca.address_type IN
+            <foreach close=")" collection="addressTypes" item="type" open="(" separator=",">
+                #{type}
+            </foreach>
+        </if>
+    </select>
+</mapper>

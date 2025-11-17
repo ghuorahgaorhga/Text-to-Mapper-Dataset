@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.headphonestore.mapper.StoreEntityMapper">
+    <resultMap id="StoreBaseResultMap_05b18320-c3e9-4bcc-b6f8-a028f4dbb08e" type="com.headphonestore.entity.StoreEntity">
+        <id column="Store_ID" property="storeId"/>
+        <result column="Name" property="name"/>
+        <result column="Neighborhood" property="neighborhood"/>
+        <result column="Parking" property="parking"/>
+    </resultMap>
+    
+    <select id="findStoresByNeighborhoodAndParking_eeedccce-ce5d-428e-ac38-8d52780a2978" parameterType="map" resultMap="StoreBaseResultMap_05b18320-c3e9-4bcc-b6f8-a028f4dbb08e">
+        SELECT
+            Store_ID, Name, Neighborhood, Parking
+        FROM
+            store
+        <where>
+            <choose>
+                <when test="parkingOption == 'HAS_PARKING'">
+                    Parking != 'None'
+                </when>
+                <when test="parkingOption == 'NO_PARKING'">
+                    Parking = 'None'
+                </when>
+            </choose>
+            <if test="neighborhoods != null and !neighborhoods.isEmpty()">
+                AND Neighborhood IN
+                <foreach close=")" collection="neighborhoods" item="hood" open="(" separator=",">
+                    #{hood}
+                </foreach>
+            </if>
+        </where>
+    </select>
+</mapper>

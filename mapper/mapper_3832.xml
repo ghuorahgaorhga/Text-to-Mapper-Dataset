@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight4.mapper.RoutesMapper">
+    <select id="countRoutesByDestinationCountry_8015a634-ca05-4932-842b-5f4f7b9bd09b" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT count(*)
+        FROM routes AS T1
+        JOIN airports AS T2
+        ON T1.dst_apid = T2.apid
+        WHERE T2.country = #{country}
+    </select>
+</mapper>

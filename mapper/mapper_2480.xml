@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackinggrantsforresearch.mapper.OrganisationsMapper">
+    
+    
+    
+    <select id="selectTopOrganisationByResearchStaff_ffd607b6-d33b-48c6-8e8d-835caaf4ab0d" resultMap="selectTopOrganisationByResearchStaffMap_5d4c732d-1e28-41bc-87ca-2f9cae698fe0">
+        SELECT T1.organisation_id, T1.organisation_type, T1.organisation_details 
+        FROM Organisations AS T1 
+        JOIN Research_Staff AS T2 
+        ON T1.organisation_id = T2.employer_organisation_id 
+        GROUP BY T1.organisation_id 
+        ORDER BY count(*) DESC 
+        LIMIT 1
+    </select>
+    
+
+
+    <resultMap id="selectTopOrganisationByResearchStaffMap_5d4c732d-1e28-41bc-87ca-2f9cae698fe0" type="com.trackinggrantsforresearch.entity.OrganisationsEntity">
+        <result column="organisation_id" property="organisationId"/>
+        <result column="organisation_type" property="organisationType"/>
+        <result column="organisation_details" property="organisationDetails"/>
+    </resultMap>
+</mapper>

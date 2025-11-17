@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.orchestra.mapper.ConductorMapper">
+    <select id="findConductorsByNationalities_6e73a26f-d3c7-4720-b65a-014a7f92c851" parameterType="java.util.List" resultType="com.orchestra.entity.ConductorEntity">
+        SELECT 
+            Conductor_ID as conductorId,
+            Name as name,
+            Age as age,
+            Nationality as nationality,
+            Year_of_Work as yearOfWork
+        FROM conductor
+        WHERE Nationality IN
+        <foreach close=")" collection="list" item="nat" open="(" separator=",">
+            #{nat}
+        </foreach>
+    </select>
+</mapper>

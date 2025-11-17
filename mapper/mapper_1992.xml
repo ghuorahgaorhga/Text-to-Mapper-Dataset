@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.manufacturer.mapper.FurnitureMapper">
+    
+  
+    <select id="findLeastPopularFurniture_6331e190-43b4-4154-aa73-f95c2d269372" resultMap="findLeastPopularFurnitureMap_cd51e6e5-d44b-451d-91f4-5588df6e2a9b">
+    SELECT name, Num_of_Component
+    FROM furniture
+    ORDER BY market_rate
+    LIMIT 1
+  </select>
+    
+
+    <resultMap id="findLeastPopularFurnitureMap_cd51e6e5-d44b-451d-91f4-5588df6e2a9b" type="com.manufacturer.entity.FurnitureEntity">
+        <result column="name" property="name"/>
+        <result column="Num_of_Component" property="numOfComponent"/>
+    </resultMap>
+</mapper>

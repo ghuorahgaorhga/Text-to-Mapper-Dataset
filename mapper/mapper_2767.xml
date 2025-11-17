@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.schoolplayer.mapper.SchoolMapper">
+    <select id="listLocationsByEnrollment_fefca942-aa21-41e1-bf32-a50830b58743" resultType="java.lang.String">
+        SELECT LOCATION 
+        FROM school 
+        ORDER BY Enrollment ASC
+    </select>
+</mapper>

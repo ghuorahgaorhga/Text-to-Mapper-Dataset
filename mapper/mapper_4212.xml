@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.studenttranscriptstracking.mapper.StudentsMapper">
+    <select id="getCellMobileNumberByName_8fa3f10b-3148-47cb-a4c1-675d4ffb185b" parameterType="com.studenttranscriptstracking.entity.StudentsEntity" resultType="java.lang.String">
+        SELECT cell_mobile_number
+        FROM Students
+        WHERE first_name = #{firstName}
+        AND last_name = #{lastName}
+    </select>
+</mapper>

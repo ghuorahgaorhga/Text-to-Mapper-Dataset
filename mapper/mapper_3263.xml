@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.workshoppaper.mapper.SubmissionMapper">
+    <select id="getAuthorsByColleges_93fb05e2-4499-4f5f-9d79-f61c8460e017" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT Author FROM submission
+        WHERE College = #{college1} OR College = #{college2}
+    </select>
+</mapper>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.inn1.mapper.RoomsMapper">
+	
+    
+	<select id="countRoomsByDecor_0f3ca300-42ce-4d3d-a191-bc6277d4cdb0" parameterType="java.lang.Double" resultMap="countRoomsByDecorMap_1c6325d8-6df5-49a7-92f3-56bdf4192df7">
+        SELECT decor , count(*)
+        FROM Rooms
+        WHERE basePrice  &gt;  #{basePrice}
+        GROUP BY decor;
+    </select>
+	
+
+	<resultMap id="countRoomsByDecorMap_1c6325d8-6df5-49a7-92f3-56bdf4192df7" type="java.util.Map">
+		<result column="decor" property="decor"/>
+		<result column="count(*)" property="roomCount"/>
+	</resultMap>
+</mapper>

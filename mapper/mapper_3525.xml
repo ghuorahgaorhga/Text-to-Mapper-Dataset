@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.egovernment.mapper.FormsMapper">
+  <select id="listAllFormTypes_2f375965-a206-4266-bb5c-fa70c3e74d5b" resultType="java.lang.String">
+    SELECT DISTINCT form_type_code 
+    FROM forms
+  </select>
+</mapper>

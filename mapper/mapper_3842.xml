@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackingorders.mapper.ShipmentsMapper">
+    <select id="findOrderIdByTrackingNumber_91ecddd3-0fe5-4c68-9288-4cac8501aa7a" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT order_id
+        FROM shipments
+        WHERE shipment_tracking_number = #{shipmentTrackingNumber}
+    </select>
+</mapper>

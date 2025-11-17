@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credramaworkshopgroups.mapper.InvoicesMapper">
+
+    <select id="getMostUsedPaymentMethodCode_d65ff588-c39f-4db5-8cd8-d9b5c593cd30" resultType="java.lang.String">
+        SELECT payment_method_code
+        FROM INVOICES
+        GROUP BY payment_method_code
+        ORDER BY count(*) DESC
+        LIMIT 1
+    </select>
+</mapper>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music4.mapper.VolumeMapper">
+	
+    
+	<select id="getMaxMinWeeksOnTop_11b59dad-7818-4d47-8b0a-fcd536969e2d" resultMap="getMaxMinWeeksOnTopMap_54610b6d-3352-43b4-9ae1-c3909789b7ed">
+        SELECT max(Weeks_on_Top), min(Weeks_on_Top) 
+        FROM volume
+    </select>
+	
+
+	<resultMap id="getMaxMinWeeksOnTopMap_54610b6d-3352-43b4-9ae1-c3909789b7ed" type="java.util.Map">
+		<result column="max(Weeks_on_Top)" property="maxWeeksOnTop"/>
+		<result column="min(Weeks_on_Top)" property="minWeeksOnTop"/>
+	</resultMap>
+</mapper>

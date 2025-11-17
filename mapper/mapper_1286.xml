@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.localgovtinalabama.mapper.ParticipantsMapper">
+	
+    
+	<select id="getParticipantsEventCount_de9144f0-3603-4769-affe-a051d7ef830f" resultMap="getParticipantsEventCountMap_b2909d43-eaaf-4696-8ded-783bae5980ad">
+        SELECT T1.Participant_ID, T1.Participant_Type_Code, count(*)
+        FROM Participants AS T1
+        JOIN Participants_in_Events AS T2 ON T1.Participant_ID = T2.Participant_ID
+        GROUP BY T1.Participant_ID
+    </select>
+	
+
+	<resultMap id="getParticipantsEventCountMap_b2909d43-eaaf-4696-8ded-783bae5980ad" type="java.util.Map">
+		<result column="Participant_ID" property="participantId"/>
+		<result column="Participant_Type_Code" property="participantTypeCode"/>
+		<result column="count(*)" property="eventCount"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.institutionsports.mapper.InstitutionMapper">
+    <resultMap id="InstitutionBaseResultMap_8e56daf1-f050-43c8-a15f-d477b5b94bf2" type="com.institutionsports.entity.InstitutionEntity">
+        <id column="Institution_ID" property="institutionId"/>
+        <result column="Name" property="name"/>
+        <result column="Team" property="team"/>
+        <result column="City" property="city"/>
+        <result column="Province" property="province"/>
+        <result column="Founded" property="founded"/>
+        <result column="Affiliation" property="affiliation"/>
+        <result column="Enrollment" property="enrollment"/>
+    </resultMap>
+
+    <select id="findInstitutionsByCriteria_1d3ad242-2245-44c0-9785-d34c91ef3738" parameterType="map" resultMap="InstitutionBaseResultMap_8e56daf1-f050-43c8-a15f-d477b5b94bf2">
+        SELECT
+            Institution_ID, Name, Team, City, Province, Founded, Affiliation, Enrollment
+        FROM
+            institution
+        <where>
+            <if test="province != null and province != ''">
+                Province = #{province}
+            </if>
+            <if test="minEnrollment != null">
+                AND Enrollment &gt;= #{minEnrollment}
+            </if>
+            <if test="affiliation != null and affiliation != ''">
+                AND Affiliation = #{affiliation}
+            </if>
+        </where>
+    </select>
+</mapper>

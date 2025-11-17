@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trainstation.mapper.TrainMapper">
+
+    <select id="selectAllTrains_2af9e1d4-9098-4782-b047-517d5875bb22" resultMap="selectAllTrainsMap_c2c0bb26-d948-4e02-9bf0-b33787478c2d">
+    SELECT name, time, service FROM train
+  </select>
+
+    <resultMap id="selectAllTrainsMap_c2c0bb26-d948-4e02-9bf0-b33787478c2d" type="com.trainstation.entity.TrainEntity">
+        <result column="name" property="name"/>
+        <result column="time" property="time"/>
+        <result column="service" property="service"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.imdb.mapper.CopyrightEntityMapper">
+    <resultMap id="DetailedCopyrightResultMap_309a3767-0305-43ec-9585-055c920972ac" type="com.imdb.entity.CopyrightEntity">
+        <id column="c_msid" property="msid"/>
+        <collection ofType="com.imdb.entity.CastEntity" property="castList">
+            <id column="cast_id" property="id"/>
+            <result column="cast_role" property="role"/>
+            <association javaType="com.imdb.entity.ActorEntity" property="actorEntity">
+                <id column="actor_aid" property="aid"/>
+                <result column="actor_name" property="name"/>
+                <result column="actor_gender" property="gender"/>
+            </association>
+        </collection>
+        <collection ofType="com.imdb.entity.ClassificationEntity" property="classificationList">
+            <id column="class_id" property="id"/>
+            <association javaType="com.imdb.entity.GenreEntity" property="genreEntity">
+                <id column="genre_gid" property="gid"/>
+                <result column="genre_name" property="genre"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findDetailedCopyrightInfo_18893112-5709-443d-82d0-31421997c166" parameterType="java.lang.Integer" resultMap="DetailedCopyrightResultMap_309a3767-0305-43ec-9585-055c920972ac">
+        SELECT
+            c.msid AS c_msid,
+            ca.id AS cast_id,
+            ca.role AS cast_role,
+            a.aid AS actor_aid,
+            a.name AS actor_name,
+            a.gender AS actor_gender,
+            cl.id AS class_id,
+            g.gid AS genre_gid,
+            g.genre AS genre_name
+        FROM
+            copyright c
+        LEFT JOIN `cast` ca ON c.msid = ca.msid
+        LEFT JOIN actor a ON ca.aid = a.aid
+        LEFT JOIN classification cl ON c.msid = cl.msid
+        LEFT JOIN genre g ON cl.gid = g.gid
+        WHERE c.msid = #{msid}
+    </select>
+</mapper>

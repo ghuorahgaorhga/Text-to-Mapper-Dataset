@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customerdeliveries.mapper.AddressesMapper">
+    
+  
+    <select id="findStatesWithoutEmployees_5c4b29ae-0996-4798-bb36-ac6d2a308fb2" resultType="java.lang.String">
+    SELECT state_province_county
+    FROM addresses
+    WHERE address_id NOT IN (
+      SELECT employee_address_id
+      FROM Employees
+    )
+  </select>
+    
+
+</mapper>

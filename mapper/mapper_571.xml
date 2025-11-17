@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.phone1.mapper.PhoneMapper">
+    <select id="selectHardwareModelName_e1256bb5-8076-4406-b7b3-9d90d18da1a6" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT T2.Hardware_Model_name 
+        FROM chip_model AS T1 
+        JOIN phone AS T2 ON T1.Model_name = T2.chip_model 
+        JOIN screen_mode AS T3 ON T2.screen_mode = T3.Graphics_mode 
+        WHERE T3.Type = #{type} 
+        OR T1.RAM_MiB &gt; #{ramMib};
+    </select>
+</mapper>

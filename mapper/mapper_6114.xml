@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wrestler.mapper.EliminationEntityMapper">
+    <resultMap id="EliminationWithWrestlerResultMap_13cd4bf6-0dd5-4b1c-8436-fe0a0f525dc9" type="com.wrestler.entity.EliminationEntity">
+        <id column="e_id" property="eliminationId"/>
+        <result column="e_team" property="team"/>
+        <result column="e_eliminated_by" property="eliminatedBy"/>
+        <result column="e_elimination_move" property="eliminationMove"/>
+        <association javaType="com.wrestler.entity.WrestlerEntity" property="wrestlerEntity">
+            <id column="w_id" property="wrestlerId"/>
+            <result column="w_name" property="name"/>
+        </association>
+    </resultMap>
+
+    <select id="findEliminationByTactic_31ec2305-864c-43fe-a91c-f6f938e20735" parameterType="map" resultMap="EliminationWithWrestlerResultMap_13cd4bf6-0dd5-4b1c-8436-fe0a0f525dc9">
+        SELECT
+            e.Elimination_ID as e_id,
+            e.Team as e_team,
+            e.Eliminated_By as e_eliminated_by,
+            e.Elimination_Move as e_elimination_move,
+            w.Wrestler_ID as w_id,
+            w.Name as w_name
+        FROM
+            Elimination e
+        JOIN
+            wrestler w ON e.Wrestler_ID = w.Wrestler_ID
+        <where>
+            <choose>
+                <when test="searchType == 'move'">
+                    e.Elimination_Move = #{searchValue}
+                </when>
+                <when test="searchType == 'eliminator'">
+                    e.Eliminated_By = #{searchValue}
+                </when>
+                <otherwise>
+                    e.Team = 'Team Orton'
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

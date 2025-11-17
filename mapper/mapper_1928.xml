@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college1.mapper.StudentMapper">
+    
+    
+    <select id="getYoungestStudentWithHighGPA_b28c7d8a-78a2-442c-86a3-5298eb7a01f3" parameterType="java.lang.Integer" resultMap="getYoungestStudentWithHighGPAMap_3ceef197-7d1e-406d-ac84-162b85d27987">
+        SELECT stu_fname ,  stu_lname ,  stu_gpa 
+        FROM student
+        WHERE stu_gpa  &gt;  #{gpa}
+        ORDER BY stu_dob DESC
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="getYoungestStudentWithHighGPAMap_3ceef197-7d1e-406d-ac84-162b85d27987" type="com.college1.entity.StudentEntity">
+        <result column="stu_fname" property="stuFname"/>
+        <result column="stu_lname" property="stuLname"/>
+        <result column="stu_gpa" property="stuGpa"/>
+    </resultMap>
+</mapper>

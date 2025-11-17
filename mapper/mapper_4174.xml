@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.battledeath.mapper.BattleMapper">
+    
+    
+    <select id="listBattles_3db69e58-9993-4790-ac36-0da6673cce94" resultMap="listBattlesMap_068af675-f911-4aad-bb38-a62ab8207eb1">
+      SELECT name, date, result
+      FROM battle
+    </select>
+    
+
+    <resultMap id="listBattlesMap_068af675-f911-4aad-bb38-a62ab8207eb1" type="com.battledeath.entity.BattleEntity">
+        <result column="name" property="name"/>
+        <result column="date" property="date"/>
+        <result column="result" property="result"/>
+    </resultMap>
+</mapper>

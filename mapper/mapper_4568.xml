@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vehicledriver.mapper.VehicleDriverMapper">
+    <select id="selectLeastDrivenVehicleId_6d230e14-6c44-4acb-aa64-022378ab25db" resultType="java.lang.Integer">
+        SELECT vehicle_id FROM vehicle_driver
+        GROUP BY vehicle_id
+        ORDER BY count(*) ASC
+        LIMIT 1
+    </select>
+</mapper>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.concertsinger.mapper.StadiumMapper">
+	
+
+  
+	<select id="getMaxCapacityAndAverage_233c49e8-65d7-4cdc-b50d-b4492f0d5fdf" resultMap="getMaxCapacityAndAverageMap_ee6bcd10-beec-46da-a699-f83106fdc053">
+    SELECT MAX(capacity), AVG(average)
+    FROM stadium
+  </select>
+	
+
+
+	<resultMap id="getMaxCapacityAndAverageMap_ee6bcd10-beec-46da-a699-f83106fdc053" type="java.util.Map">
+		<result column="MAX(capacity)" property="maxCapacity"/>
+		<result column="AVG(average)" property="averageCapacity"/>
+	</resultMap>
+</mapper>

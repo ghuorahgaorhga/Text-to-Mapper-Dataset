@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.phone1.mapper.ChipModelMapper">
+  <select id="getModelNamesByLaunchYear_52ddcc24-da59-45e9-baf6-c46c11ddc7f0" parameterType="java.util.Map" resultType="java.lang.String">
+    SELECT Model_name
+    FROM chip_model
+    WHERE Launch_year BETWEEN #{startYear} AND #{endYear};
+  </select>
+</mapper>

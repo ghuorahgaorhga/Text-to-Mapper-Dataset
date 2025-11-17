@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crestudentsinformationsystems.mapper.TranscriptsMapper">
+    
+
+    
+    <select id="listTranscripts_3b2ee9b7-e572-4446-8b76-975acfa32897" resultMap="listTranscriptsMap_333a1ccc-dc6f-49a9-8e98-59e58a154c5c">
+        SELECT date_of_transcript, transcript_details 
+        FROM Transcripts
+    </select>
+    
+
+
+    <resultMap id="listTranscriptsMap_333a1ccc-dc6f-49a9-8e98-59e58a154c5c" type="com.crestudentsinformationsystems.entity.TranscriptsEntity">
+        <result column="date_of_transcript" property="dateOfTranscript"/>
+        <result column="transcript_details" property="transcriptDetails"/>
+    </resultMap>
+</mapper>

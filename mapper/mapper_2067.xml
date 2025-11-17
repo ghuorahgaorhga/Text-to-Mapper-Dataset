@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music1.mapper.ArtistMapper">
+    
+    
+    <select id="listArtistsByRating_35b3bf6b-d59a-4e49-babf-aa43e36eeb1e" parameterType="java.lang.Integer" resultMap="listArtistsByRatingMap_c2666593-931e-492d-b58a-dd3d5d8c9ba4">
+        SELECT DISTINCT T1.artist_name ,  T1.country
+        FROM artist AS T1
+        JOIN song AS T2 ON T1.artist_name = T2.artist_name
+        WHERE T2.rating &gt; #{rating}
+    </select>
+    
+
+    <resultMap id="listArtistsByRatingMap_c2666593-931e-492d-b58a-dd3d5d8c9ba4" type="com.music1.entity.ArtistEntity">
+        <result column="artist_name" property="artistName"/>
+        <result column="country" property="country"/>
+    </resultMap>
+</mapper>

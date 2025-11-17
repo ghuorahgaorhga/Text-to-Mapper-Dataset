@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.documentmanagement.mapper.DocumentsMapper">
+
+    <select id="getDocumentNamesWithoutSections_b66a8950-0ff8-4b14-990a-77b6245e4736" resultType="java.lang.String">
+        SELECT document_name 
+        FROM documents 
+        WHERE document_code NOT IN (
+            SELECT document_code 
+            FROM document_sections
+        )
+    </select>
+
+</mapper>

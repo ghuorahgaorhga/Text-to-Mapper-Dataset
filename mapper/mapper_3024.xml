@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackingsoftwareproblems.mapper.ProblemsMapper">
+    <select id="getProductIdsForReportedAndClosureStaff_6c186d61-96b2-4d41-8ef6-1e6bf2ee3e03" parameterType="java.util.Map" resultType="java.lang.Integer">
+        SELECT product_id
+        FROM problems AS T1
+        JOIN staff AS T2 ON T1.reported_by_staff_id = T2.staff_id
+        WHERE T2.staff_first_name = #{staffFirstName1} AND T2.staff_last_name = #{staffLastName1}
+        INTERSECT
+        SELECT product_id
+        FROM problems AS T1
+        JOIN staff AS T2 ON T1.closure_authorised_by_staff_id = T2.staff_id
+        WHERE T2.staff_first_name = #{staffFirstName2} AND T2.staff_last_name = #{staffLastName2}
+    </select>
+</mapper>

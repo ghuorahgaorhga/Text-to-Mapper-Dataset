@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.entrepreneur.mapper.EntrepreneurMapper">
+    <select id="getSharedInvestors_b7de96e1-110a-497f-897d-e87cc1d98dd6" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT Investor
+        FROM entrepreneur
+        WHERE Money_Requested  &gt;  #{moneyRequested1}
+        INTERSECT
+        SELECT Investor
+        FROM entrepreneur
+        WHERE Money_Requested  &lt;  #{moneyRequested2}
+    </select>
+</mapper>

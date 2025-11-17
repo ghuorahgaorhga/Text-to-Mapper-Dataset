@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wrestler.mapper.WrestlerMapper">
+
+  <select id="selectWrestlersByDaysHeld_638567fc-3147-4a1b-b29b-6e920ac75f6b" parameterType="java.lang.Integer" resultType="java.lang.String">
+    SELECT Name FROM wrestler WHERE Days_held  &lt;  #{daysHeld}
+  </select>
+
+</mapper>

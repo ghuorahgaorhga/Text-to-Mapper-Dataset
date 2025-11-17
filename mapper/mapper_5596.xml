@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocworkflow.mapper.RefStaffRolesMapper">
+    <select id="countStaffRoles_7863ba7c-ece3-4192-a371-584e440e1910" resultType="java.lang.Integer">
+        SELECT count(*) FROM Ref_staff_roles
+    </select>
+</mapper>

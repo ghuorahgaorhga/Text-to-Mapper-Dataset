@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.carracing.mapper.TeamMapper">
+    <select id="findMakeWithMultipleTeams_cc9671ed-168c-4a21-a8af-65abde6db234" resultType="java.lang.String">
+        SELECT make FROM team GROUP BY make HAVING count(*) &gt; 1
+    </select>
+</mapper>

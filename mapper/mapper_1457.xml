@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.movie1.mapper.MovieMapper">
+	
+  
+	<select id="getAverageRatingAndTitleForOldestMovie_a15460a6-186b-4f81-b5a0-39e6d1ea7374" resultMap="getAverageRatingAndTitleForOldestMovieMap_378fe2af-f8f6-4d2e-80c5-11ac60d93e71">
+    SELECT avg(T1.stars), T2.title
+    FROM Rating AS T1
+    JOIN Movie AS T2 ON T1.mID = T2.mID
+    WHERE T2.year = (SELECT min(year) FROM Movie)
+  </select>
+	
+
+	<resultMap id="getAverageRatingAndTitleForOldestMovieMap_378fe2af-f8f6-4d2e-80c5-11ac60d93e71" type="java.util.Map">
+		<result column="avg(T1.stars)" property="averageRating"/>
+		<result column="title" property="title"/>
+	</resultMap>
+</mapper>

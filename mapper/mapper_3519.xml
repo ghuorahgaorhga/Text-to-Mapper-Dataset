@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cityrecord.mapper.CityMapper">
+    
+    
+    <select id="selectCitiesByPopulationRange_0f2e9d94-e1da-46e9-9bdb-62efa330d598" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT city FROM city WHERE regional_population &gt; #{minPopulation} 
+        UNION 
+        SELECT city FROM city WHERE regional_population &lt; #{maxPopulation}
+    </select>
+
+</mapper>

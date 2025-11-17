@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.phonemarket.mapper.PhoneMapper">
+
+    <select id="getMostExpensivePhoneCarrier_d6080242-1fa7-409b-94f9-e38ae85f4abc" resultType="java.lang.String">
+        SELECT Carrier
+        FROM phone
+        ORDER BY Price DESC
+        LIMIT 1
+    </select>
+
+</mapper>

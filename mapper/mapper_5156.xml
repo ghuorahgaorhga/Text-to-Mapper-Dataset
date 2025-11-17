@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.art1.mapper.ArtistsMapper">
+    
+    
+    <select id="selectDistinctArtistsBeforeYear_568f16b5-a865-4f60-a669-7eefd2f0b62f" parameterType="java.lang.Integer" resultMap="selectDistinctArtistsBeforeYearMap_96a50a04-4471-419e-b3a8-b5da58b01ef6">
+        SELECT DISTINCT T1.lname, T1.fname
+        FROM artists AS T1
+        JOIN sculptures AS T2 ON T1.artistID = T2.sculptorID
+        WHERE T2.year &lt; #{year}
+    </select>
+    
+
+    <resultMap id="selectDistinctArtistsBeforeYearMap_96a50a04-4471-419e-b3a8-b5da58b01ef6" type="com.art1.entity.ArtistsEntity">
+        <result column="lname" property="lname"/>
+        <result column="fname" property="fname"/>
+    </resultMap>
+</mapper>

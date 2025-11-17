@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wta1.mapper.PlayersMapper">
+    
+    
+    <select id="findTopTourPlayer_ce7866b3-8840-48b9-aca8-4accbf730466" resultMap="findTopTourPlayerMap_b70da855-1168-4e4d-a40a-f16590bd8a4a">
+        SELECT T1.country_code, T1.first_name
+        FROM players AS T1
+        JOIN rankings AS T2 ON T1.player_id = T2.player_id
+        ORDER BY T2.tours DESC
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="findTopTourPlayerMap_b70da855-1168-4e4d-a40a-f16590bd8a4a" type="com.wta1.entity.PlayersEntity">
+        <result column="country_code" property="countryCode"/>
+        <result column="first_name" property="firstName"/>
+    </resultMap>
+</mapper>

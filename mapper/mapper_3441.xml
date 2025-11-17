@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music4.mapper.MusicFestivalMapper">
+    <resultMap id="getAllMusicFestivalResultsMap_d23be25a-0962-4056-b82f-c6485cf8faec" type="com.music4.entity.MusicFestivalEntity">
+        <result column="Date_of_ceremony" property="dateOfCeremony"/>
+        <result column="RESULT" property="result"/>
+    </resultMap>
+
+    <select id="getAllMusicFestivalResults_9c505573-2ca0-4699-adba-c1d2f3de7c38" resultMap="getAllMusicFestivalResultsMap_d23be25a-0962-4056-b82f-c6485cf8faec">
+        SELECT Date_of_ceremony, RESULT FROM music_festival
+    </select>
+</mapper>

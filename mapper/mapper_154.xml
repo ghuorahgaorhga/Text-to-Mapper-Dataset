@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.musical.mapper.MusicalMapper">
+  <select id="getCommonNominees_194483ed-7eba-4e3c-bb7e-35e88f293e1d" parameterType="java.util.Map" resultType="java.lang.String">
+    SELECT Nominee FROM musical WHERE Award = #{award1}
+    INTERSECT
+    SELECT Nominee FROM musical WHERE Award = #{award2}
+  </select>
+</mapper>

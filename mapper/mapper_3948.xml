@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pets1.mapper.StudentMapper">
+    
+    
+    <select id="findStudentsWithPets_f14a5857-d0c5-408c-aea8-07e7e2ca5974" resultMap="findStudentsWithPetsMap_3beb33db-b2f7-46d6-8411-06f69765baaa">
+        SELECT DISTINCT T1.fname, T1.age 
+        FROM student AS T1 
+        JOIN has_pet AS T2 ON T1.stuid = T2.stuid
+    </select>
+    
+
+    <resultMap id="findStudentsWithPetsMap_3beb33db-b2f7-46d6-8411-06f69765baaa" type="com.pets1.entity.StudentEntity">
+        <result column="fname" property="fname"/>
+        <result column="age" property="age"/>
+    </resultMap>
+</mapper>

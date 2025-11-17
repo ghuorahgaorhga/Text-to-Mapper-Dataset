@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college1.mapper.ClassMapper">
+
+    <resultMap id="findInstructorDetailsAllMap_f9ab2318-6ad2-4b70-9006-d02cc5cc9527" type="com.college1.entity.EmployeeEntity">
+        <result column="emp_fname" property="empFname"/>
+        <association javaType="com.college1.entity.ProfessorEntity" property="professorEntity">
+            <result column="prof_office" property="profOffice"/>
+            <association javaType="com.college1.entity.DepartmentEntity" property="departmentEntity">
+                <result column="dept_name" property="deptName"/>
+            </association>
+        </association>
+        <collection ofType="com.college1.entity.ClassEntity" property="classList">
+            <association javaType="com.college1.entity.CourseEntity" property="courseEntity">
+                <result column="crs_description" property="crsDescription"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findInstructorDetailsAll_9dce8958-5978-4881-ae7f-9a1882aaa018" resultMap="findInstructorDetailsAllMap_f9ab2318-6ad2-4b70-9006-d02cc5cc9527">
+        SELECT T2.emp_fname, T4.prof_office, T3.crs_description, T5.dept_name
+        FROM CLASS AS T1
+        JOIN employee AS T2 ON T1.prof_num = T2.emp_num
+        JOIN course AS T3 ON T1.crs_code = T3.crs_code
+        JOIN professor AS T4 ON T2.emp_num = T4.emp_num
+        JOIN department AS T5 ON T4.dept_code = T5.dept_code
+    </select>
+
+</mapper>

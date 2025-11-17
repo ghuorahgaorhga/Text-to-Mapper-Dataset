@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pilot1.mapper.PilotskillsMapper">
+	
+    
+	<select id="findMaxAgeByPilotName_1b9b2102-6fbf-49c4-b402-7f15ad026cbc" resultMap="findMaxAgeByPilotNameMap_1bffd4c4-b635-41cc-a173-0dd536f2f8c3">
+        SELECT max(age), pilot_name
+        FROM pilotskills
+        GROUP BY pilot_name
+    </select>
+	
+
+	<resultMap id="findMaxAgeByPilotNameMap_1bffd4c4-b635-41cc-a173-0dd536f2f8c3" type="java.util.Map">
+		<result column="max(age)" property="maxAge"/>
+		<result column="pilot_name" property="pilotName"/>
+	</resultMap>
+</mapper>

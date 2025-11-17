@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.rollercoaster.mapper.RollerCoasterMapper">
+    <select id="listStatusWithMoreThanTwoRollerCoasters_84e5a587-c157-4f9c-a928-48079dae89a2" resultType="java.lang.String">
+        SELECT Status
+        FROM roller_coaster
+        GROUP BY Status
+        HAVING COUNT(*) &gt; 2
+    </select>
+</mapper>

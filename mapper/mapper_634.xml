@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bodybuilder.mapper.BodyBuilderMapper">
+    
+  
+  
+    <select id="listSnatchAndCleanJerk_669d7e05-d4c6-4d00-b6d7-2a0661b48c7d" resultMap="listSnatchAndCleanJerkMap_8e4185cb-5536-4967-82c9-c0c0d1846a4c">
+    SELECT Snatch, Clean_Jerk FROM body_builder ORDER BY Snatch ASC
+  </select>
+    
+  
+
+    <resultMap id="listSnatchAndCleanJerkMap_8e4185cb-5536-4967-82c9-c0c0d1846a4c" type="com.bodybuilder.entity.BodyBuilderEntity">
+        <result column="Snatch" property="snatch"/>
+        <result column="Clean_Jerk" property="cleanJerk"/>
+    </resultMap>
+</mapper>

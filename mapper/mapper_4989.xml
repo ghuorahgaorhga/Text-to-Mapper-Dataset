@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.boat1.mapper.BoatsMapper">
+    <select id="findBoatNamesBySailorAgeRange_ddbf5af3-fffd-45a4-a3b8-e3f49c70d8f5" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT T3.name
+        FROM Sailors AS T1
+        JOIN Reserves AS T2 ON T1.sid = T2.sid
+        JOIN Boats AS T3 ON T3.bid = T2.bid
+        WHERE T1.age BETWEEN #{minAge} AND #{maxAge}
+    </select>
+</mapper>

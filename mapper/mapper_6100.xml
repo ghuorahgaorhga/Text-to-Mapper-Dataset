@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.browserweb.mapper.BrowserMapper">
+    <resultMap id="BrowserWithAcceleratorsResultMap_30706a32-88be-482e-9556-12a29c5246b5" type="com.browserweb.entity.BrowserEntity">
+        <id column="browser_id" property="id"/>
+        <result column="browser_name" property="name"/>
+        <result column="browser_market_share" property="marketShare"/>
+        <collection ofType="com.browserweb.entity.AcceleratorCompatibleBrowserEntity" property="acceleratorCompatibleBrowserList">
+            <result column="compatible_since_year" property="compatibleSinceYear"/>
+            <association javaType="com.browserweb.entity.WebClientAcceleratorEntity" property="webClientAcceleratorEntity">
+                <id column="accelerator_id" property="id"/>
+                <result column="accelerator_name" property="name"/>
+                <result column="accelerator_os" property="operatingSystem"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findBrowserAndCompatibleAcceleratorsById_721a120b-2786-405f-a824-1bb8aaf6ffba" parameterType="java.lang.Integer" resultMap="BrowserWithAcceleratorsResultMap_30706a32-88be-482e-9556-12a29c5246b5">
+        SELECT
+            b.id as browser_id,
+            b.name as browser_name,
+            b.market_share as browser_market_share,
+            acb.compatible_since_year,
+            wca.id as accelerator_id,
+            wca.name as accelerator_name,
+            wca.Operating_system as accelerator_os
+        FROM
+            browser b
+        LEFT JOIN
+            accelerator_compatible_browser acb ON b.id = acb.browser_id
+        LEFT JOIN
+            Web_client_accelerator wca ON acb.accelerator_id = wca.id
+        WHERE
+            b.id = #{id}
+    </select>
+</mapper>

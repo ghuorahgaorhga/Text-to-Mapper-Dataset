@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.newsreport.mapper.JournalistEntityMapper">
+    <resultMap id="JournalistResultMap_92be2346-173f-41a8-aeea-43145dc427e3" type="com.newsreport.entity.JournalistEntity">
+        <id column="journalist_ID" property="journalistId"/>
+        <result column="Name" property="name"/>
+        <result column="Nationality" property="nationality"/>
+        <result column="Age" property="age"/>
+        <result column="Years_working" property="yearsWorking"/>
+    </resultMap>
+
+    <select id="findJournalistsByNationalities_aa011675-b88f-451b-a6f6-15e8f2f56def" parameterType="java.util.List" resultMap="JournalistResultMap_92be2346-173f-41a8-aeea-43145dc427e3">
+        SELECT
+            journalist_ID, Name, Nationality, Age, Years_working
+        FROM
+            journalist
+        WHERE
+            Nationality IN
+            <foreach close=")" collection="list" item="nationality" open="(" separator=",">
+                #{nationality}
+            </foreach>
+    </select>
+</mapper>

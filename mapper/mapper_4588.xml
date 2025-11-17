@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.onlineexams.mapper.ExamsMapper">
+    <select id="getDistinctSubjectCodes_55676517-d005-4280-9371-b818904a1f10" resultType="java.lang.String">
+        SELECT DISTINCT Subject_Code FROM Exams ORDER BY Subject_Code
+    </select>
+</mapper>

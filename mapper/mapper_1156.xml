@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.productsforhire.mapper.ProductsBookedMapper">
+    <select id="selectProductIdBookedTimes_7cc661b4-5eb7-4358-bbe3-42b2175859ce" parameterType="java.lang.Integer" resultType="java.lang.Integer">
+        SELECT product_id FROM products_booked
+        GROUP BY product_id
+        HAVING count(*) = #{bookedCount}
+    </select>
+</mapper>

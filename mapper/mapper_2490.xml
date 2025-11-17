@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackinggrantsforresearch.mapper.ResearchOutcomesMapper">
+    <select id="getResearchOutcomeDescriptionsByProjectDetail_3b2a21c7-1229-4e65-afc0-a0a811d4188a" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT T1.outcome_description 
+        FROM Research_outcomes AS T1 
+        JOIN Project_outcomes AS T2 ON T1.outcome_code = T2.outcome_code 
+        JOIN Projects AS T3 ON T2.project_id = T3.project_id 
+        WHERE T3.project_details = #{projectDetails}
+    </select>
+</mapper>

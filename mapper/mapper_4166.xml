@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wta1.mapper.RankingsMapper">
+	
+    
+	<select id="getTotalToursByRankingDate_387b24e0-043a-401b-979a-d089fcc178ef" resultMap="getTotalToursByRankingDateMap_a68a073d-e97b-4e36-bb48-4d300f818050">
+      SELECT sum(tours), ranking_date
+      FROM rankings
+      GROUP BY ranking_date
+    </select>
+	
+  
+	<resultMap id="getTotalToursByRankingDateMap_a68a073d-e97b-4e36-bb48-4d300f818050" type="java.util.Map">
+		<result column="sum(tours)" property="totalTours"/>
+		<result column="ranking_date" property="rankingDate"/>
+	</resultMap>
+</mapper>

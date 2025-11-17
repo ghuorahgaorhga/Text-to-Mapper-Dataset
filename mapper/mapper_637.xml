@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bodybuilder.mapper.PeopleMapper">
+    
+  
+    <select id="selectBirthdaysByHeight_22441ecd-8beb-43c4-b9cf-a57c870619a5" resultType="java.lang.String">
+    SELECT Birth_Date FROM People
+    ORDER BY Height ASC
+  </select>
+</mapper>

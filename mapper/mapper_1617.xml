@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.election.mapper.CountyMapper">
+	
+    
+	<select id="selectCountyDelegates_930acfb6-5999-4087-a174-43249c9bb04d" resultMap="selectCountyDelegatesMap_ddd6290c-640c-45d7-b51e-c52013da1cc2">
+        SELECT T1.County_name, COUNT(*)
+        FROM county AS T1
+        JOIN election AS T2 ON T1.County_id = T2.District
+        GROUP BY T1.County_id
+    </select>
+	
+
+	<resultMap id="selectCountyDelegatesMap_ddd6290c-640c-45d7-b51e-c52013da1cc2" type="java.util.Map">
+		<result column="County_name" property="countyName"/>
+		<result column="COUNT(*)" property="delegatesCount"/>
+	</resultMap>
+</mapper>

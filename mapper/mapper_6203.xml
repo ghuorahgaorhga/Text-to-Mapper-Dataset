@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.game1.mapper.StudentMapper">
+    <resultMap id="StudentWithGamesResultMap_738926a9-bbfe-40ab-93f2-6725afda0693" type="com.game1.entity.StudentEntity">
+        <id column="s_stuID" property="stuID"/>
+        <result column="s_lname" property="lname"/>
+        <result column="s_fname" property="fname"/>
+        <collection ofType="com.game1.entity.PlaysGamesEntity" property="playsGamesList">
+            <result column="pg_hours_played" property="hoursPlayed"/>
+            <association javaType="com.game1.entity.VideoGamesEntity" property="videoGamesEntity">
+                <id column="vg_gameID" property="gameID"/>
+                <result column="vg_gname" property="gName"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findStudentsByIdsInBatch_04aa374e-c4ab-4b5d-bd53-70d8190cb97e" parameterType="java.util.List" resultMap="StudentWithGamesResultMap_738926a9-bbfe-40ab-93f2-6725afda0693">
+        SELECT
+            s.StuID as s_stuID, s.LName as s_lname, s.Fname as s_fname,
+            pg.Hours_Played as pg_hours_played,
+            vg.GameID as vg_gameID, vg.GName as vg_gname
+        FROM
+            Student s
+        LEFT JOIN Plays_Games pg ON s.StuID = pg.StuID
+        LEFT JOIN Video_Games vg ON pg.GameID = vg.GameID
+        WHERE s.StuID IN
+        <foreach close=")" collection="list" item="item" open="(" separator=",">
+            #{item}
+        </foreach>
+    </select>
+</mapper>

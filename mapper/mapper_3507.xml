@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cityrecord.mapper.CityMapper">
+  <select id="selectCityWithMostEvents_477e156c-22e9-4ad7-b8a6-39cc69952138" resultType="java.lang.String">
+    SELECT T1.city 
+    FROM city AS T1 
+    JOIN hosting_city AS T2 
+    ON T1.city_id = T2.host_city 
+    GROUP BY T2.host_city 
+    ORDER BY count(*) DESC 
+    LIMIT 1
+  </select>
+</mapper>

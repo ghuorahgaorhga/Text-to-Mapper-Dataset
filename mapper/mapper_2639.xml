@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customerscampaignsecommerce.mapper.MailshotCustomersMapper">
+	
+
+	
+	<select id="getOutcomeCodeCounts_a317d16b-5ee9-407a-94e8-1821005feb42" resultMap="getOutcomeCodeCountsMap_2fa67459-0627-4b0d-96d5-12228457ff51">
+		SELECT outcome_code, count(*)
+		FROM mailshot_customers
+		GROUP BY outcome_code
+	</select>
+	
+
+
+	<resultMap id="getOutcomeCodeCountsMap_2fa67459-0627-4b0d-96d5-12228457ff51" type="java.util.Map">
+		<result column="outcome_code" property="outcome_code"/>
+		<result column="count(*)" property="count(*)"/>
+	</resultMap>
+</mapper>

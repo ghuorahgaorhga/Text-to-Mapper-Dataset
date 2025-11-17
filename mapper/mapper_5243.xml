@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.countrylanguage.mapper.LanguageMapper">
+    <select id="selectOfficialLanguagesByScore_dab84695-4606-4637-9069-4b3dfac498a0" resultType="java.lang.String">
+        SELECT T3.name 
+        FROM countries AS T1 
+        JOIN official_languages AS T2 ON T1.id = T2.country_id 
+        JOIN languages AS T3 ON T2.language_id = T3.id 
+        GROUP BY T3.id 
+        ORDER BY AVG(T1.overall_score) DESC
+    </select>
+</mapper>

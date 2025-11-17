@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college1.mapper.ProfessorMapper">
+
+    <select id="findDepartmentWithFewestProfessors_8ac02fb7-86e0-424c-abbf-6a059831b196" resultType="java.lang.String">
+        SELECT T2.dept_name 
+        FROM professor AS T1 
+        JOIN department AS T2 
+        ON T1.dept_code = T2.dept_code 
+        GROUP BY T1.dept_code 
+        ORDER BY count(*) 
+        LIMIT 1
+    </select>
+
+</mapper>

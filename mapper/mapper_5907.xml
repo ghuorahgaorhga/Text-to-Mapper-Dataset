@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.insuranceandeclaims.mapper.ClaimHeadersEntityMapper">
+    <select id="findClaimsByTypeCodeOrStatusCode_41124b56-40a8-4e15-b5e4-1beecc35a663" parameterType="map" resultType="com.insuranceandeclaims.entity.ClaimHeadersEntity">
+        SELECT
+            Claim_Header_ID as claimHeaderId,
+            Claim_Status_Code as claimStatusCode,
+            Claim_Type_Code as claimTypeCode,
+            Policy_ID as policyId,
+            Date_of_Claim as dateOfClaim
+        FROM Claim_Headers
+        <where>
+            <choose>
+                <when test="claimTypeCodes != null and !claimTypeCodes.isEmpty()">
+                    Claim_Type_Code IN
+                    <foreach close=")" collection="claimTypeCodes" item="item" open="(" separator=",">
+                        #{item}
+                    </foreach>
+                </when>
+                <when test="claimStatusCodes != null and !claimStatusCodes.isEmpty()">
+                    Claim_Status_Code IN
+                    <foreach close=")" collection="claimStatusCodes" item="item" open="(" separator=",">
+                        #{item}
+                    </foreach>
+                </when>
+                <otherwise>
+                    AND 1=0
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

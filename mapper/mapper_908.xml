@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandinvoices.mapper.InvoicesMapper">
+	
+    
+	<select id="selectOrderInvoiceCount_d341e0e7-42b6-4dd9-88bf-8d328986d3e8" resultMap="selectOrderInvoiceCountMap_1f57802d-543f-4e18-bc93-2abeead64f95">
+        SELECT order_id ,  count(*)
+        FROM Invoices
+        GROUP BY order_id
+    </select>
+	
+
+	<resultMap id="selectOrderInvoiceCountMap_1f57802d-543f-4e18-bc93-2abeead64f95" type="java.util.Map">
+		<result column="order_id" property="orderId"/>
+		<result column="count(*)" property="invoiceCount"/>
+	</resultMap>
+</mapper>

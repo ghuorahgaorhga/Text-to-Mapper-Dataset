@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flightcompany.mapper.FlightMapper">
+    
+
+  
+    <select id="selectFlights_2992393a-af12-4359-9015-42e4bad3de63" resultMap="selectFlightsMap_760f1941-91df-43c2-b189-2a605fac858c">
+    SELECT vehicle_flight_number, date, pilot
+    FROM flight
+    ORDER BY altitude ASC
+  </select>
+    
+
+
+    <resultMap id="selectFlightsMap_760f1941-91df-43c2-b189-2a605fac858c" type="com.flightcompany.entity.FlightEntity">
+        <result column="vehicle_flight_number" property="vehicleFlightNumber"/>
+        <result column="date" property="date"/>
+        <result column="pilot" property="pilot"/>
+    </resultMap>
+</mapper>

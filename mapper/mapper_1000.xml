@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ridingclub.mapper.PlayerMapper">
+    <select id="getUncoachedPlayers_ef548d05-05b9-417e-ab47-29aef153e714" resultType="java.lang.String">
+        SELECT Player_name
+        FROM player
+        WHERE Player_ID NOT IN (
+            SELECT Player_ID FROM player_coach
+        )
+    </select>
+</mapper>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bookreview.mapper.BookMapper">
+    <select id="selectTypesWithSpecificChapterCounts_aa305091-8024-4d65-b9c2-6393ca924ed2" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT TYPE FROM book WHERE Chapters &gt; #{chaptersGreaterThan} 
+        INTERSECT 
+        SELECT TYPE FROM book WHERE Chapters &lt; #{chaptersLessThan}
+    </select>
+</mapper>

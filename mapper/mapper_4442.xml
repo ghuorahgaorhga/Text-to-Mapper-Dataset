@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dogkennels.mapper.DogsMapper">
+    
+    
+    <select id="getAbandonedDogs_70f2b7c3-543a-4097-9317-90138b9a97b8" parameterType="java.lang.Integer" resultMap="getAbandonedDogsMap_1e8b95fc-6404-43f3-941f-ba502d0db509">
+        SELECT name, age, weight 
+        FROM Dogs 
+        WHERE abandoned_yn = #{abandonedYn}
+    </select>
+    
+
+    <resultMap id="getAbandonedDogsMap_1e8b95fc-6404-43f3-941f-ba502d0db509" type="com.dogkennels.entity.DogsEntity">
+        <result column="name" property="name"/>
+        <result column="age" property="age"/>
+        <result column="weight" property="weight"/>
+    </resultMap>
+</mapper>

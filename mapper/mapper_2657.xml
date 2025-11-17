@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college3.mapper.DepartmentMapper">
+
+  <select id="findDepartmentNameByBuilding_ba4eecdc-f650-4a52-90be-198aa272bbce" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT DName
+    FROM DEPARTMENT
+    WHERE Building = #{building}
+  </select>
+
+</mapper>

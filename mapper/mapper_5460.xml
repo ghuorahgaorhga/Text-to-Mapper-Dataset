@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.universityrank.mapper.UniversityMapper">
+    <select id="findStatesWithSmallUniversities_ef37d93b-67f6-4c51-8e79-75710310ebc8" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT state
+        FROM university
+        WHERE enrollment &lt; #{enrollment}
+        GROUP BY state
+        HAVING count(*) &gt; #{minUniversityCount}
+    </select>
+</mapper>

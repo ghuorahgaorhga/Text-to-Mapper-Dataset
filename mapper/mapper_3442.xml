@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music4.mapper.MusicFestivalMapper">
+  <select id="getAwardedCategories_d30999cf-63e1-4993-aec4-7dc89d58809a" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT Category FROM music_festival WHERE RESULT = #{result}
+  </select>
+</mapper>

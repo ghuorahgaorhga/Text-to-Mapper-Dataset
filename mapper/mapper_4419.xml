@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dogkennels.mapper.OwnersMapper">
+    
+    
+    <select id="selectTopPayingOwner_3d79ce48-1a02-4f2b-995f-72a74eaf1341" resultMap="selectTopPayingOwnerMap_390990eb-e06c-4b11-a5c7-d8087fc76e5b">
+        SELECT T1.owner_id, T1.zip_code
+        FROM Owners AS T1
+        JOIN Dogs AS T2 ON T1.owner_id = T2.owner_id
+        JOIN Treatments AS T3 ON T2.dog_id = T3.dog_id
+        GROUP BY T1.owner_id
+        ORDER BY SUM(T3.cost_of_treatment) DESC
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="selectTopPayingOwnerMap_390990eb-e06c-4b11-a5c7-d8087fc76e5b" type="com.dogkennels.entity.OwnersEntity">
+        <result column="owner_id" property="ownerId"/>
+        <result column="zip_code" property="zipCode"/>
+    </resultMap>
+</mapper>

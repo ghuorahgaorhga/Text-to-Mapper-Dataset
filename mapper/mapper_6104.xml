@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college1.mapper.EmployeeEntityMapper">
+    <resultMap id="EmployeeWithDetailsResultMap_5c457870-f39d-480f-ac9e-de64d928e336" type="com.college1.entity.EmployeeEntity">
+        <id column="emp_num" property="empNum"/>
+        <result column="emp_fname" property="empFname"/>
+        <result column="emp_lname" property="empLname"/>
+        <association javaType="com.college1.entity.ProfessorEntity" property="professorEntity">
+            <result column="prof_office" property="profOffice"/>
+            <result column="prof_high_degree" property="profHighDegree"/>
+        </association>
+    </resultMap>
+
+    <select id="findEmployeesByNumbers_72d36a1a-9f63-4169-917c-d3126a48ef00" parameterType="java.util.List" resultMap="EmployeeWithDetailsResultMap_5c457870-f39d-480f-ac9e-de64d928e336">
+        SELECT
+            e.EMP_NUM as emp_num,
+            e.EMP_FNAME as emp_fname,
+            e.EMP_LNAME as emp_lname,
+            p.PROF_OFFICE as prof_office,
+            p.PROF_HIGH_DEGREE as prof_high_degree
+        FROM
+            EMPLOYEE e
+        LEFT JOIN
+            PROFESSOR p ON e.EMP_NUM = p.EMP_NUM
+        WHERE
+            e.EMP_NUM IN
+        <foreach close=")" collection="list" item="empNum" open="(" separator=",">
+            #{empNum}
+        </foreach>
+    </select>
+</mapper>

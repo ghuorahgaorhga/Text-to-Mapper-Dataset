@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.game1.mapper.VideoGamesMapper">
+  <select id="findLeastPopularGameType_921a67dd-1cdd-4a9b-bb9b-be1990e7a3b0" resultType="java.lang.String">
+    SELECT gtype 
+    FROM Video_games 
+    GROUP BY gtype 
+    ORDER BY count(*) 
+    LIMIT 1
+  </select>
+</mapper>

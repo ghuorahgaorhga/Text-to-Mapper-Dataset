@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.battledeath.mapper.BattleMapper">
+    
+    
+    <select id="getBattlesWithoutShipsLostInLocation_b40826bb-c38a-4327-b451-275e1fdafbba" parameterType="java.lang.String" resultMap="getBattlesWithoutShipsLostInLocationMap_f5aad40a-ea01-4389-8f95-121ccca05890">
+        SELECT name, result, bulgarian_commander
+        FROM battle
+        EXCEPT
+        SELECT T1.name, T1.result, T1.bulgarian_commander
+        FROM battle AS T1
+        JOIN ship AS T2 ON T1.id = T2.lost_in_battle
+        WHERE T2.location = #{location}
+    </select>
+    
+
+    <resultMap id="getBattlesWithoutShipsLostInLocationMap_f5aad40a-ea01-4389-8f95-121ccca05890" type="com.battledeath.entity.BattleEntity">
+        <result column="name" property="name"/>
+        <result column="result" property="result"/>
+        <result column="bulgarian_commander" property="bulgarianCommander"/>
+    </resultMap>
+</mapper>

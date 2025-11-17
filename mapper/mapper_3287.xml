@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackingsharetransactions.mapper.RefTransactionTypesMapper">
+    <resultMap id="selectTransactionTypeDescriptionsAndDatesMap_a867e93d-0cf7-4360-9f32-39e0c6c0a294" type="com.trackingsharetransactions.entity.TransactionsEntity">
+        <result column="date_of_transaction" property="dateOfTransaction"/>
+        <association javaType="com.trackingsharetransactions.entity.RefTransactionTypesEntity" property="refTransactionTypesEntity">
+            <result column="transaction_type_description" property="transactionTypeDescription"/>
+        </association>
+    </resultMap>
+    <select id="selectTransactionTypeDescriptionsAndDates_2b8cf04d-7ecf-4a37-ae43-d49319607b56" parameterType="java.lang.Integer" resultMap="selectTransactionTypeDescriptionsAndDatesMap_a867e93d-0cf7-4360-9f32-39e0c6c0a294">
+        SELECT T1.transaction_type_description, T2.date_of_transaction
+        FROM Ref_Transaction_Types AS T1
+        JOIN TRANSACTIONS AS T2 ON T1.transaction_type_code = T2.transaction_type_code
+        WHERE T2.share_count &lt; #{shareCount}
+    </select>
+</mapper>

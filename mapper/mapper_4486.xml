@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer3.mapper.PlayerMapper">
+    <select id="selectPlayerCountryByEarningsRange_f10aaf23-e5a2-4957-acd6-bbfb8d41f71d" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT Country FROM player 
+        WHERE Earnings &gt; #{minEarnings}
+        INTERSECT 
+        SELECT Country FROM player 
+        WHERE Earnings &lt; #{maxEarnings}
+    </select>
+</mapper>

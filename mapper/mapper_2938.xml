@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music2.mapper.InstrumentsMapper">
+
+  <select id="countByInstrument_87d23493-6d95-4101-861d-3d16d2441321" parameterType="java.lang.String" resultType="java.lang.Integer">
+    SELECT count(*) FROM instruments WHERE instrument = #{instrument}
+  </select>
+
+</mapper>

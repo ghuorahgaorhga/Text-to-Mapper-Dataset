@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swimming.mapper.StadiumMapper">
+    
+
+    
+    <select id="getStadiumByEventName_1291a278-9096-453b-b875-3bb5ac945e76" parameterType="java.lang.String" resultMap="getStadiumByEventNameMap_95f18a87-8138-4cce-9662-26a2dadf01f0">
+        SELECT t1.name, t1.capacity
+        FROM stadium AS t1
+        JOIN event AS t2 ON t1.id = t2.stadium_id
+        WHERE t2.name = #{eventName}
+    </select>
+    
+
+
+    <resultMap id="getStadiumByEventNameMap_95f18a87-8138-4cce-9662-26a2dadf01f0" type="com.swimming.entity.StadiumEntity">
+        <result column="name" property="name"/>
+        <result column="capacity" property="capacity"/>
+    </resultMap>
+</mapper>

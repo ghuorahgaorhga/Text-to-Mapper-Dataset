@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.battledeath.mapper.BattleMapper">
+    <resultMap id="BattleWithShipsAndDeathsResultMap_0e23e44a-05df-4d1a-9dce-53c6db48463c" type="com.battledeath.entity.BattleEntity">
+        <id column="b_id" property="id"/>
+        <result column="b_name" property="name"/>
+        <result column="b_date" property="date"/>
+        <result column="b_bulgarian_commander" property="bulgarianCommander"/>
+        <result column="b_latin_commander" property="latinCommander"/>
+        <result column="b_result" property="result"/>
+        <collection ofType="com.battledeath.entity.ShipEntity" property="shipList">
+            <id column="s_id" property="id"/>
+            <result column="s_name" property="name"/>
+            <result column="s_tonnage" property="tonnage"/>
+            <result column="s_ship_type" property="shipType"/>
+            <collection ofType="com.battledeath.entity.DeathEntity" property="deathList">
+                <id column="d_id" property="id"/>
+                <result column="d_note" property="note"/>
+                <result column="d_killed" property="killed"/>
+                <result column="d_injured" property="injured"/>
+            </collection>
+        </collection>
+    </resultMap>
+
+    <select id="findBattleWithShipsAndDeathsById_4377f06c-fabc-4379-b1af-6e49c3141dca" parameterType="java.lang.Integer" resultMap="BattleWithShipsAndDeathsResultMap_0e23e44a-05df-4d1a-9dce-53c6db48463c">
+        SELECT
+            b.id AS b_id, b.name AS b_name, b.date AS b_date, b.bulgarian_commander AS b_bulgarian_commander, b.latin_commander AS b_latin_commander, b.result AS b_result,
+            s.id AS s_id, s.name AS s_name, s.tonnage AS s_tonnage, s.ship_type AS s_ship_type,
+            d.id AS d_id, d.note AS d_note, d.killed AS d_killed, d.injured AS d_injured
+        FROM
+            battle b
+        LEFT JOIN
+            ship s ON b.id = s.lost_in_battle
+        LEFT JOIN
+            death d ON s.id = d.caused_by_ship_id
+        WHERE
+            b.id = #{id}
+    </select>
+</mapper>

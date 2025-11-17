@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.schoolfinance.mapper.EndowmentMapper">
+    <select id="countSchoolsWithMultipleDonators_f9645af0-4843-40b0-ad8a-7bc0f7c6beb8" resultType="java.lang.Integer">
+        SELECT count(*) 
+        FROM ( 
+            SELECT school_id 
+            FROM endowment 
+            WHERE amount &gt; #{amount} 
+            GROUP BY school_id 
+            HAVING count(*) &gt; 1 
+        ) AS subquery
+    </select>
+</mapper>

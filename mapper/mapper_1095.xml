@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.schoolfinance.mapper.EndowmentMapper">
+	
+
+    
+	<select id="getDonations_5cd80e6b-4a4c-4bda-ab9a-d64c6b6a6ead" resultMap="getDonationsMap_5eb8f846-c411-4d43-8710-7dab2da08f97">
+        SELECT donator_name, SUM(amount)
+        FROM endowment
+        GROUP BY donator_name
+        ORDER BY SUM(amount) DESC
+    </select>
+	
+
+
+	<resultMap id="getDonationsMap_5eb8f846-c411-4d43-8710-7dab2da08f97" type="java.util.Map">
+		<result column="donator_name" property="donatorName"/>
+		<result column="SUM(amount)" property="totalAmount"/>
+	</resultMap>
+</mapper>

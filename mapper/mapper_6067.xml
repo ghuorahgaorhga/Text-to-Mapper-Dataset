@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.localgovtandlot.mapper.ResidentsServicesEntityMapper">
+    <resultMap id="ResidentServiceDetailsResultMap_f6a832be-65e3-493d-b821-acba46446fdb" type="com.localgovtandlot.entity.ResidentsServicesEntity">
+        <id column="rs_resident_id" property="residentId"/>
+        <id column="rs_service_id" property="serviceId"/>
+        <result column="rs_date_requested" property="dateRequested"/>
+        <result column="rs_date_provided" property="dateProvided"/>
+        <association javaType="com.localgovtandlot.entity.ResidentsEntity" property="residentsEntity">
+            <result column="r_other_details" property="otherDetails"/>
+        </association>
+        <association javaType="com.localgovtandlot.entity.ServicesEntity" property="servicesEntity">
+            <result column="s_service_type_code" property="serviceTypeCode"/>
+            <association javaType="com.localgovtandlot.entity.OrganizationsEntity" property="organizationsEntity">
+                <result column="o_organization_details" property="organizationDetails"/>
+            </association>
+        </association>
+    </resultMap>
+
+    <select id="findResidentServices_26d5e9d8-c824-41be-b14a-d3a619600c1c" parameterType="map" resultMap="ResidentServiceDetailsResultMap_f6a832be-65e3-493d-b821-acba46446fdb">
+        SELECT
+            rs.resident_id as rs_resident_id,
+            rs.service_id as rs_service_id,
+            rs.date_requested as rs_date_requested,
+            rs.date_provided as rs_date_provided,
+            r.other_details as r_other_details,
+            s.service_type_code as s_service_type_code,
+            o.organization_details as o_organization_details
+        FROM
+            Residents_Services rs
+        JOIN
+            Residents r ON rs.resident_id = r.resident_id
+        JOIN
+            Services s ON rs.service_id = s.service_id
+        JOIN
+            Organizations o ON s.organization_id = o.organization_id
+        <where>
+            <if test="serviceTypeCode != null">
+                s.service_type_code = #{serviceTypeCode}
+            </if>
+            <if test="residentName != null">
+                AND r.other_details LIKE '%' || #{residentName} || '%'
+            </if>
+            <if test="requestedAfter != null">
+                AND rs.date_requested &gt;= #{requestedAfter}
+            </if>
+        </where>
+    </select>
+</mapper>

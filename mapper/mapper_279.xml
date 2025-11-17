@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.allergy1.mapper.StudentMapper">
+	
+  
+	<select id="selectAdvisorsAndStudentCount_6ca5df3b-97a1-4655-a689-be9ba3e37c26" resultMap="selectAdvisorsAndStudentCountMap_128a8a5b-698b-4ec0-a9c5-0a12280fac55">
+    SELECT advisor , count(*)
+    FROM Student
+    GROUP BY advisor
+  </select>
+	
+
+	<resultMap id="selectAdvisorsAndStudentCountMap_128a8a5b-698b-4ec0-a9c5-0a12280fac55" type="java.util.Map">
+		<result column="advisor" property="advisor"/>
+		<result column="count(*)" property="studentCount"/>
+	</resultMap>
+</mapper>

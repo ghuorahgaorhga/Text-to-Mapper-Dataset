@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credramaworkshopgroups.mapper.CustomersMapper">
+    
+    
+    <select id="getCustomerContactInfo_881ae24b-b679-4d2b-acae-da5165e5320c" parameterType="java.lang.String" resultMap="getCustomerContactInfoMap_ac6af5b8-ac91-498d-8749-0389f60fb8a1">
+        SELECT Customer_Phone, Customer_Email_Address
+        FROM CUSTOMERS
+        WHERE Customer_Name = #{customerName}
+    </select>
+    
+
+    <resultMap id="getCustomerContactInfoMap_ac6af5b8-ac91-498d-8749-0389f60fb8a1" type="com.credramaworkshopgroups.entity.CustomersEntity">
+        <result column="Customer_Phone" property="customerPhone"/>
+        <result column="Customer_Email_Address" property="customerEmailAddress"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ecommerce.mapper.OrdersMapper">
+    <resultMap id="listBuyerFirstNamesAndProductNames_f0995843-e106-4221-bba3-b56d4f954485" type="com.ecommerce.entity.CustomersEntity">
+        <result column="customer_first_name" property="customerFirstName"/>
+        <collection ofType="com.ecommerce.entity.OrdersEntity" property="ordersList">
+            <collection ofType="com.ecommerce.entity.OrderItemsEntity" property="orderItemsList">
+                <association javaType="com.ecommerce.entity.ProductsEntity" property="productsEntity">
+                    <result column="product_name" property="productName"/>
+                </association>
+            </collection>
+        </collection>
+    </resultMap>
+    <select id="listBuyerFirstNamesAndProductNames_e46c8d36-7476-4a34-86fc-6fcfe7abcec9" resultMap="listBuyerFirstNamesAndProductNames_f0995843-e106-4221-bba3-b56d4f954485">
+        SELECT T1.customer_first_name, T4.product_name 
+        FROM Customers AS T1 
+        JOIN Orders AS T2 ON T1.customer_id = T2.customer_id 
+        JOIN Order_items AS T3 ON T2.order_id = T3.order_id 
+        JOIN Products AS T4 ON T3.product_id = T4.product_id
+    </select>
+</mapper>

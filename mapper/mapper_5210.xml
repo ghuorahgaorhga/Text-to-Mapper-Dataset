@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.carroadrace.mapper.DriverMapper">
+    <select id="selectDistinctEntrantByAge_0ef6e865-a34c-4b8a-814f-685af0d2bf09" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT DISTINCT Entrant FROM driver WHERE Age &gt;= #{age}
+    </select>
+</mapper>

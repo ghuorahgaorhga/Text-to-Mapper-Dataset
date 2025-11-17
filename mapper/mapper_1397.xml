@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.csu1.mapper.CampusesMapper">
+  <select id="getCampusesByLocationsAndCounties_20c61f08-0480-406b-8be0-b5e912a6f240" parameterType="java.util.Map" resultType="java.lang.String">
+    SELECT campus FROM campuses
+    WHERE (location = #{location1} AND county = #{county1})
+    UNION
+    SELECT campus FROM campuses
+    WHERE (location = #{location2} AND county = #{county2})
+  </select>
+</mapper>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.imdb.mapper.ActorEntityMapper">
+    <select id="findActorsByIds_affe8921-824a-41f4-bfa0-62087429b815" parameterType="map" resultType="com.imdb.entity.ActorEntity">
+        SELECT
+            aid,
+            gender,
+            name,
+            nationality,
+            birth_city,
+            birth_year
+        FROM
+            actor
+        WHERE
+            aid IN
+        <foreach close=")" collection="aids" item="actorId" open="(" separator=",">
+            #{actorId}
+        </foreach>
+    </select>
+</mapper>

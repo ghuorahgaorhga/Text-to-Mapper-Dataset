@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.art1.mapper.PaintingsMapper">
+    
+    
+    <select id="listOilPaintings_47163340-23db-40fc-8954-5841f273fd7f" parameterType="java.lang.String" resultMap="listOilPaintingsMap_5a1b8457-8250-4477-82ce-980aae950edc">
+        SELECT paintingID, title, LOCATION
+        FROM paintings
+        WHERE medium = #{medium}
+        ORDER BY year
+    </select>
+    
+
+    <resultMap id="listOilPaintingsMap_5a1b8457-8250-4477-82ce-980aae950edc" type="com.art1.entity.PaintingsEntity">
+        <result column="paintingID" property="paintingID"/>
+        <result column="title" property="title"/>
+        <result column="LOCATION" property="location"/>
+    </resultMap>
+</mapper>

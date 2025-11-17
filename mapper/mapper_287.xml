@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.allergy1.mapper.HasAllergyMapper">
+	
+  
+	<select id="selectAllergiesWithCount_dc99d32d-d44b-49fc-a568-0fab4c13363f" resultMap="selectAllergiesWithCountMap_9e4db8b7-ca11-4ca5-9782-1cee2ea17bde">
+    SELECT Allergy, count(*)
+    FROM Has_allergy
+    GROUP BY Allergy
+  </select>
+	
+
+	<resultMap id="selectAllergiesWithCountMap_9e4db8b7-ca11-4ca5-9782-1cee2ea17bde" type="java.util.Map">
+		<result column="Allergy" property="allergy"/>
+		<result column="count(*)" property="allergyCount"/>
+	</resultMap>
+</mapper>

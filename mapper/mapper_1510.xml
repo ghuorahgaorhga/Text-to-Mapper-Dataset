@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.countypublicsafety.mapper.CityMapper">
+    <select id="selectCityNamesByCrimeRate_e7c14d9f-3f0a-4b39-90c4-51acd80205da" parameterType="java.lang.Double" resultType="java.lang.String">
+        SELECT name FROM city 
+        WHERE county_id IN 
+        (SELECT county_id FROM county_public_safety WHERE Crime_rate &lt; #{crimeRate})
+    </select>
+</mapper>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.localgovtandlot.mapper.ResidentsEntityMapper">
+    <resultMap id="ResidentsWithServicesByPropertyMap_3a2a5a21-0042-4ba9-8e9a-3802f2415269" type="com.localgovtandlot.entity.ResidentsEntity">
+        <id column="r_resident_id" property="residentId"/>
+        <result column="r_other_details" property="otherDetails"/>
+        <result column="r_date_moved_in" property="dateMovedIn"/>
+        <result column="r_date_moved_out" property="dateMovedOut"/>
+        <association javaType="com.localgovtandlot.entity.PropertiesEntity" property="propertiesEntity">
+            <result column="p_property_address" property="propertyAddress"/>
+        </association>
+        <collection ofType="com.localgovtandlot.entity.ResidentsServicesEntity" property="residentsServicesList">
+            <result column="rs_service_id" property="serviceId"/>
+            <result column="rs_date_requested" property="dateRequested"/>
+            <result column="rs_other_details" property="otherDetails"/>
+        </collection>
+    </resultMap>
+    
+    <select id="findResidentsByPropertyAddresses_75c9e617-eb76-4217-ba44-768a633580ed" parameterType="java.util.List" resultMap="ResidentsWithServicesByPropertyMap_3a2a5a21-0042-4ba9-8e9a-3802f2415269">
+        SELECT 
+            r.resident_id as r_resident_id,
+            r.other_details as r_other_details,
+            r.date_moved_in as r_date_moved_in,
+            r.date_moved_out as r_date_moved_out,
+            p.property_address as p_property_address,
+            rs.service_id as rs_service_id,
+            rs.date_requested as rs_date_requested,
+            rs.other_details as rs_other_details
+        FROM 
+            Residents r
+        JOIN 
+            Properties p ON r.property_id = p.property_id
+        LEFT JOIN
+            Residents_Services rs ON r.resident_id = rs.resident_id
+        WHERE 
+            p.property_address IN
+        <foreach close=")" collection="list" item="address" open="(" separator=",">
+            #{address}
+        </foreach>
+        ORDER BY p.property_address, r.other_details
+    </select>
+</mapper>

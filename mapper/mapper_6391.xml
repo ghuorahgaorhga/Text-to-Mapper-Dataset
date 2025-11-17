@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer2.mapper.PlayerEntityMapper">
+    <resultMap id="PlayerWithTryoutsMap_9a132bc5-1c65-4eee-bf35-10e36b3f3ee3" type="com.soccer2.entity.PlayerEntity">
+        <id column="player_pID" property="pID"/>
+        <result column="player_pName" property="pName"/>
+        <result column="player_yCard" property="yCard"/>
+        <result column="player_HS" property="hS"/>
+        <collection ofType="com.soccer2.entity.TryoutEntity" property="tryoutList">
+            <result column="tryout_cName" property="cName"/>
+            <result column="tryout_pPos" property="pPos"/>
+            <result column="tryout_decision" property="decision"/>
+        </collection>
+    </resultMap>
+
+    <select id="findPlayersByAttributes_9e6ae94d-8067-4291-87ec-3a758036326e" parameterType="map" resultMap="PlayerWithTryoutsMap_9a132bc5-1c65-4eee-bf35-10e36b3f3ee3">
+        SELECT
+            p.pID as player_pID,
+            p.pName as player_pName,
+            p.yCard as player_yCard,
+            p.HS as player_HS,
+            t.cName as tryout_cName,
+            t.pPos as tryout_pPos,
+            t.decision as tryout_decision
+        FROM Player p
+        LEFT JOIN Tryout t ON p.pID = t.pID
+        <where>
+            <if test="pName != null and pName != ''">
+                p.pName LIKE #{pName}
+            </if>
+            <if test="yCard != null and yCard != ''">
+                AND p.yCard = #{yCard}
+            </if>
+            <if test="minHS != null">
+                AND p.HS &gt;= #{minHS}
+            </if>
+        </where>
+        ORDER BY p.pName
+    </select>
+</mapper>

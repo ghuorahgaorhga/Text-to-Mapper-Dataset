@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smallbank1.mapper.BalanceMapper">
+  <select id="findTotalBalance_c2355f4d-0ca1-46d7-bda3-876357a425eb" resultType="java.lang.Float">
+    SELECT T1.balance + T2.balance 
+    FROM checking AS T1 
+    JOIN savings AS T2 
+    ON T1.custid = T2.custid 
+    ORDER BY T1.balance + T2.balance 
+  </select>
+</mapper>

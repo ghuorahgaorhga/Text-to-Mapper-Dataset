@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.phonemarket.mapper.PhoneMapper">
+    <select id="selectDistinctCarriersByMemory_dfd71951-85fe-4f05-82e3-e0c25fb0e21e" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT DISTINCT Carrier FROM phone WHERE Memory_in_G &gt; #{memorySize}
+    </select>
+</mapper>

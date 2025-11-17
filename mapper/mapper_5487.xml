@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.planet1.mapper.PackageMapper">
+
+    <select id="selectRecipientOfHeaviestPackage_2b7e732f-a4d0-46b2-b7d3-bec65a26774a" resultType="java.lang.String">
+        SELECT T2.Name
+        FROM PACKAGE AS T1
+        JOIN Client AS T2 ON T1.Recipient = T2.AccountNumber
+        ORDER BY T1.Weight DESC
+        LIMIT 1
+    </select>
+
+</mapper>

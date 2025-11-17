@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.allergy1.mapper.StudentMapper">
+    
+    
+    <select id="findStudentsWithBothAllergies_eb3ed9b3-5869-499b-b4e7-523119637331" parameterType="java.util.Map" resultMap="findStudentsWithBothAllergiesMap_dbafb962-053f-45fe-9a8a-1a91f68a76c1">
+        SELECT lname, age 
+        FROM Student 
+        WHERE StuID IN 
+        (
+            SELECT StuID FROM Has_allergy WHERE Allergy = #{allergy1} 
+            INTERSECT 
+            SELECT StuID FROM Has_allergy WHERE Allergy = #{allergy2}
+        )
+    </select>
+    
+
+    <resultMap id="findStudentsWithBothAllergiesMap_dbafb962-053f-45fe-9a8a-1a91f68a76c1" type="com.allergy1.entity.StudentEntity">
+        <result column="lname" property="lName"/>
+        <result column="age" property="age"/>
+    </resultMap>
+</mapper>

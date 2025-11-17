@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.student1.mapper.ListMapper">
+	
+  
+	<select id="countStudentsPerClassroom_e34af669-c0ad-4c13-b41d-c0886180f599" resultMap="countStudentsPerClassroomMap_4ac3cf95-3c56-4e64-9682-4afb87e5deec">
+    SELECT count(*), classroom 
+    FROM list 
+    GROUP BY classroom
+  </select>
+	
+
+	<resultMap id="countStudentsPerClassroomMap_4ac3cf95-3c56-4e64-9682-4afb87e5deec" type="java.util.Map">
+		<result column="count(*)" property="studentCount"/>
+		<result column="classroom" property="classroom"/>
+	</resultMap>
+</mapper>

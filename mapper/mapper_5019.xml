@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ann1.mapper.PaperMapper">
+    <select id="countPapersByYearAndUniversity_6ac6bdd3-760e-4835-ad95-b2824b478fe1" parameterType="java.util.Map" resultType="java.lang.Integer">
+        SELECT count(DISTINCT T1.paper_id)
+        FROM Paper AS T1
+        JOIN Author_list AS T2 ON T1.paper_id = T2.paper_id
+        JOIN Affiliation AS T3 ON T2.affiliation_id = T3.affiliation_id
+        WHERE T3.name LIKE #{universityName}
+        AND T1.year = #{publicationYear}
+    </select>
+</mapper>

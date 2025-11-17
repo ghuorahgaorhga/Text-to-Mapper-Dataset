@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.governmentshift.mapper.AnalyticalLayerMapper">
+    <resultMap id="AnalyticalLayerWithParentsMap_104ab411-06ac-490a-b831-1c5f3c9752c0" type="com.governmentshift.entity.AnalyticalLayerEntity">
+        <id column="al_id" property="analyticalId"/>
+        <result column="al_pattern" property="patternRecognition"/>
+        <association javaType="com.governmentshift.entity.CustomersAndServicesEntity" property="customersAndServicesEntity">
+            <id column="cas_id" property="customersAndServicesId"/>
+            <result column="cas_details" property="customersAndServicesDetails"/>
+            <association javaType="com.governmentshift.entity.CustomersEntity" property="customersEntity">
+                 <id column="c_id" property="customerId"/>
+                 <result column="c_details" property="customerDetails"/>
+            </association>
+             <association javaType="com.governmentshift.entity.ServicesEntity" property="servicesEntity">
+                 <id column="s_id" property="serviceId"/>
+                 <result column="s_details" property="serviceDetails"/>
+            </association>
+        </association>
+    </resultMap>
+    
+    <select id="findAnalyticsByPatternAndService_411ffbe0-4ac6-4039-89d1-4c3e4e4db780" parameterType="map" resultMap="AnalyticalLayerWithParentsMap_104ab411-06ac-490a-b831-1c5f3c9752c0">
+        SELECT
+            al.Analytical_ID as al_id,
+            al.Pattern_Recognition as al_pattern,
+            cs.Customers_and_Services_ID as cas_id,
+            cs.Customers_and_Services_Details as cas_details,
+            c.Customer_ID as c_id,
+            c.Customer_Details as c_details,
+            s.Service_ID as s_id,
+            s.Service_Details as s_details
+        FROM
+            Analytical_Layer al
+        JOIN
+            Customers_and_Services cs ON al.Customers_and_Services_ID = cs.Customers_and_Services_ID
+        JOIN 
+            Customers c ON cs.Customer_ID = c.Customer_ID
+        JOIN
+            Services s ON cs.Service_ID = s.Service_ID
+        <where>
+            <if test="pattern != null and pattern != ''">
+                al.Pattern_Recognition = #{pattern}
+            </if>
+            <if test="serviceIdList != null and !serviceIdList.isEmpty()">
+                AND s.Service_ID IN
+                <foreach close=")" collection="serviceIdList" item="serviceId" open="(" separator=",">
+                    #{serviceId}
+                </foreach>
+            </if>
+        </where>
+    </select>
+</mapper>

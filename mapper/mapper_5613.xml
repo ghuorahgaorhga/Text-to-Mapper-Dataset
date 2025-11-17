@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.advertisingagencies.mapper.ClientsMapper">
+    
+    
+    <select id="listAllClients_62db204b-1740-49ff-bc8d-d84fbc6b2e7b" resultMap="listAllClientsMap_e7ae3f8b-e145-4b47-967f-5a02a0052cb0">
+        SELECT client_id, client_details FROM Clients
+    </select>
+    
+
+    <resultMap id="listAllClientsMap_e7ae3f8b-e145-4b47-967f-5a02a0052cb0" type="com.advertisingagencies.entity.ClientsEntity">
+        <result column="client_id" property="clientId"/>
+        <result column="client_details" property="clientDetails"/>
+    </resultMap>
+</mapper>

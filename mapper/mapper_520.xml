@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.medicineenzymeinteraction.mapper.MedicineMapper">
+
+  <resultMap id="MedicineResultMap_66bfa924-e47e-4555-966f-6da5df9a08d5" type="com.medicineenzymeinteraction.entity.MedicineEntity">
+    <id column="id" property="id"/>
+    <result column="Name" property="name"/>
+    <result column="FDA_approved" property="fDAApproved"/>
+  </resultMap>
+
+  <select id="getMedicinesByEnzymeInteractionCount_0c66f637-dc27-430b-89fd-5a98f6ab91df" resultMap="MedicineResultMap_66bfa924-e47e-4555-966f-6da5df9a08d5">
+    SELECT T1.id ,  T1.Name ,  T1.FDA_approved 
+    FROM medicine AS T1 
+    JOIN medicine_enzyme_interaction AS T2 
+    ON T2.medicine_id  =  T1.id 
+    GROUP BY T1.id 
+    ORDER BY count(*) DESC
+  </select>
+
+</mapper>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.stationweather.mapper.WeeklyWeatherMapper">
+	
+    
+	<select id="getWeeklyAverageHighTemperature_c3365588-5e27-4f5a-943f-9d5b559785fe" resultMap="getWeeklyAverageHighTemperatureMap_23673490-e14f-4ef6-8fff-d38105ad41ce">
+        SELECT AVG(high_temperature), day_of_week
+        FROM weekly_weather
+        GROUP BY day_of_week
+    </select>
+	
+
+	<resultMap id="getWeeklyAverageHighTemperatureMap_23673490-e14f-4ef6-8fff-d38105ad41ce" type="java.util.Map">
+		<result column="AVG(high_temperature)" property="avgHighTemperature"/>
+		<result column="day_of_week" property="dayOfWeek"/>
+	</resultMap>
+</mapper>

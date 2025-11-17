@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.boat1.mapper.SailorsMapper">
+    <select id="getHighestRating_01b74596-cbf6-4fca-b957-302832ee7a26" resultType="java.lang.Integer">
+        SELECT max(rating) FROM Sailors
+    </select>
+</mapper>

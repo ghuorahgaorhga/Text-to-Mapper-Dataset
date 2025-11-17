@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.partypeople.mapper.RegionMapper">
+    <select id="countRegions_d5b6c97f-7ad7-4ebf-ae5f-36a2ecc4b1cc" resultType="java.lang.Integer">
+        SELECT count(*) FROM region
+    </select>
+</mapper>

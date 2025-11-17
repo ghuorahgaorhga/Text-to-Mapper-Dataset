@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music1.mapper.SongMapper">
+	
+    
+	<select id="getAverageRatingAndResolutionByLanguage_08980fa1-4fb6-4e56-854b-f32ff8f1eaab" parameterType="java.lang.String" resultMap="getAverageRatingAndResolutionByLanguageMap_10b27e15-259f-4f0c-80c5-3c3caa4f84ac">
+        SELECT avg(rating), avg(resolution)
+        FROM song
+        WHERE languages = #{language}
+    </select>
+	
+
+	<resultMap id="getAverageRatingAndResolutionByLanguageMap_10b27e15-259f-4f0c-80c5-3c3caa4f84ac" type="java.util.Map">
+		<result column="avg(rating)" property="avgRating"/>
+		<result column="avg(resolution)" property="avgResolution"/>
+	</resultMap>
+</mapper>

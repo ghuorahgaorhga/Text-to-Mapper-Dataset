@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.proteininstitute.mapper.InstitutionMapper">
+    <resultMap id="getProteinAndInstitutionMap_ab820bb5-530a-4810-a858-e5e79a3158f9" type="com.proteininstitute.entity.ProteinEntity">
+        <result column="protein_name" property="proteinName"/>
+        <association javaType="com.proteininstitute.entity.InstitutionEntity" property="institutionEntity">
+            <result column="institution" property="institution"/>
+        </association>
+    </resultMap>
+    <select id="getProteinAndInstitution_25780d4b-f6fb-40a7-846b-b9ff443470ca" resultMap="getProteinAndInstitutionMap_ab820bb5-530a-4810-a858-e5e79a3158f9">
+        SELECT T2.protein_name, T1.institution
+        FROM institution AS T1
+        JOIN protein AS T2
+        ON T1.institution_id = T2.institution_id
+    </select>
+</mapper>

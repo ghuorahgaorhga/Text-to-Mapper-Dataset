@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.address1.mapper.StatisticsMapper">
+	
+  
+	<select id="getStudentsCountByCountry_f507abd4-16da-4ce7-aad8-f9edd6423346" resultMap="getStudentsCountByCountryMap_ccb578fb-86c0-4cec-b1ea-726f6195c5b5">
+    SELECT T1.country, count(*)
+    FROM City AS T1
+    JOIN Student AS T2
+    ON T1.city_code = T2.city_code
+    GROUP BY T1.country
+  </select>
+	
+
+	<resultMap id="getStudentsCountByCountryMap_ccb578fb-86c0-4cec-b1ea-726f6195c5b5" type="java.util.Map">
+		<result column="country" property="country"/>
+		<result column="count(*)" property="studentCount"/>
+	</resultMap>
+</mapper>

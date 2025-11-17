@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.aircraft.mapper.AirportEntityMapper">
+  <select id="getAverageInternationalPassengers_a8403024-4200-432e-94be-b35353a088eb" resultType="java.lang.Double">
+    SELECT avg(International_Passengers) FROM airport
+  </select>
+</mapper>

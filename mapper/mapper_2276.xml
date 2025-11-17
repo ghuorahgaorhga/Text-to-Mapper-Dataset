@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hospital1.mapper.PhysicianMapper">
+    
+  
+    <select id="findPhysiciansByMedicationBrand_75f811d1-c5e7-46e6-a04f-56fb58eb1578" parameterType="java.lang.String" resultMap="findPhysiciansByMedicationBrandMap_24381027-76b0-47e1-b6e7-9192ee2a537e">
+    SELECT DISTINCT T1.name , T1.position
+    FROM physician AS T1
+    JOIN prescribes AS T2 ON T1.employeeid = T2.physician
+    JOIN medication AS T3 ON T3.code = T2.medication
+    WHERE T3.Brand = #{brand}
+  </select>
+    
+
+    <resultMap id="findPhysiciansByMedicationBrandMap_24381027-76b0-47e1-b6e7-9192ee2a537e" type="com.hospital1.entity.PhysicianEntity">
+        <result column="name" property="name"/>
+        <result column="position" property="position"/>
+    </resultMap>
+</mapper>

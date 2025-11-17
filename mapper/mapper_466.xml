@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chinook1.mapper.GenreMapper">
+    <select id="countTracksByGenre_d082e258-bdee-4a57-bfa6-42d4c95a57eb" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT COUNT(*) 
+        FROM GENRE AS T1 
+        JOIN TRACK AS T2 
+        ON T1.GenreId = T2.GenreId 
+        WHERE T1.Name = #{name}
+    </select>
+</mapper>

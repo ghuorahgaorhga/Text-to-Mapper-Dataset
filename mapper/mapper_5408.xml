@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.warehouse1.mapper.BoxesMapper">
+    <select id="countDistinctContents_1976a27f-a861-4f0c-904b-57f53a5d8df0" resultType="java.lang.Integer">
+        SELECT count(DISTINCT CONTENTS) FROM boxes
+    </select>
+</mapper>

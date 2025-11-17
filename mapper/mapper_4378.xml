@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.orchestra.mapper.OrchestraMapper">
+    <select id="countOrchestrasByRecordFormat_c9a190f8-b69c-4954-96c9-4a9fcb3e9251" parameterType="java.util.Map" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM orchestra
+        WHERE Major_Record_Format = #{format1} OR Major_Record_Format = #{format2}
+    </select>
+</mapper>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.journalcommittee.mapper.JournalMapper">
+      <select id="getAverageSalesByWorkType_6d3f85fc-8493-4305-84fe-1a73e5b46d98" parameterType="java.lang.String" resultType="java.lang.Double">
+        SELECT avg(T1.sales) 
+        FROM journal AS T1 
+        JOIN journal_committee AS T2 
+        ON T1.journal_ID = T2.journal_ID 
+        WHERE T2.work_type = #{workType}
+      </select>
+    </mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.egovernment.mapper.OrganizationsMapper">
+    <select id="findOrganizationsByName_2d8aec59-f7fe-45f4-8520-246011611182" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT organization_name FROM organizations WHERE organization_name LIKE '%' || #{organizationName} || '%'
+    </select>
+</mapper>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crestudentsinformationsystems.mapper.StudentsMapper">
+    
+    
+    <select id="selectStudentsWithAboveAverageLoan_c9ae699c-6a8f-4c94-bf7c-bafa8f592a84" resultMap="selectStudentsWithAboveAverageLoanMap_69420435-a3f9-44cf-9b87-b3a4df98cc3b">
+        SELECT T1.bio_data, T1.student_details 
+        FROM Students AS T1 
+        JOIN Student_Loans AS T2 ON T1.student_id = T2.student_id 
+        WHERE T2.amount_of_loan &gt; (SELECT AVG(amount_of_loan) FROM Student_Loans)
+    </select>
+    
+
+    <resultMap id="selectStudentsWithAboveAverageLoanMap_69420435-a3f9-44cf-9b87-b3a4df98cc3b" type="com.crestudentsinformationsystems.entity.StudentsEntity">
+        <result column="bio_data" property="bioData"/>
+        <result column="student_details" property="studentDetails"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bodybuilder.mapper.PeopleMapper">
+
+    <select id="getMostCommonBirthPlace_4a2bcb9e-5166-4cd3-8b96-2f34fefac53b" resultType="java.lang.String">
+        SELECT Birth_Place 
+        FROM people
+        GROUP BY Birth_Place 
+        ORDER BY COUNT(*) DESC 
+        LIMIT 1
+    </select>
+
+</mapper>

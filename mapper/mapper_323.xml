@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.store1.mapper.EmployeesMapper">
+    
+  
+    <select id="findEmployeesReportingTo_076c8ea5-d007-4f58-be61-45b168f9190d" parameterType="com.store1.entity.EmployeesEntity" resultMap="findEmployeesReportingToMap_02eed4ca-f878-4de2-a630-c216f38df356">
+    SELECT T2.first_name, T2.last_name 
+    FROM employees AS T1 
+    JOIN employees AS T2 
+    ON T1.id = T2.reports_to 
+    WHERE T1.first_name = #{firstName} 
+    AND T1.last_name = #{lastName}
+  </select>
+    
+
+    <resultMap id="findEmployeesReportingToMap_02eed4ca-f878-4de2-a630-c216f38df356" type="com.store1.entity.EmployeesEntity">
+        <result column="first_name" property="firstName"/>
+        <result column="last_name" property="lastName"/>
+    </resultMap>
+</mapper>

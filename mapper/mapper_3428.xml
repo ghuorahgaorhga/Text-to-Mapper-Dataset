@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandaddresses.mapper.OrderMapper">
+    <resultMap id="findDeliveredOrdersMap_269fe0f5-c934-4112-ab3e-91ef0874e9ba" type="com.customersandaddresses.entity.CustomersEntity">
+        <result column="customer_name" property="customerName"/>
+        <collection ofType="com.customersandaddresses.entity.CustomerOrdersEntity" property="customerOrdersList">
+            <result column="order_date" property="orderDate"/>
+        </collection>
+    </resultMap>
+    <select id="findDeliveredOrders_61e8ff94-8d66-443a-97c5-c978c2ff3b23" parameterType="java.util.Map" resultMap="findDeliveredOrdersMap_269fe0f5-c934-4112-ab3e-91ef0874e9ba">
+        SELECT t1.customer_name, t2.order_date 
+        FROM customers AS t1 
+        JOIN customer_orders AS t2 
+        ON t1.customer_id = t2.customer_id 
+        WHERE order_status = #{orderStatus}
+    </select>
+</mapper>

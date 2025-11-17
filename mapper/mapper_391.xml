@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customerscardtransactions.mapper.CustomersMapper">
+  <select id="countCreditCardsByCustomerName_be5ca699-a08f-4f58-9afe-d5638d068d43" parameterType="java.util.Map" resultType="java.lang.Integer">
+    SELECT count(*)
+    FROM Customers_cards AS T1
+    JOIN Customers AS T2
+    ON T1.customer_id = T2.customer_id
+    WHERE T2.customer_first_name = #{customerFirstName}
+      AND T2.customer_last_name = #{customerLastName}
+      AND T1.card_type_code = #{cardTypeCode}
+  </select>
+</mapper>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.address1.mapper.StudentMapper">
+    <select id="findStudentsByCriteria_e7f4cd72-1657-41d9-abe3-f957d5606d61" parameterType="map" resultType="com.address1.entity.StudentEntity">
+        SELECT StuID, LName, Fname, Age, Sex, Major, Advisor, city_code
+        FROM Student
+        <where>
+            <if test="lname != null and lname != ''">
+                LName = #{lname}
+            </if>
+            <if test="sex != null and sex != ''">
+                AND Sex = #{sex}
+            </if>
+            <if test="minAge != null">
+                AND Age &gt;= #{minAge}
+            </if>
+        </where>
+    </select>
+</mapper>

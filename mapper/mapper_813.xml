@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college2.mapper.CourseMapper">
+    <select id="findCourseByPrerequisite_24fe756b-9879-41f5-8949-6f71d3fb2829" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT title
+        FROM course
+        WHERE course_id IN (
+            SELECT T1.course_id
+            FROM prereq AS T1
+            JOIN course AS T2 ON T1.prereq_id = T2.course_id
+            WHERE T2.title = #{prerequisiteTitle}
+        )
+    </select>
+</mapper>

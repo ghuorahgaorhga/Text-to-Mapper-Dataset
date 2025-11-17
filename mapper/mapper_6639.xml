@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bookreview.mapper.BookEntityMapper">
+    <resultMap id="BookWithReviewResultMap_8171e72f-7a66-4349-9dfb-981bea440fff" type="com.bookreview.entity.BookEntity">
+        <id column="book_id" property="bookId"/>
+        <result column="title" property="title"/>
+        <result column="pages" property="pages"/>
+        <result column="chapters" property="chapters"/>
+        <association javaType="com.bookreview.entity.ReviewEntity" property="reviewEntity">
+            <id column="review_id" property="reviewId"/>
+            <result column="rating" property="rating"/>
+        </association>
+    </resultMap>
+
+    <select id="findBooksByCriteria_005c27d2-5318-4852-97a6-6bfb431fe09e" parameterType="map" resultMap="BookWithReviewResultMap_8171e72f-7a66-4349-9dfb-981bea440fff">
+        SELECT 
+            b.Book_ID, b.Title, b.Pages, b.Chapters,
+            r.Review_ID, r.Rating
+        FROM 
+            book b
+        LEFT JOIN 
+            review r ON b.Book_ID = r.Book_ID
+        <where>
+            <choose>
+                <when test="searchMode == 'BY_PAGES' and value != null">
+                    b.Pages &gt; #{value}
+                </when>
+                <when test="searchMode == 'BY_CHAPTERS' and value != null">
+                    b.Chapters &gt; #{value}
+                </when>
+                <otherwise>
+                    
+                    r.Review_ID IS NOT NULL
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

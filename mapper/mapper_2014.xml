@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hr1.mapper.EmployeeMapper">
+    
+  
+    <select id="getEmployeesWithNoCommission_f2ab93bd-4814-4c82-8cc0-3a9d4cea13fd" resultMap="getEmployeesWithNoCommissionMap_870de750-9e85-409c-abeb-180e57bd89fc">
+    SELECT first_name, last_name, salary
+    FROM employees
+    WHERE commission_pct IS NULL
+  </select>
+    
+
+    <resultMap id="getEmployeesWithNoCommissionMap_870de750-9e85-409c-abeb-180e57bd89fc" type="com.hr1.entity.EmployeesEntity">
+        <result column="first_name" property="firstName"/>
+        <result column="last_name" property="lastName"/>
+        <result column="salary" property="salary"/>
+    </resultMap>
+</mapper>

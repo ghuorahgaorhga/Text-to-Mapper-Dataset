@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pets1.mapper.StudentMapper">
+    
+    
+    <select id="selectStudentsWithDogButNoCat_bcb3dfe3-897c-4cc5-b087-9bfcb029b6b7" parameterType="java.util.Map" resultMap="selectStudentsWithDogButNoCatMap_da8e5649-ae09-47d3-afff-3659096f356e">
+        SELECT T1.fname, T1.age
+        FROM student AS T1
+        JOIN has_pet AS T2 ON T1.stuid = T2.stuid
+        JOIN pets AS T3 ON T3.petid = T2.petid
+        WHERE T3.petType = #{petType1}
+        AND T1.stuid NOT IN (
+            SELECT T1.stuid
+            FROM student AS T1
+            JOIN has_pet AS T2 ON T1.stuid = T2.stuid
+            JOIN pets AS T3 ON T3.petid = T2.petid
+            WHERE T3.petType = #{petType2}
+        )
+    </select>
+    
+
+    <resultMap id="selectStudentsWithDogButNoCatMap_da8e5649-ae09-47d3-afff-3659096f356e" type="com.pets1.entity.StudentEntity">
+        <result column="fname" property="fname"/>
+        <result column="age" property="age"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandaddresses.mapper.AddressesMapper">
+    <select id="findCityByZipPostcode_973740f3-4bd4-4b56-87e4-aeb21704a977" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT city FROM addresses WHERE zip_postcode = #{zipPostcode}
+    </select>
+</mapper>

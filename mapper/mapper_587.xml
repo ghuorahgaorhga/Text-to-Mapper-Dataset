@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.matchseason.mapper.MatchSeasonMapper">
+
+  <select id="selectPlayersByCollege_f38d03ef-0f47-4c17-b716-b027bdcfb298" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT player
+    FROM match_season
+    WHERE college = #{college}
+  </select>
+
+</mapper>

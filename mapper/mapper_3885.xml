@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.architecture.mapper.ArchitectMapper">
+    <select id="countArchitectsBefore1850_a05cc718-f7bf-4f13-8075-beac290ed2ec" parameterType="java.lang.Integer" resultType="java.lang.Integer">
+        SELECT count(*) 
+        FROM architect 
+        WHERE id NOT IN (
+            SELECT architect_id FROM mill WHERE built_year &lt; #{year}
+        )
+    </select>
+</mapper>

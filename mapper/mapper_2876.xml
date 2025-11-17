@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.device.mapper.ShopMapper">
+    <select id="getShopsWithoutDevices_ff7cfde4-fe22-458d-81bf-2967e0c09afb" resultType="java.lang.String">
+        SELECT Shop_Name 
+        FROM shop 
+        WHERE Shop_ID NOT IN (
+            SELECT Shop_ID 
+            FROM stock
+        )
+    </select>
+</mapper>

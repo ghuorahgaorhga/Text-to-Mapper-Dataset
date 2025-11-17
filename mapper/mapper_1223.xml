@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.partypeople.mapper.PartyEventsMapper">
+
+    <select id="countPartyEvents_147c24f9-8286-458f-9c7f-e26a2d7d3f8d" resultType="java.lang.Integer">
+        SELECT count(*) FROM party_events
+    </select>
+
+</mapper>

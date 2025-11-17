@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer3.mapper.PlayerMapper">
+    <select id="selectDistinctCountriesByEarnings_78b35464-eef1-4b5d-a3d9-7e2323dc5fa8" parameterType="java.lang.Double" resultType="java.lang.String">
+        SELECT DISTINCT Country
+        FROM player
+        WHERE Earnings  &gt;  #{earningsThreshold}
+    </select>
+</mapper>

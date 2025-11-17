@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.game1.mapper.StudentMapper">
+    <select id="getStudentsPlayingSportsAndGames_84efafb3-c740-4534-8b9f-23a0024466ac" resultType="java.lang.Integer">
+        SELECT StuID FROM Sportsinfo
+        INTERSECT
+        SELECT StuID FROM Plays_games
+    </select>
+</mapper>

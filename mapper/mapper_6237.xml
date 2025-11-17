@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.programshare.mapper.ChannelMapper">
+    <resultMap id="BaseChannelResultMap_2eee7754-35a4-4751-8fea-04abc88f2911" type="com.programshare.entity.ChannelEntity">
+        <id column="Channel_ID" property="channelId"/>
+        <result column="Name" property="name"/>
+        <result column="Owner" property="owner"/>
+        <result column="Share_in_percent" property="shareInPercent"/>
+        <result column="Rating_in_percent" property="ratingInPercent"/>
+    </resultMap>
+
+    <select id="findChannelsByProgramNames_c8cf3d07-54cd-4fe8-bb6c-c69471632dbd" parameterType="map" resultMap="BaseChannelResultMap_2eee7754-35a4-4751-8fea-04abc88f2911">
+        SELECT DISTINCT
+            c.*
+        FROM
+            channel c
+        JOIN
+            broadcast b ON c.Channel_ID = b.Channel_ID
+        JOIN
+            program p ON b.Program_ID = p.Program_ID
+        WHERE
+            p.Name IN
+            <foreach close=")" collection="programNames" item="name" open="(" separator=",">
+                #{name}
+            </foreach>
+        <choose>
+            <when test="sortBy == 'rating'">
+                ORDER BY c.Rating_in_percent DESC
+            </when>
+            <otherwise>
+                ORDER BY c.Name ASC
+            </otherwise>
+        </choose>
+    </select>
+</mapper>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music1.mapper.ArtistMapper">
+    
+    
+    <select id="getArtistWithLowestResolutionSong_79788a77-bdc0-4d64-8c90-29dfb1221da8" resultMap="getArtistWithLowestResolutionSongMap_ba7a76c1-591b-4c90-99a4-2f71b8b46de8">
+        SELECT T1.gender, T1.artist_name
+        FROM artist AS T1
+        JOIN song AS T2 ON T1.artist_name = T2.artist_name
+        ORDER BY T2.resolution
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="getArtistWithLowestResolutionSongMap_ba7a76c1-591b-4c90-99a4-2f71b8b46de8" type="com.music1.entity.ArtistEntity">
+        <result column="gender" property="gender"/>
+        <result column="artist_name" property="artistName"/>
+    </resultMap>
+</mapper>

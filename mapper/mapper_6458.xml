@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.baseball1.mapper.PlayerEntityMapper">
+    <resultMap id="PlayerWithPostseasonBattingResultMap_3006cec1-d5fb-4a87-abe9-a4c889dbd2a6" type="com.baseball1.entity.PlayerEntity">
+        <id column="p_player_id" property="playerId"/>
+        <result column="p_name_first" property="nameFirst"/>
+        <result column="p_name_last" property="nameLast"/>
+        <collection ofType="com.baseball1.entity.BattingPostseasonEntity" property="battingPostseasonList">
+            <id column="bp_player_id" property="playerId"/>
+            <id column="bp_year" property="year"/>
+            <id column="bp_round" property="round"/>
+            <result column="bp_team_id" property="teamId"/>
+            <association javaType="com.baseball1.entity.TeamEntity" property="teamEntity">
+                <id column="t_team_id" property="teamId"/>
+                <id column="t_year" property="year"/>
+                <result column="t_name" property="name"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findPlayerPostseasonBattingReport_5f0d8aa7-669a-4bcc-b7a1-a2773746afa6" parameterType="map" resultMap="PlayerWithPostseasonBattingResultMap_3006cec1-d5fb-4a87-abe9-a4c889dbd2a6">
+        SELECT 
+            p.player_id as p_player_id, p.name_first as p_name_first, p.name_last as p_name_last,
+            bp.player_id as bp_player_id, bp.year as bp_year, bp.round as bp_round, bp.team_id as bp_team_id,
+            t.team_id as t_team_id, t.year as t_year, t.name as t_name
+        FROM 
+            player p
+        JOIN 
+            batting_postseason bp ON p.player_id = bp.player_id
+        JOIN 
+            team t ON bp.team_id = t.team_id AND bp.year = t.year
+        <where>
+            p.player_id IN
+            <foreach close=")" collection="playerIds" item="item" open="(" separator=",">
+                #{item}
+            </foreach>
+            <if test="round != null and round != ''">
+                AND bp.round = #{round}
+            </if>
+        </where>
+    </select>
+</mapper>

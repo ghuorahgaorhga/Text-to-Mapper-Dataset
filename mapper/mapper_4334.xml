@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.world1.mapper.CountryMapper">
+    <select id="selectAsianCountriesWithHighPopulation_f1567998-c2aa-46fb-be69-dac17f0c612f" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT Name 
+        FROM country 
+        WHERE Continent = #{continent1} 
+          AND population &gt; (SELECT max(population) FROM country WHERE Continent = #{continent2})
+    </select>
+</mapper>

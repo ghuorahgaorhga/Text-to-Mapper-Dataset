@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customerscampaignsecommerce.mapper.CustomerMapper">
+    
+    
+    <select id="selectCustomersByOutcomes_74b56e8b-71cd-413d-b180-b75baaf45c8b" parameterType="java.util.Map" resultMap="selectCustomersByOutcomesMap_9a790409-c32b-44b7-a692-b84e9766b689">
+        SELECT T2.customer_name ,  T2.payment_method 
+        FROM mailshot_customers AS T1 
+        JOIN customers AS T2 ON T1.customer_id  =  T2.customer_id 
+        WHERE T1.outcome_code  =  #{outcomeCode1} 
+        INTERSECT 
+        SELECT T2.customer_name ,  T2.payment_method 
+        FROM mailshot_customers AS T1 
+        JOIN customers AS T2 ON T1.customer_id  =  T2.customer_id 
+        WHERE T1.outcome_code  =  #{outcomeCode2}
+    </select>
+    
+
+    <resultMap id="selectCustomersByOutcomesMap_9a790409-c32b-44b7-a692-b84e9766b689" type="com.customerscampaignsecommerce.entity.CustomersEntity">
+        <result column="customer_name" property="customerName"/>
+        <result column="payment_method" property="paymentMethod"/>
+    </resultMap>
+</mapper>

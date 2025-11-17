@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackinggrantsforresearch.mapper.DocumentsMapper">
+    <resultMap id="DocumentsResultMap_edbc917e-62d2-4851-acab-3ccd1573e7a2" type="com.trackinggrantsforresearch.entity.DocumentsEntity">
+        <id column="document_id" property="documentId"/>
+        <result column="response_received_date" property="responseReceivedDate"/>
+    </resultMap>
+
+    <select id="selectResponseReceivedDates_a002c6dd-6ab9-4620-970a-37edabb91f77" parameterType="java.util.Map" resultMap="DocumentsResultMap_edbc917e-62d2-4851-acab-3ccd1573e7a2">
+        SELECT T1.response_received_date 
+        FROM Documents AS T1 
+        JOIN Document_Types AS T2 ON T1.document_type_code  =  T2.document_type_code 
+        JOIN Grants AS T3 ON T1.grant_id  =  T3.grant_id 
+        WHERE T2.document_description  =  #{documentDescription} 
+        OR T3.grant_amount  &gt;  #{grantAmount}
+    </select>
+</mapper>

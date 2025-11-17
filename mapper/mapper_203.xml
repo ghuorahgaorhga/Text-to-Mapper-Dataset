@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight1.mapper.AircraftMapper">
+
+    <select id="countAircrafts_12d696b0-1137-4f2d-a75f-69276b961085" resultType="java.lang.Integer">
+        SELECT count(*) FROM Aircraft
+    </select>
+
+</mapper>

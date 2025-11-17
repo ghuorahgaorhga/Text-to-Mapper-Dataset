@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.book1.mapper.BookOrderMapper">
+	
+    
+	<select id="getBookIsbnOrderCounts_edb4d3f2-75e7-4f5f-b656-ec9eb4d6301c" resultMap="getBookIsbnOrderCountsMap_d4050257-716e-4a24-8c1e-7497a36483f9">
+        SELECT isbn, count(*)
+        FROM Books_Order
+        GROUP BY isbn
+    </select>
+	
+
+	<resultMap id="getBookIsbnOrderCountsMap_d4050257-716e-4a24-8c1e-7497a36483f9" type="java.util.Map">
+		<result column="isbn" property="isbn"/>
+		<result column="count(*)" property="orderCount"/>
+	</resultMap>
+</mapper>

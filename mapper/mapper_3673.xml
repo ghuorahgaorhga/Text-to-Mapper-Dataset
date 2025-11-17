@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wine1.mapper.WineMapper">
+	
+
+    
+	<select id="selectMaxPriceAndScoreByAppelation_a4055366-1453-43d1-a6ea-4f9e6af9c3a1" parameterType="java.lang.String" resultMap="selectMaxPriceAndScoreByAppelationMap_2078fa26-4cf2-4cae-8532-c87a4a4e17fd">
+        SELECT max(Price), max(Score) 
+        FROM WINE 
+        WHERE Appelation  = #{appelation}
+    </select>
+	
+
+
+	<resultMap id="selectMaxPriceAndScoreByAppelationMap_2078fa26-4cf2-4cae-8532-c87a4a4e17fd" type="java.util.Map">
+		<result column="max(Price)" property="maxPrice"/>
+		<result column="max(Score)" property="maxScore"/>
+	</resultMap>
+</mapper>

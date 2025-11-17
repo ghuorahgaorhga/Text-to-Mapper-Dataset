@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.address1.mapper.CityMapper">
+    
+    
+    <select id="selectAllCities_624decd1-b176-4932-b9bc-6e347414f5b8" resultMap="selectAllCitiesMap_d3e7caf6-d561-4979-9e62-e8c66863f9fa">
+        SELECT city_name, city_code, state, country FROM City
+    </select>
+    
+
+    <resultMap id="selectAllCitiesMap_d3e7caf6-d561-4979-9e62-e8c66863f9fa" type="com.address1.entity.CityEntity">
+        <result column="city_name" property="cityName"/>
+        <result column="city_code" property="cityCode"/>
+        <result column="state" property="state"/>
+        <result column="country" property="country"/>
+    </resultMap>
+</mapper>

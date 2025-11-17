@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.aan1.mapper.PaperMapper">
+    
+    
+    <select id="findTopVenueAndYearByPublicationCount_957e29a0-2dc7-4407-88e3-35ef44c0f4fb" resultMap="findTopVenueAndYearByPublicationCountMap_02caceaf-9a63-4fa0-b585-bc4cf7b1e90e">
+        SELECT venue, YEAR
+        FROM paper
+        GROUP BY venue, YEAR
+        ORDER BY count(*) DESC
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="findTopVenueAndYearByPublicationCountMap_02caceaf-9a63-4fa0-b585-bc4cf7b1e90e" type="com.aan1.entity.PaperEntity">
+        <result column="venue" property="venue"/>
+        <result column="YEAR" property="year"/>
+    </resultMap>
+</mapper>

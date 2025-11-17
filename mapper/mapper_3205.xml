@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dorm1.mapper.StudentMapper">
+	
+
+
+  
+	<select id="countDistinctMajorsAndCities_572f8d5f-2a7f-4cdb-a2c2-76f1d83fae28" resultMap="countDistinctMajorsAndCitiesMap_c9faac16-a2dc-493b-af8c-f0f01c7f1bb1">
+    SELECT count(DISTINCT major), count(DISTINCT city_code)
+    FROM student
+  </select>
+	
+
+
+	<resultMap id="countDistinctMajorsAndCitiesMap_c9faac16-a2dc-493b-af8c-f0f01c7f1bb1" type="java.util.Map">
+		<result column="count(DISTINCT major)" property="majorCount"/>
+		<result column="count(DISTINCT city_code)" property="cityCount"/>
+	</resultMap>
+</mapper>

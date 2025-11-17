@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hr1.mapper.EmployeesMapper">
+
+    <resultMap id="selectEmployeesWithZInFirstNameMap_59058fd2-963e-428c-8077-fd390fda9ba7" type="com.hr1.entity.EmployeesEntity">
+        <result column="first_name" property="firstName"/>
+        <association javaType="com.hr1.entity.DepartmentsEntity" property="departmentsEntity">
+            <association javaType="com.hr1.entity.LocationsEntity" property="locationsEntity">
+                <result column="city" property="city"/>
+            </association>
+        </association>
+    </resultMap>
+    <select id="selectEmployeesWithZInFirstName_1545544b-cd9a-47ac-87c2-0093173df2c4" parameterType="java.lang.String" resultMap="selectEmployeesWithZInFirstNameMap_59058fd2-963e-428c-8077-fd390fda9ba7">
+        SELECT T1.first_name, T1.last_name, T3.city 
+        FROM employees AS T1 
+        JOIN departments AS T2 ON T1.department_id = T2.department_id 
+        JOIN locations AS T3 ON T2.location_id = T3.location_id 
+        WHERE T1.first_name LIKE '%${value}%'
+    </select>
+</mapper>

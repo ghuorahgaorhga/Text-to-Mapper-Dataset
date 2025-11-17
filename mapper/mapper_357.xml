@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.journalcommittee.mapper.EditorMapper">
+
+  <select id="selectEditorsByAgeTwo_808c25a7-a9a5-42b1-86b8-dac5b291af95" parameterType="java.util.Map" resultType="java.lang.String">
+    SELECT Name
+    FROM editor
+    WHERE Age = #{age1} OR Age = #{age2}
+  </select>
+
+</mapper>

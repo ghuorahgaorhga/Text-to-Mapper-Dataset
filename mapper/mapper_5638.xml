@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.advertisingagencies.mapper.PaymentsMapper">
+	
+    
+	<select id="selectInvoiceIdsAndPaymentCounts_92c89f61-2f99-49ba-9a34-af414463d05e" resultMap="selectInvoiceIdsAndPaymentCountsMap_0b13a103-3698-40c0-8938-d5e6e93cbe7a">
+        SELECT invoice_id, COUNT(*)
+        FROM Payments
+        GROUP BY invoice_id
+    </select>
+	
+
+	<resultMap id="selectInvoiceIdsAndPaymentCountsMap_0b13a103-3698-40c0-8938-d5e6e93cbe7a" type="java.util.Map">
+		<result column="invoice_id" property="invoiceId"/>
+		<result column="COUNT(*)" property="paymentCount"/>
+	</resultMap>
+</mapper>

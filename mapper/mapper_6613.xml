@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bikeracing.mapper.BikeEntityMapper">
+    <resultMap id="BikeWithOwnersResultMap_00b6b1b7-947d-4b1f-894b-7977cb5cc64c" type="com.bikeracing.entity.BikeEntity">
+        <id column="bike_id" property="id"/>
+        <result column="bike_product_name" property="productName"/>
+        <result column="bike_weight" property="weight"/>
+        <result column="bike_price" property="price"/>
+        <result column="bike_material" property="material"/>
+        <collection ofType="com.bikeracing.entity.CyclistsOwnBikesEntity" property="cyclistsOwnBikesList">
+            <result column="cob_purchase_year" property="purchaseYear"/>
+            <association javaType="com.bikeracing.entity.CyclistEntity" property="cyclistEntity">
+                <id column="cyclist_id" property="id"/>
+                <result column="cyclist_name" property="name"/>
+                <result column="cyclist_nation" property="nation"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findBikeAndItsOwners_de6199fd-352e-410b-a1bb-627b84effd30" parameterType="java.lang.Integer" resultMap="BikeWithOwnersResultMap_00b6b1b7-947d-4b1f-894b-7977cb5cc64c">
+        SELECT
+            b.id as bike_id,
+            b.product_name as bike_product_name,
+            b.weight as bike_weight,
+            b.price as bike_price,
+            b.material as bike_material,
+            cob.purchase_year as cob_purchase_year,
+            c.id as cyclist_id,
+            c.name as cyclist_name,
+            c.nation as cyclist_nation
+        FROM
+            bike b
+        LEFT JOIN
+            cyclists_own_bikes cob ON b.id = cob.bike_id
+        LEFT JOIN
+            cyclist c ON cob.cyclist_id = c.id
+        WHERE
+            b.id = #{bikeId}
+    </select>
+</mapper>

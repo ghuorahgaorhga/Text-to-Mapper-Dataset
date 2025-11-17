@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.twitter1.mapper.UserProfilesMapper">
+    <select id="findUserNamesByEmails_09c4d337-701a-4995-9a19-c9a5fbb6c556" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT name FROM user_profiles 
+        WHERE email LIKE '%' || #{emailPart1} || '%'
+        OR email LIKE '%'|| #{emailPart2} || '%'
+    </select>
+</mapper>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.orchestra.mapper.ConductorMapper">
+    <resultMap id="getConductorAndOrchestraMap_9df51873-66ac-4f2e-8a98-8a3e2c0544fa" type="com.orchestra.entity.ConductorEntity">
+        <result column="Name" property="name"/>
+        <association javaType="com.orchestra.entity.OrchestraEntity" property="orchestraEntity">
+            <result column="Orchestra" property="orchestra"/>
+        </association>
+    </resultMap>
+    <select id="getConductorAndOrchestra_fc1c5b4b-e5a7-4004-9529-c6f979b4f676" resultMap="getConductorAndOrchestraMap_9df51873-66ac-4f2e-8a98-8a3e2c0544fa">
+        SELECT T1.Name, T2.Orchestra
+        FROM conductor AS T1
+        JOIN orchestra AS T2 ON T1.Conductor_ID = T2.Conductor_ID
+    </select>
+</mapper>

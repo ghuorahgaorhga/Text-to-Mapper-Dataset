@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sakila1.mapper.StoreMapper">
+
+  <select id="getStoreCount_c2fd1004-54b2-4fb1-93f5-3650ae5d4c21" resultType="java.lang.Integer">
+    SELECT count(*) FROM store
+  </select>
+
+</mapper>

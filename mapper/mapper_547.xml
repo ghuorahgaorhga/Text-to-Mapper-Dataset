@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.universitybasketball.mapper.UniversityMapper">
+        
+        <select id="selectSchoolsByCriteria_520db54e-90a9-4860-a523-79499a702ca8" parameterType="java.util.Map" resultType="java.lang.String">
+          SELECT school 
+          FROM university 
+          WHERE founded &gt; #{founded} OR affiliation = #{affiliation}
+        </select>
+      
+      </mapper>

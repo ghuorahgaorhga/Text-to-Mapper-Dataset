@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.realestateproperties.mapper.PropertiesEntityMapper">
+    <resultMap id="PropertyAndFeaturesResultMap_c80f4702-b4f4-4a50-8362-1973cdf109f9" type="com.realestateproperties.entity.PropertiesEntity">
+        <id column="p_property_id" property="propertyId"/>
+        <result column="p_property_name" property="propertyName"/>
+        <result column="p_agreed_selling_price" property="agreedSellingPrice"/>
+        <collection ofType="com.realestateproperties.entity.OtherPropertyFeaturesEntity" property="otherPropertyFeaturesList">
+            <result column="opf_property_feature_description" property="propertyFeatureDescription"/>
+            <association javaType="com.realestateproperties.entity.OtherAvailableFeaturesEntity" property="otherAvailableFeaturesEntity">
+                <id column="oaf_feature_id" property="featureId"/>
+                <result column="oaf_feature_name" property="featureName"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findPropertiesByFeatures_3387c998-cdd6-4d75-90b8-14d5a2ca5d90" parameterType="map" resultMap="PropertyAndFeaturesResultMap_c80f4702-b4f4-4a50-8362-1973cdf109f9">
+        SELECT
+            p.property_id AS p_property_id,
+            p.property_name AS p_property_name,
+            p.agreed_selling_price AS p_agreed_selling_price,
+            opf.property_feature_description AS opf_property_feature_description,
+            oaf.feature_id AS oaf_feature_id,
+            oaf.feature_name AS oaf_feature_name
+        FROM
+            Properties p
+        JOIN
+            Other_Property_Features opf ON p.property_id = opf.property_id
+        JOIN
+            Other_Available_Features oaf ON opf.feature_id = oaf.feature_id
+        WHERE
+            oaf.feature_name IN
+            <foreach close=")" collection="featureNames" item="feature" open="(" separator=",">
+                #{feature}
+            </foreach>
+            <if test="minPrice != null">
+                AND p.agreed_selling_price &gt;= #{minPrice}
+            </if>
+    </select>
+</mapper>

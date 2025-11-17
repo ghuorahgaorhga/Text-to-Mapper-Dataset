@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.car1.mapper.CarMakersMapper">
+    <select id="findMakersByYear_3df707d9-9935-48e4-8be2-18896f454c8d" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT DISTINCT T1.Maker 
+        FROM CAR_MAKERS AS T1 
+        JOIN MODEL_LIST AS T2 ON T1.Id = T2.Maker 
+        JOIN CAR_NAMES AS T3 ON T2.model = T3.model 
+        JOIN CARS_DATA AS T4 ON T3.MakeId = T4.id 
+        WHERE T4.year = #{year}
+    </select>
+</mapper>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.regionbuilding.mapper.BuildingEntityMapper">
+    <resultMap id="BuildingOnlyResultMap_c48f1242-2261-4879-b4ba-6ce565188ac5" type="com.regionbuilding.entity.BuildingEntity">
+        <id column="Building_ID" property="buildingId"/>
+        <result column="Name" property="name"/>
+        <result column="Address" property="address"/>
+        <result column="Number_of_Stories" property="numberOfStories"/>
+        <result column="Completed_Year" property="completedYear"/>
+    </resultMap>
+
+    <select id="findBuildingsByAttribute_c7fb8e25-eb0e-4010-83c9-69b46e49e7ac" parameterType="map" resultMap="BuildingOnlyResultMap_c48f1242-2261-4879-b4ba-6ce565188ac5">
+        SELECT Building_ID, Name, Address, Number_of_Stories, Completed_Year
+        FROM building
+        <where>
+            <choose>
+                <when test="yearRange != null">
+                    Completed_Year BETWEEN #{yearRange.start} AND #{yearRange.end}
+                </when>
+                <when test="addressKeyword != null and addressKeyword != ''">
+                    Address LIKE #{addressKeyword}
+                </when>
+                <otherwise>
+                    AND 1=0
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

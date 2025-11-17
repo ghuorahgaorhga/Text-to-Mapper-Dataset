@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.art1.mapper.ArtistsMapper">
+    
+  
+    <select id="findArtistsWithPaintingsNoSculptures_a7c56422-d59c-47cb-bd55-7c31723c7132" resultMap="findArtistsWithPaintingsNoSculpturesMap_ad944bf1-07df-4256-a373-c2f63f07368d">
+    SELECT T1.lname ,  T1.fname
+    FROM artists AS T1
+    JOIN paintings AS T2 ON T1.artistID = T2.painterID
+    EXCEPT
+    SELECT T3.lname ,  T3.fname
+    FROM artists AS T3
+    JOIN sculptures AS T4 ON T3.artistID = T4.sculptorID
+  </select>
+    
+
+    <resultMap id="findArtistsWithPaintingsNoSculpturesMap_ad944bf1-07df-4256-a373-c2f63f07368d" type="com.art1.entity.ArtistsEntity">
+        <result column="lname" property="lname"/>
+        <result column="fname" property="fname"/>
+    </resultMap>
+</mapper>

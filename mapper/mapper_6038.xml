@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.medicineenzymeinteraction.mapper.MedicineMapper">
+    <resultMap id="MedicineWithInteractionsResultMap_c5beceb4-1851-4b57-8140-d17011225e9f" type="com.medicineenzymeinteraction.entity.MedicineEntity">
+        <id column="med_id" property="id"/>
+        <result column="med_name" property="name"/>
+        <result column="med_trade_name" property="tradeName"/>
+        <result column="med_fda_approved" property="fDAApproved"/>
+        <collection ofType="com.medicineenzymeinteraction.entity.MedicineEnzymeInteractionEntity" property="medicineEnzymeInteractionList">
+            <result column="interaction_type" property="interactionType"/>
+            <association javaType="com.medicineenzymeinteraction.entity.EnzymeEntity" property="enzymeEntity">
+                <id column="enz_id" property="id"/>
+                <result column="enz_name" property="name"/>
+                <result column="enz_location" property="location"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findMedicineWithInteractions_60dd7416-7a8a-492d-93bf-37c730bb15b1" parameterType="map" resultMap="MedicineWithInteractionsResultMap_c5beceb4-1851-4b57-8140-d17011225e9f">
+        SELECT
+            m.id AS med_id,
+            m.name AS med_name,
+            m.Trade_Name AS med_trade_name,
+            m.FDA_approved AS med_fda_approved,
+            mei.interaction_type,
+            e.id AS enz_id,
+            e.name AS enz_name,
+            e.Location AS enz_location
+        FROM
+            medicine m
+        LEFT JOIN
+            medicine_enzyme_interaction mei ON m.id = mei.medicine_id
+        LEFT JOIN
+            enzyme e ON mei.enzyme_id = e.id
+        <where>
+            <if test="medicineName != null and medicineName != ''">
+                m.name = #{medicineName}
+            </if>
+            <if test="interactionType != null and interactionType != ''">
+                AND mei.interaction_type = #{interactionType}
+            </if>
+        </where>
+    </select>
+</mapper>

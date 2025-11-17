@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoccontrolsystems.mapper.DocumentsMapper">
+
+  <resultMap id="DocumentsResultMap_cf62f1c1-b174-4752-9243-6bd49325134d" type="com.credoccontrolsystems.entity.DocumentsEntity">
+    <id column="document_id" property="documentId"/>
+    <result column="receipt_date" property="receiptDate"/>
+  </resultMap>
+
+  <select id="selectDocuments_abf2f00a-b4bd-4d51-aa9e-a75af18b8989" resultMap="DocumentsResultMap_cf62f1c1-b174-4752-9243-6bd49325134d">
+    SELECT document_id ,  receipt_date FROM Documents
+  </select>
+</mapper>

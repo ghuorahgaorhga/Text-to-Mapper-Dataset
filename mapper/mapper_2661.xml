@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college3.mapper.StudentMapper">
+  <select id="findFemaleStudents_bffcf91e-577f-45b8-8fe1-3ae3baf2b057" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT LName FROM STUDENT WHERE Sex = #{sex} ORDER BY Age DESC
+  </select>
+</mapper>

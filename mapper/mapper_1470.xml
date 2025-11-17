@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.movie1.mapper.MovieMapper">
+    
+  
+    <select id="selectMoviesByDirectorsWithMultipleMovies_79929807-b7c8-4444-89ea-42cebf87ef78" resultMap="selectMoviesByDirectorsWithMultipleMoviesMap_ebe869ae-cfd3-47d3-887d-aedd1c8683e1">
+    SELECT T1.title, T1.year
+    FROM Movie AS T1
+    JOIN Movie AS T2 ON T1.director = T2.director
+    WHERE T1.title != T2.title
+  </select>
+    
+
+    <resultMap id="selectMoviesByDirectorsWithMultipleMoviesMap_ebe869ae-cfd3-47d3-887d-aedd1c8683e1" type="com.movie1.entity.MovieEntity">
+        <result column="title" property="title"/>
+        <result column="year" property="year"/>
+    </resultMap>
+</mapper>

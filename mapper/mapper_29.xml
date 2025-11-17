@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.farm.mapper.FarmCompetitionMapper">
+    <select id="selectThemesByCityPopulation_e290b4bf-f470-40be-9d38-04e04170526a" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT T2.Theme
+        FROM city AS T1
+        JOIN farm_competition AS T2
+        ON T1.City_ID = T2.Host_city_ID 
+        WHERE T1.Population &gt; #{population}
+    </select>
+</mapper>

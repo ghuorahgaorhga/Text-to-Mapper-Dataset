@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.studenttranscriptstracking.mapper.TranscriptMapper">
+    
+    
+    <select id="findTranscriptWithLeastResults_9e015c1a-0736-4b9f-9f5b-4c725c50d7e9" resultMap="findTranscriptWithLeastResultsMap_399bfc36-ddd3-4f15-a98f-b0cef214a44e">
+        SELECT T2.transcript_date, T1.transcript_id
+        FROM Transcript_Contents AS T1
+        JOIN Transcripts AS T2 ON T1.transcript_id = T2.transcript_id
+        GROUP BY T1.transcript_id
+        ORDER BY count(*) ASC
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="findTranscriptWithLeastResultsMap_399bfc36-ddd3-4f15-a98f-b0cef214a44e" type="com.studenttranscriptstracking.entity.TranscriptsEntity">
+        <result column="transcript_date" property="transcriptDate"/>
+        <result column="transcript_id" property="transcriptId"/>
+    </resultMap>
+</mapper>

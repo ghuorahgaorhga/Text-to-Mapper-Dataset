@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.governmentshift.mapper.AnalyticalLayerMapper">
+	
+    
+	<select id="findAllLayerTypeCodesWithCount_5564d939-d9a8-4893-81c0-52901f5cbe6c" resultMap="findAllLayerTypeCodesWithCountMap_fc69b590-19b6-4c4c-a265-70d035457c60">
+        SELECT analytical_layer_type_code, count(*)
+        FROM analytical_layer
+        GROUP BY analytical_layer_type_code
+    </select>
+	
+
+	<resultMap id="findAllLayerTypeCodesWithCountMap_fc69b590-19b6-4c4c-a265-70d035457c60" type="java.util.Map">
+		<result column="analytical_layer_type_code" property="analyticalLayerTypeCode"/>
+		<result column="count(*)" property="usageCount"/>
+	</resultMap>
+</mapper>

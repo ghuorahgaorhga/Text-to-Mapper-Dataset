@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pets1.mapper.StudentEntityMapper">
+    <resultMap id="StudentResultMap_7335046f-6f8f-4fd6-943a-a6b5903ba177" type="com.pets1.entity.StudentEntity">
+        <id column="StuID" property="stuID"/>
+        <result column="LName" property="lName"/>
+        <result column="Fname" property="fname"/>
+        <result column="Age" property="age"/>
+        <result column="Sex" property="sex"/>
+    </resultMap>
+    
+    <select id="findStudentsByOptionalFilters_a553db2f-8393-489f-b638-8e278798b1c9" parameterType="map" resultMap="StudentResultMap_7335046f-6f8f-4fd6-943a-a6b5903ba177">
+        SELECT
+            StuID, LName, Fname, Age, Sex
+        FROM
+            Student
+        <where>
+            <if test="fname != null and fname != ''">
+                Fname = #{fname}
+            </if>
+            <if test="sex != null and sex != ''">
+                AND Sex = #{sex}
+            </if>
+            <if test="minAge != null">
+                AND Age &gt;= #{minAge}
+            </if>
+        </where>
+    </select>
+</mapper>

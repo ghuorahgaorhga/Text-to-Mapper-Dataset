@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hr1.mapper.EmployeesMapper">
+    <select id="findJobIdsByAvgSalary_b3e74b04-b904-401e-a2ae-43fb7f225dbd" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT job_id 
+        FROM employees 
+        GROUP BY job_id 
+        HAVING AVG(salary) &gt; #{salary}
+    </select>
+</mapper>

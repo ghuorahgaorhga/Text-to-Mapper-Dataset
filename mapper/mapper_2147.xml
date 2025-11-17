@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.baseball1.mapper.PlayerMapper">
+    
+    
+    <select id="getPlayersByTeamAndYears_7aab2939-e74e-477b-a52e-3ab3ec27f9d3" parameterType="java.util.Map" resultMap="getPlayersByTeamAndYearsMap_aa0fd686-8c75-432b-824d-d0fab977be7f">
+        SELECT T2.name_first, T2.name_last
+        FROM salary AS T1
+        JOIN player AS T2 ON T1.player_id = T2.player_id
+        JOIN team AS T3 ON T3.team_id_br = T1.team_id
+        WHERE T1.year = #{year1} AND T3.name = #{teamName}
+        INTERSECT
+        SELECT T2.name_first, T2.name_last
+        FROM salary AS T1
+        JOIN player AS T2 ON T1.player_id = T2.player_id
+        JOIN team AS T3 ON T3.team_id_br = T1.team_id
+        WHERE T1.year = #{year2} AND T3.name = #{teamName}
+    </select>
+    
+
+    <resultMap id="getPlayersByTeamAndYearsMap_aa0fd686-8c75-432b-824d-d0fab977be7f" type="com.baseball1.entity.PlayerEntity">
+        <result column="name_first" property="nameFirst"/>
+        <result column="name_last" property="nameLast"/>
+    </resultMap>
+</mapper>

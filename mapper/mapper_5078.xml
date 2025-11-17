@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.conference.mapper.StaffMapper">
+    <select id="selectStaffNamesByConferenceYear_255f1b6e-1ed5-43a4-a83f-e4b855efeecb" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT DISTINCT T1.name
+        FROM staff AS T1
+        JOIN conference_participation AS T2 ON T1.staff_id = T2.staff_id
+        JOIN conference AS T3 ON T2.conference_id = T3.conference_id
+        WHERE T3.year = #{year1} OR T3.year = #{year2}
+    </select>
+</mapper>

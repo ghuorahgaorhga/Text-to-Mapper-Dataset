@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocsandepenses.mapper.StatementsMapper">
+    
+
+    
+    <select id="listAllStatements_9d085f28-1543-47a3-8e13-4793de734d80" resultMap="listAllStatementsMap_4e45d9a3-268b-49ff-8adf-d905b278380b">
+        SELECT STATEMENT_ID, statement_details 
+        FROM Statements
+    </select>
+    
+
+
+    <resultMap id="listAllStatementsMap_4e45d9a3-268b-49ff-8adf-d905b278380b" type="com.credocsandepenses.entity.StatementsEntity">
+        <result column="STATEMENT_ID" property="statementId"/>
+        <result column="statement_details" property="statementDetails"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.election.mapper.PartyMapper">
+    
+  
+    <select id="selectLieutenantGovernorAndComptroller_a386af16-dace-4e77-8583-ab3084f7a9f6" parameterType="java.lang.String" resultMap="selectLieutenantGovernorAndComptrollerMap_763acc65-ecf1-47f2-b304-cab95a06a299">
+    SELECT Lieutenant_Governor, Comptroller
+    FROM party
+    WHERE Party = #{party}
+  </select>
+    
+
+    <resultMap id="selectLieutenantGovernorAndComptrollerMap_763acc65-ecf1-47f2-b304-cab95a06a299" type="com.election.entity.PartyEntity">
+        <result column="Lieutenant_Governor" property="lieutenantGovernor"/>
+        <result column="Comptroller" property="comptroller"/>
+    </resultMap>
+</mapper>

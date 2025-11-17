@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.academic.mapper.AuthorMapper">
+    <resultMap id="AuthorProfileMap_667f8962-14cf-4434-a2b3-7bdeeb51c1db" type="com.academic.entity.AuthorEntity">
+        <id column="author_id" property="aid"/>
+        <result column="author_name" property="name"/>
+        <result column="author_homepage" property="homepage"/>
+        <association javaType="com.academic.entity.OrganizationEntity" property="organizationEntity">
+            <id column="org_id" property="oid"/>
+            <result column="org_name" property="name"/>
+            <result column="org_continent" property="continent"/>
+        </association>
+        <collection ofType="com.academic.entity.PublicationEntity" property="publicationList">
+            <id column="pub_id" property="pid"/>
+            <result column="pub_title" property="title"/>
+            <result column="pub_year" property="year"/>
+        </collection>
+    </resultMap>
+
+    <select id="findAuthorProfileById_b3c6ef84-d8a6-4b92-a71e-2d5dbe351c65" parameterType="java.lang.Integer" resultMap="AuthorProfileMap_667f8962-14cf-4434-a2b3-7bdeeb51c1db">
+        SELECT 
+            a.aid as author_id, a.name as author_name, a.homepage as author_homepage,
+            o.oid as org_id, o.name as org_name, o.continent as org_continent,
+            p.pid as pub_id, p.title as pub_title, p.year as pub_year
+        FROM author a
+        LEFT JOIN organization o ON a.oid = o.oid
+        LEFT JOIN writes w ON a.aid = w.aid
+        LEFT JOIN publication p ON w.pid = p.pid
+        WHERE a.aid = #{aid}
+        ORDER BY p.year DESC
+    </select>
+</mapper>

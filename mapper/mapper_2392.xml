@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoctrackingdb.mapper.AllDocumentsMapper">
+    
+    
+    <select id="selectDateStoredByDocumentName_1f1b8004-d69c-4070-94ff-81e8acdf8a08" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT date_stored FROM All_documents WHERE Document_name = #{documentName}
+    </select>
+
+</mapper>

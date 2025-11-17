@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.regionbuilding.mapper.BuildingEntityMapper">
+    <resultMap id="BuildingResultMap_f243b909-791c-468e-8b74-c0910d17cbf3" type="com.regionbuilding.entity.BuildingEntity">
+        <id column="Building_ID" property="buildingId"/>
+        <result column="Region_ID" property="regionId"/>
+        <result column="Name" property="name"/>
+        <result column="Address" property="address"/>
+        <result column="Number_of_Stories" property="numberOfStories"/>
+        <result column="Completed_Year" property="completedYear"/>
+    </resultMap>
+
+    <select id="findBuildingsByNames_765a98f7-d377-40e9-9493-aae5f9de16fa" parameterType="java.util.List" resultMap="BuildingResultMap_f243b909-791c-468e-8b74-c0910d17cbf3">
+        SELECT *
+        FROM building
+        WHERE Name IN
+        <foreach close=")" collection="list" item="name" open="(" separator=",">
+            #{name}
+        </foreach>
+    </select>
+</mapper>

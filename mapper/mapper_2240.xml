@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.insurancepolicies.mapper.ClaimsMapper">
+    <select id="getEarliestClaimDate_5e701b1e-23d2-4e78-89c0-d9bcbd0e5fb4" resultType="java.lang.String">
+        SELECT Date_Claim_Made 
+        FROM Claims
+        ORDER BY Date_Claim_Made ASC
+        LIMIT 1
+    </select>
+</mapper>

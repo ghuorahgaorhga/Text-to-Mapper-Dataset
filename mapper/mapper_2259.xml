@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hospital1.mapper.AppointmentMapper">
+  <select id="findMostRecentAppointmentID_75a9551c-1729-4cd2-a15d-a681b24a6812" resultType="java.lang.Integer">
+    SELECT appointmentid 
+    FROM appointment 
+    ORDER BY START DESC 
+    LIMIT 1
+  </select>
+</mapper>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.voter2.mapper.StudentMapper">
+  <select id="selectMajorsWithLessThanThreeStudents_f53a7e6a-4278-439f-85ad-e4c82ac47a8f" resultType="java.lang.String">
+    SELECT Major
+    FROM STUDENT
+    GROUP BY Major
+    HAVING COUNT(*) &lt; 3
+  </select>
+</mapper>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sakila1.mapper.StaffMapper">
+    
+    
+    <select id="findStaffByCustomerName_7dc42b4e-6f7e-4707-a73a-7c410ae8eb27" parameterType="com.sakila1.entity.CustomerEntity" resultMap="findStaffByCustomerNameMap_85dd2e65-9c85-4c96-b545-86a16e99c5a5">
+        SELECT DISTINCT T1.first_name, T1.last_name 
+        FROM staff AS T1 
+        JOIN rental AS T2 ON T1.staff_id = T2.staff_id 
+        JOIN customer AS T3 ON T2.customer_id = T3.customer_id 
+        WHERE T3.first_name = #{firstName} AND T3.last_name = #{lastName}
+    </select>
+    
+
+    <resultMap id="findStaffByCustomerNameMap_85dd2e65-9c85-4c96-b545-86a16e99c5a5" type="com.sakila1.entity.StaffEntity">
+        <result column="first_name" property="firstName"/>
+        <result column="last_name" property="lastName"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocandcollections.mapper.DocumentMapper">
+    <select id="getDistinctDocumentObjectIds_2967c6a5-d7e6-4356-973f-40f035367b21" parameterType="java.util.Map" resultType="java.lang.Integer">
+        SELECT DISTINCT T1.Document_Object_ID 
+        FROM Document_Subset_Members AS T1 
+        JOIN Document_Subsets AS T2 ON T1.Document_Subset_ID = T2.Document_Subset_ID 
+        JOIN Documents_in_Collections AS T3 ON T1.Document_Object_ID = T3.Document_Object_ID 
+        JOIN Collections AS T4 ON T3.Collection_ID = T4.Collection_ID 
+        WHERE T2.Document_Subset_Name = #{documentSubsetName} 
+          AND T4.Collection_Name = #{collectionName}
+    </select>
+</mapper>

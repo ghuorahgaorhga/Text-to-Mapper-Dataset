@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bikeracing.mapper.BikeMapper">
+    
+    
+    <select id="getCommonBikes_b58fe057-7256-47bb-a856-94bb6dde8286" parameterType="java.util.Map" resultMap="getCommonBikesMap_12727a67-2b8a-42b2-8238-2e7e4d042354">
+        SELECT T3.product_name, T3.price
+        FROM cyclist AS T1
+        JOIN cyclists_own_bikes AS T2 ON T1.id = T2.cyclist_id
+        JOIN bike AS T3 ON T2.bike_id = T3.id
+        WHERE T1.name = #{name1}
+        INTERSECT
+        SELECT T3.product_name, T3.price
+        FROM cyclist AS T1
+        JOIN cyclists_own_bikes AS T2 ON T1.id = T2.cyclist_id
+        JOIN bike AS T3 ON T2.bike_id = T3.id
+        WHERE T1.name = #{name2}
+    </select>
+    
+
+    <resultMap id="getCommonBikesMap_12727a67-2b8a-42b2-8238-2e7e4d042354" type="com.bikeracing.entity.BikeEntity">
+        <result column="product_name" property="productName"/>
+        <result column="price" property="price"/>
+    </resultMap>
+</mapper>

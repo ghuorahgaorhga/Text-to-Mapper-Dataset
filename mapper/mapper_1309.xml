@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.formula1.mapper.ResultsMapper">
+
+    <select id="countDistinctDriversNotIn2009_a73e28ff-8b07-44d1-be8e-ceec369b3a14" parameterType="java.lang.Integer" resultType="java.lang.Integer">
+        SELECT count(DISTINCT driverId)
+        FROM results
+        WHERE raceId NOT IN (
+            SELECT raceId
+            FROM races
+            WHERE YEAR != #{year}
+        )
+    </select>
+
+</mapper>

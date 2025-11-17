@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.journalcommittee.mapper.EditorMapper">
+    <resultMap id="EditorWithHighSalesJournalsResultMap_633b7040-b8d5-4623-9cb2-6f6e0f8f1420" type="com.journalcommittee.entity.EditorEntity">
+        <id column="editor_id" property="editorId"/>
+        <result column="editor_name" property="name"/>
+        <collection ofType="com.journalcommittee.entity.JournalCommitteeEntity" property="journalCommitteeList">
+            <result column="work_type" property="workType"/>
+            <association javaType="com.journalcommittee.entity.JournalEntity" property="journalEntity">
+                <id column="journal_id" property="journalId"/>
+                <result column="journal_theme" property="theme"/>
+                <result column="journal_sales" property="sales"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findEditorsByWorkAndSales_a98084ed-8328-424f-b6eb-e4aaab274950" parameterType="map" resultMap="EditorWithHighSalesJournalsResultMap_633b7040-b8d5-4623-9cb2-6f6e0f8f1420">
+        SELECT
+            e.Editor_ID as editor_id,
+            e.Name as editor_name,
+            jc.Work_Type as work_type,
+            j.Journal_ID as journal_id,
+            j.Theme as journal_theme,
+            j.Sales as journal_sales
+        FROM
+            editor e
+        JOIN
+            journal_committee jc ON e.Editor_ID = jc.Editor_ID
+        JOIN
+            journal j ON jc.Journal_ID = j.Journal_ID
+        WHERE jc.Work_Type IN
+        <foreach close=")" collection="workTypes" item="wt" open="(" separator=",">
+            #{wt}
+        </foreach>
+        <if test="minSales != null">
+            AND j.Sales &gt; #{minSales}
+        </if>
+    </select>
+</mapper>

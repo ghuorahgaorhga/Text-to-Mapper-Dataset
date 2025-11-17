@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.company1.mapper.EmployeeMapper">
+    
+    
+    <select id="selectEmployeesBySalary_398ffa89-ccd4-4f5d-a9a2-9b25be4b5740" parameterType="java.lang.Integer" resultMap="selectEmployeesBySalaryMap_3bb16e0b-1b7c-4daa-bc27-6ab0584a5b8b">
+        SELECT fname, lname
+        FROM employee
+        WHERE salary &gt; #{salary}
+    </select>
+    
+
+    <resultMap id="selectEmployeesBySalaryMap_3bb16e0b-1b7c-4daa-bc27-6ab0584a5b8b" type="com.company1.entity.EmployeeEntity">
+        <result column="fname" property="fname"/>
+        <result column="lname" property="lname"/>
+    </resultMap>
+</mapper>

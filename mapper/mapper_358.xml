@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.journalcommittee.mapper.EditorMapper">
+  <select id="getYoungestEditorName_7fa85cf8-de25-4064-a081-e42cc6124a44" resultType="java.lang.String">
+    SELECT Name FROM editor ORDER BY Age ASC LIMIT 1
+  </select>
+</mapper>

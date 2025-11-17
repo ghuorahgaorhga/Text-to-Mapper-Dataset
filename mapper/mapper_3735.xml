@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.drivingschool.mapper.CustomersMapper">
+    <select id="getLeastCustomerStatusCode_05f59bd3-2fba-41b8-ace2-92d9e8c12083" resultType="java.lang.String">
+        SELECT customer_status_code 
+        FROM Customers 
+        GROUP BY customer_status_code 
+        ORDER BY count(*) ASC 
+        LIMIT 1
+    </select>
+</mapper>

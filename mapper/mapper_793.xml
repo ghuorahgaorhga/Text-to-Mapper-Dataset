@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college2.mapper.InstructorMapper">
+    <resultMap id="selectAllInstructorsOrderBySalaryMap_ba89bffa-ebad-46d5-a373-ade2d1ff46e1" type="com.college2.entity.InstructorEntity">
+        <result column="ID" property="iD"/>
+        <result column="name" property="name"/>
+        <result column="dept_name" property="deptName"/>
+        <result column="salary" property="salary"/>
+    </resultMap>
+    <select id="selectAllInstructorsOrderBySalary_9d375add-7f8c-416d-b855-a998a507d1c4" resultMap="selectAllInstructorsOrderBySalaryMap_ba89bffa-ebad-46d5-a373-ade2d1ff46e1">
+        SELECT * FROM instructor ORDER BY salary
+    </select>
+    
+
+</mapper>

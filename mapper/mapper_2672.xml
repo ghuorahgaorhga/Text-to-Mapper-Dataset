@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college3.mapper.CourseMapper">
+    
+    
+    <select id="findDepartmentByCourseName_ec0c6d46-9c4d-4c21-bcbb-aa9d0ef59cef" parameterType="java.lang.String" resultMap="findDepartmentByCourseNameMap_51361de6-4c67-41b1-8210-6ca65f70a7c3">
+        SELECT T2.Dname ,  T2.Room 
+        FROM COURSE AS T1 
+        JOIN DEPARTMENT AS T2 
+        ON T1.DNO = T2.DNO 
+        WHERE T1.CName = #{cName}
+    </select>
+    
+
+    <resultMap id="findDepartmentByCourseNameMap_51361de6-4c67-41b1-8210-6ca65f70a7c3" type="com.college3.entity.DepartmentEntity">
+        <result column="Dname" property="dName"/>
+        <result column="Room" property="room"/>
+    </resultMap>
+</mapper>

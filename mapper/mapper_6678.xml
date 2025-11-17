@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocworkflow.mapper.BusinessProcessMapper">
+    <resultMap id="ProcessWithDocumentAndStaffResultMap_fd6a6150-a098-45db-9c69-b58e7c099ced" type="com.credocworkflow.entity.BusinessProcessesEntity">
+        <id column="process_id" property="processId"/>
+        <result column="process_name" property="processName"/>
+        <collection ofType="com.credocworkflow.entity.DocumentsProcessesEntity" property="documentsProcessesList">
+            <association javaType="com.credocworkflow.entity.DocumentsEntity" property="documentsEntity">            <id column="document_id" property="documentId"/>
+            <result column="document_name" property="documentName"/>
+            </association>
+            <collection ofType="com.credocworkflow.entity.StaffInProcessesEntity" property="staffInProcessesList">
+                 <association javaType="com.credocworkflow.entity.StaffEntity" property="staffEntity">
+                    <id column="staff_id" property="staffId"/>
+                    <result column="staff_details" property="staffDetails"/>
+                </association>
+            </collection>
+        </collection>
+    </resultMap>
+    
+    <select id="findProcessHistory_28d794d6-da6c-4c16-8a1d-222c0ad8d073" parameterType="map" resultMap="ProcessWithDocumentAndStaffResultMap_fd6a6150-a098-45db-9c69-b58e7c099ced">
+        SELECT
+            bp.process_id, bp.process_name, d.document_id, d.document_name, s.staff_id, s.staff_details
+        FROM Business_Processes bp
+        JOIN Documents_Processes dp ON bp.process_id = dp.process_id
+        JOIN Documents d ON dp.document_id = d.document_id
+        LEFT JOIN Staff_in_Processes sip ON dp.document_id = sip.document_id AND dp.process_id = sip.process_id
+        LEFT JOIN Staff s ON sip.staff_id = s.staff_id
+        WHERE bp.process_id = #{processId}
+        <choose>
+            <when test="sortBy == 'document'">
+                ORDER BY d.document_name ASC
+            </when>
+            <when test="sortBy == 'staff'">
+                ORDER BY s.staff_details ASC
+            </when>
+            <otherwise>
+                ORDER BY d.document_id ASC
+            </otherwise>
+        </choose>
+    </select>
+</mapper>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dogkennels.mapper.TreatmentsMapper">
+  <resultMap id="listTreatmentsWithDescriptionMap_b1704246-ec8e-4238-b542-75596787c169" type="com.dogkennels.entity.TreatmentsEntity">
+    <result column="cost_of_treatment" property="costOfTreatment"/>
+    <association javaType="com.dogkennels.entity.TreatmentTypesEntity" property="treatmentTypesEntity">
+      <result column="treatment_type_description" property="treatmentTypeDescription"/>
+    </association>
+  </resultMap>
+  <select id="listTreatmentsWithDescription_39c809c3-9203-4ac4-9f48-3916aa43bb70" resultMap="listTreatmentsWithDescriptionMap_b1704246-ec8e-4238-b542-75596787c169">
+    SELECT T1.cost_of_treatment, T2.treatment_type_description
+    FROM Treatments AS T1
+    JOIN treatment_types AS T2 ON T1.treatment_type_code = T2.treatment_type_code
+  </select>
+</mapper>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pets1.mapper.PetsMapper">
+    
+    
+    <select id="findYoungestPet_6a16239c-5ddb-46d4-acdf-e11a5aadcca5" resultMap="findYoungestPetMap_c05cd4e0-a7b5-4332-9e09-b582af3f6f03">
+        SELECT pettype, weight
+        FROM pets
+        ORDER BY pet_age
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="findYoungestPetMap_c05cd4e0-a7b5-4332-9e09-b582af3f6f03" type="com.pets1.entity.PetsEntity">
+        <result column="pettype" property="petType"/>
+        <result column="weight" property="weight"/>
+    </resultMap>
+</mapper>

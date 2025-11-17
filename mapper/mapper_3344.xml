@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crethemepark.mapper.AttractionMapper">
+  <resultMap id="getMostPopularAttractionTypeMap_bed3e6d9-5a3a-4c59-a20f-94e2d6fcf9c1" type="com.crethemepark.entity.TouristAttractionsEntity">
+    <result column="Attraction_Type_Code" property="attractionTypeCode"/>
+    <association javaType="com.crethemepark.entity.RefAttractionTypesEntity" property="refAttractionTypesEntity">
+      <result column="Attraction_Type_Description" property="attractionTypeDescription"/>
+    </association>
+  </resultMap>
+  <select id="getMostPopularAttractionType_7ab10123-90f6-4d69-b0e5-85205c914e17" resultMap="getMostPopularAttractionTypeMap_bed3e6d9-5a3a-4c59-a20f-94e2d6fcf9c1">
+    SELECT T1.Attraction_Type_Description, T2.Attraction_Type_Code
+    FROM Ref_Attraction_Types AS T1
+    JOIN Tourist_Attractions AS T2 ON T1.Attraction_Type_Code = T2.Attraction_Type_Code
+    GROUP BY T2.Attraction_Type_Code
+    ORDER BY COUNT(*) DESC
+    LIMIT 1
+  </select>
+</mapper>

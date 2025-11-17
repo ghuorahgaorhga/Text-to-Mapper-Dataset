@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandorders.mapper.CustomerMapper">
+    <select id="selectCustomersWithoutOrders_28c7a4bd-557c-4f19-a20f-8d852d7a0766" resultType="java.lang.Integer">
+        SELECT customer_id
+        FROM Customers
+        EXCEPT
+        SELECT customer_id
+        FROM Customer_orders
+    </select>
+</mapper>

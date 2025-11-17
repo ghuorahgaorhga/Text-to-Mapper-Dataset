@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dogkennels.mapper.DogsMapper">
+    
+    
+    <select id="getAllBreedAndSizeCombinations_971c599e-b5c8-4d3d-b3a9-bf9008f5bf54" resultMap="getAllBreedAndSizeCombinationsMap_d06890a0-e992-40ad-850f-9f24f1e96a13">
+        SELECT DISTINCT
+            breed_code,
+            size_code
+        FROM dogs
+    </select>
+    
+
+    <resultMap id="getAllBreedAndSizeCombinationsMap_d06890a0-e992-40ad-850f-9f24f1e96a13" type="com.dogkennels.entity.DogsEntity">
+        <result column="breed_code" property="breedCode"/>
+        <result column="size_code" property="sizeCode"/>
+    </resultMap>
+</mapper>

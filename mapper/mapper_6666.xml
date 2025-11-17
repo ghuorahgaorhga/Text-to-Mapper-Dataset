@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.countrylanguage.mapper.CountriesMapper">
+    <resultMap id="CountryWithScoresResultMap_db668355-7a64-44f0-934b-7a6e9ac85def" type="com.countrylanguage.entity.CountriesEntity">
+        <id column="id" property="id"/>
+        <result column="name" property="name"/>
+        <result column="overall_score" property="overallScore"/>
+        <result column="health_score" property="healthScore"/>
+        <result column="education_score" property="educationScore"/>
+        <result column="economics_score" property="economicsScore"/>
+    </resultMap>
+    
+    <select id="findCountriesWithDynamicSort_d31593ca-5a39-4792-a27d-fa02f7af5d3f" parameterType="map" resultMap="CountryWithScoresResultMap_db668355-7a64-44f0-934b-7a6e9ac85def">
+        SELECT id, name, overall_score, health_score, education_score, economics_score
+        FROM countries
+        <where>
+            <if test="namePattern != null and namePattern != ''">
+                name LIKE #{namePattern}
+            </if>
+        </where>
+        ORDER BY
+        <choose>
+            <when test="sortBy == 'health'">
+                health_score
+            </when>
+            <when test="sortBy == 'education'">
+                education_score
+            </when>
+            <otherwise>
+                overall_score
+            </otherwise>
+        </choose>
+        <if test="sortOrder != null and (sortOrder == 'ASC' or sortOrder == 'DESC')">
+            ${sortOrder}
+        </if>
+    </select>
+</mapper>

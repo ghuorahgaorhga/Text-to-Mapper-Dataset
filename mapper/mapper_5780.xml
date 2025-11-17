@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.baseball1.mapper.PlayerEntityMapper">
+    <resultMap id="PlayerWithBattingStatsResultMap_038456f7-4eb4-41ec-959b-9315b70c1f40" type="com.baseball1.entity.PlayerEntity">
+        <id column="p_player_id" property="playerId"/>
+        <result column="p_name_first" property="nameFirst"/>
+        <result column="p_name_last" property="nameLast"/>
+        <collection ofType="com.baseball1.entity.BattingEntity" property="battingList">
+            <id column="b_player_id" property="playerId"/>
+            <id column="b_year" property="year"/>
+            <id column="b_stint" property="stint"/>
+            <result column="b_team_id" property="teamId"/>
+            <result column="b_g" property="g"/>
+            <result column="b_hr" property="hr"/>
+            <result column="b_rbi" property="rbi"/>
+        </collection>
+    </resultMap>
+
+    <select id="findPlayersByBattingCriteria_94e775b2-6903-4841-aff2-dd70aae386d8" parameterType="map" resultMap="PlayerWithBattingStatsResultMap_038456f7-4eb4-41ec-959b-9315b70c1f40">
+        SELECT 
+            p.player_id as p_player_id, p.name_first as p_name_first, p.name_last as p_name_last,
+            b.player_id as b_player_id, b.year as b_year, b.stint as b_stint, b.team_id as b_team_id, b.g as b_g, b.hr as b_hr, b.rbi as b_rbi
+        FROM 
+            player p 
+        JOIN 
+            batting b ON p.player_id = b.player_id
+        <where>
+            <if test="minHr != null">
+                b.hr &gt;= #{minHr}
+            </if>
+            <if test="minRbi != null">
+                AND b.rbi &gt;= #{minRbi}
+            </if>
+            <if test="teamIds != null and !teamIds.isEmpty()">
+                AND b.team_id IN
+                <foreach close=")" collection="teamIds" item="teamId" open="(" separator=",">
+                    #{teamId}
+                </foreach>
+            </if>
+        </where>
+    </select>
+</mapper>

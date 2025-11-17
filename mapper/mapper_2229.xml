@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.elearning.mapper.CommonNameMapper">
+    <select id="findCommonPersonalNames_e5fc5659-170c-4c34-8c45-9e05ba5f8912" resultType="java.lang.String">
+        SELECT personal_name FROM Course_Authors_and_Tutors 
+        INTERSECT 
+        SELECT personal_name FROM Students
+    </select>
+</mapper>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.programshare.mapper.ChannelMapper">
+
+    <select id="getChannelNamesByOwners_6d7884e1-1f20-4ba8-8f5b-a26e591722ed" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT name
+        FROM channel
+        WHERE OWNER = #{owner1} OR OWNER = #{owner2}
+    </select>
+
+</mapper>

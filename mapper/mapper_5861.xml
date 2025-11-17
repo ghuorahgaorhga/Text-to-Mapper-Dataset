@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.localgovtinalabama.mapper.DataMapper">
+    <resultMap id="EventWithServiceAndParticipantsMap_e4e2b828-8f1e-4b90-8d58-c077060482fa" type="com.localgovtinalabama.entity.EventsEntity">
+        <id column="event_id" property="eventId"/>
+        <result column="service_id" property="serviceId"/>
+        <result column="event_details" property="eventDetails"/>
+        <association javaType="com.localgovtinalabama.entity.ServicesEntity" property="servicesEntity">
+            <id column="service_id" property="serviceId"/>
+            <result column="service_type_code" property="serviceTypeCode"/>
+        </association>
+        <collection ofType="com.localgovtinalabama.entity.ParticipantsEntity" property="participantsList">
+            <id column="p_id" property="participantId"/>
+            <result column="p_type_code" property="participantTypeCode"/>
+            <result column="p_details" property="participantDetails"/>
+        </collection>
+    </resultMap>
+
+    <select id="findEventDetailsById_dda6e24b-735a-40ad-9e8a-78c09f7e3a08" parameterType="java.lang.Integer" resultMap="EventWithServiceAndParticipantsMap_e4e2b828-8f1e-4b90-8d58-c077060482fa">
+        SELECT
+            e.Event_ID as event_id,
+            e.Event_Details as event_details,
+            s.Service_ID as service_id,
+            s.Service_Type_Code as service_type_code,
+            p.Participant_ID as p_id,
+            p.Participant_Type_Code as p_type_code,
+            p.Participant_Details as p_details
+        FROM
+            Events e
+        LEFT JOIN Services s ON e.Service_ID = s.Service_ID
+        LEFT JOIN Participants_in_Events pie ON e.Event_ID = pie.Event_ID
+        LEFT JOIN Participants p ON pie.Participant_ID = p.Participant_ID
+        WHERE
+            e.Event_ID = #{eventId}
+    </select>
+</mapper>

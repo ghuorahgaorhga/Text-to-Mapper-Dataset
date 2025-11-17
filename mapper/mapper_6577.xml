@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.workshoppaper.mapper.SubmissionMapper">
+    <resultMap id="SubmissionResultMap_7df8188e-5577-43a5-a0c7-081b8fafc22b" type="com.workshoppaper.entity.SubmissionEntity">
+        <id column="Submission_ID" property="submissionId"/>
+        <result column="Scores" property="scores"/>
+        <result column="Author" property="author"/>
+        <result column="College" property="college"/>
+    </resultMap>
+
+    <select id="findSubmissionsByCollegesAndMinScore_b9efdf1b-ca6a-4223-8fac-0204401bddf7" parameterType="map" resultMap="SubmissionResultMap_7df8188e-5577-43a5-a0c7-081b8fafc22b">
+        SELECT
+            Submission_ID, Scores, Author, College
+        FROM
+            submission
+        <where>
+            <if test="minScore != null">
+                Scores &gt; #{minScore}
+            </if>
+            <if test="collegeList != null and !collegeList.isEmpty()">
+                AND College IN
+                <foreach close=")" collection="collegeList" item="collegeName" open="(" separator=",">
+                    #{collegeName}
+                </foreach>
+            </if>
+        </where>
+    </select>
+</mapper>

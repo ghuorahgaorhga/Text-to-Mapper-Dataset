@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.device.mapper.ShopMapper">
+    
+  
+    <select id="getShopOpenInfo_b4665811-7dc3-4cd5-9ffc-1b75eb4067c2" parameterType="java.lang.String" resultMap="getShopOpenInfoMap_fd78fa08-eafe-42a2-bc36-1850c55f9da3">
+    SELECT Open_Date, Open_Year 
+    FROM shop 
+    WHERE Shop_Name = #{shopName}
+  </select>
+    
+
+    <resultMap id="getShopOpenInfoMap_fd78fa08-eafe-42a2-bc36-1850c55f9da3" type="com.device.entity.ShopEntity">
+        <result column="Open_Date" property="openDate"/>
+        <result column="Open_Year" property="openYear"/>
+    </resultMap>
+</mapper>

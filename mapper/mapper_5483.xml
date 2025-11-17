@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.movie2.mapper.MoviesMapper">
+    <select id="selectMovieTitles_e406bc0d-7055-4138-b956-c6ea844beec2" resultType="java.lang.String">
+        SELECT title FROM movies
+    </select>
+</mapper>

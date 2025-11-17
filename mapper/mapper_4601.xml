@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.onlineexams.mapper.StudentsMapper">
+	
+    
+	<select id="listGenderCount_6c0b6d37-1af2-4425-accf-4f1564f40634" resultMap="listGenderCountMap_78163116-468b-41b1-9831-28b3be96bade">
+        SELECT Gender_MFU, COUNT(*)
+        FROM Students
+        GROUP BY Gender_MFU
+    </select>
+	
+
+	<resultMap id="listGenderCountMap_78163116-468b-41b1-9831-28b3be96bade" type="java.util.Map">
+		<result column="Gender_MFU" property="genderMfu"/>
+		<result column="COUNT(*)" property="studentCount"/>
+	</resultMap>
+</mapper>

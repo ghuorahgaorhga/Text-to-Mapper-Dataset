@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bookpress.mapper.AuthorMapper">
+  <select id="countAuthorsUnderAge_c053708a-03b4-41ee-91cf-901938459af0" parameterType="java.lang.Integer" resultType="java.lang.Integer">
+    SELECT count(*) FROM author WHERE age &lt; #{age}
+  </select>
+</mapper>

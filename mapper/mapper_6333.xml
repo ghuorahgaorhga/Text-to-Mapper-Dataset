@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college2.mapper.StudentEntityMapper">
+    <resultMap id="StudentWithTakesResultMap_b92c0d0a-f60f-43bd-9967-4d975f1f677b" type="com.college2.entity.StudentEntity">
+        <id column="s_id" property="iD"/>
+        <result column="s_name" property="name"/>
+        <result column="s_dept_name" property="deptName"/>
+        <result column="s_tot_cred" property="totCred"/>
+        <collection ofType="com.college2.entity.TakesEntity" property="takesList">
+            <result column="t_course_id" property="courseId"/>
+            <result column="t_sec_id" property="secId"/>
+            <result column="t_semester" property="semester"/>
+            <result column="t_year" property="year"/>
+            <result column="t_grade" property="grade"/>
+        </collection>
+    </resultMap>
+
+    <select id="findStudentsInBatchWithTakes_94d3396f-d438-41dc-b18e-744d83aecff6" parameterType="java.util.List" resultMap="StudentWithTakesResultMap_b92c0d0a-f60f-43bd-9967-4d975f1f677b">
+        SELECT
+            s.ID as s_id,
+            s.name as s_name,
+            s.dept_name as s_dept_name,
+            s.tot_cred as s_tot_cred,
+            t.course_id as t_course_id,
+            t.sec_id as t_sec_id,
+            t.semester as t_semester,
+            t.year as t_year,
+            t.grade as t_grade
+        FROM
+            student s
+        LEFT JOIN
+            takes t ON s.ID = t.ID
+        WHERE
+            s.ID IN
+        <foreach close=")" collection="list" item="studentId" open="(" separator=",">
+            #{studentId}
+        </foreach>
+    </select>
+</mapper>

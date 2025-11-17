@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gascompany.mapper.CompanyMapper">
+    
+
+  
+    <select id="listCompanies_ff358687-265c-427d-b642-2c5015ef5d2f" resultMap="listCompaniesMap_ec648831-2ad7-4375-a471-686932c2bbd9">
+    SELECT company , rank
+    FROM company
+    ORDER BY sales_billion DESC
+  </select>
+    
+
+
+    <resultMap id="listCompaniesMap_ec648831-2ad7-4375-a471-686932c2bbd9" type="com.gascompany.entity.CompanyEntity">
+        <result column="company" property="company"/>
+        <result column="rank" property="rank"/>
+    </resultMap>
+</mapper>

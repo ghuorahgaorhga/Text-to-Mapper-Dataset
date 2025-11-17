@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandinvoices.mapper.Customers">
+	
+  
+	<select id="getCustomersCountByGender_4ec090e1-e28a-4cae-abe1-539d294de16f" resultMap="getCustomersCountByGenderMap_7d72a019-6583-4c51-a62b-83901979e77b">
+    SELECT gender, count(*)
+    FROM Customers
+    GROUP BY gender
+  </select>
+	
+
+	<resultMap id="getCustomersCountByGenderMap_7d72a019-6583-4c51-a62b-83901979e77b" type="java.util.Map">
+		<result column="gender" property="gender"/>
+		<result column="count(*)" property="customerCount"/>
+	</resultMap>
+</mapper>

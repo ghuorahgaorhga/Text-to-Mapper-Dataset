@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.boat1.mapper.BoatMapper">
+    
+    
+    <select id="findSailorsByBoatColor_a18ec8ca-c003-4baa-834a-17b45a2ad68c" parameterType="java.util.Map" resultMap="findSailorsByBoatColorMap_a7d72889-b38e-4a94-8bac-1647c29985ff">
+        SELECT DISTINCT T2.sid, T3.name
+        FROM Boats AS T1
+        JOIN Reserves AS T2 ON T1.bid = T2.bid
+        JOIN Sailors AS T3 ON T2.sid = T3.sid
+        WHERE T1.color = #{color1} OR T1.color = #{color2}
+    </select>
+    
+
+    <resultMap id="findSailorsByBoatColorMap_a7d72889-b38e-4a94-8bac-1647c29985ff" type="com.boat1.entity.SailorsEntity">
+        <result column="sid" property="sid"/>
+        <result column="name" property="name"/>
+    </resultMap>
+</mapper>

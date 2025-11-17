@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pilot1.mapper.PilotskillsMapper">
+	
+    
+	<select id="findNumberOfPlanesForEachType_540cf875-fc1b-4f08-be89-ebb1a4c47917" resultMap="findNumberOfPlanesForEachTypeMap_1d2cc8ce-a788-4ca8-a882-a1626b72195d">
+        SELECT count(*), plane_name 
+        FROM pilotskills 
+        GROUP BY plane_name
+    </select>
+	
+
+	<resultMap id="findNumberOfPlanesForEachTypeMap_1d2cc8ce-a788-4ca8-a882-a1626b72195d" type="java.util.Map">
+		<result column="count(*)" property="planeCount"/>
+		<result column="plane_name" property="planeName"/>
+	</resultMap>
+</mapper>

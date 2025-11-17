@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.assetsmaintenance.mapper.FaultSkillMapper">
+    <resultMap id="getFaultSkillDescriptionsMap_d7869d21-9dc7-4624-a6a8-38296b876157" type="com.assetsmaintenance.entity.PartFaultsEntity">
+        <result column="fault_short_name" property="faultShortName"/>
+        <collection ofType="com.assetsmaintenance.entity.SkillsEntity" property="skillsList">
+            <result column="skill_description" property="skillDescription"/>
+        </collection>
+    </resultMap>
+    <select id="getFaultSkillDescriptions_e16ddcf6-f83b-4983-b566-ce6312e90c22" resultMap="getFaultSkillDescriptionsMap_d7869d21-9dc7-4624-a6a8-38296b876157">
+        SELECT T1.fault_short_name, T3.skill_description
+        FROM Part_Faults AS T1
+        JOIN Skills_Required_To_Fix AS T2 ON T1.part_fault_id = T2.part_fault_id
+        JOIN Skills AS T3 ON T2.skill_id = T3.skill_id
+    </select>
+</mapper>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.movie1.mapper.RatingMapper">
+	
+  
+	<select id="findAverageRatingExcludingReviewer_98a1dafe-5fdb-407b-a6e5-9d3eae3959fe" parameterType="java.lang.String" resultMap="findAverageRatingExcludingReviewerMap_649616c8-6253-41b5-9e87-08b0f321a394">
+    SELECT mID, avg(stars)
+    FROM Rating 
+    WHERE mID NOT IN (
+      SELECT T1.mID 
+      FROM Rating AS T1 
+      JOIN Reviewer AS T2 ON T1.rID = T2.rID 
+      WHERE T2.name = #{reviewerName}
+    ) 
+    GROUP BY mID
+  </select>
+	
+
+	<resultMap id="findAverageRatingExcludingReviewerMap_649616c8-6253-41b5-9e87-08b0f321a394" type="java.util.Map">
+		<result column="mID" property="mId"/>
+		<result column="avg(stars)" property="averageStars"/>
+	</resultMap>
+</mapper>

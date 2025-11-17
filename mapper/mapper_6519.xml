@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.student1.mapper.ListEntityMapper">
+    <resultMap id="StudentAndTeacherResultMap_10edcad8-c59f-4138-ae95-f7677c5926ea" type="com.student1.entity.ListEntity">
+        <result column="student_lastName" property="lastName"/>
+        <result column="student_firstName" property="firstName"/>
+        <result column="grade" property="grade"/>
+        <association javaType="com.student1.entity.TeachersEntity" property="teachersEntity">
+            <result column="teacher_lastName" property="lastName"/>
+            <result column="teacher_firstName" property="firstName"/>
+        </association>
+    </resultMap>
+    <select id="findStudentsWithDynamicSort_8a5df299-952f-4cb1-b715-5a745df97681" parameterType="map" resultMap="StudentAndTeacherResultMap_10edcad8-c59f-4138-ae95-f7677c5926ea">
+        SELECT
+            l.LastName AS student_lastName,
+            l.FirstName AS student_firstName,
+            l.Grade AS grade,
+            t.LastName AS teacher_lastName,
+            t.FirstName AS teacher_firstName
+        FROM list l
+        JOIN teachers t ON l.Classroom = t.Classroom
+        WHERE l.Grade = #{grade}
+        ORDER BY
+        <choose>
+            <when test="sortBy == 'lastName'">
+                l.LastName ASC
+            </when>
+            <when test="sortBy == 'firstName'">
+                l.FirstName ASC
+            </when>
+            <otherwise>
+                l.Grade DESC, l.LastName ASC
+            </otherwise>
+        </choose>
+    </select>
+</mapper>

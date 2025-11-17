@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.warehouse1.mapper.BoxesMapper">
+    
+    
+    <select id="listAllBoxesSortedByValue_b520fd98-5554-46a5-9896-f70b987633f3" resultMap="listAllBoxesSortedByValueMap_72f52f0e-3a3d-4fc1-9275-36da78fdefdd">
+        SELECT code, contents FROM boxes ORDER BY value
+    </select>
+    
+
+    <resultMap id="listAllBoxesSortedByValueMap_72f52f0e-3a3d-4fc1-9275-36da78fdefdd" type="com.warehouse1.entity.BoxesEntity">
+        <result column="code" property="code"/>
+        <result column="contents" property="contents"/>
+    </resultMap>
+</mapper>

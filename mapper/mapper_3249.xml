@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customercomplaints.mapper.ProductsMapper">
+    <select id="selectProductPricesWithoutComplaints_4e5ce9fe-799f-4cc0-b8f7-b4fc893f23c0" resultType="java.lang.Double">
+        SELECT product_price FROM products WHERE product_id NOT IN (
+            SELECT product_id FROM complaints
+        )
+    </select>
+</mapper>

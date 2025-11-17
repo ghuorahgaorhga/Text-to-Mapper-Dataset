@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.headphonestore.mapper.HeadphoneEntityMapper">
+    <resultMap id="HeadphoneBaseResultMap_cf5dbb59-d0dc-4bdc-a26b-b20613381727" type="com.headphonestore.entity.HeadphoneEntity">
+        <id column="Headphone_ID" property="headphoneId"/>
+        <result column="Model" property="model"/>
+        <result column="Class" property="clazz"/>
+        <result column="Price" property="price"/>
+    </resultMap>
+
+    <select id="findHeadphonesByDynamicCriteria_d67f3384-0af1-4424-a335-32f6decb2891" parameterType="map" resultMap="HeadphoneBaseResultMap_cf5dbb59-d0dc-4bdc-a26b-b20613381727">
+        SELECT
+            Headphone_ID, Model, Class, Price
+        FROM
+            headphone
+        <where>
+            <if test="minPrice != null">
+                Price &gt;= #{minPrice}
+            </if>
+            <if test="maxPrice != null">
+                AND Price &lt;= #{maxPrice}
+            </if>
+            <if test="classList != null and !classList.isEmpty()">
+                AND Class IN
+                <foreach close=")" collection="classList" item="c" open="(" separator=",">
+                    #{c}
+                </foreach>
+            </if>
+        </where>
+        ORDER BY Price ASC
+    </select>
+</mapper>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.carroadrace.mapper.DriverMapper">
+	
+    
+	<select id="listConstructorsAndDriverCount_57f5719b-7123-4290-a767-cb0107f4c3f7" resultMap="listConstructorsAndDriverCountMap_c86f8e66-69d8-4aca-a507-651dbd4f8121">
+        SELECT CONSTRUCTOR, COUNT(*)
+        FROM driver
+        GROUP BY CONSTRUCTOR
+    </select>
+	
+
+	<resultMap id="listConstructorsAndDriverCountMap_c86f8e66-69d8-4aca-a507-651dbd4f8121" type="java.util.Map">
+		<result column="CONSTRUCTOR" property="constructor"/>
+		<result column="COUNT(*)" property="driverCount"/>
+	</resultMap>
+</mapper>

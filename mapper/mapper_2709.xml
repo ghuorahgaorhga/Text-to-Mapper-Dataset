@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.departmentstore.mapper.StaffMapper">
+    <select id="selectStaffWithMultipleJobs_db789af3-9af4-4881-9029-406d39f22549" resultType="java.lang.String">
+        SELECT T1.staff_name
+        FROM staff AS T1
+        JOIN staff_department_assignments AS T2 ON T1.staff_id = T2.staff_id
+        GROUP BY T2.staff_id
+        HAVING COUNT(*) &gt; 1
+    </select>
+</mapper>

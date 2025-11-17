@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackinggrantsforresearch.mapper.ProjectMapper">
+	
+
+  
+	<select id="getProjectStaffCount_56691d02-994a-4eaa-9691-7a7b70f07df4" resultMap="getProjectStaffCountMap_3f2a605e-1383-4430-903a-a57a2e537180">
+    SELECT T1.project_id, count(*)
+    FROM Project_Staff AS T1
+    JOIN Projects AS T2 ON T1.project_id = T2.project_id
+    GROUP BY T1.project_id
+    ORDER BY count(*) ASC
+  </select>
+	
+
+
+	<resultMap id="getProjectStaffCountMap_3f2a605e-1383-4430-903a-a57a2e537180" type="java.util.Map">
+		<result column="project_id" property="projectId"/>
+		<result column="count(*)" property="staffCount"/>
+	</resultMap>
+</mapper>

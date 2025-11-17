@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.universitybasketball.mapper.UniversityMapper">
+    <select id="getSchoolWithLargestEnrollment_0cba2f96-775f-44a7-b50f-1362a312affb" resultType="java.lang.Double">
+        SELECT founded FROM university
+        ORDER BY enrollment DESC
+        LIMIT 1
+    </select>
+</mapper>

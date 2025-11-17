@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoctrackingdb.mapper.RefLocationsMapper">
+    
+    
+    <select id="listAllLocationCodesAndNames_2f042e3b-9f6c-40d6-87e1-2a01ffdfe848" resultMap="listAllLocationCodesAndNamesMap_d1e21432-6f33-4e68-b80e-b917e5d0870e">
+        SELECT location_code, location_name FROM Ref_locations
+    </select>
+    
+
+    <resultMap id="listAllLocationCodesAndNamesMap_d1e21432-6f33-4e68-b80e-b917e5d0870e" type="com.credoctrackingdb.entity.RefLocationsEntity">
+        <result column="location_code" property="locationCode"/>
+        <result column="location_name" property="locationName"/>
+    </resultMap>
+</mapper>

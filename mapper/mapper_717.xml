@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gameinjury.mapper.GameMapper">
+    <select id="listGameDates_f16ab400-0005-414c-83a3-3f03bc539ea9" resultType="java.lang.String">
+        SELECT Date FROM game ORDER BY home_team DESC
+    </select>
+</mapper>

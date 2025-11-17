@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hospital1.mapper.ProceduresEntityMapper">
+    <resultMap id="ProceduresResultMap_7d967f61-6a75-4b43-bbb4-eaee3a19da88" type="com.hospital1.entity.ProceduresEntity">
+        <id column="Code" property="code"/>
+        <result column="Name" property="name"/>
+        <result column="Cost" property="cost"/>
+    </resultMap>
+
+    <select id="findProceduresByDynamicFilter_0866c141-eb7b-4f42-90f2-ce87814a3051" parameterType="map" resultMap="ProceduresResultMap_7d967f61-6a75-4b43-bbb4-eaee3a19da88">
+        SELECT Code, Name, Cost
+        FROM Procedures
+        <where>
+            <choose>
+                <when test="minCost != null and maxCost != null">
+                    Cost BETWEEN #{minCost} AND #{maxCost}
+                </when>
+                <when test="namePattern != null and namePattern != ''">
+                    Name LIKE '%' || #{namePattern} || '%'
+                </when>
+            </choose>
+        </where>
+    </select>
+</mapper>

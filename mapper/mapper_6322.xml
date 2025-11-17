@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.aircraft.mapper.AircraftEntityMapper">
+    <resultMap id="AircraftResultMap_1d968683-04d7-4c8c-98ba-ee5450203f93" type="com.aircraft.entity.AircraftEntity">
+        <id column="Aircraft_ID" property="aircraftId"/>
+        <result column="Aircraft" property="aircraft"/>
+        <result column="Description" property="description"/>
+        <result column="Max_Gross_Weight" property="maxGrossWeight"/>
+        <result column="Total_disk_area" property="totalDiskArea"/>
+        <result column="Max_disk_Loading" property="maxDiskLoading"/>
+    </resultMap>
+
+    <select id="findAircraftsByIds_c613599b-1182-458b-8e9d-4327d31ab67f" parameterType="java.util.List" resultMap="AircraftResultMap_1d968683-04d7-4c8c-98ba-ee5450203f93">
+        SELECT 
+            Aircraft_ID, Aircraft, Description, Max_Gross_Weight, Total_disk_area, Max_disk_Loading
+        FROM `aircraft`
+        WHERE Aircraft_ID IN
+        <foreach close=")" collection="list" item="id" open="(" separator=",">
+            #{id}
+        </foreach>
+    </select>
+</mapper>

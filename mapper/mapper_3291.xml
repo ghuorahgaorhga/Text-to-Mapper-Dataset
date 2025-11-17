@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackingsharetransactions.mapper.LotsMapper">
+    <select id="selectLotDetailsByInvestorDetails_ad8f01d0-b6e1-4436-9c25-8cb9fbd61c8e" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT T2.lot_details 
+        FROM INVESTORS AS T1 
+        JOIN LOTS AS T2 
+        ON  T1.investor_id  =  T2.investor_id 
+        WHERE T1.Investor_details  =  #{investorDetails}
+    </select>
+</mapper>

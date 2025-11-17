@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.railway.mapper.ManagerMapper">
+    <select id="selectCountriesByAge_0f9931b7-c351-4df1-b2d7-363346cb9933" parameterType="java.util.Map" resultType="java.lang.String">
+      SELECT Country
+      FROM manager
+      WHERE Age  &gt;  #{ageAbove} OR Age  &lt;  #{ageBelow}
+    </select>
+  </mapper>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight1.mapper.FlightMapper">
+    
+    
+    <select id="getFlightDatesByOriginAndDestination_23361dd8-bed3-4e32-a60d-1ab37c3a2b42" parameterType="java.util.Map" resultMap="getFlightDatesByOriginAndDestinationMap_81ba1225-f2b7-4497-b84a-a87668358c2b">
+        SELECT departure_date, arrival_date 
+        FROM Flight 
+        WHERE origin = #{origin} 
+          AND destination = #{destination}
+    </select>
+    
+
+    <resultMap id="getFlightDatesByOriginAndDestinationMap_81ba1225-f2b7-4497-b84a-a87668358c2b" type="com.flight1.entity.FlightEntity">
+        <result column="departure_date" property="departureDate"/>
+        <result column="arrival_date" property="arrivalDate"/>
+    </resultMap>
+</mapper>

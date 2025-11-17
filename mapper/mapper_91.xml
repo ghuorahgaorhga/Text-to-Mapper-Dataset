@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bike1.mapper.MyMapper">
+
+  <select id="getTripWithLargestStartStationDockCount_484b4597-3a56-45c7-8188-37de935df9a4" resultType="java.lang.Integer">
+    SELECT T1.id
+    FROM trip AS T1
+    JOIN station AS T2 ON T1.start_station_id = T2.id
+    ORDER BY T2.dock_count DESC
+    LIMIT 1
+  </select>
+
+</mapper>

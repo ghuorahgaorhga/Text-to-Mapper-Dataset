@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.insurancefnol.mapper.SettlementsMapper">
+	
+    
+	<select id="getTotalAndAverageSettlementAmount_be08fada-ce72-4fd2-a767-ca8694467557" resultMap="getTotalAndAverageSettlementAmountMap_d382388c-8ed8-4591-81cc-500363951a5f">
+        SELECT sum(settlement_amount), avg(settlement_amount) 
+        FROM settlements
+    </select>
+	
+
+	<resultMap id="getTotalAndAverageSettlementAmountMap_d382388c-8ed8-4591-81cc-500363951a5f" type="java.util.Map">
+		<result column="sum(settlement_amount)" property="totalAmount"/>
+		<result column="avg(settlement_amount)" property="averageAmount"/>
+	</resultMap>
+</mapper>

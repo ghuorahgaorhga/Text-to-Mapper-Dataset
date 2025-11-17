@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.game1.mapper.VideoGamesMapper">
+    
+    
+    <select id="selectAllVideoGamesOrderedByName_a04d8c17-bbfa-4ffd-8b48-403496a53a50" resultMap="selectAllVideoGamesOrderedByNameMap_a1793f1a-4311-4dc8-909b-b499db79b6f2">
+        SELECT gname, gtype
+        FROM Video_games
+        ORDER BY gname
+    </select>
+    
+
+    <resultMap id="selectAllVideoGamesOrderedByNameMap_a1793f1a-4311-4dc8-909b-b499db79b6f2" type="com.game1.entity.VideoGamesEntity">
+        <result column="gname" property="gName"/>
+        <result column="gtype" property="gType"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wine1.mapper.AppellationsEntityMapper">
+    <resultMap id="AppellationWithWinesResultMap_a5eddd9f-8ac9-4743-ac2f-9fcf6789ef48" type="com.wine1.entity.AppellationsEntity">
+        <id column="appel_no" property="no"/>
+        <result column="appel_appelation" property="appelation"/>
+        <result column="appel_county" property="county"/>
+        <collection ofType="com.wine1.entity.WineEntity" property="wineList">
+            <id column="wine_no" property="no"/>
+            <result column="wine_name" property="name"/>
+            <result column="wine_winery" property="winery"/>
+            <result column="wine_score" property="score"/>
+        </collection>
+    </resultMap>
+
+    <select id="findAppelationsAndWinesInCounties_5f0899ce-9f81-4e0f-a329-31abe73a5868" parameterType="map" resultMap="AppellationWithWinesResultMap_a5eddd9f-8ac9-4743-ac2f-9fcf6789ef48">
+        SELECT
+            a.No as appel_no, a.Appelation as appel_appelation, a.County as appel_county,
+            w.No as wine_no, w.Name as wine_name, w.Winery as wine_winery, w.Score as wine_score
+        FROM
+            appellations a
+        LEFT JOIN
+            wine w ON a.Appelation = w.Appelation
+        <where>
+            <if test="countyList != null and !countyList.isEmpty()">
+                a.County IN
+                <foreach close=")" collection="countyList" item="county" open="(" separator=",">
+                    #{county}
+                </foreach>
+            </if>
+        </where>
+    </select>
+</mapper>

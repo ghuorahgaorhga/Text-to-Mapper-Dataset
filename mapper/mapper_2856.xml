@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer2.mapper.CollegeMapper">
+    
+    
+    <select id="getCollegesWithEnrGreaterThanFLState_8a364c56-bc1a-49a2-ae3c-b9fdbd5704f3" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT cName 
+        FROM college 
+        WHERE enr &gt; (
+            SELECT max(enr) 
+            FROM college 
+            WHERE state = #{state}
+        )
+    </select>
+
+</mapper>

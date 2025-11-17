@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocandcollections.mapper.CollectionMapper">
+	
+    
+	<select id="listCollectionSubsetDetails_d2f8f9da-f488-4432-85e3-d996165384ce" resultMap="listCollectionSubsetDetailsMap_b2b306dd-00ba-4551-a71f-63199223c5c2">
+        SELECT T2.Collection_Subset_ID,
+               T1.Collection_Subset_Name,
+               count(*)
+        FROM Collection_Subsets AS T1
+        JOIN Collection_Subset_Members AS T2 
+        ON T1.Collection_Subset_ID = T2.Collection_Subset_ID
+        GROUP BY T2.Collection_Subset_ID
+    </select>
+	
+
+	<resultMap id="listCollectionSubsetDetailsMap_b2b306dd-00ba-4551-a71f-63199223c5c2" type="java.util.Map">
+		<result column="Collection_Subset_ID" property="collectionSubsetId"/>
+		<result column="Collection_Subset_Name" property="collectionSubsetName"/>
+		<result column="count(*)" property="collectionCount"/>
+	</resultMap>
+</mapper>

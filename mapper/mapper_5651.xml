@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.advertisingagencies.mapper.StaffMapper">
+    
+    
+    <select id="selectStaffWithSDetails_9786fc1c-5b68-4baf-a4b3-59e410262b72" parameterType="java.lang.String" resultMap="selectStaffWithSDetailsMap_685c45d5-e2f4-4cf5-8ccb-e5f7c35cd07c">
+        SELECT staff_id, staff_details 
+        FROM staff 
+        WHERE staff_details LIKE '%' || #{searchTerm} || '%'
+        GROUP BY staff_id 
+        HAVING count(*) &gt;= 1
+    </select>
+    
+
+    <resultMap id="selectStaffWithSDetailsMap_685c45d5-e2f4-4cf5-8ccb-e5f7c35cd07c" type="com.advertisingagencies.entity.StaffEntity">
+        <result column="staff_id" property="staffId"/>
+        <result column="staff_details" property="staffDetails"/>
+    </resultMap>
+</mapper>

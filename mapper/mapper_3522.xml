@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cityrecord.mapper.CityMapper">
+
+    <select id="getCityWithHighestPopulationGDP_b7b991a1-f4c3-4cfe-bc5d-5f1049921000" resultType="java.lang.Double">
+        SELECT gdp 
+        FROM city 
+        ORDER BY Regional_Population DESC 
+        LIMIT 1
+    </select>
+
+</mapper>

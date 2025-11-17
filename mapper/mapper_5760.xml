@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandproductscontacts.mapper.ProductsEntityMapper">
+    <resultMap id="ProductWithOrderItemsResultMap_5540e708-6a31-4147-8d63-b2c2b1914130" type="com.customersandproductscontacts.entity.ProductsEntity">
+        <id column="p_product_id" property="productId"/>
+        <result column="p_product_name" property="productName"/>
+        <result column="p_product_price" property="productPrice"/>
+        <result column="p_product_type_code" property="productTypeCode"/>
+        <collection ofType="com.customersandproductscontacts.entity.OrderItemsEntity" property="orderItemsList">
+            <id column="oi_order_item_id" property="orderItemId"/>
+            <result column="oi_order_id" property="orderId"/>
+            <result column="oi_order_quantity" property="orderQuantity"/>
+        </collection>
+    </resultMap>
+
+    <select id="findProductsByDynamicCriteria_0b770342-a798-4fe4-b08d-17357ef58d36" parameterType="map" resultMap="ProductWithOrderItemsResultMap_5540e708-6a31-4147-8d63-b2c2b1914130">
+        SELECT
+            p.product_id as p_product_id,
+            p.product_name as p_product_name,
+            p.product_price as p_product_price,
+            p.product_type_code as p_product_type_code,
+            oi.order_item_id as oi_order_item_id,
+            oi.order_id as oi_order_id,
+            oi.order_quantity as oi_order_quantity
+        FROM
+            Products p
+        LEFT JOIN
+            Order_Items oi ON p.product_id = oi.product_id
+        <where>
+            <if test="productTypeCode != null and productTypeCode != ''">
+                p.product_type_code = #{productTypeCode}
+            </if>
+            <if test="productNames != null and !productNames.isEmpty()">
+                AND p.product_name IN
+                <foreach close=")" collection="productNames" item="name" open="(" separator=",">
+                    #{name}
+                </foreach>
+            </if>
+        </where>
+    </select>
+</mapper>

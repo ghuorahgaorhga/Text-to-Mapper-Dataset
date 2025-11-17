@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.ItemMapper">
+    
+    
+    <select id="findItemsWithHigherThanAverageRating_081e95eb-a9cf-4021-81ec-d9edf2833165" resultType="java.lang.String">
+      SELECT T1.title
+      FROM item AS T1
+      JOIN review AS T2 ON T1.i_id = T2.i_id
+      WHERE T2.rating &gt; (SELECT avg(rating) FROM review)
+    </select>
+
+</mapper>

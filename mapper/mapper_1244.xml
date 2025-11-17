@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pilotrecord.mapper.PilotMapper">
+    <select id="listPilotsWithoutRecord_dde03cc5-86af-48c9-b720-43a0a44db7c5" resultType="java.lang.String">
+        SELECT Pilot_name 
+        FROM pilot 
+        WHERE Pilot_ID NOT IN (SELECT Pilot_ID FROM pilot_record)
+    </select>
+</mapper>

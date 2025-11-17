@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sakila1.mapper.StaffMapper">
+    
+
+  
+    <select id="selectStaffWithLeastPayments_85a6698a-f090-4223-a034-85604db95762" resultMap="selectStaffWithLeastPaymentsMap_c0ad0498-afc7-4294-9cb7-f8a65e16992c">
+    SELECT T1.first_name, T1.last_name, T1.staff_id
+    FROM staff AS T1
+    JOIN payment AS T2 ON T1.staff_id = T2.staff_id
+    GROUP BY T1.staff_id
+    ORDER BY count(*) ASC
+    LIMIT 1
+  </select>
+    
+
+
+    <resultMap id="selectStaffWithLeastPaymentsMap_c0ad0498-afc7-4294-9cb7-f8a65e16992c" type="com.sakila1.entity.StaffEntity">
+        <result column="first_name" property="firstName"/>
+        <result column="last_name" property="lastName"/>
+        <result column="staff_id" property="staffId"/>
+    </resultMap>
+</mapper>

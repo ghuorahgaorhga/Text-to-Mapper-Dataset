@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.apartmentrentals.mapper.GuestsMapper">
+    <resultMap id="GuestWithBookingsResultMap_9caf3b4b-c1da-4ecc-841c-a6b69a9dda40" type="com.apartmentrentals.entity.GuestsEntity">
+        <id column="guest_id" property="guestId"/>
+        <result column="guest_first_name" property="guestFirstName"/>
+        <result column="guest_last_name" property="guestLastName"/>
+        <result column="gender_code" property="genderCode"/>
+        <collection ofType="com.apartmentrentals.entity.ApartmentBookingsEntity" property="apartmentBookingsList">
+            <id column="apt_booking_id" property="aptBookingId"/>
+            <result column="booking_status_code" property="bookingStatusCode"/>
+            <result column="booking_start_date" property="bookingStartDate"/>
+        </collection>
+    </resultMap>
+
+    <select id="findGuestsAndBookingsByIds_7f8c3166-9507-4ed1-8dd2-a50405b3b87d" parameterType="java.util.List" resultMap="GuestWithBookingsResultMap_9caf3b4b-c1da-4ecc-841c-a6b69a9dda40">
+        SELECT
+            g.guest_id, g.guest_first_name, g.guest_last_name, g.gender_code,
+            ab.apt_booking_id, ab.booking_status_code, ab.booking_start_date
+        FROM Guests g
+        LEFT JOIN Apartment_Bookings ab ON g.guest_id = ab.guest_id
+        WHERE g.guest_id IN
+        <foreach close=")" collection="list" item="id" open="(" separator=",">
+            #{id}
+        </foreach>
+    </select>
+</mapper>

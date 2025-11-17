@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pokerplayer.mapper.PokerPlayerMapper">
+    <select id="getHighestEarningMoneyRank_9c9fe13e-12cb-4aa4-965d-1bb3dd02b5b1" resultType="java.lang.Double">
+        SELECT Money_Rank FROM poker_player ORDER BY Earnings DESC LIMIT 1
+    </select>
+</mapper>

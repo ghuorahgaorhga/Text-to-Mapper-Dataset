@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackingorders.mapper.OrdersMapper">
+    
+
+  
+    <select id="getOrderPlacementDate_71e9f6dc-275a-44e0-9a2a-56de9a0bede4" parameterType="java.lang.Integer" resultType="java.lang.String">
+    SELECT T1.date_order_placed
+    FROM orders AS T1
+    JOIN shipments AS T2 ON T1.order_id = T2.order_id
+    WHERE T2.invoice_number = #{invoiceNumber}
+  </select>
+</mapper>

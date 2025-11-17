@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pokerplayer.mapper.PeopleMapper">
+    <resultMap id="PeopleWithPokerPlayerResultMap_faf1c533-26c3-460f-9b83-eb48243db003" type="com.pokerplayer.entity.PeopleEntity">
+        <id column="p_people_id" property="peopleId"/>
+        <result column="p_name" property="name"/>
+        <result column="p_nationality" property="nationality"/>
+        <association javaType="com.pokerplayer.entity.PokerPlayerEntity" property="pokerPlayerEntity">
+            <id column="pp_poker_player_id" property="pokerPlayerId"/>
+            <result column="pp_earnings" property="earnings"/>
+            <result column="pp_best_finish" property="bestFinish"/>
+        </association>
+    </resultMap>
+
+    <select id="findPeopleWithPokerStats_74aab724-561d-4ee5-9ba4-c98c8aa0b367" parameterType="map" resultMap="PeopleWithPokerPlayerResultMap_faf1c533-26c3-460f-9b83-eb48243db003">
+        SELECT
+            T1.People_ID as p_people_id,
+            T1.Name as p_name,
+            T1.Nationality as p_nationality,
+            T2.Poker_Player_ID as pp_poker_player_id,
+            T2.Earnings as pp_earnings,
+            T2.Best_Finish as pp_best_finish
+        FROM
+            people T1
+        LEFT JOIN
+            poker_player T2 ON T1.People_ID = T2.People_ID
+        <where>
+            <if test="minHeight != null">
+                T1.Height &gt; #{minHeight}
+            </if>
+            <if test="nationality != null">
+                AND T1.Nationality = #{nationality}
+            </if>
+        </where>
+    </select>
+</mapper>

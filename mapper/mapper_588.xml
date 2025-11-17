@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.matchseason.mapper.MatchSeasonMapper">
+
+  <select id="selectDistinctPositionsByColleges_c7183e62-c572-400e-b736-8f7296626d70" parameterType="java.util.Map" resultType="java.lang.String">
+    SELECT DISTINCT POSITION FROM match_season
+    WHERE College = #{country1} OR College = #{country2}
+  </select>
+
+</mapper>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.productcatalog.mapper.AttributeDefinitionsMapper">
+  <select id="findAttributeDataTypesWithMoreThanThreeDefinitions_90d92d04-6033-46bd-8f0e-0de89d679a38" resultType="java.lang.String">
+    SELECT attribute_data_type
+    FROM Attribute_Definitions
+    GROUP BY attribute_data_type
+    HAVING count(*)  &gt;  3
+  </select>
+</mapper>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.companyoffice.mapper.CompaniesEntityMapper">
+    <resultMap id="CompanyWithLocationsResultMap_b082e69f-dedb-4513-801f-b67006f98c62" type="com.companyoffice.entity.CompaniesEntity">
+        <id column="company_id" property="id"/>
+        <result column="company_name" property="name"/>
+        <result column="company_hq" property="headquarters"/>
+        <result column="company_industry" property="industry"/>
+        <collection ofType="com.companyoffice.entity.OfficeLocationsEntity" property="officeLocationsList">
+            <result column="move_in_year" property="moveInYear"/>
+            <association javaType="com.companyoffice.entity.BuildingsEntity" property="buildingsEntity">
+                <id column="building_id" property="id"/>
+                <result column="building_name" property="name"/>
+                <result column="building_city" property="city"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findCompaniesByCriteria_3ede4f69-75f1-40f5-93bb-2fcef6c49065" parameterType="map" resultMap="CompanyWithLocationsResultMap_b082e69f-dedb-4513-801f-b67006f98c62">
+        SELECT
+            c.id as company_id, c.name as company_name, c.Headquarters as company_hq, c.Industry as company_industry,
+            ol.move_in_year, b.id as building_id, b.name as building_name, b.City as building_city
+        FROM Companies c
+        LEFT JOIN Office_locations ol ON c.id = ol.company_id
+        LEFT JOIN buildings b ON ol.building_id = b.id
+        <where>
+            <if test="industry != null and industry != ''">
+                c.Industry = #{industry}
+            </if>
+            <if test="headquarters != null and headquarters != ''">
+                AND c.Headquarters = #{headquarters}
+            </if>
+        </where>
+        ORDER BY c.name
+    </select>
+</mapper>

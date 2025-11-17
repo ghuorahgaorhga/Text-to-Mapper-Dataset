@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight2.mapper.AirlinesMapper">
+    
+    
+    <select id="findAirlineWithFewestFlights_42cb68a3-c7f1-4264-872b-9adf943d1bd4" resultMap="findAirlineWithFewestFlightsMap_6a42de5c-b73d-4b3b-9b36-153d60f8579e">
+        SELECT T1.Abbreviation, T1.Country
+        FROM AIRLINES AS T1
+        JOIN FLIGHTS AS T2 ON T1.uid = T2.Airline
+        GROUP BY T1.Airline
+        ORDER BY count(*)
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="findAirlineWithFewestFlightsMap_6a42de5c-b73d-4b3b-9b36-153d60f8579e" type="com.flight2.entity.AirlinesEntity">
+        <result column="Abbreviation" property="abbreviation"/>
+        <result column="Country" property="country"/>
+    </resultMap>
+</mapper>

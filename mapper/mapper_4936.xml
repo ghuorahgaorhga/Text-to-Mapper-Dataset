@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.address1.mapper.StudentMapper">
+    <select id="selectNonUSStudents_c1f02c43-3afe-4257-80ea-5506ba20e383" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT StuID 
+        FROM Student 
+        EXCEPT
+        SELECT StuID 
+        FROM City AS T1 
+        JOIN Student AS T2 ON T1.city_code = T2.city_code 
+        WHERE T1.country = #{country}
+    </select>
+</mapper>

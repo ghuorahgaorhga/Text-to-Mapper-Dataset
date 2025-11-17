@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoccontrolsystems.mapper.DocumentsMapper">
+    <resultMap id="DocumentWithDetailsResultMap_7ad1f28a-b31b-4321-a5ba-9942ff9cb71c" type="com.credoccontrolsystems.entity.DocumentsEntity">
+        <id column="doc_document_id" property="documentId"/>
+        <result column="doc_document_status_code" property="documentStatusCode"/>
+        <result column="doc_document_type_code" property="documentTypeCode"/>
+        <result column="doc_shipping_agent_code" property="shippingAgentCode"/>
+        <result column="doc_receipt_date" property="receiptDate"/>
+        <result column="doc_receipt_number" property="receiptNumber"/>
+        <result column="doc_other_details" property="otherDetails"/>
+        <association javaType="com.credoccontrolsystems.entity.RefDocumentTypesEntity" property="refDocumentTypesEntity">
+            <id column="rdt_document_type_code" property="documentTypeCode"/>
+            <result column="rdt_document_type_description" property="documentTypeDescription"/>
+        </association>
+        <association javaType="com.credoccontrolsystems.entity.RefDocumentStatusEntity" property="refDocumentStatusEntity">
+            <id column="rds_document_status_code" property="documentStatusCode"/>
+            <result column="rds_document_status_description" property="documentStatusDescription"/>
+        </association>
+        <collection ofType="com.credoccontrolsystems.entity.DocumentDraftsEntity" property="documentDraftsList">
+            <id column="dd_draft_number" property="draftNumber"/>
+            <result column="doc_document_id" property="documentId"/>
+            <result column="dd_draft_details" property="draftDetails"/>
+        </collection>
+    </resultMap>
+
+    <select id="findDocumentDetailsById_f8aa1ef5-baeb-422a-b999-74542ae05ef5" parameterType="java.lang.Integer" resultMap="DocumentWithDetailsResultMap_7ad1f28a-b31b-4321-a5ba-9942ff9cb71c">
+        SELECT
+            d.document_id as doc_document_id,
+            d.document_status_code as doc_document_status_code,
+            d.document_type_code as doc_document_type_code,
+            d.shipping_agent_code as doc_shipping_agent_code,
+            d.receipt_date as doc_receipt_date,
+            d.receipt_number as doc_receipt_number,
+            d.other_details as doc_other_details,
+            rdt.document_type_code as rdt_document_type_code,
+            rdt.document_type_description as rdt_document_type_description,
+            rds.document_status_code as rds_document_status_code,
+            rds.document_status_description as rds_document_status_description,
+            dd.draft_number as dd_draft_number,
+            dd.draft_details as dd_draft_details
+        FROM
+            Documents d
+        LEFT JOIN Ref_Document_Types rdt ON d.document_type_code = rdt.document_type_code
+        LEFT JOIN Ref_Document_Status rds ON d.document_status_code = rds.document_status_code
+        LEFT JOIN Document_Drafts dd ON d.document_id = dd.document_id
+        WHERE
+            d.document_id = #{value}
+    </select>
+</mapper>

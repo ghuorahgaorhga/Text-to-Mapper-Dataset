@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.stormrecord.mapper.StormMapper">
+  <resultMap id="selectStormWithGreatestAffectedRegionsMap_daa9a946-167a-4321-b772-6ef9bfce064e" type="com.stormrecord.entity.StormEntity">
+    <result column="name" property="name"/>
+    <result column="max_speed" property="maxSpeed"/>
+  </resultMap>
+  <select id="selectStormWithGreatestAffectedRegions_6ac84d77-7c1a-44be-a47e-0603e6af4226" resultMap="selectStormWithGreatestAffectedRegionsMap_daa9a946-167a-4321-b772-6ef9bfce064e">
+    SELECT 
+      T1.name, 
+      T1.max_speed 
+    FROM 
+      storm AS T1 
+    JOIN 
+      affected_region AS T2 ON T1.storm_id = T2.storm_id 
+    GROUP BY 
+      T1.storm_id 
+    ORDER BY 
+      count(*) DESC 
+    LIMIT 
+      1
+  </select>
+</mapper>

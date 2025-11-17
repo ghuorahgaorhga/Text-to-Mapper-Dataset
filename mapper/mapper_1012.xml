@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gymnast.mapper.PeopleMapper">
+    <select id="selectTop5OldestPeople_e8c22e14-f6ab-4677-a2da-6efda7607d99" resultType="java.lang.String">
+        SELECT Name FROM People ORDER BY Age DESC LIMIT 5
+    </select>
+</mapper>

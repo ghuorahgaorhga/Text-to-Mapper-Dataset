@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.store1.mapper.CustomerMapper">
+  <select id="countOrdersByCustomerName_3d529bc7-76fd-4033-8fbe-729d7eeb5ae5" parameterType="com.store1.entity.EmployeesEntity" resultType="java.lang.Integer">
+    SELECT count(*)
+    FROM customers AS T1
+    JOIN invoices AS T2 ON T1.id = T2.customer_id
+    WHERE T1.first_name = #{firstName} AND T1.last_name = #{lastName}
+  </select>
+</mapper>

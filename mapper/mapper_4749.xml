@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crestudentsinformationsystems.mapper.StudentsMapper">
+	
+    
+	<select id="getStudentCourseCount_83d1e49d-4446-46be-9b44-c3903da39ed8" resultMap="getStudentCourseCountMap_e5d5573a-9d5a-4862-9fdb-72011c6e6806">
+        SELECT T1.student_id, T1.bio_data, count(*)
+        FROM Students AS T1 
+        JOIN Classes AS T2 ON T1.student_id = T2.student_id 
+        GROUP BY T1.student_id
+    </select>
+	
+
+	<resultMap id="getStudentCourseCountMap_e5d5573a-9d5a-4862-9fdb-72011c6e6806" type="java.util.Map">
+		<result column="student_id" property="studentId"/>
+		<result column="bio_data" property="bioData"/>
+		<result column="count(*)" property="courseCount"/>
+	</resultMap>
+</mapper>

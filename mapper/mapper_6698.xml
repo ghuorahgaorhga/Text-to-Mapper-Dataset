@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ecommerce.mapper.ProductsEntityMapper">
+    <resultMap id="ProductResultMap_9f475314-3f6e-4506-90dd-e701606709d1" type="com.ecommerce.entity.ProductsEntity">
+        <id column="product_id" property="productId"/>
+        <result column="product_name" property="productName"/>
+        <result column="product_price" property="productPrice"/>
+        <result column="product_color" property="productColor"/>
+        <result column="product_size" property="productSize"/>
+        <result column="product_description" property="productDescription"/>
+    </resultMap>
+
+    <select id="findProductsByDynamicCriteria_6cd8f53a-9caa-4233-9564-e30261cbce2a" parameterType="map" resultMap="ProductResultMap_9f475314-3f6e-4506-90dd-e701606709d1">
+        SELECT
+            product_id, product_name, product_price, product_color, product_size, product_description
+        FROM Products
+        <where>
+            <if test="productName != null and productName != ''">
+                product_name LIKE '%' || #{productName} || '%'
+            </if>
+            <if test="productColor != null and productColor != ''">
+                AND product_color = #{productColor}
+            </if>
+            <if test="minPrice != null">
+                AND product_price &gt;= #{minPrice}
+            </if>
+            <if test="maxPrice != null">
+                AND product_price &lt;= #{maxPrice}
+            </if>
+        </where>
+        ORDER BY product_price ASC
+    </select>
+</mapper>

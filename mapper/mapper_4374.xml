@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.orchestra.mapper.OrchestraMapper">
+    <select id="selectRecordFormatsInAscendingOrder_d405ffe5-31bd-4815-b859-74996227496d" resultType="java.lang.String">
+        SELECT Major_Record_Format
+        FROM orchestra
+        GROUP BY Major_Record_Format
+        ORDER BY COUNT(*) ASC
+    </select>
+</mapper>

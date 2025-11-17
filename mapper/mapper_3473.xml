@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.rollercoaster.mapper.RollerCoasterMapper">
+    <select id="getMostCommonStatus_6819da48-99e6-46f9-ac78-c132134883b4" resultType="java.lang.String">
+        SELECT Status FROM roller_coaster 
+        GROUP BY Status 
+        ORDER BY COUNT(*) DESC 
+        LIMIT 1
+    </select>
+</mapper>

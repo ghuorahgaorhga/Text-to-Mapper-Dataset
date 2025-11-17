@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.universitybasketball.mapper.BasketballMatchMapper">
+    <resultMap id="MatchWithUniversityResultMap_8dfce0ba-1a92-4a39-b8c5-bcf9b1cfe44c" type="com.universitybasketball.entity.BasketballMatchEntity">
+        <id column="team_id" property="teamId"/>
+        <result column="team_name" property="teamName"/>
+        <association javaType="com.universitybasketball.entity.UniversityEntity" property="universityEntity">
+            <id column="uni_school_id" property="schoolId"/>
+            <result column="uni_school" property="school"/>
+            <result column="uni_location" property="location"/>
+        </association>
+    </resultMap>
+
+    <select id="findMatchesByTeamNames_88b0cd97-f6a2-446c-b3c4-f1bdcaae1a30" parameterType="java.util.List" resultMap="MatchWithUniversityResultMap_8dfce0ba-1a92-4a39-b8c5-bcf9b1cfe44c">
+        SELECT
+            bm.Team_ID as team_id,
+            bm.Team_Name as team_name,
+            u.School_ID as uni_school_id,
+            u.School as uni_school,
+            u.Location as uni_location
+        FROM
+            basketball_match bm
+        JOIN
+            university u ON bm.School_ID = u.School_ID
+        WHERE
+            bm.Team_Name IN
+        <foreach close=")" collection="list" item="teamName" open="(" separator=",">
+            #{teamName}
+        </foreach>
+    </select>
+</mapper>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customerscampaignsecommerce.mapper.MailshotCampaignsMapper">
+	
+    
+	<select id="getProductCategoriesWithCount_28399c55-f15b-4d4d-984b-0c0cead3ffdf" resultMap="getProductCategoriesWithCountMap_0137232c-d43e-4f23-a028-0c95e66a7b9d">
+        SELECT product_category, count(*)
+        FROM mailshot_campaigns
+        GROUP BY product_category
+    </select>
+	
+
+	<resultMap id="getProductCategoriesWithCountMap_0137232c-d43e-4f23-a028-0c95e66a7b9d" type="java.util.Map">
+		<result column="product_category" property="productCategory"/>
+		<result column="count(*)" property="productCount"/>
+	</resultMap>
+</mapper>

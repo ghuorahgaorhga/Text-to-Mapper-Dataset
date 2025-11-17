@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wrestler.mapper.WrestlerEntityMapper">
+    <resultMap id="WrestlerWithEliminationResultMap_4adf0a28-0446-4576-9f63-a620734230a1" type="com.wrestler.entity.WrestlerEntity">
+        <id column="w_id" property="wrestlerId"/>
+        <result column="w_name" property="name"/>
+        <association javaType="com.wrestler.entity.EliminationEntity" property="eliminationEntity">
+            <id column="e_id" property="eliminationId"/>
+            <result column="e_team" property="team"/>
+            <result column="e_eliminated_by" property="eliminatedBy"/>
+        </association>
+    </resultMap>
+
+    <select id="findWrestlersByIds_53160500-a7cf-489e-b651-646a72c05b0b" parameterType="java.util.List" resultMap="WrestlerWithEliminationResultMap_4adf0a28-0446-4576-9f63-a620734230a1">
+        SELECT
+            w.Wrestler_ID as w_id,
+            w.Name as w_name,
+            e.Elimination_ID as e_id,
+            e.Team as e_team,
+            e.Eliminated_By as e_eliminated_by
+        FROM
+            wrestler w
+        LEFT JOIN
+            Elimination e ON w.Wrestler_ID = e.Wrestler_ID
+        WHERE
+            w.Wrestler_ID IN
+        <foreach close=")" collection="list" item="id" open="(" separator=",">
+            #{id}
+        </foreach>
+    </select>
+</mapper>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.movie1.mapper.MovieMapper">
+	
+  
+	<select id="findMovieWithHighestAverageRating_31247616-0d3e-47fc-88db-8383222e46f4" resultMap="findMovieWithHighestAverageRatingMap_6c3e6758-eb82-4827-a9dd-129bfe71e826">
+    SELECT T2.title, avg(T1.stars)
+    FROM Rating AS T1
+    JOIN Movie AS T2 ON T1.mID = T2.mID
+    GROUP BY T1.mID
+    ORDER BY avg(T1.stars) DESC
+    LIMIT 1
+  </select>
+	
+
+	<resultMap id="findMovieWithHighestAverageRatingMap_6c3e6758-eb82-4827-a9dd-129bfe71e826" type="java.util.Map">
+		<result column="title" property="title"/>
+		<result column="avg(T1.stars)" property="averageRating"/>
+	</resultMap>
+</mapper>

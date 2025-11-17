@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.network2.entity.PersonfriendEntityMapper">
+  <select id="findFriendsOfFriends_3d7c9596-6411-4f7b-9c46-16f61c18f2b4" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT DISTINCT T4.name 
+    FROM PersonFriend AS T1 
+    JOIN Person AS T2 ON T1.name = T2.name 
+    JOIN PersonFriend AS T3 ON T1.friend = T3.name 
+    JOIN PersonFriend AS T4 ON T3.friend = T4.name 
+    WHERE T2.name = #{name} 
+    AND T4.name != #{name}
+  </select>
+</mapper>

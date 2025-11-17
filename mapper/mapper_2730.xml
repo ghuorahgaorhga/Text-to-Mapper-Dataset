@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.aircraft.mapper.AirportMapper">
+    
+    
+    <select id="getPassengersByAirportName_e2182a7e-7df9-44f9-94a0-00c525a81c14" parameterType="java.lang.String" resultMap="getPassengersByAirportNameMap_39b9f635-d333-4926-805a-ed6218524116">
+        SELECT International_Passengers, Domestic_Passengers
+        FROM airport
+        WHERE Airport_Name = #{airportName}
+    </select>
+    
+
+    <resultMap id="getPassengersByAirportNameMap_39b9f635-d333-4926-805a-ed6218524116" type="com.aircraft.entity.AirportEntity">
+        <result column="International_Passengers" property="internationalPassengers"/>
+        <result column="Domestic_Passengers" property="domesticPassengers"/>
+    </resultMap>
+</mapper>

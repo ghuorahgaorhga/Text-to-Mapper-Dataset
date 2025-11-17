@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.icfp1.mapper.AuthorsMapper">
+    
+    
+    <select id="findAuthorsByPaperTitle_00b766c5-a766-4730-8e08-746e6a6e2419" parameterType="java.lang.String" resultMap="findAuthorsByPaperTitleMap_3c0862a4-4234-4d3e-ba36-14b679649c24">
+        SELECT t1.fname, t1.lname 
+        FROM authors AS t1 
+        JOIN authorship AS t2 ON t1.authid = t2.authid 
+        JOIN papers AS t3 ON t2.paperid = t3.paperid 
+        WHERE t3.title = #{title}
+    </select>
+    
+
+    <resultMap id="findAuthorsByPaperTitleMap_3c0862a4-4234-4d3e-ba36-14b679649c24" type="com.icfp1.entity.AuthorsEntity">
+        <result column="fname" property="fname"/>
+        <result column="lname" property="lname"/>
+    </resultMap>
+</mapper>

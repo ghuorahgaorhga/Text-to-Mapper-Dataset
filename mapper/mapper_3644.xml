@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.scientist1.mapper.AssignedtoMapper">
+  <resultMap id="findLeastTimeProjectAndScientistsMap_20977fb9-dc9b-42e2-9b3e-1f6d356eeb01" type="com.scientist1.entity.ScientistsEntity">
+    <result column="scientistName" property="name"/>
+    <collection ofType="com.scientist1.entity.ProjectsEntity" property="projectsList">
+      <result column="projectName" property="name"/>
+    </collection>
+  </resultMap>
+  <select id="findLeastTimeProjectAndScientists_e777ac0a-85d3-4c8e-ae5f-d0ec181074f5" resultMap="findLeastTimeProjectAndScientistsMap_20977fb9-dc9b-42e2-9b3e-1f6d356eeb01">
+    SELECT T2.name as projectName, T3.name as scientistName
+    FROM assignedto AS T1
+    JOIN projects AS T2 ON T1.project = T2.code
+    JOIN scientists AS T3 ON T1.scientist = T3.SSN
+    WHERE T2.hours = (SELECT min(hours) FROM projects)
+  </select>
+</mapper>

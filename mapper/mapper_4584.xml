@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vehicledriver.mapper.DriverMapper">
+    
+    
+    <select id="getDriverDetailsByVehicleModel_883cc1fa-d7d7-41d3-abb5-04929e629891" parameterType="java.lang.String" resultMap="getDriverDetailsByVehicleModelMap_4c767d99-ee92-4495-9db3-0d24a86a03bd">
+        SELECT T1.name, T1.citizenship
+        FROM driver AS T1
+        JOIN vehicle_driver AS T2 ON T1.driver_id = T2.driver_id
+        JOIN vehicle AS T3 ON T2.vehicle_id = T3.vehicle_id
+        WHERE T3.model = #{model}
+    </select>
+    
+
+    <resultMap id="getDriverDetailsByVehicleModelMap_4c767d99-ee92-4495-9db3-0d24a86a03bd" type="com.vehicledriver.entity.DriverEntity">
+        <result column="name" property="name"/>
+        <result column="citizenship" property="citizenship"/>
+    </resultMap>
+</mapper>

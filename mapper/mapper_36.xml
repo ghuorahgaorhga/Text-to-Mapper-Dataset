@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.farm.mapper.CityMapper">
+    <select id="selectCensusRanking_e1a034e9-b06e-407b-b721-e1b8c7ba7da2" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT Census_Ranking FROM city WHERE Status != #{status}
+    </select>
+</mapper>

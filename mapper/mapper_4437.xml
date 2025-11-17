@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dogkennels.mapper.TreatmentsMapper">
+    <select id="getMostRecentTreatmentCost_cc74fa1f-bf16-4528-a3b5-ad9d41123b0e" resultType="java.lang.Double">
+        SELECT cost_of_treatment
+        FROM Treatments
+        ORDER BY date_of_treatment DESC
+        LIMIT 1
+    </select>
+</mapper>

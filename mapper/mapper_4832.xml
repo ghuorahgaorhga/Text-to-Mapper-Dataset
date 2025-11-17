@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.clubleader.mapper.MemberMapper">
+    <select id="listMemberNamesOrderByAgeAsc_42b9cf99-38f1-4d63-9d48-e1a2ff1c69d6" resultType="java.lang.String">
+        SELECT Name FROM member ORDER BY Age ASC
+    </select>
+</mapper>

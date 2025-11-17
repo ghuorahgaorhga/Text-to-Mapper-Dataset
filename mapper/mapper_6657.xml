@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.conference.mapper.ConferenceMapper">
+    <resultMap id="conferenceWithParticipantsMap_7d9c4472-afed-420a-a240-828ea852f808" type="com.conference.entity.ConferenceEntity">
+        <id column="conf_id" property="conferenceId"/>
+        <result column="conf_name" property="conferenceName"/>
+        <result column="conf_year" property="year"/>
+        <result column="conf_location" property="location"/>
+        <collection ofType="com.conference.entity.ConferenceParticipationEntity" property="conferenceParticipationList">
+            <result column="part_role" property="role"/>
+            <association javaType="com.conference.entity.StaffEntity" property="staffEntity">
+                <id column="staff_id" property="staffId"/>
+                <result column="staff_name" property="name"/>
+                <result column="staff_age" property="age"/>
+                <result column="staff_nationality" property="nationality"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findConferencesWithParticipants_b3356b9c-643f-48ba-b2ef-7b42f419023d" parameterType="map" resultMap="conferenceWithParticipantsMap_7d9c4472-afed-420a-a240-828ea852f808">
+        SELECT
+            c.Conference_ID as conf_id,
+            c.Conference_Name as conf_name,
+            c.Year as conf_year,
+            c.Location as conf_location,
+            cp.role as part_role,
+            s.staff_ID as staff_id,
+            s.name as staff_name,
+            s.Age as staff_age,
+            s.Nationality as staff_nationality
+        FROM
+            conference c
+        LEFT JOIN
+            conference_participation cp ON c.Conference_ID = cp.Conference_ID
+        LEFT JOIN
+            staff s ON cp.staff_ID = s.staff_ID
+        <where>
+            <if test="conferenceName != null and conferenceName != ''">
+                c.Conference_Name = #{conferenceName}
+            </if>
+            <if test="year != null">
+                AND c.Year = #{year}
+            </if>
+        </where>
+        ORDER BY c.Year DESC, s.name ASC
+    </select>
+</mapper>

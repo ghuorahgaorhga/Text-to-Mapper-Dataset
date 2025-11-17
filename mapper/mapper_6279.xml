@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.manufactory1.mapper.ManufacturersMapper">
+    <resultMap id="manufacturerWithProductsResultMap_8fc78764-8788-4257-a9fc-982c4ac075e1" type="com.manufactory1.entity.ManufacturersEntity">
+        <id column="m_code" property="code"/>
+        <result column="m_name" property="name"/>
+        <result column="m_headquarter" property="headquarter"/>
+        <collection ofType="com.manufactory1.entity.ProductsEntity" property="productsList">
+            <id column="p_code" property="code"/>
+            <result column="p_name" property="name"/>
+            <result column="p_price" property="price"/>
+        </collection>
+    </resultMap>
+
+    <select id="findManufacturerWithFilteredProducts_fd640765-6f37-488d-8bfd-dfa26870ee7d" parameterType="map" resultMap="manufacturerWithProductsResultMap_8fc78764-8788-4257-a9fc-982c4ac075e1">
+        SELECT
+            m.Code as m_code, m.Name as m_name, m.Headquarter as m_headquarter,
+            p.Code as p_code, p.Name as p_name, p.Price as p_price
+        FROM
+            Manufacturers m
+        LEFT JOIN
+            Products p ON m.Code = p.Manufacturer
+            <if test="minProductPrice != null">
+                AND p.Price &gt;= #{minProductPrice}
+            </if>
+        WHERE
+            m.Name = #{manufacturerName}
+    </select>
+</mapper>

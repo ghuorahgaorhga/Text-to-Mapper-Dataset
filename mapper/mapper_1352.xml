@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.machinerepair.mapper.TechnicianMapper">
+    <select id="getStartingYearsForTeams_fbbb32d2-069e-4832-94f5-2ce0d9a13c05" parameterType="java.util.Map" resultType="java.lang.Double">
+        SELECT Starting_Year FROM technician WHERE Team = #{team1} 
+        INTERSECT 
+        SELECT Starting_Year FROM technician WHERE Team = #{team2}
+    </select>
+</mapper>

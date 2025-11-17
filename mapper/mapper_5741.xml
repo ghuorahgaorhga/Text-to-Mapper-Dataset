@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackingsoftwareproblems.mapper.ProblemsEntityMapper">
+    <resultMap id="ProblemDetailsResultMap_a8be991e-708a-4143-a001-2b153b3ff725" type="com.trackingsoftwareproblems.entity.ProblemsEntity">
+        <id column="p_problem_id" property="problemId"/>
+        <result column="p_date_problem_reported" property="dateProblemReported"/>
+        <result column="p_problem_description" property="problemDescription"/>
+        <association javaType="com.trackingsoftwareproblems.entity.ProductEntity" property="productEntity">
+            <id column="pr_product_id" property="productId"/>
+            <result column="pr_product_name" property="productName"/>
+        </association>
+        <collection ofType="com.trackingsoftwareproblems.entity.ProblemLogEntity" property="problemLogList">
+            <id column="pl_problem_log_id" property="problemLogId"/>
+            <result column="pl_log_entry_date" property="logEntryDate"/>
+            <result column="pl_log_entry_description" property="logEntryDescription"/>
+            <result column="pl_problem_status_code" property="problemStatusCode"/>
+        </collection>
+    </resultMap>
+
+    <select id="findProblemsByReporterWithFilters_126cb531-769b-4c02-847c-7629dbace117" parameterType="map" resultMap="ProblemDetailsResultMap_a8be991e-708a-4143-a001-2b153b3ff725">
+        SELECT
+            p.problem_id as p_problem_id,
+            p.date_problem_reported as p_date_problem_reported,
+            p.problem_description as p_problem_description,
+            pr.product_id as pr_product_id,
+            pr.product_name as pr_product_name,
+            pl.problem_log_id as pl_problem_log_id,
+            pl.log_entry_date as pl_log_entry_date,
+            pl.log_entry_description as pl_log_entry_description,
+            pl.problem_status_code as pl_problem_status_code
+        FROM Problems p
+        JOIN Product pr ON p.product_id = pr.product_id
+        LEFT JOIN Problem_Log pl ON p.problem_id = pl.problem_id
+        <where>
+            p.reported_by_staff_id = #{reporterId}
+            <if test="productName != null and productName != ''">
+                AND pr.product_name = #{productName}
+            </if>
+            <if test="problemStatusCode != null and problemStatusCode != ''">
+                AND pl.problem_status_code = #{problemStatusCode}
+            </if>
+        </where>
+    </select>
+</mapper>

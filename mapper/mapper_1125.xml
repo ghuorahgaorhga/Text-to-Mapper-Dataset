@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.proteininstitute.mapper.InstitutionMapper">
+	
+  
+	<select id="selectInstitutionWithProteinCount_718f833a-918f-4ae0-8691-f95adc81d0fa" resultMap="selectInstitutionWithProteinCountMap_6208366e-52ee-40a3-bac3-396342cf02bb">
+    SELECT T1.institution, count(*)
+    FROM institution AS T1 
+    JOIN protein AS T2 
+    ON T1.institution_id = T2.institution_id 
+    GROUP BY T1.institution_id
+  </select>
+	
+
+	<resultMap id="selectInstitutionWithProteinCountMap_6208366e-52ee-40a3-bac3-396342cf02bb" type="java.util.Map">
+		<result column="institution" property="institution"/>
+		<result column="count(*)" property="proteinCount"/>
+	</resultMap>
+</mapper>

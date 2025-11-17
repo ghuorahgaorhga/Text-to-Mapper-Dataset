@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trainstation.mapper.StationMapper">
+	
+    
+	<select id="getStationTrainCount_e3d2b32d-2d4f-4b3a-b714-da68d33d5e6f" resultMap="getStationTrainCountMap_2c5dfc4e-3f1f-4360-9e81-e60d6f089ce9">
+        SELECT T2.name, count(*)
+        FROM train_station AS T1 
+        JOIN station AS T2 
+        ON T1.station_id = T2.station_id 
+        GROUP BY T1.station_id
+    </select>
+	
+
+	<resultMap id="getStationTrainCountMap_2c5dfc4e-3f1f-4360-9e81-e60d6f089ce9" type="java.util.Map">
+		<result column="name" property="name"/>
+		<result column="count(*)" property="trainCount"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.elearning.mapper.StudentCourseEnrolmentEntityMapper">
+    <resultMap id="EnrolmentWithStudentAndCourse_c5bbce36-daa2-4f49-a1c0-9e37f44c2d93" type="com.elearning.entity.StudentCourseEnrolmentEntity">
+        <id column="registration_id" property="registrationId"/>
+        <result column="date_of_enrolment" property="dateOfEnrolment"/>
+        <association javaType="com.elearning.entity.StudentsEntity" property="studentsEntity">
+            <id column="student_id" property="studentId"/>
+            <result column="login_name" property="loginName"/>
+        </association>
+        <association javaType="com.elearning.entity.CoursesEntity" property="coursesEntity">
+            <id column="course_id" property="courseId"/>
+            <result column="course_name" property="courseName"/>
+        </association>
+    </resultMap>
+
+    <select id="findEnrolmentsByStatus_8780084a-c7ce-44b8-ae5b-6f70e12d3ba4" parameterType="map" resultMap="EnrolmentWithStudentAndCourse_c5bbce36-daa2-4f49-a1c0-9e37f44c2d93">
+        SELECT
+            sce.registration_id, sce.date_of_enrolment, s.student_id, s.login_name, c.course_id, c.course_name
+        FROM Student_Course_Enrolment sce
+        JOIN Students s ON sce.student_id = s.student_id
+        JOIN Courses c ON sce.course_id = c.course_id
+        <where>
+            <choose>
+                <when test="status == 'COMPLETED'">
+                    sce.date_of_completion IS NOT NULL
+                </when>
+                <when test="status == 'IN_PROGRESS'">
+                    sce.date_of_completion IS NULL
+                </when>
+            </choose>
+            <if test="enrolledAfter != null">
+                AND sce.date_of_enrolment &gt; #{enrolledAfter}
+            </if>
+        </where>
+    </select>
+</mapper>

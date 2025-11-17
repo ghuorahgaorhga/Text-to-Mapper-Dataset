@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.productsforhire.mapper.PaymentsMapper">
+    
+    
+    <select id="selectPaymentDates_bcca1b66-fd58-40ea-9a79-22e52cfe57a5" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT payment_date
+        FROM payments
+        WHERE amount_paid &gt; #{amountPaid} OR payment_type_code = #{paymentTypeCode}
+    </select>
+
+</mapper>

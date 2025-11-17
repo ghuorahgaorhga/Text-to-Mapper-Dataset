@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoctrackingdb.mapper.EmployeesMapper">
+    
+    
+    <select id="selectEmployeeByName_e752faa4-424a-4608-a0ff-21286177ae48" parameterType="java.lang.String" resultMap="selectEmployeeByNameMap_f22fb195-479f-4cb4-8037-b1556efddcd5">
+        SELECT employee_name, role_code, date_of_birth
+        FROM Employees
+        WHERE employee_name = #{employeeName}
+    </select>
+    
+
+    <resultMap id="selectEmployeeByNameMap_f22fb195-479f-4cb4-8037-b1556efddcd5" type="com.credoctrackingdb.entity.EmployeesEntity">
+        <result column="employee_name" property="employeeName"/>
+        <result column="role_code" property="roleCode"/>
+        <result column="date_of_birth" property="dateOfBirth"/>
+    </resultMap>
+</mapper>

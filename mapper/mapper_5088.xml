@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pilot1.mapper.HangarMapper">
+    <select id="selectLocationByPlaneName_8f9a237e-3476-4bd3-a300-4e503213cb04" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT LOCATION FROM hangar WHERE plane_name = #{planeName}
+    </select>
+</mapper>

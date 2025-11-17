@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cityrecord.mapper.MatchMapper">
+    <resultMap id="MatchWithHostCityResultMap_6d27463b-a05d-42bc-ac51-68914527279a" type="com.cityrecord.entity.MatchEntity">
+        <id column="m_match_id" property="matchId"/>
+        <result column="m_date" property="date"/>
+        <result column="m_venue" property="venue"/>
+        <result column="m_score" property="score"/>
+        <result column="m_result" property="result"/>
+        <result column="m_competition" property="competition"/>
+        <association javaType="com.cityrecord.entity.HostingCityEntity" property="hostingCityEntity">
+            <result column="hc_year" property="year"/>
+            <association javaType="com.cityrecord.entity.CityEntity" property="cityEntity">
+                 <id column="c_city_id" property="cityId"/>
+                 <result column="c_city" property="city"/>
+            </association>
+        </association>
+    </resultMap>
+
+    <select id="findMatchesByPrioritizedCriteria_9149fc04-4d7c-47af-b543-3f89344bc623" parameterType="map" resultMap="MatchWithHostCityResultMap_6d27463b-a05d-42bc-ac51-68914527279a">
+        SELECT
+            m.Match_ID as m_match_id, m.Date as m_date, m.Venue as m_venue, m.Score as m_score, m.Result as m_result, m.Competition as m_competition,
+            hc.Year as hc_year,
+            c.City_ID as c_city_id, c.City as c_city
+        FROM match m
+        JOIN hosting_city hc ON m.Match_ID = hc.Match_ID
+        JOIN city c ON hc.Host_City = c.City_ID
+        <where>
+            <choose>
+                <when test="competition != null and competition != ''">
+                    m.Competition = #{competition}
+                </when>
+                <when test="venue != null and venue != ''">
+                    m.Venue LIKE #{venue}
+                </when>
+                <otherwise>
+                    hc.Year &gt;= 2000
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

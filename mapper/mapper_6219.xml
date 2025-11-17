@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.insuranceandeclaims.mapper.PoliciesEntityMapper">
+    <resultMap id="PolicyWithCustomerMap_4d2e4bdc-5159-43a8-823b-53eef054ec01" type="com.insuranceandeclaims.entity.PoliciesEntity">
+        <id column="policy_id" property="policyId"/>
+        <result column="policy_type_code" property="policyTypeCode"/>
+        <result column="start_date" property="startDate"/>
+        <association javaType="com.insuranceandeclaims.entity.CustomersEntity" property="customersEntity">
+            <id column="customer_id" property="customerId"/>
+            <result column="customer_details" property="customerDetails"/>
+        </association>
+    </resultMap>
+
+    <select id="findPoliciesByIds_29850932-ff76-4003-b26b-c01f16683822" parameterType="list" resultMap="PolicyWithCustomerMap_4d2e4bdc-5159-43a8-823b-53eef054ec01">
+        SELECT
+            p.Policy_ID as policy_id,
+            p.Policy_Type_Code as policy_type_code,
+            p.Start_Date as start_date,
+            c.Customer_ID as customer_id,
+            c.Customer_Details as customer_details
+        FROM Policies p
+        JOIN Customers c ON p.Customer_ID = c.Customer_ID
+        WHERE p.Policy_ID IN
+        <foreach close=")" collection="list" item="policyId" open="(" separator=",">
+            #{policyId}
+        </foreach>
+    </select>
+</mapper>

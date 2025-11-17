@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bakery1.mapper.ReceiptMapper">
+    <select id="findReceipts_db8c4115-6822-4600-8086-a395a9cba2a9" parameterType="java.lang.Double" resultType="java.lang.Integer">
+        SELECT T1.Receipt 
+        FROM items AS T1 
+        JOIN goods AS T2 ON T1.item = T2.id 
+        WHERE T2.price &gt; #{price}
+        UNION
+        SELECT ReceiptNumber
+        FROM receipts
+        WHERE date = (SELECT date FROM receipts ORDER BY date LIMIT 1)
+    </select>
+</mapper>

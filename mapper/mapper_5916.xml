@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.countypublicsafety.mapper.CountyPublicSafetyMapper">
+    <resultMap id="CountyWithCitiesResultMap_b1794805-cfb7-4d3c-957e-f216863578d0" type="com.countypublicsafety.entity.CountyPublicSafetyEntity">
+        <id column="cps_county_id" property="countyId"/>
+        <result column="cps_name" property="name"/>
+        <result column="cps_population" property="population"/>
+        <collection ofType="com.countypublicsafety.entity.CityEntity" property="cityList">
+            <id column="c_city_id" property="cityId"/>
+            <result column="c_name" property="name"/>
+            <result column="c_hispanic" property="hispanic"/>
+        </collection>
+    </resultMap>
+
+    <select id="findCountiesByCityDemographics_a0780c60-c443-4911-8a91-ad7521586fa3" parameterType="map" resultMap="CountyWithCitiesResultMap_b1794805-cfb7-4d3c-957e-f216863578d0">
+        SELECT DISTINCT
+            cps.County_ID as cps_county_id,
+            cps.Name as cps_name,
+            cps.Population as cps_population,
+            c_filtered.City_ID as c_city_id,
+            c_filtered.Name as c_name,
+            c_filtered.Hispanic as c_hispanic
+        FROM
+            county_public_safety cps
+        INNER JOIN
+            city c_filtered ON cps.County_ID = c_filtered.County_ID
+        <where>
+            <if test="minHispanicPercent != null">
+                c_filtered.Hispanic &gt;= #{minHispanicPercent}
+            </if>
+            <if test="countyName != null and countyName != ''">
+                AND cps.Name = #{countyName}
+            </if>
+        </where>
+    </select>
+</mapper>

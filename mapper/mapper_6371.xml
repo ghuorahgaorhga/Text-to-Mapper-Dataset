@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.singer.mapper.SingerMapper">
+    <resultMap id="SingerWithSongsResultMap_3c3f87e9-fc89-4291-aa1b-d6fea2bb2f70" type="com.singer.entity.SingerEntity">
+        <id column="singer_id" property="singerId"/>
+        <result column="singer_name" property="name"/>
+        <result column="birth_year" property="birthYear"/>
+        <result column="net_worth_millions" property="netWorthMillions"/>
+        <result column="citizenship" property="citizenship"/>
+        <collection ofType="com.singer.entity.SongEntity" property="songList">
+            <id column="song_id" property="songId"/>
+            <result column="song_title" property="title"/>
+            <result column="sales" property="sales"/>
+            <result column="highest_position" property="highestPosition"/>
+        </collection>
+    </resultMap>
+
+    <select id="findSingerWithSongs_033bb3d6-2ea3-4bfa-89d3-0afe8013bdeb" parameterType="map" resultMap="SingerWithSongsResultMap_3c3f87e9-fc89-4291-aa1b-d6fea2bb2f70">
+        SELECT
+            s.Singer_ID AS singer_id,
+            s.Name AS singer_name,
+            s.Birth_Year AS birth_year,
+            s.Net_Worth_Millions AS net_worth_millions,
+            s.Citizenship AS citizenship,
+            sg.Song_ID AS song_id,
+            sg.Title AS song_title,
+            sg.Sales AS sales,
+            sg.Highest_Position AS highest_position
+        FROM
+            singer s
+        LEFT JOIN
+            song sg ON s.Singer_ID = sg.Singer_ID
+        <where>
+            <if test="name != null and name != ''">
+                s.Name = #{name}
+            </if>
+            <if test="citizenship != null and citizenship != ''">
+                AND s.Citizenship = #{citizenship}
+            </if>
+        </where>
+    </select>
+</mapper>

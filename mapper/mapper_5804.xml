@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.documentmanagement.mapper.RolesMapper">
+    <resultMap id="RoleWithUsersMap_17f3be4b-9fdf-457d-8249-ee8a4245a2f1" type="com.documentmanagement.entity.RolesEntity">
+        <id column="role_code" property="roleCode"/>
+        <result column="role_description" property="roleDescription"/>
+        <collection ofType="com.documentmanagement.entity.UsersEntity" property="usersList">
+            <id column="user_id" property="userId"/>
+            <result column="user_name" property="userName"/>
+            <result column="user_login" property="userLogin"/>
+        </collection>
+    </resultMap>
+
+    <select id="findRoleWithUsers_15c38a1a-9ea9-446f-8ce2-2d7961083231" parameterType="java.lang.String" resultMap="RoleWithUsersMap_17f3be4b-9fdf-457d-8249-ee8a4245a2f1">
+        SELECT
+            r.role_code,
+            r.role_description,
+            u.user_id,
+            u.user_name,
+            u.user_login
+        FROM
+            Roles r
+        LEFT JOIN
+            Users u ON r.role_code = u.role_code
+        WHERE
+            r.role_code = #{roleCode}
+    </select>
+</mapper>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.singcontest.mapper.PerformanceScoreMapper">
+    <select id="countPerformancesWithExtremeStagePresence_e821ec8f-4a4f-4cce-a27e-551b4b5a35b8" parameterType="java.util.Map" resultType="java.lang.Integer">
+        SELECT count(*) FROM performance_score
+        WHERE stage_presence &lt; #{minStagePresence} OR stage_presence &gt; #{maxStagePresence}
+    </select>
+</mapper>

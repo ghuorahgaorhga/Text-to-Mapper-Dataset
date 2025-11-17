@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.studentassessment.mapper.PeopleEntityMapper">
+    <resultMap id="PersonWithCurrentAddressResultMap_9b59d176-8cfe-4aa4-98d3-d78d8b9e2054" type="com.studentassessment.entity.PeopleEntity">
+        <id column="person_id" property="personId"/>
+        <result column="first_name" property="firstName"/>
+        <result column="last_name" property="lastName"/>
+        <association javaType="com.studentassessment.entity.PeopleAddressesEntity" property="peopleAddressesEntity">
+             <association javaType="com.studentassessment.entity.AddressesEntity" property="addressesEntity">
+                <id column="address_id" property="addressId"/>
+                <result column="line_1" property="line1"/>
+                <result column="city" property="city"/>
+                <result column="country" property="country"/>
+            </association>
+        </association>
+    </resultMap>
+
+    <select id="findPeopleByLocation_38e5a31a-1da3-409a-bcf1-10e2d1ed25e1" parameterType="map" resultMap="PersonWithCurrentAddressResultMap_9b59d176-8cfe-4aa4-98d3-d78d8b9e2054">
+        SELECT
+            p.person_id, p.first_name, p.last_name,
+            a.address_id, a.line_1, a.city, a.country
+        FROM People p
+        JOIN People_Addresses pa ON p.person_id = pa.person_id
+        JOIN Addresses a ON pa.address_id = a.address_id
+        WHERE pa.date_to IS NOT NULL
+        <choose>
+            <when test="city != null and city != ''">
+                AND a.city = #{city}
+            </when>
+            <when test="country != null and country != ''">
+                AND a.country = #{country}
+            </when>
+            <otherwise>
+                AND a.country = 'USA'
+            </otherwise>
+        </choose>
+    </select>
+</mapper>

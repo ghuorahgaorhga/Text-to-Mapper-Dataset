@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trainstation.mapper.StationMapper">
+    <select id="countStations_72a78852-c745-42b6-881c-250308a0bcd4" resultType="java.lang.Integer">
+        SELECT count(*) FROM station
+    </select>
+</mapper>

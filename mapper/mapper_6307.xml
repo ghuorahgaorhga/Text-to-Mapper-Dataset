@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.world1.mapper.CountryEntityMapper">
+    <resultMap id="CountrySearchResultMap_a4792ce6-de4e-4542-b499-b73c93c7b91a" type="com.world1.entity.CountryEntity">
+        <id column="Code" property="code"/>
+        <result column="Name" property="name"/>
+        <result column="LocalName" property="localName"/>
+        <result column="Region" property="region"/>
+    </resultMap>
+
+    <select id="searchCountries_2ad5e75c-4263-4836-92be-18395c6ae5e1" parameterType="map" resultMap="CountrySearchResultMap_a4792ce6-de4e-4542-b499-b73c93c7b91a">
+        SELECT Code, Name, LocalName, Region
+        FROM country
+        <where>
+            <choose>
+                <when test="searchType == 'BY_NAME'">
+                    Name LIKE #{searchValue}
+                </when>
+                <when test="searchType == 'BY_LOCAL_NAME'">
+                    LocalName LIKE #{searchValue}
+                </when>
+                <otherwise>
+                    Region = #{searchValue}
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.newsreport.mapper.JournalistEntityMapper">
+    <resultMap id="JournalistResultMap_4c4e0c88-b247-45de-9f76-ffc82824a0f8" type="com.newsreport.entity.JournalistEntity">
+        <id column="journalist_ID" property="journalistId"/>
+        <result column="Name" property="name"/>
+        <result column="Nationality" property="nationality"/>
+        <result column="Age" property="age"/>
+        <result column="Years_working" property="yearsWorking"/>
+    </resultMap>
+
+    <select id="findJournalistsByExperience_a4b4aa45-423a-478c-88a8-16ff8d9ffaac" parameterType="map" resultMap="JournalistResultMap_4c4e0c88-b247-45de-9f76-ffc82824a0f8">
+        SELECT
+            journalist_ID, Name, Nationality, Age, Years_working
+        FROM
+            journalist
+        <where>
+            <if test="minYears != null">
+                Years_working &gt;= #{minYears}
+            </if>
+            <if test="maxYears != null">
+                AND Years_working &lt;= #{maxYears}
+            </if>
+            <if test="nationality != null and nationality != ''">
+                AND Nationality = #{nationality}
+            </if>
+        </where>
+        ORDER BY Years_working DESC
+    </select>
+</mapper>

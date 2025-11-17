@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.book1.mapper.BookMapper">
+    <resultMap id="selectAllBookTitlesAndAuthorsMap_a496b637-f4cd-4eb7-9274-57ee5ac44d69" type="com.book1.entity.BookEntity">
+        <result column="title" property="title"/>
+        <collection ofType="com.book1.entity.AuthorEntity" property="authorList">
+            <result column="name" property="name"/>
+        </collection>
+    </resultMap>
+    <select id="selectAllBookTitlesAndAuthors_5364c11b-1fd0-4dab-8837-61512a755266" resultMap="selectAllBookTitlesAndAuthorsMap_a496b637-f4cd-4eb7-9274-57ee5ac44d69">
+        SELECT T3.title, T1.name
+        FROM Author AS T1
+        JOIN Author_Book AS T2 ON T2.Author = T1.idAuthor
+        JOIN Book AS T3 ON T2.isbn = T3.isbn
+    </select>
+</mapper>

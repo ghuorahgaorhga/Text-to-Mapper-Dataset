@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.book1.mapper.BookMapper">
+    <select id="listBooksByLowestSalePrice_bb85e915-f157-47f2-85a3-41950bea48e4" resultType="java.lang.String">
+        SELECT title FROM book ORDER BY saleprice ASC LIMIT 1
+    </select>
+</mapper>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.rollercoaster.mapper.CountryMapper">
+	
+    
+	<select id="getCountryAndAverageSpeed_def2aded-daae-425e-a921-cf2aab1e3d65" resultMap="getCountryAndAverageSpeedMap_14c8bec3-358a-4b5b-a589-96e4d37cfa43">
+        SELECT T1.Name , avg(T2.Speed)
+        FROM country AS T1 
+        JOIN roller_coaster AS T2 
+        ON T1.Country_ID = T2.Country_ID 
+        GROUP BY T1.Name
+    </select>
+	
+
+	<resultMap id="getCountryAndAverageSpeedMap_14c8bec3-358a-4b5b-a589-96e4d37cfa43" type="java.util.Map">
+		<result column="Name" property="name"/>
+		<result column="avg(T2.Speed)" property="avgSpeed"/>
+	</resultMap>
+</mapper>

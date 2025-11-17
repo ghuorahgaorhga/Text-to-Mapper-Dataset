@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.art1.mapper.ArtistsMapper">
+    <select id="selectArtistBirthYear_c1bfdaef-14df-47b4-bbb1-37db4ece6576" parameterType="com.art1.entity.PaintingsEntity" resultType="java.lang.Integer">
+        SELECT T1.birthYear 
+        FROM artists AS T1 
+        JOIN paintings AS T2 ON T1.artistID = T2.painterID 
+        WHERE T2.year = #{year} AND mediumOn = #{mediumOn}
+    </select>
+</mapper>

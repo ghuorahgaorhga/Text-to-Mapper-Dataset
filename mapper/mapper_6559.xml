@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.assetsmaintenance.mapper.FaultLogMapper">
+    <resultMap id="FaultLogDeepNestingMap_73406d92-753e-4e47-84ac-16e2c58abb3b" type="com.assetsmaintenance.entity.FaultLogEntity">
+        <id column="fl_fault_log_entry_id" property="faultLogEntryId"/>
+        <result column="fl_fault_log_entry_datetime" property="faultLogEntryDatetime"/>
+        <result column="fl_fault_description" property="faultDescription"/>
+        <association javaType="com.assetsmaintenance.entity.AssetsEntity" property="assetsEntity">
+            <id column="a_asset_id" property="assetId"/>
+            <result column="a_asset_details" property="assetDetails"/>
+        </association>
+        <collection ofType="com.assetsmaintenance.entity.EngineerVisitsEntity" property="engineerVisitsList">
+            <id column="ev_engineer_visit_id" property="engineerVisitId"/>
+            <result column="ev_visit_start_datetime" property="visitStartDatetime"/>
+            <result column="ev_fault_status" property="faultStatus"/>
+            <association javaType="com.assetsmaintenance.entity.MaintenanceEngineersEntity" property="maintenanceEngineersEntity">
+                <id column="me_engineer_id" property="engineerId"/>
+                <result column="me_first_name" property="firstName"/>
+                <result column="me_last_name" property="lastName"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findFaultLogsWithVisitsByCriteria_01ff824e-5e12-425b-840c-cc8367d46b38" parameterType="map" resultMap="FaultLogDeepNestingMap_73406d92-753e-4e47-84ac-16e2c58abb3b">
+        SELECT
+            fl.fault_log_entry_id as fl_fault_log_entry_id,
+            fl.fault_log_entry_datetime as fl_fault_log_entry_datetime,
+            fl.fault_description as fl_fault_description,
+            a.asset_id as a_asset_id,
+            a.asset_details as a_asset_details,
+            ev.engineer_visit_id as ev_engineer_visit_id,
+            ev.visit_start_datetime as ev_visit_start_datetime,
+            ev.fault_status as ev_fault_status,
+            me.engineer_id as me_engineer_id,
+            me.first_name as me_first_name,
+            me.last_name as me_last_name
+        FROM Fault_Log fl
+        JOIN Assets a ON fl.asset_id = a.asset_id
+        LEFT JOIN Engineer_Visits ev ON fl.fault_log_entry_id = ev.fault_log_entry_id
+        LEFT JOIN Maintenance_Engineers me ON ev.engineer_id = me.engineer_id
+        <where>
+            <if test="assetDetails != null and assetDetails != ''">
+                a.asset_details LIKE #{assetDetails}
+            </if>
+            <if test="visitFaultStatus != null and visitFaultStatus != ''">
+                AND ev.fault_status = #{visitFaultStatus}
+            </if>
+        </where>
+        ORDER BY fl.fault_log_entry_datetime DESC
+    </select>
+</mapper>

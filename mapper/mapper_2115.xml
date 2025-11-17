@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.baseball1.mapper.PlayerMapper">
+  <resultMap id="getPlayersInAllStarMap_26288ad9-6fb2-4819-b916-99eb82ec85fe" type="com.baseball1.entity.PlayerEntity">
+    <result column="name_first" property="nameFirst"/>
+    <result column="name_last" property="nameLast"/>
+  </resultMap>
+  <select id="getPlayersInAllStar1998_cd389778-1c89-43a3-9d5a-c43d39c7c58a" parameterType="java.lang.Integer" resultMap="getPlayersInAllStarMap_26288ad9-6fb2-4819-b916-99eb82ec85fe">
+    SELECT name_first, name_last
+    FROM player AS T1
+    JOIN all_star AS T2 ON T1.player_id = T2.player_id
+    WHERE YEAR = #{year}
+  </select>
+</mapper>

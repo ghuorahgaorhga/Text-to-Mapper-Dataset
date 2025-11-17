@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dorm1.mapper.DormMapper">
+	
+    
+	<select id="findAverageAgeByDorm_20deeac5-4397-4089-b44b-61bfdaef8518" resultMap="findAverageAgeByDormMap_091e9c72-cc11-4211-b861-f5dc0e7d0be6">
+        SELECT avg(T1.age), T3.dorm_name
+        FROM student AS T1 
+        JOIN lives_in AS T2 ON T1.stuid  =  T2.stuid 
+        JOIN dorm AS T3 ON T3.dormid  =  T2.dormid 
+        GROUP BY T3.dorm_name
+    </select>
+	
+
+	<resultMap id="findAverageAgeByDormMap_091e9c72-cc11-4211-b861-f5dc0e7d0be6" type="java.util.Map">
+		<result column="avg(T1.age)" property="averageAge"/>
+		<result column="dorm_name" property="dormName"/>
+	</resultMap>
+</mapper>

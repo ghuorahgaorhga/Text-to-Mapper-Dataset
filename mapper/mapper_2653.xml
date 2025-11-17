@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college3.mapper.GradeconversionMapper">
+	
+    
+	<select id="findMaxMinGradePoint_46740159-4252-49c4-8685-b1fd6784e55a" resultMap="findMaxMinGradePointMap_767d9947-4710-4851-8ff2-b6805d462bc1">
+        SELECT max(gradepoint), min(gradepoint)
+        FROM GRADECONVERSION
+    </select>
+	
+
+	<resultMap id="findMaxMinGradePointMap_767d9947-4710-4851-8ff2-b6805d462bc1" type="java.util.Map">
+		<result column="max(gradepoint)" property="maxGradePoint"/>
+		<result column="min(gradepoint)" property="minGradePoint"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.election.mapper.ElectionMapper">
+
+    <select id="getCommitteesByParty_a14ac3f2-22cd-4641-add2-fd4682660e1f" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT T1.Committee 
+        FROM election AS T1 
+        JOIN party AS T2 
+        ON T1.Party = T2.Party_ID
+        WHERE T2.Party = #{party}
+    </select>
+
+</mapper>

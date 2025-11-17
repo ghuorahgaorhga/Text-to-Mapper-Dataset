@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandaddresses.mapper.AddressesMapper">
+    <select id="findAddressesByCityAndState_a694f7b1-f184-4602-9f82-a7f2bf3a043e" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT address_content FROM addresses
+        WHERE city = #{city1} AND state_province_county = #{state1}
+        UNION
+        SELECT address_content FROM addresses
+        WHERE city = #{city2} AND state_province_county = #{state2}
+    </select>
+</mapper>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.battledeath.mapper.BattleMapper">
+    
+    
+    <select id="selectBattleNamesAndResults_abe25614-399e-4b1d-aa8f-60c427d476b3" parameterType="java.lang.String" resultMap="selectBattleNamesAndResultsMap_ab4a3614-372c-4333-bad4-1108a54ac404">
+        SELECT name, result
+        FROM battle
+        WHERE bulgarian_commander != #{bulgarianCommander}
+    </select>
+    
+
+    <resultMap id="selectBattleNamesAndResultsMap_ab4a3614-372c-4333-bad4-1108a54ac404" type="com.battledeath.entity.BattleEntity">
+        <result column="name" property="name"/>
+        <result column="result" property="result"/>
+    </resultMap>
+</mapper>

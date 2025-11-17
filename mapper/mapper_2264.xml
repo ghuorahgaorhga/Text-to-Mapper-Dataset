@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hospital1.mapper.StayMapper">
+    <select id="countPatientsInRoom_b1d0164e-71b4-404a-99d0-6c98bccd2c53" parameterType="java.lang.Integer" resultType="java.lang.Integer">
+        SELECT count(patient) FROM stay WHERE room = #{room}
+    </select>
+</mapper>

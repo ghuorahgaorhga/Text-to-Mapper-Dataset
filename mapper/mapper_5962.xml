@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.railway.mapper.RailwayMapper">
+    <resultMap id="BaseRailwayResultMap_33a9f6d6-7aec-440d-94f7-46872d4f6f19" type="com.railway.entity.RailwayEntity">
+        <id column="Railway_ID" property="railwayId"/>
+        <result column="Railway" property="railway"/>
+        <result column="Builder" property="builder"/>
+        <result column="Built" property="built"/>
+        <result column="Wheels" property="wheels"/>
+        <result column="Location" property="location"/>
+        <result column="ObjectNumber" property="objectNumber"/>
+    </resultMap>
+
+    <select id="findRailwaysByBuildersInBatch_161cdc7b-809e-429a-9563-ca66a0e43461" parameterType="java.util.List" resultMap="BaseRailwayResultMap_33a9f6d6-7aec-440d-94f7-46872d4f6f19">
+        SELECT
+            Railway_ID, Railway, Builder, Built, Wheels, Location, ObjectNumber
+        FROM
+            railway
+        WHERE
+            Builder IN
+        <foreach close=")" collection="list" item="builderName" open="(" separator=",">
+            #{builderName}
+        </foreach>
+    </select>
+</mapper>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.activity1.mapper.FacultyMapper">
+    
+
+    
+    <select id="selectFemaleFaculty_a2e04763-18cb-438b-8ce7-859965b9b81a" parameterType="java.lang.String" resultMap="selectFemaleFacultyMap_d4c6afa0-b369-4631-a00a-7102e3050861">
+        SELECT Fname, Lname, phone 
+        FROM Faculty 
+        WHERE Sex = #{sex}
+    </select>
+    
+
+
+    <resultMap id="selectFemaleFacultyMap_d4c6afa0-b369-4631-a00a-7102e3050861" type="com.activity1.entity.FacultyEntity">
+        <result column="Fname" property="fname"/>
+        <result column="Lname" property="lname"/>
+        <result column="phone" property="phone"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackinggrantsforresearch.mapper.OrganisationsMapper">
+    
+  
+    <select id="findOrganisationsWithGrantsAbove_1a9bdcad-dc01-4ed1-9178-202739a248d1" parameterType="java.lang.Integer" resultMap="findOrganisationsWithGrantsAboveMap_21a12341-1eae-4b8d-89c2-d69cb977b78f">
+    SELECT T2.organisation_id, T2.organisation_details 
+    FROM Grants AS T1 
+    JOIN Organisations AS T2 ON T1.organisation_id = T2.organisation_id 
+    GROUP BY T2.organisation_id 
+    HAVING sum(T1.grant_amount) &gt; #{grantAmount}
+  </select>
+    
+
+    <resultMap id="findOrganisationsWithGrantsAboveMap_21a12341-1eae-4b8d-89c2-d69cb977b78f" type="com.trackinggrantsforresearch.entity.OrganisationsEntity">
+        <result column="organisation_id" property="organisationId"/>
+        <result column="organisation_details" property="organisationDetails"/>
+    </resultMap>
+</mapper>

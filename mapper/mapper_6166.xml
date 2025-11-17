@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.behaviormonitoring.mapper.StudentsEntityMapper">
+    <resultMap id="StudentCompleteProfileResultMap_400f3399-0a38-4894-a27f-1e609f0eae03" type="com.behaviormonitoring.entity.StudentsEntity">
+        <id column="student_id" property="studentId"/>
+        <result column="s_first_name" property="firstName"/>
+        <result column="s_last_name" property="lastName"/>
+        <collection ofType="com.behaviormonitoring.entity.BehaviorIncidentEntity" property="behaviorIncidentList">
+            <id column="incident_id" property="incidentId"/>
+            <result column="incident_summary" property="incidentSummary"/>
+            <collection ofType="com.behaviormonitoring.entity.DetentionEntity" property="detentionList">
+                 <id column="detention_id" property="detentionId"/>
+                 <result column="detention_summary" property="detentionSummary"/>
+                 <association javaType="com.behaviormonitoring.entity.TeachersEntity" property="teachersEntity">
+                     <id column="teacher_id" property="teacherId"/>
+                     <result column="t_first_name" property="firstName"/>
+                     <result column="t_last_name" property="lastName"/>
+                 </association>
+            </collection>
+        </collection>
+    </resultMap>
+
+    <select id="getStudentIncidentsAndDetentions_e2984bab-8093-4c9d-9faa-74f0c8308c7f" parameterType="java.lang.Integer" resultMap="StudentCompleteProfileResultMap_400f3399-0a38-4894-a27f-1e609f0eae03">
+        SELECT
+            s.student_id, s.first_name as s_first_name, s.last_name as s_last_name,
+            bi.incident_id, bi.incident_summary,
+            d.detention_id, d.detention_summary,
+            t.teacher_id, t.first_name as t_first_name, t.last_name as t_last_name
+        FROM
+            Students s
+        LEFT JOIN
+            Behavior_Incident bi ON s.student_id = bi.student_id
+        LEFT JOIN
+            Students_in_Detention sid ON s.student_id = sid.student_id AND bi.incident_id = sid.incident_id
+        LEFT JOIN
+            Detention d ON sid.detention_id = d.detention_id
+        LEFT JOIN
+            Teachers t ON d.teacher_id = t.teacher_id
+        WHERE
+            s.student_id = #{studentId}
+    </select>
+</mapper>

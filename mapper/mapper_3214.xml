@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dorm1.mapper.DormMapper">
+  <select id="listAmenitiesByDorm_2de5f261-e0c0-49d0-ada3-26f15e5c4157" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT T1.amenity_name
+    FROM dorm_amenity AS T1
+    JOIN has_amenity AS T2 ON T2.amenid = T1.amenid
+    JOIN dorm AS T3 ON T2.dormid = T3.dormid
+    WHERE T3.dorm_name = #{dormName}
+    ORDER BY T1.amenity_name
+  </select>
+</mapper>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.network2.mapper.PersonMapper">
+    <select id="findMaleDoctorFriendOfAlice_5eed12ec-f1be-40a4-8056-be0795d942f1" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT T2.friend 
+        FROM Person AS T1 
+        JOIN PersonFriend AS T2 
+        ON T1.name = T2.friend 
+        WHERE T2.name = #{name} 
+          AND T1.gender = #{gender} 
+          AND T1.job = #{job}
+    </select>
+</mapper>

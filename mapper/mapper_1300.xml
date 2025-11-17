@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.formula1.mapper.RacesMapper">
+    
+    
+    <select id="getMostRecentRace_8e380279-d4d8-4953-9c1e-1da4139ad221" resultMap="getMostRecentRaceMap_dc65bcc7-5e92-4b7d-8cfb-e281d9d2cf8f">
+        SELECT name, date FROM races ORDER BY date DESC LIMIT 1
+    </select>
+    
+
+    <resultMap id="getMostRecentRaceMap_dc65bcc7-5e92-4b7d-8cfb-e281d9d2cf8f" type="com.formula1.entity.RacesEntity">
+        <result column="name" property="name"/>
+        <result column="date" property="date"/>
+    </resultMap>
+</mapper>

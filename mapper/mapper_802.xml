@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college2.mapper.InstructorMapper">
+	
+    
+	<select id="findMinSalaryByDeptHavingAboveAvg_4b1e9ecb-eb77-41b3-88d4-8e4fc269bee4" resultMap="findMinSalaryByDeptHavingAboveAvgMap_db445207-d8d3-4204-98ad-937591b7e286">
+        SELECT min(salary), dept_name 
+        FROM instructor 
+        GROUP BY dept_name 
+        HAVING avg(salary) &gt; (SELECT avg(salary) FROM instructor)
+    </select>
+	
+
+	<resultMap id="findMinSalaryByDeptHavingAboveAvgMap_db445207-d8d3-4204-98ad-937591b7e286" type="java.util.Map">
+		<result column="min(salary)" property="minSalary"/>
+		<result column="dept_name" property="deptName"/>
+	</resultMap>
+</mapper>

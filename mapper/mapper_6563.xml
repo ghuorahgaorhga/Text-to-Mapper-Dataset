@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.filmrank.mapper.FilmEntityMapper">
+    <resultMap id="FilmResultMap_9ff86455-88c2-473d-a943-e455e23a6a9c" type="com.filmrank.entity.FilmEntity">
+        <id column="Film_ID" property="filmId"/>
+        <result column="Title" property="title"/>
+        <result column="Studio" property="studio"/>
+        <result column="Director" property="director"/>
+        <result column="Gross_in_dollar" property="grossInDollar"/>
+    </resultMap>
+
+    <select id="findFilmsByAdvancedSearch_68e758e2-0aa3-41c9-be44-ac25487fffa0" parameterType="map" resultMap="FilmResultMap_9ff86455-88c2-473d-a943-e455e23a6a9c">
+        SELECT 
+            Film_ID, Title, Studio, Director, Gross_in_dollar
+        FROM 
+            film
+        <where>
+            <choose>
+                <when test="searchMode == 'byDirector'">
+                    Director = #{directorName}
+                </when>
+                <when test="searchMode == 'byStudioList' and studios != null">
+                    Studio IN
+                    <foreach close=")" collection="studios" item="studio" open="(" separator=",">
+                        #{studio}
+                    </foreach>
+                </when>
+                <otherwise>
+                    AND Gross_in_dollar &gt; 150000000
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

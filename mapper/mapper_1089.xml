@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.schoolfinance.mapper.SchoolMapper">
+	
+  
+	<select id="getTotalAndAverageEnrollment_ca175fc6-5951-48e6-a4f2-13c4c7e487ce" resultMap="getTotalAndAverageEnrollmentMap_7e62aa4d-08ef-4ce1-aa69-db4a80b30625">
+    SELECT sum(enrollment), avg(enrollment)
+    FROM school
+  </select>
+	
+
+	<resultMap id="getTotalAndAverageEnrollmentMap_7e62aa4d-08ef-4ce1-aa69-db4a80b30625" type="java.util.Map">
+		<result column="sum(enrollment)" property="totalEnrollment"/>
+		<result column="avg(enrollment)" property="averageEnrollment"/>
+	</resultMap>
+</mapper>

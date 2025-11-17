@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.departmentstore.mapper.StaffMapper">
+    
+    
+    <select id="getStaffByAssignmentDate_c098c1a9-ecc0-4423-b602-ae168359b54a" parameterType="java.lang.String" resultMap="getStaffByAssignmentDateMap_d53ed6d3-ccb0-4287-916f-9779b2d579e8">
+        SELECT T1.staff_name, T1.staff_gender
+        FROM staff AS T1
+        JOIN staff_department_assignments AS T2 ON T1.staff_id = T2.staff_id
+        WHERE T2.date_assigned_from LIKE #{year}
+    </select>
+    
+
+    <resultMap id="getStaffByAssignmentDateMap_d53ed6d3-ccb0-4287-916f-9779b2d579e8" type="com.departmentstore.entity.StaffEntity">
+        <result column="staff_name" property="staffName"/>
+        <result column="staff_gender" property="staffGender"/>
+    </resultMap>
+</mapper>

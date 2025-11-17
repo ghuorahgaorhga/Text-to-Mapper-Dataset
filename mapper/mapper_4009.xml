@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight2.mapper.AirlinesMapper">
+    
+    
+    <select id="getAirlinesByCountry_72128971-98dd-4824-95eb-ff63081ea6ab" parameterType="java.lang.String" resultMap="getAirlinesByCountryMap_c4a34a32-afad-4983-a5b3-8dd63a381c1a">
+        SELECT Airline, Abbreviation 
+        FROM AIRLINES 
+        WHERE Country = #{country}
+    </select>
+    
+
+    <resultMap id="getAirlinesByCountryMap_c4a34a32-afad-4983-a5b3-8dd63a381c1a" type="com.flight2.entity.AirlinesEntity">
+        <result column="Airline" property="airline"/>
+        <result column="Abbreviation" property="abbreviation"/>
+    </resultMap>
+</mapper>

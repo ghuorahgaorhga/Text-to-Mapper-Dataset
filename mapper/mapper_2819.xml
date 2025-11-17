@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer2.mapper.CollegeMapper">
+  <select id="getAverageEnrollmentByState_ffb9e2bd-621b-4383-adf9-31c01a784e31" parameterType="java.lang.String" resultType="java.lang.Double">
+    SELECT avg(enr) FROM College WHERE state = #{state}
+  </select>
+</mapper>

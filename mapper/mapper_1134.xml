@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cinema.mapper.CinemaMapper">
+    
+    
+    <select id="selectCinemasWithCapacityAboveAverage_e8f30120-fbba-4f40-ac8b-410559bcc896" resultMap="selectCinemasWithCapacityAboveAverageMap_497fe28b-befc-499e-a67f-6fb21d791a62">
+        SELECT name, LOCATION 
+        FROM cinema 
+        WHERE capacity &gt; (SELECT avg(capacity) FROM cinema)
+    </select>
+    
+
+    <resultMap id="selectCinemasWithCapacityAboveAverageMap_497fe28b-befc-499e-a67f-6fb21d791a62" type="com.cinema.entity.CinemaEntity">
+        <result column="name" property="name"/>
+        <result column="LOCATION" property="location"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.carracing.mapper.DriverMapper">
+    <select id="findCommonCountriesByMake_4a958a27-cf24-4990-afdb-e475300573d7" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT t2.country
+        FROM driver AS t1
+        JOIN country AS t2 ON t1.country = t2.country_id
+        WHERE t1.Make = #{make1}
+        INTERSECT
+        SELECT t2.country
+        FROM driver AS t1
+        JOIN country AS t2 ON t1.country = t2.country_id
+        WHERE t1.Make = #{make2}
+    </select>
+</mapper>

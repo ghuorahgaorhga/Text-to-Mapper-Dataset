@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.clubleader.mapper.ClubLeaderMapper">
+    <select id="getAverageAgeOfClubLeaders_02d886aa-a68c-4f67-adb3-78d520636253" resultType="java.lang.Double">
+        SELECT avg(T2.age) 
+        FROM club_leader AS T1 
+        JOIN member AS T2 ON T1.member_id = T2.member_id
+    </select>
+</mapper>

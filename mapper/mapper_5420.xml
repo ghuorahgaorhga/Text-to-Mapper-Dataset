@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.warehouse1.mapper.BoxesMapper">
+    <select id="listDistinctContents_5ed60a87-70a4-42af-a778-60c72fc0a0d7" resultType="java.lang.String">
+        SELECT DISTINCT CONTENTS FROM boxes ORDER BY CONTENTS
+    </select>
+</mapper>

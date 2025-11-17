@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.phonemarket.mapper.PhoneMarketMapper">
+
+    <resultMap id="selectPhoneNamesAndMarketDistrictsMap_d986800a-12eb-4d9d-a0f2-23c562fcc68d" type="com.phonemarket.entity.PhoneMarketEntity">
+        <association javaType="com.phonemarket.entity.PhoneEntity" property="phoneEntity">
+            <result column="Name" property="name"/>
+        </association>
+        <association javaType="com.phonemarket.entity.MarketEntity" property="marketEntity">
+            <result column="District" property="district"/>
+        </association>
+    </resultMap>
+
+    <select id="selectPhoneNamesAndMarketDistricts_d7b2527c-b974-4503-b3fe-75fb6279b36f" resultMap="selectPhoneNamesAndMarketDistrictsMap_d986800a-12eb-4d9d-a0f2-23c562fcc68d">
+        SELECT T3.Name, T2.District
+        FROM phone_market AS T1
+        JOIN market AS T2 ON T1.Market_ID = T2.Market_ID
+        JOIN phone AS T3 ON T1.Phone_ID = T3.Phone_ID
+        ORDER BY T2.Ranking
+    </select>
+</mapper>

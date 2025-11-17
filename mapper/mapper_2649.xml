@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college3.mapper.CourseMapper">
+    <select id="selectCourseNamesByCredits_8d57d104-eb86-42db-96ff-9e704929f686" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT CName
+        FROM COURSE
+        WHERE Credits = #{credits}
+    </select>
+</mapper>

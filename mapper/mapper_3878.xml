@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.architecture.mapper.ArchitectMapper">
+    
+    
+    <select id="selectArchitectsWithAtLeastThreeBridges_6203e689-4407-4302-9930-12f95c20d844" parameterType="java.lang.Integer" resultMap="selectArchitectsWithAtLeastThreeBridgesMap_fa6a92ad-3907-4e39-a529-d440e8065192">
+        SELECT
+            T1.id,
+            T1.name
+        FROM
+            architect AS T1
+        JOIN
+            bridge AS T2 ON T1.id = T2.architect_id
+        GROUP BY
+            T1.id
+        HAVING
+            count(*) &gt;= #{minimumBridges}
+    </select>
+    
+
+    <resultMap id="selectArchitectsWithAtLeastThreeBridgesMap_fa6a92ad-3907-4e39-a529-d440e8065192" type="com.architecture.entity.ArchitectEntity">
+        <result column="id" property="id"/>
+        <result column="name" property="name"/>
+    </resultMap>
+</mapper>

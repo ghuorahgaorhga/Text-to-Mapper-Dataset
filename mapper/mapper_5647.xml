@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.advertisingagencies.mapper.StaffInMeetingsMapper">
+	
+
+  
+	<select id="findStaffWithLowestAttendance_a1723690-1804-43b2-a67e-d68737feebb1" resultMap="findStaffWithLowestAttendanceMap_cc27725e-5bd9-4b6e-85b4-6e900afe859b">
+    SELECT staff_id, COUNT(*)
+    FROM Staff_in_meetings
+    GROUP BY staff_id
+    ORDER BY COUNT(*) ASC
+    LIMIT 1
+  </select>
+	
+
+
+	<resultMap id="findStaffWithLowestAttendanceMap_cc27725e-5bd9-4b6e-85b4-6e900afe859b" type="java.util.Map">
+		<result column="staff_id" property="staffId"/>
+		<result column="COUNT(*)" property="meetingCount"/>
+	</resultMap>
+</mapper>

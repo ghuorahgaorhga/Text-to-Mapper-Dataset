@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.departmentstore.mapper.StaffDepartmentAssignmentsMapper">
+    <select id="selectStaffIdWithEarlierAssignmentThanClericalStaff_b992b8f3-3af6-4da6-bbca-ca3d10b656d1" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT staff_id 
+        FROM Staff_Department_Assignments 
+        WHERE date_assigned_to &lt; (SELECT max(date_assigned_to) 
+                                  FROM Staff_Department_Assignments 
+                                  WHERE job_title_code = #{jobTitleCode})
+    </select>
+</mapper>

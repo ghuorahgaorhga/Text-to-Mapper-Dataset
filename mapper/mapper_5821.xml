@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.companyemployee.mapper.CompanyMapper">
+    <resultMap id="CompanyResultMap_d81d7683-8962-46c7-ab23-f0d5b30806cf" type="com.companyemployee.entity.CompanyEntity">
+        <id column="Company_ID" property="companyId"/>
+        <result column="Name" property="name"/>
+        <result column="Headquarters" property="headquarters"/>
+        <result column="Industry" property="industry"/>
+        <result column="Market_Value_in_Billion" property="marketValueInBillion"/>
+    </resultMap>
+
+    <select id="findCompaniesWithPrioritizedFilter_eef0ceaa-a1f9-4bc8-b297-2ef01e719ae9" parameterType="map" resultMap="CompanyResultMap_d81d7683-8962-46c7-ab23-f0d5b30806cf">
+        SELECT
+            Company_ID, Name, Headquarters, Industry, Market_Value_in_Billion
+        FROM
+            company
+        <where>
+            <choose>
+                <when test="industry != null and industry != ''">
+                    Industry = #{industry}
+                </when>
+                <when test="minMarketValue != null">
+                    Market_Value_in_Billion &gt; #{minMarketValue}
+                </when>
+                <otherwise>
+                    
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

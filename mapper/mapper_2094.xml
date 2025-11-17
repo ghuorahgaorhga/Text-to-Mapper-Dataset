@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music1.mapper.SongMapper">
+
+    <select id="findSongsByGenreOrLanguage_8bb10d19-d7b7-4f6b-9727-b5c485dc6e84" parameterType="com.music1.entity.SongEntity" resultType="java.lang.String">
+      SELECT song_name
+      FROM song
+      WHERE genre_is = #{genreIs} OR languages = #{languages}
+    </select>
+
+</mapper>

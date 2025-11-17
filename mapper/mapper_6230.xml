@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.themegallery.mapper.ArtistEntityMapper">
+    <resultMap id="ArtistWithExhibitionsResultMap_e403d6da-b599-4f1f-9e97-b43cd70be996" type="com.themegallery.entity.ArtistEntity">
+        <id column="artist_id" property="artistId"/>
+        <result column="artist_name" property="name"/>
+        <result column="artist_country" property="country"/>
+        <result column="artist_year_join" property="yearJoin"/>
+        <result column="artist_age" property="age"/>
+        <collection ofType="com.themegallery.entity.ExhibitionEntity" property="exhibitionList">
+            <id column="ex_id" property="exhibitionId"/>
+            <result column="ex_year" property="year"/>
+            <result column="ex_theme" property="theme"/>
+            <result column="ex_ticket_price" property="ticketPrice"/>
+        </collection>
+    </resultMap>
+
+    <select id="findArtistsWithExhibitions_a7a33f7c-0fe6-41b6-9b8c-e5a080106265" parameterType="map" resultMap="ArtistWithExhibitionsResultMap_e403d6da-b599-4f1f-9e97-b43cd70be996">
+        SELECT
+            a.Artist_ID as artist_id,
+            a.Name as artist_name,
+            a.Country as artist_country,
+            a.Year_Join as artist_year_join,
+            a.Age as artist_age,
+            e.Exhibition_ID as ex_id,
+            e.Year as ex_year,
+            e.Theme as ex_theme,
+            e.Ticket_Price as ex_ticket_price
+        FROM
+            artist a
+        LEFT JOIN
+            exhibition e ON a.Artist_ID = e.Artist_ID
+        <where>
+            <if test="country != null and country != ''">
+                a.Country = #{country}
+            </if>
+            <if test="minJoinYear != null">
+                AND a.Year_Join &gt;= #{minJoinYear}
+            </if>
+        </where>
+        ORDER BY a.Name ASC, e.Year DESC
+    </select>
+</mapper>

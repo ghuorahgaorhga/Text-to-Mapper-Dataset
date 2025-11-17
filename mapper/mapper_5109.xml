@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pilot1.mapper.PilotskillsMapper">
+	
+    
+	<select id="getAverageAndMinAge_46c552eb-e929-4886-b60f-0836066d6fe3" resultMap="getAverageAndMinAgeMap_b1706d90-7a21-43ce-b7a6-50743042527a">
+        SELECT avg(age), min(age)
+        FROM pilotskills
+    </select>
+	
+
+	<resultMap id="getAverageAndMinAgeMap_b1706d90-7a21-43ce-b7a6-50743042527a" type="java.util.Map">
+		<result column="avg(age)" property="averageAge"/>
+		<result column="min(age)" property="minAge"/>
+	</resultMap>
+</mapper>

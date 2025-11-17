@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.assetsmaintenance.mapper.AssetsMapper">
+    
+
+    
+    <select id="selectFirstAssetAcquiredDate_066b32c5-34d4-49b5-9321-8c3548da7857" resultMap="selectFirstAssetAcquiredDateMap_bd8f9b48-1b05-4bec-85e0-db4ff05eec11">
+        SELECT asset_acquired_date 
+        FROM Assets 
+        ORDER BY asset_acquired_date ASC 
+        LIMIT 1
+    </select>
+    
+
+
+    <resultMap id="selectFirstAssetAcquiredDateMap_bd8f9b48-1b05-4bec-85e0-db4ff05eec11" type="java.util.Date">
+        <result column="asset_acquired_date" property="assetAcquiredDate"/>
+    </resultMap>
+</mapper>

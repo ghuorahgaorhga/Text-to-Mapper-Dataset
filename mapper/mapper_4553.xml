@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tvshows.mapper.RadioMapper">
+    <select id="selectTransmittersWithERPCondition_1b6fa917-65f9-4f9b-9851-fa0656cde75f" resultType="java.lang.String">
+        SELECT Transmitter FROM radio WHERE ERP_kW &gt; 150 OR ERP_kW &lt; 30
+    </select>
+</mapper>

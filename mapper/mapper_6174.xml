@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.entrepreneur.mapper.EntrepreneurMapper">
+    <resultMap id="EntrepreneurWithPersonResultMap_a65ba69f-40ce-46d9-acc8-f35452e27684" type="com.entrepreneur.entity.EntrepreneurEntity">
+        <id column="e_entrepreneur_id" property="entrepreneurId"/>
+        <result column="e_company" property="company"/>
+        <association javaType="com.entrepreneur.entity.PeopleEntity" property="peopleEntity">
+            <id column="p_people_id" property="peopleId"/>
+            <result column="p_name" property="name"/>
+        </association>
+    </resultMap>
+
+    <select id="findEntrepreneurByPriority_fa9429d1-07c5-4cbe-a26b-f8673df7a08d" parameterType="map" resultMap="EntrepreneurWithPersonResultMap_a65ba69f-40ce-46d9-acc8-f35452e27684">
+        SELECT
+            e.Entrepreneur_ID as e_entrepreneur_id,
+            e.Company as e_company,
+            p.People_ID as p_people_id,
+            p.Name as p_name
+        FROM
+            entrepreneur e
+        JOIN
+            people p ON e.People_ID = p.People_ID
+        <where>
+            <choose>
+                <when test="companyName != null and companyName != ''">
+                    e.Company = #{companyName}
+                </when>
+                <when test="personName != null and personName != ''">
+                    p.Name LIKE '%' || #{personName} || '%'
+                </when>
+                <otherwise>
+                    e.Money_Requested &gt; 100000
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

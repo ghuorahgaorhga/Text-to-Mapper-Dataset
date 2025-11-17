@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crestudentsinformationsystems.mapper.EventsMapper">
+	
+    
+	<select id="getMostCommonEventDetails_fcba88a0-b779-4b07-a3bf-0468b24da63b" resultMap="getMostCommonEventDetailsMap_9d62c33b-2081-4c6a-bf2a-90d3d6598420">
+        SELECT count(*),
+               T2.event_type_code,
+               T3.event_type_description
+        FROM Students AS T1
+        JOIN Student_Events AS T2 ON T1.student_id = T2.student_id
+        JOIN Ref_Event_Types AS T3 ON T2.event_type_code = T3.event_type_code
+        GROUP BY T2.event_type_code
+        ORDER BY count(*) DESC
+        LIMIT 1
+    </select>
+	
+
+	<resultMap id="getMostCommonEventDetailsMap_9d62c33b-2081-4c6a-bf2a-90d3d6598420" type="java.util.Map">
+		<result column="count(*)" property="studentCount"/>
+		<result column="event_type_code" property="eventTypeCode"/>
+		<result column="event_type_description" property="eventTypeDescription"/>
+	</resultMap>
+</mapper>

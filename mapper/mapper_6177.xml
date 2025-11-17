@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.schoolbus.mapper.SchoolEntityMapper">
+    <resultMap id="SchoolDetailResultMap_b9a96b46-e27d-45f1-925f-7786c62588d4" type="com.schoolbus.entity.SchoolEntity">
+        <id column="School_ID" property="schoolId"/>
+        <result column="School" property="school"/>
+        <result column="Grade" property="grade"/>
+        <result column="Location" property="location"/>
+        <result column="Type" property="type"/>
+    </resultMap>
+
+    <select id="findSchoolsByDriverAgeRange_ae0a4b9a-433e-46e2-9588-dff8e1d0bdce" parameterType="map" resultMap="SchoolDetailResultMap_b9a96b46-e27d-45f1-925f-7786c62588d4">
+        SELECT DISTINCT
+            s.School_ID, s.School, s.Grade, s.Location, s.Type
+        FROM
+            school s
+        JOIN school_bus sb ON s.School_ID = sb.School_ID
+        JOIN driver d ON sb.Driver_ID = d.Driver_ID
+        <where>
+            <choose>
+                <when test="minAge != null and maxAge != null">
+                    d.Age BETWEEN #{minAge} AND #{maxAge}
+                </when>
+                <when test="minAge != null">
+                    d.Age &gt;= #{minAge}
+                </when>
+                <when test="maxAge != null">
+                    d.Age &lt;= #{maxAge}
+                </when>
+            </choose>
+        </where>
+    </select>
+</mapper>

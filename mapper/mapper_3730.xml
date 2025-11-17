@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.drivingschool.mapper.CustomersMapper">
+    
+    
+    <select id="selectCustomerInfo_d20c41f5-06c9-477e-81ec-20c592ef94ef" parameterType="com.drivingschool.entity.CustomersEntity" resultMap="selectCustomerInfoMap_e89b2c48-44e1-4c8d-9f9b-ea8cb7075296">
+        SELECT customer_status_code, cell_mobile_phone_number, email_address 
+        FROM Customers 
+        WHERE first_name = #{firstName} OR last_name = #{lastName}
+    </select>
+    
+
+    <resultMap id="selectCustomerInfoMap_e89b2c48-44e1-4c8d-9f9b-ea8cb7075296" type="com.drivingschool.entity.CustomersEntity">
+        <result column="customer_status_code" property="customerStatusCode"/>
+        <result column="cell_mobile_phone_number" property="cellMobilePhoneNumber"/>
+        <result column="email_address" property="emailAddress"/>
+    </resultMap>
+</mapper>

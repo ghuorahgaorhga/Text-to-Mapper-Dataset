@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandorders.mapper.ProductMapper">
+    
+    
+    <select id="selectAllProducts_7a1ca14d-1a6e-4331-a2c3-674cd2d79c95" resultMap="selectAllProductsMap_eb153495-c0e6-4bd2-9afc-e45a429d69a8">
+        SELECT product_id, product_type_code
+        FROM Products
+        ORDER BY product_name
+    </select>
+    
+
+    <resultMap id="selectAllProductsMap_eb153495-c0e6-4bd2-9afc-e45a429d69a8" type="com.customersandorders.entity.ProductsEntity">
+        <result column="product_id" property="productId"/>
+        <result column="product_type_code" property="productTypeCode"/>
+    </resultMap>
+</mapper>

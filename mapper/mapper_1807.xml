@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.behaviormonitoring.mapper.RefIncidentTypeMapper">
+
+  <select id="getIncidentTypeDescriptionByCode_708d0fd0-3dcb-4a32-ba9f-6f9bddc906c3" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT incident_type_description 
+    FROM Ref_Incident_Type 
+    WHERE incident_type_code = #{incident_type_code}
+  </select>
+
+</mapper>

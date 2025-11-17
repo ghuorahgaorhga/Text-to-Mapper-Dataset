@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackinggrantsforresearch.mapper.ProjectOutcomesMapper">
+    <select id="countPatentOutcomes_7b1f92d6-d905-4687-93ca-a67c3c505a57" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT count(*) FROM Project_outcomes WHERE outcome_code = #{outcomeCode}
+    </select>
+</mapper>

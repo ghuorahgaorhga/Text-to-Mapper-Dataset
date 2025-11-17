@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music1.mapper.SongMapper">
+  
+  <select id="getSongsWithLowerRatingThanSomeBluesGenreSong_be98949a-b903-4a18-ac98-d09449ce435b" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT song_name
+    FROM song
+    WHERE rating &lt; (SELECT max(rating) FROM song WHERE genre_is = #{genreIs})
+  </select>
+</mapper>

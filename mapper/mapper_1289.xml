@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.localgovtinalabama.mapper.ServicesMapper">
+
+    <select id="listServiceTypes_130e21a2-3b34-46dc-a462-714e36281e79" resultType="java.lang.String">
+        SELECT service_type_code
+        FROM services
+        ORDER BY service_type_code
+    </select>
+</mapper>

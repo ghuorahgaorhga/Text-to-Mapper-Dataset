@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.employeehireevaluation.mapper.ShopMapper">
+    
+    
+    <select id="selectShopsByNumberOfProducts_4b570e14-3245-41fd-a66f-1bb43ef4541b" resultMap="selectShopsByNumberOfProductsMap_48f8e95e-3bcd-40b6-83a4-0f5342c5ffa7">
+        SELECT name, location, district FROM shop ORDER BY number_products DESC
+    </select>
+    
+
+    <resultMap id="selectShopsByNumberOfProductsMap_48f8e95e-3bcd-40b6-83a4-0f5342c5ffa7" type="com.employeehireevaluation.entity.ShopEntity">
+        <result column="name" property="name"/>
+        <result column="location" property="location"/>
+        <result column="district" property="district"/>
+    </resultMap>
+</mapper>

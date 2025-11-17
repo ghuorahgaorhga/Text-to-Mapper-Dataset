@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.countrylanguage.mapper.CountriesMapper">
+    <resultMap id="CountryWithLanguagesResultMap_d7edcdb6-78e5-481d-a6b7-deb7731829df" type="com.countrylanguage.entity.CountriesEntity">
+        <id column="country_id" property="id"/>
+        <result column="country_name" property="name"/>
+        <result column="overall_score" property="overallScore"/>
+        <collection ofType="com.countrylanguage.entity.LanguagesEntity" property="languagesList">
+            <id column="lang_id" property="id"/>
+            <result column="lang_name" property="name"/>
+        </collection>
+    </resultMap>
+
+    <select id="findCountryByNameWithLanguages_9c5da77c-12fa-4bb3-b412-36e23b5c3b03" parameterType="java.lang.String" resultMap="CountryWithLanguagesResultMap_d7edcdb6-78e5-481d-a6b7-deb7731829df">
+        SELECT
+            c.id as country_id,
+            c.name as country_name,
+            c.overall_score,
+            l.id as lang_id,
+            l.name as lang_name
+        FROM
+            countries c
+        LEFT JOIN
+            official_languages ol ON c.id = ol.country_id
+        LEFT JOIN
+            languages l ON ol.language_id = l.id
+        WHERE
+            c.name = #{countryName}
+    </select>
+</mapper>

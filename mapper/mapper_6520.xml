@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoctrackingdb.mapper.AllDocumentsEntityMapper">
+    <resultMap id="DocumentDetailResultMap_8d1b1dea-068e-4b55-a81f-905e3e9a83ea" type="com.credoctrackingdb.entity.AllDocumentsEntity">
+        <id column="ad_doc_id" property="documentId"/>
+        <result column="ad_doc_name" property="documentName"/>
+        <association javaType="com.credoctrackingdb.entity.RefDocumentTypesEntity" property="refDocumentTypesEntity">
+            <id column="rdt_code" property="documentTypeCode"/>
+            <result column="rdt_name" property="documentTypeName"/>
+        </association>
+        <collection ofType="com.credoctrackingdb.entity.RefLocationsEntity" property="refLocationsList">
+            <id column="rl_code" property="locationCode"/>
+            <result column="rl_name" property="locationName"/>
+        </collection>
+    </resultMap>
+
+    <select id="findDocumentWithDetails_1892a5a1-6b94-4ac1-8fad-2fa382eb4c9f" parameterType="java.lang.Integer" resultMap="DocumentDetailResultMap_8d1b1dea-068e-4b55-a81f-905e3e9a83ea">
+        SELECT
+            ad.Document_ID as ad_doc_id,
+            ad.Document_Name as ad_doc_name,
+            rdt.Document_Type_Code as rdt_code,
+            rdt.Document_Type_Name as rdt_name,
+            rl.Location_Code as rl_code,
+            rl.Location_Name as rl_name
+        FROM All_Documents ad
+        LEFT JOIN Ref_Document_Types rdt ON ad.Document_Type_Code = rdt.Document_Type_Code
+        LEFT JOIN Document_Locations dl ON ad.Document_ID = dl.Document_ID
+        LEFT JOIN Ref_Locations rl ON dl.Location_Code = rl.Location_Code
+        WHERE ad.Document_ID = #{documentId}
+    </select>
+</mapper>

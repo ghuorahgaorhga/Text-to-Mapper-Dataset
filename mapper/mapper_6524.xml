@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoctemplatemgt.mapper.DocumentsMapper">
+    <resultMap id="DocumentResultMap_9071d0e1-356e-4db5-aa73-5597fae3c6aa" type="com.credoctemplatemgt.entity.DocumentsEntity">
+        <id column="Document_ID" property="documentId"/>
+        <result column="Template_ID" property="templateId"/>
+        <result column="Document_Name" property="documentName"/>
+        <result column="Document_Description" property="documentDescription"/>
+    </resultMap>
+
+    <select id="searchDocuments_7142b6d2-5e86-4a4c-b965-196ba596ea50" parameterType="map" resultMap="DocumentResultMap_9071d0e1-356e-4db5-aa73-5597fae3c6aa">
+        SELECT
+            d.Document_ID, d.Template_ID, d.Document_Name, d.Document_Description
+        FROM
+            Documents d
+        JOIN
+            Templates t ON d.Template_ID = t.Template_ID
+        <where>
+            <if test="namePattern != null and namePattern != ''">
+                d.Document_Name LIKE #{namePattern}
+            </if>
+            <if test="templateTypeCode != null and templateTypeCode != ''">
+                AND t.Template_Type_Code = #{templateTypeCode}
+            </if>
+        </where>
+    </select>
+</mapper>

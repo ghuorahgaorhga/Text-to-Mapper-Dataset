@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.voter1.mapper.VotesMapper">
+    <select id="getLastCreatedDateByState_fe860867-a45e-49f0-b6db-3c64d4d9e252" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT max(created)
+        FROM votes
+        WHERE state = #{state}
+    </select>
+</mapper>

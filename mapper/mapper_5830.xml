@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.matchseason.mapper.CountryEntityMapper">
+    <resultMap id="CountryWithPlayerAndTeamResultMap_b79325eb-3983-4f47-affe-6fbf3e74cd96" type="com.matchseason.entity.CountryEntity">
+        <id column="country_id" property="countryId"/>
+        <result column="country_name" property="countryName"/>
+        <collection ofType="com.matchseason.entity.MatchSeasonEntity" property="matchSeasonList">
+            <result column="season" property="season"/>
+            <result column="player_name" property="player"/>
+            <association javaType="com.matchseason.entity.TeamEntity" property="teamEntity">
+                <id column="team_id" property="teamId"/>
+                <result column="team_name" property="name"/>
+            </association>
+        </collection>
+    </resultMap>
+    
+    <select id="findCountryDetailsByName_152bc062-b465-480e-9cf6-f7e7c3e7ebc0" parameterType="java.lang.String" resultMap="CountryWithPlayerAndTeamResultMap_b79325eb-3983-4f47-affe-6fbf3e74cd96">
+        SELECT
+            c.Country_id, c.Country_name,
+            ms.Season, ms.Player as player_name,
+            t.Team_id, t.Name as team_name
+        FROM
+            country c
+        LEFT JOIN
+            match_season ms ON c.Country_id = ms.Country
+        LEFT JOIN
+            team t ON ms.Team = t.Team_id
+        WHERE
+            c.Country_name = #{countryName}
+    </select>
+</mapper>

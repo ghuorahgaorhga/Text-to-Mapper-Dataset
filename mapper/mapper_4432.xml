@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dogkennels.mapper.TreatmentsMapper">
+  <select id="countDistinctDogs_f0e3ef76-8b3d-42cf-a7c4-4e2a9ad67001" resultType="java.lang.Integer">
+    SELECT count(DISTINCT dog_id) FROM Treatments
+  </select>
+</mapper>

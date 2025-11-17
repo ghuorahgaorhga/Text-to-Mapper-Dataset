@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.documentmanagement.mapper.DocumentsMapper">
+  <select id="getSectionTitlesByDocumentName_07835f42-1b2b-4336-ba0b-21af78fd66d0" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT t2.section_title
+    FROM documents AS t1
+    JOIN document_sections AS t2
+    ON t1.document_code = t2.document_code
+    WHERE t1.document_name = #{documentName}
+  </select>
+</mapper>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.employeehireevaluation.mapper.EmployeeMapper">
+	
+
+    
+	<select id="getEmployeeCountByCity_ef39eea0-8462-461a-a56a-785d79ee9b26" resultMap="getEmployeeCountByCityMap_24fa0e72-120b-4f3d-a3e7-6635e891bd83">
+        SELECT count(*), city
+        FROM employee
+        GROUP BY city
+    </select>
+	
+
+	<resultMap id="getEmployeeCountByCityMap_24fa0e72-120b-4f3d-a3e7-6635e891bd83" type="java.util.Map">
+		<result column="count(*)" property="employeeCount"/>
+		<result column="city" property="city"/>
+	</resultMap>
+</mapper>

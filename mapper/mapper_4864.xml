@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocandcollections.mapper.DocumentObjectsMapper">
+  <select id="listDocumentsWithMultipleChildren_ae861d95-bf7e-4836-8ce1-a014e5c18b21" resultType="java.lang.Integer">
+    SELECT T2.Document_Object_ID 
+    FROM Document_Objects AS T1 
+    JOIN Document_Objects AS T2 ON T1.Parent_Document_Object_ID = T2.Document_Object_ID 
+    GROUP BY T2.Document_Object_ID 
+    HAVING count(*) &gt; 1;
+  </select>
+</mapper>

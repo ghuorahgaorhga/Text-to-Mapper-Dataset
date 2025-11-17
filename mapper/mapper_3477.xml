@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.rollercoaster.mapper.CountryMapper">
+    <select id="getCountriesWithMultipleRollerCoasters_63f6f64c-01b5-4917-905a-6609de565532" resultType="java.lang.String">
+        SELECT T1.Name 
+        FROM country AS T1 
+        JOIN roller_coaster AS T2 
+        ON T1.Country_ID = T2.Country_ID 
+        GROUP BY T1.Name 
+        HAVING COUNT(*) &gt; 1
+    </select>
+</mapper>

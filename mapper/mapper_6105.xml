@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.car1.mapper.CarsDataEntityMapper">
+    <resultMap id="CarDataWithMakeMap_effe6e18-7e9b-4a9d-971b-4e406056c9f8" type="com.car1.entity.CarsDataEntity">
+        <id column="data_id" property="id"/>
+        <result column="mpg" property="mPG"/>
+        <result column="cylinders" property="cylinders"/>
+        <result column="horsepower" property="horsepower"/>
+        <result column="weight" property="weight"/>
+        <result column="year" property="year"/>
+        <association javaType="com.car1.entity.CarNamesEntity" property="carNamesEntity">
+            <id column="make_id" property="makeId"/>
+            <result column="make" property="make"/>
+        </association>
+    </resultMap>
+
+    <select id="findCarsWithDynamicSort_c9ee91ea-9194-4182-bf8e-43b505919d2e" parameterType="map" resultMap="CarDataWithMakeMap_effe6e18-7e9b-4a9d-971b-4e406056c9f8">
+        SELECT
+            cd.Id as data_id, cd.MPG as mpg, cd.Cylinders as cylinders, cd.Horsepower as horsepower,
+            cd.Weight as weight, cd.Year as year, cn.MakeId as make_id, cn.Make as make
+        FROM
+            cars_data cd
+        JOIN
+            car_names cn ON cd.Id = cn.MakeId
+        <where>
+            <if test="minCylinders != null">
+                cd.Cylinders &gt;= #{minCylinders}
+            </if>
+            <if test="maxWeight != null">
+                AND cd.Weight &lt;= #{maxWeight}
+            </if>
+        </where>
+        <choose>
+            <when test="'year_desc'.equalsIgnoreCase(sortBy)">
+                ORDER BY cd.Year DESC
+            </when>
+            <when test="'horsepower_asc'.equalsIgnoreCase(sortBy)">
+                ORDER BY cd.Horsepower * 1 ASC
+            </when>
+            <otherwise>
+                ORDER BY cd.Id ASC
+            </otherwise>
+        </choose>
+    </select>
+</mapper>

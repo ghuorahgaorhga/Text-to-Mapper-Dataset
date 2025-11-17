@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.voter2.mapper.VotingRecordMapper">
+	
+
+    
+	<select id="countByElectionCycle_dbaf1261-49dc-4a07-bf66-56deb7a8a733" resultMap="countByElectionCycleMap_fffe92d6-ef6d-4e61-bdda-02440151748b">
+        SELECT Election_Cycle , count(*)
+        FROM VOTING_RECORD
+        GROUP BY Election_Cycle
+    </select>
+	
+
+
+	<resultMap id="countByElectionCycleMap_fffe92d6-ef6d-4e61-bdda-02440151748b" type="java.util.Map">
+		<result column="Election_Cycle" property="electionCycle"/>
+		<result column="count(*)" property="votingRecordCount"/>
+	</resultMap>
+</mapper>

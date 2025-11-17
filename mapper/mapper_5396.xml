@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.institutionsports.mapper.InstitutionMapper">
+    <select id="selectProvincesWithInstitutionCriteria_47ca83c3-2687-41bb-83e7-752d70b430ad" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT Province
+        FROM institution
+        WHERE Founded &lt; #{year1}
+        INTERSECT
+        SELECT Province
+        FROM institution
+        WHERE Founded &gt; #{year2}
+    </select>
+</mapper>

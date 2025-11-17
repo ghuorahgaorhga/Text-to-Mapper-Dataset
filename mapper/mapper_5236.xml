@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.countrylanguage.mapper.CountryMapper">
+    <select id="selectCountryWithHighestPoliticsScore_8fcc3b51-4d1b-4f36-96e0-809d3451d425" resultType="java.lang.String">
+        SELECT name FROM countries ORDER BY politics_score DESC LIMIT 1
+    </select>
+</mapper>

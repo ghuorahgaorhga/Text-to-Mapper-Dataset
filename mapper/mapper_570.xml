@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.phone1.mapper.PhoneMapper">
+    
+    <resultMap id="getWifiAndScreenModeTypeMap_94d59237-6912-47a0-86ad-31f16d515b6d" type="com.phone1.entity.PhoneEntity">
+        <association javaType="com.phone1.entity.ChipModelEntity" property="chipModelEntity">
+            <result column="WiFi" property="wiFi"/>
+        </association>
+        <association javaType="com.phone1.entity.ScreenModeEntity" property="screenModeEntity">
+            <result column="Type" property="type"/>
+        </association>
+    </resultMap>
+    <select id="getWifiAndScreenModeType_fe709a15-5b0e-448d-bf4a-1f9a74c26b7d" parameterType="java.util.Map" resultMap="getWifiAndScreenModeTypeMap_94d59237-6912-47a0-86ad-31f16d515b6d">
+        SELECT T1.WiFi, T3.Type 
+        FROM chip_model AS T1 
+        JOIN phone AS T2 ON T1.Model_name = T2.chip_model 
+        JOIN screen_mode AS T3 ON T2.screen_mode = T3.Graphics_mode 
+        WHERE T2.Hardware_Model_name = #{hardwareModelName}
+    </select>
+</mapper>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight4.mapper.AirportsMapper">
+  <select id="findBusiestSourceAirport_7f975768-916e-44f3-acc1-f1cdb4174781" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT T1.name
+    FROM airports AS T1
+    JOIN routes AS T2 ON T1.apid = T2.src_apid
+    WHERE T1.country = #{country}
+    GROUP BY T1.name
+    ORDER BY count(*) DESC
+    LIMIT 1
+  </select>
+</mapper>

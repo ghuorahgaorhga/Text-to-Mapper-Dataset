@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.institutionsports.mapper.ChampionshipMapper">
+    <resultMap id="getInstitutionNamesAndNicknamesMap_c6f39574-1c7e-49a2-a3c7-e1a318438ee6" type="com.institutionsports.entity.InstitutionEntity">
+        <result column="Name" property="name"/>
+        <association javaType="com.institutionsports.entity.ChampionshipEntity" property="championshipEntity">
+            <result column="Nickname" property="nickname"/>
+        </association>
+    </resultMap>
+    <select id="getInstitutionNamesAndNicknames_80e6f675-18df-4d9e-b638-95cf48d086f4" resultMap="getInstitutionNamesAndNicknamesMap_c6f39574-1c7e-49a2-a3c7-e1a318438ee6">
+        SELECT T2.Name , T1.Nickname
+        FROM championship AS T1
+        JOIN institution AS T2
+        ON T1.Institution_ID = T2.Institution_ID
+    </select>
+</mapper>

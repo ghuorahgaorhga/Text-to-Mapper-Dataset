@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.apartmentrentals.mapper.ApartmentBuildingsMapper">
+	<select id="selectDistinctBuildingDescriptions_31615add-5cff-42ca-900f-9b4b208ccbf9" resultType="java.lang.String">
+		SELECT DISTINCT building_description FROM Apartment_Buildings
+	</select>
+</mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college1.mapper.EmployeeMapper">
+  <select id="countEmployees_7fc0f0e1-7669-4e21-984e-d81b57effea4" resultType="java.lang.Integer">
+    SELECT count(*) FROM employee
+  </select>
+</mapper>

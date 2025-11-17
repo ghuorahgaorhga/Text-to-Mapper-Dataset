@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackingsharetransactions.mapper.PurchasesMapper">
+    <resultMap id="PurchasesMap_019244db-48d2-426e-b2ab-f74971ee1e25" type="com.trackingsharetransactions.entity.PurchasesEntity">
+        <id column="purchase_transaction_id" property="purchaseTransactionId"/>
+        <result column="purchase_details" property="purchaseDetails"/>
+    </resultMap>
+
+    <select id="getPurchaseDetailsOfLargeTransactions_88f6c8a4-62b9-406a-96bb-5b4e10e37a32" parameterType="java.lang.Integer" resultMap="PurchasesMap_019244db-48d2-426e-b2ab-f74971ee1e25">
+        SELECT T1.purchase_details 
+        FROM PURCHASES AS T1 
+        JOIN TRANSACTIONS AS T2 
+        ON T1.purchase_transaction_id  =  T2.transaction_id 
+        WHERE T2.amount_of_transaction &gt; #{amount}
+    </select>
+</mapper>

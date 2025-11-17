@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chinook1.mapper.AlbumMapper">
+  <select id="countAlbumsByArtist_6c92cb31-da7d-4dc4-b425-2af9b13eaba1" parameterType="java.lang.String" resultType="java.lang.Integer">
+    SELECT COUNT(*)
+    FROM ALBUM AS T1
+    JOIN ARTIST AS T2 ON T1.ArtistId = T2.ArtistId
+    WHERE T2.Name = #{name}
+  </select>
+</mapper>

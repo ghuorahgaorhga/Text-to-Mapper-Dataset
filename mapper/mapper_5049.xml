@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.aan1.mapper.AuthorMapper">
+    <select id="getCollaboratorCount_48c8c2ae-6ddc-45ac-9265-aeecc1c068ad" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT COUNT(DISTINCT t2.author_id) 
+        FROM author_list AS t1 
+        JOIN author_list AS t2 ON t1.paper_id = t2.paper_id AND t1.author_id != t2.author_id 
+        JOIN author AS t3 ON t1.author_id = t3.author_id 
+        WHERE t3.name = #{name}
+    </select>
+</mapper>

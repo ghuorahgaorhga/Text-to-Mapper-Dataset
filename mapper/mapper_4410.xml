@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dogkennels.mapper.ProfessionalsMapper">
+    
+    
+    
+    <select id="selectProfessionalsByStateOrTreatmentCount_6521b076-6705-4763-aa9f-697cd514506b" parameterType="java.util.Map" resultMap="selectProfessionalsByStateOrTreatmentCountMap_6ad0a7fe-4975-497a-abf6-e0ccf3ed8a02">
+        SELECT professional_id, last_name, cell_number 
+        FROM Professionals 
+        WHERE state = #{state} 
+        UNION 
+        SELECT T1.professional_id, T1.last_name, T1.cell_number 
+        FROM Professionals AS T1 
+        JOIN Treatments AS T2 ON T1.professional_id = T2.professional_id 
+        GROUP BY T1.professional_id 
+        HAVING count(*) &gt; #{treatmentCount}
+    </select>
+    
+
+
+    <resultMap id="selectProfessionalsByStateOrTreatmentCountMap_6ad0a7fe-4975-497a-abf6-e0ccf3ed8a02" type="com.dogkennels.entity.ProfessionalsEntity">
+        <result column="professional_id" property="professionalId"/>
+        <result column="last_name" property="lastName"/>
+        <result column="cell_number" property="cellNumber"/>
+    </resultMap>
+</mapper>

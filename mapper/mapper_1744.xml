@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sakila1.mapper.FilmMapper">
+    <select id="selectLanguageByFilmTitle_feb911a1-a6c2-4fbd-b8f6-ce0c01730b3c" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT T2.name
+        FROM film AS T1
+        JOIN language AS T2 ON T1.language_id = T2.language_id
+        WHERE T1.title = #{title}
+    </select>
+</mapper>

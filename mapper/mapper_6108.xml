@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sakila1.mapper.CustomerEntityMapper">
+    <resultMap id="CustomerDetailsResultMap_62a3c0a1-c7d7-430f-8919-2b08958b7570" type="com.sakila1.entity.CustomerEntity">
+        <id column="customer_id" property="customerId"/>
+        <result column="first_name" property="firstName"/>
+        <result column="last_name" property="lastName"/>
+        <result column="email" property="email"/>
+        <association javaType="com.sakila1.entity.AddressEntity" property="addressEntity">
+            <id column="address_id" property="addressId"/>
+            <result column="address" property="address"/>
+            <result column="district" property="district"/>
+            <result column="postal_code" property="postalCode"/>
+            <association javaType="com.sakila1.entity.CityEntity" property="cityEntity">
+                <id column="city_id" property="cityId"/>
+                <result column="city_name" property="city"/>
+                <association javaType="com.sakila1.entity.CountryEntity" property="countryEntity">
+                    <id column="country_id" property="countryId"/>
+                    <result column="country_name" property="country"/>
+                </association>
+            </association>
+        </association>
+    </resultMap>
+
+    <select id="findCustomerDetailsById_7cb65b25-122e-4a82-ac72-82e8015de5ba" parameterType="java.lang.Integer" resultMap="CustomerDetailsResultMap_62a3c0a1-c7d7-430f-8919-2b08958b7570">
+        SELECT
+            c.customer_id, c.first_name, c.last_name, c.email,
+            addr.address_id, addr.address, addr.district, addr.postal_code,
+            city.city_id, city.city as city_name,
+            country.country_id, country.country as country_name
+        FROM customer c
+        JOIN address addr ON c.address_id = addr.address_id
+        JOIN city ON addr.city_id = city.city_id
+        JOIN country ON city.country_id = country.country_id
+        WHERE c.customer_id = #{customerId}
+    </select>
+</mapper>

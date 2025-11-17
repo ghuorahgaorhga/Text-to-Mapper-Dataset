@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.egovernment.mapper.AddressesMapper">
+
+    <select id="selectStateByAddress_49a376eb-dd7e-407c-8ccf-cddb347ef18b" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT state_province_county FROM addresses 
+        WHERE line_1_number_building LIKE '%'|| #{line1NumberBuilding}|| '%'
+    </select>
+
+</mapper>

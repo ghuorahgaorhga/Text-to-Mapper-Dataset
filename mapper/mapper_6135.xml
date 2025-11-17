@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.twitter1.mapper.TweetsEntityMapper">
+    <resultMap id="TweetWithAuthorDetailsMap_e4424623-6a41-4be2-9605-df292043785b" type="com.twitter1.entity.TweetsEntity">
+        <id column="t_id" property="id"/>
+        <result column="t_text" property="text"/>
+        <association javaType="com.twitter1.entity.UserProfilesEntity" property="userProfilesEntity">
+            <id column="u_uid" property="uid"/>
+            <result column="u_name" property="name"/>
+            <result column="u_followers" property="followers"/>
+        </association>
+    </resultMap>
+
+    <select id="findTweetsByTextAndAuthor_a8e636cd-9302-4700-b244-638b3ed4499a" parameterType="map" resultMap="TweetWithAuthorDetailsMap_e4424623-6a41-4be2-9605-df292043785b">
+        SELECT
+            t.id as t_id,
+            t.text as t_text,
+            u.uid as u_uid,
+            u.name as u_name,
+            u.followers as u_followers
+        FROM
+            tweets t
+        JOIN
+            user_profiles u ON t.uid = u.uid
+        <where>
+            <if test="text != null and text != ''">
+                t.text LIKE #{text}
+            </if>
+            <choose>
+                <when test="authorName != null and authorName != ''">
+                    AND u.name = #{authorName}
+                </when>
+                <otherwise>
+                    AND u.followers &gt; 500
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

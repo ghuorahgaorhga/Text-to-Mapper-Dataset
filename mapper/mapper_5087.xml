@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pilot1.mapper.PilotskillsMapper">
+    <select id="findPilotsUnderAgeWithPlane_19d45799-4271-4e68-922b-a29149791a6a" parameterType="com.pilot1.entity.PilotskillsEntity" resultType="java.lang.String">
+        SELECT pilot_name 
+        FROM PilotSkills 
+        WHERE age &lt; #{age} 
+        AND plane_name = #{planeName}
+    </select>
+</mapper>

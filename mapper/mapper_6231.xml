@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hr1.mapper.EmployeesEntityMapper">
+    <resultMap id="EmployeeWithJobResultMap_7a7381b5-6998-45f7-85e2-688384a2ffa3" type="com.hr1.entity.EmployeesEntity">
+        <id column="employee_id" property="employeeId"/>
+        <result column="first_name" property="firstName"/>
+        <result column="last_name" property="lastName"/>
+        <result column="email" property="email"/>
+        <result column="salary" property="salary"/>
+        <association javaType="com.hr1.entity.JobsEntity" property="jobsEntity">
+            <id column="job_id" property="jobId"/>
+            <result column="job_title" property="jobTitle"/>
+            <result column="min_salary" property="minSalary"/>
+            <result column="max_salary" property="maxSalary"/>
+        </association>
+    </resultMap>
+
+    <select id="findEmployeesByCriteria_a624ca42-0b48-414c-ba78-96c80016beda" parameterType="map" resultMap="EmployeeWithJobResultMap_7a7381b5-6998-45f7-85e2-688384a2ffa3">
+        SELECT
+            e.EMPLOYEE_ID as employee_id,
+            e.FIRST_NAME as first_name,
+            e.LAST_NAME as last_name,
+            e.EMAIL as email,
+            e.SALARY as salary,
+            j.JOB_ID as job_id,
+            j.JOB_TITLE as job_title,
+            j.MIN_SALARY as min_salary,
+            j.MAX_SALARY as max_salary
+        FROM
+            employees e
+        JOIN
+            jobs j ON e.JOB_ID = j.JOB_ID
+        <where>
+            <if test="departmentId != null">
+                e.DEPARTMENT_ID = #{departmentId}
+            </if>
+            <if test="jobId != null and jobId != ''">
+                AND e.JOB_ID = #{jobId}
+            </if>
+            <if test="lastName != null and lastName != ''">
+                AND e.LAST_NAME = #{lastName}
+            </if>
+        </where>
+    </select>
+</mapper>

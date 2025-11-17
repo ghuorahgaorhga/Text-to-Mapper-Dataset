@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.elearning.mapper.StudentCourseEnrolmentMapper">
+    
+  
+    <select id="findStudentsWithAtLeastTwoEnrollments_d336d5fa-88e3-4588-95ea-84c8721ec532" resultMap="findStudentsWithAtLeastTwoEnrollmentsMap_e5e0767d-1fbd-4fe0-a05c-2227a337b7c7">
+    SELECT T1.student_id, T2.personal_name
+    FROM Student_Course_Enrolment AS T1
+    JOIN Students AS T2 ON T1.student_id = T2.student_id
+    GROUP BY T1.student_id
+    HAVING COUNT(*) &gt;= 2
+  </select>
+    
+
+    <resultMap id="findStudentsWithAtLeastTwoEnrollmentsMap_e5e0767d-1fbd-4fe0-a05c-2227a337b7c7" type="com.elearning.entity.StudentsEntity">
+        <result column="student_id" property="studentId"/>
+        <result column="personal_name" property="personalName"/>
+    </resultMap>
+</mapper>

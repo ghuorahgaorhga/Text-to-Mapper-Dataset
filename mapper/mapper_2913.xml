@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credramaworkshopgroups.mapper.AddressesMapper">
+    <select id="getCustomerCitiesWithoutPerformers_93afd69b-d29f-40a8-935c-bdbc6a0ec43b" resultType="java.lang.String">
+        SELECT T1.City_Town
+        FROM Addresses AS T1
+        JOIN Customers AS T2 ON T1.Address_ID = T2.Address_ID
+        EXCEPT
+        SELECT T1.City_Town
+        FROM Addresses AS T1
+        JOIN Performers AS T2 ON T1.Address_ID = T2.Address_ID
+    </select>
+</mapper>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.governmentshift.mapper.CustomersMapper">
+    <select id="getCustomerWithMaxServices_8ccb0c65-af64-4388-998e-ba95c854af11" resultType="java.lang.String">
+        select t1.customer_details
+        from customers as t1
+        join customers_and_services as t2 on t1.customer_id = t2.customer_id
+        group by t1.customer_details
+        order by count(*) desc
+        limit 1
+    </select>
+</mapper>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hospital1.mapper.PhysicianMapper">
+    <select id="findPhysiciansByMedicationName_998921e5-337a-46da-86eb-757d24201b98" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT DISTINCT T1.name 
+        FROM physician AS T1 
+        JOIN prescribes AS T2 ON T1.employeeid = T2.physician 
+        JOIN medication AS T3 ON T3.code = T2.medication 
+        WHERE T3.name  =  #{medicationName}
+    </select>
+</mapper>

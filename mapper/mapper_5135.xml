@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.districtspokesman.mapper.SpokesmanMapper">
+    
+    
+    <select id="selectSpokesmenUnderAge_125a3cf3-6116-4b88-8750-f258f0c48221" parameterType="java.lang.Integer" resultMap="selectSpokesmenUnderAgeMap_0a92a6dc-c904-415b-911f-a08e93c35363">
+        SELECT name, points
+        FROM spokesman
+        WHERE age &lt; #{age}
+    </select>
+    
+
+    <resultMap id="selectSpokesmenUnderAgeMap_0a92a6dc-c904-415b-911f-a08e93c35363" type="com.districtspokesman.entity.SpokesmanEntity">
+        <result column="name" property="name"/>
+        <result column="points" property="points"/>
+    </resultMap>
+</mapper>

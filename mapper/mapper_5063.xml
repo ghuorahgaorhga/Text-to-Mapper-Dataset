@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.conference.mapper.ConferenceMapper">
+	
+    
+	<select id="selectConferenceNamesWithCounts_79561034-5967-4f49-bb83-30349629a84b" resultMap="selectConferenceNamesWithCountsMap_8ce113bd-b56a-4453-84e9-807680751d39">
+        SELECT conference_name, count(*)
+        FROM conference
+        GROUP BY conference_name
+    </select>
+	
+
+	<resultMap id="selectConferenceNamesWithCountsMap_8ce113bd-b56a-4453-84e9-807680751d39" type="java.util.Map">
+		<result column="conference_name" property="conferenceName"/>
+		<result column="count(*)" property="confCount"/>
+	</resultMap>
+</mapper>

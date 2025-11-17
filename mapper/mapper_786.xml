@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college2.mapper.StudentMapper">
+  <select id="findStudentsByYear_9cd564dd-6571-4120-8452-b43c59154fd8" parameterType="java.util.Map" resultType="java.lang.String">
+    SELECT DISTINCT T1.name
+    FROM student AS T1
+    JOIN takes AS T2
+    ON T1.id = T2.id
+    WHERE YEAR = #{year1} OR YEAR = #{year2}
+  </select>
+</mapper>

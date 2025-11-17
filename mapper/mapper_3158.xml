@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.railway.dao.RailwayMapper">
+    
+  
+    <select id="listWheelsAndLocations_b631d401-2c88-4dd6-a050-7406d866c2d0" resultMap="listWheelsAndLocationsMap_dec2f1a2-0f67-4a2a-9b01-fadbb1c373eb">
+    SELECT Wheels , LOCATION FROM railway
+  </select>
+    
+
+    <resultMap id="listWheelsAndLocationsMap_dec2f1a2-0f67-4a2a-9b01-fadbb1c373eb" type="com.railway.entity.RailwayEntity">
+        <result column="Wheels" property="wheels"/>
+        <result column="LOCATION" property="location"/>
+    </resultMap>
+</mapper>

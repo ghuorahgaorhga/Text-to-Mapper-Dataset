@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.movie1.mapper.MovieMapper">
+    <select id="getTitlesOfMoviesNotReviewedBy_f788298e-7c7a-42ff-aeb4-1a9c1b21750f" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT DISTINCT title 
+        FROM Movie 
+        EXCEPT 
+        SELECT T2.title 
+        FROM Rating AS T1 
+        JOIN Movie AS T2 ON T1.mID = T2.mID 
+        JOIN Reviewer AS T3 ON T1.rID = T3.rID 
+        WHERE T3.name = #{reviewerName}
+    </select>
+</mapper>

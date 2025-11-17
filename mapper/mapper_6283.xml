@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.voter2.mapper.StudentMapper">
+    <resultMap id="StudentWithVotingRecordsMap_b5473a5e-67db-4ed7-ac6d-46de41ea9d4c" type="com.voter2.entity.StudentEntity">
+        <id column="s_stuID" property="stuID"/>
+        <result column="s_lName" property="lName"/>
+        <result column="s_fname" property="fname"/>
+        <collection ofType="com.voter2.entity.VotingRecordEntity" property="votingRecordList">
+            <result column="vr_election_cycle" property="electionCycle"/>
+        </collection>
+    </resultMap>
+
+    <select id="findStudentsByDynamicCriteria_83eace6c-0947-4221-8f47-325e7814370d" parameterType="map" resultMap="StudentWithVotingRecordsMap_b5473a5e-67db-4ed7-ac6d-46de41ea9d4c">
+        SELECT
+            s.StuID as s_stuID,
+            s.LName as s_lName,
+            s.Fname as s_fname,
+            vr.Election_Cycle as vr_election_cycle
+        FROM
+            Student s
+        LEFT JOIN
+            Voting_record vr ON s.StuID = vr.StuID
+        <where>
+            <choose>
+                <when test="lnames != null and !lnames.isEmpty()">
+                    s.LName IN
+                    <foreach close=")" collection="lnames" item="name" open="(" separator=",">
+                        #{name}
+                    </foreach>
+                </when>
+                <when test="minAge != null and maxAge != null">
+                    s.Age BETWEEN #{minAge} AND #{maxAge}
+                </when>
+                <otherwise>
+                    s.Sex = 'F'
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

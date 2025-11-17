@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.studenttranscriptstracking.mapper.StudentsMapper">
+	
+    
+	<select id="getMostEnrolledStudent_887d2d71-ccbb-4255-9951-3db08e8873d9" resultMap="getMostEnrolledStudentMap_4dc884ca-fbb2-4302-af15-a7a20adfc923">
+        SELECT T1.student_id, T1.first_name, T1.middle_name, T1.last_name, count(*)
+        FROM Students AS T1
+        JOIN Student_Enrolment AS T2 ON T1.student_id = T2.student_id
+        GROUP BY T1.student_id
+        ORDER BY count(*) DESC
+        LIMIT 1
+    </select>
+	
+
+	<resultMap id="getMostEnrolledStudentMap_4dc884ca-fbb2-4302-af15-a7a20adfc923" type="java.util.Map">
+		<result column="student_id" property="studentId"/>
+		<result column="first_name" property="firstName"/>
+		<result column="middle_name" property="middleName"/>
+		<result column="last_name" property="lastName"/>
+		<result column="count(*)" property="studentCount"/>
+	</resultMap>
+</mapper>

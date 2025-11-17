@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.advertisingagencies.mapper.ClientsMapper">
+    <resultMap id="clientAgencyResultMap_3cfdf79a-c261-4dd9-a00d-c66e4b35d031" type="com.advertisingagencies.entity.ClientsEntity">
+        <id column="client_id" property="clientId"/>
+        <result column="client_details" property="clientDetails"/>
+        <association javaType="com.advertisingagencies.entity.AgenciesEntity" property="agenciesEntity">
+            <id column="agency_id" property="agencyId"/>
+            <result column="agency_details" property="agencyDetails"/>
+        </association>
+    </resultMap>
+
+    <select id="selectClientAgencyDetails_01943bca-5c1c-47f2-9f1e-21d2ca6227ce" resultMap="clientAgencyResultMap_3cfdf79a-c261-4dd9-a00d-c66e4b35d031">
+        SELECT T1.client_details, T2.agency_details
+        FROM Clients AS T1
+        JOIN Agencies AS T2 ON T1.agency_id = T2.agency_id
+    </select>
+</mapper>

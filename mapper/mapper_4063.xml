@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.employeehireevaluation.mapper.HiringMapper">
+
+    <resultMap id="getAllHiringMap_63d45544-e090-4344-97c4-2b203985f747" type="com.employeehireevaluation.entity.HiringEntity">
+        <result column="Shop_ID" property="shopId"/>
+        <result column="Employee_ID" property="employeeId"/>
+        <result column="Start_from" property="startFrom"/>
+        <result column="Is_full_time" property="isFullTime"/>
+    </resultMap>
+    
+    <select id="getAllHiring_af6af3f5-f4aa-4e2b-aa72-25c93ae8dea1" resultMap="getAllHiringMap_63d45544-e090-4344-97c4-2b203985f747">
+        SELECT * FROM hiring
+    </select>
+    
+
+</mapper>

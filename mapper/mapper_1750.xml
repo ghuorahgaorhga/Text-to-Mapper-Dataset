@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sakila1.mapper.CustomerMapper">
+    <resultMap id="getCustomerInfoByFirstNameMap_c80e6f79-b46f-4ad0-8767-e2363ea0cca7" type="com.sakila1.entity.CustomerEntity">
+        <result column="email" property="email"/>
+        <association javaType="com.sakila1.entity.AddressEntity" property="addressEntity">
+            <result column="address" property="address"/>
+        </association>
+    </resultMap>
+    <select id="getCustomerInfoByFirstName_77c7655c-7885-4abb-b44a-0fd9410a0d4b" parameterType="java.lang.String" resultMap="getCustomerInfoByFirstNameMap_c80e6f79-b46f-4ad0-8767-e2363ea0cca7">
+        SELECT T2.address ,  T1.email 
+        FROM customer AS T1 
+        JOIN address AS T2 ON T2.address_id  =  T1.address_id 
+        WHERE T1.first_name  =  #{firstName}
+    </select>
+</mapper>

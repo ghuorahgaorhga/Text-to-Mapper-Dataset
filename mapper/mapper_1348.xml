@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.machinerepair.mapper.RepairAssignmentMapper">
+  <resultMap id="getTechnicianAndMachineSeriesMap_8c149eb3-ce7c-41fa-9e55-2f0dab87fec6" type="map">
+    <association javaType="com.machinerepair.entity.MachineEntity" property="machine">
+      <result column="Machine_series" property="machineSeries"/>
+    </association>
+    <association javaType="com.machinerepair.entity.TechnicianEntity" property="technician">
+      <result column="Name" property="name"/>
+    </association>
+  </resultMap>
+  <select id="getTechnicianAndMachineSeries_bfadf383-2a7b-4dd9-9f08-f8aeaadf979b" resultMap="getTechnicianAndMachineSeriesMap_8c149eb3-ce7c-41fa-9e55-2f0dab87fec6">
+    SELECT T3.Name , T2.Machine_series 
+    FROM repair_assignment AS T1 
+    JOIN machine AS T2 ON T1.machine_id = T2.machine_id 
+    JOIN technician AS T3 ON T1.technician_ID = T3.technician_ID
+  </select>
+</mapper>

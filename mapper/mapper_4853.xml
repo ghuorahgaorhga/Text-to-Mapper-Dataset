@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocandcollections.mapper.DocumentObjectsMapper">
+    <select id="selectParentDocumentIdByOwner_67a8ee4a-c6b4-44a4-b14a-aa0a64072309" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT Parent_Document_Object_ID
+        FROM Document_Objects
+        WHERE OWNER = #{owner}
+    </select>
+</mapper>

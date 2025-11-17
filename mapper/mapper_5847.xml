@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gameinjury.mapper.GameMapper">
+    <resultMap id="GameWithStadiumResultMap_9acbb2bb-3579-4440-8f77-88ffb7d43287" type="com.gameinjury.entity.GameEntity">
+        <id column="game_id" property="id"/>
+        <result column="game_season" property="season"/>
+        <result column="game_date" property="date"/>
+        <result column="game_home_team" property="homeTeam"/>
+        <association javaType="com.gameinjury.entity.StadiumEntity" property="stadiumEntity">
+            <id column="stadium_id" property="id"/>
+            <result column="stadium_name" property="name"/>
+            <result column="stadium_capacity_percentage" property="capacityPercentage"/>
+        </association>
+    </resultMap>
+
+    <select id="findGamesByIds_0dc3513b-8223-4a08-8466-8a4b9cf92848" parameterType="java.util.List" resultMap="GameWithStadiumResultMap_9acbb2bb-3579-4440-8f77-88ffb7d43287">
+        SELECT
+            g.id as game_id,
+            g.Season as game_season,
+            g.Date as game_date,
+            g.Home_team as game_home_team,
+            s.id as stadium_id,
+            s.name as stadium_name,
+            s.Capacity_Percentage as stadium_capacity_percentage
+        FROM
+            game g
+        JOIN
+            stadium s ON g.stadium_id = s.id
+        WHERE
+            g.id IN
+            <foreach close=")" collection="list" item="gameId" open="(" separator=",">
+                #{gameId}
+            </foreach>
+    </select>
+</mapper>

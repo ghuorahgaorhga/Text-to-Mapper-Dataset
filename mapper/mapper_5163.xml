@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.art1.mapper.ArtistsMapper">
+    
+    
+    <select id="getPaintingsByArtistFirstName_fa750a2e-f28b-4edb-915f-6c0d86b0b530" parameterType="java.lang.String" resultMap="getPaintingsByArtistFirstNameMap_fe632070-13c2-496b-9334-9e59db08ad13">
+        SELECT T2.title,
+               T2.year
+        FROM artists AS T1
+        JOIN paintings AS T2 ON T1.artistID = T2.painterID
+        WHERE T1.fname = #{fname}
+    </select>
+    
+
+    <resultMap id="getPaintingsByArtistFirstNameMap_fe632070-13c2-496b-9334-9e59db08ad13" type="com.art1.entity.PaintingsEntity">
+        <result column="title" property="title"/>
+        <result column="year" property="year"/>
+    </resultMap>
+</mapper>

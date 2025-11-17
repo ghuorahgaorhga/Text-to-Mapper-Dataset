@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smallbank1.mapper.AccountsMapper">
+    <resultMap id="findBalancesByNameMap_f723c03b-3351-4866-9b8b-08835ede345e" type="com.smallbank1.entity.AccountsEntity">
+        <association javaType="com.smallbank1.entity.CheckingEntity" property="checkingEntity">
+            <result column="checking_balance" property="balance"/>
+        </association>
+        <association javaType="com.smallbank1.entity.SavingsEntity" property="savingsEntity">
+            <result column="savings_balance" property="balance"/>
+        </association>
+    </resultMap>
+    <select id="findBalancesByName_c5bf893e-1691-4c7a-9c85-57662e058460" parameterType="java.lang.String" resultMap="findBalancesByNameMap_f723c03b-3351-4866-9b8b-08835ede345e">
+        SELECT T2.balance AS checking_balance, T3.balance AS savings_balance 
+        FROM accounts AS T1 
+        JOIN checking AS T2 ON T1.custid = T2.custid 
+        JOIN savings AS T3 ON T1.custid = T3.custid 
+        WHERE T1.name = #{name}
+    </select>
+</mapper>

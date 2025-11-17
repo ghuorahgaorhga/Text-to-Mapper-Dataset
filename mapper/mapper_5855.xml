@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customercomplaints.mapper.StaffEntityMapper">
+    <resultMap id="StaffWithComplaintsResultMap_fed4bade-fbef-4bf9-bd98-ef5d12e52fe1" type="com.customercomplaints.entity.StaffEntity">
+        <id column="s_staff_id" property="staffId"/>
+        <result column="s_gender" property="gender"/>
+        <result column="s_first_name" property="firstName"/>
+        <result column="s_last_name" property="lastName"/>
+        <result column="s_email_address" property="emailAddress"/>
+        <result column="s_phone_number" property="phoneNumber"/>
+        <collection ofType="com.customercomplaints.entity.ComplaintsEntity" property="complaintsList">
+            <id column="c_complaint_id" property="complaintId"/>
+            <result column="c_product_id" property="productId"/>
+            <result column="c_customer_id" property="customerId"/>
+            <result column="c_complaint_status_code" property="complaintStatusCode"/>
+            <result column="c_date_complaint_raised" property="dateComplaintRaised"/>
+        </collection>
+    </resultMap>
+
+    <select id="findStaffWithComplaintsById_2d127010-6dcc-4fef-af61-3d238096e72d" parameterType="java.lang.Integer" resultMap="StaffWithComplaintsResultMap_fed4bade-fbef-4bf9-bd98-ef5d12e52fe1">
+        SELECT
+            s.staff_id as s_staff_id,
+            s.gender as s_gender,
+            s.first_name as s_first_name,
+            s.last_name as s_last_name,
+            s.email_address as s_email_address,
+            s.phone_number as s_phone_number,
+            c.complaint_id as c_complaint_id,
+            c.product_id as c_product_id,
+            c.customer_id as c_customer_id,
+            c.complaint_status_code as c_complaint_status_code,
+            c.date_complaint_raised as c_date_complaint_raised
+        FROM
+            Staff s
+        LEFT JOIN
+            Complaints c ON s.staff_id = c.staff_id
+        WHERE
+            s.staff_id = #{staffId}
+    </select>
+</mapper>

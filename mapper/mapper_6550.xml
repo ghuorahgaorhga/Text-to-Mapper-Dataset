@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.manufactory1.mapper.ProductsMapper">
+    <resultMap id="productWithManufacturerResultMap_3b66b9d9-713c-481b-be20-5f87a4823d65" type="com.manufactory1.entity.ProductsEntity">
+        <id column="p_code" property="code"/>
+        <result column="p_name" property="name"/>
+        <result column="p_price" property="price"/>
+        <association javaType="com.manufactory1.entity.ManufacturersEntity" property="manufacturersEntity">
+            <id column="m_code" property="code"/>
+            <result column="m_name" property="name"/>
+            <result column="m_headquarter" property="headquarter"/>
+        </association>
+    </resultMap>
+
+    <select id="findProductWithManufacturerByName_d38b7ac7-51fa-413e-9284-a3caed87cf76" parameterType="java.lang.String" resultMap="productWithManufacturerResultMap_3b66b9d9-713c-481b-be20-5f87a4823d65">
+        SELECT
+            p.Code as p_code,
+            p.Name as p_name,
+            p.Price as p_price,
+            m.Code as m_code,
+            m.Name as m_name,
+            m.Headquarter as m_headquarter
+        FROM
+            Products p
+        JOIN
+            Manufacturers m ON p.Manufacturer = m.Code
+        WHERE
+            p.Name = #{productName}
+    </select>
+</mapper>

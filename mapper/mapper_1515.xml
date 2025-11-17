@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.inn1.mapper.ReservationsMapper">
+
+  <select id="selectKidsByFirstNameAndLastName_2f1de202-bc31-4cf2-af37-ac006ab4a1c0" parameterType="com.inn1.entity.ReservationsEntity" resultType="java.lang.Integer">
+    SELECT kids 
+    FROM Reservations
+    WHERE FirstName = #{firstName}
+    AND LastName = #{lastName}
+  </select>
+
+</mapper>

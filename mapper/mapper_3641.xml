@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.ScientistMapper">
+    <select id="findUnassignedScientistsCount_2bf5b7ab-e05e-419d-bd03-433932c3d81a" resultType="java.lang.Integer">
+        SELECT count(*)
+        FROM scientists
+        WHERE ssn NOT IN (
+            SELECT scientist
+            FROM AssignedTo
+        )
+    </select>
+</mapper>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer2.mapper.PlayerMapper">
+	
+  
+	<select id="selectAvgAndMaxHours_b4b9037d-0fa8-462d-b081-4a7766a0efa3" parameterType="java.lang.String" resultMap="selectAvgAndMaxHoursMap_2ba19dfd-76ac-422e-b092-7551f9b0ee32">
+    SELECT avg(T1.HS), max(T1.HS)
+    FROM player AS T1
+    JOIN tryout AS T2
+    ON T1.pID = T2.pID
+    WHERE T2.decision = #{decision}
+  </select>
+	
+
+	<resultMap id="selectAvgAndMaxHoursMap_2ba19dfd-76ac-422e-b092-7551f9b0ee32" type="java.util.Map">
+		<result column="avg(T1.HS)" property="avgHours"/>
+		<result column="max(T1.HS)" property="maxHours"/>
+	</resultMap>
+</mapper>

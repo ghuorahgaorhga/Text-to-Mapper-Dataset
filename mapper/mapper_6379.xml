@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.manufactory1.mapper.ManufacturersMapper">
+    <resultMap id="manufacturerWithProductsResultMap_5f2a2fd4-42dd-4422-897c-0b4dc11de032" type="com.manufactory1.entity.ManufacturersEntity">
+        <id column="m_code" property="code"/>
+        <result column="m_name" property="name"/>
+        <result column="m_headquarter" property="headquarter"/>
+        <result column="m_founder" property="founder"/>
+        <result column="m_revenue" property="revenue"/>
+        <collection ofType="com.manufactory1.entity.ProductsEntity" property="productsList">
+            <id column="p_code" property="code"/>
+            <result column="p_name" property="name"/>
+            <result column="p_price" property="price"/>
+            <result column="p_manufacturer" property="manufacturer"/>
+        </collection>
+    </resultMap>
+
+    <select id="findManufacturersWithProducts_882457de-5666-4ae3-be79-b1c3f0fe6ee5" parameterType="map" resultMap="manufacturerWithProductsResultMap_5f2a2fd4-42dd-4422-897c-0b4dc11de032">
+        SELECT
+            m.Code as m_code,
+            m.Name as m_name,
+            m.Headquarter as m_headquarter,
+            m.Founder as m_founder,
+            m.Revenue as m_revenue,
+            p.Code as p_code,
+            p.Name as p_name,
+            p.Price as p_price,
+            p.Manufacturer as p_manufacturer
+        FROM
+            Manufacturers m
+        LEFT JOIN
+            Products p ON m.Code = p.Manufacturer
+        <where>
+            <if test="name != null and name != ''">
+                m.Name = #{name}
+            </if>
+            <if test="headquarter != null and headquarter != ''">
+                AND m.Headquarter = #{headquarter}
+            </if>
+        </where>
+    </select>
+</mapper>

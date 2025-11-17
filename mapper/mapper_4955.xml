@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.boat1.mapper.SailorsMapper">
+    
+  
+    <select id="selectYoungSailors_0d58dfe5-036f-42c8-ba45-22125bf99cef" parameterType="java.lang.Integer" resultMap="selectYoungSailorsMap_f2a0a7ad-1662-484a-a600-68f4b12a9b96">
+    SELECT name, age
+    FROM Sailors
+    WHERE age &lt; #{age}
+  </select>
+    
+
+    <resultMap id="selectYoungSailorsMap_f2a0a7ad-1662-484a-a600-68f4b12a9b96" type="com.boat1.entity.SailorsEntity">
+        <result column="name" property="name"/>
+        <result column="age" property="age"/>
+    </resultMap>
+</mapper>

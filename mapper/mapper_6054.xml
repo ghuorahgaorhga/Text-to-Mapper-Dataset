@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customerdeliveries.mapper.CustomersEntityMapper">
+    <resultMap id="CustomerSearchResultMap_68e3c922-0e1b-4a9c-8223-a991274e475b" type="com.customerdeliveries.entity.CustomersEntity">
+        <id column="customer_id" property="customerId"/>
+        <result column="customer_name" property="customerName"/>
+        <result column="payment_method" property="paymentMethod"/>
+    </resultMap>
+
+    <select id="findCustomersByPaymentOrStatus_98ae2888-3466-4c98-91ba-18a208cb521d" parameterType="map" resultMap="CustomerSearchResultMap_68e3c922-0e1b-4a9c-8223-a991274e475b">
+        SELECT DISTINCT
+            c.customer_id, c.customer_name, c.payment_method
+        FROM
+            Customers c
+        <choose>
+            <when test="searchBy == 'payment' and paymentMethods != null and !paymentMethods.isEmpty()">
+                WHERE c.payment_method IN
+                <foreach close=")" collection="paymentMethods" item="method" open="(" separator=",">
+                    #{method}
+                </foreach>
+            </when>
+            <when test="searchBy == 'orderStatus' and orderStatusCode != null and orderStatusCode != ''">
+                JOIN Regular_Orders ro ON c.customer_id = ro.distributer_id
+                JOIN Actual_Orders ao ON ro.regular_order_id = ao.regular_order_id
+                WHERE ao.order_status_code = #{orderStatusCode}
+            </when>
+            <otherwise>
+                WHERE 1=0
+            </otherwise>
+        </choose>
+    </select>
+</mapper>

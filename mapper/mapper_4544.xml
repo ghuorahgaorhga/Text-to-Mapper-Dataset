@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bbcchannels.mapper.ProgramMapper">
+    <select id="selectDirectorNameByProgramTitle_e47ec8b9-60b6-42e7-9e13-7942c4854bd3" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT t2.name 
+        FROM program AS t1 
+        JOIN director AS t2 
+        ON t1.director_id = t2.director_id 
+        WHERE t1.title = #{title}
+    </select>
+</mapper>

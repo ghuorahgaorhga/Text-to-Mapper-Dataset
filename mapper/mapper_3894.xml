@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.culturecompany.mapper.BookClubMapper">
+
+  <select id="selectCategoriesAfter1989_426389b3-a77e-4610-9514-fa2d3d15a736" parameterType="java.util.Map" resultType="java.lang.String">
+    SELECT category
+    FROM book_club
+    WHERE YEAR &gt; #{year}
+    GROUP BY category
+    HAVING count(*) &gt;= #{minCount}
+  </select>
+
+</mapper>

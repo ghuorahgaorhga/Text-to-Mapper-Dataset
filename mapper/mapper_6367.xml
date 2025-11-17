@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.departmentmanagement.mapper.HeadMapper">
+    <resultMap id="HeadWithDepartmentResultMap_e256ab62-0b6f-4da8-91ab-2fd84c9fd1a3" type="com.departmentmanagement.entity.HeadEntity">
+        <id column="head_id" property="headId"/>
+        <result column="head_name" property="name"/>
+        <result column="head_age" property="age"/>
+        <result column="head_born_state" property="bornState"/>
+        <association javaType="com.departmentmanagement.entity.ManagementEntity" property="managementEntity">
+            <result column="temporary_acting" property="temporaryActing"/>
+            <association javaType="com.departmentmanagement.entity.DepartmentEntity" property="departmentEntity">
+                <id column="dept_id" property="departmentId"/>
+                <result column="dept_name" property="name"/>
+            </association>
+        </association>
+    </resultMap>
+
+    <select id="findHeadsWithDynamicSorting_18e1cf00-23eb-4e36-8ae0-4bfcba1d6314" parameterType="map" resultMap="HeadWithDepartmentResultMap_e256ab62-0b6f-4da8-91ab-2fd84c9fd1a3">
+        SELECT
+            h.head_ID as head_id, h.name as head_name, h.age as head_age, h.born_state as head_born_state,
+            m.temporary_acting, d.Department_ID as dept_id, d.Name as dept_name
+        FROM
+            head h
+        JOIN management m ON h.head_ID = m.head_ID
+        JOIN department d ON m.department_ID = d.Department_ID
+        <where>
+            <if test="isTemporary != null and isTemporary != ''">
+                m.temporary_acting = #{isTemporary}
+            </if>
+        </where>
+        <choose>
+            <when test="'age_asc'.equalsIgnoreCase(sortBy)">
+                ORDER BY h.age ASC
+            </when>
+            <when test="'name_desc'.equalsIgnoreCase(sortBy)">
+                ORDER BY h.name DESC
+            </when>
+            <otherwise>
+                ORDER BY h.head_ID ASC
+            </otherwise>
+        </choose>
+    </select>
+</mapper>

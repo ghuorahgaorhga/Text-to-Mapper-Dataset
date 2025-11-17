@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music4.mapper.VolumeMapper">
+
+    <select id="selectIssueDateWithMinWeeksOnTop_f4402e3a-41de-473b-8a39-df1969954cf6" resultType="java.lang.String">
+        SELECT Issue_Date 
+        FROM volume 
+        ORDER BY Weeks_on_Top ASC 
+        LIMIT 1
+    </select>
+
+</mapper>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hr1.mapper.EmployeesMapper">
+	
+    
+	<select id="findMinSalaryByDepartment_62751794-9430-472b-b173-6e1320f9e02a" resultMap="findMinSalaryByDepartmentMap_5a221c25-b8d2-48fd-a63f-4da11104e6cf">
+        SELECT MIN(salary), department_id
+        FROM employees
+        GROUP BY department_id
+    </select>
+	
+
+	<resultMap id="findMinSalaryByDepartmentMap_5a221c25-b8d2-48fd-a63f-4da11104e6cf" type="java.util.Map">
+		<result column="MIN(salary)" property="minSalary"/>
+		<result column="department_id" property="departmentId"/>
+	</resultMap>
+</mapper>

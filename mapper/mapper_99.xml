@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bike1.mapper.StationMapper">
+	
+    
+	<select id="selectCitiesWithStations_86f45410-1c48-4f68-9c32-112667c538f9" parameterType="java.lang.Integer" resultMap="selectCitiesWithStationsMap_ff8d1fb9-7bff-4806-b952-37d3baba919c">
+        SELECT city, COUNT(*)
+        FROM station
+        GROUP BY city
+        HAVING COUNT(*) &gt;= #{stastionCount}
+    </select>
+	
+
+	<resultMap id="selectCitiesWithStationsMap_ff8d1fb9-7bff-4806-b952-37d3baba919c" type="java.util.Map">
+		<result column="city" property="city"/>
+		<result column="COUNT(*)" property="stationCount"/>
+	</resultMap>
+</mapper>

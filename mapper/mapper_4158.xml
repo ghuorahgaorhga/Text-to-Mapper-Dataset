@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wta1.mapper.MatchesMapper">
+    
+    
+    <select id="findMostWinsWinner_58c4ac7c-9a94-45c9-b767-a6ede858559b" resultMap="findMostWinsWinnerMap_7d800549-d621-40dd-afca-fefdb47c3ec7">
+        SELECT
+          winner_name,
+          winner_rank_points
+        FROM
+          matches
+        GROUP BY
+          winner_name
+        ORDER BY
+          COUNT(*) DESC
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="findMostWinsWinnerMap_7d800549-d621-40dd-afca-fefdb47c3ec7" type="com.wta1.entity.MatchesEntity">
+        <result column="winner_name" property="winnerName"/>
+        <result column="winner_rank_points" property="winnerRankPoints"/>
+    </resultMap>
+</mapper>

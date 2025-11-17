@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.aan1.mapper.PaperMapper">
+    <resultMap id="PaperWithAuthorsAndAffiliationsMap_64d82000-8d0e-4936-a992-36203263c8cf" type="com.aan1.entity.PaperEntity">
+        <id column="p_paper_id" property="paperId"/>
+        <result column="p_title" property="title"/>
+        <result column="p_venue" property="venue"/>
+        <result column="p_year" property="year"/>
+        <collection ofType="com.aan1.entity.AuthorEntity" property="authorList">
+            <id column="a_author_id" property="authorId"/>
+            <result column="a_name" property="name"/>
+            <collection ofType="com.aan1.entity.AffiliationEntity" property="affiliationList">
+                <id column="aff_affiliation_id" property="affiliationId"/>
+                <result column="aff_name" property="name"/>
+                <result column="aff_address" property="address"/>
+            </collection>
+        </collection>
+    </resultMap>
+
+    <select id="findPaperWithAuthorsAndAffiliationsById_75065da6-e69f-4500-ac09-33efaac07bdf" parameterType="java.lang.String" resultMap="PaperWithAuthorsAndAffiliationsMap_64d82000-8d0e-4936-a992-36203263c8cf">
+        SELECT 
+            p.paper_id as p_paper_id, 
+            p.title as p_title, 
+            p.venue as p_venue, 
+            p.year as p_year,
+            a.author_id as a_author_id,
+            a.name as a_name,
+            aff.affiliation_id as aff_affiliation_id,
+            aff.name as aff_name,
+            aff.address as aff_address
+        FROM Paper p
+        LEFT JOIN Author_list al ON p.paper_id = al.paper_id
+        LEFT JOIN Author a ON al.author_id = a.author_id
+        LEFT JOIN Affiliation aff ON al.affiliation_id = aff.affiliation_id
+        WHERE p.paper_id = #{paperId}
+    </select>
+</mapper>

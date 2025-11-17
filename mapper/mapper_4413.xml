@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dogkennels.mapper.ProfessionalsMapper">
+    
+    
+    <select id="selectProfessionalsWithoutTreatment_f19dabe3-f065-4899-bc9e-afb0eb6b213f" resultMap="selectProfessionalsWithoutTreatmentMap_fea25009-1c84-464d-8266-1451af9dca89">
+        SELECT professional_id, role_code, email_address
+        FROM Professionals
+        EXCEPT
+        SELECT T1.professional_id, T1.role_code, T1.email_address
+        FROM Professionals AS T1
+        JOIN Treatments AS T2 ON T1.professional_id = T2.professional_id
+    </select>
+    
+
+    <resultMap id="selectProfessionalsWithoutTreatmentMap_fea25009-1c84-464d-8266-1451af9dca89" type="com.dogkennels.entity.ProfessionalsEntity">
+        <result column="professional_id" property="professionalId"/>
+        <result column="role_code" property="roleCode"/>
+        <result column="email_address" property="emailAddress"/>
+    </resultMap>
+</mapper>

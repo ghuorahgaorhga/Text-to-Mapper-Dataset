@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.manufactory1.dao.ManufacturersMapper">
+	
+    
+
+  
+    
+	<select id="findMaxRevenueByCity_fef5b849-878e-40d6-a429-c77bed4bdb38" resultMap="findMaxRevenueByCityMap_30947478-b661-4855-bb7b-cafd06db513a">
+    SELECT name, MAX(revenue), Headquarter
+    FROM manufacturers
+    GROUP BY Headquarter
+  </select>
+	
+
+
+	<resultMap id="findMaxRevenueByCityMap_30947478-b661-4855-bb7b-cafd06db513a" type="java.util.Map">
+		<result column="name" property="name"/>
+		<result column="MAX(revenue)" property="maxRevenue"/>
+		<result column="Headquarter" property="headquarter"/>
+	</resultMap>
+</mapper>

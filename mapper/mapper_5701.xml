@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pilotrecord.mapper.PilotEntityMapper">
+    <resultMap id="PilotWithRecordsResultMap_733803eb-1dff-4173-a76f-412c0ada66f9" type="com.pilotrecord.entity.PilotEntity">
+        <id column="pilot_id" property="pilotId"/>
+        <result column="pilot_name" property="pilotName"/>
+        <result column="rank" property="rank"/>
+        <result column="age" property="age"/>
+        <result column="nationality" property="nationality"/>
+        <collection ofType="com.pilotrecord.entity.PilotRecordEntity" property="pilotRecordList">
+            <id column="record_id" property="recordId"/>
+            <result column="date" property="date"/>
+            <association javaType="com.pilotrecord.entity.AircraftEntity" property="aircraftEntity">
+                <id column="aircraft_id" property="aircraftId"/>
+                <result column="manufacturer" property="manufacturer"/>
+                <result column="model" property="model"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findPilotWithRecordsById_7166fe35-1f83-4996-9dfb-e57bcca6ec0e" parameterType="java.lang.Integer" resultMap="PilotWithRecordsResultMap_733803eb-1dff-4173-a76f-412c0ada66f9">
+        SELECT 
+            p.Pilot_ID as pilot_id, 
+            p.Pilot_name as pilot_name, 
+            p.Rank as rank, 
+            p.Age as age, 
+            p.Nationality as nationality,
+            pr.Record_ID as record_id,
+            pr.Date as date,
+            a.Aircraft_ID as aircraft_id,
+            a.Manufacturer as manufacturer,
+            a.Model as model
+        FROM pilot p
+        LEFT JOIN pilot_record pr ON p.Pilot_ID = pr.Pilot_ID
+        LEFT JOIN aircraft a ON pr.Aircraft_ID = a.Aircraft_ID
+        WHERE p.Pilot_ID = #{pilotId}
+    </select>
+</mapper>

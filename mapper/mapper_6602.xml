@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bakery1.mapper.CustomersEntityMapper">
+    <resultMap id="CustomerWithReceiptsResultMap_c92c526c-19cf-4c49-8cff-9dc87f4c5cb6" type="com.bakery1.entity.CustomersEntity">
+        <id column="customer_id" property="id"/>
+        <result column="last_name" property="lastName"/>
+        <result column="first_name" property="firstName"/>
+        <collection ofType="com.bakery1.entity.ReceiptsEntity" property="receiptsList">
+            <id column="receipt_number" property="receiptNumber"/>
+            <result column="receipt_date" property="date"/>
+            <result column="customer_id" property="customerId"/>
+        </collection>
+    </resultMap>
+
+    <select id="findCustomerWithReceiptsByLastName_963282af-6c59-4817-bab7-d4a06db85392" parameterType="java.lang.String" resultMap="CustomerWithReceiptsResultMap_c92c526c-19cf-4c49-8cff-9dc87f4c5cb6">
+        SELECT
+            c.Id AS customer_id,
+            c.LastName AS last_name,
+            c.FirstName AS first_name,
+            r.ReceiptNumber AS receipt_number,
+            r.Date AS receipt_date
+        FROM
+            customers c
+        LEFT JOIN
+            receipts r ON c.Id = r.CustomerId
+        WHERE
+            c.LastName = #{lastName}
+    </select>
+</mapper>

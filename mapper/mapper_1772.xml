@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.loan1.mapper.CustomerMapper">
+    <select id="findTotalAccountBalanceByState_cd5a96cf-de87-48b1-8bfa-1d82dc8b0ad1" parameterType="java.util.Map" resultType="java.lang.Integer">
+        SELECT sum(acc_bal)
+        FROM customer
+        WHERE state  =  #{state1} OR state  =  #{state2}
+    </select>
+</mapper>

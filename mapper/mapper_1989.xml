@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.manufacturer.mapper.FurnitureMapper">
+    
+    
+    <select id="getFurnitureWithHighestMarketRate_0323c4f6-0982-48e1-b5de-b5874a7d4952" resultMap="getFurnitureWithHighestMarketRateMap_016dcca6-231d-4baf-8a63-09a01a4ec6d8">
+        SELECT name, furniture_id
+        FROM furniture
+        ORDER BY market_rate DESC
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="getFurnitureWithHighestMarketRateMap_016dcca6-231d-4baf-8a63-09a01a4ec6d8" type="com.manufacturer.entity.FurnitureEntity">
+        <result column="name" property="name"/>
+        <result column="furniture_id" property="furnitureId"/>
+    </resultMap>
+</mapper>

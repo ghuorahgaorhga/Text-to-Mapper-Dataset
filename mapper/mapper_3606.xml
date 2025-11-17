@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocsandepenses.mapper.RefBudgetCodesMapper">
+    <select id="countAllBudgetTypes_a5f9f8ae-3fe2-4b11-acea-acab4fe9577a" resultType="java.lang.Integer">
+        SELECT count(*) FROM Ref_budget_codes
+    </select>
+</mapper>

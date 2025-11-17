@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yelp.mapper.BusinessMapper">
+    <resultMap id="BusinessWithCategoriesResultMap_a3f4ffcc-26fe-4068-8eb3-423a283f77c2" type="com.yelp.entity.BusinessEntity">
+        <id column="b_bid" property="bid"/>
+        <result column="b_name" property="name"/>
+        <result column="b_city" property="city"/>
+        <result column="b_rating" property="rating"/>
+        <collection ofType="com.yelp.entity.CategoryEntity" property="categoryList">
+            <id column="c_id" property="id"/>
+            <result column="c_category_name" property="categoryName"/>
+        </collection>
+    </resultMap>
+
+    <select id="findBusinessesByCategories_8a7bd771-1574-4caf-808e-a16909109ec4" parameterType="java.util.List" resultMap="BusinessWithCategoriesResultMap_a3f4ffcc-26fe-4068-8eb3-423a283f77c2">
+        SELECT
+            b.bid as b_bid, b.name as b_name, b.city as b_city, b.rating as b_rating,
+            c.id as c_id, c.category_name as c_category_name
+        FROM
+            business b
+        JOIN
+            category c ON b.business_id = c.business_id
+        WHERE
+            c.category_name IN
+        <foreach close=")" collection="list" item="category" open="(" separator=",">
+            #{category}
+        </foreach>
+        AND b.rating &gt; 4.0
+    </select>
+</mapper>

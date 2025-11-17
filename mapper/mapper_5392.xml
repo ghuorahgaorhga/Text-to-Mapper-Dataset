@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.institutionsports.mapper.InstitutionMapper">
+    <select id="getMostCommonAffiliation_41822648-b698-43b4-b80f-6754330e171e" resultType="java.lang.String">
+        SELECT Affiliation
+        FROM institution
+        GROUP BY Affiliation
+        ORDER BY COUNT(*) DESC
+        LIMIT 1
+    </select>
+</mapper>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.filmrank.mapper.MarketEntityMapper">
+    <resultMap id="MarketWithFilmEstimationsResultMap_0c05b26f-93d0-400e-84d7-12d607b9b40b" type="com.filmrank.entity.MarketEntity">
+        <id column="market_id" property="marketId"/>
+        <result column="market_country" property="country"/>
+        <result column="market_num_cities" property="numberCities"/>
+        <collection ofType="com.filmrank.entity.FilmMarketEstimationEntity" property="filmMarketEstimationList">
+            <id column="est_id" property="estimationId"/>
+            <result column="est_low" property="lowEstimate"/>
+            <result column="est_high" property="highEstimate"/>
+            <result column="est_year" property="year"/>
+            <association javaType="com.filmrank.entity.FilmEntity" property="filmEntity">
+                <id column="film_id" property="filmId"/>
+                <result column="film_title" property="title"/>
+                <result column="film_director" property="director"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findMarketAndFilmsByCountry_2dd7ad07-cc08-4a24-a34f-02f84fc18257" parameterType="java.lang.String" resultMap="MarketWithFilmEstimationsResultMap_0c05b26f-93d0-400e-84d7-12d607b9b40b">
+        SELECT 
+            m.Market_ID as market_id,
+            m.Country as market_country,
+            m.Number_cities as market_num_cities,
+            fme.Estimation_ID as est_id,
+            fme.Low_Estimate as est_low,
+            fme.High_Estimate as est_high,
+            fme.Year as est_year,
+            f.Film_ID as film_id,
+            f.Title as film_title,
+            f.Director as film_director
+        FROM 
+            market m
+        LEFT JOIN 
+            film_market_estimation fme ON m.Market_ID = fme.Market_ID
+        LEFT JOIN 
+            film f ON fme.Film_ID = f.Film_ID
+        WHERE
+            m.Country = #{country}
+    </select>
+</mapper>

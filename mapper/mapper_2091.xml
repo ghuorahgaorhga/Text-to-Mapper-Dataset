@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music1.mapper.SongMapper">
+
+    <select id="selectMostUsedLanguage_e973bc36-80e3-46b3-8340-88ea56fd5a34" resultType="java.lang.String">
+        SELECT languages FROM song
+        GROUP BY languages
+        ORDER BY count(*) DESC
+        LIMIT 1
+    </select>
+
+</mapper>

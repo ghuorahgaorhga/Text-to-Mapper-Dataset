@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.car1.mapper.CarsDataMapper">
+    <select id="countCarsWithLargerAccelerate_0d47d33f-1efb-4f21-9954-3ae2b7c7db88" resultType="java.lang.Integer">
+        SELECT COUNT(*) 
+        FROM CARS_DATA 
+        WHERE Accelerate  &gt;  ( 
+            SELECT Accelerate 
+            FROM CARS_DATA 
+            ORDER BY Horsepower DESC 
+            LIMIT 1 
+        );
+    </select>
+</mapper>

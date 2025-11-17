@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ecommerce.mapper.InvoiceMapper">
+    <resultMap id="selectInvoiceDetailsMap_870eeb39-92eb-45fd-8731-5b038006d91c" type="com.ecommerce.entity.InvoicesEntity">
+        <result column="invoice_status_code" property="invoiceStatusCode"/>
+        <result column="invoice_date" property="invoiceDate"/>
+        <collection ofType="com.ecommerce.entity.ShipmentsEntity" property="shipmentsList">
+            <result column="shipment_date" property="shipmentDate"/>
+        </collection>
+    </resultMap>
+    <select id="selectInvoiceDetails_fda4ea7e-ad89-4556-89e9-43c8c11c2731" resultMap="selectInvoiceDetailsMap_870eeb39-92eb-45fd-8731-5b038006d91c">
+        SELECT 
+            T1.invoice_status_code, 
+            T1.invoice_date, 
+            T2.shipment_date 
+        FROM 
+            Invoices AS T1 
+        JOIN 
+            Shipments AS T2 
+        ON 
+            T1.invoice_number = T2.invoice_number
+    </select>
+</mapper>

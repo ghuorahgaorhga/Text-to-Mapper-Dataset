@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.countypublicsafety.mapper.CityMapper">
+
+    <select id="getTop5CitiesByWhitePercentage_96465fcc-31dc-46d2-a546-860b8f65f65e" resultType="java.lang.String">
+        SELECT Name 
+        FROM city
+        ORDER BY White DESC
+        LIMIT 5
+    </select>
+
+</mapper>

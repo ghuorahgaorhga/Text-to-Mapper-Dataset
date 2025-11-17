@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shopmembership.mapper.BranchMapper">
+	
+
+    
+	<select id="getBranchesBefore2010_3c10fcf1-7b58-4f81-aebe-a4a75b5c1934" parameterType="java.lang.Integer" resultMap="getBranchesBefore2010Map_cee07d61-a6ab-439b-96af-0e035779499a">
+        SELECT city, COUNT(*)
+        FROM branch
+        WHERE open_year &lt; #{open_year}
+        GROUP BY city
+    </select>
+	
+
+
+	<resultMap id="getBranchesBefore2010Map_cee07d61-a6ab-439b-96af-0e035779499a" type="java.util.Map">
+		<result column="city" property="city"/>
+		<result column="COUNT(*)" property="branchCount"/>
+	</resultMap>
+</mapper>

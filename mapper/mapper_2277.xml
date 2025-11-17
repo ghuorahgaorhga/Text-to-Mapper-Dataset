@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hospital1.mapper.MedicationMapper">
+	
+    
+	<select id="findMedicationCountsByBrand_f51c87cd-c418-43fb-94e5-e99d356ae747" resultMap="findMedicationCountsByBrandMap_d13c5366-4996-417a-aeed-df001bb29cf0">
+        SELECT count(*), T1.name
+        FROM medication AS T1 
+        JOIN prescribes AS T2 ON T1.code = T2.medication 
+        GROUP BY T1.brand
+    </select>
+	
+
+	<resultMap id="findMedicationCountsByBrandMap_d13c5366-4996-417a-aeed-df001bb29cf0" type="java.util.Map">
+		<result column="count(*)" property="medicationCount"/>
+		<result column="name" property="name"/>
+	</resultMap>
+</mapper>

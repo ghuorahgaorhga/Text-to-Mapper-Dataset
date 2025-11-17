@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer2.mapper.CollegeMapper">
+    <select id="selectCollegesWithEnrollment_208fdecf-ea80-41e7-9c70-400d3908be44" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT cName 
+        FROM College 
+        WHERE enr &gt; #{enrollment} 
+        ORDER BY cName
+    </select>
+</mapper>

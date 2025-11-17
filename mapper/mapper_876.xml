@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.insuranceandeclaims.mapper.CommonMapper">
+
+  <select id="findAllNames_b4d61f43-c6aa-4748-8264-fe689b52892c" resultType="java.lang.String">
+    SELECT customer_details AS name FROM customers
+    UNION
+    SELECT staff_details AS name FROM staff
+  </select>
+
+</mapper>

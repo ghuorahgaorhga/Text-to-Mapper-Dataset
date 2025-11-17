@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.themegallery.mapper.ExhibitionRecordMapper">
+    
+
+  
+    <select id="getExhibitionDetailsByYear_20d237a2-817a-49fc-8317-ff2052921de3" parameterType="java.lang.Integer" resultMap="getExhibitionDetailsByYearMap_98adbcd1-b2cc-41f4-80c6-8cec304ce2d5">
+    SELECT T2.theme, T1.date, T1.attendance
+    FROM exhibition_record AS T1
+    JOIN exhibition AS T2 ON T1.exhibition_id = T2.exhibition_id
+    WHERE T2.year = #{year}
+  </select>
+    
+  
+
+    <resultMap id="getExhibitionDetailsByYearMap_98adbcd1-b2cc-41f4-80c6-8cec304ce2d5" type="com.themegallery.entity.ExhibitionRecordEntity">
+        <result column="date" property="date"/>
+        <result column="attendance" property="attendance"/>
+        <association javaType="com.themegallery.entity.ExhibitionEntity" property="exhibitionEntity">
+            <result column="theme" property="theme"/>
+        </association>
+    </resultMap>
+</mapper>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.themegallery.mapper.ExhibitionMapper">
+  <select id="countExhibitions_57341fe3-d727-4cc9-85aa-23eb0b92b44b" parameterType="java.util.Map" resultType="java.lang.Integer">
+    SELECT count(*) 
+    FROM exhibition_record AS T1 
+    JOIN exhibition AS T2 
+    ON T1.exhibition_id  =  T2.exhibition_id 
+    WHERE T1.attendance  &gt; #{attendance} 
+    OR T2.ticket_price  &lt; #{ticketPrice}
+  </select>
+</mapper>

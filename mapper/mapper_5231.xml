@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.countrylanguage.mapper.CountriesMapper">
+    <select id="selectCountryNamesOrderedByOverallScore_3b18e162-44ae-4eda-832a-bff4f7f3a06d" resultType="java.lang.String">
+        SELECT name FROM countries ORDER BY overall_score DESC
+    </select>
+</mapper>

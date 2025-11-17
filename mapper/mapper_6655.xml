@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.clubleader.mapper.MemberEntityMapper">
+    <resultMap id="MemberResultMap_2a4ff8fb-3a3f-4af5-a320-bfe6de5f1545" type="com.clubleader.entity.MemberEntity">
+        <id column="Member_ID" property="memberId"/>
+        <result column="Name" property="name"/>
+        <result column="Nationality" property="nationality"/>
+        <result column="Age" property="age"/>
+    </resultMap>
+    
+    <select id="findAllMembersWithDynamicSorting_e38d6a62-0c70-4ce2-9ba0-14a80fe6d4f2" parameterType="java.lang.String" resultMap="MemberResultMap_2a4ff8fb-3a3f-4af5-a320-bfe6de5f1545">
+        SELECT
+            Member_ID, Name, Nationality, Age
+        FROM
+            member
+        ORDER BY
+            <choose>
+                <when test="_parameter == 'age'">
+                    Age DESC, Name ASC
+                </when>
+                <when test="_parameter == 'name'">
+                    Name ASC
+                </when>
+                <otherwise>
+                    Member_ID ASC
+                </otherwise>
+            </choose>
+    </select>
+</mapper>

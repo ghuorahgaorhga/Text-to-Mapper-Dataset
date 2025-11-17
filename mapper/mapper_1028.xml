@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smallbank1.mapper.SavingsMapper">
+    <select id="countSavingsAboveAverageBalance_3a5a3217-ff87-47dd-97cf-9151b9190fc5" resultType="java.lang.Integer">
+        SELECT count(*) FROM savings WHERE balance &gt; (SELECT avg(balance) FROM savings)
+    </select>
+</mapper>

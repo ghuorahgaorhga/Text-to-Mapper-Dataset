@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.address1.mapper.DirectDistanceMapper">
+    <resultMap id="DistanceWithCityInfoResultMap_89d3a7e3-e369-46cc-af5d-41ab0e7c38a0" type="com.address1.entity.DirectDistanceEntity">
+        <result column="d_city1_code" property="city1Code"/>
+        <result column="d_city2_code" property="city2Code"/>
+        <result column="d_distance" property="distance"/>
+        <association javaType="com.address1.entity.CityEntity" property="cityEntity">
+             <id column="c_city_code" property="cityCode"/>
+             <result column="c_city_name" property="cityName"/>
+             <result column="c_state" property="state"/>
+        </association>
+    </resultMap>
+
+    <select id="findDistancesFromCity_f964bff8-346b-452c-83aa-e9ededb4698e" parameterType="map" resultMap="DistanceWithCityInfoResultMap_89d3a7e3-e369-46cc-af5d-41ab0e7c38a0">
+        SELECT
+            d.city1_code as d_city1_code,
+            d.city2_code as d_city2_code,
+            d.distance as d_distance,
+            c.city_code as c_city_code,
+            c.city_name as c_city_name,
+            c.state as c_state
+        FROM Direct_distance d
+        JOIN City c ON d.city2_code = c.city_code
+        WHERE d.city1_code = #{originCityCode}
+        <if test="maxDistance != null">
+            AND d.distance &lt;= #{maxDistance}
+        </if>
+        AND d.distance &gt; 0
+        ORDER BY d.distance ASC
+    </select>
+</mapper>

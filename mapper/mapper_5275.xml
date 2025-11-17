@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.realestaterentals.mapper.PropertiesMapper">
+    <select id="getTotalMaxPriceForCategories_c35b8a9d-d719-4915-8115-ad2fb15ef8f4" parameterType="java.util.Map" resultType="java.lang.Double">
+        SELECT SUM(T1.price_max)
+        FROM Properties AS T1
+        JOIN Users AS T2 ON T1.owner_user_id = T2.user_id
+        WHERE T2.user_category_code = #{category1}
+           OR T2.user_category_code = #{category2}
+    </select>
+</mapper>

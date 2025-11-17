@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.schoolplayer.mapper.SchoolMapper">
+    <select id="getSchoolColorByLargestEnrollment_6f05b1b0-15df-423d-abd9-4c13e76076d3" resultType="java.lang.String">
+        SELECT School_Colors
+        FROM school
+        ORDER BY Enrollment DESC
+        LIMIT 1
+    </select>
+</mapper>

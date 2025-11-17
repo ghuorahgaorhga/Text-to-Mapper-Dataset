@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sportscompetition.mapper.CompetitionMapper">
+    <select id="selectMostCommonCompetitionType_31af1abf-d7bd-484a-bfc7-c1cb07e6ffa3" resultType="java.lang.String">
+        SELECT Competition_type 
+        FROM competition 
+        GROUP BY Competition_type 
+        ORDER BY COUNT(*) DESC 
+        LIMIT 1
+    </select>
+</mapper>

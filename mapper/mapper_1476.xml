@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.movie1.mapper.MovieMapper">
+    
+    
+    <select id="selectTop3MoviesByRating_47e0e245-2d08-4424-9aa6-715567b050a2" resultMap="selectTop3MoviesByRatingMap_b9e3cf91-4a48-4aae-a0a1-98b9339d9fca">
+        SELECT T2.title, T2.year 
+        FROM Rating AS T1 
+        JOIN Movie AS T2 ON T1.mID = T2.mID 
+        ORDER BY T1.stars DESC 
+        LIMIT 3
+    </select>
+    
+
+    <resultMap id="selectTop3MoviesByRatingMap_b9e3cf91-4a48-4aae-a0a1-98b9339d9fca" type="com.movie1.entity.MovieEntity">
+        <result column="title" property="title"/>
+        <result column="year" property="year"/>
+    </resultMap>
+</mapper>

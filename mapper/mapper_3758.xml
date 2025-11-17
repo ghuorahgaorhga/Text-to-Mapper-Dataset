@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.activity1.mapper.FacultyMapper">
+
+
+  <select id="selectDistinctBuildings_5826e896-8092-4aad-b0f0-325c3d6b59b5" resultType="java.lang.String">
+    SELECT DISTINCT building 
+    FROM Faculty
+  </select>
+
+</mapper>

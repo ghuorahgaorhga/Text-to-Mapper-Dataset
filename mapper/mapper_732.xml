@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gameinjury.mapper.StadiumMapper">
+	
+    
+	<select id="getGameCountsPerStadium_163ea9e2-946f-4fce-a037-a1df8386c6b2" resultMap="getGameCountsPerStadiumMap_9b837ca7-4bba-44ea-8508-6add1967819d">
+        SELECT
+            T1.id,
+            COUNT(*)
+        FROM
+            stadium AS T1
+        JOIN
+            game AS T2
+            ON T1.id = T2.stadium_id
+        GROUP BY
+            T1.id
+    </select>
+	
+
+	<resultMap id="getGameCountsPerStadiumMap_9b837ca7-4bba-44ea-8508-6add1967819d" type="java.util.Map">
+		<result column="id" property="id"/>
+		<result column="COUNT(*)" property="gameCount"/>
+	</resultMap>
+</mapper>

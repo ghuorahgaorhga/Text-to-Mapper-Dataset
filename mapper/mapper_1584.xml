@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.stormrecord.mapper.StormMapper">
+    
+
+  
+    <select id="selectAllStormsOrderByMaxSpeed_f715ba8c-f32a-4f0f-9872-ee477cd23d8b" resultMap="selectAllStormsOrderByMaxSpeedMap_22553e06-f241-40f6-90f1-5b48bf477ca8">
+    SELECT name, damage_millions_USD
+    FROM storm
+    ORDER BY max_speed DESC
+  </select>
+    
+
+
+    <resultMap id="selectAllStormsOrderByMaxSpeedMap_22553e06-f241-40f6-90f1-5b48bf477ca8" type="com.stormrecord.entity.StormEntity">
+        <result column="name" property="name"/>
+        <result column="damage_millions_USD" property="damageMillionsUsd"/>
+    </resultMap>
+</mapper>

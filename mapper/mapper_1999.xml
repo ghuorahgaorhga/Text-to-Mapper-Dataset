@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.manufacturer.mapper.ManufacturerMapper">
+    
+  
+    <select id="findMostExpensiveFurnitureManufacturer_36065d0a-6aaa-455e-9af1-323741d22c6b" resultMap="findMostExpensiveFurnitureManufacturerMap_6b546ef8-e924-464e-8220-12054c351fe0">
+    SELECT t1.manufacturer_id, t1.num_of_shops 
+    FROM manufacturer AS t1 
+    JOIN furniture_manufacte AS t2 
+    ON t1.manufacturer_id = t2.manufacturer_id 
+    ORDER BY t2.Price_in_Dollar DESC 
+    LIMIT 1
+  </select>
+    
+
+    <resultMap id="findMostExpensiveFurnitureManufacturerMap_6b546ef8-e924-464e-8220-12054c351fe0" type="com.manufacturer.entity.ManufacturerEntity">
+        <result column="manufacturer_id" property="manufacturerId"/>
+        <result column="num_of_shops" property="numOfShops"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.insurancepolicies.mapper.CustomerPoliciesEntityMapper">
+
+  <select id="getMostChosenPolicyType_006251af-67b4-4bc9-9f41-0e6f0a81ac78" resultType="java.lang.String">
+    SELECT Policy_Type_Code
+    FROM Customer_Policies
+    GROUP BY Policy_Type_Code
+    ORDER BY count(*) DESC
+    LIMIT 1
+  </select>
+
+</mapper>

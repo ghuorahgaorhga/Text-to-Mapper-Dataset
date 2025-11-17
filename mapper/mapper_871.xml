@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.insuranceandeclaims.mapper.ClaimsProcessingStagesMapper">
+    <select id="countClaimProcessingStages_6c19d754-caa8-43b3-b2fd-b4a42eea3270" resultType="java.lang.Integer">
+        SELECT count(*) FROM claims_processing_stages
+    </select>
+</mapper>

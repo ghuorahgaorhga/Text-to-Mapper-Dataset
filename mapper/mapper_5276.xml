@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.realestaterentals.mapper.UserPropertyHistoryMapper">
+    <resultMap id="selectDatestampAndPropertyNamesMap_af57cdcb-98fe-41fa-9fd6-fd2324289245" type="com.realestaterentals.entity.UserPropertyHistoryEntity">
+        <result column="datestamp" property="datestamp"/>
+        <association javaType="com.realestaterentals.entity.PropertiesEntity" property="propertiesEntity">
+            <result column="property_name" property="propertyName"/>
+        </association>
+    </resultMap>
+    <select id="selectDatestampAndPropertyNames_d99af0e9-b0cf-4e13-8f0e-b514c9aa124b" resultMap="selectDatestampAndPropertyNamesMap_af57cdcb-98fe-41fa-9fd6-fd2324289245">
+        SELECT T1.datestamp, T2.property_name
+        FROM User_Property_History AS T1
+        JOIN Properties AS T2 ON T1.property_id = T2.property_id
+        ORDER BY datestamp
+    </select>
+</mapper>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.planet1.mapper.PackageMapper">
+    <select id="selectTotalWeightByClientName_b0cd9a2c-bf0b-4ead-a58b-a695c17cfb64" parameterType="java.lang.String" resultType="java.lang.Double">
+        SELECT sum(T1.Weight) 
+        FROM PACKAGE AS T1 
+        JOIN Client AS T2 ON T1.Sender = T2.AccountNumber 
+        WHERE T2.Name = #{name}
+    </select>
+</mapper>

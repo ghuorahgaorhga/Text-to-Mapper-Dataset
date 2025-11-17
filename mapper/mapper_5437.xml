@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.warehouse1.mapper.BoxesMapper">
+    <select id="sumBoxValuesExcludingChicago_05f86490-50d3-4f29-a25f-27387893ab9b" parameterType="java.lang.String" resultType="java.lang.Double">
+        SELECT sum(T1.value) 
+        FROM boxes AS T1 
+        JOIN Warehouses AS T2 ON T1.warehouse = T2.code 
+        WHERE T2.location != #{location}
+    </select>
+</mapper>

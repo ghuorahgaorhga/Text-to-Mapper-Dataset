@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.concertsinger.mapper.SingerMapper">
+	
+    
+    
+    
+	<select id="selectAgeStatisticsByCountry_40e9b3a5-4c99-489a-87c9-17fcfa2ad923" parameterType="java.lang.String" resultMap="selectAgeStatisticsByCountryMap_5bb2bc2b-7f14-4325-a4b4-fb6d630d4a25">
+        SELECT avg(age), min(age), max(age)
+        FROM singer 
+        WHERE country = #{country}
+    </select>
+	
+
+
+	<resultMap id="selectAgeStatisticsByCountryMap_5bb2bc2b-7f14-4325-a4b4-fb6d630d4a25" type="java.util.Map">
+		<result column="avg(age)" property="avgAge"/>
+		<result column="min(age)" property="minAge"/>
+		<result column="max(age)" property="maxAge"/>
+	</resultMap>
+</mapper>

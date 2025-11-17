@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.medicineenzymeinteraction.mapper.MedicineMapper">
+    <resultMap id="MedicineWithEnzymesResultMap_7df98101-6b53-46cb-84a6-cedffa5fbcbc" type="com.medicineenzymeinteraction.entity.MedicineEntity">
+        <id column="med_id" property="id"/>
+        <result column="med_name" property="name"/>
+        <result column="med_trade_name" property="tradeName"/>
+        <collection ofType="com.medicineenzymeinteraction.entity.MedicineEnzymeInteractionEntity" property="medicineEnzymeInteractionList">
+            <association javaType="com.medicineenzymeinteraction.entity.EnzymeEntity" property="enzymeEntity">
+                <id column="enz_id" property="id"/>
+                <result column="enz_name" property="name"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findMedicinesByTradeNamesInBatch_4b794dca-bd28-4fa8-8d1b-a8bccb405dcc" parameterType="list" resultMap="MedicineWithEnzymesResultMap_7df98101-6b53-46cb-84a6-cedffa5fbcbc">
+        SELECT
+            m.id AS med_id,
+            m.name AS med_name,
+            m.Trade_Name AS med_trade_name,
+            e.id AS enz_id,
+            e.name AS enz_name
+        FROM
+            medicine m
+        LEFT JOIN
+            medicine_enzyme_interaction mei ON m.id = mei.medicine_id
+        LEFT JOIN
+            enzyme e ON mei.enzyme_id = e.id
+        WHERE
+            m.Trade_Name IN
+        <foreach close=")" collection="list" item="tradeName" open="(" separator=",">
+            #{tradeName}
+        </foreach>
+    </select>
+</mapper>

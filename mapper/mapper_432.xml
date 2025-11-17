@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.coffeeshop.mapper.MemberMapper">
+	
+
+    
+	<select id="findNumberOfMembersByAddress_fd6b822c-f623-4adc-91a4-f8d65b842bf5" resultMap="findNumberOfMembersByAddressMap_870ec07c-24f0-46ed-a9e7-ad8aeb623814">
+        SELECT count(*), address
+        FROM member
+        GROUP BY address
+    </select>
+	
+
+
+	<resultMap id="findNumberOfMembersByAddressMap_870ec07c-24f0-46ed-a9e7-ad8aeb623814" type="java.util.Map">
+		<result column="count(*)" property="memberCount"/>
+		<result column="address" property="address"/>
+	</resultMap>
+</mapper>

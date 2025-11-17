@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.student1.mapper.ListMapper">
+	
+
+    
+	<select id="selectClassroomGradeCount_6a004a7d-37a7-4495-9298-b9e4abf86ff0" resultMap="selectClassroomGradeCountMap_1598dbdc-d563-4102-b016-b7e0648b7839">
+        SELECT classroom, count(DISTINCT grade)
+        FROM list
+        GROUP BY classroom
+    </select>
+	
+
+
+	<resultMap id="selectClassroomGradeCountMap_1598dbdc-d563-4102-b016-b7e0648b7839" type="java.util.Map">
+		<result column="classroom" property="classroom"/>
+		<result column="count(DISTINCT grade)" property="gradeCount"/>
+	</resultMap>
+</mapper>

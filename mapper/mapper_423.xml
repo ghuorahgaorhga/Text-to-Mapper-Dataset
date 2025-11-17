@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.racetrack.mapper.TrackMapper">
+  <select id="getTracksWithoutGTClassRaces_19669a3d-01e6-4325-96ad-3f0de52b2be5" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT name 
+    FROM track 
+    EXCEPT
+    SELECT T2.name 
+    FROM race AS T1 
+    JOIN track AS T2 ON T1.track_id = T2.track_id 
+    WHERE T1.class = #{class}
+  </select>
+</mapper>

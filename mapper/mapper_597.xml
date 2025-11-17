@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.matchseason.mapper.MatchSeasonMapper">
+
+  <select id="countDistinctOfficialLanguagesByPosition_8dcac920-a780-4691-b79d-ae1e5338ca87" parameterType="java.lang.String" resultType="java.lang.Integer">
+    SELECT count(DISTINCT T1.Official_native_language)
+    FROM country AS T1
+    JOIN match_season AS T2
+    ON T1.Country_id = T2.Country
+    WHERE T2.Position = #{position}
+  </select>
+
+</mapper>

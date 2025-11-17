@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.formula1.mapper.RaceResultMapper">
+	
+	
+	<select id="getMaxFastestLapSpeedByRace_359d7f5d-9054-41cd-8899-bbea5f76c9b3" parameterType="java.lang.Integer" resultMap="getMaxFastestLapSpeedByRaceMap_187a152d-9072-42d7-81b5-8fd482060978">
+		SELECT 
+			max(T2.fastestlapspeed), 
+			T1.name,
+			T1.year
+		FROM races AS T1 
+		JOIN results AS T2 ON T1.raceid = T2.raceid 
+		WHERE T1.year &gt; #{year} 
+		GROUP BY T1.name 
+		ORDER BY T1.year
+	</select>
+	
+
+	<resultMap id="getMaxFastestLapSpeedByRaceMap_187a152d-9072-42d7-81b5-8fd482060978" type="java.util.Map">
+		<result column="max(T2.fastestlapspeed)" property="maxFastestLapSpeed"/>
+		<result column="name" property="name"/>
+		<result column="year" property="year"/>
+	</resultMap>
+</mapper>

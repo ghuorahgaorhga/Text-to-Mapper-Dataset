@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.browserweb.mapper.AcceleratorCompatibleBrowserMapper">
+    <resultMap id="CompatibilityDetailsResultMap_02130658-b554-4c70-a2f3-eba928f22160" type="com.browserweb.entity.AcceleratorCompatibleBrowserEntity">
+        <result column="compatible_since_year" property="compatibleSinceYear"/>
+        <association javaType="com.browserweb.entity.BrowserEntity" property="browserEntity">
+            <id column="browser_id" property="id"/>
+            <result column="browser_name" property="name"/>
+            <result column="market_share" property="marketShare"/>
+        </association>
+        <association javaType="com.browserweb.entity.WebClientAcceleratorEntity" property="webClientAcceleratorEntity">
+            <id column="accelerator_id" property="id"/>
+            <result column="accelerator_name" property="name"/>
+            <result column="operating_system" property="operatingSystem"/>
+        </association>
+    </resultMap>
+
+    <select id="findCompatibilityInfo_8f05c733-0cb8-4d69-aa71-730bd1fdeec1" parameterType="map" resultMap="CompatibilityDetailsResultMap_02130658-b554-4c70-a2f3-eba928f22160">
+        SELECT
+            acb.compatible_since_year,
+            b.id as browser_id,
+            b.name as browser_name,
+            b.market_share,
+            wca.id as accelerator_id,
+            wca.name as accelerator_name,
+            wca.Operating_system as operating_system
+        FROM
+            accelerator_compatible_browser acb
+        JOIN
+            browser b ON acb.browser_id = b.id
+        JOIN
+            Web_client_accelerator wca ON acb.accelerator_id = wca.id
+        WHERE acb.compatible_since_year &gt; #{minYear}
+        <choose>
+            <when test="sortBy == 'market_share'">
+                ORDER BY b.market_share DESC
+            </when>
+            <when test="sortBy == 'name'">
+                ORDER BY b.name ASC
+            </when>
+            <otherwise>
+                ORDER BY acb.compatible_since_year DESC
+            </otherwise>
+        </choose>
+    </select>
+</mapper>

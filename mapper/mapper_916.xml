@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandinvoices.mapper.OrderItemsMapper">
+	
+    
+	<select id="getOrderProductsCount_b489397d-669f-411d-8b12-f966bfa1c31c" resultMap="getOrderProductsCountMap_51eb9490-5981-440f-8dcd-1f74bdd9754d">
+        SELECT order_id, count(DISTINCT product_id)
+        FROM Order_items 
+        GROUP BY order_id
+    </select>
+	
+
+	<resultMap id="getOrderProductsCountMap_51eb9490-5981-440f-8dcd-1f74bdd9754d" type="java.util.Map">
+		<result column="order_id" property="orderId"/>
+		<result column="count(DISTINCT product_id)" property="productCount"/>
+	</resultMap>
+</mapper>

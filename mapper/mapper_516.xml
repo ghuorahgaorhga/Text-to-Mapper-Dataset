@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.medicineenzymeinteraction.mapper.EnzymeMapper">
+    <select id="selectEnzymesNotProducingHeme_02399698-fcf3-4e38-b5ea-9079b1e1996c" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT name FROM enzyme WHERE product != #{product}
+    </select>
+</mapper>

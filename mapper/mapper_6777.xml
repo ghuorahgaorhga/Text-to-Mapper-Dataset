@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.universityrank.mapper.UniversityMapper">
+    <resultMap id="UniversityWithMajorsResultMap_c5404c5e-6d7e-4e0e-b9ab-4bb899ed3ec9" type="com.universityrank.entity.UniversityEntity">
+        <id column="u_id" property="universityId"/>
+        <result column="u_name" property="universityName"/>
+        <result column="u_city" property="city"/>
+        <collection ofType="com.universityrank.entity.MajorRankingEntity" property="majorRankingList">
+            <result column="mr_rank" property="rank"/>
+            <association javaType="com.universityrank.entity.MajorEntity" property="majorEntity">
+                <id column="m_id" property="majorId"/>
+                <result column="m_name" property="majorName"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findUniversitiesByNamesInBatch_537e517d-598e-48d3-9e3e-1a327398f23b" parameterType="java.util.List" resultMap="UniversityWithMajorsResultMap_c5404c5e-6d7e-4e0e-b9ab-4bb899ed3ec9">
+        SELECT
+            u.University_ID as u_id,
+            u.University_Name as u_name,
+            u.City as u_city,
+            mr.Rank as mr_rank,
+            m.Major_ID as m_id,
+            m.Major_Name as m_name
+        FROM
+            university u
+        LEFT JOIN
+            major_ranking mr ON u.University_ID = mr.University_ID
+        LEFT JOIN
+            major m ON mr.Major_ID = m.Major_ID
+        WHERE
+            u.University_Name IN
+            <foreach close=")" collection="list" item="name" open="(" separator=",">
+                #{name}
+            </foreach>
+        ORDER BY u.University_Name
+    </select>
+</mapper>

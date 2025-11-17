@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customerscardtransactions.mapper.CustomersMapper">
+    <resultMap id="CustomerResultMap_6a1b0bde-5b79-4c42-923c-105433d89fe6" type="com.customerscardtransactions.entity.CustomersEntity">
+        <id column="customer_id" property="customerId"/>
+        <result column="customer_first_name" property="customerFirstName"/>
+        <result column="customer_last_name" property="customerLastName"/>
+        <result column="customer_email" property="customerEmail"/>
+    </resultMap>
+
+    <select id="findCustomersByNamesAndCardType_54f043fb-8697-410c-bd9c-813fa6892d56" parameterType="map" resultMap="CustomerResultMap_6a1b0bde-5b79-4c42-923c-105433d89fe6">
+        SELECT DISTINCT
+            c.customer_id,
+            c.customer_first_name,
+            c.customer_last_name,
+            c.customer_email
+        FROM
+            Customers c
+        JOIN
+            Customers_Cards cc ON c.customer_id = cc.customer_id
+        <where>
+            <if test="lastNames != null and !lastNames.isEmpty()">
+                c.customer_last_name IN
+                <foreach close=")" collection="lastNames" item="name" open="(" separator=",">
+                    #{name}
+                </foreach>
+            </if>
+            <if test="cardTypeCode != null and cardTypeCode != ''">
+                AND cc.card_type_code = #{cardTypeCode}
+            </if>
+        </where>
+    </select>
+</mapper>

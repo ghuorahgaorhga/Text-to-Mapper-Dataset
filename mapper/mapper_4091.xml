@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoctemplatemgt.dao.RefTemplateTypesMapper">
+    
+  
+    <select id="getAllTemplateTypeCodesAndDescriptions_a1c8b21d-dde0-4a0e-b39d-66dd7ea04ed9" resultMap="getAllTemplateTypeCodesAndDescriptionsMap_f95f481c-7e57-470d-998f-7b8f60ef1fdc">
+    SELECT template_type_code ,  template_type_description FROM Ref_template_types
+  </select>
+    
+
+    <resultMap id="getAllTemplateTypeCodesAndDescriptionsMap_f95f481c-7e57-470d-998f-7b8f60ef1fdc" type="com.credoctemplatemgt.entity.RefTemplateTypesEntity">
+        <result column="template_type_code" property="templateTypeCode"/>
+        <result column="template_type_description" property="templateTypeDescription"/>
+    </resultMap>
+</mapper>

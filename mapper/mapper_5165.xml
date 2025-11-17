@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.art1.mapper.PaintingsMapper">
+    
+    
+    <select id="selectPaintingsByArtistName_6e61a9bd-f650-42c5-8f00-62e48fe25f87" parameterType="java.lang.String" resultMap="selectPaintingsByArtistNameMap_9e817ef5-c1ab-4ab4-857c-c892ad286867">
+        SELECT T2.location, T2.medium
+        FROM artists AS T1
+        JOIN paintings AS T2 ON T1.artistID = T2.painterID
+        WHERE T1.fname = #{fname}
+    </select>
+    
+
+    <resultMap id="selectPaintingsByArtistNameMap_9e817ef5-c1ab-4ab4-857c-c892ad286867" type="com.art1.entity.PaintingsEntity">
+        <result column="location" property="location"/>
+        <result column="medium" property="medium"/>
+    </resultMap>
+</mapper>

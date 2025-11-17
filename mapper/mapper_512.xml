@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.medicineenzymeinteraction.mapper.EnzymeMapper">
+    <select id="listEnzymeNames_46d30114-3c5c-46d3-87f3-df701b405096" resultType="java.lang.String">
+        SELECT name FROM enzyme ORDER BY name DESC
+    </select>
+</mapper>

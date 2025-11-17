@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.drivingschool.mapper.CustomersMapper">
+  <select id="getCustomerZipByNames_3b0fce8e-1203-498c-873f-d916c638a5a6" parameterType="com.drivingschool.entity.CustomersEntity" resultType="java.lang.String">
+    SELECT T2.zip_postcode
+    FROM Customers AS T1
+    JOIN Addresses AS T2 ON T1.customer_address_id = T2.address_id
+    WHERE T1.first_name = #{firstName}
+    AND T1.last_name = #{lastName}
+  </select>
+</mapper>

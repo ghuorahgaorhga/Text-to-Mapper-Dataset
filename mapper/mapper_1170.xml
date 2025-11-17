@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.phonemarket.mapper.PhoneMapper">
+    <select id="countPhones_459e7c85-3bbd-42e9-9dea-e66434f40add" resultType="java.lang.Integer">
+        SELECT count(*) FROM phone
+    </select>
+</mapper>

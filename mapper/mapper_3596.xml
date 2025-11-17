@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocsandepenses.mapper.DocumentsMapper">
+  <select id="getDocumentTypeWithMostDocuments_776ff5d3-9792-45a5-8fe8-b42225894a5f" resultType="java.lang.String">
+    SELECT document_type_code
+    FROM Documents
+    GROUP BY document_type_code
+    ORDER BY count(*) DESC
+    LIMIT 1
+  </select>
+</mapper>

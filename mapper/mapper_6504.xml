@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.universitybasketball.mapper.UniversityMapper">
+    <resultMap id="UniversityWithMatchResultMap_3450422c-0a34-48df-a855-6852e1992089" type="com.universitybasketball.entity.UniversityEntity">
+        <id column="school_id" property="schoolId"/>
+        <result column="school_name" property="school"/>
+        <result column="location" property="location"/>
+        <association javaType="com.universitybasketball.entity.BasketballMatchEntity" property="basketballMatchEntity">
+            <id column="team_id" property="teamId"/>
+            <result column="team_name" property="teamName"/>
+            <result column="all_games" property="allGames"/>
+        </association>
+    </resultMap>
+
+    <select id="findUniversityBySchoolName_8dc49193-bdc6-4049-9986-7b13a574bac4" parameterType="java.lang.String" resultMap="UniversityWithMatchResultMap_3450422c-0a34-48df-a855-6852e1992089">
+        SELECT
+            u.School_ID as school_id,
+            u.School as school_name,
+            u.Location as location,
+            bm.Team_ID as team_id,
+            bm.Team_Name as team_name,
+            bm.All_Games as all_games
+        FROM
+            university u
+        JOIN
+            basketball_match bm ON u.School_ID = bm.School_ID
+        WHERE
+            u.School = #{schoolName}
+    </select>
+</mapper>

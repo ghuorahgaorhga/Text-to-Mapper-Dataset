@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hr1.mapper.DepartmentLocationMapper">
+    <resultMap id="getDepartmentLocationsMap_1642e11c-ad56-4724-afd1-76ee6e7ffda0" type="com.hr1.entity.DepartmentsEntity">
+        <result column="department_name" property="departmentName"/>
+        <association javaType="com.hr1.entity.LocationsEntity" property="locationsEntity">
+            <result column="city" property="city"/>
+            <result column="state_province" property="stateProvince"/>
+        </association>
+    </resultMap>
+    <select id="getDepartmentLocations_eb881cef-5f8b-4f63-abb7-c4a0b7a68020" resultMap="getDepartmentLocationsMap_1642e11c-ad56-4724-afd1-76ee6e7ffda0">
+        SELECT T1.department_name, T2.city, T2.state_province 
+        FROM departments AS T1 
+        JOIN locations AS T2 ON T2.location_id = T1.location_id
+    </select>
+</mapper>

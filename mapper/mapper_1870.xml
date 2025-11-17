@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.stationweather.dao.TrainMapper">
+    
+
+    
+    <select id="findTrainByOriginAndDestination_0dd87d58-c31f-43ba-b8bd-4bde091c5f33" parameterType="java.util.Map" resultMap="findTrainByOriginAndDestinationMap_ad7a99d8-0efe-4ae2-9dda-228a60c429ed">
+        SELECT train_number ,  TIME FROM train WHERE origin = #{origin} AND destination = #{destination}
+    </select>
+    
+
+
+    <resultMap id="findTrainByOriginAndDestinationMap_ad7a99d8-0efe-4ae2-9dda-228a60c429ed" type="com.stationweather.entity.TrainEntity">
+        <result column="train_number" property="trainNumber"/>
+        <result column="time" property="time"/>
+    </resultMap>
+</mapper>

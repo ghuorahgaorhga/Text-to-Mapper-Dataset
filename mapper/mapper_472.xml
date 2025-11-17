@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chinook1.mapper.EmployeeMapper">
+
+    <select id="countDistinctCities_c49f1615-381f-46f3-af91-2e03b5f6d0f3" resultType="java.lang.Integer">
+        SELECT COUNT(DISTINCT city) FROM EMPLOYEE
+    </select>
+
+</mapper>

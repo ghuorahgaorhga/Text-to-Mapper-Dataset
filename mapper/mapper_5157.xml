@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.art1.mapper.ArtistsMapper">
+    <select id="findDistinctArtistBirthYears_fa3a9a1f-f897-4534-8f9b-71d483542d23" parameterType="java.lang.Integer" resultType="java.lang.Integer">
+        SELECT DISTINCT T1.birthYear FROM artists AS T1 
+        JOIN sculptures AS T2 ON T1.artistID = T2.sculptorID 
+        WHERE T2.year &gt; #{year}
+    </select>
+</mapper>

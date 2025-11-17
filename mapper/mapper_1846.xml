@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.assetsmaintenance.mapper.FaultLogMapper">
+  <resultMap id="getFaultDescriptionsAndStatusesMap_6ab453bd-f658-4d08-a8c5-3217978ddd57" type="com.assetsmaintenance.entity.FaultLogPartsEntity">
+    <result column="fault_status" property="faultStatus"/>
+    <association javaType="com.assetsmaintenance.entity.FaultLogEntity" property="faultLogEntity">
+      <result column="fault_description" property="faultDescription"/>
+    </association>
+  </resultMap>
+
+  <select id="getFaultDescriptionsAndStatuses_a1023ec7-120c-411f-b494-2d2c9a374715" resultMap="getFaultDescriptionsAndStatusesMap_6ab453bd-f658-4d08-a8c5-3217978ddd57">
+    SELECT T1.fault_description, T2.fault_status
+    FROM Fault_Log AS T1
+    JOIN Fault_Log_Parts AS T2
+    ON T1.fault_log_entry_id = T2.fault_log_entry_id
+  </select>
+
+</mapper>

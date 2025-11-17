@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wrestler.mapper.WrestlerEntityMapper">
+    <resultMap id="WrestlerDetailsResultMap_dcd2bdbb-d8f7-4a2e-9bdb-ac1f529f8a55" type="com.wrestler.entity.WrestlerEntity">
+        <id column="wrestlerId" property="wrestlerId"/>
+        <result column="name" property="name"/>
+        <result column="reign" property="reign"/>
+           </resultMap>
+
+    <select id="findWrestlerByName_8eceba50-0a40-4604-a1c8-4a6d990fd010" parameterType="java.lang.String" resultMap="WrestlerDetailsResultMap_dcd2bdbb-d8f7-4a2e-9bdb-ac1f529f8a55">
+        SELECT
+            Wrestler_ID as wrestlerId,
+            Name as name,
+            Reign as reign
+        FROM
+            wrestler
+        WHERE
+            Name = #{name}
+    </select>
+</mapper>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="your.namespace">
+  <select id="getElectoralRegisterIds_6c9f41f0-c7ff-4846-ba67-60380c00ae64" parameterType="java.util.Map" resultType="java.lang.Integer">
+    SELECT T1.electoral_register_id 
+    FROM Electoral_Register AS T1 
+    JOIN CMI_Cross_References AS T2 
+    ON T1.cmi_cross_ref_id = T2.cmi_cross_ref_id 
+    WHERE T2.source_system_code = #{sourceSystemCode1} 
+    OR T2.source_system_code = #{sourceSystemCode2}
+  </select>
+</mapper>

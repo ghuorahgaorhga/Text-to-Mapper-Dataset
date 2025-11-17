@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.singcontest.mapper.ParticipantsMapper">
+    <resultMap id="ParticipantWithPerformancesResultMap_d6de7eb8-38ef-40ed-af61-f51b53b27704" type="com.singcontest.entity.ParticipantsEntity">
+        <id column="p_id" property="id"/>
+        <result column="p_name" property="name"/>
+        <result column="p_popularity" property="popularity"/>
+        <collection ofType="com.singcontest.entity.PerformanceScoreEntity" property="performanceScoreList">
+            <result column="ps_participant_id" property="participantId"/>
+            <result column="ps_songs_id" property="songsId"/>
+            <result column="ps_voice_sound_quality" property="voiceSoundQuality"/>
+            <result column="ps_rhythm_tempo" property="rhythmTempo"/>
+            <result column="ps_stage_presence" property="stagePresence"/>
+            <association javaType="com.singcontest.entity.SongsEntity" property="songsEntity">
+                <id column="s_id" property="id"/>
+                <result column="s_name" property="name"/>
+                <result column="s_language" property="language"/>
+                <result column="s_original_artist" property="originalArtist"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findParticipantWithPerformancesById_db50df6e-7e38-4ac4-b23f-39eecc043de4" parameterType="java.lang.Integer" resultMap="ParticipantWithPerformancesResultMap_d6de7eb8-38ef-40ed-af61-f51b53b27704">
+        SELECT
+            p.id as p_id, p.name as p_name, p.popularity as p_popularity,
+            ps.participant_id as ps_participant_id, ps.songs_id as ps_songs_id,
+            ps.voice_sound_quality as ps_voice_sound_quality, ps.rhythm_tempo as ps_rhythm_tempo, ps.stage_presence as ps_stage_presence,
+            s.id as s_id, s.name as s_name, s.language as s_language, s.original_artist as s_original_artist
+        FROM
+            participants p
+        LEFT JOIN
+            performance_score ps ON p.id = ps.participant_id
+        LEFT JOIN
+            songs s ON ps.songs_id = s.id
+        WHERE
+            p.id = #{id}
+    </select>
+</mapper>

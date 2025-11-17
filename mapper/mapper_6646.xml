@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.carroadrace.mapper.DriverMapper">
+    <resultMap id="DriverResultMap_27186a24-5cbf-4b99-9db1-7b22e5d644fd" type="com.carroadrace.entity.DriverEntity">
+        <id column="Driver_ID" property="driverId"/>
+        <result column="Driver_Name" property="driverName"/>
+        <result column="Entrant" property="entrant"/>
+        <result column="Constructor" property="constructor"/>
+        <result column="Chassis" property="chassis"/>
+        <result column="Engine" property="engine"/>
+        <result column="Age" property="age"/>
+    </resultMap>
+
+    <select id="findDriversByCriteria_5099dae7-e134-42e8-9c74-3c230bd89376" parameterType="map" resultMap="DriverResultMap_27186a24-5cbf-4b99-9db1-7b22e5d644fd">
+        SELECT
+            Driver_ID, Driver_Name, Entrant, Constructor, Chassis, Engine, Age
+        FROM
+            driver
+        <where>
+            <if test="entrant != null and entrant != ''">
+                Entrant = #{entrant}
+            </if>
+            <if test="minAge != null">
+                AND Age &gt;= #{minAge}
+            </if>
+        </where>
+    </select>
+</mapper>

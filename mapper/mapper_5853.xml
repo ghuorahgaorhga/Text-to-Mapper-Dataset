@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.formula1.mapper.ConstructorstandingsEntityMapper">
+    <resultMap id="ConstructorStandingWithDetailsMap_87d51312-5f62-4071-8b5d-6e57e22b0d42" type="com.formula1.entity.ConstructorstandingsEntity">
+        <id column="cs_constructorStandingsId" property="constructorStandingsId"/>
+        <result column="cs_points" property="points"/>
+        <result column="cs_position" property="position"/>
+        <result column="cs_wins" property="wins"/>
+        <association javaType="com.formula1.entity.RacesEntity" property="racesEntity">
+            <id column="r_raceId" property="raceId"/>
+            <result column="r_name" property="name"/>
+            <result column="r_year" property="year"/>
+        </association>
+        <association javaType="com.formula1.entity.ConstructorsEntity" property="constructorsEntity">
+            <id column="c_constructorId" property="constructorId"/>
+            <result column="c_name" property="name"/>
+            <result column="c_nationality" property="nationality"/>
+        </association>
+    </resultMap>
+
+    <select id="findConstructorStandings_4ef4dd5b-36fd-47a0-8441-4b6dbee57e52" parameterType="map" resultMap="ConstructorStandingWithDetailsMap_87d51312-5f62-4071-8b5d-6e57e22b0d42">
+        SELECT 
+            cs.constructorStandingsId as cs_constructorStandingsId, cs.points as cs_points, cs.position as cs_position, cs.wins as cs_wins,
+            r.raceId as r_raceId, r.name as r_name, r.year as r_year,
+            c.constructorId as c_constructorId, c.name as c_name, c.nationality as c_nationality
+        FROM constructorStandings cs
+        JOIN races r ON cs.raceId = r.raceId
+        JOIN constructors c ON cs.constructorId = c.constructorId
+        <where>
+            <if test="minPoints != null">
+                cs.points &gt;= #{minPoints}
+            </if>
+            <if test="position != null">
+                AND cs.position = #{position}
+            </if>
+            <if test="constructorRefs != null and !constructorRefs.isEmpty()">
+                AND c.constructorRef IN
+                <foreach close=")" collection="constructorRefs" item="ref" open="(" separator=",">
+                    #{ref}
+                </foreach>
+            </if>
+        </where>
+    </select>
+</mapper>

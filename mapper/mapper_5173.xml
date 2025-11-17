@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.art1.mapper.PaintingsMapper">
+    <select id="selectPaintingTitles_d2762499-4386-4117-844a-b90ed8bdb0b1" parameterType="com.art1.entity.PaintingsEntity" resultType="java.lang.String">
+        SELECT title FROM paintings
+        WHERE YEAR &gt; #{year}
+        AND medium = #{medium}
+    </select>
+</mapper>

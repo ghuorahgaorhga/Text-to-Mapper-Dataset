@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackingsharetransactions.mapper.TransactionsMapper">
+    <select id="getTotalShareCount_cab9a49a-91c9-4367-84c5-de8538cde976" resultType="java.lang.Double">
+        SELECT sum(share_count) FROM TRANSACTIONS
+    </select>
+</mapper>

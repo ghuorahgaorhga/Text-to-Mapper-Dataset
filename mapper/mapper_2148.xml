@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.baseball1.mapper.HomeGameMapper">
+    <select id="countHomeGamesByTeamAndYearRange_fe2737a9-192c-4cb0-8b63-7b0fcc30969a" parameterType="java.util.Map" resultType="java.lang.Integer">
+        SELECT SUM(T1.games)
+        FROM home_game AS T1
+        JOIN team AS T2 ON T1.team_id = T2.team_id_br
+        WHERE T2.name = #{teamName}
+          AND T1.year BETWEEN #{startYear} AND #{endYear}
+    </select>
+</mapper>

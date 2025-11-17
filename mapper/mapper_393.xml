@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customerscardtransactions.mapper.CustomersCardsMapper">
+	
+    
+	<select id="getCustomerWithMostCards_eaf8f674-4e94-438b-9cca-c8d750137885" resultMap="getCustomerWithMostCardsMap_c9683df2-12af-4973-9bbe-e58326b7886e">
+        SELECT customer_id, COUNT(*)
+        FROM Customers_cards
+        GROUP BY customer_id
+        ORDER BY COUNT(*) DESC
+        LIMIT 1
+    </select>
+	
+
+	<resultMap id="getCustomerWithMostCardsMap_c9683df2-12af-4973-9bbe-e58326b7886e" type="java.util.Map">
+		<result column="customer_id" property="customerId"/>
+		<result column="COUNT(*)" property="cardCount"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bookreview.mapper.BookMapper">
+    <select id="selectBookTitlesByType_e521f03c-747f-4e95-9827-1db8444488e9" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT Title FROM book WHERE TYPE != #{type}
+    </select>
+</mapper>

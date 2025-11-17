@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.world1.mapper.CountryLanguageMapper">
+    <select id="countDistinctLanguages_a115af37-2257-43a7-84e3-8b5acbf316e3" resultType="java.lang.Integer">
+        SELECT count(DISTINCT language) FROM countrylanguage
+    </select>
+</mapper>

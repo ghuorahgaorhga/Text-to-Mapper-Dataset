@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.apartmentrentals.mapper.ApartmentsMapper">
+	
+    
+	<select id="getMinMaxBathroomCount_9187a306-97c0-408d-8f9d-96c020d9b6e8" resultMap="getMinMaxBathroomCountMap_259ba71c-4f42-473b-9a8e-d6c9ef888911">
+        SELECT min(bathroom_count), max(bathroom_count) 
+        FROM Apartments
+    </select>
+	
+
+	<resultMap id="getMinMaxBathroomCountMap_259ba71c-4f42-473b-9a8e-d6c9ef888911" type="java.util.Map">
+		<result column="min(bathroom_count)" property="minBathroomCount"/>
+		<result column="max(bathroom_count)" property="maxBathroomCount"/>
+	</resultMap>
+</mapper>

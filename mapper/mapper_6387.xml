@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.rollercoaster.mapper.RollerCoasterMapper">
+    <resultMap id="RollerCoasterWithCountryAssocResultMap_925fa3f0-8ef3-4a0b-91ab-ada8ada79fec" type="com.rollercoaster.entity.RollerCoasterEntity">
+        <id column="rc_id" property="rollerCoasterId"/>
+        <result column="rc_name" property="name"/>
+        <result column="rc_park" property="park"/>
+        <result column="rc_length" property="length"/>
+        <result column="rc_height" property="height"/>
+        <result column="rc_opened" property="opened"/>
+        <association javaType="com.rollercoaster.entity.CountryEntity" property="countryEntity">
+            <id column="c_id" property="countryId"/>
+            <result column="c_name" property="name"/>
+        </association>
+    </resultMap>
+
+    <select id="findCoastersWithDynamicSorting_a459949b-fa52-4681-9e05-c3f42a0e31f0" parameterType="map" resultMap="RollerCoasterWithCountryAssocResultMap_925fa3f0-8ef3-4a0b-91ab-ada8ada79fec">
+        SELECT
+            rc.Roller_Coaster_ID as rc_id, rc.Name as rc_name, rc.Park as rc_park,
+            rc.Length as rc_length, rc.Height as rc_height, rc.Opened as rc_opened,
+            c.Country_ID as c_id, c.Name as c_name
+        FROM
+            roller_coaster rc
+        JOIN
+            country c ON rc.Country_ID = c.Country_ID
+        <where>
+            <if test="countryName != null and countryName != ''">
+                c.Name = #{countryName}
+            </if>
+        </where>
+        <choose>
+            <when test="'Length'.equalsIgnoreCase(sortBy)">
+                ORDER BY rc.Length DESC
+            </when>
+            <when test="'Height'.equalsIgnoreCase(sortBy)">
+                ORDER BY rc.Height DESC
+            </when>
+            <otherwise>
+                ORDER BY rc.Opened DESC
+            </otherwise>
+        </choose>
+    </select>
+</mapper>

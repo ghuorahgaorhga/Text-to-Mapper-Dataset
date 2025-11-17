@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bodybuilder.mapper.BodyBuilderMapper">
+  <select id="selectBodyBuilderNamesByTotal_8835ebf4-8e1e-469f-8f4c-1424acfe0f9b" parameterType="java.lang.Integer" resultType="java.lang.String">
+    SELECT T2.Name
+    FROM body_builder AS T1
+    JOIN people AS T2 ON T1.People_ID = T2.People_ID
+    WHERE T1.Total &gt; #{total}
+  </select>
+</mapper>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.partyhost.mapper.HostMapper">
+    <resultMap id="HostWithPartyInfoResultMap_f7543838-9620-40c4-a8b5-0d8d9bda28f1" type="com.partyhost.entity.HostEntity">
+        <id column="h_host_id" property="hostId"/>
+        <result column="h_name" property="name"/>
+        <result column="h_nationality" property="nationality"/>
+        <association javaType="com.partyhost.entity.PartyHostEntity" property="partyHostEntity">
+            <result column="ph_is_main_in_charge" property="isMainInCharge"/>
+            <association javaType="com.partyhost.entity.PartyEntity" property="partyEntity">
+                <id column="p_party_id" property="partyId"/>
+                <result column="p_party_theme" property="partyTheme"/>
+                <result column="p_location" property="location"/>
+            </association>
+        </association>
+    </resultMap>
+
+    <select id="findHostAndPartyInfo_5d5ac6f1-ab46-4327-9fe2-3b1e8763728f" parameterType="java.lang.Integer" resultMap="HostWithPartyInfoResultMap_f7543838-9620-40c4-a8b5-0d8d9bda28f1">
+        SELECT
+            h.Host_ID as h_host_id,
+            h.Name as h_name,
+            h.Nationality as h_nationality,
+            ph.Is_Main_in_Charge as ph_is_main_in_charge,
+            p.Party_ID as p_party_id,
+            p.Party_Theme as p_party_theme,
+            p.Location as p_location
+        FROM host h
+        JOIN party_host ph ON h.Host_ID = ph.Host_ID
+        JOIN party p ON ph.Party_ID = p.Party_ID
+        WHERE h.Host_ID = #{hostId}
+        LIMIT 1
+    </select>
+</mapper>

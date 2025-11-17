@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customerscardtransactions.mapper.CustomerCardMapper">
+	
+
+  
+	<select id="selectAllCardTypesAndCount_bc63427a-7e7c-4606-bbed-773e64e2b709" resultMap="selectAllCardTypesAndCountMap_e42e5cb3-298a-4a83-819f-85b90b5a459a">
+    SELECT card_type_code,
+           count(*)
+    FROM Customers_cards
+    GROUP BY card_type_code
+  </select>
+	
+
+
+	<resultMap id="selectAllCardTypesAndCountMap_e42e5cb3-298a-4a83-819f-85b90b5a459a" type="java.util.Map">
+		<result column="card_type_code" property="cardTypeCode"/>
+		<result column="count(*)" property="cardCount"/>
+	</resultMap>
+</mapper>

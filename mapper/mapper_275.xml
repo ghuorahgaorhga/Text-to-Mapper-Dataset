@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.allergy1.mapper.StudentMapper">
+    <select id="getTopMajor_9477e5a3-07c6-421c-92e9-2f7043f2a8c6" resultType="java.lang.String">
+        SELECT major 
+        FROM Student 
+        GROUP BY major 
+        ORDER BY count(*) DESC 
+        LIMIT 1
+    </select>
+</mapper>

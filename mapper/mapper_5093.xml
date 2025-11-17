@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pilot1.mapper.PilotSkillsMapper">
+    <select id="findYoungestPilotByPlaneName_61b261aa-05ac-40e9-b12a-5247a8604295" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT pilot_name
+        FROM pilotskills
+        WHERE plane_name = #{planeName}
+        ORDER BY age
+        LIMIT 1
+    </select>
+</mapper>

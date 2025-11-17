@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackingsharetransactions.mapper.InvestorsMapper">
+    <resultMap id="InvestorWithLotsResultMap_850cc8fe-9ca6-4d0a-bbe3-213ba0c3fc6c" type="com.trackingsharetransactions.entity.InvestorsEntity">
+        <id column="inv_investor_id" property="investorId"/>
+        <result column="inv_investor_details" property="investorDetails"/>
+        <collection ofType="com.trackingsharetransactions.entity.LotsEntity" property="lotsList">
+            <id column="lot_id" property="lotId"/>
+            <result column="lot_details" property="lotDetails"/>
+        </collection>
+    </resultMap>
+
+    <select id="findInvestorsWithLotsByIds_eace05ae-9dc3-422e-9010-cea2d2fa039e" parameterType="java.util.List" resultMap="InvestorWithLotsResultMap_850cc8fe-9ca6-4d0a-bbe3-213ba0c3fc6c">
+        SELECT
+            i.investor_id as inv_investor_id,
+            i.Investor_details as inv_investor_details,
+            l.lot_id,
+            l.lot_details
+        FROM
+            Investors i
+        LEFT JOIN
+            Lots l ON i.investor_id = l.investor_id
+        WHERE
+            i.investor_id IN
+        <foreach close=")" collection="list" item="id" open="(" separator=",">
+            #{id}
+        </foreach>
+    </select>
+</mapper>

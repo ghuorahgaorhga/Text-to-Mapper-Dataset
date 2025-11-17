@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.partypeople.mapper.PartyEventsMapper">
+  <select id="countAnnualMeetingEvents_2b7791ce-c2a1-445e-8e11-7ebdd94bad6f" parameterType="java.util.Map" resultType="java.lang.Integer">
+    SELECT count(*) FROM region AS t1
+    JOIN party AS t2 ON t1.region_id  =  t2.region_id
+    JOIN party_events AS t3 ON t2.party_id  =  t3.party_id
+    WHERE t1.region_name  =  #{regionName} AND t3.event_name  =  #{eventName}
+  </select>
+</mapper>

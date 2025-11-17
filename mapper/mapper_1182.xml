@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.phonemarket.mapper.PhoneMarketMapper">
+	
+    
+	<select id="getPhoneNamesAndTotalStocks_4d226c0f-6960-4f10-9eda-77863bdd432f" resultMap="getPhoneNamesAndTotalStocksMap_d5f01e22-160f-4393-b581-a052c46fde95">
+        SELECT T2.Name ,  sum(T1.Num_of_stock) FROM phone_market AS T1
+        JOIN phone AS T2 ON T1.Phone_ID  =  T2.Phone_ID 
+        GROUP BY T2.Name
+    </select>
+	
+
+	<resultMap id="getPhoneNamesAndTotalStocksMap_d5f01e22-160f-4393-b581-a052c46fde95" type="java.util.Map">
+		<result column="Name" property="name"/>
+		<result column="sum(T1.Num_of_stock)" property="totalStock"/>
+	</resultMap>
+</mapper>

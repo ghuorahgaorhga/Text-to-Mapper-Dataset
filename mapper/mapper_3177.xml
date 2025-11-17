@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandproductscontacts.mapper.AddressesMapper">
+  <select id="countAddressesByCountry_03467414-73f9-4b23-8b7b-48a2e7b68ca5" parameterType="java.lang.String" resultType="java.lang.Integer">
+    SELECT count(*) FROM addresses WHERE country = #{country}
+  </select>
+</mapper>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customerscampaignsecommerce.mapper.CustomerMapper">
+    <select id="getCustomersWithAtLeastTwoOrders_d293cddb-5df4-45be-8f88-9ae9d153b6dc" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT T2.customer_name
+        FROM mailshot_customers AS T1
+        JOIN customers AS T2 ON T1.customer_id = T2.customer_id
+        WHERE T1.outcome_code = #{outcomeCode}
+        GROUP BY T1.customer_id
+        HAVING count(*) &gt;= #{minimumCount}
+    </select>
+</mapper>

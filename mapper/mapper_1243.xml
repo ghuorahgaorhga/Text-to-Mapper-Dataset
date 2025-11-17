@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pilotrecord.mapper.PilotMapper">
+	
+    
+	<select id="getPilotsWithMultipleRecords_e77eece1-54d6-4df7-b9cc-626ff2f6878d" resultMap="getPilotsWithMultipleRecordsMap_d64fa02b-3a5a-47ce-97f2-0e401137337c">
+        SELECT T2.Pilot_name, COUNT(*)
+        FROM pilot_record AS T1 
+        JOIN pilot AS T2 ON T1.pilot_ID = T2.pilot_ID 
+        GROUP BY T2.Pilot_name 
+        HAVING COUNT(*) &gt; 1
+    </select>
+	
+
+	<resultMap id="getPilotsWithMultipleRecordsMap_d64fa02b-3a5a-47ce-97f2-0e401137337c" type="java.util.Map">
+		<result column="Pilot_name" property="pilotName"/>
+		<result column="COUNT(*)" property="recordsCount"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cinema.mapper.FilmMapper">
+    
+    
+    <select id="selectAllFilms_dceb00d4-24e7-4dd0-bb44-0d608f1bb020" resultMap="selectAllFilmsMap_6e0f6191-8b04-4124-b061-e0aa9aa63e43">
+        SELECT title, directed_by FROM film
+    </select>
+    
+
+    <resultMap id="selectAllFilmsMap_6e0f6191-8b04-4124-b061-e0aa9aa63e43" type="com.cinema.entity.FilmEntity">
+        <result column="title" property="title"/>
+        <result column="directed_by" property="directedBy"/>
+    </resultMap>
+</mapper>

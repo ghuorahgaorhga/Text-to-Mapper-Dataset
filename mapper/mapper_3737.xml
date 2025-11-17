@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.drivingschool.mapper.CustomersMapper">
+	
+    
+	<select id="getCustomersAmountOutstandingStatistics_1fc0e0d9-41fd-4bfd-9b8b-b0de3e05c3e6" resultMap="getCustomersAmountOutstandingStatisticsMap_461835b1-c53f-4e0f-aaab-0a94d7b2ff5f">
+        SELECT max(amount_outstanding),
+               min(amount_outstanding),
+               avg(amount_outstanding)
+          FROM Customers
+    </select>
+	
+
+	<resultMap id="getCustomersAmountOutstandingStatisticsMap_461835b1-c53f-4e0f-aaab-0a94d7b2ff5f" type="java.util.Map">
+		<result column="max(amount_outstanding)" property="maxAmountOutstanding"/>
+		<result column="min(amount_outstanding)" property="minAmountOutstanding"/>
+		<result column="avg(amount_outstanding)" property="avgAmountOutstanding"/>
+	</resultMap>
+</mapper>

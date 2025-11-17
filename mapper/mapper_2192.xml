@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.elearning.mapper.CourseAuthorsAndTutorsMapper">
+  <select id="getAddressesByPersonalName_3f84e9f8-9c5e-4f67-a98d-01875f26c2bb" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT address_line_1
+    FROM Course_Authors_and_Tutors
+    WHERE personal_name = #{personalName}
+  </select>
+</mapper>

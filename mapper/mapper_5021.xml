@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.aan1.mapper.PaperMapper">
+    
+    
+    <select id="listAllVenuesAndYears_e2eb844c-94fa-4609-a084-4a9078ee24f5" resultMap="listAllVenuesAndYearsMap_0b3aa3f6-99a9-4c46-b71b-ad56bdbd7c85">
+        SELECT DISTINCT venue, YEAR
+        FROM paper
+        ORDER BY YEAR
+    </select>
+    
+
+    <resultMap id="listAllVenuesAndYearsMap_0b3aa3f6-99a9-4c46-b71b-ad56bdbd7c85" type="com.aan1.entity.PaperEntity">
+        <result column="venue" property="venue"/>
+        <result column="year" property="year"/>
+    </resultMap>
+</mapper>

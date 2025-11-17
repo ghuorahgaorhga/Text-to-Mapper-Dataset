@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hr1.mapper.EmployeesEntityMapper">
+    <resultMap id="EmployeeWithDepartmentResultMap_cc93bcf5-f268-4fd5-a426-77df92d0f897" type="com.hr1.entity.EmployeesEntity">
+        <id column="employee_id" property="employeeId"/>
+        <result column="first_name" property="firstName"/>
+        <result column="last_name" property="lastName"/>
+        <association javaType="com.hr1.entity.DepartmentsEntity" property="departmentsEntity">
+            <id column="department_id" property="departmentId"/>
+            <result column="department_name" property="departmentName"/>
+        </association>
+    </resultMap>
+
+    <select id="findEmployeesByIds_3dc20dee-d7c0-44fc-be23-7377292d2bdf" parameterType="java.util.List" resultMap="EmployeeWithDepartmentResultMap_cc93bcf5-f268-4fd5-a426-77df92d0f897">
+        SELECT
+            e.EMPLOYEE_ID as employee_id,
+            e.FIRST_NAME as first_name,
+            e.LAST_NAME as last_name,
+            d.DEPARTMENT_ID as department_id,
+            d.DEPARTMENT_NAME as department_name
+        FROM
+            employees e
+        LEFT JOIN
+            departments d ON e.DEPARTMENT_ID = d.DEPARTMENT_ID
+        WHERE
+            e.EMPLOYEE_ID IN
+        <foreach close=")" collection="list" item="id" open="(" separator=",">
+            #{id}
+        </foreach>
+    </select>
+</mapper>

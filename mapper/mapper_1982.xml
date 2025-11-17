@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sportscompetition.mapper.PlayerMapper">
+    <select id="getTotalPoints_f0dc216a-29af-4f1a-9d7c-df0f72a63380" resultType="java.lang.Double">
+        SELECT sum(Points) FROM player
+    </select>
+</mapper>

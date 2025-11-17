@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoctrackingdb.mapper.RefDocumentTypesMapper">
+    <select id="countDocumentTypes_98e0139c-f4a1-49c6-88ca-44e89098fc1a" resultType="java.lang.Integer">
+        SELECT count(*) FROM Ref_document_types
+    </select>
+</mapper>

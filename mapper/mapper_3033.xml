@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shopmembership.mapper.BranchMapper">
+  <select id="getTopThreeBranchesByMembership_be0fb8cf-e768-4fa9-9fbd-d83751df84e1" resultType="java.lang.String">
+    SELECT name FROM branch ORDER BY membership_amount DESC LIMIT 3
+  </select>
+</mapper>

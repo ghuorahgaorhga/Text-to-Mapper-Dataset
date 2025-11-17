@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.aircraft.mapper.AirportEntityMapper">
+    <resultMap id="AirportWithAircraftResultMap_b9bba781-4760-4ba5-90d5-9a81176d010f" type="com.aircraft.entity.AirportEntity">
+        <id column="ap_id" property="airportId"/>
+        <result column="ap_name" property="airportName"/>
+        <result column="ap_passengers" property="totalPassengers"/>
+        <collection ofType="com.aircraft.entity.AircraftEntity" property="airportAircraftEntity.aircraftEntity">
+            <id column="ac_id" property="aircraftId"/>
+            <result column="ac_name" property="aircraft"/>
+            <result column="ac_desc" property="description"/>
+        </collection>
+    </resultMap>
+    
+    <select id="findAirportWithAircraft_44b3bde6-f089-476c-8011-25b0d6faad93" parameterType="java.lang.String" resultMap="AirportWithAircraftResultMap_b9bba781-4760-4ba5-90d5-9a81176d010f">
+        SELECT
+            ap.Airport_ID as ap_id,
+            ap.Airport_Name as ap_name,
+            ap.Total_Passengers as ap_passengers,
+            ac.Aircraft_ID as ac_id,
+            ac.Aircraft as ac_name,
+            ac.Description as ac_desc
+        FROM airport ap
+        LEFT JOIN airport_aircraft aa ON ap.Airport_ID = aa.Airport_ID
+        LEFT JOIN aircraft ac ON aa.Aircraft_ID = ac.Aircraft_ID
+        WHERE ap.Airport_Name = #{airportName}
+    </select>
+</mapper>

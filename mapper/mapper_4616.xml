@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandorders.mapper.ProductsMapper">
+    <select id="selectHardwareWithAboveAveragePrice_814efeb4-589e-4b9b-8c01-1a6b680c60f3" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT product_name
+        FROM Products
+        WHERE product_type_code = #{productTypeCode}
+        AND product_price &gt; (
+            SELECT avg(product_price)
+            FROM Products
+            WHERE product_type_code = #{productTypeCode}
+        )
+    </select>
+</mapper>

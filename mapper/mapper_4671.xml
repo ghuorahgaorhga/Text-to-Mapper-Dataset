@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.governmentshift.mapper.ServicesMapper">
+    <select id="findServicesByCustomerDetails_fcddde12-cb98-4c3e-b1e6-5a35cf86f45c" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT t3.service_details
+        FROM customers AS t1
+        JOIN customers_and_services AS t2 ON t1.customer_id = t2.customer_id
+        JOIN services AS t3 ON t2.service_id = t3.service_id
+        WHERE t1.customer_details = #{customerDetails}
+    </select>
+</mapper>

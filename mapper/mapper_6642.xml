@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.carracing.mapper.TeamMapper">
+    <resultMap id="TeamWithDriversResultMap_e811064a-990d-449b-827f-95f6bbe25e5f" type="com.carracing.entity.TeamEntity">
+        <id column="team_id" property="teamId"/>
+        <result column="team_name" property="team"/>
+        <result column="team_make" property="make"/>
+        <result column="team_manager" property="manager"/>
+        <collection ofType="com.carracing.entity.DriverEntity" property="driverList">
+            <id column="driver_id" property="driverId"/>
+            <result column="driver_name" property="driver"/>
+            <result column="driver_age" property="age"/>
+        </collection>
+    </resultMap>
+
+    <select id="findTeamsByDriverNames_c632a35d-600d-471a-8df9-e7960a77a4a0" parameterType="java.util.List" resultMap="TeamWithDriversResultMap_e811064a-990d-449b-827f-95f6bbe25e5f">
+        SELECT
+            t.Team_ID as team_id, t.Team as team_name, t.Make as team_make, t.Manager as team_manager,
+            d.Driver_ID as driver_id, d.Driver as driver_name, d.Age as driver_age
+        FROM team t
+        JOIN team_driver td ON t.Team_ID = td.Team_ID
+        JOIN driver d ON td.Driver_ID = d.Driver_ID
+        WHERE d.Driver IN
+        <foreach close=")" collection="list" item="name" open="(" separator=",">
+            #{name}
+        </foreach>
+    </select>
+</mapper>

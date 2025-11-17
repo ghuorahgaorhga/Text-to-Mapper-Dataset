@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocworkflow.mapper.BusinessProcesses">
+    
+    
+    <select id="selectNextProcessDetails_987f16d8-9a71-4884-8523-c00c5a74d920" parameterType="java.lang.Integer" resultMap="selectNextProcessDetailsMap_6553c905-0424-4d8f-9032-00d22d72cedf">
+        SELECT next_process_id, process_name, process_description
+        FROM Business_processes
+        WHERE process_id = #{processId}
+    </select>
+    
+
+    <resultMap id="selectNextProcessDetailsMap_6553c905-0424-4d8f-9032-00d22d72cedf" type="com.credocworkflow.entity.BusinessProcessesEntity">
+        <result column="next_process_id" property="nextProcessId"/>
+        <result column="process_name" property="processName"/>
+        <result column="process_description" property="processDescription"/>
+    </resultMap>
+</mapper>

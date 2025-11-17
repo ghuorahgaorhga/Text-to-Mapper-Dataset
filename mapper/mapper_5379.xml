@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.institutionsports.mapper.InstitutionMapper">
+
+    <select id="listInstitutionNamesOrdered_1312b9b9-8a36-4253-a94f-209aa69a10f2" resultType="java.lang.String">
+        SELECT Name FROM institution ORDER BY Name ASC
+    </select>
+
+</mapper>

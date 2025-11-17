@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.manufactory1.mapper.ManufacturersMapper">
+    <select id="findManufacturersWithRevenueAboveAverage_ce546077-b6c0-43a9-adb0-2a7baba6e4d3" resultType="java.lang.String">
+        SELECT name
+        FROM manufacturers
+        WHERE revenue &gt; (SELECT AVG(revenue) FROM manufacturers)
+    </select>
+</mapper>

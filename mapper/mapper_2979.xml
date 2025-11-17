@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.manufactory1.mapper.ManufacturersMapper">
+    
+  
+  
+    <select id="findManufacturerWithHighestRevenue_582c60e7-07a1-460a-869f-f31cc344d482" resultMap="findManufacturerWithHighestRevenueMap_de6e454b-a117-42aa-b4b5-4a39152f53b3">
+    SELECT name, headquarter, founder
+    FROM manufacturers
+    ORDER BY revenue DESC
+    LIMIT 1
+  </select>
+    
+
+
+    <resultMap id="findManufacturerWithHighestRevenueMap_de6e454b-a117-42aa-b4b5-4a39152f53b3" type="com.manufactory1.entity.ManufacturersEntity">
+        <result column="name" property="name"/>
+        <result column="headquarter" property="headquarter"/>
+        <result column="founder" property="founder"/>
+    </resultMap>
+</mapper>

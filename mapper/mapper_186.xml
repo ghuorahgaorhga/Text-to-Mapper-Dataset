@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.productcatalog.mapper.CatalogStructureMapper">
+    
+  
+    <select id="findCatalogStructureByLevelRange_9b33bce9-5dbb-4374-9ce4-5c9bfc6059f6" parameterType="java.util.Map" resultMap="findCatalogStructureByLevelRangeMap_f0adb3ce-f981-4be8-9776-3070652018b0">
+    SELECT catalog_level_name , catalog_level_number
+    FROM Catalog_Structure
+    WHERE catalog_level_number BETWEEN #{startLevel} AND #{endLevel}
+  </select>
+    
+
+    <resultMap id="findCatalogStructureByLevelRangeMap_f0adb3ce-f981-4be8-9776-3070652018b0" type="com.productcatalog.entity.CatalogStructureEntity">
+        <result column="catalog_level_name" property="catalogLevelName"/>
+        <result column="catalog_level_number" property="catalogLevelNumber"/>
+    </resultMap>
+</mapper>

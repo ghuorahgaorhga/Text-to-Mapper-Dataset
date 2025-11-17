@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.architecture.mapper.MillMapper">
+    <select id="getDistinctMillTypes_93df2dc1-7ee1-4364-b1de-51165f2efb64" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT DISTINCT T1.type
+        FROM mill AS T1
+        JOIN architect AS T2 ON T1.architect_id = T2.id
+        WHERE T2.nationality = #{nationality1} OR T2.nationality = #{nationality2}
+    </select>
+</mapper>

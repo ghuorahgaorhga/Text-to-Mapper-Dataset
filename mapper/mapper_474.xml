@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chinook1.mapper.CustomerMapper">
+    <select id="selectUniqueCustomerLastNames_2c527478-77a4-4765-b760-f448ea29cc63" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT LastName
+        FROM CUSTOMER
+        EXCEPT
+        SELECT T1.LastName
+        FROM CUSTOMER AS T1
+        JOIN Invoice AS T2 ON T1.CustomerId = T2.CustomerId
+        WHERE T2.total &gt; #{total}
+    </select>
+</mapper>

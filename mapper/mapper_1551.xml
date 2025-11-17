@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.localgovtmdm.mapper.BenefitsOverpaymentsMapper">
+    <resultMap id="getTaxSourceSystemCodeMap_2e6bd3f3-861a-4112-bd5c-0d843d3c6b34" type="com.localgovtmdm.entity.BenefitsOverpaymentsEntity">
+        <result column="council_tax_id" property="councilTaxId"/>
+        <association javaType="com.localgovtmdm.entity.CmiCrossReferencesEntity" property="cmiCrossReferencesEntity">
+            <result column="source_system_code" property="sourceSystemCode"/>
+        </association>
+    </resultMap>
+    <select id="getTaxSourceSystemCode_23329774-6df2-4a48-9f91-6e0ef4feb4d3" resultMap="getTaxSourceSystemCodeMap_2e6bd3f3-861a-4112-bd5c-0d843d3c6b34">
+        SELECT T1.source_system_code, T2.council_tax_id
+        FROM CMI_Cross_References AS T1
+        JOIN Benefits_Overpayments AS T2 ON T1.cmi_cross_ref_id = T2.cmi_cross_ref_id
+        ORDER BY T2.council_tax_id
+    </select>
+</mapper>

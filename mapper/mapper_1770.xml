@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.loan1.mapper.CustomerMapper">
+    <select id="countDistinctAccountTypes_2b845933-716a-4e8f-9293-bb7f86f3c076" resultType="java.lang.Integer">
+        SELECT count(DISTINCT acc_type) FROM customer
+    </select>
+</mapper>

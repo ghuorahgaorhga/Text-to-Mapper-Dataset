@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hr1.mapper.DepartmentsMapper">
+
+    <resultMap id="selectDepartmentByNameMap_8f2c72f5-e133-43af-93bb-817f8e2bda23" type="com.hr1.entity.DepartmentsEntity">
+        <result column="DEPARTMENT_ID" property="departmentId"/>
+        <result column="DEPARTMENT_NAME" property="departmentName"/>
+        <result column="MANAGER_ID" property="managerId"/>
+        <result column="LOCATION_ID" property="locationId"/>
+    </resultMap>
+    <select id="selectDepartmentByName_7939cab3-70d6-45f1-85b8-71c4d45a1f70" parameterType="java.lang.String" resultMap="selectDepartmentByNameMap_8f2c72f5-e133-43af-93bb-817f8e2bda23">
+        SELECT * FROM departments
+        WHERE department_name = #{departmentName}
+    </select>
+    
+
+</mapper>

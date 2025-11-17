@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college2.mapper.InstructorEntityMapper">
+    <resultMap id="InstructorWithAdviseesResultMap_5695e2f7-a54b-40be-82a1-07d5271effbe" type="com.college2.entity.InstructorEntity">
+        <id column="i_id" property="iD"/>
+        <result column="i_name" property="name"/>
+        <result column="i_dept_name" property="deptName"/>
+        <result column="i_salary" property="salary"/>
+        <collection ofType="com.college2.entity.StudentEntity" property="studentList">
+            <id column="s_id" property="iD"/>
+            <result column="s_name" property="name"/>
+            <result column="s_dept_name" property="deptName"/>
+            <result column="s_tot_cred" property="totCred"/>
+        </collection>
+    </resultMap>
+
+    <select id="findInstructorWithAdvisees_a8a523ea-4db1-43d0-8d0a-11460a77fa23" parameterType="java.lang.String" resultMap="InstructorWithAdviseesResultMap_5695e2f7-a54b-40be-82a1-07d5271effbe">
+        SELECT
+            i.ID as i_id,
+            i.name as i_name,
+            i.dept_name as i_dept_name,
+            i.salary as i_salary,
+            s.ID as s_id,
+            s.name as s_name,
+            s.dept_name as s_dept_name,
+            s.tot_cred as s_tot_cred
+        FROM
+            instructor i
+        LEFT JOIN
+            advisor a ON i.ID = a.i_ID
+        LEFT JOIN
+            student s ON a.s_ID = s.ID
+        WHERE
+            i.ID = #{iD}
+    </select>
+</mapper>

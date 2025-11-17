@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.newsreport.mapper.JournalistMapper">
+    <select id="selectAllJournalistsOrderedByYearsWorking_427e3698-83ae-4220-bf51-124ccec96146" resultType="java.lang.String">
+        SELECT Name 
+        FROM journalist 
+        ORDER BY Years_working ASC
+    </select>
+</mapper>

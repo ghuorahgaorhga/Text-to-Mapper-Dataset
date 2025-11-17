@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.manufactory1.mapper.ManufacturersMapper">
+  <select id="selectHeadquarterByFounder_5e547308-f659-40c2-90f9-4ec04665eab6" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT headquarter FROM manufacturers WHERE founder = #{founder}
+  </select>
+</mapper>

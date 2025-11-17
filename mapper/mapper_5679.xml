@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.proteininstitute.mapper.BuildingMapper">
+    <resultMap id="BuildingWithInstitutionsAndProteinsMap_6c497628-e1c4-42a8-945f-6cb04d663683" type="com.proteininstitute.entity.BuildingEntity">
+        <id column="b_id" property="buildingId"/>
+        <result column="b_name" property="name"/>
+        <collection ofType="com.proteininstitute.entity.InstitutionEntity" property="institutionList">
+            <id column="i_id" property="institutionId"/>
+            <result column="i_name" property="institution"/>
+            <collection ofType="com.proteininstitute.entity.ProteinEntity" property="proteinList">
+                <id column="p_accession" property="accessionNumber"/>
+                <result column="p_name" property="proteinName"/>
+                <result column="p_common_name" property="commonName"/>
+            </collection>
+        </collection>
+    </resultMap>
+
+    <select id="findBuildingWithFilteredSubEntities_d5cce105-74bd-42fe-b897-52570d8bacc6" parameterType="map" resultMap="BuildingWithInstitutionsAndProteinsMap_6c497628-e1c4-42a8-945f-6cb04d663683">
+        SELECT
+            b.building_id as b_id,
+            b.Name as b_name,
+            i.Institution_id as i_id,
+            i.Institution as i_name,
+            p.accession_number as p_accession,
+            p.protein_name as p_name,
+            p.common_name as p_common_name
+        FROM
+            building b
+        LEFT JOIN
+            Institution i ON b.building_id = i.building_id
+        LEFT JOIN
+            protein p ON i.Institution_id = p.Institution_id
+        <where>
+            <if test="buildingId != null">
+                b.building_id = #{buildingId}
+            </if>
+            <if test="minSequenceLength != null">
+                AND (p.sequence_length &gt;= #{minSequenceLength} OR p.sequence_length IS NULL)
+            </if>
+        </where>
+    </select>
+</mapper>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.egovernment.mapper.PartiesMapper">
+    <resultMap id="PartyWithAddressAndFormResultMap_7084ee25-7f77-4dcc-97f9-21f8aff6c6fe" type="com.egovernment.entity.PartiesEntity">
+        <id column="p_party_id" property="partyId"/>
+        <result column="p_party_email" property="partyEmail"/>
+        <result column="p_party_phone" property="partyPhone"/>
+        <collection ofType="com.egovernment.entity.PartyAddressesEntity" property="partyAddressesList">
+            <result column="pa_address_type_code" property="addressTypeCode"/>
+            <association javaType="com.egovernment.entity.AddressesEntity" property="addressesEntity">
+                 <id column="a_address_id" property="addressId"/>
+                 <result column="a_line_1" property="line1NumberBuilding"/>
+                 <result column="a_town_city" property="townCity"/>
+            </association>
+        </collection>
+        <collection ofType="com.egovernment.entity.PartyFormsEntity" property="partyFormsList">
+            <result column="pf_form_status_code" property="formStatusCode"/>
+            <association javaType="com.egovernment.entity.FormsEntity" property="formsEntity">
+                <id column="f_form_id" property="formId"/>
+                <result column="f_form_name" property="formName"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findPartiesByAddressAndFormStatus_d384afe0-8b6f-45e8-9719-5caf911e4734" parameterType="map" resultMap="PartyWithAddressAndFormResultMap_7084ee25-7f77-4dcc-97f9-21f8aff6c6fe">
+        SELECT
+            p.party_id as p_party_id, p.party_email as p_party_email, p.party_phone as p_party_phone,
+            pa.address_type_code as pa_address_type_code, a.address_id as a_address_id, a.line_1_number_building as a_line_1, a.town_city as a_town_city,
+            pf.form_status_code as pf_form_status_code, f.form_id as f_form_id, f.form_name as f_form_name
+        FROM Parties p
+        JOIN Party_Addresses pa ON p.party_id = pa.party_id
+        JOIN Addresses a ON pa.address_id = a.address_id
+        JOIN Party_Forms pf ON p.party_id = pf.party_id
+        JOIN Forms f ON pf.form_id = f.form_id
+        <where>
+            pa.address_type_code = #{addressTypeCode}
+            <if test="formStatusCodes != null and formStatusCodes.size() &gt; 0">
+                AND pf.form_status_code IN
+                <foreach close=")" collection="formStatusCodes" item="status" open="(" separator=",">
+                    #{status}
+                </foreach>
+            </if>
+        </where>
+    </select>
+</mapper>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wta1.mapper.PlayersEntityMapper">
+    <resultMap id="PlayerWithRankingsResultMap_b94c6f34-36b5-4799-907a-418199914a74" type="com.wta1.entity.PlayersEntity">
+        <id column="p_player_id" property="playerId"/>
+        <result column="p_first_name" property="firstName"/>
+        <result column="p_last_name" property="lastName"/>
+        <result column="p_hand" property="hand"/>
+        <result column="p_birth_date" property="birthDate"/>
+        <result column="p_country_code" property="countryCode"/>
+        <collection ofType="com.wta1.entity.RankingsEntity" property="rankingsList">
+            <id column="r_ranking_date" property="rankingDate"/>
+            <result column="r_ranking" property="ranking"/>
+            <result column="p_player_id" property="playerId"/>
+            <result column="r_ranking_points" property="rankingPoints"/>
+            <result column="r_tours" property="tours"/>
+        </collection>
+    </resultMap>
+
+    <select id="findPlayerWithRankingsById_1c98aad7-3932-4c28-8927-7a83495825f2" parameterType="java.lang.Integer" resultMap="PlayerWithRankingsResultMap_b94c6f34-36b5-4799-907a-418199914a74">
+        SELECT 
+            p.player_id as p_player_id,
+            p.first_name as p_first_name,
+            p.last_name as p_last_name,
+            p.hand as p_hand,
+            p.birth_date as p_birth_date,
+            p.country_code as p_country_code,
+            r.ranking_date as r_ranking_date,
+            r.ranking as r_ranking,
+            r.ranking_points as r_ranking_points,
+            r.tours as r_tours
+        FROM 
+            players p
+        LEFT JOIN 
+            rankings r ON p.player_id = r.player_id
+        WHERE 
+            p.player_id = #{playerId}
+        ORDER BY
+            r.ranking_date DESC
+    </select>
+</mapper>

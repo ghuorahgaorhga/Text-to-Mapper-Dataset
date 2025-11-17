@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gameinjury.mapper.GameInjuryMapper">
+    <resultMap id="getSeasonAndStadiumByInjuryMap_4f6e3203-a3f8-4aca-a4a0-fee0c67cf246" type="com.gameinjury.entity.GameEntity">
+        <result column="season" property="season"/>
+        <association javaType="com.gameinjury.entity.StadiumEntity" property="stadiumEntity">
+            <result column="name" property="name"/>
+        </association>
+    </resultMap>
+    <select id="getSeasonAndStadiumByInjury_a466b612-c5d3-416c-8211-a25142046110" parameterType="java.util.Map" resultMap="getSeasonAndStadiumByInjuryMap_4f6e3203-a3f8-4aca-a4a0-fee0c67cf246">
+        SELECT T1.season, T2.name
+        FROM game AS T1
+        JOIN stadium AS T2 ON T1.stadium_id = T2.id
+        JOIN injury_accident AS T3 ON T1.id = T3.game_id
+        WHERE T3.injury = #{injury1} OR T3.injury = #{injury2}
+    </select>
+</mapper>

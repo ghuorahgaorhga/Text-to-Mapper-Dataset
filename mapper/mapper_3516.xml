@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cityrecord.mapper.CityMapper">
+
+  <select id="selectCitiesByTemperatureAndHosting_c5657b7c-23f3-485e-927e-b555066d204d" resultType="java.lang.String">
+    SELECT T1.city 
+    FROM city AS T1 
+    JOIN temperature AS T2 ON T1.city_id  =  T2.city_id 
+    WHERE T2.Mar  &lt;  T2.Dec 
+    EXCEPT 
+    SELECT T3.city FROM city AS T3 
+    JOIN hosting_city AS T4 ON T3.city_id  =  T4.host_city
+  </select>
+
+</mapper>

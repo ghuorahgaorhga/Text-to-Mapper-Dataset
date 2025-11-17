@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tvshows.mapper.RadioMapper">
+    <select id="listTransmittersOrderedByErpKw_e714abc4-8324-4e62-98d8-dfe1d636852f" resultType="java.lang.String">
+        SELECT transmitter FROM radio ORDER BY erp_kw ASC
+    </select>
+</mapper>

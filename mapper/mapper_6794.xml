@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.videogame.mapper.GameMapper">
+    <resultMap id="GameWithPlayersResultMap_06216a1b-93e9-4d76-b20f-ae471fdc6322" type="com.videogame.entity.GameEntity">
+        <id column="g_game_id" property="gameId"/>
+        <result column="g_title" property="title"/>
+        <collection ofType="com.videogame.entity.GamePlayerEntity" property="gamePlayerList">
+            <association javaType="com.videogame.entity.PlayerEntity" property="playerEntity">
+                <id column="p_player_id" property="playerId"/>
+                <result column="p_player_name" property="playerName"/>
+                <result column="p_position" property="position"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findGameWithActivePlayers_6bb5c5b1-25e1-4e8d-9374-251991b9dc23" parameterType="java.lang.String" resultMap="GameWithPlayersResultMap_06216a1b-93e9-4d76-b20f-ae471fdc6322">
+        SELECT
+            g.Game_ID as g_game_id,
+            g.Title as g_title,
+            p.Player_ID as p_player_id,
+            p.Player_name as p_player_name,
+            p.Position as p_position
+        FROM
+            game g
+        LEFT JOIN
+            game_player gp ON g.Game_ID = gp.Game_ID
+        LEFT JOIN
+            player p ON gp.Player_ID = p.Player_ID
+        WHERE
+            g.Title = #{title}
+            AND gp.If_active = 'T'
+    </select>
+</mapper>

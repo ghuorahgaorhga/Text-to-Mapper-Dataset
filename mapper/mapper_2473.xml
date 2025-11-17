@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackinggrantsforresearch.mapper.GrantsMapper">
+	
+    
+	<select id="selectTotalGrantAmountByOrganisation_52dcdf0d-444e-4579-802c-712e0db25f8f" resultMap="selectTotalGrantAmountByOrganisationMap_961f30e6-acbd-44df-9c4a-4cccf6c250e1">
+        SELECT sum(grant_amount), organisation_id
+        FROM Grants 
+        GROUP BY organisation_id
+    </select>
+	
+
+	<resultMap id="selectTotalGrantAmountByOrganisationMap_961f30e6-acbd-44df-9c4a-4cccf6c250e1" type="java.util.Map">
+		<result column="sum(grant_amount)" property="totalGrantAmount"/>
+		<result column="organisation_id" property="orginisationId"/>
+	</resultMap>
+</mapper>

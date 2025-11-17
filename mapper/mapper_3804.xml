@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight4.mapper.AirportsMapper">
+    
+
+  
+    <select id="getMaxElevation_bac4ed93-7633-4485-bacc-157fbaafe7bc" parameterType="java.lang.String" resultType="java.lang.Long">
+    SELECT max(elevation) FROM airports WHERE country = #{country}
+  </select>
+</mapper>

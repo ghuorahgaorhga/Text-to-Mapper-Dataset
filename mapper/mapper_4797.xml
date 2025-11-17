@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bookreview.mapper.BookMapper">
+    
+    
+    <select id="selectBookTypesAndReleases_50293493-1d73-4729-9282-ccee25612e4b" resultMap="selectBookTypesAndReleasesMap_f421c68c-3e98-43a2-a9b8-31da38d386c2">
+        SELECT type, release FROM book
+    </select>
+    
+
+    <resultMap id="selectBookTypesAndReleasesMap_f421c68c-3e98-43a2-a9b8-31da38d386c2" type="com.bookreview.entity.BookEntity">
+        <result column="type" property="type"/>
+        <result column="release" property="release"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.election.mapper.PartyMapper">
+
+    <select id="selectPartyHavingAtLeastTwoRecords_f6d81b24-c9fd-447a-a48c-0afd3296532f" resultType="java.lang.String">
+        SELECT Party 
+        FROM party 
+        GROUP BY Party 
+        HAVING COUNT(*)  &gt;=  2
+    </select>
+
+</mapper>

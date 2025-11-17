@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dorm1.mapper.DormMapper">
+	<select id="findAverageAge_30ab9524-a80f-4c40-b026-56c96ab0a096" resultType="java.lang.Double">
+		SELECT avg(T1.age) 
+		FROM student AS T1 
+		JOIN lives_in AS T2 ON T1.stuid  =  T2.stuid 
+		JOIN dorm AS T3 ON T3.dormid  =  T2.dormid 
+		WHERE T3.student_capacity  =  (SELECT max(student_capacity) FROM dorm)
+	</select>
+</mapper>

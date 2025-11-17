@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.election.mapper.ElectionEntityMapper">
+    <resultMap id="ElectionResultMap_3905c34b-25c9-4535-9a17-061b2990861d" type="com.election.entity.ElectionEntity">
+        <id column="Election_ID" property="electionId"/>
+        <result column="Counties_Represented" property="countiesRepresented"/>
+        <result column="District" property="district"/>
+        <result column="Delegate" property="delegate"/>
+        <result column="Party" property="party"/>
+        <result column="First_Elected" property="firstElected"/>
+        <result column="Committee" property="committee"/>
+    </resultMap>
+
+    <select id="findElectionsByPartyAndSort_df1226b8-28be-4149-8843-a2bd5d08690f" parameterType="map" resultMap="ElectionResultMap_3905c34b-25c9-4535-9a17-061b2990861d">
+        SELECT * FROM election
+        WHERE Party = (SELECT Party_ID FROM party WHERE Party = #{partyName} LIMIT 1)
+        <if test="sortConfig != null">
+            ORDER BY
+            <choose>
+                <when test="sortConfig.field == 'delegate'">
+                    Delegate
+                </when>
+                <when test="sortConfig.field == 'committee'">
+                    Committee
+                </when>
+                <otherwise>
+                    First_Elected
+                </otherwise>
+            </choose>
+            <if test="sortConfig.order == 'DESC'">
+                DESC
+            </if>
+        </if>
+    </select>
+</mapper>

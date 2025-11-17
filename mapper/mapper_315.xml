@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.store1.mapper.CustomersMapper">
+
+  <select id="selectCompanyByFullName_68f3e67d-40b9-4769-a001-ddebfa7b5e99" parameterType="java.util.Map" resultType="java.lang.String">
+    SELECT company
+    FROM customers
+    WHERE first_name = #{firstName} AND last_name = #{lastName}
+  </select>
+
+</mapper>

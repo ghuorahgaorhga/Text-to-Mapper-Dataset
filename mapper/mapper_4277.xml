@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pokerplayer.mapper.PeopleMapper">
+    <select id="selectNamesNotInRussia_eff85fbc-05fb-4f4e-9571-4e54b324a794" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT Name FROM people WHERE Nationality != #{nationality}
+    </select>
+</mapper>

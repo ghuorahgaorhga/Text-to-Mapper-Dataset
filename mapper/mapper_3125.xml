@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.productsgencharacteristics.mapper.RefColorsMapper">
+
+  <select id="countUnusedColors_bc407789-e68e-4f2f-8929-c89c5a3b9f15" resultType="java.lang.Integer">
+    SELECT count(*) 
+    FROM Ref_colors 
+    WHERE color_code NOT IN (
+      SELECT color_code 
+      FROM products
+    )
+  </select>
+
+</mapper>

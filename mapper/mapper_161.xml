@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.twitter1.mapper.TweetsMapper">
+  <select id="countTweets_cf7ccd95-102a-4245-a331-a43aa0771f44" resultType="java.lang.Integer">
+    SELECT count(*) FROM tweets
+  </select>
+</mapper>

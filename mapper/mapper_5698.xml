@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pets1.mapper.StudentEntityMapper">
+    <resultMap id="StudentWithPetsResultMap_a439ba4f-9829-424e-bab1-9b9b2c9685d3" type="com.pets1.entity.StudentEntity">
+        <id column="s_stuID" property="stuID"/>
+        <result column="s_lName" property="lName"/>
+        <result column="s_fname" property="fname"/>
+        <collection ofType="com.pets1.entity.PetsEntity" property="petsList">
+            <id column="p_petID" property="petID"/>
+            <result column="p_petType" property="petType"/>
+        </collection>
+    </resultMap>
+
+    <select id="findStudentsInBulkWithPets_e1980f7e-7ca0-480d-8ff5-4f7af688bb43" parameterType="java.util.List" resultMap="StudentWithPetsResultMap_a439ba4f-9829-424e-bab1-9b9b2c9685d3">
+        SELECT
+            s.StuID as s_stuID, s.LName as s_lName, s.Fname as s_fname,
+            p.PetID as p_petID, p.PetType as p_petType
+        FROM
+            Student s
+        LEFT JOIN
+            Has_Pet hp ON s.StuID = hp.StuID
+        LEFT JOIN
+            Pets p ON hp.PetID = p.PetID
+        WHERE
+            s.StuID IN
+            <foreach close=")" collection="list" item="id" open="(" separator=",">
+                #{id}
+            </foreach>
+    </select>
+</mapper>

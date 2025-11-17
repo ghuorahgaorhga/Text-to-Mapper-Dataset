@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.localgovtandlot.mapper.ServiceMapper">
+    
+    
+    <select id="getMostProvidedService_4d83186b-a3ca-49e4-b147-d0f2c722d4f7" resultMap="getMostProvidedServiceMap_3173eff8-aba8-4117-a51d-38f1e68b17eb">
+        SELECT T1.service_id ,  T1.service_details ,  count(*)
+        FROM Services AS T1 
+        JOIN Residents_Services AS T2 ON T1.service_id  =  T2.service_id 
+        GROUP BY T1.service_id 
+        ORDER BY count(*) DESC
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="getMostProvidedServiceMap_3173eff8-aba8-4117-a51d-38f1e68b17eb" type="java.util.Map">
+        <result column="service_id" property="serviceId"/>
+        <result column="service_details" property="serviceDetails"/>
+        <result column="count(*)" property="serviceCount"/>
+    </resultMap>
+</mapper>

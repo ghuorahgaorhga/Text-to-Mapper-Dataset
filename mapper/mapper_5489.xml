@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.planet1.mapper.EmployeeMapper">
+    <select id="selectPositionByName_607b4024-2c48-4efc-8c49-dd2118fd2b52" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT POSITION FROM Employee WHERE Name = #{name}
+    </select>
+</mapper>

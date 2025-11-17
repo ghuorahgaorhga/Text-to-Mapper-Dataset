@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college1.mapper.DepartmentMapper">
+	
+
+    
+	<select id="getProfessorCountBySchool_27d5664d-76b2-4fb5-a4ed-ea5cb01e45a5" resultMap="getProfessorCountBySchoolMap_7c3bf739-c1b7-419b-acaf-3645af7673e0">
+        SELECT count(*), T1.school_code
+        FROM department AS T1 
+        JOIN professor AS T2 ON T1.dept_code = T2.dept_code 
+        GROUP BY T1.school_code
+    </select>
+	
+
+	<resultMap id="getProfessorCountBySchoolMap_7c3bf739-c1b7-419b-acaf-3645af7673e0" type="java.util.Map">
+		<result column="count(*)" property="professorCount"/>
+		<result column="school_code" property="schoolCode"/>
+	</resultMap>
+</mapper>

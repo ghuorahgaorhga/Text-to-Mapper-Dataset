@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pilotrecord.mapper.PilotMapper">
+    <select id="selectMostCommonPilotNationality_39b7d4d9-846e-4b3d-b2d4-6c601abf0943" resultType="java.lang.String">
+        SELECT Nationality FROM pilot 
+        GROUP BY Nationality 
+        ORDER BY COUNT(*) DESC 
+        LIMIT 1
+    </select>
+</mapper>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.network2.mapper.PersonMapper">
+    <select id="findPersonWithoutStudentFriends_ab4556ec-5a20-4679-9dcb-7b596f507268" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT name 
+        FROM person 
+        EXCEPT 
+        SELECT T2.name 
+        FROM Person AS T1 
+        JOIN PersonFriend AS T2 ON T1.name = T2.friend 
+        WHERE T1.job = #{job}
+    </select>
+</mapper>

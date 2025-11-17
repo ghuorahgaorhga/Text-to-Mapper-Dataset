@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandaddresses.mapper.CustomersEntityMapper">
+    <resultMap id="CustomerWithOrdersAndProductsMap_02f37922-6bc5-484b-8b6a-ecc1110d53b7" type="com.customersandaddresses.entity.CustomersEntity">
+        <id column="c_customer_id" property="customerId"/>
+        <result column="c_customer_name" property="customerName"/>
+        <result column="c_payment_method" property="paymentMethod"/>
+        <collection ofType="com.customersandaddresses.entity.CustomerOrdersEntity" property="customerOrdersList">
+            <id column="co_order_id" property="orderId"/>
+            <result column="co_order_status" property="orderStatus"/>
+            <result column="co_order_date" property="orderDate"/>
+            <collection ofType="com.customersandaddresses.entity.OrderItemsEntity" property="orderItemsList">
+                <result column="oi_order_quantity" property="orderQuantity"/>
+                <association javaType="com.customersandaddresses.entity.ProductsEntity" property="productsEntity">
+                    <id column="p_product_id" property="productId"/>
+                    <result column="p_product_details" property="productDetails"/>
+                </association>
+            </collection>
+        </collection>
+    </resultMap>
+
+    <select id="findCustomerWithOrdersAndProducts_0a3113b5-2a2a-41b7-bee4-fd0dd7bd747e" parameterType="java.lang.Integer" resultMap="CustomerWithOrdersAndProductsMap_02f37922-6bc5-484b-8b6a-ecc1110d53b7">
+        SELECT
+            c.customer_id as c_customer_id,
+            c.customer_name as c_customer_name,
+            c.payment_method as c_payment_method,
+            co.order_id as co_order_id,
+            co.order_status as co_order_status,
+            co.order_date as co_order_date,
+            oi.order_quantity as oi_order_quantity,
+            p.product_id as p_product_id,
+            p.product_details as p_product_details
+        FROM
+            Customers c
+        LEFT JOIN
+            Customer_Orders co ON c.customer_id = co.customer_id
+        LEFT JOIN
+            Order_Items oi ON co.order_id = oi.order_id
+        LEFT JOIN
+            Products p ON oi.product_id = p.product_id
+        WHERE
+            c.customer_id = #{customerId}
+    </select>
+</mapper>

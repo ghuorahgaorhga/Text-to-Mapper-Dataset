@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vehicledriver.mapper.DriverMapper">
+    <select id="selectDistinctDriverNamesByVehiclePower_b24a6766-dc03-48e8-b541-30a294e346b7" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT DISTINCT t1.name 
+        FROM driver AS t1 
+        JOIN vehicle_driver AS t2 ON t1.driver_id = t2.driver_id 
+        JOIN vehicle AS t3 ON t2.vehicle_id = t3.vehicle_id 
+        WHERE t3.power &gt; #{power}
+    </select>
+</mapper>

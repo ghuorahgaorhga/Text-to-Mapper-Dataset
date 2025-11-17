@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackingorders.mapper.OrdersMapper">
+
+    <select id="selectDistinctProductIds_93982485-44b0-4790-8a35-719d832b3d37" parameterType="java.util.Map" resultType="java.lang.Integer">
+        SELECT DISTINCT T2.product_id
+        FROM orders AS T1
+        JOIN order_items AS T2 ON T1.order_id = T2.order_id
+        WHERE T1.date_order_placed &gt;= #{startDate} AND T1.date_order_placed &lt;= #{endDate}
+    </select>
+
+</mapper>

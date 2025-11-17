@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music1.mapper.GenreEntityMapper">
+    <resultMap id="GenreWithArtistsResultMap_87c7d0fa-20b2-4ebf-92e9-1b8164d52748" type="com.music1.entity.GenreEntity">
+        <id column="genre_name" property="gName"/>
+        <result column="genre_rating" property="rating"/>
+        <result column="most_popular_in" property="mostPopularIn"/>
+        <collection ofType="com.music1.entity.ArtistEntity" property="artistEntity">
+            <id column="artist_name" property="artistName"/>
+            <result column="artist_country" property="country"/>
+        </collection>
+    </resultMap>
+
+    <select id="findGenreWithArtists_60e0c1f8-244a-4c03-845c-5fa854c89fcf" parameterType="java.lang.String" resultMap="GenreWithArtistsResultMap_87c7d0fa-20b2-4ebf-92e9-1b8164d52748">
+        SELECT
+            g.g_name as genre_name,
+            g.rating as genre_rating,
+            g.most_popular_in,
+            a.artist_name,
+            a.country as artist_country
+        FROM
+            genre g
+        LEFT JOIN
+            artist a ON g.g_name = a.preferred_genre
+        WHERE
+            g.g_name = #{genreName}
+    </select>
+</mapper>

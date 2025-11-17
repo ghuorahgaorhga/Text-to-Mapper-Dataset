@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoccontrolsystems.mapper.RefShippingAgentsMapper">
+    <select id="selectShippingAgentName_4e0beeac-e004-456f-8cf8-c0f5e8a26701" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT Ref_Shipping_Agents.shipping_agent_name
+        FROM Ref_Shipping_Agents
+        JOIN Documents ON Documents.shipping_agent_code = Ref_Shipping_Agents.shipping_agent_code
+        WHERE Documents.document_id = #{documentId}
+    </select>
+</mapper>

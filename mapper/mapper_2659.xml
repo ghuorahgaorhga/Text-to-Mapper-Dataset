@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college3.mapper.CourseMapper">
+  <select id="listCourseNamesSortedByCredits_8456b841-ad04-492c-922a-628cb630e999" resultType="java.lang.String">
+    SELECT CName FROM COURSE ORDER BY Credits
+  </select>
+</mapper>

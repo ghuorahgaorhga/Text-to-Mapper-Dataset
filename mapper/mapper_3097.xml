@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.productsgencharacteristics.mapper.ProductsMapper">
+    <select id="selectProductCategoryByProductName_7f3a076a-df5e-44ad-9ae4-71dcbe5b7e84" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT product_category_code 
+        FROM products 
+        WHERE product_name = #{productName}
+    </select>
+</mapper>

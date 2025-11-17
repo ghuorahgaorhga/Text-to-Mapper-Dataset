@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wedding.mapper.ChurchMapper">
+	
+        
+	<select id="selectOpenDatesAndCount_6b96c449-bf98-4d09-8e5b-2ae1a3ffd94a" resultMap="selectOpenDatesAndCountMap_6485ed0f-7f16-4d7c-9d4b-d597c4eae6ca">
+            SELECT open_date,  count(*)
+            FROM church 
+            GROUP BY open_date
+        </select>
+	
+    
+	<resultMap id="selectOpenDatesAndCountMap_6485ed0f-7f16-4d7c-9d4b-d597c4eae6ca" type="java.util.Map">
+		<result column="open_date" property="openDate"/>
+		<result column="count(*)" property="churchCount"/>
+	</resultMap>
+</mapper>

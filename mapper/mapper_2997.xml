@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.manufactory1.mapper.ProductsMapper">
+
+    <select id="getAveragePriceByManufacturer_10de511b-ea4b-44d4-a9c4-f516adfe4f3b" parameterType="java.lang.Integer" resultType="java.lang.Double">
+        SELECT avg(price)
+        FROM products
+        WHERE Manufacturer = #{manufacturer}
+    </select>
+
+</mapper>

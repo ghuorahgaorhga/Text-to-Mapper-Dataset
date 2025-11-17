@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.epinions1.mapper.UseracctMapper">
+	
+
+  
+	<select id="findUsernamesAndAvgTrust_e59d5aa6-b45c-4560-b757-220ccae091b1" resultMap="findUsernamesAndAvgTrustMap_a1873730-4ead-4ef9-b9ef-a5fa898b497e">
+    SELECT T1.name, AVG(T2.trust)
+    FROM useracct AS T1 
+    JOIN trust AS T2 
+    ON T1.u_id = T2.target_u_id 
+    GROUP BY T2.target_u_id
+  </select>
+	
+
+
+	<resultMap id="findUsernamesAndAvgTrustMap_a1873730-4ead-4ef9-b9ef-a5fa898b497e" type="java.util.Map">
+		<result column="name" property="name"/>
+		<result column="AVG(T2.trust)" property="averageTrust"/>
+	</resultMap>
+</mapper>

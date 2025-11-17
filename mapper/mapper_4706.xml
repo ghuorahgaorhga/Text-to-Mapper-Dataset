@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vehiclerent.mapper.DiscountMapper">
+    <resultMap id="getAllDiscountsMap_c2781f79-6913-4248-a28f-03539995dc40" type="com.vehiclerent.entity.DiscountEntity">
+        <result column="id" property="id"/>
+        <result column="name" property="name"/>
+        <result column="membership_credit" property="membershipCredit"/>
+    </resultMap>
+    
+    <select id="getAllDiscounts_5c642504-8cba-4349-baea-f2ff6b121863" resultMap="getAllDiscountsMap_c2781f79-6913-4248-a28f-03539995dc40">
+        SELECT * FROM discount
+    </select>
+    
+
+</mapper>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.apartmentrentals.mapper.ApartmentBuildingsMapper">
+    
+  
+    <select id="selectBuildingsManagedBy_6782f063-87bb-40de-a877-d78cc9732569" parameterType="java.util.Map" resultMap="selectBuildingsManagedByMap_1772f114-136a-48d7-932c-b7cce173bdc8">
+    SELECT building_address, building_phone
+    FROM Apartment_Buildings
+    WHERE building_manager = #{buildingManager}
+  </select>
+    
+
+    <resultMap id="selectBuildingsManagedByMap_1772f114-136a-48d7-932c-b7cce173bdc8" type="com.apartmentrentals.entity.ApartmentBuildingsEntity">
+        <result column="building_address" property="buildingAddress"/>
+        <result column="building_phone" property="buildingPhone"/>
+    </resultMap>
+</mapper>

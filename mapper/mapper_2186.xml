@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.programshare.mapper.ChannelMapper">
+
+  <select id="countDistinctOwners_4eceb7e2-66c0-44a9-8281-c3262803559e" resultType="java.lang.Integer">
+    SELECT count(DISTINCT OWNER) FROM channel
+  </select>
+
+</mapper>

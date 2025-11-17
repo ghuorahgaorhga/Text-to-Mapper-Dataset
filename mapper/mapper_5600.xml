@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocworkflow.mapper.DocumentsProcessesMapper">
+    <select id="selectDistinctProcessId_6604de75-2dcd-4d7c-857e-d7679ba4f412" resultType="java.lang.Integer">
+        SELECT DISTINCT process_id FROM Documents_processes
+    </select>
+</mapper>

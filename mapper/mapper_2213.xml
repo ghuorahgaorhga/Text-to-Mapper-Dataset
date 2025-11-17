@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.elearning.mapper.CoursesMapper">
+	
+    
+	<select id="findSubjectCourseCount_86dcfb8d-7ba8-4910-abd0-3d6b1c35f39e" resultMap="findSubjectCourseCountMap_47db4195-48d7-421a-8218-a1abcff5be90">
+        SELECT T1.subject_id, T2.subject_name, COUNT(*)
+        FROM Courses AS T1
+        JOIN Subjects AS T2 ON T1.subject_id = T2.subject_id
+        GROUP BY T1.subject_id
+    </select>
+	
+
+	<resultMap id="findSubjectCourseCountMap_47db4195-48d7-421a-8218-a1abcff5be90" type="java.util.Map">
+		<result column="subject_id" property="subjectId"/>
+		<result column="subject_name" property="subjectName"/>
+		<result column="COUNT(*)" property="courseCount"/>
+	</resultMap>
+</mapper>

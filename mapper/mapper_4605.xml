@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.onlineexams.mapper.QuestionsMapper">
+  <select id="selectTypesOfQuestionsWithAtLeastThree_0eb431b2-35e5-4a67-b875-ef4594d7347a" resultType="java.lang.String">
+    SELECT Type_of_Question_Code FROM Questions 
+    GROUP BY Type_of_Question_Code 
+    HAVING count(*) &gt;= 3
+  </select>
+</mapper>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.medicineenzymeinteraction.mapper.EnzymeMapper">
+
+  <select id="getMaxOMIM_d7f426b9-e23d-4b35-899f-1ebb5fafbebf" resultType="java.lang.Integer">
+    SELECT max(OMIM) FROM enzyme
+  </select>
+
+</mapper>

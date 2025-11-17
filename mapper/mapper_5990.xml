@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shipmission.mapper.ShipMapper">
+    <resultMap id="ShipWithMissionsResultMap_64f52cd8-acff-4ee4-ac91-150362fe0989" type="com.shipmission.entity.ShipEntity">
+        <id column="Ship_ID" property="shipId"/>
+        <result column="Name" property="name"/>
+        <result column="Type" property="type"/>
+        <result column="Nationality" property="nationality"/>
+        <result column="Tonnage" property="tonnage"/>
+        <collection ofType="com.shipmission.entity.MissionEntity" property="missionList">
+            <id column="mission_Mission_ID" property="missionId"/>
+            <result column="mission_Code" property="code"/>
+            <result column="mission_Launched_Year" property="launchedYear"/>
+            <result column="mission_Location" property="location"/>
+        </collection>
+    </resultMap>
+
+    <select id="findShipsByTypeWithMissions_17522f72-0daa-4e19-937a-187b2de77a22" parameterType="java.lang.String" resultMap="ShipWithMissionsResultMap_64f52cd8-acff-4ee4-ac91-150362fe0989">
+        SELECT
+            s.Ship_ID, s.Name, s.Type, s.Nationality, s.Tonnage,
+            m.Mission_ID as mission_Mission_ID, m.Code as mission_Code, m.Launched_Year as mission_Launched_Year, m.Location as mission_Location
+        FROM
+            ship s
+        LEFT JOIN
+            mission m ON s.Ship_ID = m.Ship_ID
+        <where>
+            <if test="_parameter != null and _parameter != ''">
+                s.Type = #{_parameter}
+            </if>
+        </where>
+    </select>
+</mapper>

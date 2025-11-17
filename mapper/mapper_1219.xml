@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.partypeople.mybatis.PartyMapper">
+  <resultMap id="selectPartyAndRegionMap_3fea5eae-36d2-4d23-9161-04e39d2b3348" type="com.partypeople.entity.PartyEntity">
+    <result column="party_name" property="partyName"/>
+    <association javaType="com.partypeople.entity.RegionEntity" property="regionEntity">
+      <result column="region_name" property="regionName"/>
+    </association>
+  </resultMap>
+  <select id="selectPartyAndRegion_2ea9a58a-8a74-4cc5-99dd-5287e69c0e48" resultMap="selectPartyAndRegionMap_3fea5eae-36d2-4d23-9161-04e39d2b3348">
+    SELECT T1.party_name, T2.region_name 
+    FROM party AS T1 
+    JOIN region AS T2 ON T1.region_id = T2.region_id
+  </select>
+</mapper>

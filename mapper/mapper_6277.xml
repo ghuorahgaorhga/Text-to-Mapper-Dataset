@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoccontrolsystems.mapper.EmployeesMapper">
+    <resultMap id="EmployeeWithRoleResultMap_6ed373f4-1d69-43dc-aae6-000f8370e966" type="com.credoccontrolsystems.entity.EmployeesEntity">
+        <id column="emp_employee_id" property="employeeId"/>
+        <result column="emp_role_code" property="roleCode"/>
+        <result column="emp_employee_name" property="employeeName"/>
+        <result column="emp_other_details" property="otherDetails"/>
+        <association javaType="com.credoccontrolsystems.entity.RolesEntity" property="rolesEntity">
+            <id column="role_role_code" property="roleCode"/>
+            <result column="role_role_description" property="roleDescription"/>
+        </association>
+    </resultMap>
+
+    <select id="findEmployeesByCriteria_14c41e34-d030-4b38-9695-4435d97813c6" parameterType="map" resultMap="EmployeeWithRoleResultMap_6ed373f4-1d69-43dc-aae6-000f8370e966">
+        SELECT
+            e.employee_id as emp_employee_id,
+            e.role_code as emp_role_code,
+            e.employee_name as emp_employee_name,
+            e.other_details as emp_other_details,
+            r.role_code as role_role_code,
+            r.role_description as role_role_description
+        FROM
+            Employees e
+        JOIN Roles r ON e.role_code = r.role_code
+        <where>
+            <if test="roleCode != null and roleCode != ''">
+                e.role_code = #{roleCode}
+            </if>
+            <if test="employeeName != null and employeeName != ''">
+                AND e.employee_name LIKE '%' || #{employeeName} || '%'
+            </if>
+        </where>
+    </select>
+</mapper>

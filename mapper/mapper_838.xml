@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college2.mapper.InstructorMapper">
+    <select id="listAllDistinctNames_4d4806a6-2aec-42a0-a559-228a58c41f5b" resultType="java.lang.String">
+        SELECT DISTINCT name FROM instructor ORDER BY name
+    </select>
+</mapper>

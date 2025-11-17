@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.allergy1.mapper.StudentMapper">
+  <select id="countStudents_9bbcbeb0-ff25-43c7-a272-b9a12b5b874d" resultType="java.lang.Integer">
+    SELECT count(*) FROM Student
+  </select>
+</mapper>

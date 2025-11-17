@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.address1.mapper.StudentMapper">
+    <select id="findFurthestStudent_5f569b13-38f5-4464-be1a-b84930b58239" parameterType="com.address1.entity.StudentEntity" resultMap="studentResultMap_df3beff8-182c-43ce-9fda-a961acff3f3a">
+        SELECT T3.Fname, T3.Lname
+        FROM Direct_distance AS T1
+        JOIN Student AS T2 ON T1.city1_code = T2.city_code
+        JOIN Student AS T3 ON T1.city2_code = T3.city_code
+        WHERE T2.Fname = #{fname} AND T2.Lname = #{lname}
+        ORDER BY distance DESC
+        LIMIT 1
+    </select>
+
+    <resultMap id="studentResultMap_df3beff8-182c-43ce-9fda-a961acff3f3a" type="com.address1.entity.StudentEntity">
+        <result column="Fname" property="fname"/>
+        <result column="Lname" property="lname"/>
+    </resultMap>
+</mapper>

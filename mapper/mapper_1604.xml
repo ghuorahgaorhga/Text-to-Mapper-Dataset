@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.election.mapper.ElectionMapper">
+    <select id="selectDelegateByDistrict_9be0709b-76dc-421b-9ca9-7ef6f852742c" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT Delegate FROM election WHERE District = #{district}
+    </select>
+</mapper>

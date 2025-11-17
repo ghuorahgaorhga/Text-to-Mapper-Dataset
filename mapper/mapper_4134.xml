@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.museumvisit.mapper.MuseumMapper">
+    <select id="getMuseumsWithoutVisitors_c3ac8168-65d8-4ad5-bcaf-6ec5d512f600" resultType="java.lang.String">
+        SELECT name FROM museum WHERE Museum_ID NOT IN (SELECT museum_id FROM visit)
+    </select>
+</mapper>

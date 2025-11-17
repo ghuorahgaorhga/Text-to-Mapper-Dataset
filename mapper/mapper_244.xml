@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight1.mapper.EmployeeMapper">
+    <select id="selectEmployeesWithoutBoeingCertificate_1c50cf72-88c5-4659-a2ca-0081a1f7e92d" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT name 
+        FROM Employee 
+        EXCEPT 
+        SELECT T1.name 
+        FROM Employee AS T1 
+        JOIN Certificate AS T2 ON T1.eid = T2.eid 
+        JOIN Aircraft AS T3 ON T3.aid = T2.aid 
+        WHERE T3.name = #{aircraftName}
+    </select>
+</mapper>

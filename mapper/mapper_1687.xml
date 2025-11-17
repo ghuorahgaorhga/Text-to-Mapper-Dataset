@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.icfp1.mapper.AuthorsMapper">
+    <select id="countAuthors_bef3bdb3-5240-4435-9354-441b11be1157" resultType="java.lang.Integer">
+        SELECT count(*) FROM authors
+    </select>
+</mapper>

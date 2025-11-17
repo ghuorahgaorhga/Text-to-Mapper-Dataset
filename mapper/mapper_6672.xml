@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocandcollections.mapper.CollectionsEntityMapper">
+    <resultMap id="CollectionWithChildrenResultMap_7366f706-b501-4559-af83-d92020af4144" type="com.credocandcollections.entity.CollectionsEntity">
+        <id column="parent_id" property="collectionId"/>
+        <result column="parent_name" property="collectionName"/>
+        <collection ofType="com.credocandcollections.entity.CollectionsEntity" property="collectionsList">
+            <id column="child_id" property="collectionId"/>
+            <result column="child_name" property="collectionName"/>
+            <result column="child_desc" property="collectionDescription"/>
+        </collection>
+    </resultMap>
+
+    <select id="findCollectionWithDirectChildren_057fd725-32da-494b-a006-26aa75c1fb12" parameterType="int" resultMap="CollectionWithChildrenResultMap_7366f706-b501-4559-af83-d92020af4144">
+        SELECT
+            parent.Collection_ID AS parent_id,
+            parent.Collection_Name AS parent_name,
+            child.Collection_ID AS child_id,
+            child.Collection_Name AS child_name,
+            child.Collection_Description AS child_desc
+        FROM
+            Collections AS parent
+        LEFT JOIN
+            Collections AS child ON parent.Collection_ID = child.Parent_Collection_ID AND parent.Collection_ID != child.Collection_ID
+        WHERE
+            parent.Collection_ID = #{id}
+    </select>
+</mapper>

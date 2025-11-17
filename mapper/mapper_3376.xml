@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="SportsinfoMapper">
+	
+    
+	<select id="selectSportsinfo_a38f9778-9b54-41bf-8c33-2b3943e11cac" resultMap="selectSportsinfoMap_d550e5c4-33bc-4a92-8dac-a5891b93defc">
+        SELECT StuID,  count(*),  sum(gamesPlayed)
+        FROM Sportsinfo
+        GROUP BY StuID
+    </select>
+	
+
+	<resultMap id="selectSportsinfoMap_d550e5c4-33bc-4a92-8dac-a5891b93defc" type="java.util.Map">
+		<result column="StuID" property="stuId"/>
+		<result column="count(*)" property="numOfSports"/>
+		<result column="sum(gamesPlayed)" property="totalGamesPlayed"/>
+	</resultMap>
+</mapper>

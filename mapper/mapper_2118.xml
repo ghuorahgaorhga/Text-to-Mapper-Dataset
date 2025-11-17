@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.baseball1.mapper.HomeGameMapper">
+	
+  
+	<select id="getAverageAttendancePerYear_0d49e159-8db8-4adc-a17a-341b856e5c30" resultMap="getAverageAttendancePerYearMap_a8453d64-637f-4b2d-8479-ee041df408d2">
+    SELECT YEAR, avg(attendance)
+    FROM home_game
+    GROUP BY YEAR
+  </select>
+	
+
+	<resultMap id="getAverageAttendancePerYearMap_a8453d64-637f-4b2d-8479-ee041df408d2" type="java.util.Map">
+		<result column="YEAR" property="year"/>
+		<result column="avg(attendance)" property="averageAttendance"/>
+	</resultMap>
+</mapper>

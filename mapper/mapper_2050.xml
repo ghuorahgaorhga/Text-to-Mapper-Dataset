@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hr1.mapper.EmployeesMapper">
+    
+    
+    <select id="getEmployeesByDepartmentWithTName_6b08871b-f25c-4896-9a5d-e62024fac0b6" parameterType="java.lang.String" resultMap="getEmployeesByDepartmentWithTNameMap_979ed001-42ce-434c-a25c-cee24e2db966">
+        SELECT employee_id, first_name, last_name
+        FROM employees
+        WHERE department_id IN (
+            SELECT department_id
+            FROM employees
+            WHERE first_name LIKE '%'|| #{namePart} || '%'
+        )
+    </select>
+    
+
+    <resultMap id="getEmployeesByDepartmentWithTNameMap_979ed001-42ce-434c-a25c-cee24e2db966" type="com.hr1.entity.EmployeesEntity">
+        <result column="employee_id" property="employeeId"/>
+        <result column="first_name" property="firstName"/>
+        <result column="last_name" property="lastName"/>
+    </resultMap>
+</mapper>

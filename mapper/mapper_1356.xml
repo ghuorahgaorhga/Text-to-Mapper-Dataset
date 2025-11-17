@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.entrepreneur.mapper.EntrepreneurMapper">
+    <select id="getEntrepreneurNames_5ec2baca-a01a-43f8-bdbd-8e544caaf96d" resultType="java.lang.String">
+        SELECT T2.Name 
+        FROM entrepreneur AS T1 
+        JOIN people AS T2 
+        ON T1.People_ID = T2.People_ID
+    </select>
+</mapper>

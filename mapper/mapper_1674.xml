@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customerdeliveries.mapper.CustomersMapper">
+
+  <select id="countDistinctPaymentMethods_e130ce23-bbf9-4f37-941a-43882220a440" resultType="java.lang.Integer">
+    SELECT count(DISTINCT payment_method) FROM customers
+  </select>
+
+</mapper>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.formula1.mapper.RacesMapper">
+    <select id="getUniqueRacesInSpainAfter2000_a3f50355-e558-4180-8b66-d51c069b70e4" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT DISTINCT T1.name
+        FROM races AS T1
+        JOIN circuits AS T2 ON T1.circuitid = T2.circuitid
+        WHERE T2.country = #{country1} AND T1.year &gt; #{year1}
+    </select>
+</mapper>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.world1.mapper.CountrylanguageMapper">
+    <select id="selectMostCommonLanguage_159b1ff9-f9f6-46fd-b126-3858f9829e1b" resultType="java.lang.String">
+        SELECT LANGUAGE
+        FROM countrylanguage
+        GROUP BY LANGUAGE
+        ORDER BY count(*) DESC
+        LIMIT 1
+    </select>
+</mapper>

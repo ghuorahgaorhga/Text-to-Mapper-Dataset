@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.epinions1.mapper.UseracctEntityMapper">
+    <resultMap id="UserWithReviewsAndItemsResultMap_911570a9-d2de-4811-9e72-b994e2298045" type="com.epinions1.entity.UseracctEntity">
+        <id column="user_id" property="uId"/>
+        <result column="user_name" property="name"/>
+        <collection ofType="com.epinions1.entity.ReviewEntity" property="reviewList">
+            <id column="review_aid" property="aId"/>
+            <result column="review_rating" property="rating"/>
+            <result column="review_rank" property="rank"/>
+            <association javaType="com.epinions1.entity.ItemEntity" property="itemEntity">
+                <id column="item_id" property="iId"/>
+                <result column="item_title" property="title"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findUserWithReviewsAndItemsByName_73d1edbe-1898-407b-9189-062da52d134b" parameterType="java.lang.String" resultMap="UserWithReviewsAndItemsResultMap_911570a9-d2de-4811-9e72-b994e2298045">
+        SELECT
+            u.u_id as user_id,
+            u.name as user_name,
+            r.a_id as review_aid,
+            r.rating as review_rating,
+            r.rank as review_rank,
+            i.i_id as item_id,
+            i.title as item_title
+        FROM
+            useracct u
+        LEFT JOIN
+            review r ON u.u_id = r.u_id
+        LEFT JOIN
+            item i ON r.i_id = i.i_id
+        WHERE
+            u.name = #{name}
+    </select>
+</mapper>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.apartmentrentals.mapper.ApartmentsMapper">
+	
+    
+	<select id="selectApartmentRoomCounts_4621f3c8-74a6-41c8-be7c-7e7e9abc02dc" resultMap="selectApartmentRoomCountsMap_dce531b9-acfe-4d6b-a495-306c829d27bb">
+        SELECT apt_type_code, max(room_count), min(room_count)
+        FROM Apartments 
+        GROUP BY apt_type_code
+    </select>
+	
+
+	<resultMap id="selectApartmentRoomCountsMap_dce531b9-acfe-4d6b-a495-306c829d27bb" type="java.util.Map">
+		<result column="apt_type_code" property="aptTypeCode"/>
+		<result column="max(room_count)" property="maxRoomCount"/>
+		<result column="min(room_count)" property="minRoomCount"/>
+	</resultMap>
+</mapper>

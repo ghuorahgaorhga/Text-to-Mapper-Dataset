@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.aan1.mapper.AuthorMapper">
+	
+    
+	<select id="listAuthorsWithPaperCount_39692fa0-bdbf-47b5-91f8-7dd1e6884d48" resultMap="listAuthorsWithPaperCountMap_9135673b-9311-43ed-a2d6-ce86884dd0c8">
+        SELECT T1.name, COUNT(*) 
+        FROM Author AS T1 
+        JOIN Author_list AS T2 
+        ON T1.author_id = T2.author_id 
+        GROUP BY T1.author_id 
+        ORDER BY COUNT(*) DESC
+    </select>
+	
+
+	<resultMap id="listAuthorsWithPaperCountMap_9135673b-9311-43ed-a2d6-ce86884dd0c8" type="java.util.Map">
+		<result column="name" property="name"/>
+		<result column="COUNT(*)" property="paperCount"/>
+	</resultMap>
+</mapper>

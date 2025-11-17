@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.themegallery.mapper.ArtistMapper">
+    
+    
+    <select id="selectDistinctCountries_90b7181d-1583-4dc2-9bdb-c88beda96594" resultType="java.lang.String">
+        SELECT DISTINCT country FROM artist
+    </select>
+    
+
+</mapper>

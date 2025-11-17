@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ridingclub.mapper.PlayerMapper">
+    <select id="selectMostCommonOccupation_955bf2e3-f2b1-4bac-8058-d649eba75240" resultType="java.lang.String">
+        SELECT Occupation 
+        FROM player
+        GROUP BY Occupation
+        ORDER BY COUNT(*) DESC
+        LIMIT 1
+    </select>
+</mapper>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gameinjury.mapper.InjuryAccidentMapper">
+    
+
+  
+    <select id="findPlayersWithoutInjury_019f9084-9d57-4f26-afd6-995789119671" resultMap="findPlayersWithoutInjuryMap_54f4f87a-2e60-48ca-bb23-5759a27b21a8">
+    SELECT player, number_of_matches, SOURCE 
+    FROM injury_accident 
+    WHERE injury != #{injury}
+  </select>
+    
+
+
+    <resultMap id="findPlayersWithoutInjuryMap_54f4f87a-2e60-48ca-bb23-5759a27b21a8" type="com.gameinjury.entity.InjuryAccidentEntity">
+        <result column="player" property="player"/>
+        <result column="number_of_matches" property="numberOfMatches"/>
+        <result column="source" property="source"/>
+    </resultMap>
+</mapper>

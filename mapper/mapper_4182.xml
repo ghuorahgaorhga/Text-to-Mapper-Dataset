@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.battledeath.mapper.BattleMapper">
+    <select id="selectDistinctBattleNames_da04481f-c9ea-4f3c-8ddd-e59ba7241cea" parameterType="com.battledeath.entity.BattleEntity" resultType="java.lang.String">
+        SELECT DISTINCT name
+        FROM battle
+        WHERE bulgarian_commander = #{bulgarianCommander}
+        AND latin_commander = #{latinCommander}
+    </select>
+</mapper>

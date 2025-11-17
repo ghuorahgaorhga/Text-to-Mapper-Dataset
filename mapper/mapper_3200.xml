@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dorm1.mapper.HasAmenityMapper">
+    <select id="countDistinctDormsWithAmenity_f1506a0b-baa0-440a-8c48-a16e317ce7d2" resultType="java.lang.Integer">
+        SELECT count(DISTINCT dormid) FROM has_amenity
+    </select>
+</mapper>

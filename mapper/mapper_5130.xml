@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.districtspokesman.mapper.DistrictMapper">
+    
+    
+    <select id="listDistrictsByPopulation_1cf6e35d-f648-4c42-bb8a-10a6b54be289" resultMap="listDistrictsByPopulationMap_3dbaf0bb-21fc-4280-995b-1809a48f9a30">
+        SELECT name, government_website, district_id
+        FROM district
+        ORDER BY population
+    </select>
+    
+
+    <resultMap id="listDistrictsByPopulationMap_3dbaf0bb-21fc-4280-995b-1809a48f9a30" type="com.districtspokesman.entity.DistrictEntity">
+        <result column="name" property="name"/>
+        <result column="government_website" property="governmentWebsite"/>
+        <result column="district_id" property="districtId"/>
+    </resultMap>
+</mapper>

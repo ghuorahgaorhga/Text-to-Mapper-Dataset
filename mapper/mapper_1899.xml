@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college1.mapper.ClassMapper">
+	
+  
+	<select id="findClassCountBySchool_a057aa96-d2ac-4e87-b2b5-26b038ef8778" resultMap="findClassCountBySchoolMap_e27894fd-bb1d-4e29-beba-cc704743f4da">
+    SELECT count(*), T3.school_code
+    FROM CLASS AS T1
+    JOIN course AS T2 ON T1.crs_code = T2.crs_code
+    JOIN department AS T3 ON T2.dept_code = T3.dept_code
+    GROUP BY T3.school_code
+  </select>
+	
+
+	<resultMap id="findClassCountBySchoolMap_e27894fd-bb1d-4e29-beba-cc704743f4da" type="java.util.Map">
+		<result column="count(*)" property="classCount"/>
+		<result column="school_code" property="schoolCode"/>
+	</resultMap>
+</mapper>

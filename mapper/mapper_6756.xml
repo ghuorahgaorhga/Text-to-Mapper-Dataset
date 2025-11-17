@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.restaurantbills.mapper.DataMapper">
+    <resultMap id="CustomerResultMap_323b5d55-089c-476b-9165-316577904f2c" type="com.restaurantbills.entity.CustomerEntity">
+        <id column="Customer_ID" property="customerId"/>
+        <result column="Name" property="name"/>
+        <result column="Nationality" property="nationality"/>
+        <result column="Card_Credit" property="cardCredit"/>
+        <result column="Level_of_Membership" property="levelOfMembership"/>
+    </resultMap>
+
+    <select id="findCustomersByNames_ef13a2a3-9836-40ec-a6d5-86b224bea75f" parameterType="list" resultMap="CustomerResultMap_323b5d55-089c-476b-9165-316577904f2c">
+        SELECT
+            Customer_ID,
+            Name,
+            Nationality,
+            Card_Credit,
+            Level_of_Membership
+        FROM
+            customer
+        WHERE
+            Name IN
+        <foreach close=")" collection="list" item="name" open="(" separator=",">
+            #{name}
+        </foreach>
+    </select>
+</mapper>

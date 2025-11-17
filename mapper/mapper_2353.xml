@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.companyemployee.mapper.CompanyMapper">
+    <select id="showMostCommonHeadquarter_6c82ac86-a2d5-45fe-91f6-8f959846f16b" resultType="java.lang.String">
+        SELECT Headquarters 
+        FROM company 
+        GROUP BY Headquarters 
+        ORDER BY COUNT(*) DESC 
+        LIMIT 1
+    </select>
+</mapper>

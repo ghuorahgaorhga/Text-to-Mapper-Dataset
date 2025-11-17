@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pets1.mapper.StudentMapper">
+    <select id="selectStudentsWithoutCat_e100626c-16f4-4e97-879d-34a3522dd1b9" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT stuid
+        FROM student
+        EXCEPT
+        SELECT T1.stuid
+        FROM student AS T1
+        JOIN has_pet AS T2 ON T1.stuid = T2.stuid
+        JOIN pets AS T3 ON T3.petid = T2.petid
+        WHERE T3.pettype = #{petType}
+    </select>
+</mapper>

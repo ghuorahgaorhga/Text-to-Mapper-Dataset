@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.countrylanguage.mapper.CountriesMapper">
+    <resultMap id="CountryBasicResultMap_d874ee06-bf36-47e5-979f-1e0dbadd0ead" type="com.countrylanguage.entity.CountriesEntity">
+        <id column="id" property="id"/>
+        <result column="name" property="name"/>
+        <result column="overall_score" property="overallScore"/>
+        <result column="justice_score" property="justiceScore"/>
+    </resultMap>
+
+    <select id="findCountriesByIds_841daf1a-2f5f-4575-b579-69fcae07d754" parameterType="map" resultMap="CountryBasicResultMap_d874ee06-bf36-47e5-979f-1e0dbadd0ead">
+        SELECT id, name, overall_score, justice_score
+        FROM countries
+        WHERE id IN
+        <foreach close=")" collection="countryIds" item="id" open="(" separator=",">
+            #{id}
+        </foreach>
+    </select>
+</mapper>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music2.mapper.InstrumentsMapper">
+  <select id="getInstrumentsBySongTitle_5d533e36-e1b5-4614-8b9e-502fc7037c30" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT instrument 
+    FROM instruments AS T1 
+    JOIN songs AS T2 
+    ON T1.songid = T2.songid 
+    WHERE title = #{title}
+  </select>
+</mapper>

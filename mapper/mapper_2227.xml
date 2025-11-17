@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.elearning.mapper.StudentsMapper">
+
+    <select id="countStudentsWithoutCourseEnrollment_d2218bfd-6470-469e-87f5-239a9e1228be" resultType="java.lang.Integer">
+        SELECT count(*)
+        FROM Students
+        WHERE student_id NOT IN (SELECT student_id FROM Student_Course_Enrolment)
+    </select>
+
+</mapper>

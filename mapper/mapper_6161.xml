@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flightcompany.mapper.FlightEntityMapper">
+    <resultMap id="FlightSearchResultMap_f8201f12-a49f-474c-8c02-8db0ba69e0ad" type="com.flightcompany.entity.FlightEntity">
+        <id column="flight_id" property="id"/>
+        <result column="vehicle_flight_number" property="vehicleFlightNumber"/>
+        <result column="altitude" property="altitude"/>
+        <result column="velocity" property="velocity"/>
+        <association javaType="com.flightcompany.entity.OperateCompanyEntity" property="operateCompanyEntity">
+            <id column="company_id" property="id"/>
+            <result column="company_name" property="name"/>
+            <result column="company_type" property="type"/>
+        </association>
+        <association javaType="com.flightcompany.entity.AirportEntity" property="airportEntity">
+            <id column="airport_id" property="id"/>
+            <result column="airport_country" property="country"/>
+        </association>
+    </resultMap>
+
+    <select id="searchFlights_ff7ac39e-3583-4a2e-9602-76252836416f" parameterType="map" resultMap="FlightSearchResultMap_f8201f12-a49f-474c-8c02-8db0ba69e0ad">
+        SELECT
+            f.id as flight_id, f.Vehicle_Flight_number as vehicle_flight_number,
+            f.Altitude as altitude, f.Velocity as velocity,
+            oc.id as company_id, oc.name as company_name, oc.Type as company_type,
+            a.id as airport_id, a.Country as airport_country
+        FROM
+            flight f
+        JOIN
+            operate_company oc ON f.company_id = oc.id
+        JOIN
+            airport a ON f.airport_id = a.id
+        <where>
+            <if test="companyType != null and companyType != ''">
+                oc.Type = #{companyType}
+            </if>
+            <if test="airportCountry != null and airportCountry != ''">
+                AND a.Country = #{airportCountry}
+            </if>
+        </where>
+        <choose>
+            <when test="companyType == 'Corporate'">
+                ORDER BY f.Velocity DESC
+            </when>
+            <otherwise>
+                ORDER BY f.Altitude DESC
+            </otherwise>
+        </choose>
+    </select>
+</mapper>

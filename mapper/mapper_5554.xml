@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bookpress.mapper.AuthorMapper">
+	
+    
+	<select id="findAuthorCountByGender_f5059e4a-290b-4115-a798-d56c65d6a600" parameterType="java.lang.Integer" resultMap="findAuthorCountByGenderMap_33defa08-802f-4e0b-935b-061e1d4b74c2">
+        SELECT count(*), gender
+        FROM author 
+        WHERE age &gt; #{age} 
+        GROUP BY gender
+    </select>
+	
+
+	<resultMap id="findAuthorCountByGenderMap_33defa08-802f-4e0b-935b-061e1d4b74c2" type="java.util.Map">
+		<result column="count(*)" property="authorCount"/>
+		<result column="gender" property="gender"/>
+	</resultMap>
+</mapper>

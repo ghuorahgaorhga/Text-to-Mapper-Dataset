@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.studenttranscriptstracking.mapper.SemestersMapper">
+    <select id="selectSemestersWithoutEnrollment_8da1a5e6-3aab-4618-8289-6fb7cc2c05e1" resultType="java.lang.String">
+        SELECT semester_name
+        FROM Semesters
+        WHERE semester_id NOT IN (
+            SELECT semester_id FROM Student_Enrolment
+        )
+    </select>
+</mapper>

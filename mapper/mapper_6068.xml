@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.manufacturer.mapper.ManufacturerMapper">
+    <resultMap id="ManufacturerWithFurnitureResultMap_8a9ffd39-090d-44a2-aaf3-a86ea05f7b71" type="com.manufacturer.entity.ManufacturerEntity">
+        <id column="m_manufacturer_id" property="manufacturerId"/>
+        <result column="m_open_year" property="openYear"/>
+        <result column="m_name" property="name"/>
+        <result column="m_num_of_factories" property="numOfFactories"/>
+        <result column="m_num_of_shops" property="numOfShops"/>
+        <collection ofType="com.manufacturer.entity.FurnitureManufacteEntity" property="furnitureManufacteList">
+            <result column="fm_price_in_dollar" property="priceInDollar"/>
+            <association javaType="com.manufacturer.entity.FurnitureEntity" property="furnitureEntity">
+                <id column="f_furniture_id" property="furnitureId"/>
+                <result column="f_name" property="name"/>
+                <result column="f_num_of_component" property="numOfComponent"/>
+                <result column="f_market_rate" property="marketRate"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findManufacturersDynamically_bac17468-c3c1-4209-b168-73878a6d68f9" parameterType="map" resultMap="ManufacturerWithFurnitureResultMap_8a9ffd39-090d-44a2-aaf3-a86ea05f7b71">
+        SELECT
+            m.Manufacturer_ID as m_manufacturer_id,
+            m.Open_Year as m_open_year,
+            m.Name as m_name,
+            m.Num_of_Factories as m_num_of_factories,
+            m.Num_of_Shops as m_num_of_shops,
+            fm.Price_in_Dollar as fm_price_in_dollar,
+            f.Furniture_ID as f_furniture_id,
+            f.Name as f_name,
+            f.Num_of_Component as f_num_of_component,
+            f.Market_Rate as f_market_rate
+        FROM
+            manufacturer m
+        LEFT JOIN
+            furniture_manufacte fm ON m.Manufacturer_ID = fm.Manufacturer_ID
+        LEFT JOIN
+            furniture f ON fm.Furniture_ID = f.Furniture_ID
+        <where>
+            <if test="namePattern != null and namePattern != ''">
+                m.Name LIKE #{namePattern}
+            </if>
+            <if test="minShops != null">
+                AND m.Num_of_Shops &gt;= #{minShops}
+            </if>
+        </where>
+        ORDER BY m.Name ASC
+    </select>
+</mapper>

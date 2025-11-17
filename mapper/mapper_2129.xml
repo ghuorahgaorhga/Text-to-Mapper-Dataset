@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.baseball1.mapper.PlayerMapper">
+    
+  
+    <select id="findPlayersByAwardsInConsecutiveYears_8139c103-2a78-4aad-9601-3c022c021b0e" parameterType="java.util.Map" resultMap="findPlayersByAwardsInConsecutiveYearsMap_7e09114c-9b32-4504-8815-770946804a30">
+    SELECT T1.name_first, T1.name_last
+    FROM player AS T1 
+    JOIN player_award AS T2 ON T1.player_id = T2.player_id
+    WHERE T2.year = #{year1} 
+    INTERSECT 
+    SELECT T1.name_first AS nameFirst, T1.name_last AS nameLast 
+    FROM player AS T1 
+    JOIN player_award AS T2 ON T1.player_id = T2.player_id
+    WHERE T2.year = #{year2}
+  </select>
+    
+
+    <resultMap id="findPlayersByAwardsInConsecutiveYearsMap_7e09114c-9b32-4504-8815-770946804a30" type="com.baseball1.entity.PlayerEntity">
+        <result column="name_first" property="nameFirst"/>
+        <result column="name_last" property="nameLast"/>
+    </resultMap>
+</mapper>

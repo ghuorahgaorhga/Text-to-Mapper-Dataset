@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.carracing.mapper.CountryMapper">
+    <select id="selectCountriesWithHighScoringDrivers_bf0ea3f9-32ad-45c5-8ff5-11ce6af50ec5" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT T1.Country
+        FROM country AS T1
+        JOIN driver AS T2 ON T1.Country_ID = T2.Country
+        WHERE T2.Points &gt; #{points}
+    </select>
+</mapper>

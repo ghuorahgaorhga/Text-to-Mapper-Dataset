@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.phonemarket.mapper.PhoneMarketEntityMapper">
+    <resultMap id="FullPhoneMarketResultMap_78593230-07d4-44b9-a36d-436abc9031a8" type="com.phonemarket.entity.PhoneMarketEntity">
+        <result column="Num_of_stock" property="numOfStock"/>
+        <association javaType="com.phonemarket.entity.PhoneEntity" property="phoneEntity">
+             <id column="Phone_ID" property="phoneId"/>
+             <result column="Name" property="name"/>
+             <result column="Carrier" property="carrier"/>
+        </association>
+        <association javaType="com.phonemarket.entity.MarketEntity" property="marketEntity">
+            <id column="Market_ID" property="marketId"/>
+            <result column="District" property="district"/>
+            <result column="Ranking" property="ranking"/>
+        </association>
+    </resultMap>
+    
+    <select id="findPhoneStockInfo_12ac8339-ac06-43e4-9209-2c4daf099a7a" parameterType="map" resultMap="FullPhoneMarketResultMap_78593230-07d4-44b9-a36d-436abc9031a8">
+        SELECT
+            pm.Num_of_stock, p.*, m.*
+        FROM
+            phone_market pm
+        JOIN
+            phone p ON pm.Phone_ID = p.Phone_ID
+        JOIN
+            market m ON pm.Market_ID = m.Market_ID
+        WHERE p.Carrier = #{carrier}
+        <choose>
+            <when test="sortBy == 'ranking'">
+                ORDER BY m.Ranking DESC
+            </when>
+            <when test="sortBy == 'stock'">
+                ORDER BY pm.Num_of_stock DESC
+            </when>
+            <otherwise>
+                ORDER BY p.Price ASC
+            </otherwise>
+        </choose>
+    </select>
+</mapper>

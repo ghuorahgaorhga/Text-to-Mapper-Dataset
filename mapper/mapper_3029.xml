@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackingsoftwareproblems.mapper.ProblemsMapper">
+    
+  
+    <select id="findStaffByProductName_a1aa6e7a-1aa0-44ac-b2f4-a214f81f3e96" parameterType="java.util.Map" resultMap="findStaffByProductNameMap_a30b240c-17aa-4241-9f20-3f633a7b28f3">
+    SELECT T3.staff_first_name, T3.staff_last_name 
+    FROM problems AS T1 
+    JOIN product AS T2 
+    JOIN staff AS T3 
+    ON T1.product_id = T2.product_id 
+    AND T1.reported_by_staff_id = T3.staff_id 
+    WHERE T2.product_name = #{product1} 
+    EXCEPT 
+    SELECT T3.staff_first_name, T3.staff_last_name 
+    FROM problems AS T1 
+    JOIN product AS T2 
+    JOIN staff AS T3 
+    ON T1.product_id = T2.product_id 
+    AND T1.reported_by_staff_id = T3.staff_id 
+    WHERE T2.product_name = #{product2}
+  </select>
+    
+
+    <resultMap id="findStaffByProductNameMap_a30b240c-17aa-4241-9f20-3f633a7b28f3" type="com.trackingsoftwareproblems.entity.StaffEntity">
+        <result column="staff_first_name" property="staffFirstName"/>
+        <result column="staff_last_name" property="staffLastName"/>
+    </resultMap>
+</mapper>

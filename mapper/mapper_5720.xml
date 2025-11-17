@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.formula1.mapper.RacesEntityMapper">
+    <resultMap id="RaceDetailsResultMap_db76960a-e037-42ed-8275-2422f6066707" type="com.formula1.entity.RacesEntity">
+        <id column="race_id" property="raceId"/>
+        <result column="race_year" property="year"/>
+        <result column="race_name" property="name"/>
+        <association javaType="com.formula1.entity.CircuitsEntity" property="circuitsEntity">
+            <id column="circuit_id" property="circuitId"/>
+            <result column="circuit_name" property="name"/>
+            <result column="circuit_country" property="country"/>
+        </association>
+        <collection ofType="com.formula1.entity.ResultsEntity" property="resultsList">
+            <id column="result_id" property="resultId"/>
+            <result column="result_position" property="positionText"/>
+            <result column="result_points" property="points"/>
+            <association javaType="com.formula1.entity.DriversEntity" property="driversEntity">
+                <id column="driver_id" property="driverId"/>
+                <result column="driver_forename" property="forename"/>
+                <result column="driver_surname" property="surname"/>
+            </association>
+            <association javaType="com.formula1.entity.ConstructorsEntity" property="constructorsEntity">
+                <id column="constructor_id" property="constructorId"/>
+                <result column="constructor_name" property="name"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findRaceDetailsById_32bc8de4-5ab5-412f-9a6d-9de5e9660b3c" parameterType="java.lang.Integer" resultMap="RaceDetailsResultMap_db76960a-e037-42ed-8275-2422f6066707">
+        SELECT
+            r.raceId as race_id, r.year as race_year, r.name as race_name,
+            c.circuitId as circuit_id, c.name as circuit_name, c.country as circuit_country,
+            res.resultId as result_id, res.positionText as result_position, res.points as result_points,
+            d.driverId as driver_id, d.forename as driver_forename, d.surname as driver_surname,
+            con.constructorId as constructor_id, con.name as constructor_name
+        FROM races r
+        JOIN circuits c ON r.circuitId = c.circuitId
+        LEFT JOIN results res ON r.raceId = res.raceId
+        LEFT JOIN drivers d ON res.driverId = d.driverId
+        LEFT JOIN constructors con ON res.constructorId = con.constructorId
+        WHERE r.raceId = #{raceId}
+        ORDER BY res.positionOrder ASC
+    </select>
+</mapper>

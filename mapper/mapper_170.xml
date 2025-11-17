@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.twitter1.mapper.FollowsMapper">
+  <select id="getUsersFollowedByMaryAndSusan_8292322d-4a82-4d2d-9a59-57b628698b1f" parameterType="java.util.Map" resultType="java.lang.Integer">
+    SELECT T2.f1
+    FROM user_profiles AS T1
+    JOIN follows AS T2 ON T1.uid = T2.f2
+    WHERE T1.name = #{name1}
+    INTERSECT
+    SELECT T2.f1
+    FROM user_profiles AS T1
+    JOIN follows AS T2 ON T1.uid = T2.f2
+    WHERE T1.name = #{name2}
+  </select>
+</mapper>

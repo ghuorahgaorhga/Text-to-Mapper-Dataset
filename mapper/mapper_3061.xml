@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.voter2.mapper.StudentMapper">
+    <select id="getAdvisorsByCityCode_c489882a-fd83-455e-9548-9e03364016b2" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT Advisor FROM STUDENT WHERE city_code = #{cityCode}
+    </select>
+</mapper>

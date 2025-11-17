@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.phone1.mapper.PhoneMapper">
+  <select id="getHardwareModelNames_ff3120cd-9aec-4ab5-91e0-331169994620" parameterType="java.util.Map" resultType="java.lang.String">
+    SELECT DISTINCT T2.Hardware_Model_name 
+    FROM screen_mode AS T1 
+    JOIN phone AS T2 ON T1.Graphics_mode = T2.screen_mode 
+    WHERE T1.Type = #{type} OR T2.Company_name = #{companyName}
+  </select>
+</mapper>

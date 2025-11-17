@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.videogame.mapper.PlayerMapper">
+    <resultMap id="SimplePlayerResultMap_d08daad8-b280-4d89-beb1-784e38b83f31" type="com.videogame.entity.PlayerEntity">
+        <id column="Player_ID" property="playerId"/>
+        <result column="Player_name" property="playerName"/>
+        <result column="Position" property="position"/>
+    </resultMap>
+
+    <select id="findPlayersByPositions_f4beb940-4687-40b4-8575-442e327ee4b8" parameterType="java.util.List" resultMap="SimplePlayerResultMap_d08daad8-b280-4d89-beb1-784e38b83f31">
+        SELECT
+            Player_ID, Player_name, Position
+        FROM
+            player
+        WHERE
+            Position IN
+        <foreach close=")" collection="list" item="pos" open="(" separator=",">
+            #{pos}
+        </foreach>
+        ORDER BY Position, Player_name
+    </select>
+</mapper>

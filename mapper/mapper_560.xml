@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.phone1.mapper.PhoneMapper">
+	
+    
+	<select id="getMaxMinRAMByCompany_b82e1807-e020-43b1-96b1-5b79a7631e74" parameterType="java.lang.String" resultMap="getMaxMinRAMByCompanyMap_8557ccbc-f2ca-4ef2-8a19-2dfe78e1bfcd">
+        SELECT max(T1.RAM_MiB), min(T1.RAM_MiB)
+        FROM chip_model AS T1
+        JOIN phone AS T2 ON T1.Model_name = T2.chip_model
+        WHERE T2.Company_name = #{companyName}
+    </select>
+	
+
+	<resultMap id="getMaxMinRAMByCompanyMap_8557ccbc-f2ca-4ef2-8a19-2dfe78e1bfcd" type="java.util.Map">
+		<result column="max(T1.RAM_MiB)" property="maxRAM"/>
+		<result column="min(T1.RAM_MiB)" property="minRAM"/>
+	</resultMap>
+</mapper>

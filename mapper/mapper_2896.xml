@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credramaworkshopgroups.mapper.MarketingRegionsMapper">
+    <select id="getMarketingRegionNameByStoreName_19cf722a-1157-4585-9842-3d7e33003af6" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT T1.Marketing_Region_Name 
+        FROM Marketing_Regions AS T1 
+        JOIN Stores AS T2 
+        ON T1.Marketing_Region_Code = T2.Marketing_Region_Code 
+        WHERE T2.Store_Name = #{storeName}
+    </select>
+</mapper>

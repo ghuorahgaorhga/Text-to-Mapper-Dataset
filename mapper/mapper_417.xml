@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.racetrack.mapper.RaceMapper">
+    <select id="countRaces_5d74b4c4-7339-420f-aa85-2f5fffce20f4" resultType="java.lang.Integer">
+        SELECT count(*) FROM race
+    </select>
+</mapper>

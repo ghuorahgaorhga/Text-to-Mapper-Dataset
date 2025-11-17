@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.art1.mapper.SculpturesMapper">
+    
+
+    
+    <select id="findSculpturesNotInGallery_9855aeb7-c800-4c94-84bf-bb2a23c75f0f" parameterType="java.lang.String" resultMap="findSculpturesNotInGalleryMap_5e96a136-c552-473a-88d7-c86b210df23b">
+        SELECT title, year
+        FROM sculptures
+        WHERE location != #{location}
+    </select>
+    
+
+
+    <resultMap id="findSculpturesNotInGalleryMap_5e96a136-c552-473a-88d7-c86b210df23b" type="com.art1.entity.SculpturesEntity">
+        <result column="title" property="title"/>
+        <result column="year" property="year"/>
+    </resultMap>
+</mapper>

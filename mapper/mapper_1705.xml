@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.icfp1.mapper.PaperMapper">
+
+    <select id="findPaperTitlesByFirstAuthorAndCountry_6f4238c4-99b7-4a24-aa5b-10b5fda5f81d" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT t3.title 
+        FROM authors AS t1 
+        JOIN authorship AS t2 ON t1.authid = t2.authid 
+        JOIN papers AS t3 ON t2.paperid = t3.paperid 
+        JOIN inst AS t4 ON t2.instid = t4.instid 
+        WHERE t4.country = #{country} AND t2.authorder = 1 AND t1.lname = #{lname}
+    </select>
+
+</mapper>

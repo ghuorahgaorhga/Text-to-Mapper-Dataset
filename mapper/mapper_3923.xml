@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.concertsinger.mapper.SingerMapper">
+    <select id="getCountriesBySingerAgeRange_78dcbc0c-736e-42f9-a209-f1786fe9b432" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT country
+        FROM singer
+        WHERE age &gt; #{minAge}
+        INTERSECT
+        SELECT country
+        FROM singer
+        WHERE age &lt; #{maxAge}
+    </select>
+</mapper>

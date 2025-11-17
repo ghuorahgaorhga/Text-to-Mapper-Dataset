@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.concertsinger.mapper.ConcertEntityMapper">
+    <resultMap id="ConcertWithSingersMap_df2fe9ff-0dd8-4b20-bb90-0d372bc2ca42" type="com.concertsinger.entity.ConcertEntity">
+        <id column="concert_id" property="concertId"/>
+        <result column="concert_name" property="concertName"/>
+        <result column="concert_theme" property="theme"/>
+        <result column="concert_year" property="year"/>
+        <collection ofType="com.concertsinger.entity.SingerEntity" property="singerList">
+            <id column="singer_id" property="singerId"/>
+            <result column="singer_name" property="name"/>
+            <result column="singer_country" property="country"/>
+        </collection>
+    </resultMap>
+    
+    <select id="findConcertsByDynamicCriteria_e50decb0-6ce9-4fd8-b893-5f44e4b8d7b6" parameterType="map" resultMap="ConcertWithSingersMap_df2fe9ff-0dd8-4b20-bb90-0d372bc2ca42">
+        SELECT
+            c.concert_ID as concert_id,
+            c.concert_Name as concert_name,
+            c.Theme as concert_theme,
+            c.Year as concert_year,
+            sg.Singer_ID as singer_id,
+            sg.Name as singer_name,
+            sg.Country as singer_country
+        FROM concert c
+        LEFT JOIN singer_in_concert sic ON c.concert_ID = sic.concert_ID
+        LEFT JOIN singer sg ON sic.Singer_ID = sg.Singer_ID
+        <where>
+            <if test="theme != null and theme != ''">
+                c.Theme LIKE #{theme}
+            </if>
+            <if test="year != null and year != ''">
+                AND c.Year = #{year}
+            </if>
+        </where>
+    </select>
+</mapper>

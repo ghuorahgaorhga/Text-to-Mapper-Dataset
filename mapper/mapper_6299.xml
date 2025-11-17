@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.icfp1.mapper.InstMapper">
+    <resultMap id="InstWithAuthorsResultMap_2b06aeb1-e7df-42e7-8384-d36fe06c56e2" type="com.icfp1.entity.InstEntity">
+        <id column="inst_id" property="instID"/>
+        <result column="inst_name" property="name"/>
+        <result column="inst_country" property="country"/>
+        <collection ofType="com.icfp1.entity.AuthorshipEntity" property="authorshipList">
+            <association javaType="com.icfp1.entity.AuthorsEntity" property="authorsEntity">
+                <id column="author_id" property="authID"/>
+                <result column="author_lname" property="lname"/>
+                <result column="author_fname" property="fname"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findInstitutionsByNames_d6e72c8f-ae7e-487c-81d9-f815172fc35a" parameterType="map" resultMap="InstWithAuthorsResultMap_2b06aeb1-e7df-42e7-8384-d36fe06c56e2">
+        SELECT
+            i.instID as inst_id,
+            i.name as inst_name,
+            i.country as inst_country,
+            a.authID as author_id,
+            a.lname as author_lname,
+            a.fname as author_fname
+        FROM Inst i
+        LEFT JOIN Authorship au ON i.instID = au.instID
+        LEFT JOIN Authors a ON au.authID = a.authID
+        WHERE i.name IN
+        <foreach close=")" collection="names" item="name" open="(" separator=",">
+            #{name}
+        </foreach>
+        <if test="country != null and country != ''">
+            AND i.country = #{country}
+        </if>
+        ORDER BY i.name, a.lname
+    </select>
+</mapper>

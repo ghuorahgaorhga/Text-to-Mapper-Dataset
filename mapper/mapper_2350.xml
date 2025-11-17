@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.companyemployee.mapper.CompanyMapper">
+	
+
+    
+	<select id="getMaxAndMinMarketValue_73eeabb3-e098-46e4-aa04-a8859ec971fc" resultMap="getMaxAndMinMarketValueMap_430aade4-3467-4cfb-a79c-eaf8ce507bf1">
+        SELECT max(Market_Value_in_Billion),
+               min(Market_Value_in_Billion)
+        FROM company
+    </select>
+	
+
+
+	<resultMap id="getMaxAndMinMarketValueMap_430aade4-3467-4cfb-a79c-eaf8ce507bf1" type="java.util.Map">
+		<result column="max(Market_Value_in_Billion)" property="maxMarketValue"/>
+		<result column="min(Market_Value_in_Billion)" property="minMarketValue"/>
+	</resultMap>
+</mapper>

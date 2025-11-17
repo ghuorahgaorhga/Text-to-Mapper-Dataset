@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.restaurant1.mapper.RestaurantMapper">
+    <resultMap id="restaurantWithTypesResultMap_fc759541-3a45-4174-86b1-60e66e2ecaf8" type="com.restaurant1.entity.RestaurantEntity">
+        <id column="r_res_id" property="resID"/>
+        <result column="r_res_name" property="resName"/>
+        <result column="r_address" property="address"/>
+        <result column="r_rating" property="rating"/>
+        <collection ofType="com.restaurant1.entity.RestaurantTypeEntity" property="restaurantTypeList">
+            <id column="rt_res_type_id" property="resTypeID"/>
+            <result column="rt_res_type_name" property="resTypeName"/>
+            <result column="rt_res_type_description" property="resTypeDescription"/>
+        </collection>
+    </resultMap>
+
+    <select id="findRestaurantsByCriteria_bc31555f-0180-4be4-9b8c-a78ec58a90a4" parameterType="map" resultMap="restaurantWithTypesResultMap_fc759541-3a45-4174-86b1-60e66e2ecaf8">
+        SELECT
+            r.ResID as r_res_id,
+            r.ResName as r_res_name,
+            r.Address as r_address,
+            r.Rating as r_rating,
+            rt.ResTypeID as rt_res_type_id,
+            rt.ResTypeName as rt_res_type_name,
+            rt.ResTypeDescription as rt_res_type_description
+        FROM Restaurant r
+        JOIN Type_Of_Restaurant tor ON r.ResID = tor.ResID
+        JOIN Restaurant_Type rt ON tor.ResTypeID = rt.ResTypeID
+        <where>
+            <if test="resTypeName != null and resTypeName != ''">
+                rt.ResTypeName = #{resTypeName}
+            </if>
+            <if test="minRating != null">
+                AND r.Rating &gt;= #{minRating}
+            </if>
+        </where>
+    </select>
+</mapper>

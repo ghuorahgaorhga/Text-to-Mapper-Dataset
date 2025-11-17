@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.candidatepoll.mapper.CandidateEntityMapper">
+    <resultMap id="CandidateWithPeopleResultMap_29a94d90-ba4e-405b-af64-b7ecc48ee101" type="com.candidatepoll.entity.CandidateEntity">
+        <id column="c_candidate_id" property="candidateId"/>
+        <result column="c_poll_source" property="pollSource"/>
+        <result column="c_date" property="date"/>
+        <result column="c_support_rate" property="supportRate"/>
+        <association javaType="com.candidatepoll.entity.PeopleEntity" property="peopleEntity">
+            <result column="p_name" property="name"/>
+        </association>
+    </resultMap>
+
+    <select id="findCandidateByAdvancedFilter_358e2ef4-036c-484a-a4d2-e3f1b9d6f31a" parameterType="map" resultMap="CandidateWithPeopleResultMap_29a94d90-ba4e-405b-af64-b7ecc48ee101">
+        SELECT
+            c.Candidate_ID as c_candidate_id,
+            c.Poll_Source as c_poll_source,
+            c.Date as c_date,
+            c.Support_rate as c_support_rate,
+            p.Name as p_name
+        FROM
+            candidate c
+        JOIN
+            people p ON c.People_ID = p.People_ID
+        <where>
+            <if test="minSupportRate != null">
+                c.Support_rate &gt;= #{minSupportRate}
+            </if>
+            <if test="date != null and date != ''">
+                AND c.Date = #{date}
+            </if>
+        </where>
+    </select>
+</mapper>

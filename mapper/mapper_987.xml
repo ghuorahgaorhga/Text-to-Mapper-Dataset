@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ridingclub.mapper.PlayerMapper">
+    <select id="countPlayers_035f2b9f-2d8f-4218-be1b-dbba7e330bd8" resultType="java.lang.Integer">
+        SELECT count(*) FROM player
+    </select>
+</mapper>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.insurancefnol.mapper.ClaimsEntityMapper">
+    <resultMap id="ClaimWithSettlementResultMap_900607e4-c858-46d9-b8e4-cfe6320fccb0" type="com.insurancefnol.entity.ClaimsEntity">
+        <id column="claim_id" property="claimId"/>
+        <result column="fnol_id" property="fNOLId"/>
+        <result column="claim_effective_date" property="effectiveDate"/>
+        <association javaType="com.insurancefnol.entity.SettlementsEntity" property="settlementsEntity">
+            <id column="settlement_id" property="settlementId"/>
+            <result column="settlement_amount" property="settlementAmount"/>
+            <result column="settlement_effective_date" property="effectiveDate"/>
+        </association>
+    </resultMap>
+
+    <select id="findClaimsWithSettlementDetails_ea9eddaa-3284-4f83-a10f-6530307eba2c" parameterType="map" resultMap="ClaimWithSettlementResultMap_900607e4-c858-46d9-b8e4-cfe6320fccb0">
+        SELECT
+            c.Claim_ID as claim_id,
+            c.FNOL_ID as fnol_id,
+            c.Effective_Date as claim_effective_date,
+            s.Settlement_ID as settlement_id,
+            s.Settlement_Amount as settlement_amount,
+            s.Effective_Date as settlement_effective_date
+        FROM Claims c
+        LEFT JOIN Settlements s ON c.Claim_ID = s.Claim_ID
+        <where>
+            <if test="minSettlementAmount != null">
+                s.Settlement_Amount &gt;= #{minSettlementAmount}
+            </if>
+            <if test="claimEffectiveAfter != null">
+                AND c.Effective_Date &gt; #{claimEffectiveAfter}
+            </if>
+        </where>
+        ORDER BY s.Settlement_Amount DESC
+    </select>
+</mapper>

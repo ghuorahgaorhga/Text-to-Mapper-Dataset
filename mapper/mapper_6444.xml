@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smallbank1.mapper.AccountsEntityMapper">
+    <resultMap id="AccountDetailsResultMap_68c330d3-09ce-4989-a5fd-6acfac22942a" type="com.smallbank1.entity.AccountsEntity">
+        <id column="acct_custid" property="custid"/>
+        <result column="acct_name" property="name"/>
+        <association javaType="com.smallbank1.entity.SavingsEntity" property="savingsEntity">
+            <id column="sav_custid" property="custid"/>
+            <result column="sav_balance" property="balance"/>
+        </association>
+        <association javaType="com.smallbank1.entity.CheckingEntity" property="checkingEntity">
+            <id column="chk_custid" property="custid"/>
+            <result column="chk_balance" property="balance"/>
+        </association>
+    </resultMap>
+
+    <select id="findAccountsByCriteria_8250d2ae-eddf-49cc-b84f-3edebc14f824" parameterType="map" resultMap="AccountDetailsResultMap_68c330d3-09ce-4989-a5fd-6acfac22942a">
+        SELECT
+            a.custid as acct_custid,
+            a.name as acct_name,
+            s.custid as sav_custid,
+            s.balance as sav_balance,
+            c.custid as chk_custid,
+            c.balance as chk_balance
+        FROM
+            ACCOUNTS a
+        LEFT JOIN SAVINGS s ON a.custid = s.custid
+        LEFT JOIN CHECKING c ON a.custid = c.custid
+        <where>
+            <if test="name != null and name != ''">
+                a.name = #{name}
+            </if>
+            <if test="minCheckingBalance != null">
+                AND c.balance &gt;= #{minCheckingBalance}
+            </if>
+        </where>
+    </select>
+</mapper>

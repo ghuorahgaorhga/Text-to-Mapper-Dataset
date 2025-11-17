@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college3.mapper.StudentEntityMapper">
+    <resultMap id="StudentWithMajorAndAdvisorMap_a218e968-bf1a-4a74-8b90-f3bb92d3b7e6" type="com.college3.entity.StudentEntity">
+        <id column="stu_id" property="stuID"/>
+        <result column="stu_fname" property="fname"/>
+        <result column="stu_lname" property="lname"/>
+        <result column="stu_age" property="age"/>
+        <association javaType="com.college3.entity.DepartmentEntity" property="majorDepartmentEntity">
+            <id column="dept_dno" property="dNO"/>
+            <result column="dept_dname" property="dName"/>
+        </association>
+        <association javaType="com.college3.entity.FacultyEntity" property="advisorFacultyEntity">
+            <id column="adv_facid" property="facID"/>
+            <result column="adv_fname" property="fname"/>
+            <result column="adv_lname" property="lname"/>
+        </association>
+    </resultMap>
+
+    <select id="findStudentsByLastNameOrSex_60d74d39-5385-4614-99bb-dfe0c81c77a1" parameterType="map" resultMap="StudentWithMajorAndAdvisorMap_a218e968-bf1a-4a74-8b90-f3bb92d3b7e6">
+        SELECT
+            s.StuID as stu_id, s.Fname as stu_fname, s.LName as stu_lname, s.Age as stu_age,
+            d.DNO as dept_dno, d.DName as dept_dname,
+            f.FacID as adv_facid, f.Fname as adv_fname, f.Lname as adv_lname
+        FROM Student s
+        LEFT JOIN Department d ON s.Major = d.DNO
+        LEFT JOIN Faculty f ON s.Advisor = f.FacID
+        <where>
+            <choose>
+                <when test="lname != null and lname != ''">
+                    s.LName = #{lname}
+                </when>
+                <when test="sex != null and sex != ''">
+                    s.Sex = #{sex}
+                </when>
+                <otherwise>
+                    s.Age &gt;= 18
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

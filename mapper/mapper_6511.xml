@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.phonemarket.mapper.MarketEntityMapper">
+    <resultMap id="MarketWithPhonesResultMap_dbaff6f1-61ad-4605-ada0-ebe9191dd1f2" type="com.phonemarket.entity.MarketEntity">
+        <id column="market_id" property="marketId"/>
+        <result column="market_district" property="district"/>
+        <result column="market_employees" property="numOfEmployees"/>
+        <result column="market_ranking" property="ranking"/>
+        <collection ofType="com.phonemarket.entity.PhoneMarketEntity" property="phoneMarketList">
+            <result column="pm_stock" property="numOfStock"/>
+            <association javaType="com.phonemarket.entity.PhoneEntity" property="phoneEntity">
+                <id column="phone_id" property="phoneId"/>
+                <result column="phone_name" property="name"/>
+                <result column="phone_carrier" property="carrier"/>
+                <result column="phone_price" property="price"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findMarketWithStockedPhones_b9c6769e-8411-417d-ae9a-067f78e5fdc1" parameterType="map" resultMap="MarketWithPhonesResultMap_dbaff6f1-61ad-4605-ada0-ebe9191dd1f2">
+        SELECT
+            m.Market_ID as market_id,
+            m.District as market_district,
+            m.Num_of_employees as market_employees,
+            m.Ranking as market_ranking,
+            pm.Num_of_stock as pm_stock,
+            p.Phone_ID as phone_id,
+            p.Name as phone_name,
+            p.Carrier as phone_carrier,
+            p.Price as phone_price
+        FROM
+            market m
+        LEFT JOIN
+            phone_market pm ON m.Market_ID = pm.Market_ID
+        LEFT JOIN
+            phone p ON pm.Phone_ID = p.Phone_ID
+        <where>
+            <if test="district != null and district != ''">
+                m.District = #{district}
+            </if>
+            <if test="minStock != null">
+                AND pm.Num_of_stock &gt; #{minStock}
+            </if>
+        </where>
+        ORDER BY m.Ranking ASC, p.Price DESC
+    </select>
+</mapper>

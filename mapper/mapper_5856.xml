@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.store1.mapper.EmployeesEntityMapper">
+    <resultMap id="ManagerWithReportsMap_66a0ed51-aa07-4cba-94bd-64d9538c3bd5" type="com.store1.entity.EmployeesEntity">
+        <id column="mgr_id" property="id"/>
+        <result column="mgr_first_name" property="firstName"/>
+        <result column="mgr_last_name" property="lastName"/>
+        <collection ofType="com.store1.entity.EmployeesEntity" property="employeesList">
+            <id column="emp_id" property="id"/>
+            <result column="emp_first_name" property="firstName"/>
+            <result column="emp_last_name" property="lastName"/>
+            <result column="emp_title" property="title"/>
+        </collection>
+    </resultMap>
+
+    <select id="findManagerWithDirectReports_c69cfffc-0e85-4dcf-8505-85df85c18f7a" parameterType="int" resultMap="ManagerWithReportsMap_66a0ed51-aa07-4cba-94bd-64d9538c3bd5">
+        SELECT
+            m.id as mgr_id, m.first_name as mgr_first_name, m.last_name as mgr_last_name,
+            e.id as emp_id, e.first_name as emp_first_name, e.last_name as emp_last_name, e.title as emp_title
+        FROM employees m
+        LEFT JOIN employees e ON m.id = e.reports_to
+        WHERE m.id = #{id}
+    </select>
+</mapper>

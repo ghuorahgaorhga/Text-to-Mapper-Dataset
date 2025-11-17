@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.formula1.mapper.DriverMapper">
+    
+    
+    <select id="findTopDriver_e14d1081-2f01-4bf1-b068-c36f1cfbd176" resultMap="findTopDriverMap_da200bc9-5cb9-49d1-83b4-1e3c5034870a">
+        SELECT T1.driverId, T1.surname
+        FROM drivers AS T1 
+        JOIN results AS T2 ON T1.driverid = T2.driverid 
+        JOIN races AS T3 ON T2.raceid = T3.raceid 
+        GROUP BY T1.driverid 
+        ORDER BY count(*) DESC 
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="findTopDriverMap_da200bc9-5cb9-49d1-83b4-1e3c5034870a" type="com.formula1.entity.DriversEntity">
+        <result column="driverId" property="driverId"/>
+        <result column="surname" property="surname"/>
+    </resultMap>
+</mapper>

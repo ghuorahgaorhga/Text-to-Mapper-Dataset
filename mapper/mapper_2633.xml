@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customerscampaignsecommerce.mapper.PremisesMapper">
+    <select id="selectDistinctPremisesType_bafa6dff-54ba-460c-b009-b998679a1778" resultType="java.lang.String">
+        SELECT DISTINCT premises_type FROM premises
+    </select>
+</mapper>

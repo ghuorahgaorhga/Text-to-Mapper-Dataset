@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.onlineexams.mapper.ExamsMapper">
+    <select id="listExamDatesBySubjectCode_66c4bd1d-3dfb-4917-ba57-caf58eb8bc01" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT Exam_Date 
+        FROM Exams 
+        WHERE Subject_Code LIKE '%' || #{subjectCode} || '%'
+        ORDER BY Exam_Date DESC
+    </select>
+</mapper>

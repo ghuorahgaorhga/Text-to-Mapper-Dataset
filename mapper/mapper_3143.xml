@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swimming.mapper.SwimmerMapper">
+    <select id="findSwimmersByResult_2305ceb1-6ec0-4292-88ac-4c441526d70a" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT t1.name FROM swimmer AS t1 
+        JOIN record AS t2 ON t1.id = t2.swimmer_id 
+        WHERE RESULT = #{result}
+    </select>
+</mapper>

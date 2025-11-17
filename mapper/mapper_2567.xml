@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.documentmanagement.mapper.DocumentsMapper">
+    <select id="findAverageAccessCountByFunctionalArea_940f0d41-f319-4435-b709-0967fc306213" parameterType="java.lang.String" resultType="java.lang.Double">
+        SELECT avg(t1.access_count) 
+        FROM documents AS t1 
+        JOIN document_functional_areas AS t2 
+        ON t1.document_code = t2.document_code 
+        JOIN functional_areas AS t3 
+        ON t2.functional_area_code = t3.functional_area_code 
+        WHERE t3.functional_area_description = #{functionalAreaDescription}
+    </select>
+</mapper>

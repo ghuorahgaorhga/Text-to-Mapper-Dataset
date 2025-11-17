@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.museumvisit.mapper.VisitorMapper">
+    
+    
+    <select id="findTopSpenderVisitor_1f2deec0-b7f3-418f-a11f-fcd22b3ea681" resultMap="findTopSpenderVisitorMap_a50c0549-3818-4514-ae3a-77d40415d88d">
+        SELECT t2.visitor_id, t1.name, t1.Level_of_membership
+        FROM visitor AS t1
+        JOIN visit AS t2 ON t1.id = t2.visitor_id
+        GROUP BY t2.visitor_id
+        ORDER BY sum(t2.Total_spent) DESC
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="findTopSpenderVisitorMap_a50c0549-3818-4514-ae3a-77d40415d88d" type="com.museumvisit.entity.VisitorEntity">
+        <result column="visitor_id" property="iD"/>
+        <result column="name" property="name"/>
+        <result column="level_of_membership" property="levelOfMembership"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.twitter1.mapper.UserProfilesMapper">
+    
+    
+    <select id="findUserByLeastFollowers_87cbe04d-5fa7-4b0f-9a18-96334f97f5ca" resultMap="findUserByLeastFollowersMap_afcd3835-6382-4674-a2ea-ee258abdc6a8">
+        SELECT name , email FROM user_profiles ORDER BY followers LIMIT 1
+    </select>
+    
+
+    <resultMap id="findUserByLeastFollowersMap_afcd3835-6382-4674-a2ea-ee258abdc6a8" type="com.twitter1.entity.UserProfilesEntity">
+        <result column="name" property="name"/>
+        <result column="email" property="email"/>
+    </resultMap>
+</mapper>

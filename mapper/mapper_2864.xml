@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.device.mapper.StockMapper">
+        <select id="getAverageQuantity_b1dab19b-2729-467d-9c51-3529d6cf8e2c" resultType="java.lang.Double">
+            SELECT avg(Quantity) FROM stock
+        </select>
+    </mapper>

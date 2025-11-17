@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocworkflow.mapper.ProcessOutcomesMapper">
+    <resultMap id="ProcessOutcomesResultMap_2c1109df-7b61-4e9b-a7c6-827353fac8f1" type="com.credocworkflow.entity.ProcessOutcomesEntity">
+        <result column="process_outcome_code" property="processOutcomeCode"/>
+        <result column="process_outcome_description" property="processOutcomeDescription"/>
+    </resultMap>
+
+    <select id="listAllProcessOutcomes_e4c5028b-208a-4900-b200-2a1e191af41a" resultMap="ProcessOutcomesResultMap_2c1109df-7b61-4e9b-a7c6-827353fac8f1">
+        SELECT process_outcome_code, process_outcome_description
+        FROM Process_outcomes
+    </select>
+</mapper>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.partyhost.mapper.PartyHostMapper">
+  <resultMap id="getPartyThemesAndHostNamesMap_5956549c-b229-4f4f-bce3-f4ceb8063399" type="com.partyhost.entity.PartyEntity">
+    <result column="Party_Theme" property="partyTheme"/>
+    <collection ofType="com.partyhost.entity.PartyHostEntity" property="partyHostList">
+      <association javaType="com.partyhost.entity.HostEntity" property="hostEntity">
+        <result column="Name" property="name"/>
+      </association>
+    </collection>
+  </resultMap>
+  <select id="getPartyThemesAndHostNames_343677ed-da50-42f8-a7fd-789e3d3865d4" resultMap="getPartyThemesAndHostNamesMap_5956549c-b229-4f4f-bce3-f4ceb8063399">
+    SELECT T3.Party_Theme, T2.Name 
+    FROM party_host AS T1 
+    JOIN HOST AS T2 ON T1.Host_ID = T2.Host_ID 
+    JOIN party AS T3 ON T1.Party_ID = T3.Party_ID
+  </select>
+</mapper>

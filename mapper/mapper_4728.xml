@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crestudentsinformationsystems.mapper.StudentsMapper">
+
+    <select id="selectMostCommonBehaviourBioData_ccc7edd3-f781-4e7c-bec4-a09944e2e2c2" resultType="java.lang.String">
+        SELECT t1.bio_data
+        FROM students AS t1
+        JOIN behaviour_monitoring AS t2 ON t1.student_id = t2.student_id
+        WHERE t2.behaviour_monitoring_details IN (
+            SELECT behaviour_monitoring_details
+            FROM behaviour_monitoring
+            GROUP BY behaviour_monitoring_details
+            ORDER BY count(*) DESC
+            LIMIT 1
+        )
+        EXCEPT
+        SELECT t1.bio_data
+        FROM students AS t1
+        JOIN behaviour_monitoring AS t2 ON t1.student_id = t2.student_id
+        WHERE t2.behaviour_monitoring_details NOT IN (
+            SELECT behaviour_monitoring_details
+            FROM behaviour_monitoring
+            GROUP BY behaviour_monitoring_details
+            ORDER BY count(*) DESC
+            LIMIT 1
+        )
+    </select>
+
+</mapper>

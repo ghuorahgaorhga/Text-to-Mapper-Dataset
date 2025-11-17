@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.entertainmentawards.mapper.FestivalDetailMapper">
+    <resultMap id="FestivalDetailResultMap_66225622-8726-4bdf-bc18-c9e5638227b0" type="com.entertainmentawards.entity.FestivalDetailEntity">
+        <id column="Festival_ID" property="festivalId"/>
+        <result column="Festival_Name" property="festivalName"/>
+        <result column="Chair_Name" property="chairName"/>
+        <result column="Location" property="location"/>
+        <result column="Year" property="year"/>
+        <result column="Num_of_Audience" property="numOfAudience"/>
+    </resultMap>
+
+    <select id="findFestivalsByLocationAndChairs_395b6a06-9e6d-41ea-88a7-85a13980260a" parameterType="map" resultMap="FestivalDetailResultMap_66225622-8726-4bdf-bc18-c9e5638227b0">
+        SELECT
+            Festival_ID, Festival_Name, Chair_Name, Location, Year, Num_of_Audience
+        FROM
+            festival_detail
+        <where>
+            <if test="location != null and location != ''">
+                Location = #{location}
+            </if>
+            <if test="chairNames != null and !chairNames.isEmpty()">
+                AND Chair_Name IN
+                <foreach close=")" collection="chairNames" item="name" open="(" separator=",">
+                    #{name}
+                </foreach>
+            </if>
+        </where>
+    </select>
+</mapper>

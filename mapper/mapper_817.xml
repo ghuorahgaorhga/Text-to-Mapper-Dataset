@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college2.mapper.InstructorMapper">
+    
+  
+    <select id="getInstructorNameAndSalaryByDepartment_668850fa-dab2-446f-b3d7-5dee80f4e508" parameterType="java.lang.String" resultMap="getInstructorNameAndSalaryByDepartmentMap_7ca3161a-feaa-4e14-b919-7e2aa945a657">
+    SELECT T2.name ,  T2.salary 
+    FROM advisor AS T1 
+    JOIN instructor AS T2 ON T1.i_id  =  T2.id 
+    JOIN student AS T3 ON T1.s_id  =  T3.id 
+    WHERE T3.dept_name  =  #{department}
+  </select>
+    
+
+    <resultMap id="getInstructorNameAndSalaryByDepartmentMap_7ca3161a-feaa-4e14-b919-7e2aa945a657" type="com.college2.entity.InstructorEntity">
+        <result column="name" property="name"/>
+        <result column="salary" property="salary"/>
+    </resultMap>
+</mapper>

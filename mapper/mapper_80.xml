@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bike1.mapper.StationMapper">
+    <select id="getStationIdsInSanFranciscoWithAvgBikeAvailabilityAbove_915bf750-1d14-45f0-8755-629971692986" parameterType="java.util.Map" resultType="java.lang.Integer">
+        SELECT id
+        FROM station
+        WHERE city = #{city}
+        INTERSECT
+        SELECT station_id
+        FROM status
+        GROUP BY station_id
+        HAVING avg(bikes_available) &gt; #{bikesAvailable}
+    </select>
+</mapper>

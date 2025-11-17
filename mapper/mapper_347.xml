@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.store1.mapper.PlaylistTracksMapper">
+    <select id="selectPlaylistsWithMoreThan100Tracks_2ae2c193-641a-4692-9225-7d1d118f4909" resultType="java.lang.String">
+        SELECT T2.name
+        FROM playlist_tracks AS T1
+        JOIN playlists AS T2 ON T2.id = T1.playlist_id
+        GROUP BY T1.playlist_id
+        HAVING count(T1.track_id) &gt; 100
+    </select>
+</mapper>

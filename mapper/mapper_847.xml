@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.debate.mapper.DebateMapper">
+  <select id="countDebates_d8a7e6eb-0315-4278-aba6-7fb2dfd104d5" resultType="java.lang.Integer">
+    SELECT count(*) FROM debate
+  </select>
+</mapper>

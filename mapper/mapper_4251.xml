@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tvshow.mapper.CartoonMapper">
+    
+    
+    <select id="findMostRecentProductionCodeAndChannel_46ad7ae6-3913-4321-9d71-4ea62c4ff097" resultMap="findMostRecentProductionCodeAndChannelMap_e2557a0d-12ef-491b-a2b8-6aa1225cf269">
+        SELECT production_code, channel
+        FROM cartoon
+        ORDER BY original_air_date DESC
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="findMostRecentProductionCodeAndChannelMap_e2557a0d-12ef-491b-a2b8-6aa1225cf269" type="com.tvshow.entity.CartoonEntity">
+        <result column="production_code" property="productionCode"/>
+        <result column="channel" property="channel"/>
+    </resultMap>
+</mapper>

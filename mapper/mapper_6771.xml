@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tvshows.mapper.CityChannelMapper">
+    <resultMap id="CityChannelWithTvShowResultMap_9766df99-14db-4e60-8b9f-5c7ddd21b3bb" type="com.tvshows.entity.CityChannelEntity">
+        <id column="cc_id" property="iD"/>
+        <result column="cc_city" property="city"/>
+        <result column="cc_station_name" property="stationName"/>
+        <result column="cc_owned_since" property="ownedSince"/>
+        <result column="cc_affiliation" property="affiliation"/>
+        <association javaType="com.tvshows.entity.CityChannelTvShowEntity" property="cityChannelTvShowEntity">
+            <result column="ccts_is_online" property="isOnline"/>
+            <result column="ccts_is_free" property="isFree"/>
+            <association javaType="com.tvshows.entity.TvShowEntity" property="tvShowEntity">
+                <id column="ts_tv_show_id" property="tvShowId"/>
+                <result column="ts_tv_show_name" property="tvShowName"/>
+                <result column="ts_sub_tittle" property="subTittle"/>
+                <result column="ts_original_airdate" property="originalAirdate"/>
+            </association>
+        </association>
+    </resultMap>
+
+    <select id="findCityChannelsWithTvShowsByCity_a1962f2e-2653-43af-a911-251842cddf33" parameterType="java.lang.String" resultMap="CityChannelWithTvShowResultMap_9766df99-14db-4e60-8b9f-5c7ddd21b3bb">
+        SELECT
+            cc.ID as cc_id,
+            cc.City as cc_city,
+            cc.Station_name as cc_station_name,
+            cc.Owned_Since as cc_owned_since,
+            cc.Affiliation as cc_affiliation,
+            ccts.Is_online as ccts_is_online,
+            ccts.Is_free as ccts_is_free,
+            ts.tv_show_ID as ts_tv_show_id,
+            ts.tv_show_name as ts_tv_show_name,
+            ts.Sub_tittle as ts_sub_tittle,
+            ts.Original_Airdate as ts_original_airdate
+        FROM city_channel cc
+        LEFT JOIN city_channel_tv_show ccts ON cc.ID = ccts.City_channel_ID
+        LEFT JOIN tv_show ts ON ccts.tv_show_ID = ts.tv_show_ID
+        WHERE cc.City = #{city}
+    </select>
+</mapper>

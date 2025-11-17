@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.book1.mapper.ClientMapper">
+    <select id="selectClientsByBookTitle_cfdabb6c-bf9b-4e52-8065-c83777e008a7" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT T3.name 
+        FROM Orders AS T1 
+        JOIN Books_Order AS T2 ON T1.idOrder = T2.idOrder 
+        JOIN Client AS T3 ON T1.idClient = T3.idClient 
+        JOIN Book AS T4 ON T4.isbn = T2.isbn 
+        WHERE T4.title = #{title}
+    </select>
+</mapper>

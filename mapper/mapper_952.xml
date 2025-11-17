@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.themegallery.mapper.ExhibitionMapper">
+	
+
+    
+	<select id="selectTicketPriceInfo_fcf700db-6891-45cf-96c0-0cc3e4f5bdfb" parameterType="java.lang.Integer" resultMap="selectTicketPriceInfoMap_b5bbed87-9952-4857-b537-667969135081">
+        SELECT avg(ticket_price), min(ticket_price), max(ticket_price)
+        FROM exhibition WHERE YEAR &lt; #{year}
+    </select>
+	
+
+
+	<resultMap id="selectTicketPriceInfoMap_b5bbed87-9952-4857-b537-667969135081" type="java.util.Map">
+		<result column="avg(ticket_price)" property="avgTicketPrice"/>
+		<result column="min(ticket_price)" property="minTicketPrice"/>
+		<result column="max(ticket_price)" property="maxTicketPrice"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.carracing.mapper.DriverMapper">
+    <resultMap id="DriverWithTeamsAndCountryResultMap_2033dbf4-78ab-4aeb-8b6c-e1e08c99bd38" type="com.carracing.entity.DriverEntity">
+        <id column="driver_id" property="driverId"/>
+        <result column="driver_name" property="driver"/>
+        <association javaType="com.carracing.entity.CountryEntity" property="countryEntity">
+            <id column="country_id" property="countryId"/>
+            <result column="country_name" property="country"/>
+        </association>
+        <collection ofType="com.carracing.entity.TeamEntity" property="teamList">
+            <id column="team_id" property="teamId"/>
+            <result column="team_name" property="team"/>
+            <result column="team_make" property="make"/>
+        </collection>
+    </resultMap>
+
+    <select id="getFullDriverDetailsByName_fa5cdadd-e267-450c-959c-ae51f67492df" parameterType="java.lang.String" resultMap="DriverWithTeamsAndCountryResultMap_2033dbf4-78ab-4aeb-8b6c-e1e08c99bd38">
+        SELECT
+            d.Driver_ID as driver_id, d.Driver as driver_name,
+            c.Country_Id as country_id, c.Country as country_name,
+            t.Team_ID as team_id, t.Team as team_name, t.Make as team_make
+        FROM driver d
+        LEFT JOIN country c ON d.Country = c.Country_Id
+        LEFT JOIN team_driver td ON d.Driver_ID = td.Driver_ID
+        LEFT JOIN team t ON td.Team_ID = t.Team_ID
+        WHERE d.Driver = #{driverName}
+    </select>
+</mapper>

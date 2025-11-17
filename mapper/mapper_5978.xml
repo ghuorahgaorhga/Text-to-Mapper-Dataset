@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.assetsmaintenance.mapper.MaintenanceEngineersMapper">
+    <resultMap id="EngineerWithCompany_c42e2580-4fa0-4c75-8522-bae7828e33d8" type="com.assetsmaintenance.entity.MaintenanceEngineersEntity">
+        <id column="engineer_id" property="engineerId"/>
+        <result column="first_name" property="firstName"/>
+        <result column="last_name" property="lastName"/>
+        <association javaType="com.assetsmaintenance.entity.ThirdPartyCompaniesEntity" property="thirdPartyCompaniesEntity">
+            <id column="company_id" property="companyId"/>
+            <result column="company_name" property="companyName"/>
+        </association>
+    </resultMap>
+    <select id="findEngineersByCompanyTypes_301bf838-42b1-49c8-903e-d9ae33e4b94f" parameterType="java.util.List" resultMap="EngineerWithCompany_c42e2580-4fa0-4c75-8522-bae7828e33d8">
+        SELECT
+            me.engineer_id, me.first_name, me.last_name, me.company_id, tpc.company_name
+        FROM
+            Maintenance_Engineers me
+        JOIN
+            Third_Party_Companies tpc ON me.company_id = tpc.company_id
+        <where>
+            <if test="list != null and list.size() &gt; 0">
+                tpc.company_type IN
+                <foreach close=")" collection="list" item="type" open="(" separator=",">
+                    #{type}
+                </foreach>
+            </if>
+        </where>
+    </select>
+</mapper>

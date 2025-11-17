@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.departmentstore.mapper.SuppliersEntityMapper">
+    <resultMap id="SupplierWithAddressesResultMap_11a95948-bb22-475f-ba03-360c60492622" type="com.departmentstore.entity.SuppliersEntity">
+        <id column="s_supplier_id" property="supplierId"/>
+        <result column="s_supplier_name" property="supplierName"/>
+        <collection ofType="com.departmentstore.entity.SupplierAddressesEntity" property="supplierAddressesList">
+            <result column="sa_date_from" property="dateFrom"/>
+            <result column="sa_date_to" property="dateTo"/>
+            <association javaType="com.departmentstore.entity.AddressesEntity" property="addressesEntity">
+                <id column="a_address_id" property="addressId"/>
+                <result column="a_address_details" property="addressDetails"/>
+            </association>
+        </collection>
+    </resultMap>
+    
+    <select id="findSupplierWithAddressesById_f965184b-1473-4d9b-b665-6aa84f91d960" parameterType="java.lang.Integer" resultMap="SupplierWithAddressesResultMap_11a95948-bb22-475f-ba03-360c60492622">
+        SELECT 
+            s.supplier_id as s_supplier_id,
+            s.supplier_name as s_supplier_name,
+            sa.date_from as sa_date_from,
+            sa.date_to as sa_date_to,
+            a.address_id as a_address_id,
+            a.address_details as a_address_details
+        FROM Suppliers s
+        LEFT JOIN Supplier_Addresses sa ON s.supplier_id = sa.supplier_id
+        LEFT JOIN Addresses a ON sa.address_id = a.address_id
+        WHERE s.supplier_id = #{supplierId}
+    </select>
+</mapper>

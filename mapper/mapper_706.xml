@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.apartmentrentals.mapper.ApartmentMapper">
+	
+  
+	<select id="selectApartmentTypeCounts_4c2cba10-f1af-43ec-8e6c-0e8bede87481" resultMap="selectApartmentTypeCountsMap_0b55f985-6767-4181-89cc-c3876920eb72">
+    SELECT apt_type_code, COUNT(*)
+    FROM Apartments
+    GROUP BY apt_type_code
+    ORDER BY COUNT(*) ASC
+  </select>
+	
+
+	<resultMap id="selectApartmentTypeCountsMap_0b55f985-6767-4181-89cc-c3876920eb72" type="java.util.Map">
+		<result column="apt_type_code" property="aptTypeCode"/>
+		<result column="COUNT(*)" property="apartmentsCount"/>
+	</resultMap>
+</mapper>

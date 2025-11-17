@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight4.mapper.AirlinesMapper">
+  <select id="countRoutesByAirlineName_ad8a62dd-9c94-4037-b270-4a20b7a8babc" parameterType="java.lang.String" resultType="java.lang.Integer">
+    SELECT count(*) 
+    FROM airlines AS T1 
+    JOIN routes AS T2 ON T1.alid = T2.alid 
+    WHERE T1.name = #{name}
+  </select>
+</mapper>

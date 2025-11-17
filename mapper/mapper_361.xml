@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.journalcommittee.dao.JournalMapper">
+    <select id="selectDistinctThemes_7e84742e-7592-4c33-85c3-4aa287820781" resultType="java.lang.String">
+        SELECT DISTINCT Theme FROM journal
+    </select>
+</mapper>

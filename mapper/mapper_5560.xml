@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bookpress.mapper.AuthorMapper">
+    
+    
+    <select id="findAuthorsWithoutBooks_5e424045-f1d6-4651-a0be-27ee1f1e6a50" resultMap="findAuthorsWithoutBooksMap_2fa9fe4b-f228-4907-9395-18aa7c7e2aa1">
+        SELECT name, age 
+        FROM author 
+        WHERE author_id NOT IN (
+            SELECT author_id FROM book
+        )
+    </select>
+    
+
+    <resultMap id="findAuthorsWithoutBooksMap_2fa9fe4b-f228-4907-9395-18aa7c7e2aa1" type="com.bookpress.entity.AuthorEntity">
+        <result column="name" property="name"/>
+        <result column="age" property="age"/>
+    </resultMap>
+</mapper>

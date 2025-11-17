@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.debate.mapper.PeopleMapper">
+	
+    
+	<select id="getPartyCount_26689e2b-6510-4a7e-8b23-2f9e01f4523b" resultMap="getPartyCountMap_a4d3b959-5185-4415-9391-1d75c74b7bfa">
+        SELECT Party, COUNT(*)
+        FROM people
+        GROUP BY Party
+    </select>
+	
+
+	<resultMap id="getPartyCountMap_a4d3b959-5185-4415-9391-1d75c74b7bfa" type="java.util.Map">
+		<result column="Party" property="Party"/>
+		<result column="COUNT(*)" property="count"/>
+	</resultMap>
+</mapper>

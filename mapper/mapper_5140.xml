@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.districtspokesman.mapper.DistrictMapper">
+	
+    
+	<select id="findSpokesmanCountByDistrict_46f851f3-279a-40db-bb44-ce85e7f10425" resultMap="findSpokesmanCountByDistrictMap_64f99225-6f97-42d5-be11-be950f5d028e">
+        SELECT t1.name, COUNT(*)
+        FROM district AS t1 
+        JOIN spokesman_district AS t2 ON t1.District_ID = t2.District_ID 
+        GROUP BY t2.District_ID
+    </select>
+	
+
+	<resultMap id="findSpokesmanCountByDistrictMap_64f99225-6f97-42d5-be11-be950f5d028e" type="java.util.Map">
+		<result column="name" property="name"/>
+		<result column="COUNT(*)" property="spokesmanCount"/>
+	</resultMap>
+</mapper>

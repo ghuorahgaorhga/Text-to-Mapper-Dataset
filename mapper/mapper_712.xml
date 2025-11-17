@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.apartmentrentals.mapper.GuestsMapper">
+	
+
+    
+	<select id="countGuestsByGender_d9e6fa34-08b6-4cf8-8005-aeebaeb35549" resultMap="countGuestsByGenderMap_503bf774-74c5-4da6-abdd-8995a6286fd9">
+        SELECT gender_code, COUNT(*)
+        FROM Guests
+        GROUP BY gender_code
+        ORDER BY COUNT(*) DESC
+    </select>
+	
+
+
+	<resultMap id="countGuestsByGenderMap_503bf774-74c5-4da6-abdd-8995a6286fd9" type="java.util.Map">
+		<result column="gender_code" property="genderCode"/>
+		<result column="COUNT(*)" property="guestCount"/>
+	</resultMap>
+</mapper>

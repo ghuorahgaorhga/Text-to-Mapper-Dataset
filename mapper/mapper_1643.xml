@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.newsreport.mapper.NewsReportMapper">
+	
+    
+	<select id="getJournalistEventCounts_12236b81-befa-4088-b1e9-3495c98e9386" resultMap="getJournalistEventCountsMap_aaf24ad9-e01b-4948-ab3a-5a5d45dc6356">
+        SELECT T3.Name , COUNT(*)
+        FROM news_report AS T1 
+        JOIN event AS T2 ON T1.Event_ID = T2.Event_ID 
+        JOIN journalist AS T3 ON T1.journalist_ID = T3.journalist_ID 
+        GROUP BY T3.Name
+    </select>
+	
+
+	<resultMap id="getJournalistEventCountsMap_aaf24ad9-e01b-4948-ab3a-5a5d45dc6356" type="java.util.Map">
+		<result column="Name" property="name"/>
+		<result column="COUNT(*)" property="eventCount"/>
+	</resultMap>
+</mapper>

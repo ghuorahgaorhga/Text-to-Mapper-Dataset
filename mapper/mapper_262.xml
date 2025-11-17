@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.allergy1.mapper.StudentMapper">
+    <select id="selectDistinctMajors_e3730f0b-3bab-4b4f-b454-e64e3892503d" resultType="java.lang.String">
+        SELECT DISTINCT Major FROM Student
+    </select>
+</mapper>

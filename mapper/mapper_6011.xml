@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.documentmanagement.mapper.DocumentsMapper">
+    <resultMap id="DocumentWithSectionsAndImagesMap_c133465f-df98-4392-96eb-b79cff944e4d" type="com.documentmanagement.entity.DocumentsEntity">
+        <id column="doc_code" property="documentCode"/>
+        <result column="doc_name" property="documentName"/>
+        <collection ofType="com.documentmanagement.entity.DocumentSectionsEntity" property="documentSectionsList">
+            <id column="sec_id" property="sectionId"/>
+            <result column="sec_title" property="sectionTitle"/>
+            <collection ofType="com.documentmanagement.entity.ImagesEntity" property="imagesList">
+                <id column="img_id" property="imageId"/>
+                <result column="img_name" property="imageName"/>
+                <result column="img_url" property="imageUrl"/>
+                <result column="img_alt_text" property="imageAltText"/>
+            </collection>
+        </collection>
+    </resultMap>
+
+    <select id="findDocumentWithSectionsAndImages_683aa397-17fb-4fb3-893c-a56bf431fc85" parameterType="java.lang.String" resultMap="DocumentWithSectionsAndImagesMap_c133465f-df98-4392-96eb-b79cff944e4d">
+        SELECT
+            d.document_code as doc_code,
+            d.document_name as doc_name,
+            ds.section_id as sec_id,
+            ds.section_title as sec_title,
+            i.image_id as img_id,
+            i.image_name as img_name,
+            i.image_url as img_url,
+            i.image_alt_text as img_alt_text
+        FROM
+            Documents d
+        LEFT JOIN
+            Document_Sections ds ON d.document_code = ds.document_code
+        LEFT JOIN
+            Document_Sections_Images dsi ON ds.section_id = dsi.section_id
+        LEFT JOIN
+            Images i ON dsi.image_id = i.image_id
+        WHERE
+            d.document_code = #{documentCode}
+        ORDER BY
+            ds.section_sequence
+    </select>
+</mapper>

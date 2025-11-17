@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.regionbuilding.mapper.RegionMapper">
+    <select id="selectRegionNamesOrdered_49185209-030b-4bee-a396-bc6909b293a8" resultType="java.lang.String">
+        SELECT Name FROM region ORDER BY Name ASC
+    </select>
+</mapper>

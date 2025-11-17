@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college2.mapper.CourseMapper">
+  <select id="selectTopDepartmentByCredits_e1cb4133-d982-49b7-aa03-23216c771114" resultType="java.lang.String">
+    SELECT dept_name
+    FROM course
+    GROUP BY dept_name
+    ORDER BY SUM(credits) DESC
+    LIMIT 1
+  </select>
+</mapper>

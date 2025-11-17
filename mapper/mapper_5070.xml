@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.conference.mapper.InstitutionMapper">
+	
+  
+	<select id="getInstitutionsWithStaffCountFoundedAfter_57ad954f-59aa-4d92-93e3-d77f9675b0b5" parameterType="java.lang.Integer" resultMap="getInstitutionsWithStaffCountFoundedAfterMap_669de2a9-be30-4eb5-9970-5a33bb7a9420">
+    SELECT T1.institution_name, count(*)
+    FROM institution AS T1
+    JOIN staff AS T2 ON T1.institution_id = T2.institution_id
+    WHERE T1.founded &gt; #{founded}
+    GROUP BY T2.institution_id
+  </select>
+	
+
+	<resultMap id="getInstitutionsWithStaffCountFoundedAfterMap_669de2a9-be30-4eb5-9970-5a33bb7a9420" type="java.util.Map">
+		<result column="institution_name" property="institutionName"/>
+		<result column="count(*)" property="staffCount"/>
+	</resultMap>
+</mapper>

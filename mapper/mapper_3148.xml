@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swimming.mapper.SwimmerMapper">
+  <select id="findSwimmersWithAtLeastTwoRecords_4fbce941-49c1-48c8-aff3-c946b52466df" parameterType="java.lang.Integer" resultType="java.lang.String">
+    SELECT t1.name 
+    FROM swimmer AS t1 
+    JOIN record AS t2 ON t1.id = t2.swimmer_id 
+    GROUP BY t2.swimmer_id 
+    HAVING count(*) &gt;= #{minRecords}
+  </select>
+</mapper>

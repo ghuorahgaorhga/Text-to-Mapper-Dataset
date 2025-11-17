@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hr1.mapper.EmployeesMapper">
+    <resultMap id="selectEmployeeAndDepartmentMap_f7ded9e2-84ff-4f96-9831-7860ccbb6598" type="com.hr1.entity.EmployeesEntity">
+        <result column="firstName" property="firstName"/>
+        <association javaType="com.hr1.entity.DepartmentsEntity" property="departmentsEntity">
+            <result column="department_name" property="departmentName"/>
+        </association>
+    </resultMap>
+    <select id="selectEmployeeAndDepartment_4035459a-0ca7-4caa-833f-23f36dbf8450" parameterType="java.util.Map" resultMap="selectEmployeeAndDepartmentMap_f7ded9e2-84ff-4f96-9831-7860ccbb6598">
+        SELECT T1.first_name ,  T2.department_name 
+        FROM employees AS T1 
+        JOIN departments AS T2 
+        ON T1.department_id  =  T2.department_id
+    </select>
+</mapper>

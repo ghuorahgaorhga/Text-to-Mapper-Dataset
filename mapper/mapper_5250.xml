@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.realestaterentals.mapper.FeaturesMapper">
+    <select id="selectFeatureDescription_fa4ddc78-f3d8-4807-a5c6-bb1a4826b9f4" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT feature_description
+        FROM Features
+        WHERE feature_name = #{featureName}
+    </select>
+</mapper>

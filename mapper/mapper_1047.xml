@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smallbank1.mapper.AccountsMapper">
+	
+
+  
+	<select id="findNameAndTotalBalance_0541a116-eb3f-4d30-b78b-3f350ceab394" resultMap="findNameAndTotalBalanceMap_16f996d9-00b8-4dcd-9526-bf9cf06356a1">
+    SELECT T1.name ,  T3.balance + T2.balance
+    FROM accounts AS T1
+    JOIN checking AS T2 ON T1.custid  =  T2.custid
+    JOIN savings AS T3 ON T1.custid  =  T3.custid
+    WHERE T3.balance  &lt;  T2.balance
+  </select>
+	
+
+
+	<resultMap id="findNameAndTotalBalanceMap_16f996d9-00b8-4dcd-9526-bf9cf06356a1" type="java.util.Map">
+		<result column="name" property="name"/>
+		<result column="balance + T2.balance" property="totalBalance"/>
+	</resultMap>
+</mapper>

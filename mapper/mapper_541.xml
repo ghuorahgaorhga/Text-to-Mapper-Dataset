@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.universitybasketball.mapper.UniversityMapper">
+	
+    
+	<select id="getLocationAndAllGamesByTeamName_1c4ccae7-026f-4ed2-b00c-007875a48f97" parameterType="java.lang.String" resultMap="getLocationAndAllGamesByTeamNameMap_203c3555-ca64-43fc-808d-3dbaff523677">
+        SELECT t2.All_Games, t1.location
+        FROM university AS t1 
+        JOIN basketball_match AS t2 
+        ON t1.school_id = t2.school_id 
+        WHERE team_name = #{teamName}
+    </select>
+	
+
+	<resultMap id="getLocationAndAllGamesByTeamNameMap_203c3555-ca64-43fc-808d-3dbaff523677" type="java.util.Map">
+		<result column="All_Games" property="allGames"/>
+		<result column="location" property="location"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.electionrepresentative.mapper.RepresentativeMapper">
+    <select id="countDistinctParties_c29f7c35-4e90-449f-8ae3-10070cfb6430" resultType="java.lang.Integer">
+        SELECT count(DISTINCT Party) FROM representative
+    </select>
+</mapper>

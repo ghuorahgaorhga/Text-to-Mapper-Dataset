@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pets1.mapper.PetsMapper">
+	
+    
+    
+    
+	<select id="findAverageAndMaximumAgeByType_ded3f2b0-6fcf-43f3-b6b9-60b795741f97" resultMap="findAverageAndMaximumAgeByTypeMap_6653eba7-18e3-459c-8ff2-bffd0d7fb0f9">
+        SELECT avg(pet_age),
+               max(pet_age),
+               pettype
+        FROM pets
+        GROUP BY pettype
+    </select>
+	
+
+	<resultMap id="findAverageAndMaximumAgeByTypeMap_6653eba7-18e3-459c-8ff2-bffd0d7fb0f9" type="java.util.Map">
+		<result column="avg(pet_age)" property="averageAge"/>
+		<result column="max(pet_age)" property="maximumAge"/>
+		<result column="pettype" property="petType"/>
+	</resultMap>
+</mapper>

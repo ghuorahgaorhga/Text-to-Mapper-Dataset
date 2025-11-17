@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoctemplatemgt.mapper.ParagraphsMapper">
+	
+    
+	<select id="getDocumentDetailsWithParagraphCount_d70548e4-bf76-46d2-af94-5a3d8743a92c" resultMap="getDocumentDetailsWithParagraphCountMap_f3046d93-0692-49d3-a99d-74c630780d71">
+        SELECT T1.document_id,  T2.document_name,  count(*)
+        FROM Paragraphs AS T1
+        JOIN Documents AS T2 ON T1.document_id  =  T2.document_id
+        GROUP BY T1.document_id
+    </select>
+	
+
+	<resultMap id="getDocumentDetailsWithParagraphCountMap_f3046d93-0692-49d3-a99d-74c630780d71" type="java.util.Map">
+		<result column="document_id" property="documentId"/>
+		<result column="document_name" property="documentName"/>
+		<result column="count(*)" property="paragraphCount"/>
+	</resultMap>
+</mapper>

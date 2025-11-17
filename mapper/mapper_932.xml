@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wedding.mapper.ChurchMapper">
+    <select id="getAvailableChurchNames_867bceae-b83c-441f-8091-79ea9851d9db" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT name FROM church
+        EXCEPT 
+        SELECT T1.name 
+        FROM church AS T1 
+        JOIN wedding AS T2 
+        ON T1.church_id = T2.church_id 
+        WHERE T2.year = #{year}
+    </select>
+</mapper>

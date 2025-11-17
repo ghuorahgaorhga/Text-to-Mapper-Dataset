@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.art1.mapper.ArtistsMapper">
+    <select id="getShortestLivedArtistAge_a4def817-f463-4413-b200-982ca478d7d7" resultType="java.lang.Integer">
+      SELECT deathYear - birthYear 
+      FROM artists 
+      ORDER BY deathYear - birthYear 
+      LIMIT 1
+    </select>
+</mapper>

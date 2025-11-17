@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.productsforhire.mapper.BookingsEntityMapper">
+    <resultMap id="BookingWithCustomerResultMap_0cfd6646-2d47-4f0c-b180-7c27a1f0326f" type="com.productsforhire.entity.BookingsEntity">
+        <id column="b_booking_id" property="bookingId"/>
+        <result column="b_booking_status_code" property="bookingStatusCode"/>
+        <result column="b_amount_outstanding" property="amountOutstanding"/>
+        <association javaType="com.productsforhire.entity.CustomersEntity" property="customersEntity">
+            <id column="c_customer_id" property="customerId"/>
+            <result column="c_first_name" property="firstName"/>
+            <result column="c_last_name" property="lastName"/>
+        </association>
+    </resultMap>
+
+    <select id="findOutstandingBookingsForCustomers_e8294a1c-c225-47eb-be1c-8840351b6d9e" parameterType="map" resultMap="BookingWithCustomerResultMap_0cfd6646-2d47-4f0c-b180-7c27a1f0326f">
+        SELECT
+            b.booking_id as b_booking_id,
+            b.booking_status_code as b_booking_status_code,
+            b.amount_outstanding as b_amount_outstanding,
+            c.customer_id as c_customer_id,
+            c.first_name as c_first_name,
+            c.last_name as c_last_name
+        FROM
+            Bookings b
+        JOIN
+            Customers c ON b.customer_id = c.customer_id
+        <where>
+            b.amount_outstanding &gt; 0
+            <if test="statusCodes != null and !statusCodes.isEmpty()">
+                AND b.booking_status_code IN
+                <foreach close=")" collection="statusCodes" item="code" open="(" separator=",">
+                    #{code}
+                </foreach>
+            </if>
+        </where>
+    </select>
+</mapper>

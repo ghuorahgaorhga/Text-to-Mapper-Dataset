@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pilot1.mapper.HangarMapper">
+    <resultMap id="HangarWithPilotsResultMap_22eb490c-b4b3-4231-be87-32f1e121ab72" type="com.pilot1.entity.HangarEntity">
+        <id column="h_plane_name" property="planeName"/>
+        <result column="h_location" property="location"/>
+        <collection ofType="com.pilot1.entity.PilotskillsEntity" property="pilotskillsList">
+            <id column="ps_pilot_name" property="pilotName"/>
+            <result column="ps_age" property="age"/>
+        </collection>
+    </resultMap>
+
+    <select id="findHangarAndPilotsByLocation_2727e91b-ed4b-49b2-ba46-f72a240d9d46" parameterType="java.lang.String" resultMap="HangarWithPilotsResultMap_22eb490c-b4b3-4231-be87-32f1e121ab72">
+        SELECT
+            h.plane_name as h_plane_name,
+            h.location as h_location,
+            ps.pilot_name as ps_pilot_name,
+            ps.age as ps_age
+        FROM
+            Hangar h
+        LEFT JOIN
+            PilotSkills ps ON h.plane_name = ps.plane_name
+        WHERE
+            h.location = #{location}
+    </select>
+</mapper>

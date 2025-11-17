@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.documentmanagement.mapper.UsersMapper">
+
+  <select id="countLoggedInUsers_94415068-f776-46e5-bb56-80f5e8fe0394" parameterType="java.lang.String" resultType="java.lang.Integer">
+    SELECT count(*) FROM users WHERE user_login = #{userLogin}
+  </select>
+
+</mapper>

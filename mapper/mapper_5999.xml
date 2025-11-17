@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoccontrolsystems.mapper.EmployeesMapper">
+    <resultMap id="EmployeeWithDraftCopiesResultMap_2309562e-d2ea-4e4a-a73a-5b4081ebd650" type="com.credoccontrolsystems.entity.EmployeesEntity">
+        <id column="emp_id" property="employeeId"/>
+        <result column="emp_name" property="employeeName"/>
+        <collection ofType="com.credoccontrolsystems.entity.DraftCopiesEntity" property="draftCopiesList">
+            <result column="dc_doc_id" property="documentId"/>
+            <result column="dc_draft_num" property="draftNumber"/>
+            <result column="dc_copy_num" property="copyNumber"/>
+        </collection>
+    </resultMap>
+
+    <select id="findEmployeesByRolesWithDraftCopies_b39c3660-7cb5-424f-9b28-d198feb86c64" parameterType="map" resultMap="EmployeeWithDraftCopiesResultMap_2309562e-d2ea-4e4a-a73a-5b4081ebd650">
+        SELECT 
+            e.employee_id as emp_id,
+            e.employee_name as emp_name,
+            dc.document_id as dc_doc_id,
+            dc.draft_number as dc_draft_num,
+            dc.copy_number as dc_copy_num
+        FROM 
+            Employees e
+        LEFT JOIN Circulation_History ch ON e.employee_id = ch.employee_id
+        LEFT JOIN Draft_Copies dc ON ch.document_id = dc.document_id AND ch.draft_number = dc.draft_number AND ch.copy_number = dc.copy_number
+        <where>
+            <if test="roleCodes != null and !roleCodes.isEmpty()">
+                e.role_code IN 
+                <foreach close=")" collection="roleCodes" item="roleCode" open="(" separator=",">
+                    #{roleCode}
+                </foreach>
+            </if>
+        </where>
+        ORDER BY e.employee_id, dc.document_id, dc.draft_number, dc.copy_number
+    </select>
+</mapper>

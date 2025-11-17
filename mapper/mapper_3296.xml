@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackingsharetransactions.mapper.TransactionsMapper">
+	
+  
+	<select id="getAverageTransactionAmountByType_f95f3488-4d50-4fa3-bb31-3578bb233e23" resultMap="getAverageTransactionAmountByTypeMap_3b17c1be-d488-4d50-92ca-60f85350326b">
+    SELECT transaction_type_code, avg(amount_of_transaction)
+    FROM TRANSACTIONS 
+    GROUP BY transaction_type_code
+  </select>
+	
+
+	<resultMap id="getAverageTransactionAmountByTypeMap_3b17c1be-d488-4d50-92ca-60f85350326b" type="java.util.Map">
+		<result column="transaction_type_code" property="transcationTypeCode"/>
+		<result column="avg(amount_of_transaction)" property="avgAmountOfTransaction"/>
+	</resultMap>
+</mapper>

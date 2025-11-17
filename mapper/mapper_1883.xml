@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college1.mapper.ClassMapper">
+    <select id="countDistinctProfNumByCourseCode_1ea9cc73-d1a8-41c8-8884-ddcc297a6108" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT count(DISTINCT PROF_NUM) 
+        FROM CLASS 
+        WHERE CRS_CODE = #{courseCode}
+    </select>
+</mapper>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.schoolplayer.mapper.SchoolMapper">
+    <resultMap id="getLocationsAndNicknamesMap_44d0f998-4426-4587-8a77-c8be86be3b03" type="com.schoolplayer.entity.SchoolEntity">
+        <result column="Location" property="location"/>
+        <association javaType="com.schoolplayer.entity.SchoolDetailsEntity" property="schoolDetailsEntity">
+            <result column="Nickname" property="nickname"/>
+        </association>
+    </resultMap>
+    <select id="getLocationsAndNicknames_3c5a4fd2-8735-4e5b-a3cc-74785c57452e" resultMap="getLocationsAndNicknamesMap_44d0f998-4426-4587-8a77-c8be86be3b03">
+        SELECT T1.Location, T2.Nickname
+        FROM school AS T1
+        JOIN school_details AS T2 ON T1.School_ID = T2.School_ID
+    </select>
+</mapper>

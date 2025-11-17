@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.candidatepoll.mapper.CandidateMapper">
+    <select id="getHighestOpposeRatePollSource_d2a93b72-4cb3-4273-be9c-4955eaa5f3ec" resultType="java.lang.String">
+        SELECT poll_source
+        FROM candidate
+        ORDER BY oppose_rate DESC
+        LIMIT 1
+    </select>
+</mapper>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hr1.mapper.EmployeeMapper">
+    <resultMap id="getEmployeeAndCountryMap_1b48ebaa-6f54-485b-97ad-b4740b94eccc" type="com.hr1.entity.EmployeesEntity">
+        <result column="first_name" property="firstName"/>
+        <result column="last_name" property="lastName"/>
+        <result column="employee_id" property="employeeId"/>
+        <association javaType="com.hr1.entity.DepartmentsEntity" property="departmentsEntity">
+            <association javaType="com.hr1.entity.LocationsEntity" property="locationsEntity">
+                <association javaType="com.hr1.entity.CountriesEntity" property="countriesEntity">
+                    <result column="country_name" property="countryName"/>
+                </association>
+            </association>
+        </association>
+    </resultMap>
+
+    <select id="getEmployeeAndCountry_f89a5bc9-c6a3-4724-91eb-c0ee5fed3ceb" resultMap="getEmployeeAndCountryMap_1b48ebaa-6f54-485b-97ad-b4740b94eccc">
+        SELECT T1.first_name, T1.last_name, T1.employee_id, T4.country_name 
+        FROM employees AS T1 
+        JOIN departments AS T2 ON T1.department_id = T2.department_id 
+        JOIN locations AS T3 ON T2.location_id = T3.location_id 
+        JOIN countries AS T4 ON T3.country_id = T4.country_id
+    </select>
+</mapper>

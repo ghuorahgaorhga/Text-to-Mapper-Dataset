@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.scientist1.mapper.ProjectsMapper">
+  <select id="selectProjectsLongerThanAverage_9606b90f-8a26-4fba-8aa9-92b7f4c64ceb" resultType="java.lang.String">
+    SELECT name
+    FROM projects
+    WHERE hours &gt; (SELECT AVG(hours) FROM projects)
+  </select>
+</mapper>

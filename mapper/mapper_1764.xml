@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.loan1.mapper.BankMapper">
+    <select id="findBankBranchesByState_72c95a0b-b100-48ec-94fe-e4593b33236f" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT bname
+        FROM bank
+        WHERE state = #{state}
+    </select>
+</mapper>

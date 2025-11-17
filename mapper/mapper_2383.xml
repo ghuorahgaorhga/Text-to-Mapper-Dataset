@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.filmrank.mapper.FilmMapper">
+  <select id="getFilmWithHighestMarketEstimation_01bf3b5a-b4e7-48f1-83ad-7ecbc1f19073" resultType="java.lang.String">
+    SELECT t1.title
+    FROM film AS t1
+    JOIN film_market_estimation AS t2
+    ON t1.Film_ID = t2.Film_ID
+    ORDER BY high_estimate DESC
+    LIMIT 1
+  </select>
+</mapper>

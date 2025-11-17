@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dogkennels.mapper.ProfessionalsMapper">
+    <select id="countProfessionalsWithoutTreatments_54138a00-aa64-4560-88dc-0ed1dcaa03bd" resultType="java.lang.Integer">
+        SELECT count(*) 
+        FROM Professionals 
+        WHERE professional_id NOT IN ( 
+            SELECT professional_id FROM Treatments 
+        )
+    </select>
+</mapper>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.universitybasketball.mapper.UniversityMapper">
+    
+
+  
+    <select id="listAllSchoolsAndNicknames_ea022486-0ca1-4a1d-b501-ad62e8c564b2" resultMap="listAllSchoolsAndNicknamesMap_5813113b-f4eb-4214-870b-b67308aec171">
+    SELECT school, nickname FROM university ORDER BY founded
+  </select>
+    
+
+
+    <resultMap id="listAllSchoolsAndNicknamesMap_5813113b-f4eb-4214-870b-b67308aec171" type="com.universitybasketball.entity.UniversityEntity">
+        <result column="school" property="school"/>
+        <result column="nickname" property="nickname"/>
+    </resultMap>
+</mapper>

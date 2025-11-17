@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bbcchannels.mapper.ChannelMapper">
+    <select id="countChannelsByKeyword_8f24a30e-f0f0-4e7c-8d8c-54045da6f0d5" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT count(*) FROM channel WHERE internet LIKE '%' || #{keyword} || '%'
+    </select>
+</mapper>

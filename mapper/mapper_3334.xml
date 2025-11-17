@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crethemepark.mapper.StreetMarketsMapper">
+    
+
+  
+    <select id="selectMarketDetailsByTransport_c2b5694b-02be-4a51-a1b1-77e967737176" parameterType="java.util.Map" resultType="java.lang.String">
+    SELECT T1.Market_Details 
+    FROM Street_Markets AS T1 
+    JOIN TOURIST_ATTRACTIONS AS T2 
+    ON T1.Market_ID = T2.Tourist_Attraction_ID 
+    WHERE T2.How_to_Get_There = #{transportation1} 
+    OR T2.How_to_Get_There = #{transportation2}
+  </select>
+
+</mapper>

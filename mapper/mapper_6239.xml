@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.productcatalog.mapper.CatalogContentsMapper">
+    <resultMap id="productWithCatalogResultMap_0201ab4d-7b59-4fe7-861d-b1ceb0421a6e" type="com.productcatalog.entity.CatalogContentsEntity">
+        <id column="catalog_entry_id" property="catalogEntryId"/>
+        <result column="catalog_entry_name" property="catalogEntryName"/>
+        <result column="product_stock_number" property="productStockNumber"/>
+        <result column="price_in_dollars" property="priceInDollars"/>
+        <association javaType="com.productcatalog.entity.CatalogStructureEntity" property="catalogStructureEntity">
+            <association javaType="com.productcatalog.entity.CatalogsEntity" property="catalogsEntity">
+            <id column="c_catalog_id" property="catalogId"/>
+            <result column="catalog_name" property="catalogName"/>
+            <result column="catalog_publisher" property="catalogPublisher"/>
+            </association>
+        </association>
+    </resultMap>
+
+    <select id="findProductsByFlexibleCriteria_9e69fe5d-7fbe-4626-bb40-81bb0b6015bf" parameterType="map" resultMap="productWithCatalogResultMap_0201ab4d-7b59-4fe7-861d-b1ceb0421a6e">
+        SELECT
+            cc.catalog_entry_id, cc.catalog_entry_name, cc.product_stock_number, cc.price_in_dollars,
+            c.catalog_id as c_catalog_id, c.catalog_name, c.catalog_publisher
+        FROM
+            Catalog_Contents cc
+        JOIN
+            Catalog_Structure cs ON cc.catalog_level_number = cs.catalog_level_number
+        JOIN
+            Catalogs c ON cs.catalog_id = c.catalog_id
+        <where>
+            <if test="publisher != null and publisher != ''">
+                c.catalog_publisher = #{publisher}
+            </if>
+            <choose>
+                <when test="minPrice != null and maxPrice != null">
+                    AND cc.price_in_dollars BETWEEN #{minPrice} AND #{maxPrice}
+                </when>
+                <when test="entryName != null and entryName != ''">
+                    AND cc.catalog_entry_name LIKE '%' || #{entryName} || '%'
+                </when>
+            </choose>
+        </where>
+    </select>
+</mapper>

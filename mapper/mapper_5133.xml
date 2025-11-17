@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.districtspokesman.mapper.SpokesmanMapper">
+    
+    
+    <select id="findAllSpokesmanNamesAndSpeachTitles_537b5f00-cc10-4e5d-a522-0452bd4cc770" resultMap="findAllSpokesmanNamesAndSpeachTitlesMap_9c8c57c7-8885-4812-80ad-499d355b2491">
+        SELECT name, speach_title FROM spokesman
+    </select>
+    
+
+    <resultMap id="findAllSpokesmanNamesAndSpeachTitlesMap_9c8c57c7-8885-4812-80ad-499d355b2491" type="com.districtspokesman.entity.SpokesmanEntity">
+        <result column="name" property="name"/>
+        <result column="speach_title" property="speachTitle"/>
+    </resultMap>
+</mapper>

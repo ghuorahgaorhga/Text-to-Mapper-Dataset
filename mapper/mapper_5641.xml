@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.advertisingagencies.mapper.AgencyMapper">
+    
+    
+    <select id="getAgencyWithMostStaff_16d0ae62-d6b9-470b-ab9a-86a981b7220d" resultMap="getAgencyWithMostStaffMap_9c14499c-07c6-487a-9729-ea0e26992e0e">
+        SELECT T1.agency_id, T2.agency_details
+        FROM Staff AS T1
+        JOIN Agencies AS T2 ON T1.agency_id = T2.agency_id
+        GROUP BY T1.agency_id
+        ORDER BY count(*) DESC
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="getAgencyWithMostStaffMap_9c14499c-07c6-487a-9729-ea0e26992e0e" type="com.advertisingagencies.entity.AgenciesEntity">
+        <result column="agency_id" property="agencyId"/>
+        <result column="agency_details" property="agencyDetails"/>
+    </resultMap>
+</mapper>

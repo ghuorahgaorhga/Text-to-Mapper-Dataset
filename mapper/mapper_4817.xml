@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.restaurantbills.mapper.CustomerMapper">
+    
+
+    
+    <select id="selectNationalitiesAndCardCredits_eb622a0f-c16d-4396-a99d-024b65e8d82c" resultMap="selectNationalitiesAndCardCreditsMap_e64b86d7-d27c-4f20-98f2-22d2ae4318fe">
+        SELECT Nationality, Card_Credit
+        FROM customer
+    </select>
+    
+
+
+    <resultMap id="selectNationalitiesAndCardCreditsMap_e64b86d7-d27c-4f20-98f2-22d2ae4318fe" type="com.restaurantbills.entity.CustomerEntity">
+        <result column="Nationality" property="nationality"/>
+        <result column="Card_Credit" property="cardCredit"/>
+    </resultMap>
+</mapper>

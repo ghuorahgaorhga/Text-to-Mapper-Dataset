@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.studenttranscriptstracking.mapper.CoursesEntityMapper">
+    <resultMap id="CourseResultMap_15fdf749-736e-4436-a9e7-01c3c9c8973d" type="com.studenttranscriptstracking.entity.CoursesEntity">
+        <id column="course_id" property="courseId"/>
+        <result column="course_name" property="courseName"/>
+        <result column="course_description" property="courseDescription"/>
+    </resultMap>
+
+    <select id="findCoursesByNamesWithDynamicSort_15eeb9b4-5ceb-4393-90f6-caadc2901183" parameterType="map" resultMap="CourseResultMap_15fdf749-736e-4436-a9e7-01c3c9c8973d">
+        SELECT
+            course_id, course_name, course_description
+        FROM
+            Courses
+        <where>
+            <if test="courseNames != null and !courseNames.isEmpty()">
+                course_name IN
+                <foreach close=")" collection="courseNames" item="name" open="(" separator=",">
+                    #{name}
+                </foreach>
+            </if>
+        </where>
+        <choose>
+            <when test="orderBy == 'name'">
+                ORDER BY course_name ASC
+            </when>
+            <otherwise>
+                ORDER BY course_id DESC
+            </otherwise>
+        </choose>
+    </select>
+</mapper>

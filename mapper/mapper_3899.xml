@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.culturecompany.mapper.MovieMapper">
+    
+    
+    <select id="getMovieWithHighestGrossBeforeYear_3c002ad0-adb7-4b88-b9e4-1fefd4f3663c" parameterType="java.lang.Integer" resultMap="getMovieWithHighestGrossBeforeYearMap_7cb4b7c5-673b-4886-9e4c-9bfdcedff116">
+        SELECT title, director
+        FROM movie
+        WHERE year &lt;= #{year}
+        ORDER BY gross_worldwide DESC
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="getMovieWithHighestGrossBeforeYearMap_7cb4b7c5-673b-4886-9e4c-9bfdcedff116" type="com.culturecompany.entity.MovieEntity">
+        <result column="title" property="title"/>
+        <result column="director" property="director"/>
+    </resultMap>
+</mapper>

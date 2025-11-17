@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackingsharetransactions.mapper.TransactionsMapper">
+	
+
+    
+	<select id="getAverageAmountOfTransactionsByLots_8d082053-ab3e-4c81-990d-3b825ed9d12a" resultMap="getAverageAmountOfTransactionsByLotsMap_5d9f7910-c1f2-42f6-a3cc-839bcb0cfed7">
+        SELECT T2.lot_id,  avg(amount_of_transaction)
+        FROM TRANSACTIONS AS T1 
+        JOIN Transactions_Lots AS T2 ON T1.transaction_id  =  T2.transaction_id 
+        GROUP BY T2.lot_id 
+        ORDER BY avg(amount_of_transaction)
+    </select>
+	
+
+
+	<resultMap id="getAverageAmountOfTransactionsByLotsMap_5d9f7910-c1f2-42f6-a3cc-839bcb0cfed7" type="java.util.Map">
+		<result column="lot_id" property="lotId"/>
+		<result column="avg(amount_of_transaction)" property="avgAmountOfTransaction"/>
+	</resultMap>
+</mapper>

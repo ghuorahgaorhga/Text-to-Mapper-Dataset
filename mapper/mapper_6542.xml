@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college1.mapper.CourseEntityMapper">
+    <resultMap id="CourseWithPrerequisitesResultMap_3d76eb21-969d-438e-aed9-2b26a411abca" type="com.college1.entity.CourseEntity">
+        <id column="crs_code" property="crsCode"/>
+        <result column="crs_description" property="crsDescription"/>
+        <collection ofType="com.college1.entity.ClassEntity" property="classList">
+            <id column="class_code" property="classCode"/>
+            <result column="class_section" property="classSection"/>
+            <association javaType="com.college1.entity.EmployeeEntity" property="employeeEntity">
+                 <result column="prof_lname" property="empLname"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findCourseAndClasses_315486db-b00d-4ac7-a92f-e8b65c5e1e42" parameterType="map" resultMap="CourseWithPrerequisitesResultMap_3d76eb21-969d-438e-aed9-2b26a411abca">
+        SELECT
+            co.CRS_CODE as crs_code,
+            co.CRS_DESCRIPTION as crs_description,
+            cl.CLASS_CODE as class_code,
+            cl.CLASS_SECTION as class_section,
+            e.EMP_LNAME as prof_lname
+        FROM
+            COURSE co
+        LEFT JOIN
+            CLASS cl ON co.CRS_CODE = cl.CRS_CODE
+        LEFT JOIN
+            EMPLOYEE e ON cl.PROF_NUM = e.EMP_NUM
+        <where>
+            co.DEPT_CODE = #{deptCode}
+            <choose>
+                <when test="creditFilter == 'high'">
+                    AND co.CRS_CREDIT &gt; 3.0
+                </when>
+                <when test="creditFilter == 'low'">
+                    AND co.CRS_CREDIT &lt;= 3.0
+                </when>
+            </choose>
+        </where>
+    </select>
+</mapper>

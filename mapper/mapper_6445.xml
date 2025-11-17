@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer1.mapper.PlayerEntityMapper">
+    <resultMap id="PlayerWithAttributesResultMap_5b3db471-ab13-4e77-b250-0412a85f2b5e" type="com.soccer1.entity.PlayerEntity">
+        <id column="player_id" property="id"/>
+        <result column="player_api_id" property="playerApiId"/>
+        <result column="player_name" property="playerName"/>
+        <result column="player_fifa_api_id" property="playerFifaApiId"/>
+        <result column="birthday" property="birthday"/>
+        <result column="height" property="height"/>
+        <result column="weight" property="weight"/>
+        <collection ofType="com.soccer1.entity.PlayerAttributesEntity" property="playerAttributesList">
+            <id column="attr_id" property="id"/>
+            <result column="attr_player_fifa_api_id" property="playerFifaApiId"/>
+            <result column="player_api_id" property="playerApiId"/>
+            <result column="attr_date" property="date"/>
+            <result column="overall_rating" property="overallRating"/>
+            <result column="potential" property="potential"/>
+            <result column="preferred_foot" property="preferredFoot"/>
+        </collection>
+    </resultMap>
+
+    <select id="findPlayersWithAttributes_d4c2cdd3-c22f-402e-aded-28a6dcc6a343" parameterType="map" resultMap="PlayerWithAttributesResultMap_5b3db471-ab13-4e77-b250-0412a85f2b5e">
+        SELECT
+            p.id as player_id, p.player_api_id, p.player_name, p.player_fifa_api_id, p.birthday, p.height, p.weight,
+            pa.id as attr_id, pa.date as attr_date, pa.overall_rating, pa.potential, pa.preferred_foot, pa.player_fifa_api_id as attr_player_fifa_api_id
+        FROM
+            Player p
+        LEFT JOIN
+            Player_Attributes pa ON p.player_api_id = pa.player_api_id
+        <where>
+            <if test="playerName != null and playerName != ''">
+                p.player_name LIKE #{playerName}
+            </if>
+            <if test="preferredFoot != null and preferredFoot != ''">
+                AND pa.preferred_foot = #{preferredFoot}
+            </if>
+        </where>
+        ORDER BY p.player_name, pa.date DESC
+    </select>
+</mapper>

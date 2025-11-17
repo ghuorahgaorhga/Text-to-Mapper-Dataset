@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackingsharetransactions.mapper.InvestorsMapper">
+    <resultMap id="InvestorWithTransactionsResultMap_1360e3ad-9a4c-43a1-89cf-713c6e912736" type="com.trackingsharetransactions.entity.InvestorsEntity">
+        <id column="inv_investor_id" property="investorId"/>
+        <result column="inv_investor_details" property="investorDetails"/>
+        <collection ofType="com.trackingsharetransactions.entity.TransactionsEntity" property="transactionsList" resultMap="TransactionDetailsResultMap_046ead36-23da-479b-99cd-68272819b254"/>
+    </resultMap>
+
+    <resultMap id="TransactionDetailsResultMap_046ead36-23da-479b-99cd-68272819b254" type="com.trackingsharetransactions.entity.TransactionsEntity">
+        <id column="trans_transaction_id" property="transactionId"/>
+        <result column="trans_type_code" property="transactionTypeCode"/>
+        <result column="trans_date" property="dateOfTransaction"/>
+        <result column="trans_amount" property="amountOfTransaction"/>
+        <result column="trans_share_count" property="shareCount"/>
+        <discriminator column="trans_type_code" javaType="java.lang.String">
+            <case resultMap="SaleTransactionResultMap_d623b563-041b-4c51-9692-be1e2d9f2836" value="SALE"/>
+            <case resultMap="PurchaseTransactionResultMap_95b94ce4-05ec-4c50-aec6-daadcd310a81" value="PUR"/>
+        </discriminator>
+    </resultMap>
+
+    <resultMap extends="TransactionDetailsResultMap_046ead36-23da-479b-99cd-68272819b254" id="SaleTransactionResultMap_d623b563-041b-4c51-9692-be1e2d9f2836" type="com.trackingsharetransactions.entity.TransactionsEntity">
+        <association javaType="com.trackingsharetransactions.entity.SalesEntity" property="salesEntity">
+            <id column="sales_trans_id" property="salesTransactionId"/>
+            <result column="sales_details" property="salesDetails"/>
+        </association>
+    </resultMap>
+
+    <resultMap extends="TransactionDetailsResultMap_046ead36-23da-479b-99cd-68272819b254" id="PurchaseTransactionResultMap_95b94ce4-05ec-4c50-aec6-daadcd310a81" type="com.trackingsharetransactions.entity.TransactionsEntity">
+        <association javaType="com.trackingsharetransactions.entity.PurchasesEntity" property="purchasesEntity">
+            <id column="pur_trans_id" property="purchaseTransactionId"/>
+            <result column="pur_details" property="purchaseDetails"/>
+        </association>
+    </resultMap>
+
+    <select id="findInvestorWithTransactionDetailsById_ee0cb6fb-2cf8-4e08-b875-88a699f14e95" parameterType="java.lang.Integer" resultMap="InvestorWithTransactionsResultMap_1360e3ad-9a4c-43a1-89cf-713c6e912736">
+        SELECT
+            i.investor_id as inv_investor_id,
+            i.Investor_details as inv_investor_details,
+            t.transaction_id as trans_transaction_id,
+            t.transaction_type_code as trans_type_code,
+            t.date_of_transaction as trans_date,
+            t.amount_of_transaction as trans_amount,
+            t.share_count as trans_share_count,
+            s.sales_transaction_id as sales_trans_id,
+            s.sales_details as sales_details,
+            p.purchase_transaction_id as pur_trans_id,
+            p.purchase_details as pur_details
+        FROM
+            Investors i
+        LEFT JOIN Transactions t ON i.investor_id = t.investor_id
+        LEFT JOIN Sales s ON t.transaction_id = s.sales_transaction_id AND t.transaction_type_code = 'SALE'
+        LEFT JOIN Purchases p ON t.transaction_id = p.purchase_transaction_id AND t.transaction_type_code = 'PUR'
+        WHERE
+            i.investor_id = #{investorId}
+    </select>
+</mapper>

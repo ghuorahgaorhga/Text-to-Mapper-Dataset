@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.battledeath.mapper.ShipMapper">
+    
+
+    
+    <select id="selectShipCausedMostInjuries_6a912cd7-4cb5-4d24-ad09-8efcba340201" resultMap="selectShipCausedMostInjuriesMap_7a8712bc-d4bd-4d5a-bfc2-03430957ed0f">
+        SELECT T2.id, T2.name
+        FROM death AS T1 
+        JOIN ship AS T2 ON T1.caused_by_ship_id = T2.id 
+        GROUP BY T2.id 
+        ORDER BY COUNT(*) DESC 
+        LIMIT 1
+    </select>
+    
+
+
+    <resultMap id="selectShipCausedMostInjuriesMap_7a8712bc-d4bd-4d5a-bfc2-03430957ed0f" type="com.battledeath.entity.ShipEntity">
+        <result column="id" property="id"/>
+        <result column="name" property="name"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music4.mapper.ArtistMapper">
+  <select id="getFamousTitlesByArtist_73191ca2-194b-4050-b59f-2a8d61761159" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT Famous_Title FROM artist WHERE Artist = #{artistName}
+  </select>
+</mapper>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.partyhost.mapper.HostMapper">
+    
+  
+    <select id="getOldestHost_a92f1799-4a71-4f98-97ba-d00eeb8845b3" resultMap="getOldestHostMap_7a67b9ab-47f0-4e05-ab66-8bd03a9d2994">
+    SELECT Name , Nationality FROM HOST ORDER BY Age DESC LIMIT 1
+  </select>
+    
+
+    <resultMap id="getOldestHostMap_7a67b9ab-47f0-4e05-ab66-8bd03a9d2994" type="com.partyhost.entity.HostEntity">
+        <result column="name" property="name"/>
+        <result column="nationality" property="nationality"/>
+    </resultMap>
+</mapper>

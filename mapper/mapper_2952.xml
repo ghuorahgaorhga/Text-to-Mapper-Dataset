@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music2.mapper.AlbumsMapper">
+    <resultMap id="selectAlbumsByYearMap_5624816b-6903-4c3e-a2d9-07bc576320bc" type="com.music2.entity.AlbumsEntity">
+        <result column="AId" property="aId"/>
+        <result column="Title" property="title"/>
+        <result column="Year" property="year"/>
+        <result column="Label" property="label"/>
+        <result column="Type" property="type"/>
+    </resultMap>
+    <select id="selectAlbumsByYear_4ecd4ecf-bea8-4dc7-aae6-56e45a6c535c" parameterType="java.lang.Integer" resultMap="selectAlbumsByYearMap_5624816b-6903-4c3e-a2d9-07bc576320bc">
+        SELECT * FROM Albums WHERE YEAR = #{year}
+    </select>
+    
+
+</mapper>

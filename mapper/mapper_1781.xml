@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.loan1.mapper.LoanMapper">
+    <select id="selectCustomerWithHighestLoan_7ca8a92a-7c15-4a6f-ac60-2dc83ab50bb8" resultType="java.lang.String">
+        SELECT T1.cust_name
+        FROM customer AS T1
+        JOIN loan AS T2 ON T1.cust_id = T2.cust_id
+        GROUP BY T1.cust_name
+        ORDER BY sum(T2.amount) DESC
+        LIMIT 1
+    </select>
+</mapper>

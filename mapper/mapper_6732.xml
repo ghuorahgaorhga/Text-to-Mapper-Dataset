@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pilot1.mapper.PilotSkillsMapper">
+    <resultMap id="PilotWithHangarResultMap_a4bcaf43-1cb5-42f8-9458-d60d7c9cf1d2" type="com.pilot1.entity.PilotskillsEntity">
+        <id column="ps_pilot_name" property="pilotName"/>
+        <result column="ps_plane_name" property="planeName"/>
+        <result column="ps_age" property="age"/>
+        <association javaType="com.pilot1.entity.HangarEntity" property="hangarEntity">
+            <result column="h_plane_name" property="planeName"/>
+            <result column="h_location" property="location"/>
+        </association>
+    </resultMap>
+
+    <select id="findPilotsWithHangarInfo_f6658f64-78c6-4a82-b544-b66ad8a2999b" parameterType="map" resultMap="PilotWithHangarResultMap_a4bcaf43-1cb5-42f8-9458-d60d7c9cf1d2">
+        SELECT
+            ps.pilot_name as ps_pilot_name,
+            ps.plane_name as ps_plane_name,
+            ps.age as ps_age,
+            h.plane_name as h_plane_name,
+            h.location as h_location
+        FROM
+            PilotSkills ps
+        LEFT JOIN
+            Hangar h ON ps.plane_name = h.plane_name
+        <where>
+            <if test="minAge != null">
+                ps.age &gt;= #{minAge}
+            </if>
+            <if test="planeName != null and planeName != ''">
+                AND ps.plane_name = #{planeName}
+            </if>
+        </where>
+    </select>
+</mapper>

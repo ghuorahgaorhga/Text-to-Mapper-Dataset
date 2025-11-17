@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college1.mapper.StudentMapper">
+  
+  <select id="selectDepartmentOfStudentWithLowestGPA_0f93d674-e129-4302-9bc7-6c5e487cb80a" resultType="java.lang.String">
+    SELECT T2.dept_name
+    FROM student AS T1 
+    JOIN department AS T2 ON T1.dept_code = T2.dept_code
+    ORDER BY T1.stu_gpa 
+    LIMIT 1
+  </select>
+
+</mapper>

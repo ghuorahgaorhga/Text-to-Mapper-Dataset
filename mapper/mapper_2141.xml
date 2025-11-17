@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.baseball1.mapper.HallOfFameMapper">
+    <select id="selectYearWithLeastInductions_2e66d095-27cb-4b76-9977-35b83453c7a2" resultType="java.lang.Integer">
+        SELECT yearid
+        FROM hall_of_fame
+        GROUP BY yearid
+        ORDER BY count(*) ASC
+        LIMIT 1;
+    </select>
+</mapper>

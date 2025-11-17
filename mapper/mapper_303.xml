@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.store1.mapper.CustomerMapper">
+	
+    
+	<select id="getTop10CustomersByGrossSales_8308b3e0-02c3-46ab-8fc9-609d15a738ab" resultMap="getTop10CustomersByGrossSalesMap_3fd75e26-8b2d-45cb-ade8-6614963026c0">
+      SELECT T1.first_name, T1.last_name, SUM(T2.total)
+      FROM customers AS T1
+      JOIN invoices AS T2 ON T2.customer_id = T1.id
+      GROUP BY T1.id
+      ORDER BY SUM(T2.total) DESC
+      LIMIT 10;
+    </select>
+	
+  
+	<resultMap id="getTop10CustomersByGrossSalesMap_3fd75e26-8b2d-45cb-ade8-6614963026c0" type="java.util.Map">
+		<result column="first_name" property="firstName"/>
+		<result column="last_name" property="lastName"/>
+		<result column="SUM(T2.total)" property="totalGrossSales"/>
+	</resultMap>
+</mapper>

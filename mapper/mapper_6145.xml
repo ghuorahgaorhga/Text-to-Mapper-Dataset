@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.medicineenzymeinteraction.mapper.MedicineMapper">
+    <resultMap id="MedicineByApprovalAndEnzymeLocationResultMap_47ff50a6-85fb-4cc1-9257-7be91a4e172e" type="com.medicineenzymeinteraction.entity.MedicineEntity">
+        <id column="med_id" property="id"/>
+        <result column="med_name" property="name"/>
+        <result column="med_trade_name" property="tradeName"/>
+        <result column="med_fda_approved" property="fDAApproved"/>
+    </resultMap>
+
+    <select id="findMedicinesByApprovalAndEnzymeLocation_f289c504-c1f6-49b9-b12f-fba9e8ca58e0" parameterType="map" resultMap="MedicineByApprovalAndEnzymeLocationResultMap_47ff50a6-85fb-4cc1-9257-7be91a4e172e">
+        SELECT DISTINCT
+            m.id as med_id,
+            m.name as med_name,
+            m.Trade_Name as med_trade_name,
+            m.FDA_approved as med_fda_approved
+        FROM
+            medicine m
+        INNER JOIN
+            medicine_enzyme_interaction mei ON m.id = mei.medicine_id
+        INNER JOIN
+            enzyme e ON mei.enzyme_id = e.id
+        <where>
+            <if test="isFdaApproved != null and isFdaApproved == 'Yes'">
+                m.FDA_approved = 'Yes'
+            </if>
+            <if test="isFdaApproved != null and isFdaApproved == 'No'">
+                m.FDA_approved = 'No'
+            </if>
+            <if test="enzymeLocations != null and !enzymeLocations.isEmpty()">
+                AND e.Location IN
+                <foreach close=")" collection="enzymeLocations" item="loc" open="(" separator=",">
+                    #{loc}
+                </foreach>
+            </if>
+        </where>
+        ORDER BY m.name
+    </select>
+</mapper>

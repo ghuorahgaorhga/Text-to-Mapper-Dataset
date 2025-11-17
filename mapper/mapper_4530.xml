@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ecommerce.mapper.ShipmentsMapper">
+    
+    
+    <select id="getShipments_8a78344a-4f5d-44de-8534-0267ae6b8527" resultMap="getShipmentsMap_e0d13579-c000-4f7b-a2cf-95c05ef4b2fd">
+        SELECT shipment_tracking_number, shipment_date FROM Shipments
+    </select>
+    
+
+    <resultMap id="getShipmentsMap_e0d13579-c000-4f7b-a2cf-95c05ef4b2fd" type="com.ecommerce.entity.ShipmentsEntity">
+        <result column="shipment_tracking_number" property="shipmentTrackingNumber"/>
+        <result column="shipment_date" property="shipmentDate"/>
+    </resultMap>
+</mapper>

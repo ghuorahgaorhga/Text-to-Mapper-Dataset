@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.epinions1.mapper.UseracctMapper">
+    <select id="findUsersWithoutReview_698ccceb-240a-4894-b445-1425d177acfe" resultType="java.lang.String">
+        SELECT name FROM useracct WHERE u_id NOT IN (SELECT u_id FROM review)
+    </select>
+</mapper>

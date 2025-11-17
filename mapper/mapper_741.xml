@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer1.mapper.PlayerMapper">
+
+    <select id="selectLeftFootedPlayersWithRatings_adc5a4eb-2e86-4059-a58a-032667fe264f" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT DISTINCT T1.player_name
+        FROM Player AS T1
+        JOIN Player_Attributes AS T2
+        ON T1.player_api_id = T2.player_api_id
+        WHERE T2.preferred_foot = #{preferredFoot}
+        AND T2.overall_rating &gt;= #{minRating}
+        AND T2.overall_rating &lt;= #{maxRating}
+    </select>
+
+</mapper>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.studentassessment.mapper.CoursesMapper">
+    <select id="selectMostRegisteredCourse_942fb9e3-a390-4234-a1c9-83b401be600e" resultType="java.lang.String">
+        SELECT T1.course_name 
+        FROM courses AS T1
+        JOIN student_course_registrations AS T2 
+        ON T1.course_id = T2.course_Id 
+        GROUP BY T1.course_id 
+        ORDER BY count(*) DESC 
+        LIMIT 1
+    </select>
+</mapper>

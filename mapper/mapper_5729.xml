@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sportscompetition.mapper.ClubMapper">
+    <resultMap id="ClubWithPlayersAndRankMap_82da0d31-b0a2-439e-9e57-df01a4b8a7c8" type="com.sportscompetition.entity.ClubEntity">
+        <id column="c_club_id" property="clubId"/>
+        <result column="c_name" property="name"/>
+        <result column="c_region" property="region"/>
+        <result column="c_start_year" property="startYear"/>
+        <association javaType="com.sportscompetition.entity.ClubRankEntity" property="clubRankEntity">
+            <result column="cr_rank" property="rank"/>
+            <result column="cr_gold" property="gold"/>
+            <result column="cr_silver" property="silver"/>
+            <result column="cr_bronze" property="bronze"/>
+            <result column="cr_total" property="total"/>
+        </association>
+        <collection ofType="com.sportscompetition.entity.PlayerEntity" property="playerList">
+            <id column="p_player_id" property="playerId"/>
+            <result column="p_name" property="name"/>
+            <result column="p_position" property="position"/>
+            <result column="p_points" property="points"/>
+        </collection>
+    </resultMap>
+
+    <select id="findClubsByRegionAndRank_f954f7f0-e451-4071-99b9-05217da705ff" parameterType="map" resultMap="ClubWithPlayersAndRankMap_82da0d31-b0a2-439e-9e57-df01a4b8a7c8">
+        SELECT
+            c.Club_ID as c_club_id, c.name as c_name, c.Region as c_region, c.Start_year as c_start_year,
+            cr.Rank as cr_rank, cr.Gold as cr_gold, cr.Silver as cr_silver, cr.Bronze as cr_bronze, cr.Total as cr_total,
+            p.Player_ID as p_player_id, p.name as p_name, p.Position as p_position, p.Points as p_points
+        FROM
+            club c
+        LEFT JOIN club_rank cr ON c.Club_ID = cr.Club_ID
+        LEFT JOIN player p ON c.Club_ID = p.Club_ID
+        <where>
+            <if test="region != null and region != ''">
+                c.Region = #{region}
+            </if>
+            <if test="minTotalMedals != null">
+                AND cr.Total &gt; #{minTotalMedals}
+            </if>
+        </where>
+        ORDER BY c.name, p.name
+    </select>
+</mapper>

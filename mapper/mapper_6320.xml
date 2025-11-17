@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wedding.mapper.ChurchMapper">
+    <resultMap id="ChurchWithWeddingsResultMap_950b66c3-e537-4862-bc28-3c0759a5e110" type="com.wedding.entity.ChurchEntity">
+        <id column="church_id" property="churchId"/>
+        <result column="church_name" property="name"/>
+        <result column="church_organized_by" property="organizedBy"/>
+        <collection ofType="com.wedding.entity.WeddingEntity" property="weddingList">
+            <result column="wedding_year" property="year"/>
+            <association javaType="com.wedding.entity.PeopleEntity" property="malePeopleEntity">
+                <id column="male_id" property="peopleId"/>
+                <result column="male_name" property="name"/>
+            </association>
+            <association javaType="com.wedding.entity.PeopleEntity" property="femalePeopleEntity">
+                <id column="female_id" property="peopleId"/>
+                <result column="female_name" property="name"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findChurchAndWeddingsById_1059124e-f1a5-4d15-bbdd-bb74f64937d0" parameterType="java.lang.Integer" resultMap="ChurchWithWeddingsResultMap_950b66c3-e537-4862-bc28-3c0759a5e110">
+        SELECT
+            c.Church_ID as church_id,
+            c.Name as church_name,
+            c.Organized_by as church_organized_by,
+            w.Year as wedding_year,
+            p_male.People_ID as male_id,
+            p_male.Name as male_name,
+            p_female.People_ID as female_id,
+            p_female.Name as female_name
+        FROM
+            church c
+        LEFT JOIN wedding w ON c.Church_ID = w.Church_ID
+        LEFT JOIN people p_male ON w.Male_ID = p_male.People_ID
+        LEFT JOIN people p_female ON w.Female_ID = p_female.People_ID
+        WHERE
+            c.Church_ID = #{churchId}
+    </select>
+</mapper>

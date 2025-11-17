@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.universitybasketball.mapper.UniversityMapper">
+	
+
+    
+	<select id="findUniversitiesByEnrollment_0b1be8f0-ee3b-4ba2-9ec6-c66d3ee0fa9b" parameterType="java.lang.Integer" resultMap="findUniversitiesByEnrollmentMap_8a018edb-7a2f-4a92-9741-ce4b814a3457">
+        SELECT count(*), affiliation
+        FROM university 
+        WHERE enrollment &gt; #{enrollment}
+        GROUP BY affiliation
+    </select>
+	
+
+
+	<resultMap id="findUniversitiesByEnrollmentMap_8a018edb-7a2f-4a92-9741-ce4b814a3457" type="java.util.Map">
+		<result column="count(*)" property="universityCount"/>
+		<result column="affiliation" property="affiliation"/>
+	</resultMap>
+</mapper>

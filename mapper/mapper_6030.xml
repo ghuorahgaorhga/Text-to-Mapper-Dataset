@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cityrecord.mapper.CityMapper">
+    <resultMap id="CityWithTemperatureMap_39d4689c-7134-4430-9a1e-81f5129320c1" type="com.cityrecord.entity.CityEntity">
+        <id column="c_city_id" property="cityId"/>
+        <result column="c_city" property="city"/>
+        <result column="c_hanzi" property="hanzi"/>
+        <result column="c_regional_population" property="regionalPopulation"/>
+        <association javaType="com.cityrecord.entity.TemperatureEntity" property="temperatureEntity">
+            <id column="t_city_id" property="cityId"/>
+            <result column="t_jan" property="jan"/>
+            <result column="t_feb" property="feb"/>
+        </association>
+    </resultMap>
+
+    <select id="findCitiesByNamesInBatch_786e588c-6159-4939-8d8f-94f7696424b4" parameterType="java.util.List" resultMap="CityWithTemperatureMap_39d4689c-7134-4430-9a1e-81f5129320c1">
+        SELECT
+            c.City_ID as c_city_id, c.City as c_city, c.Hanzi as c_hanzi, c.Regional_Population as c_regional_population,
+            t.City_ID as t_city_id, t.Jan as t_jan, t.Feb as t_feb
+        FROM
+            city c
+        LEFT JOIN
+            temperature t ON c.City_ID = t.City_ID
+        WHERE
+            c.City IN
+        <foreach close=")" collection="list" item="cityName" open="(" separator=",">
+            #{cityName}
+        </foreach>
+    </select>
+</mapper>

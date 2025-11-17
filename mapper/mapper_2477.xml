@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackinggrantsforresearch.mapper.ProjectStaffMapper">
+    
+  
+    <select id="getDateFromOfFirstStaff_f7f33355-6bfa-4627-b0e7-e6e4267f7311" resultType="java.lang.String">
+    SELECT date_from 
+    FROM Project_Staff 
+    ORDER BY date_from ASC 
+    LIMIT 1
+  </select>
+</mapper>

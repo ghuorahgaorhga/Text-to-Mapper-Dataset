@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.insuranceandeclaims.mapper.ClaimHeadersEntityMapper">
+    <resultMap id="ClaimHeaderWithDocumentsAndStaffMap_86d9c272-08d7-4426-badb-46df58ec6db3" type="com.insuranceandeclaims.entity.ClaimHeadersEntity">
+        <id column="claim_header_id" property="claimHeaderId"/>
+        <result column="claim_status_code" property="claimStatusCode"/>
+        <collection ofType="com.insuranceandeclaims.entity.ClaimsDocumentsEntity" property="claimsDocumentsList">
+            <id column="claim_id" property="claimId"/>
+            <result column="document_type_code" property="documentTypeCode"/>
+            <result column="created_date" property="createdDate"/>
+            <association javaType="com.insuranceandeclaims.entity.StaffEntity" property="staffEntity">
+                <id column="staff_id" property="staffId"/>
+                <result column="staff_details" property="staffDetails"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findClaimWithDocumentsAndStaff_0dc4795e-8dae-41e2-b277-e8f4d13025b2" parameterType="java.lang.Integer" resultMap="ClaimHeaderWithDocumentsAndStaffMap_86d9c272-08d7-4426-badb-46df58ec6db3">
+        SELECT
+            ch.Claim_Header_ID AS claim_header_id,
+            ch.Claim_Status_Code AS claim_status_code,
+            cd.Claim_ID AS claim_id,
+            cd.Document_Type_Code AS document_type_code,
+            cd.Created_Date AS created_date,
+            s.Staff_ID AS staff_id,
+            s.Staff_Details AS staff_details
+        FROM Claim_Headers ch
+        LEFT JOIN Claims_Documents cd ON ch.Claim_Header_ID = cd.Claim_ID
+        LEFT JOIN Staff s ON cd.Created_by_Staff_ID = s.Staff_ID
+        WHERE ch.Claim_Header_ID = #{claimId}
+    </select>
+</mapper>

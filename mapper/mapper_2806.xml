@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.storeproduct.dao.StoreMapper">
+    <select id="findDistrictsWithCityMallAndVillageStore_53f32411-5a2c-449f-b4ea-e446d954b844" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT t3.District_name
+        FROM store AS t1
+        JOIN store_district AS t2 ON t1.store_id = t2.store_id
+        JOIN district AS t3 ON t2.district_id = t3.district_id
+        WHERE t1.Type = #{type1}
+        INTERSECT
+        SELECT t3.District_name
+        FROM store AS t1
+        JOIN store_district AS t2 ON t1.store_id = t2.store_id
+        JOIN district AS t3 ON t2.district_id = t3.district_id
+        WHERE t1.Type = #{type2}
+    </select>
+</mapper>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music1.mapper.GenreMapper">
+    <resultMap id="GenreResultMap_dd2c4fb5-21c5-4d7d-8c0f-e36784633b92" type="com.music1.entity.GenreEntity">
+        <result column="g_name" property="gName"/>
+        <result column="rating" property="rating"/>
+    </resultMap>
+
+    <select id="listAllGenres_49a13eb8-1180-4a76-bf06-8754cb80b6d4" resultMap="GenreResultMap_dd2c4fb5-21c5-4d7d-8c0f-e36784633b92">
+        SELECT g_name , rating 
+        FROM genre 
+        ORDER BY g_name
+    </select>
+</mapper>

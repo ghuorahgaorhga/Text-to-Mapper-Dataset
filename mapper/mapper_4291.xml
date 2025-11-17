@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.voter1.mapper.AreaCodeStateMapper">
+    <select id="findMostVotedAreaCode_5e46c5c0-2e37-48ca-ae9e-105f0310a26d" resultType="java.lang.Integer">
+        SELECT T1.area_code 
+        FROM area_code_state AS T1 
+        JOIN votes AS T2 
+        ON T1.state = T2.state 
+        GROUP BY T1.area_code 
+        ORDER BY count(*) DESC 
+        LIMIT 1
+    </select>
+</mapper>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.rollercoaster.mapper.RollerCoasterMapper">
+
+    <select id="selectStatusByLengthOrHeight_837adfeb-6adc-4ca6-9f18-ee1058642066" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT Status 
+        FROM roller_coaster 
+        WHERE LENGTH  &gt;  #{length} OR Height  &gt;  #{height}
+    </select>
+
+</mapper>

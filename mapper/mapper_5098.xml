@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pilot1.mapper.PilotSkillsMapper">
+    <select id="countDistinctPlanes_13bd7e11-5cf5-4a06-b5dc-b3117bf827c3" resultType="java.lang.Integer">
+        SELECT count(DISTINCT plane_name) FROM pilotskills
+    </select>
+</mapper>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bbcchannels.mapper.ChannelMapper">
+    
+    
+    <select id="findChannelsWithMultiplePrograms_0e992890-667d-4684-8bec-eeb5f74d837c" resultMap="findChannelsWithMultipleProgramsMap_49f622e4-85e6-4cdf-8e9d-092da2a72445">
+        SELECT t1.name, t1.internet
+        FROM channel AS t1
+        JOIN program AS t2 ON t1.channel_id = t2.channel_id
+        GROUP BY t1.channel_id
+        HAVING count(*) &gt; 1
+    </select>
+    
+
+    <resultMap id="findChannelsWithMultipleProgramsMap_49f622e4-85e6-4cdf-8e9d-092da2a72445" type="com.bbcchannels.entity.ChannelEntity">
+        <result column="name" property="name"/>
+        <result column="internet" property="internet"/>
+    </resultMap>
+</mapper>

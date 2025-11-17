@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dorm1.entity.StudentMapper">
+    
+
+  
+    <select id="findStudentsNotInLargestMajor_f09ce254-a176-479f-9418-32943d360c03" resultMap="findStudentsNotInLargestMajorMap_da1c1210-1edc-41d4-98bb-c9cf9f113e2d">
+    SELECT fname, lname 
+    FROM student 
+    WHERE major != (
+      SELECT major 
+      FROM student 
+      GROUP BY major 
+      ORDER BY count(*) DESC 
+      LIMIT 1
+    )
+  </select>
+    
+
+
+    <resultMap id="findStudentsNotInLargestMajorMap_da1c1210-1edc-41d4-98bb-c9cf9f113e2d" type="com.dorm1.entity.StudentEntity">
+        <result column="fname" property="fname"/>
+        <result column="lname" property="lname"/>
+    </resultMap>
+</mapper>

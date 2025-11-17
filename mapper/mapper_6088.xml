@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.themegallery.mapper.ArtistEntityMapper">
+    <resultMap id="ArtistWithExhibitionsResultMap_f16bc2c6-c583-4095-89a2-2b1016456714" type="com.themegallery.entity.ArtistEntity">
+        <id column="artist_id" property="artistId"/>
+        <result column="artist_name" property="name"/>
+        <result column="artist_year_join" property="yearJoin"/>
+        <collection ofType="com.themegallery.entity.ExhibitionEntity" property="exhibitionList">
+            <id column="ex_id" property="exhibitionId"/>
+            <result column="ex_theme" property="theme"/>
+        </collection>
+    </resultMap>
+
+    <select id="findArtistsAndSort_7b23adbe-8ee6-437e-8b17-04ef4cebade3" parameterType="map" resultMap="ArtistWithExhibitionsResultMap_f16bc2c6-c583-4095-89a2-2b1016456714">
+        SELECT
+            a.Artist_ID as artist_id,
+            a.Name as artist_name,
+            a.Year_Join as artist_year_join,
+            e.Exhibition_ID as ex_id,
+            e.Theme as ex_theme
+        FROM
+            artist a
+        LEFT JOIN
+            exhibition e ON a.Artist_ID = e.Artist_ID
+        <where>
+            <if test="country != null and country != ''">
+                a.Country = #{country}
+            </if>
+        </where>
+        ORDER BY
+        <choose>
+            <when test="sortBy == 'name'">
+                a.Name ASC
+            </when>
+            <when test="sortBy == 'yearJoin'">
+                a.Year_Join DESC
+            </when>
+            <otherwise>
+                a.Artist_ID ASC
+            </otherwise>
+        </choose>
+    </select>
+</mapper>

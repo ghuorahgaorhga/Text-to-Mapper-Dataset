@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college3.mapper.EnrolledInMapper">
+
+  <select id="countDistinctStudentsWithGradeB_67db9496-0522-4fcf-b7f8-0cc799a18efd" parameterType="java.lang.String" resultType="java.lang.Integer">
+    SELECT COUNT(DISTINCT StuID)
+    FROM ENROLLED_IN
+    WHERE Grade = #{grade}
+  </select>
+
+</mapper>

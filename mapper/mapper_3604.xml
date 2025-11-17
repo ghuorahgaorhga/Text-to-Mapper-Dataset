@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocsandepenses.mapper.ProjectMapper">
+    
+
+  
+    <select id="selectProjectsWithDocuments_43e3dc45-21d7-499c-84a1-459cdd4d4ff4" resultMap="selectProjectsWithDocumentsMap_29ee57db-6b39-4348-b389-d84bb89981e1">
+    SELECT T1.project_id , T1.project_details
+    FROM Projects AS T1
+    JOIN Documents AS T2 ON T1.project_id = T2.project_id
+    GROUP BY T1.project_id
+    HAVING count(*) &gt; 2
+  </select>
+    
+
+
+    <resultMap id="selectProjectsWithDocumentsMap_29ee57db-6b39-4348-b389-d84bb89981e1" type="com.credocsandepenses.entity.ProjectsEntity">
+        <result column="project_id" property="projectId"/>
+        <result column="project_details" property="projectDetails"/>
+    </resultMap>
+</mapper>

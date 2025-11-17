@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.restaurantbillszz.mapper.ManagerMapper">
+    <select id="selectDistinctManagers_c2e9f3f2-b01c-4e71-929b-dad98692c97f" resultType="java.lang.String">
+        SELECT DISTINCT Manager FROM branch
+    </select>
+</mapper>

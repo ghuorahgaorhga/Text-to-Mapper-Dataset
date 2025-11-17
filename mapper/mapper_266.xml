@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.allergy1.mapper.StudentMapper">
+    <select id="countStudentsByAge_df4e8328-89be-4406-a142-c56ff26f8275" parameterType="java.lang.Integer" resultType="java.lang.Integer">
+        SELECT count(*) FROM Student WHERE age = #{age}
+    </select>
+</mapper>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college1.mapper.StudentMapper">
+    <resultMap id="findAllStudentsWithCourseDescriptionMap_41aa9d0a-abae-45a1-b33c-ecec6bb3256c" type="com.college1.entity.StudentEntity">
+        <result column="stu_fname" property="stuFname"/>
+        <result column="stu_lname" property="stuLname"/>
+        <collection ofType="com.college1.entity.EnrollEntity" property="enrollList">
+            <association javaType="com.college1.entity.ClassEntity" property="classEntity">
+                <association javaType="com.college1.entity.CourseEntity" property="courseEntity">
+                    <result column="crs_description" property="crsDescription"/>
+                </association>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findAllStudentsWithCourseDescription_f4b424cb-062c-4d55-9f6e-c9d31ff85e55" resultMap="findAllStudentsWithCourseDescriptionMap_41aa9d0a-abae-45a1-b33c-ecec6bb3256c">
+        SELECT T1.stu_fname, T1.stu_lname, T4.crs_description
+        FROM student AS T1
+        JOIN enroll AS T2 ON T1.stu_num = T2.stu_num
+        JOIN class AS T3 ON T2.class_code = T3.class_code
+        JOIN course AS T4 ON T3.crs_code = T4.crs_code
+    </select>
+</mapper>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college1.mapper.DepartmentMapper">
+
+    <select id="listAllDepartmentsOrdered_381512bf-a577-4ed3-b8db-47164104ca00" resultType="java.lang.String">
+        SELECT dept_name
+        FROM department
+        ORDER BY dept_name
+    </select>
+
+</mapper>

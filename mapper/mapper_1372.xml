@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.perpetrator.mapper.PerpetratorMapper">
+    <select id="listPerpetratorsByKillCount_2d71e7d3-2a8a-4595-9828-5234c02e5ea1" resultType="java.lang.String">
+        SELECT Date 
+        FROM perpetrator 
+        ORDER BY Killed DESC
+    </select>
+</mapper>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.climbing.mapper.MountainMapper">
+
+  <select id="listMountainsWithoutClimbers_d9ab7425-a96d-4f95-8c16-31890962e984" resultType="java.lang.String">
+    SELECT Name 
+    FROM mountain 
+    WHERE Mountain_ID NOT IN (
+      SELECT Mountain_ID 
+      FROM climber
+    )
+  </select>
+
+</mapper>

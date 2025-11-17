@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.boat1.mapper.SailorsEntityMapper">
+    <resultMap id="SailorWithReservationsResultMap_1b39bcb5-a727-424c-bd1d-39e58f806813" type="com.boat1.entity.SailorsEntity">
+        <id column="sailor_sid" property="sid"/>
+        <result column="sailor_name" property="name"/>
+        <result column="sailor_rating" property="rating"/>
+        <result column="sailor_age" property="age"/>
+        <collection ofType="com.boat1.entity.ReservesEntity" property="reservesList">
+            <result column="reserve_day" property="day"/>
+            <association javaType="com.boat1.entity.BoatsEntity" property="boatsEntity">
+                <id column="boat_bid" property="bid"/>
+                <result column="boat_name" property="name"/>
+                <result column="boat_color" property="color"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findSailorWithReservationsByName_0ab6dd3b-2725-440c-9c48-36baba74e71a" parameterType="java.lang.String" resultMap="SailorWithReservationsResultMap_1b39bcb5-a727-424c-bd1d-39e58f806813">
+        SELECT
+            s.sid as sailor_sid,
+            s.name as sailor_name,
+            s.rating as sailor_rating,
+            s.age as sailor_age,
+            r.day as reserve_day,
+            b.bid as boat_bid,
+            b.name as boat_name,
+            b.color as boat_color
+        FROM
+            Sailors s
+        LEFT JOIN
+            Reserves r ON s.sid = r.sid
+        LEFT JOIN
+            Boats b ON r.bid = b.bid
+        WHERE
+            s.name = #{name}
+    </select>
+</mapper>

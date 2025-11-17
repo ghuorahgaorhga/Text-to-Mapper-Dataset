@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoctrackingdb.mapper.EmployeeMapper">
+    <select id="selectEmployeeIdsByRoleNames_80bbc7aa-b5c8-4ce8-9f60-9a3301dd8bef" parameterType="java.util.Map" resultType="java.lang.Integer">
+        SELECT T1.employee_id 
+        FROM Employees AS T1 
+        JOIN ROLES AS T2 
+        ON T1.role_code = T2.role_code 
+        WHERE T2.role_name = #{roleName1} 
+        OR T2.role_name = #{roleName2}
+    </select>
+</mapper>

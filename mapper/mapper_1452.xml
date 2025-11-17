@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.movie1.mapper.MovieMapper">
+    <select id="findMovieYearsByRating_fb90f789-8af9-4af4-b0bc-d60a73e09659" parameterType="java.lang.Integer" resultType="java.lang.Integer">
+        SELECT DISTINCT YEAR 
+        FROM Movie AS T1 
+        JOIN Rating AS T2 ON T1.mID = T2.mID 
+        WHERE T2.stars &gt;= #{stars} 
+        ORDER BY T1.year
+    </select>
+</mapper>

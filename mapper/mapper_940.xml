@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.themegallery.mapper.ArtistMapper">
+    
+  
+    <select id="selectAllArtistsOrderedByYearJoin_5eeb3479-601d-4f2b-a266-b0a8fc9969f7" resultMap="selectAllArtistsOrderedByYearJoinMap_69d414e5-4f75-47e9-a0e0-f8666f0573b6">
+    SELECT name, age, country
+    FROM artist
+    ORDER BY Year_Join
+  </select>
+    
+
+    <resultMap id="selectAllArtistsOrderedByYearJoinMap_69d414e5-4f75-47e9-a0e0-f8666f0573b6" type="com.themegallery.entity.ArtistEntity">
+        <result column="name" property="name"/>
+        <result column="age" property="age"/>
+        <result column="country" property="country"/>
+    </resultMap>
+</mapper>

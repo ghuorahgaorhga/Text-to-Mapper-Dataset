@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dogkennels.mapper.DogsMapper">
+    <select id="getMaxDogAge_8ad5fb15-e372-46ff-85ce-b037dbd6d029" resultType="java.lang.Integer">
+        SELECT max(age) FROM Dogs
+    </select>
+</mapper>

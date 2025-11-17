@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bodybuilder.mapper.BodyBuilderMapper">
+    <resultMap id="selectAllMap_fef2fd57-e8f2-4758-9323-48f7f4012db2" type="com.bodybuilder.entity.BodyBuilderEntity">
+		<result column="Body_Builder_ID" property="bodyBuilderId"/>
+		<result column="People_ID" property="peopleId"/>
+		<result column="Snatch" property="snatch"/>
+		<result column="Clean_Jerk" property="cleanJerk"/>
+		<result column="Total" property="total"/>
+	</resultMap>
+	
+    <select id="selectAll_914a0678-c158-402b-a3be-0516b1eb1a08" resultMap="selectAllMap_fef2fd57-e8f2-4758-9323-48f7f4012db2">
+		SELECT * FROM body_builder
+	</select>
+    
+
+</mapper>

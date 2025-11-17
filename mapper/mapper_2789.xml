@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.storeproduct.mapper.DistrictMapper">
+  <select id="selectLargestPopulationDistrict_7b2556f0-a02b-4714-a599-f2d1c9e7fcb9" resultType="java.lang.String">
+    SELECT district_name FROM district ORDER BY city_population DESC LIMIT 1
+  </select>
+</mapper>

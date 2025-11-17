@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.restaurant1.mapper.StudentMapper">
+    <resultMap id="studentResultMap_9ec51e34-26e4-4032-9747-03b5bd86381c" type="com.restaurant1.entity.StudentEntity">
+        <id column="StuID" property="stuID"/>
+        <result column="LName" property="lname"/>
+        <result column="Fname" property="fname"/>
+        <result column="Age" property="age"/>
+        <result column="Sex" property="sex"/>
+        <result column="Major" property="major"/>
+        <result column="Advisor" property="advisor"/>
+        <result column="city_code" property="cityCode"/>
+    </resultMap>
+
+    <select id="findStudentsByLastNames_cabfdc6b-4976-4b94-a76d-d5d9b3860b70" parameterType="java.util.List" resultMap="studentResultMap_9ec51e34-26e4-4032-9747-03b5bd86381c">
+        SELECT StuID, LName, Fname, Age, Sex, Major, Advisor, city_code
+        FROM Student
+        WHERE LName IN
+        <foreach close=")" collection="list" item="lname" open="(" separator=",">
+            #{lname}
+        </foreach>
+    </select>
+</mapper>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.restaurant1.mapper.StudentMapper">
+    <select id="countStudentsByAdvisor_53356c21-ff96-44e7-b4d5-516cfaee72e7" parameterType="java.lang.Integer" resultType="java.lang.Integer">
+        SELECT count(*) 
+        FROM Student 
+        WHERE Advisor = #{advisor}
+    </select>
+</mapper>

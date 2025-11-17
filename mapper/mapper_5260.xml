@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.realestaterentals.mapper.RoomsMapper">
+    <select id="countDistinctRoomSizes_3c087b70-91f8-4bf5-a2f4-d84dfe5a2707" resultType="java.lang.Integer">
+        SELECT count(DISTINCT room_size) FROM Rooms
+    </select>
+</mapper>

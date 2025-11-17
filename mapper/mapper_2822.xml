@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer2.mapper.CollegeMapper">
+    
+
+  
+    <select id="findCollegesByStateAndEnrollment_9cc0d720-a7e4-48c7-8491-cd5f088ca2eb" parameterType="java.util.Map" resultMap="findCollegesByStateAndEnrollmentMap_12d16d2a-8d10-4fbe-aaef-6e496840bbde">
+    SELECT cName, enr 
+    FROM College 
+    WHERE enr &gt; #{enrollment} AND state = #{state}
+  </select>
+    
+
+
+    <resultMap id="findCollegesByStateAndEnrollmentMap_12d16d2a-8d10-4fbe-aaef-6e496840bbde" type="com.soccer2.entity.CollegeEntity">
+        <result column="cName" property="cName"/>
+        <result column="enr" property="enr"/>
+    </resultMap>
+</mapper>

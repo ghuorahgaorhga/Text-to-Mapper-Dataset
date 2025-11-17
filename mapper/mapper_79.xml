@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bike1.mapper.StationMapper">
+    
+  
+    <select id="getShortestTripStation_801abfc1-f0c9-4f00-bf33-ebe7a2d5edb1" resultMap="getShortestTripStationMap_29a99940-8d60-43a9-909b-0df02806d0ab">
+    SELECT T1.lat, T1.long, T1.city
+    FROM station AS T1
+    JOIN trip AS T2 ON T1.id = T2.start_station_id
+    ORDER BY T2.duration
+    LIMIT 1
+  </select>
+    
+
+    <resultMap id="getShortestTripStationMap_29a99940-8d60-43a9-909b-0df02806d0ab" type="com.bike1.entity.StationEntity">
+        <result column="lat" property="lat"/>
+        <result column="long" property="lng"/>
+        <result column="city" property="city"/>
+    </resultMap>
+</mapper>

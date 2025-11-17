@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.performanceattendance.mapper.PerformanceMapper">
+
+  <select id="getAttendanceByLocation_babb85f7-eefd-42a0-b81e-b6f64eac0ee8" parameterType="java.util.Map" resultType="java.lang.Integer">
+    SELECT Attendance FROM performance 
+    WHERE LOCATION = #{location1} OR LOCATION = #{location2}
+  </select>
+
+</mapper>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.formula1.mapper.ResultsEntityMapper">
+    <resultMap id="WinnerResultMap_5ba04d23-d204-41f6-93a9-06bc51f2d014" type="com.formula1.entity.ResultsEntity">
+        <id column="res_resultId" property="resultId"/>
+        <result column="res_points" property="points"/>
+        <association javaType="com.formula1.entity.RacesEntity" property="racesEntity">
+            <id column="r_raceId" property="raceId"/>
+            <result column="r_name" property="name"/>
+            <association javaType="com.formula1.entity.CircuitsEntity" property="circuitsEntity">
+                <id column="c_circuitId" property="circuitId"/>
+                <result column="c_country" property="country"/>
+            </association>
+        </association>
+        <association javaType="com.formula1.entity.DriversEntity" property="driversEntity">
+            <id column="d_driverId" property="driverId"/>
+            <result column="d_forename" property="forename"/>
+            <result column="d_surname" property="surname"/>
+        </association>
+        <association javaType="com.formula1.entity.ConstructorsEntity" property="constructorsEntity">
+            <id column="con_constructorId" property="constructorId"/>
+            <result column="con_name" property="name"/>
+        </association>
+    </resultMap>
+
+    <select id="findWinnersByYearAndCountries_e6c73815-a80c-4aef-a8f5-61d335089983" parameterType="map" resultMap="WinnerResultMap_5ba04d23-d204-41f6-93a9-06bc51f2d014">
+        SELECT 
+            res.resultId as res_resultId, res.points as res_points,
+            r.raceId as r_raceId, r.name as r_name,
+            c.circuitId as c_circuitId, c.country as c_country,
+            d.driverId as d_driverId, d.forename as d_forename, d.surname as d_surname,
+            con.constructorId as con_constructorId, con.name as con_name
+        FROM results res
+        JOIN races r ON res.raceId = r.raceId
+        JOIN circuits c ON r.circuitId = c.circuitId
+        JOIN drivers d ON res.driverId = d.driverId
+        JOIN constructors con ON res.constructorId = con.constructorId
+        WHERE res.position = '1'
+        <if test="year != null">
+            AND r.year = #{year}
+        </if>
+        <if test="countries != null and !countries.isEmpty()">
+            AND c.country IN
+            <foreach close=")" collection="countries" item="country" open="(" separator=",">
+                #{country}
+            </foreach>
+        </if>
+    </select>
+</mapper>

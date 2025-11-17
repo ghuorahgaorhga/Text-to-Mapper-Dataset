@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.videogame.mapper.PlatformMapper">
+    
+    
+    <select id="selectPlatformsByDownloadRank_492596d1-b586-4740-ba0c-cb46835c08fe" parameterType="java.lang.Integer" resultMap="selectPlatformsByDownloadRankMap_031af926-6004-4403-8da9-68ab47f813e6">
+        SELECT Platform_name, Platform_ID 
+        FROM platform 
+        WHERE Download_rank = #{downloadRank}
+    </select>
+    
+
+    <resultMap id="selectPlatformsByDownloadRankMap_031af926-6004-4403-8da9-68ab47f813e6" type="com.videogame.entity.PlatformEntity">
+        <result column="Platform_name" property="platformName"/>
+        <result column="Platform_ID" property="platformId"/>
+    </resultMap>
+</mapper>

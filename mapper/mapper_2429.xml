@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.club1.mapper.ClubMapper">
+  <select id="selectAllClubNames_3120aa3c-6d7a-445e-85e0-251025089fba" resultType="java.lang.String">
+    SELECT clubname FROM club
+  </select>
+</mapper>

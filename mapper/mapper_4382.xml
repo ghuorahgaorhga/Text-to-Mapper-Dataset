@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.network1.mapper.HighschoolerMapper">
+  <select id="selectAllGrades_6e899e3f-7fc2-471b-98b1-729b322d51cc" resultType="java.lang.Integer">
+    SELECT grade FROM Highschooler
+  </select>
+</mapper>

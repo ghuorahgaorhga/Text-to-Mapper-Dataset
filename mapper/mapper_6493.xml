@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.world1.mapper.CityEntityMapper">
+    <resultMap id="CityWithCountryAndLanguagesResultMap_9495d4f6-feaf-4616-ae91-f8ccf5564c59" type="com.world1.entity.CityEntity">
+        <id column="city_id" property="iD"/>
+        <result column="city_name" property="name"/>
+        <association javaType="com.world1.entity.CountryEntity" property="countryEntity">
+            <id column="country_code" property="code"/>
+            <result column="country_name" property="name"/>
+            <collection ofType="com.world1.entity.CountrylanguageEntity" property="countrylanguageList">
+                <result column="lang_language" property="language"/>
+                <result column="lang_is_official" property="isOfficial"/>
+            </collection>
+        </association>
+    </resultMap>
+
+    <select id="findCityWithCountryAndLanguages_e8506fdf-bf41-4671-8aee-1995da00743d" parameterType="java.lang.Integer" resultMap="CityWithCountryAndLanguagesResultMap_9495d4f6-feaf-4616-ae91-f8ccf5564c59">
+        SELECT
+            ci.ID as city_id,
+            ci.Name as city_name,
+            co.Code as country_code,
+            co.Name as country_name,
+            cl.Language as lang_language,
+            cl.IsOfficial as lang_is_official
+        FROM
+            city ci
+        JOIN
+            country co ON ci.CountryCode = co.Code
+        LEFT JOIN
+            countrylanguage cl ON co.Code = cl.CountryCode
+        WHERE
+            ci.ID = #{cityId}
+    </select>
+</mapper>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.schoolplayer.mapper.SchoolMapper">
+    <select id="getEnrollmentsByDenomination_e5bf6c89-1cfb-42f9-99da-ab03d73fad0b" parameterType="java.lang.String" resultType="java.lang.Double">
+        SELECT Enrollment 
+        FROM school 
+        WHERE Denomination != #{denomination}
+    </select>
+</mapper>

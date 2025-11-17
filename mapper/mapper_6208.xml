@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.studentassessment.mapper.PeopleEntityMapper">
+    <resultMap id="PersonDiscriminatorMap_bcc0708e-e7ac-4150-9d8f-72e90357031d" type="com.studentassessment.entity.PeopleEntity">
+        <id column="person_id" property="personId"/>
+        <result column="first_name" property="firstName"/>
+        <result column="last_name" property="lastName"/>
+        <discriminator column="person_type" javaType="string">
+            <case resultMap="StudentCaseResultMap_54885702-9542-428f-8e45-94d902e1dfe0" value="STUDENT"/>
+            <case resultMap="CandidateCaseResultMap_67f6c886-ee43-4c3d-a513-b0847c98da14" value="CANDIDATE"/>
+        </discriminator>
+    </resultMap>
+
+    <resultMap extends="PersonDiscriminatorMap_bcc0708e-e7ac-4150-9d8f-72e90357031d" id="StudentCaseResultMap_54885702-9542-428f-8e45-94d902e1dfe0" type="com.studentassessment.entity.PeopleEntity">
+        <association javaType="com.studentassessment.entity.StudentsEntity" property="studentsEntity">
+            <id column="student_id" property="studentId"/>
+            <result column="student_details" property="studentDetails"/>
+        </association>
+    </resultMap>
+
+    <resultMap extends="PersonDiscriminatorMap_bcc0708e-e7ac-4150-9d8f-72e90357031d" id="CandidateCaseResultMap_67f6c886-ee43-4c3d-a513-b0847c98da14" type="com.studentassessment.entity.PeopleEntity">
+         <association javaType="com.studentassessment.entity.CandidatesEntity" property="candidatesEntity">
+            <id column="candidate_id" property="candidateId"/>
+            <result column="candidate_details" property="candidateDetails"/>
+        </association>
+    </resultMap>
+
+    <select id="findPersonAndDetermineType_fb783a7e-93dc-413c-91d7-789369eff7a5" parameterType="string" resultMap="PersonDiscriminatorMap_bcc0708e-e7ac-4150-9d8f-72e90357031d">
+        SELECT
+            p.person_id, p.first_name, p.last_name,
+            s.student_id, s.student_details,
+            c.candidate_id, c.candidate_details,
+            CASE
+                WHEN s.student_id IS NOT NULL THEN 'STUDENT'
+                WHEN c.candidate_id IS NOT NULL THEN 'CANDIDATE'
+                ELSE 'PERSON'
+            END as person_type
+        FROM People p
+        LEFT JOIN Students s ON p.person_id = s.student_id
+        LEFT JOIN Candidates c ON p.person_id = c.candidate_id
+        WHERE p.first_name = #{firstName}
+    </select>
+</mapper>

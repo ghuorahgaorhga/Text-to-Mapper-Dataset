@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight2.mapper.AirportsMapper">
+    <select id="countAirports_d183bf62-d30a-46bd-aa9e-9e3f1f7dc2cb" resultType="java.lang.Integer">
+        SELECT count(*) FROM AIRPORTS
+    </select>
+</mapper>

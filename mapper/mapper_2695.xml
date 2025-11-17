@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.departmentstore.mapper.CustomerMapper">
+  <select id="getPendingCustomerNames_676fee0a-c2ce-42bb-ad8f-5e8959128cd7" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT DISTINCT T1.customer_name 
+    FROM customers AS T1 
+    JOIN customer_orders AS T2 
+    ON T1.customer_id  =  T2.customer_id 
+    WHERE T2.order_status_code  =  #{orderStatusCode} 
+    ORDER BY T2.customer_id
+  </select>
+</mapper>

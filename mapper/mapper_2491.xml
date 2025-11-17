@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackinggrantsforresearch.mapper.ProjectMapper">
+	
+    
+	<select id="selectOrgWithMaxOutcomeCount_a05d13ff-871f-4211-891f-459a5e61a3e6" resultMap="selectOrgWithMaxOutcomeCountMap_a297190a-7547-4e34-a758-ff58934249ee">
+        SELECT T1.organisation_id , count(*)
+        FROM Projects AS T1
+        JOIN Project_outcomes AS T2 ON T1.project_id = T2.project_id
+        GROUP BY T1.organisation_id
+        ORDER BY count(*) DESC
+        LIMIT 1
+    </select>
+	
+
+	<resultMap id="selectOrgWithMaxOutcomeCountMap_a297190a-7547-4e34-a758-ff58934249ee" type="java.util.Map">
+		<result column="organisation_id" property="organisationId"/>
+		<result column="count(*)" property="outcomeCount"/>
+	</resultMap>
+</mapper>

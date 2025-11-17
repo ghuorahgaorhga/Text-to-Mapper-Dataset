@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.solvencyii.mapper.ProductsMapper">
+	
+    
+	<select id="selectProductNamesAndEventCounts_dcf4168c-1b90-4ed5-b5fa-c1ab690a0a06" resultMap="selectProductNamesAndEventCountsMap_fd7a8857-c876-42ed-8b2b-ead5d9cd94f8">
+        SELECT T1.Product_Name,  COUNT(*)
+        FROM Products AS T1
+        JOIN Products_in_Events AS T2 ON T1.Product_ID = T2.Product_ID
+        GROUP BY T1.Product_Name
+        ORDER BY COUNT(*) DESC
+    </select>
+	
+
+	<resultMap id="selectProductNamesAndEventCountsMap_fd7a8857-c876-42ed-8b2b-ead5d9cd94f8" type="java.util.Map">
+		<result column="Product_Name" property="productName"/>
+		<result column="COUNT(*)" property="eventCount"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tvshows.mapper.CityChannelMapper">
+    <resultMap id="CityChannelBaseResultMap_857190a0-8dec-46b7-b24d-1d9528fad01d" type="com.tvshows.entity.CityChannelEntity">
+        <id column="ID" property="iD"/>
+        <result column="City" property="city"/>
+        <result column="Station_name" property="stationName"/>
+        <result column="Owned_Since" property="ownedSince"/>
+        <result column="Affiliation" property="affiliation"/>
+    </resultMap>
+
+    <select id="findCityChannelsByDynamicCriteria_01858abf-39f7-4e5f-95b4-5a0a3a557cab" parameterType="map" resultMap="CityChannelBaseResultMap_857190a0-8dec-46b7-b24d-1d9528fad01d">
+        SELECT
+            ID, City, Station_name, Owned_Since, Affiliation
+        FROM
+            city_channel
+        <where>
+            <if test="affiliation != null and affiliation != ''">
+                Affiliation = #{affiliation}
+            </if>
+            <if test="minOwnedSince != null">
+                AND Owned_Since &gt;= #{minOwnedSince}
+            </if>
+            <if test="cities != null and !cities.isEmpty()">
+                AND City IN
+                <foreach close=")" collection="cities" item="city" open="(" separator=",">
+                    #{city}
+                </foreach>
+            </if>
+        </where>
+    </select>
+</mapper>

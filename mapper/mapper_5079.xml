@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.conference.mapper.ConferenceMapper">
+	
+    
+	<select id="getConferenceDetails_3927cad3-e0b8-4173-98b2-7d13d2b69907" resultMap="getConferenceDetailsMap_071cbe14-318e-49a6-a872-3260a8585707">
+        SELECT T1.conference_name, T1.year, COUNT(*)
+        FROM Conference AS T1
+        JOIN Conference_participation AS T2 ON T1.conference_id = T2.conference_id
+        GROUP BY T2.conference_id
+    </select>
+	
+
+	<resultMap id="getConferenceDetailsMap_071cbe14-318e-49a6-a872-3260a8585707" type="java.util.Map">
+		<result column="conference_name" property="conference_name"/>
+		<result column="year" property="year"/>
+		<result column="COUNT(*)" property="participant_count"/>
+	</resultMap>
+</mapper>

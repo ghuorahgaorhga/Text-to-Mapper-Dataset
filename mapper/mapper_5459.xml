@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.universityrank.mapper.UniversityMapper">
+    <resultMap id="findTopCitationsByReputationMap_f2069630-9ccc-492c-819f-2bcbdcec3e28" type="com.universityrank.entity.UniversityEntity">
+        <result column="university_name" property="universityName"/>
+        <association javaType="com.universityrank.entity.OverallRankingEntity" property="overallRankingEntity">
+            <result column="rank" property="rank"/>
+        </association>
+    </resultMap>
+    <select id="findTopCitationsByReputation_ff423ef9-0152-46f2-bad0-9d539a443e1c" parameterType="java.lang.Integer" resultMap="findTopCitationsByReputationMap_f2069630-9ccc-492c-819f-2bcbdcec3e28">
+        SELECT T1.University_Name, T2.Citation_point 
+        FROM University AS T1 
+        JOIN Overall_ranking AS T2 
+        ON T1.university_id = T2.university_id 
+        ORDER BY T2.Reputation_point DESC 
+        LIMIT #{limit}
+    </select>
+</mapper>

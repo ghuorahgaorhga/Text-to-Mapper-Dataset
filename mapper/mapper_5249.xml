@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.realestaterentals.mapper.PropertyMapper">
+    <select id="getDistinctStatesOfProperties_31f8bf5b-82b8-4d56-b759-e1b7904160b7" resultType="java.lang.String">
+        SELECT DISTINCT T1.county_state_province
+        FROM Addresses AS T1
+        JOIN Properties AS T2 ON T1.address_id = T2.property_address_id
+    </select>
+</mapper>

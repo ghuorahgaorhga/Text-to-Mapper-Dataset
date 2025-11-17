@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.store1.mapper.TracksMapper">
+    <select id="getTracksByPlaylistName_84830a6f-687e-4fc2-bd6b-dacb4d7e2adc" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT T1.name
+        FROM tracks AS T1
+        JOIN playlist_tracks AS T2
+        ON T1.id = T2.track_id
+        JOIN playlists AS T3
+        ON T3.id = T2.playlist_id
+        WHERE T3.name = #{playlistName}
+    </select>
+</mapper>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college1.mapper.ProfessorMapper">
+	
+  
+	<select id="findProfessorsWithPhDByDept_9873345a-3843-452c-a463-4b2b487f17e7" parameterType="java.lang.String" resultMap="findProfessorsWithPhDByDeptMap_0dbe4534-9a0f-46df-8a45-d60c15140f20">
+    SELECT count(*), dept_code
+    FROM professor 
+    WHERE prof_high_degree = #{profHighDegree} 
+    GROUP BY dept_code 
+  </select>
+	
+
+	<resultMap id="findProfessorsWithPhDByDeptMap_0dbe4534-9a0f-46df-8a45-d60c15140f20" type="java.util.Map">
+		<result column="count(*)" property="profCount"/>
+		<result column="dept_code" property="deptCode"/>
+	</resultMap>
+</mapper>

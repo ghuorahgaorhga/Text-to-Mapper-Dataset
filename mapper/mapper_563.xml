@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.phone1.mapper.PhoneMapper">
+    
+    
+    <select id="selectPhonesByAccreditation_e2eb3325-b6f9-49ae-8b28-223dba51cef4" parameterType="java.lang.String" resultMap="selectPhonesByAccreditationMap_14c5a64c-5b45-49fd-9a20-5aedb63c0798">
+        SELECT Hardware_Model_name, Company_name
+        FROM phone
+        WHERE Accreditation_type LIKE #{accreditationType}
+    </select>
+    
+
+    <resultMap id="selectPhonesByAccreditationMap_14c5a64c-5b45-49fd-9a20-5aedb63c0798" type="com.phone1.entity.PhoneEntity">
+        <result column="hardware_model_name" property="hardwareModelName"/>
+        <result column="company_name" property="companyName"/>
+    </resultMap>
+</mapper>

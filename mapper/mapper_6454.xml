@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flightcompany.mapper.OperateCompanyEntityMapper">
+    <resultMap id="CompanyWithNestedFlightsResultMap_85e806bc-6b9c-4771-9e0a-9f7675676dfd" type="com.flightcompany.entity.OperateCompanyEntity">
+        <id column="company_id" property="id"/>
+        <result column="company_name" property="name"/>
+        <result column="Incorporated_in" property="incorporatedIn"/>
+        <collection ofType="com.flightcompany.entity.FlightEntity" property="flightList">
+            <id column="flight_id" property="id"/>
+            <result column="Vehicle_Flight_number" property="vehicleFlightNumber"/>
+            <result column="Date" property="date"/>
+            <association javaType="com.flightcompany.entity.AirportEntity" property="airportEntity">
+                 <id column="airport_id" property="id"/>
+                 <result column="airport_city" property="city"/>
+                 <result column="airport_name" property="name"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findCompaniesByIncorporationCountry_5abdf9a6-55f4-4eca-abcf-b74235cffd8e" parameterType="java.lang.String" resultMap="CompanyWithNestedFlightsResultMap_85e806bc-6b9c-4771-9e0a-9f7675676dfd">
+        SELECT
+            oc.id as company_id,
+            oc.name as company_name,
+            oc.Incorporated_in,
+            f.id as flight_id,
+            f.Vehicle_Flight_number,
+            f.Date,
+            a.id as airport_id,
+            a.City as airport_city,
+            a.name as airport_name
+        FROM
+            operate_company oc
+        LEFT JOIN
+            flight f ON oc.id = f.company_id
+        LEFT JOIN
+            airport a ON f.airport_id = a.id
+        WHERE
+            oc.Incorporated_in = #{country}
+    </select>
+</mapper>

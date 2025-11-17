@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.store1.mapper.EmployeeMapper">
+    
+    
+    <select id="findTopSupportEmployee_21afafc1-d690-4862-8bd4-f10335fc3be3" resultMap="findTopSupportEmployeeMap_83c6bb0c-05da-4932-aabe-aeff519c5b93">
+        SELECT T1.first_name, T1.last_name 
+        FROM employees AS T1 
+        JOIN customers AS T2 ON T1.id = T2.support_rep_id 
+        GROUP BY T1.id 
+        ORDER BY count(*) DESC 
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="findTopSupportEmployeeMap_83c6bb0c-05da-4932-aabe-aeff519c5b93" type="com.store1.entity.EmployeesEntity">
+        <result column="first_name" property="firstName"/>
+        <result column="last_name" property="lastName"/>
+    </resultMap>
+</mapper>

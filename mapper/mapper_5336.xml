@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bakery1.mapper.GoodsMapper">
+	
+
+    
+	<select id="selectPricesGroupedByFlavor_8f411774-cd07-4427-bdbd-9137dc654bfc" resultMap="selectPricesGroupedByFlavorMap_ab66162c-f79c-4d79-8077-fcbcc18d2ac2">
+        SELECT max(price), min(price), avg(price), flavor
+        FROM goods
+        GROUP BY flavor
+        ORDER BY flavor
+    </select>
+	
+
+	<resultMap id="selectPricesGroupedByFlavorMap_ab66162c-f79c-4d79-8077-fcbcc18d2ac2" type="java.util.Map">
+		<result column="max(price)" property="maxPrice"/>
+		<result column="min(price)" property="minPrice"/>
+		<result column="avg(price)" property="avgPrice"/>
+		<result column="flavor" property="flavor"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.csu1.mapper.CampusesMapper">
+  <select id="selectCampusesByCounty_44e76171-1b32-4ce4-ae99-14959fd7fa7d" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT campus FROM campuses WHERE county = #{county}
+  </select>
+</mapper>

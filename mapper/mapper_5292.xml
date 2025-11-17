@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bikeracing.mapper.CyclistMapper">
+    
+    
+    <select id="selectCyclistWithMostBikes_dd641360-d80e-4704-906e-e9c39533290c" resultMap="selectCyclistWithMostBikesMap_05ec322c-5379-4b0f-8d58-3999812fc277">
+        SELECT T1.id, T1.name 
+        FROM cyclist AS T1 
+        JOIN cyclists_own_bikes AS T2 
+        ON T1.id = T2.cyclist_id 
+        GROUP BY T1.id 
+        ORDER BY COUNT(*) DESC 
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="selectCyclistWithMostBikesMap_05ec322c-5379-4b0f-8d58-3999812fc277" type="com.bikeracing.entity.CyclistEntity">
+        <result column="id" property="id"/>
+        <result column="name" property="name"/>
+    </resultMap>
+</mapper>

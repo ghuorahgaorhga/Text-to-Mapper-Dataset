@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.newsreport.mapper.JournalistMapper">
+
+    <select id="getJournalistsReportedMultipleEvents_8e83befa-74ff-4975-b471-f75484998240" resultType="java.lang.String">
+        SELECT T3.Name 
+        FROM news_report AS T1 
+        JOIN event AS T2 ON T1.Event_ID = T2.Event_ID 
+        JOIN journalist AS T3 ON T1.journalist_ID = T3.journalist_ID 
+        GROUP BY T3.Name 
+        HAVING COUNT(*) &gt; 1
+    </select>
+
+</mapper>

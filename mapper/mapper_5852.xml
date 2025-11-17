@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.allergy1.mapper.StudentMapper">
+    <resultMap id="StudentWithAllergiesResultMap_0843bd27-ca14-4a67-aa9f-deead89a64c1" type="com.allergy1.entity.StudentEntity">
+        <id column="s_stuID" property="stuID"/>
+        <result column="s_lName" property="lName"/>
+        <result column="s_fname" property="fname"/>
+        <collection ofType="com.allergy1.entity.AllergyTypeEntity" property="allergyTypeList">
+            <result column="at_allergy" property="allergy"/>
+            <result column="at_allergyType" property="allergyType"/>
+        </collection>
+    </resultMap>
+
+    <select id="findStudentsWithPrioritizedLogic_11a303d3-c722-4943-809d-9e1f6049cb97" parameterType="map" resultMap="StudentWithAllergiesResultMap_0843bd27-ca14-4a67-aa9f-deead89a64c1">
+        SELECT
+            s.StuID as s_stuID,
+            s.LName as s_lName,
+            s.Fname as s_fname,
+            at.Allergy as at_allergy,
+            at.AllergyType as at_allergyType
+        FROM
+            Student s
+        LEFT JOIN
+            Has_Allergy ha ON s.StuID = ha.StuID
+        LEFT JOIN
+            Allergy_Type at ON ha.Allergy = at.Allergy
+        <where>
+            <choose>
+                <when test="lnames != null and !lnames.isEmpty()">
+                    s.LName IN
+                    <foreach close=")" collection="lnames" item="name" open="(" separator=",">
+                        #{name}
+                    </foreach>
+                </when>
+                <when test="major != null">
+                    s.Major = #{major}
+                </when>
+                <otherwise>
+                    <if test="minAge != null">
+                        s.Age &gt; #{minAge}
+                    </if>
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

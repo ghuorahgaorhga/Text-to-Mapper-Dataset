@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.behaviormonitoring.mapper.StudentAddressesMapper">
+    <resultMap id="StudentAddressesEntityMap_c6709b2e-25a8-4305-8f96-42d49c084f43" type="com.behaviormonitoring.entity.StudentAddressesEntity">
+        <id column="student_id" property="studentId"/>
+        <result column="address_id" property="addressId"/>
+        <result column="date_address_from" property="dateAddressFrom"/>
+        <result column="date_address_to" property="dateAddressTo"/>
+        <result column="monthly_rental" property="monthlyRental"/>
+        <result column="other_details" property="otherDetails"/>
+    </resultMap>
+
+    <select id="findAllSortedByMonthlyRental_4309d17a-6dd3-4654-8135-916dfdb66415" resultMap="StudentAddressesEntityMap_c6709b2e-25a8-4305-8f96-42d49c084f43">
+        SELECT * FROM Student_Addresses ORDER BY monthly_rental DESC
+    </select>
+</mapper>

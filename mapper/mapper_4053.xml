@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.employeehireevaluation.mapper.ShopMapper">
+	
+    
+	<select id="findMinMaxNumberOfProducts_70416ce6-0053-4ab4-b066-12fd021c8c1b" resultMap="findMinMaxNumberOfProductsMap_5b627b14-cf39-4df2-9171-a1d33425c93e">
+        SELECT min(Number_products), max(Number_products)
+        FROM shop
+    </select>
+	
+
+	<resultMap id="findMinMaxNumberOfProductsMap_5b627b14-cf39-4df2-9171-a1d33425c93e" type="java.util.Map">
+		<result column="min(Number_products)" property="minNumberProducts"/>
+		<result column="max(Number_products)" property="maxNumberProducts"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.manufactory1.mapper.ProductsMapper">
+    
+    
+    <select id="selectAllProducts_2c11455e-f842-436f-a006-ca7f93489acf" resultMap="selectAllProductsMap_deeca973-ca8b-43d4-a097-2d3fd3387e6a">
+      SELECT name, price FROM products
+    </select>
+    
+  
+    <resultMap id="selectAllProductsMap_deeca973-ca8b-43d4-a097-2d3fd3387e6a" type="com.manufactory1.entity.ProductsEntity">
+        <result column="name" property="name"/>
+        <result column="price" property="price"/>
+    </resultMap>
+</mapper>

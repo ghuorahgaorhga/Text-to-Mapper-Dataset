@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.universitybasketball.mapper.UniversityMapper">
+	
+  
+	<select id="getEnrollmentByAffiliation_da732e9c-17d6-4511-a2a5-bfb54b345e1f" parameterType="java.lang.Integer" resultMap="getEnrollmentByAffiliationMap_9178328a-6dc5-4e0e-b86c-5dbd6e5dbb65">
+    SELECT sum(Enrollment), affiliation
+    FROM university
+    WHERE founded &gt; #{year}
+    GROUP BY affiliation
+  </select>
+	
+
+	<resultMap id="getEnrollmentByAffiliationMap_9178328a-6dc5-4e0e-b86c-5dbd6e5dbb65" type="java.util.Map">
+		<result column="sum(Enrollment)" property="totalEnrollment"/>
+		<result column="affiliation" property="affiliation"/>
+	</resultMap>
+</mapper>

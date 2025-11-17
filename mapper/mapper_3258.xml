@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customercomplaints.mapper.ComplaintsMapper">
+	
+    
+	<select id="getComplaintsCountByStatus_9b04ff56-47ae-4582-8a8a-bdd570ec20ce" parameterType="java.lang.String" resultMap="getComplaintsCountByStatusMap_0dce59d2-68bf-4371-ae98-b3742082ad8f">
+        SELECT complaint_status_code, count(*)
+        FROM complaints
+        WHERE complaint_type_code = #{complaintTypeCode}
+        GROUP BY complaint_status_code
+    </select>
+	
+
+	<resultMap id="getComplaintsCountByStatusMap_0dce59d2-68bf-4371-ae98-b3742082ad8f" type="java.util.Map">
+		<result column="complaint_status_code" property="complaintStatusCode"/>
+		<result column="count(*)" property="complaintsCount"/>
+	</resultMap>
+</mapper>

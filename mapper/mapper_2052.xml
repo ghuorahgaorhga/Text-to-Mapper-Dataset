@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hr1.mapper.EmployeesMapper">
+    
+    
+    <select id="selectEmployeesBySalaryAndJobTitle_77c18414-fb14-432f-a0e5-0d563483e8b2" parameterType="java.lang.String" resultMap="selectEmployeesBySalaryAndJobTitleMap_4f6e9613-36d9-49fa-9d98-9be7696a98d6">
+        SELECT employee_id, job_id
+        FROM employees
+        WHERE salary &lt; (
+            SELECT min(salary)
+            FROM employees
+            WHERE job_id = #{jobId}
+        )
+    </select>
+    
+
+    <resultMap id="selectEmployeesBySalaryAndJobTitleMap_4f6e9613-36d9-49fa-9d98-9be7696a98d6" type="com.hr1.entity.EmployeesEntity">
+        <result column="employee_id" property="employeeId"/>
+        <result column="job_id" property="jobId"/>
+    </resultMap>
+</mapper>

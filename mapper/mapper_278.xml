@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.allergy1.mapper.StudentMapper">
+	
+  
+	<select id="getAllCitiesAndStudentCount_4f34fa72-57e3-46f4-af61-9d5be3193add" resultMap="getAllCitiesAndStudentCountMap_169e10d3-a2cb-41c5-b249-7bcd4760e38f">
+    SELECT city_code, count(*)
+    FROM Student
+    GROUP BY city_code
+  </select>
+	
+
+	<resultMap id="getAllCitiesAndStudentCountMap_169e10d3-a2cb-41c5-b249-7bcd4760e38f" type="java.util.Map">
+		<result column="city_code" property="city_code"/>
+		<result column="count(*)" property="studentCount"/>
+	</resultMap>
+</mapper>

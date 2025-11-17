@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crestudentsinformationsystems.mapper.StudentsEntityMapper">
+    <resultMap id="StudentWithClassesAndTeacherResultMap_11f862a9-85eb-4d57-bc96-239b2196fa66" type="com.crestudentsinformationsystems.entity.StudentsEntity">
+        <id column="s_student_id" property="studentId"/>
+        <result column="s_bio_data" property="bioData"/>
+        <collection ofType="com.crestudentsinformationsystems.entity.ClassesEntity" property="classesList">
+            <id column="c_class_id" property="classId"/>
+            <result column="c_class_details" property="classDetails"/>
+            <association javaType="com.crestudentsinformationsystems.entity.TeachersEntity" property="teachersEntity">
+                <id column="t_teacher_id" property="teacherId"/>
+                <result column="t_teacher_details" property="teacherDetails"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findStudentsInBulkWithClasses_77d39df1-d8f7-4017-87dd-c7442c236405" parameterType="list" resultMap="StudentWithClassesAndTeacherResultMap_11f862a9-85eb-4d57-bc96-239b2196fa66">
+        SELECT
+            s.student_id as s_student_id,
+            s.bio_data as s_bio_data,
+            c.class_id as c_class_id,
+            c.class_details as c_class_details,
+            t.teacher_id as t_teacher_id,
+            t.teacher_details as t_teacher_details
+        FROM
+            Students s
+        JOIN Classes c ON s.student_id = c.student_id
+        JOIN Teachers t ON c.teacher_id = t.teacher_id
+        WHERE
+            s.student_id IN
+        <foreach close=")" collection="list" item="id" open="(" separator=",">
+            #{id}
+        </foreach>
+    </select>
+</mapper>

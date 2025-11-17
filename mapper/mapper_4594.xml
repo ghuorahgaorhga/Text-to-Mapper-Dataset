@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.onlineexams.mapper.StudentAnswersMapper">
+  <select id="listStudentAnswerTexts_9bf09cd6-b919-47e2-8d2f-3e9fd0f99750" resultType="java.lang.String">
+    SELECT Student_Answer_Text 
+    FROM Student_Answers 
+    GROUP BY Student_Answer_Text 
+    ORDER BY COUNT(*) DESC
+  </select>
+</mapper>

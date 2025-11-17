@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.assetsmaintenance.mapper.PartsMapper">
+    
+  
+    <select id="selectPartWithMostSkillRequirements_9c079370-3230-402c-8bcb-efdfd362ac5f" resultMap="selectPartWithMostSkillRequirementsMap_bb959e13-2d9f-49eb-878d-530f634250ab">
+    SELECT T1.part_id, T1.part_name
+    FROM Parts AS T1
+    JOIN Part_Faults AS T2 ON T1.part_id = T2.part_id
+    JOIN Skills_Required_To_Fix AS T3 ON T2.part_fault_id = T3.part_fault_id
+    GROUP BY T1.part_id
+    ORDER BY count(*) DESC
+    LIMIT 1
+  </select>
+    
+
+    <resultMap id="selectPartWithMostSkillRequirementsMap_bb959e13-2d9f-49eb-878d-530f634250ab" type="com.assetsmaintenance.entity.PartsEntity">
+        <result column="part_id" property="partId"/>
+        <result column="part_name" property="partName"/>
+    </resultMap>
+</mapper>

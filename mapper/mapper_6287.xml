@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.documentmanagement.mapper.DocumentsMapper">
+    <resultMap id="DocumentWithStructureAndSectionsMap_2fd1805c-9199-4023-8b0a-b19a2dce1164" type="com.documentmanagement.entity.DocumentsEntity">
+        <id column="doc_code" property="documentCode"/>
+        <result column="doc_name" property="documentName"/>
+        <result column="doc_access_count" property="accessCount"/>
+        <result column="doc_type_code" property="documentTypeCode"/>
+        <association javaType="com.documentmanagement.entity.DocumentStructuresEntity" property="documentStructuresEntity">
+            <id column="struct_code" property="documentStructureCode"/>
+            <result column="struct_desc" property="documentStructureDescription"/>
+        </association>
+        <collection ofType="com.documentmanagement.entity.DocumentSectionsEntity" property="documentSectionsList">
+            <id column="sec_id" property="sectionId"/>
+            <result column="sec_code" property="sectionCode"/>
+            <result column="sec_title" property="sectionTitle"/>
+            <result column="sec_seq" property="sectionSequence"/>
+        </collection>
+    </resultMap>
+
+    <select id="findDocumentWithDetails_91248b25-457a-4d67-a890-20dfa3e8e139" parameterType="map" resultMap="DocumentWithStructureAndSectionsMap_2fd1805c-9199-4023-8b0a-b19a2dce1164">
+        SELECT
+            d.document_code as doc_code,
+            d.document_name as doc_name,
+            d.access_count as doc_access_count,
+            d.document_type_code as doc_type_code,
+            ds.document_structure_code as struct_code,
+            ds.document_structure_description as struct_desc,
+            sec.section_id as sec_id,
+            sec.section_code as sec_code,
+            sec.section_title as sec_title,
+            sec.section_sequence as sec_seq
+        FROM
+            Documents d
+        LEFT JOIN
+            Document_Structures ds ON d.document_structure_code = ds.document_structure_code
+        LEFT JOIN
+            Document_Sections sec ON d.document_code = sec.document_code
+        <where>
+            d.document_code = #{documentCode}
+            <if test="documentTypeCode != null and documentTypeCode != ''">
+                AND d.document_type_code = #{documentTypeCode}
+            </if>
+        </where>
+        ORDER BY sec.section_sequence ASC
+    </select>
+</mapper>

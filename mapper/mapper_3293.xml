@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackingsharetransactions.mapper.SalesMapper">
+
+  <resultMap id="getSalesDetailsAndTransactionDatesMap_fda79b83-dd3a-4c62-86be-588bb851835c" type="com.trackingsharetransactions.entity.SalesEntity">
+    <result column="sales_details" property="salesDetails"/>
+    <association javaType="com.trackingsharetransactions.entity.TransactionsEntity" property="transactionsEntity">
+      <result column="date_of_transaction" property="dateOfTransaction"/>
+    </association>
+  </resultMap>
+  <select id="getSalesDetailsAndTransactionDates_a9107182-6974-4d54-b783-024c34874a40" parameterType="java.lang.Double" resultMap="getSalesDetailsAndTransactionDatesMap_fda79b83-dd3a-4c62-86be-588bb851835c">
+    SELECT T1.sales_details, T2.date_of_transaction
+    FROM SALES AS T1
+    JOIN TRANSACTIONS AS T2 ON T1.sales_transaction_id = T2.transaction_id
+    WHERE T2.amount_of_transaction &lt; #{amountOfTransaction}
+  </select>
+</mapper>

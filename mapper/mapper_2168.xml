@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mountainphotos.mapper.MountainMapper">
+    
+
+  
+    <select id="selectMountainsWithoutSigmaLens_cbf963ec-6435-4110-b08c-27dd61b35fdb" parameterType="java.lang.String" resultMap="selectMountainsWithoutSigmaLensMap_e8fee694-ca86-40c7-9475-7f268139614f">
+    SELECT name, prominence
+    FROM mountain
+    EXCEPT
+    SELECT T1.name, T1.prominence
+    FROM mountain AS T1
+    JOIN photos AS T2 ON T1.id = T2.mountain_id
+    JOIN camera_lens AS T3 ON T2.camera_lens_id = T3.id
+    WHERE T3.brand = #{brand}
+  </select>
+    
+
+
+    <resultMap id="selectMountainsWithoutSigmaLensMap_e8fee694-ca86-40c7-9475-7f268139614f" type="com.mountainphotos.entity.MountainEntity">
+        <result column="name" property="name"/>
+        <result column="prominence" property="prominence"/>
+    </resultMap>
+</mapper>

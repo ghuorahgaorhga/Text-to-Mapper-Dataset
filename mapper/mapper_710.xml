@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.apartmentrentals.mapper.ApartmentsMapper">
+    <select id="selectMostCommonAptTypeCodeBedroomCountUpper_25691d1f-285e-4b38-b274-72096c4cf282" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT apt_type_code FROM Apartments
+        WHERE bathroom_count  &gt;  #{bathroomCount}
+        GROUP BY apt_type_code
+        ORDER BY count(*) DESC
+        LIMIT 1
+    </select>
+</mapper>

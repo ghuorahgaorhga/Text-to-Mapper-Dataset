@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.onlineexams.mapper.StudentsMapper">
+    <select id="getStudentsLastName_1af35ff8-b336-4663-ad48-1234eb392c1f" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT Last_Name FROM Students WHERE Gender_MFU != #{gender}
+    </select>
+</mapper>

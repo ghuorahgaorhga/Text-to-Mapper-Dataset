@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shopmembership.mapper.BranchMapper">
+    
+
+  
+    <select id="getAllBranchesSortedByOpenYear_7d503c8e-e17a-4ad6-9fe5-6e9dccf3b9e8" resultMap="getAllBranchesSortedByOpenYearMap_eb42efab-6b16-4f36-a1a2-5a149c122ce9">
+    SELECT name, address_road, city
+    FROM branch
+    ORDER BY open_year
+  </select>
+    
+
+
+    <resultMap id="getAllBranchesSortedByOpenYearMap_eb42efab-6b16-4f36-a1a2-5a149c122ce9" type="com.shopmembership.entity.BranchEntity">
+        <result column="name" property="name"/>
+        <result column="address_road" property="addressRoad"/>
+        <result column="city" property="city"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crethemepark.mapper.TouristAttractionsMapper">
+    <select id="getAttractionsVisitedByAlisonButNotRosalind_96577ad7-4951-43c8-87d9-3523339b0f26" parameterType="java.util.Map" resultType="java.lang.String">
+       SELECT T1.Name 
+       FROM Tourist_Attractions AS T1 
+       JOIN VISITORS AS T2 
+       JOIN VISITS AS T3 
+       ON T1.Tourist_Attraction_ID = T3.Tourist_Attraction_ID 
+       AND T2.Tourist_ID = T3.Tourist_ID 
+       WHERE T2.Tourist_Details = #{touristDetail1} 
+       EXCEPT 
+       SELECT T1.Name 
+       FROM Tourist_Attractions AS T1 
+       JOIN VISITORS AS T2 
+       JOIN VISITS AS T3 
+       ON T1.Tourist_Attraction_ID = T3.Tourist_Attraction_ID 
+       AND T2.Tourist_ID = T3.Tourist_ID 
+       WHERE T2.Tourist_Details = #{touristDetail2} 
+    </select>
+</mapper>

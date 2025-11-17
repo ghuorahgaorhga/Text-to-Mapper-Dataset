@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.battledeath.mapper.BattleMapper">
+    <resultMap id="BattleWithShipsResultMap_3080ebb8-1584-4932-98db-f8f84310942f" type="com.battledeath.entity.BattleEntity">
+        <id column="b_id" property="id"/>
+        <result column="b_name" property="name"/>
+        <result column="b_result" property="result"/>
+        <collection ofType="com.battledeath.entity.ShipEntity" property="shipList">
+            <id column="s_id" property="id"/>
+            <result column="s_name" property="name"/>
+            <result column="s_ship_type" property="shipType"/>
+        </collection>
+    </resultMap>
+    
+    <select id="findBattlesByNames_5138c60e-5baa-4f7b-ad73-d67d2159a8b1" resultMap="BattleWithShipsResultMap_3080ebb8-1584-4932-98db-f8f84310942f">
+        SELECT
+            b.id as b_id, b.name as b_name, b.result as b_result,
+            s.id as s_id, s.name as s_name, s.ship_type as s_ship_type
+        FROM 
+            battle b
+        LEFT JOIN 
+            ship s ON b.id = s.lost_in_battle
+        WHERE b.name IN
+        <foreach close=")" collection="list" item="name" open="(" separator=",">
+            #{name}
+        </foreach>
+    </select>
+</mapper>

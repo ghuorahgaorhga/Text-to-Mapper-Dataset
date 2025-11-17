@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandinvoices.mapper.OrderItemsMapper">
+	
+
+    
+	<select id="getProductQuantities_ca62f0e5-859c-4e1d-be02-4e111f292d00" resultMap="getProductQuantitiesMap_6af313f9-edf8-4abf-892b-a4d943ae7057">
+        SELECT T2.product_name, sum(T1.product_quantity)
+        FROM Order_items AS T1
+        JOIN Products AS T2 ON T1.product_id = T2.product_id
+        GROUP BY T2.product_name
+    </select>
+	
+
+	<resultMap id="getProductQuantitiesMap_6af313f9-edf8-4abf-892b-a4d943ae7057" type="java.util.Map">
+		<result column="product_name" property="productName"/>
+		<result column="sum(T1.product_quantity)" property="totalQuantityOrdered"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandaddresses.mapper.CustomersEntityMapper">
+    <resultMap id="CustomerWithContactsMap_086ca67b-8d23-4c01-8d10-d23b4ab2127b" type="com.customersandaddresses.entity.CustomersEntity">
+        <id column="c_customer_id" property="customerId"/>
+        <result column="c_customer_name" property="customerName"/>
+        <result column="c_payment_method" property="paymentMethod"/>
+        <collection ofType="com.customersandaddresses.entity.CustomerContactChannelsEntity" property="customerContactChannelsList">
+            <result column="ccc_channel_code" property="channelCode"/>
+            <result column="ccc_contact_number" property="contactNumber"/>
+            <result column="ccc_active_from_date" property="activeFromDate"/>
+        </collection>
+    </resultMap>
+
+    <select id="findCustomersByCriteria_8bc4dc7e-02b0-4a3e-9739-4670c495ac0b" parameterType="map" resultMap="CustomerWithContactsMap_086ca67b-8d23-4c01-8d10-d23b4ab2127b">
+        SELECT DISTINCT
+            c.customer_id as c_customer_id,
+            c.customer_name as c_customer_name,
+            c.payment_method as c_payment_method,
+            ccc.channel_code as ccc_channel_code,
+            ccc.contact_number as ccc_contact_number,
+            ccc.active_from_date as ccc_active_from_date
+        FROM
+            Customers c
+        LEFT JOIN
+            Customer_Addresses ca ON c.customer_id = ca.customer_id
+        LEFT JOIN
+            Addresses a ON ca.address_id = a.address_id
+        LEFT JOIN
+            Customer_Contact_Channels ccc ON c.customer_id = ccc.customer_id
+        <where>
+            <if test="customerName != null and customerName != ''">
+                c.customer_name LIKE #{customerName}
+            </if>
+            <if test="paymentMethod != null and paymentMethod != ''">
+                AND c.payment_method = #{paymentMethod}
+            </if>
+            <if test="city != null and city != ''">
+                AND a.city = #{city}
+            </if>
+        </where>
+        ORDER BY c.customer_name
+    </select>
+</mapper>

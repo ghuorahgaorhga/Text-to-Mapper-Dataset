@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pokerplayer.mapper.PokerPlayerMapper">
+    <resultMap id="PokerPlayerWithPeopleResultMap_bdf27b8f-66cd-4f43-97fd-48fad62398e0" type="com.pokerplayer.entity.PokerPlayerEntity">
+        <id column="pp_poker_player_id" property="pokerPlayerId"/>
+        <result column="pp_people_id" property="peopleId"/>
+        <result column="pp_earnings" property="earnings"/>
+        <association javaType="com.pokerplayer.entity.PeopleEntity" property="peopleEntity">
+            <id column="p_people_id" property="peopleId"/>
+            <result column="p_name" property="name"/>
+            <result column="p_nationality" property="nationality"/>
+        </association>
+    </resultMap>
+
+    <select id="findPlayersWithDynamicSort_f33156ba-8495-4dcb-9d2b-eb424ca0f852" parameterType="map" resultMap="PokerPlayerWithPeopleResultMap_bdf27b8f-66cd-4f43-97fd-48fad62398e0">
+        SELECT
+            T1.Poker_Player_ID as pp_poker_player_id,
+            T1.People_ID as pp_people_id,
+            T1.Earnings as pp_earnings,
+            T2.People_ID as p_people_id,
+            T2.Name as p_name,
+            T2.Nationality as p_nationality
+        FROM
+            poker_player T1
+        JOIN
+            people T2 ON T1.People_ID = T2.People_ID
+        <choose>
+            <when test="sortBy == 'earnings'">
+                ORDER BY T1.Earnings
+            </when>
+            <when test="sortBy == 'moneyRank'">
+                ORDER BY T1.Money_Rank
+            </when>
+            <otherwise>
+                ORDER BY T2.Name
+            </otherwise>
+        </choose>
+        <if test="sortOrder == 'DESC'">
+            DESC
+        </if>
+    </select>
+</mapper>

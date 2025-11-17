@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mountainphotos.mapper.CameraLensMapper">
+    <select id="listCameraLensNames_d73bceec-7d78-4cb6-bcaa-a31d53491786" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT name 
+        FROM camera_lens 
+        WHERE name LIKE '%' || #{nameSubstring} || '%'
+    </select>
+</mapper>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.assetsmaintenance.mapper.StaffMapper">
+    <resultMap id="StaffWithLogsAndVisits_bae99eec-c969-4656-9648-71494a8ed057" type="com.assetsmaintenance.entity.StaffEntity">
+        <id column="staff_id" property="staffId"/>
+        <result column="staff_name" property="staffName"/>
+        <collection ofType="com.assetsmaintenance.entity.FaultLogEntity" property="faultLogList">
+            <id column="fl_id" property="faultLogEntryId"/>
+            <result column="fl_desc" property="faultDescription"/>
+            <result column="fl_datetime" property="faultLogEntryDatetime"/>
+        </collection>
+        <collection ofType="com.assetsmaintenance.entity.EngineerVisitsEntity" property="engineerVisitsList">
+            <id column="ev_id" property="engineerVisitId"/>
+            <result column="ev_status" property="faultStatus"/>
+            <result column="ev_datetime" property="visitStartDatetime"/>
+        </collection>
+    </resultMap>
+
+    <select id="findStaffMemberAndActivity_064eee2d-80c3-409b-a98e-c591bd4dae70" parameterType="java.lang.String" resultMap="StaffWithLogsAndVisits_bae99eec-c969-4656-9648-71494a8ed057">
+        SELECT
+            s.staff_id, s.staff_name,
+            fl.fault_log_entry_id as fl_id, fl.fault_description as fl_desc, fl.fault_log_entry_datetime as fl_datetime,
+            ev.engineer_visit_id as ev_id, ev.fault_status as ev_status, ev.visit_start_datetime as ev_datetime
+        FROM
+            Staff s
+        LEFT JOIN Fault_Log fl ON s.staff_id = fl.recorded_by_staff_id
+        LEFT JOIN Engineer_Visits ev ON s.staff_id = ev.contact_staff_id
+        WHERE
+            s.staff_name = #{staffName}
+    </select>
+</mapper>

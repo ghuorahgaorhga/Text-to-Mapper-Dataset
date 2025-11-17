@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.performanceattendance.mapper.PerformanceMapper">
+    <resultMap id="PerformanceWithMembersResultMap_7c26dae9-6f14-4505-ab14-873633487ae0" type="com.performanceattendance.entity.PerformanceEntity">
+        <id column="p_performance_id" property="performanceId"/>
+        <result column="p_date" property="date"/>
+        <result column="p_host" property="host"/>
+        <result column="p_attendance" property="attendance"/>
+        <collection ofType="com.performanceattendance.entity.MemberAttendanceEntity" property="memberAttendanceList">
+            <result column="ma_num_of_pieces" property="numOfPieces"/>
+            <association javaType="com.performanceattendance.entity.MemberEntity" property="memberEntity">
+                <id column="m_member_id" property="memberId"/>
+                <result column="m_name" property="name"/>
+                <result column="m_role" property="role"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findPerformanceWithMembers_e6380c2b-6310-4011-87ea-c57d2469e076" parameterType="map" resultMap="PerformanceWithMembersResultMap_7c26dae9-6f14-4505-ab14-873633487ae0">
+        SELECT
+            p.Performance_ID as p_performance_id,
+            p.Date as p_date,
+            p.Host as p_host,
+            p.Attendance as p_attendance,
+            ma.Num_of_Pieces as ma_num_of_pieces,
+            m.Member_ID as m_member_id,
+            m.Name as m_name,
+            m.Role as m_role
+        FROM
+            performance p
+        LEFT JOIN
+            member_attendance ma ON p.Performance_ID = ma.Performance_ID
+        LEFT JOIN
+            member m ON ma.Member_ID = m.Member_ID
+        <where>
+            <if test="host != null and host != ''">
+                p.Host = #{host}
+            </if>
+            <if test="minAttendance != null">
+                AND p.Attendance &gt;= #{minAttendance}
+            </if>
+        </where>
+    </select>
+</mapper>

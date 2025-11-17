@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer2.mapper.CollegeMapper">
+    <select id="findCollegeStateByPlayerName_9cb673d0-74be-4d62-8c5f-fdde0cb8917b" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT T1.state 
+        FROM college AS T1 
+        JOIN tryout AS T2 ON T1.cName = T2.cName 
+        JOIN player AS T3 ON T2.pID = T3.pID 
+        WHERE T3.pName = #{playerName}
+    </select>
+</mapper>

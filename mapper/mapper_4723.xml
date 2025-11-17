@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crestudentsinformationsystems.mapper.StudentMapper">
+    <resultMap id="listAddressDetailsAndBioDataOfStudentsMap_87207f81-ac4f-4149-858c-7ca2234d9f67" type="com.crestudentsinformationsystems.entity.AddressesEntity">
+        <result column="address_details" property="addressDetails"/>
+        <collection ofType="com.crestudentsinformationsystems.entity.StudentsAddressesEntity" property="studentsAddressesList">
+            <association javaType="com.crestudentsinformationsystems.entity.StudentsEntity" property="studentsEntity">
+                <result column="bio_data" property="bioData"/>
+            </association>
+        </collection>
+    </resultMap>
+    <select id="listAddressDetailsAndBioDataOfStudents_d262d17e-60f0-4f71-8db0-7ce62bd9e81f" resultMap="listAddressDetailsAndBioDataOfStudentsMap_87207f81-ac4f-4149-858c-7ca2234d9f67">
+        SELECT T1.address_details, T3.bio_data 
+        FROM Addresses AS T1 
+        JOIN Students_Addresses AS T2 ON T1.address_id = T2.address_id 
+        JOIN Students AS T3 ON T2.student_id = T3.student_id
+    </select>
+</mapper>

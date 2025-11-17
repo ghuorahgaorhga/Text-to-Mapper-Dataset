@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.departmentmanagement.mapper.ManagementMapper">
+    
+    
+    <select id="getDepartmentsByTemporaryActing_d76a3495-979a-4f43-8812-adadfe9da357" parameterType="java.lang.String" resultMap="getDepartmentsByTemporaryActingMap_54498ff8-a2fa-4106-904f-cdf7a786abb6">
+        SELECT T1.name, T1.num_employees 
+        FROM department AS T1 
+        JOIN management AS T2 
+        ON T1.department_id = T2.department_id 
+        WHERE T2.temporary_acting = #{temporaryActing}
+    </select>
+    
+
+    <resultMap id="getDepartmentsByTemporaryActingMap_54498ff8-a2fa-4106-904f-cdf7a786abb6" type="com.departmentmanagement.entity.DepartmentEntity">
+        <result column="name" property="name"/>
+        <result column="num_employees" property="numEmployees"/>
+    </resultMap>
+</mapper>

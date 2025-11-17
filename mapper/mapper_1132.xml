@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cinema.mapper.CinemaMapper">
+    <select id="countCinemas_bf1421e2-eae1-40b7-a0e3-6d8307896d83" resultType="java.lang.Integer">
+        SELECT count(*) FROM cinema
+    </select>
+</mapper>

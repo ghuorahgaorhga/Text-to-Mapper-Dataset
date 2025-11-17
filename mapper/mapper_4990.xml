@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.boat1.mapper.SailorsMapper">
+    <select id="findSailorsWithHigherRatingThanRedBoatSailors_f8182d4e-a487-4d55-9b82-0a84d5ab66a8" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT name FROM Sailors
+        WHERE rating  &gt;
+        (
+            SELECT max(T1.rating)
+            FROM Sailors AS T1
+            JOIN Reserves AS T2 ON T1.sid = T2.sid
+            JOIN Boats AS T3 ON T3.bid = T2.bid
+            WHERE T3.color = #{color}
+        )
+    </select>
+</mapper>

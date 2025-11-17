@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music1.mapper.SongMapper">
+  <select id="getDistinctSongNamesWithHigherResolution_59101ac0-4f72-4136-aeef-72c328e38e34" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT DISTINCT song_name 
+    FROM song 
+    WHERE resolution &gt; (SELECT min(resolution) 
+                        FROM song 
+                        WHERE languages = #{language})
+  </select>
+</mapper>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.productcatalog.mapper.CatalogContentsMapper">
+
+    <select id="findProductNamesByLengthOrWidth_c2475fc7-5a01-403e-9ba2-488bf6a95689" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT catalog_entry_name 
+        FROM catalog_contents 
+        WHERE LENGTH &lt; #{length} OR width &gt; #{width}
+    </select>
+
+</mapper>

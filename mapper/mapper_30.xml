@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.farm.mapper.CityMapper">
+	
+    
+	<select id="getStatusAndAveragePopulation_33bb4dce-3066-4bc5-8c72-bc4745a8c047" resultMap="getStatusAndAveragePopulationMap_d3bab70d-1dbb-473b-b764-a8f6f01df6f5">
+        SELECT Status, avg(Population) FROM city GROUP BY Status
+    </select>
+	
+
+	<resultMap id="getStatusAndAveragePopulationMap_d3bab70d-1dbb-473b-b764-a8f6f01df6f5" type="java.util.Map">
+		<result column="Status" property="statu"/>
+		<result column="avg(Population)" property="averagePopulation"/>
+	</resultMap>
+</mapper>

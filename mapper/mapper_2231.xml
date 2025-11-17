@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.insurancepolicies.mapper.CustomerMapper">
+    
+
+  
+    <select id="getCustomersWithMultiplePoliciesButNoClaims_102cbc92-e990-4f99-9a4e-a26a1df140cc" resultMap="getCustomersWithMultiplePoliciesButNoClaimsMap_44fdfcc7-88f1-4517-87e2-687373d1796f">
+    SELECT T1.customer_details, T1.customer_id 
+    FROM Customers AS T1 
+    JOIN Customer_Policies AS T2 ON T1.Customer_id = T2.customer_id 
+    GROUP BY T1.customer_id 
+    HAVING count(*) &gt;= 2 
+    EXCEPT 
+    SELECT T1.customer_details, T1.customer_id 
+    FROM Customers AS T1 
+    JOIN Customer_Policies AS T2 ON T1.Customer_id = T2.customer_id 
+    JOIN Claims AS T3 ON T2.policy_id = T3.policy_id
+  </select>
+    
+
+
+    <resultMap id="getCustomersWithMultiplePoliciesButNoClaimsMap_44fdfcc7-88f1-4517-87e2-687373d1796f" type="com.insurancepolicies.entity.CustomersEntity">
+        <result column="customer_details" property="customerDetails"/>
+        <result column="customer_id" property="customerId"/>
+    </resultMap>
+</mapper>

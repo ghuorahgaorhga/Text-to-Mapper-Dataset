@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dogkennels.mapper.ProfessionalsMapper">
+    <select id="selectEmailsByStates_c7d9d932-9456-4ff9-8a4e-6d9eadbe3398" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT email_address 
+        FROM Professionals 
+        WHERE state = #{state1} 
+           OR state = #{state2}
+    </select>
+</mapper>

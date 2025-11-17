@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hospital1.mapper.PhysicianEntityMapper">
+    <resultMap id="PhysicianWithDepartmentResultMap_35c677da-3373-43a4-af0e-249967d3a417" type="com.hospital1.entity.PhysicianEntity">
+        <id column="physician_id" property="employeeID"/>
+        <result column="physician_name" property="name"/>
+        <result column="physician_position" property="position"/>
+        <result column="physician_ssn" property="sSN"/>
+        <association javaType="com.hospital1.entity.DepartmentEntity" property="departmentEntity">
+            <id column="dept_id" property="departmentID"/>
+            <result column="dept_name" property="name"/>
+        </association>
+    </resultMap>
+
+    <select id="findPhysiciansByCriteria_0af92891-f1af-46cb-ab53-44621b4304f0" parameterType="map" resultMap="PhysicianWithDepartmentResultMap_35c677da-3373-43a4-af0e-249967d3a417">
+        SELECT
+            p.EmployeeID as physician_id,
+            p.Name as physician_name,
+            p.Position as physician_position,
+            p.SSN as physician_ssn,
+            d.DepartmentID as dept_id,
+            d.Name as dept_name
+        FROM
+            Physician p
+        LEFT JOIN Affiliated_With aw ON p.EmployeeID = aw.Physician
+        LEFT JOIN Department d ON aw.Department = d.DepartmentID
+        <where>
+            aw.PrimaryAffiliation = 1
+            <if test="name != null and name != ''">
+                AND p.Name LIKE '%' || #{name} || '%'
+            </if>
+            <if test="position != null and position != ''">
+                AND p.Position = #{position}
+            </if>
+        </where>
+    </select>
+</mapper>

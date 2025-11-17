@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.planet1.mapper.ShipmentEntityMapper">
+    <resultMap id="ShipmentDetailsMap_d5dcc1d2-f016-459b-b93e-55eb5fd6eecb" type="com.planet1.entity.ShipmentEntity">
+        <id column="shipment_id" property="shipmentID"/>
+        <result column="shipment_date" property="date"/>
+        <association javaType="com.planet1.entity.EmployeeEntity" property="employeeEntity">
+            <id column="manager_id" property="employeeID"/>
+            <result column="manager_name" property="name"/>
+            <result column="manager_position" property="position"/>
+        </association>
+        <association javaType="com.planet1.entity.PlanetEntity" property="planetEntity">
+            <id column="planet_id" property="planetID"/>
+            <result column="planet_name" property="name"/>
+        </association>
+    </resultMap>
+
+    <select id="findShipmentsByPlanetNames_fe6869b4-f407-4a7b-9ae4-225a859d3213" parameterType="java.util.List" resultMap="ShipmentDetailsMap_d5dcc1d2-f016-459b-b93e-55eb5fd6eecb">
+        SELECT
+            s.ShipmentID as shipment_id,
+            s.Date as shipment_date,
+            e.EmployeeID as manager_id,
+            e.Name as manager_name,
+            e.Position as manager_position,
+            p.PlanetID as planet_id,
+            p.Name as planet_name
+        FROM
+            Shipment s
+        JOIN Employee e ON s.Manager = e.EmployeeID
+        JOIN Planet p ON s.Planet = p.PlanetID
+        WHERE
+            p.Name IN
+            <foreach close=")" collection="list" item="planetName" open="(" separator=",">
+                #{planetName}
+            </foreach>
+    </select>
+</mapper>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer2.mapper.CollegeMapper">
+  <select id="selectStatesWithMidButNotGoalie_1530c367-3dd0-4a88-902f-85aab63930fa" parameterType="java.util.Map" resultType="java.lang.String">
+    SELECT T1.state 
+    FROM college AS T1
+    JOIN tryout AS T2 ON T1.cName = T2.cName 
+    WHERE T2.pPos = #{positionMid}
+    EXCEPT 
+    SELECT T1.state 
+    FROM college AS T1
+    JOIN tryout AS T2 ON T1.cName = T2.cName 
+    WHERE T2.pPos = #{positionGoalie}
+  </select>
+</mapper>

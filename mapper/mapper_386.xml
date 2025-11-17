@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customerscardtransactions.mapper.CustomersCardsMapper">
+    
+    
+    <select id="showAllCards_83bb560d-f27e-4279-a918-ed8087ccb52a" resultMap="showAllCardsMap_a6cdb8ce-f4c6-4798-9380-0e0d858eb02f">
+        SELECT card_id, customer_id, card_type_code, card_number 
+        FROM Customers_cards
+    </select>
+    
+
+    <resultMap id="showAllCardsMap_a6cdb8ce-f4c6-4798-9380-0e0d858eb02f" type="com.customerscardtransactions.entity.CustomersCardsEntity">
+        <result column="card_id" property="cardId"/>
+        <result column="customer_id" property="customerId"/>
+        <result column="card_type_code" property="cardTypeCode"/>
+        <result column="card_number" property="cardNumber"/>
+    </resultMap>
+</mapper>

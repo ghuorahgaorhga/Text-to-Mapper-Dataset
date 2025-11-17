@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackingsharetransactions.mapper.TransactionsMapper">
+	
+    
+    
+    
+	<select id="getAverageShareCount_743b7b8b-c3a2-483e-b025-fa61ad0ec89c" resultMap="getAverageShareCountMap_1e3ac479-dab8-442e-bc0a-5226a35ecd78">
+        SELECT investor_id, avg(share_count)
+        FROM TRANSACTIONS 
+        GROUP BY investor_id
+    </select>
+	
+
+	<resultMap id="getAverageShareCountMap_1e3ac479-dab8-442e-bc0a-5226a35ecd78" type="java.util.Map">
+		<result column="investor_id" property="inverstorId"/>
+		<result column="avg(share_count)" property="averageShareCount"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cinema.mapper.FilmMapper">
+	
+
+    
+	<select id="getTitleAndMaxPriceOfEachFilm_7d418f95-fe82-4384-ad86-3ece3701ee99" resultMap="getTitleAndMaxPriceOfEachFilmMap_fa077ef7-042f-437a-a661-616c7726b768">
+        SELECT T2.title, MAX(T1.price)
+        FROM schedule AS T1
+        JOIN film AS T2 ON T1.film_id = T2.film_id
+        GROUP BY T1.film_id
+    </select>
+	
+
+
+	<resultMap id="getTitleAndMaxPriceOfEachFilmMap_fa077ef7-042f-437a-a661-616c7726b768" type="java.util.Map">
+		<result column="title" property="title"/>
+		<result column="MAX(T1.price)" property="maxPrice"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bookpress.mapper.AuthorMapper">
+
+    <select id="selectBestSellingAuthorName_efa30c9f-55c1-41c4-ac7c-d20cdc9f8635" resultType="java.lang.String">
+        SELECT t1.name
+        FROM author AS t1
+        JOIN book AS t2 ON t1.author_id = t2.author_id
+        ORDER BY t2.sale_amount DESC
+        LIMIT 1
+    </select>
+
+</mapper>

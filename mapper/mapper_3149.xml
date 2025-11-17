@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swimming.mapper.SwimmerMapper">
+    
+
+    
+    <select id="findWinningSwimmers_8c8cd979-4db5-4ce7-a364-20d0496962c7" parameterType="java.util.Map" resultMap="findWinningSwimmersMap_ae64d563-1b6b-458a-9c90-05a4c8365793">
+        SELECT t1.name, t1.nationality
+        FROM swimmer AS t1
+        JOIN record AS t2 ON t1.id = t2.swimmer_id
+        WHERE t2.result = #{result}
+        GROUP BY t2.swimmer_id
+        HAVING count(*) &gt; #{minimumWins}
+    </select>
+    
+
+
+    <resultMap id="findWinningSwimmersMap_ae64d563-1b6b-458a-9c90-05a4c8365793" type="com.swimming.entity.SwimmerEntity">
+        <result column="name" property="name"/>
+        <result column="nationality" property="nationality"/>
+    </resultMap>
+</mapper>

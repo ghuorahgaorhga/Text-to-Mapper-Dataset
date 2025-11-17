@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.book1.mapper.BookMapper">
+    
+    
+    <select id="selectTopOrderBook_a32e61f4-13fb-4d33-a8cf-4b48f06375c2" resultMap="selectTopOrderBookMap_71db8578-e08d-4203-a9fa-61fdf3c17884">
+        SELECT T2.title,
+               T2.PurchasePrice
+          FROM Books_Order AS T1
+          JOIN BOOk AS T2
+            ON T1.isbn = T2.isbn
+      GROUP BY T1.isbn
+      ORDER BY SUM(amount) DESC
+         LIMIT 1
+    </select>
+    
+
+    <resultMap id="selectTopOrderBookMap_71db8578-e08d-4203-a9fa-61fdf3c17884" type="com.book1.entity.BookEntity">
+        <result column="title" property="title"/>
+        <result column="PurchasePrice" property="purchasePrice"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college1.mapper.StudentMapper">
+    <select id="getStudentFirstName_dbf3cd60-01ed-4041-ac31-c049e01b5f9f" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT T1.stu_fname 
+        FROM student AS T1 
+        JOIN enroll AS T2 ON T1.stu_num = T2.stu_num 
+        JOIN class AS T3 ON T2.class_code = T3.class_code 
+        WHERE T3.crs_code = #{crsCode}
+        AND T1.stu_lname LIKE '%' || #{stuLname} || '%'
+    </select>
+</mapper>

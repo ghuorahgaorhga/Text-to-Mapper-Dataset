@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.performanceattendance.mapper.PerformanceMapper">
+    
+    
+    <select id="getPerformanceDatesAndLocations_13188e56-bebf-4f5d-a619-471f527f2c4b" resultMap="getPerformanceDatesAndLocationsMap_8517de77-2e7e-4cbc-8b04-3e8cf9e788a6">
+        SELECT Date, LOCATION
+        FROM performance
+    </select>
+    
+
+    <resultMap id="getPerformanceDatesAndLocationsMap_8517de77-2e7e-4cbc-8b04-3e8cf9e788a6" type="com.performanceattendance.entity.PerformanceEntity">
+        <result column="Date" property="date"/>
+        <result column="LOCATION" property="location"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.culturecompany.mapper.MovieMapper">
+    
+  
+    <select id="selectMovies_07fff2ac-ca2c-4cd3-a893-47c18cf09599" resultMap="selectMoviesMap_aa3d2068-05b3-4d0e-9aa5-85f20e2dd506">
+    SELECT title, year, director
+    FROM movie
+    ORDER BY budget_million
+  </select>
+    
+
+    <resultMap id="selectMoviesMap_aa3d2068-05b3-4d0e-9aa5-85f20e2dd506" type="com.culturecompany.entity.MovieEntity">
+        <result column="title" property="title"/>
+        <result column="year" property="year"/>
+        <result column="director" property="director"/>
+    </resultMap>
+</mapper>

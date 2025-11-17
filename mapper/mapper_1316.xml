@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.formula1.mapper.ConstructorsEntityMapper">
+	
+    
+	<select id="getConstructorCountsByNationality_85209e4c-a798-43d3-9dc0-49879a9cbb50" resultMap="getConstructorCountsByNationalityMap_547eef8f-6c07-47ba-9cff-96a6fe63face">
+        SELECT count(*), nationality 
+        FROM constructors 
+        GROUP BY nationality
+    </select>
+	
+
+	<resultMap id="getConstructorCountsByNationalityMap_547eef8f-6c07-47ba-9cff-96a6fe63face" type="java.util.Map">
+		<result column="count(*)" property="constructorCount"/>
+		<result column="nationality" property="nationality"/>
+	</resultMap>
+</mapper>

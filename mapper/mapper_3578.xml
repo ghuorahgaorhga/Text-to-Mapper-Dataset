@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flightcompany.mapper.AirportMapper">
+    <select id="getCountriesWithMoreThanTwoAirports_5b1b7d9b-960b-45f6-977a-8ef6d3a55851" resultType="java.lang.String">
+        SELECT country 
+        FROM airport
+        GROUP BY country
+        HAVING count(*) &gt; 2
+    </select>
+</mapper>

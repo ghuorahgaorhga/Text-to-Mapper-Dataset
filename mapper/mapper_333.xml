@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.store1.mapper.CustomerMapper">
+
+    <select id="getTotalAmountSpentByCustomer_fc14dd0c-b484-4c2c-a646-cc61ff278865" parameterType="com.store1.entity.EmployeesEntity" resultType="java.lang.Double">
+        SELECT SUM(T2.total)
+        FROM customers AS T1
+        JOIN invoices AS T2 ON T1.id = T2.customer_id
+        WHERE T1.first_name = #{firstName} AND T1.last_name = #{lastName}
+    </select>
+
+</mapper>

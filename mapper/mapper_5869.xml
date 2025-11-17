@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.book2.mapper.BookEntityMapper">
+    <resultMap id="BookWithPublicationResultMap_53d0c8a9-fca5-42c2-820b-ddecab635f46" type="com.book2.entity.BookEntity">
+        <id column="book_id" property="bookId"/>
+        <result column="book_title" property="title"/>
+        <result column="book_writer" property="writer"/>
+        <association javaType="com.book2.entity.PublicationEntity" property="publicationEntity">
+            <id column="pub_id" property="publicationId"/>
+            <result column="pub_publisher" property="publisher"/>
+            <result column="pub_price" property="price"/>
+        </association>
+    </resultMap>
+
+    <select id="findBooksByWritersInBatch_ed6e938e-7c88-4ee1-b358-c5b4478d7eea" parameterType="map" resultMap="BookWithPublicationResultMap_53d0c8a9-fca5-42c2-820b-ddecab635f46">
+        SELECT
+            b.Book_ID AS book_id,
+            b.Title AS book_title,
+            b.Writer AS book_writer,
+            p.Publication_ID AS pub_id,
+            p.Publisher AS pub_publisher,
+            p.Price AS pub_price
+        FROM
+            book b
+        LEFT JOIN
+            publication p ON b.Book_ID = p.Book_ID
+        WHERE
+            b.Writer IN
+        <foreach close=")" collection="writerList" item="writer" open="(" separator=",">
+            #{writer}
+        </foreach>
+    </select>
+</mapper>

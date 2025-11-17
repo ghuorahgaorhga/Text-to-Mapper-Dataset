@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight1.mapper.AircraftMapper">
+	
+    
+	<select id="getDistanceStats_63925689-f98c-4609-aa91-c01e20bd341f" resultMap="getDistanceStatsMap_1fdec2a0-ba1b-4a6a-8246-4e326f79b28d">
+        SELECT min(distance), avg(distance), max(distance)
+        FROM Aircraft
+    </select>
+	
+
+	<resultMap id="getDistanceStatsMap_1fdec2a0-ba1b-4a6a-8246-4e326f79b28d" type="java.util.Map">
+		<result column="min(distance)" property="minDistance"/>
+		<result column="avg(distance)" property="avgDistance"/>
+		<result column="max(distance)" property="maxDistance"/>
+	</resultMap>
+</mapper>

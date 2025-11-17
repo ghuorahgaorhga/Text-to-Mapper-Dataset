@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sportscompetition.mapper.PlayerMapper">
+	
+
+  
+	<select id="listPlayerPositionsAndAveragePoints_294f3604-bcc9-4cec-857d-5557d8a01ca7" resultMap="listPlayerPositionsAndAveragePointsMap_0a96a523-56d9-4f54-b5c4-3990cf89f325">
+    SELECT POSITION, avg(Points)
+    FROM player
+    GROUP BY POSITION
+  </select>
+	
+
+
+	<resultMap id="listPlayerPositionsAndAveragePointsMap_0a96a523-56d9-4f54-b5c4-3990cf89f325" type="java.util.Map">
+		<result column="POSITION" property="position"/>
+		<result column="avg(Points)" property="averagePoints"/>
+	</resultMap>
+</mapper>

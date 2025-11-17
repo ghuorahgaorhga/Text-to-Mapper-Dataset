@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.coffeeshop.mapper.ShopMapper">
+    <resultMap id="ShopWithHappyHoursResultMap_455ac879-bd27-43d4-b68f-70dc2b395f17" type="com.coffeeshop.entity.ShopEntity">
+        <id column="s_Shop_ID" property="shopId"/>
+        <result column="s_Address" property="address"/>
+        <result column="s_Num_of_staff" property="numOfStaff"/>
+        <result column="s_Score" property="score"/>
+        <result column="s_Open_Year" property="openYear"/>
+        <collection ofType="com.coffeeshop.entity.HappyHourEntity" property="happyHourList">
+            <id column="hh_HH_ID" property="hHId"/>
+            <result column="hh_Shop_ID" property="shopId"/>
+            <result column="hh_Month" property="month"/>
+            <result column="hh_Num_of_shaff_in_charge" property="numOfShaffInCharge"/>
+        </collection>
+    </resultMap>
+
+    <select id="findShopsWithHappyHours_e0eeaaed-fa7f-4044-a023-f4ed9f72a8a2" parameterType="map" resultMap="ShopWithHappyHoursResultMap_455ac879-bd27-43d4-b68f-70dc2b395f17">
+        SELECT
+            s.Shop_ID as s_Shop_ID,
+            s.Address as s_Address,
+            s.Num_of_staff as s_Num_of_staff,
+            s.Score as s_Score,
+            s.Open_Year as s_Open_Year,
+            hh.HH_ID as hh_HH_ID,
+            hh.Shop_ID as hh_Shop_ID,
+            hh.Month as hh_Month,
+            hh.Num_of_shaff_in_charge as hh_Num_of_shaff_in_charge
+        FROM
+            shop s
+        LEFT JOIN
+            happy_hour hh ON s.Shop_ID = hh.Shop_ID
+        <where>
+            <if test="address != null and address != ''">
+                s.Address = #{address}
+            </if>
+            <if test="minScore != null">
+                AND s.Score &gt;= #{minScore}
+            </if>
+        </where>
+        ORDER BY s.Shop_ID, hh.HH_ID
+    </select>
+</mapper>

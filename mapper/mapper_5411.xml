@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.warehouse1.mapper.WarehouseMapper">
+    <select id="findTotalValueOfBoxesByLocations_a3d70417-25bd-44b8-9f0d-34c01d38b15c" parameterType="java.util.Map" resultType="java.lang.Double">
+        SELECT sum(T1.value) 
+        FROM boxes AS T1 
+        JOIN warehouses AS T2 ON T1.warehouse = T2.code 
+        WHERE T2.location = #{location1} OR T2.location = #{location2}
+    </select>
+</mapper>

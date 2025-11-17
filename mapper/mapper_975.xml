@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.epinions1.mapper.ItemMapper">
+    <select id="selectAllTitlesOrdered_28f9ce04-3188-4a04-845b-3fcfdaf855cc" resultType="java.lang.String">
+        SELECT title
+        FROM item
+        ORDER BY title
+    </select>
+</mapper>

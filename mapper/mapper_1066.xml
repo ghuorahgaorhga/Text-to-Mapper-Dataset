@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.browserweb.mapper.AcceleratorCompatibleBrowserMapper">
+  <resultMap id="selectAllCompatibleBrowsersAndAcceleratorsMap_e632ad4d-efdc-4190-ad10-ea8c4ec96fcf" type="com.browserweb.entity.AcceleratorCompatibleBrowserEntity">
+    <association javaType="com.browserweb.entity.BrowserEntity" property="browserEntity">
+      <result column="browserName" property="name"/>
+    </association>
+    <association javaType="com.browserweb.entity.WebClientAcceleratorEntity" property="webClientAcceleratorEntity">
+      <result column="acceleratorName" property="name"/>
+    </association>
+  </resultMap>
+  <select id="selectAllCompatibleBrowsersAndAccelerators_fb41b24d-cc91-4ce3-9e4f-a18c65eae72d" resultMap="selectAllCompatibleBrowsersAndAcceleratorsMap_e632ad4d-efdc-4190-ad10-ea8c4ec96fcf">
+    SELECT T2.name as browserName, T3.name as acceleratorName
+    FROM accelerator_compatible_browser AS T1
+    JOIN browser AS T2 ON T1.browser_id = T2.id
+    JOIN web_client_accelerator AS T3 ON T1.accelerator_id = T3.id
+    ORDER BY T1.compatible_since_year DESC
+  </select>
+</mapper>

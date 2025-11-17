@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.art1.mapper.PaintingsMapper">
+    
+    
+    <select id="selectPaintingsByHeight_e6feabb4-2f3b-41c0-a59c-f986d703321c" parameterType="java.lang.Integer" resultMap="selectPaintingsByHeightMap_c2b62515-b89e-4ba3-9db7-3cfcb042002f">
+        SELECT title, location, year
+        FROM paintings
+        WHERE height_mm &gt; #{height}
+        ORDER BY title
+    </select>
+    
+
+    <resultMap id="selectPaintingsByHeightMap_c2b62515-b89e-4ba3-9db7-3cfcb042002f" type="com.art1.entity.PaintingsEntity">
+        <result column="title" property="title"/>
+        <result column="location" property="location"/>
+        <result column="year" property="year"/>
+    </resultMap>
+</mapper>

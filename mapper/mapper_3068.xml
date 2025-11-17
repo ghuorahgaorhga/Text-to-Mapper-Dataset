@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.voter2.mapper.StudentMapper">
+    <select id="findDistinctAdvisorsByElectionCycle_a89bcbd8-6af4-415d-abc7-fe3fb5069f7f" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT DISTINCT T1.Advisor 
+        FROM STUDENT AS T1 
+        JOIN VOTING_RECORD AS T2 ON T1.StuID = T2.Treasurer_Vote 
+        WHERE T2.Election_Cycle = #{electionCycle}
+    </select>
+</mapper>

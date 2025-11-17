@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chinook1.mapper.CustomerEntityMapper">
+    <resultMap id="CustomerWithSupportRepResultMap_6d7e25ce-b248-4dfe-a0a7-6e4206563730" type="com.chinook1.entity.CustomerEntity">
+        <id column="customer_id" property="customerId"/>
+        <result column="customer_firstName" property="firstName"/>
+        <result column="customer_lastName" property="lastName"/>
+        <result column="customer_country" property="country"/>
+        <result column="customer_email" property="email"/>
+        <association javaType="com.chinook1.entity.EmployeeEntity" property="employeeEntity">
+            <id column="employee_id" property="employeeId"/>
+            <result column="employee_firstName" property="firstName"/>
+            <result column="employee_lastName" property="lastName"/>
+            <result column="employee_title" property="title"/>
+        </association>
+    </resultMap>
+
+    <select id="findCustomersByCriteria_482fb375-2092-495a-b227-8d8001d7022f" parameterType="map" resultMap="CustomerWithSupportRepResultMap_6d7e25ce-b248-4dfe-a0a7-6e4206563730">
+        SELECT
+            c.CustomerId as customer_id,
+            c.FirstName as customer_firstName,
+            c.LastName as customer_lastName,
+            c.Country as customer_country,
+            c.Email as customer_email,
+            e.EmployeeId as employee_id,
+            e.FirstName as employee_firstName,
+            e.LastName as employee_lastName,
+            e.Title as employee_title
+        FROM Customer c
+        JOIN Employee e ON c.SupportRepId = e.EmployeeId
+        <where>
+            <if test="country != null and country != ''">
+                c.Country = #{country}
+            </if>
+            <if test="lastName != null and lastName != ''">
+                AND c.LastName LIKE #{lastName} || '%'
+            </if>
+            <if test="supportRepLastName != null and supportRepLastName != ''">
+                AND e.LastName = #{supportRepLastName}
+            </if>
+        </where>
+    </select>
+</mapper>

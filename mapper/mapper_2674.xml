@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college3.mapper.StudentMapper">
+  <select id="findDistinctFnamesByMinGradePoint_544c876c-5c9a-42e4-8ec3-76778c0b1810" parameterType="java.lang.Float" resultType="java.lang.String">
+    SELECT DISTINCT T3.fname 
+    FROM ENROLLED_IN AS T1 
+    JOIN GRADECONVERSION AS T2 
+    JOIN STUDENT AS T3 
+    ON T1.Grade = T2.lettergrade AND T1.StuID = T3.StuID 
+    WHERE T2.gradepoint &gt;= #{minGradePoint}
+  </select>
+</mapper>

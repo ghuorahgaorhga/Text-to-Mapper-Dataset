@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandorders.mapper.ProductsMapper">
+	
+    
+	<select id="listProductTypesWithCount_bbfa2edc-395f-42b7-aaa8-02569cc2b9fc" resultMap="listProductTypesWithCountMap_0e556216-aac9-48e0-8f0f-251f2ebdac52">
+        SELECT product_type_code, count(*)
+        FROM Products 
+        GROUP BY product_type_code
+    </select>
+	
+
+	<resultMap id="listProductTypesWithCountMap_0e556216-aac9-48e0-8f0f-251f2ebdac52" type="java.util.Map">
+		<result column="product_type_code" property="productTypeCode"/>
+		<result column="count(*)" property="productCount"/>
+	</resultMap>
+</mapper>

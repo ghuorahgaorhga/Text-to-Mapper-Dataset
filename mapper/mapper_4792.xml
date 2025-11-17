@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.book1.mapper.BookMapper">
+    <select id="findBookTitlesByClientsExclusion_39966fa6-7218-4546-8491-d4a3b28bb787" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT T4.title
+        FROM Orders AS T1
+        JOIN Books_Order AS T2 ON T1.idOrder = T2.idOrder
+        JOIN Client AS T3 ON T1.idClient = T3.idClient
+        JOIN book AS T4 ON T2.ISBN = T4.isbn
+        WHERE T3.name = #{client1}
+        EXCEPT
+        SELECT T4.title
+        FROM Orders AS T1
+        JOIN Books_Order AS T2 ON T1.idOrder = T2.idOrder
+        JOIN Client AS T3 ON T1.idClient = T3.idClient
+        JOIN book AS T4 ON T2.ISBN = T4.isbn
+        WHERE T3.name = #{client2}
+    </select>
+</mapper>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college2.mapper.TeachesMapper">
+  <select id="countInstructorsBySemesterAndYear_01b5daeb-8abf-44eb-85f0-f573130a2946" parameterType="java.util.Map" resultType="java.lang.Integer">
+    SELECT COUNT(DISTINCT ID)
+    FROM teaches
+    WHERE semester = #{semester} AND year = #{year}
+  </select>
+</mapper>

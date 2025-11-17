@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sakila1.mapper.FilmMapper">
+    <select id="getFilmsByRating_196a6fac-aa0f-4a55-a212-9ee89b6b3dc8" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT title 
+        FROM film 
+        WHERE rating = #{rating}
+    </select>
+</mapper>

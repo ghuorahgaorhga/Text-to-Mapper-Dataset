@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.stormrecord.mapper.StormMapper">
+    <resultMap id="StormDetailsResultMap_6867160b-2b29-4a38-ac5b-9ac3ef8ce215" type="com.stormrecord.entity.StormEntity">
+        <id column="Storm_ID" property="stormId"/>
+        <result column="Name" property="name"/>
+        <result column="Dates_active" property="datesActive"/>
+    </resultMap>
+
+    <select id="findStormsByRegionCodes_b55705d2-5232-4dd0-a1a5-774669b74027" parameterType="java.util.List" resultMap="StormDetailsResultMap_6867160b-2b29-4a38-ac5b-9ac3ef8ce215">
+        SELECT DISTINCT
+            s.Storm_ID, s.Name, s.Dates_active
+        FROM
+            storm s
+        JOIN
+            affected_region ar ON s.Storm_ID = ar.Storm_ID
+        JOIN
+            region r ON ar.Region_id = r.Region_id
+        WHERE
+            r.Region_code IN
+        <foreach close=")" collection="list" item="code" open="(" separator=",">
+            #{code}
+        </foreach>
+    </select>
+</mapper>

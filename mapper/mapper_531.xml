@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.medicineenzymeinteraction.mapper.EnzymeMapper">
+  <select id="getEnzymeNamesBySubstring_cbb40604-3af4-42b2-83e6-3c0e432a110e" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT name FROM enzyme WHERE name LIKE #{substring}
+  </select>
+</mapper>

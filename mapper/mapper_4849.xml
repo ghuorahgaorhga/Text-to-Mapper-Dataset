@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocandcollections.mapper.CollectionSubsetsMapper">
+    <select id="getCollectionSubsetDetails_16a9c14d-4466-4f5f-8232-c5789dd0c083" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT Collection_Subset_Details
+        FROM Collection_Subsets
+        WHERE Collection_Subset_Name = #{collectionSubsetName}
+    </select>
+</mapper>

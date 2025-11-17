@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.musical.mapper.MusicalMapper">
+	
+    
+	<select id="getNomineeCount_b48ca7fe-3253-4371-bcc5-ebce35a41f51" resultMap="getNomineeCountMap_ae1ab654-1562-4b5e-b2c8-d7998b0ce2d4">
+        SELECT Nominee, COUNT(*)
+        FROM musical
+        GROUP BY Nominee
+    </select>
+	
+
+	<resultMap id="getNomineeCountMap_ae1ab654-1562-4b5e-b2c8-d7998b0ce2d4" type="java.util.Map">
+		<result column="Nominee" property="Nominee"/>
+		<result column="COUNT(*)" property="count"/>
+	</resultMap>
+</mapper>

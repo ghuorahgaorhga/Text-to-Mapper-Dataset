@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.restaurant1.mapper.StudentMapper">
+    
+  
+    <select id="findStudentsByAgeAndMajor_3c232c8d-adb1-485f-97c0-ed03839b29de" parameterType="java.util.Map" resultMap="findStudentsByAgeAndMajorMap_62b9065a-a759-49b7-b02e-511887a3dfeb">
+    SELECT Fname, Lname
+    FROM Student
+    WHERE Age &gt; #{age}
+      AND Major = #{major}
+  </select>
+    
+
+    <resultMap id="findStudentsByAgeAndMajorMap_62b9065a-a759-49b7-b02e-511887a3dfeb" type="com.restaurant1.entity.StudentEntity">
+        <result column="Fname" property="fname"/>
+        <result column="Lname" property="lname"/>
+    </resultMap>
+</mapper>

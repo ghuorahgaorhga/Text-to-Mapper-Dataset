@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.insurancefnol.mapper.SettlementsMapper">
+	
+  
+	<select id="getMaxAndMinSettlementAmount_bd10a6ec-aa0e-410f-a796-3502c145f223" resultMap="getMaxAndMinSettlementAmountMap_df4ba9f7-1981-46f4-9633-3860a92c3bbb">
+    SELECT max(settlement_amount), min(settlement_amount)
+    FROM settlements
+  </select>
+	
+
+	<resultMap id="getMaxAndMinSettlementAmountMap_df4ba9f7-1981-46f4-9633-3860a92c3bbb" type="java.util.Map">
+		<result column="max(settlement_amount)" property="maxSettlementAmount"/>
+		<result column="min(settlement_amount)" property="minSettlementAmount"/>
+	</resultMap>
+</mapper>

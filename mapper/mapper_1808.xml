@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.behaviormonitoring.mapper.StudentAddressesMapper">
+	
+    
+	<select id="findMaxMinMonthlyRental_d7e1f458-7b4c-453d-8906-f888e04a1109" resultMap="findMaxMinMonthlyRentalMap_6ad8b027-d427-4f63-88af-8b518fbf6b7d">
+        SELECT max(monthly_rental), min(monthly_rental) 
+        FROM Student_Addresses
+    </select>
+	
+
+	<resultMap id="findMaxMinMonthlyRentalMap_6ad8b027-d427-4f63-88af-8b518fbf6b7d" type="java.util.Map">
+		<result column="max(monthly_rental)" property="maxMonthlyRental"/>
+		<result column="min(monthly_rental)" property="minMonthlyRental"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocsandepenses.mapper.DocumentsWithExpensesMapper">
+    <select id="getDocumentIdsByBudgetTypeCode_715a39e6-002d-49dc-95c4-9595ffd881ad" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT document_id FROM Documents_with_expenses WHERE budget_type_code = #{budgetTypeCode}
+    </select>
+</mapper>

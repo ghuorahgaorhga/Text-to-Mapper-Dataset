@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ecommerce.mapper.CustomersEntityMapper">
+    <resultMap id="customerWithNestedOrdersResultMap_78005bee-5f7b-425e-bc64-77c4b220901b" type="com.ecommerce.entity.CustomersEntity">
+        <id column="c_customer_id" property="customerId"/>
+        <result column="c_first_name" property="customerFirstName"/>
+        <result column="c_last_name" property="customerLastName"/>
+        <result column="c_email" property="emailAddress"/>
+        <collection ofType="com.ecommerce.entity.OrdersEntity" property="ordersList">
+            <id column="o_order_id" property="orderId"/>
+            <result column="o_status_code" property="orderStatusCode"/>
+            <result column="o_date_placed" property="dateOrderPlaced"/>
+            <collection ofType="com.ecommerce.entity.OrderItemsEntity" property="orderItemsList">
+                <id column="oi_item_id" property="orderItemId"/>
+                <result column="oi_status_code" property="orderItemStatusCode"/>
+                <association javaType="com.ecommerce.entity.ProductsEntity" property="productsEntity">
+                    <id column="p_product_id" property="productId"/>
+                    <result column="p_name" property="productName"/>
+                    <result column="p_price" property="productPrice"/>
+                </association>
+            </collection>
+        </collection>
+    </resultMap>
+
+    <select id="findCustomerWithOrderHistory_360624e2-cfdd-44fb-80a8-bdd617d0e514" parameterType="java.lang.Integer" resultMap="customerWithNestedOrdersResultMap_78005bee-5f7b-425e-bc64-77c4b220901b">
+        SELECT
+            c.customer_id as c_customer_id, c.customer_first_name as c_first_name, c.customer_last_name as c_last_name, c.email_address as c_email,
+            o.order_id as o_order_id, o.order_status_code as o_status_code, o.date_order_placed as o_date_placed,
+            oi.order_item_id as oi_item_id, oi.order_item_status_code as oi_status_code,
+            p.product_id as p_product_id, p.product_name as p_name, p.product_price as p_price
+        FROM Customers c
+        LEFT JOIN Orders o ON c.customer_id = o.customer_id
+        LEFT JOIN Order_Items oi ON o.order_id = oi.order_id
+        LEFT JOIN Products p ON oi.product_id = p.product_id
+        WHERE c.customer_id = #{customerId}
+        ORDER BY o.date_order_placed DESC
+    </select>
+</mapper>

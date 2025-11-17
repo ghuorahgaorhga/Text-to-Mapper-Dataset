@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.address1.mapper.CityMapper">
+    <select id="selectCountryWithLeastStudents_20bcb534-3502-4bff-aaf5-ef238bd0f95f" resultType="java.lang.String">
+        SELECT T1.country 
+        FROM City AS T1 
+        JOIN Student AS T2 ON T1.city_code = T2.city_code 
+        GROUP BY T1.country 
+        ORDER BY count(*)
+        LIMIT 1
+    </select>
+</mapper>

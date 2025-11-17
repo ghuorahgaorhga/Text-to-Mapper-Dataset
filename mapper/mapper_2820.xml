@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer2.mapper.PlayerMapper">
+  <select id="selectPlayerByHours_88393979-3aa9-4e00-aa8e-41de10b9e571" parameterType="java.util.Map" resultType="java.lang.String">
+    SELECT pName
+    FROM Player
+    WHERE HS BETWEEN #{minHS} AND #{maxHS}
+  </select>
+</mapper>

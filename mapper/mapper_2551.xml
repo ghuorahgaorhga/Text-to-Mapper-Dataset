@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.decorationcompetition.mapper.CollegeMapper">
+    <select id="getDistinctLeaderNamesByCountry_26b57946-fd87-4c25-9e1e-7eb13f8f1225" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT DISTINCT T1.Leader_Name
+        FROM college AS T1
+        JOIN member AS T2
+        ON T1.College_ID = T2.College_ID
+        WHERE T2.Country = #{country}
+    </select>
+</mapper>

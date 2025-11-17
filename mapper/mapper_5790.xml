@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customerscardtransactions.mapper.FinancialTransactionsMapper">
+    <resultMap id="TransactionWithAccountResultMap_cd60a729-2c70-4b58-8185-0a51ae167df1" type="com.customerscardtransactions.entity.FinancialTransactionsEntity">
+        <id column="transaction_id" property="transactionId"/>
+        <result column="transaction_type" property="transactionType"/>
+        <result column="transaction_amount" property="transactionAmount"/>
+        <result column="transaction_date" property="transactionDate"/>
+        <association javaType="com.customerscardtransactions.entity.AccountsEntity" property="accountsEntity">
+            <id column="account_id" property="accountId"/>
+            <result column="account_name" property="accountName"/>
+            <result column="other_account_details" property="otherAccountDetails"/>
+        </association>
+    </resultMap>
+
+    <select id="findTransactionsWithDynamicSort_7becbead-be4d-444f-8051-5e27ef44ab16" parameterType="map" resultMap="TransactionWithAccountResultMap_cd60a729-2c70-4b58-8185-0a51ae167df1">
+        SELECT
+            ft.transaction_id,
+            ft.transaction_type,
+            ft.transaction_amount,
+            ft.transaction_date,
+            a.account_id,
+            a.account_name,
+            a.other_account_details
+        FROM
+            Financial_Transactions ft
+        JOIN
+            Accounts a ON ft.account_id = a.account_id
+        <where>
+            <if test="minAmount != null">
+                ft.transaction_amount &gt; #{minAmount}
+            </if>
+        </where>
+        <choose>
+            <when test="sortBy == 'date'">
+                ORDER BY ft.transaction_date ${sortOrder}
+            </when>
+            <when test="sortBy == 'amount'">
+                ORDER BY ft.transaction_amount ${sortOrder}
+            </when>
+            <otherwise>
+                ORDER BY ft.transaction_date DESC
+            </otherwise>
+        </choose>
+    </select>
+</mapper>

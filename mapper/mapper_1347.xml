@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.machinerepair.mapper.TechnicianMapper">
+    <select id="selectTeamsWithAtLeastTwoTechnicians_6f851f9a-953e-4ae9-ae16-a986e62421e5" resultType="java.lang.String">
+        SELECT Team
+        FROM technician
+        GROUP BY Team
+        HAVING COUNT(*) &gt;= 2
+    </select>
+</mapper>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.headphonestore.mapper.HeadphoneMapper">
+	
+    
+	<select id="selectAvgPriceByConstruction_97c49f5a-7e68-4c10-83be-3ac31d4308a2" resultMap="selectAvgPriceByConstructionMap_49def47e-4489-4619-a41f-bf37b1a439e7">
+        SELECT construction, avg(price)
+        FROM headphone
+        GROUP BY construction
+    </select>
+	
+
+	<resultMap id="selectAvgPriceByConstructionMap_49def47e-4489-4619-a41f-bf37b1a439e7" type="java.util.Map">
+		<result column="construction" property="construction"/>
+		<result column="avg(price)" property="avgPrice"/>
+	</resultMap>
+</mapper>

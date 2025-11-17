@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocandcollections.mapper.DocumentObjectsMapper">
+	
+  
+	<select id="selectDocumentWithMostChildren_4531ede2-3326-4d9e-bcbf-48e0a5e8a430" resultMap="selectDocumentWithMostChildrenMap_6546ef6e-1731-4050-84de-f3ccb7d0a589">
+    SELECT T2.Document_Object_ID, count(*)
+    FROM Document_Objects AS T1 
+    JOIN Document_Objects AS T2 
+    ON T1.Parent_Document_Object_ID = T2.Document_Object_ID 
+    GROUP BY T2.Document_Object_ID 
+    ORDER BY count(*) DESC
+    LIMIT 1
+  </select>
+	
+
+	<resultMap id="selectDocumentWithMostChildrenMap_6546ef6e-1731-4050-84de-f3ccb7d0a589" type="java.util.Map">
+		<result column="Document_Object_ID" property="documentObjectId"/>
+		<result column="count(*)" property="childCount"/>
+	</resultMap>
+</mapper>

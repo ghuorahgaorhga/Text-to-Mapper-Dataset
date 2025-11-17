@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wedding.mapper.ChurchMapper">
+    
+    
+    <select id="selectRecentChurches_2b7e96ad-70dc-4c0f-aa81-52be256e1233" resultMap="selectRecentChurchesMap_7b6eb97a-118b-4b6f-82a4-3ae2f92d1a6e">
+        SELECT name, open_date 
+        FROM church 
+        ORDER BY open_date DESC 
+        LIMIT 3
+    </select>
+    
+
+    <resultMap id="selectRecentChurchesMap_7b6eb97a-118b-4b6f-82a4-3ae2f92d1a6e" type="com.wedding.entity.ChurchEntity">
+        <result column="name" property="name"/>
+        <result column="open_date" property="openDate"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.allergy1.mapper.StudentMapper">
+	
+    
+	<select id="getAverageAgeBySex_cd2caf18-81d3-40d2-a129-2981579196ea" resultMap="getAverageAgeBySexMap_a516cca8-f357-4b44-80ef-05837d29576d">
+        SELECT avg(age), sex 
+        FROM Student 
+        GROUP BY sex
+    </select>
+	
+
+	<resultMap id="getAverageAgeBySexMap_a516cca8-f357-4b44-80ef-05837d29576d" type="java.util.Map">
+		<result column="avg(age)" property="averageAge"/>
+		<result column="sex" property="sex"/>
+	</resultMap>
+</mapper>

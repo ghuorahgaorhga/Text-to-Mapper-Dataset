@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.store1.mapper.CustomersEntityMapper">
+    <resultMap id="CustomerWithSupportRepMap_24d0e390-5a71-440d-b6fc-8a0a0e5738df" type="com.store1.entity.CustomersEntity">
+        <id column="customer_id" property="id"/>
+        <result column="customer_first_name" property="firstName"/>
+        <result column="customer_last_name" property="lastName"/>
+        <result column="customer_email" property="email"/>
+        <association javaType="com.store1.entity.EmployeesEntity" property="employeesEntity">
+            <id column="rep_id" property="id"/>
+            <result column="rep_first_name" property="firstName"/>
+            <result column="rep_last_name" property="lastName"/>
+            <result column="rep_email" property="email"/>
+            <result column="rep_phone" property="phone"/>
+        </association>
+    </resultMap>
+
+    <select id="findCustomersByIdsWithSupportRep_d7e4e4e7-5def-4c62-87bd-7403ac6e6c4b" parameterType="java.util.List" resultMap="CustomerWithSupportRepMap_24d0e390-5a71-440d-b6fc-8a0a0e5738df">
+        SELECT
+            c.id as customer_id, c.first_name as customer_first_name, c.last_name as customer_last_name, c.email as customer_email,
+            e.id as rep_id, e.first_name as rep_first_name, e.last_name as rep_last_name, e.email as rep_email, e.phone as rep_phone
+        FROM customers c
+        JOIN employees e ON c.support_rep_id = e.id
+        WHERE c.id IN
+        <foreach close=")" collection="list" item="id" open="(" separator=",">
+            #{id}
+        </foreach>
+    </select>
+</mapper>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college2.mapper.CourseMapper">
+	<resultMap id="listCoursesWithInstructorsMap_0f9bd4bf-6fcc-4cca-b6ad-534d029e9f23" type="com.college2.entity.CourseEntity">
+		<result column="title" property="title"/>
+		<collection ofType="com.college2.entity.SectionEntity" property="sectionList">
+			<collection ofType="com.college2.entity.InstructorEntity" property="instructorList">
+				<result column="name" property="name"/>
+			</collection>
+		</collection>
+	</resultMap>
+	<select id="listCoursesWithInstructors_a280eba4-1a1f-404e-9d5c-88a0391fda3b" parameterType="java.lang.Integer" resultMap="listCoursesWithInstructorsMap_0f9bd4bf-6fcc-4cca-b6ad-534d029e9f23">
+		SELECT T1.title, T3.name 
+		FROM course AS T1
+		JOIN teaches AS T2 ON T1.course_id = T2.course_id 
+		JOIN instructor AS T3 ON T2.id = T3.id 
+		WHERE YEAR = #{year} 
+		ORDER BY T1.title
+	</select>
+</mapper>

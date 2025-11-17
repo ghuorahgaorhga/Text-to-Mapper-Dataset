@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.icfp1.mapper.AuthorsMapper">
+    <select id="selectInstitutionsByAuthorName_c084afac-0450-4a03-a517-dd8b408f1ab1" parameterType="com.icfp1.entity.AuthorsEntity" resultType="java.lang.String">
+        SELECT DISTINCT t3.name
+        FROM authors AS t1
+        JOIN authorship AS t2 ON t1.authid = t2.authid
+        JOIN inst AS t3 ON t2.instid = t3.instid
+        WHERE t1.fname = #{fname}
+        AND t1.lname = #{lname}
+    </select>
+</mapper>

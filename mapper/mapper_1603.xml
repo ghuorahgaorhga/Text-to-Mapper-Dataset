@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.election.mapper.CountyMapper">
+  <select id="selectZipCodeByCountyName_19e5eba8-639a-48d4-8127-b97171badefd" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT Zip_code
+    FROM county
+    WHERE County_name = #{countyName}
+  </select>
+</mapper>

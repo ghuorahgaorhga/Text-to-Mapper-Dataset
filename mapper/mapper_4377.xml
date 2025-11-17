@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.orchestra.mapper.OrchestraMapper">
+    <select id="getSharedRecordCompanies_d80d0b93-919c-4814-9494-41d80f10427d" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT Record_Company 
+        FROM orchestra 
+        WHERE Year_of_Founded &lt; #{yearBefore}
+        INTERSECT 
+        SELECT Record_Company 
+        FROM orchestra 
+        WHERE Year_of_Founded &gt; #{yearAfter}
+    </select>
+</mapper>

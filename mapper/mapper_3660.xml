@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wine1.mapper.GrapesMapper">
+    <select id="findGrapesByColorAndScore_ea3d73b1-b0d9-4931-b475-9473f09f45c6" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT DISTINCT T1.Grape
+        FROM GRAPES AS T1
+        JOIN WINE AS T2 ON T1.Grape = T2.Grape
+        WHERE T1.Color = #{color}
+        AND T2.score &gt; #{score}
+    </select>
+</mapper>

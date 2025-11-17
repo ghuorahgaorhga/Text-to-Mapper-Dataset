@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shipmission.mapper.MissionMapper">
+
+    <select id="selectShipNamesByLaunchedYear_ba3b0950-77fb-4fb6-a283-62603905d55c" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT T2.Name
+        FROM mission AS T1 
+        JOIN ship AS T2 ON T1.Ship_ID = T2.Ship_ID
+        WHERE T1.Launched_Year &gt; #{launchedYear}
+    </select>
+
+</mapper>

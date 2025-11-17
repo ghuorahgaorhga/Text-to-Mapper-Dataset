@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandinvoices.mapper.OrdersEntityMapper">
+    <resultMap id="OrderDetailsResultMap_e880ba7d-886e-401e-9329-63aaee8826eb" type="com.customersandinvoices.entity.OrdersEntity">
+        <id column="o_order_id" property="orderId"/>
+        <result column="o_date_order_placed" property="dateOrderPlaced"/>
+        <association javaType="com.customersandinvoices.entity.CustomersEntity" property="customersEntity">
+            <id column="c_customer_id" property="customerId"/>
+            <result column="c_customer_first_name" property="customerFirstName"/>
+            <result column="c_customer_last_name" property="customerLastName"/>
+        </association>
+        <collection ofType="com.customersandinvoices.entity.OrderItemsEntity" property="orderItemsList">
+            <id column="oi_order_item_id" property="orderItemId"/>
+            <result column="oi_product_quantity" property="productQuantity"/>
+            <association javaType="com.customersandinvoices.entity.ProductsEntity" property="productsEntity">
+                <id column="p_product_id" property="productId"/>
+                <result column="p_product_name" property="productName"/>
+                <result column="p_unit_price" property="unitPrice"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findOrderDetailsById_e3b03fb2-4c23-4785-9bf1-5bbe5529e62a" parameterType="java.lang.Integer" resultMap="OrderDetailsResultMap_e880ba7d-886e-401e-9329-63aaee8826eb">
+        SELECT
+            o.order_id AS o_order_id,
+            o.date_order_placed AS o_date_order_placed,
+            c.customer_id AS c_customer_id,
+            c.customer_first_name AS c_customer_first_name,
+            c.customer_last_name AS c_customer_last_name,
+            oi.order_item_id AS oi_order_item_id,
+            oi.product_quantity AS oi_product_quantity,
+            p.product_id AS p_product_id,
+            p.product_name AS p_product_name,
+            p.unit_price AS p_unit_price
+        FROM
+            Orders o
+        JOIN
+            Customers c ON o.customer_id = c.customer_id
+        LEFT JOIN
+            Order_Items oi ON o.order_id = oi.order_id
+        LEFT JOIN
+            Products p ON oi.product_id = p.product_id
+        WHERE
+            o.order_id = #{orderId}
+    </select>
+</mapper>

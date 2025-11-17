@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoctrackingdb.mapper.DocumentsToBeDestroyedMapper">
+  <select id="getDistinctDestroyedByEmployeeIDs_162bbf4a-7898-491f-87d9-50370152caf4" resultType="java.lang.Integer">
+    SELECT DISTINCT Destroyed_by_Employee_ID FROM Documents_to_be_destroyed
+  </select>
+</mapper>

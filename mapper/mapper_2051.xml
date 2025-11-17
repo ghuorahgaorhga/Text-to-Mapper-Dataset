@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hr1.mapper.EmployeesMapper">
+    
+
+  
+    <select id="selectEmployeesWithHighSalaryInSpecificDepartment_9cfd51ca-e983-47b6-b140-6fe90df7835a" parameterType="java.lang.String" resultMap="selectEmployeesWithHighSalaryInSpecificDepartmentMap_a2249720-f945-48ef-89a4-48f2bb1270ab">
+    SELECT
+      employee_id,
+      first_name,
+      last_name,
+      salary
+    FROM
+      employees
+    WHERE
+      salary &gt; (SELECT AVG(salary) FROM employees)
+      AND department_id IN (
+        SELECT department_id
+        FROM employees
+        WHERE first_name LIKE #{firstNamePattern}
+      )
+  </select>
+    
+
+
+    <resultMap id="selectEmployeesWithHighSalaryInSpecificDepartmentMap_a2249720-f945-48ef-89a4-48f2bb1270ab" type="com.hr1.entity.EmployeesEntity">
+        <result column="employee_id" property="employeeId"/>
+        <result column="first_name" property="firstName"/>
+        <result column="last_name" property="lastName"/>
+        <result column="salary" property="salary"/>
+    </resultMap>
+</mapper>

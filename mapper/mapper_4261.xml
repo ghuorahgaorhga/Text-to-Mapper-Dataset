@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pokerplayer.mapper.PokerPlayerMapper">
+    <select id="listEarnings_fd03c701-3e9d-4b1b-95fa-a5157a897bff" resultType="java.lang.Double">
+        SELECT Earnings FROM poker_player ORDER BY Earnings DESC
+    </select>
+</mapper>

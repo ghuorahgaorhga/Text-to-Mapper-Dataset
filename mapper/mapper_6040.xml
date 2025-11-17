@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.workshoppaper.mapper.SubmissionMapper">
+    <resultMap id="SubmissionResultMap_812c6577-e3d7-497e-86d2-532c0dcb7fe3" type="com.workshoppaper.entity.SubmissionEntity">
+        <id column="Submission_ID" property="submissionId"/>
+        <result column="Scores" property="scores"/>
+        <result column="Author" property="author"/>
+        <result column="College" property="college"/>
+    </resultMap>
+
+    <select id="findSubmissionsByDynamicCriteria_ba30efa6-b47c-435d-8d61-4ab2101322f5" parameterType="map" resultMap="SubmissionResultMap_812c6577-e3d7-497e-86d2-532c0dcb7fe3">
+        SELECT Submission_ID, Scores, Author, College
+        FROM submission
+        <where>
+            <choose>
+                <when test="college != null and college != ''">
+                    College = #{college}
+                </when>
+                <when test="author != null and author != ''">
+                    Author = #{author}
+                </when>
+                <otherwise>
+                    Scores &gt; 75
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

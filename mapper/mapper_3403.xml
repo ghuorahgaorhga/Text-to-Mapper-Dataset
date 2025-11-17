@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandaddresses.mapper.CustomersMapper">
+    <select id="selectDistinctPaymentMethod_523d7b7c-a297-4706-bd7a-b13f72f70a37" resultType="java.lang.String">
+        SELECT DISTINCT payment_method FROM customers
+    </select>
+</mapper>

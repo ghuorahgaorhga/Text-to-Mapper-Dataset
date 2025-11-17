@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customerscampaignsecommerce.mapper.CustomerAddressesMapper">
+
+    <select id="selectDistinctAddressTypeCodes_8c30cad4-3f46-4556-944d-484b79b7ade7" resultType="java.lang.String">
+      SELECT DISTINCT address_type_code 
+      FROM customer_addresses
+    </select>
+
+  </mapper>

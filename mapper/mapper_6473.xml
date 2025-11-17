@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.phone1.mapper.ChipModelEntityMapper">
+    <resultMap id="ChipWithFilteredPhonesResultMap_faa35738-121d-4fc7-ad67-6f28d02cde15" type="com.phone1.entity.ChipModelEntity">
+        <id column="chip_model_name" property="modelName"/>
+        <result column="chip_launch_year" property="launchYear"/>
+        <collection ofType="com.phone1.entity.PhoneEntity" property="phoneList">
+            <id column="phone_hardware_model_name" property="hardwareModelName"/>
+            <result column="phone_company_name" property="companyName"/>
+        </collection>
+    </resultMap>
+
+    <select id="findChipsWithPhonesFromCompanies_c775b5ce-7df9-4331-8516-755aba477cd1" parameterType="map" resultMap="ChipWithFilteredPhonesResultMap_faa35738-121d-4fc7-ad67-6f28d02cde15">
+        SELECT
+            cm.Model_name as chip_model_name,
+            cm.Launch_year as chip_launch_year,
+            p.Hardware_Model_name as phone_hardware_model_name,
+            p.Company_name as phone_company_name
+        FROM
+            chip_model cm
+        INNER JOIN phone p ON cm.Model_name = p.chip_model
+        <where>
+            <if test="companyNames != null and !companyNames.isEmpty()">
+                p.Company_name IN
+                <foreach close=")" collection="companyNames" item="company" open="(" separator=",">
+                    #{company}
+                </foreach>
+            </if>
+        </where>
+    </select>
+</mapper>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.productsgencharacteristics.mapper.ProductsEntityMapper">
+    <resultMap id="ProductWithAssociationsResultMap_666880c4-e7fb-4c6a-8de1-c4143d411cc5" type="com.productsgencharacteristics.entity.ProductsEntity">
+        <id column="product_id" property="productId"/>
+        <result column="product_name" property="productName"/>
+        <result column="product_description" property="productDescription"/>
+        <association javaType="com.productsgencharacteristics.entity.RefColorsEntity" property="refColorsEntity">
+            <id column="color_code" property="colorCode"/>
+            <result column="color_description" property="colorDescription"/>
+        </association>
+        <association javaType="com.productsgencharacteristics.entity.RefProductCategoriesEntity" property="refProductCategoriesEntity">
+            <id column="product_category_code" property="productCategoryCode"/>
+            <result column="product_category_description" property="productCategoryDescription"/>
+        </association>
+    </resultMap>
+
+    <select id="findProductsByIds_40e711cc-8063-427c-a5ad-a040fcdfa0f9" parameterType="list" resultMap="ProductWithAssociationsResultMap_666880c4-e7fb-4c6a-8de1-c4143d411cc5">
+        SELECT
+            p.product_id,
+            p.product_name,
+            p.product_description,
+            rc.color_code,
+            rc.color_description,
+            rpc.product_category_code,
+            rpc.product_category_description
+        FROM
+            Products p
+        LEFT JOIN Ref_Colors rc ON p.color_code = rc.color_code
+        LEFT JOIN Ref_Product_Categories rpc ON p.product_category_code = rpc.product_category_code
+        WHERE p.product_id IN
+        <foreach close=")" collection="list" item="id" open="(" separator=",">
+            #{id}
+        </foreach>
+    </select>
+</mapper>

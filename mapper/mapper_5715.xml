@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hospital1.mapper.DepartmentEntityMapper">
+    <resultMap id="DepartmentDetailsResultMap_0b50edc2-451f-4d53-b03c-e1e05ed7743a" type="com.hospital1.entity.DepartmentEntity">
+        <id column="dept_id" property="departmentID"/>
+        <result column="dept_name" property="name"/>
+        <association javaType="com.hospital1.entity.PhysicianEntity" property="physicianEntity">
+            <id column="phys_id" property="employeeID"/>
+            <result column="phys_name" property="name"/>
+            <result column="phys_pos" property="position"/>
+            <collection ofType="com.hospital1.entity.TrainedInEntity" property="trainedInList">
+                <result column="ti_cert_date" property="certificationDate"/>
+                <result column="ti_cert_exp" property="certificationExpires"/>
+                <association javaType="com.hospital1.entity.ProceduresEntity" property="proceduresEntity">
+                    <id column="proc_code" property="code"/>
+                    <result column="proc_name" property="name"/>
+                </association>
+            </collection>
+        </association>
+    </resultMap>
+
+    <select id="getDepartmentDetails_1174636a-c6a0-4d5f-b7d1-7d1a5fd6fad6" parameterType="java.lang.Integer" resultMap="DepartmentDetailsResultMap_0b50edc2-451f-4d53-b03c-e1e05ed7743a">
+        SELECT
+            d.DepartmentID as dept_id,
+            d.Name as dept_name,
+            p.EmployeeID as phys_id,
+            p.Name as phys_name,
+            p.Position as phys_pos,
+            ti.CertificationDate as ti_cert_date,
+            ti.CertificationExpires as ti_cert_exp,
+            proc.Code as proc_code,
+            proc.Name as proc_name
+        FROM
+            Department d
+        LEFT JOIN Affiliated_With aw ON d.DepartmentID = aw.Department
+        LEFT JOIN Physician p ON aw.Physician = p.EmployeeID
+        LEFT JOIN Trained_In ti ON p.EmployeeID = ti.Physician
+        LEFT JOIN Procedures proc ON ti.Treatment = proc.Code
+        WHERE
+            d.DepartmentID = #{departmentID}
+    </select>
+</mapper>

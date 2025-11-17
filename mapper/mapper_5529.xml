@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.videogame.mapper.PlatformMapper">
+    
+    
+    <select id="selectPlatformNamesAndMarketDistricts_490c0d75-0192-48d0-bc43-1b56e485e527" resultMap="selectPlatformNamesAndMarketDistrictsMap_4d748464-9fb6-481b-a4ce-33e708ab7929">
+        SELECT Platform_name, Market_district FROM platform
+    </select>
+    
+
+    <resultMap id="selectPlatformNamesAndMarketDistrictsMap_4d748464-9fb6-481b-a4ce-33e708ab7929" type="com.videogame.entity.PlatformEntity">
+        <result column="Platform_name" property="platformName"/>
+        <result column="Market_district" property="marketDistrict"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flightcompany.mapper.FlightMapper">
+    <select id="getPilotsForBothCargoAndCatering_c5ed3f3b-7070-4b52-8d26-7a0f048155b2" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT T2.pilot
+        FROM operate_company AS T1
+        JOIN flight AS T2 ON T1.id = T2.company_id
+        WHERE T1.principal_activities = #{principalActivities1}
+        INTERSECT
+        SELECT T2.pilot
+        FROM operate_company AS T1
+        JOIN flight AS T2 ON T1.id = T2.company_id
+        WHERE T1.principal_activities = #{principalActivities2}
+    </select>
+</mapper>

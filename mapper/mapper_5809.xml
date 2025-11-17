@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.departmentstore.mapper.ProductsEntityMapper">
+    <resultMap id="ProductWithSuppliersResultMap_133127a7-0f1e-4788-a92e-85f769345adb" type="com.departmentstore.entity.ProductsEntity">
+        <id column="p_product_id" property="productId"/>
+        <result column="p_product_name" property="productName"/>
+        <result column="p_product_price" property="productPrice"/>
+        <collection ofType="com.departmentstore.entity.ProductSuppliersEntity" property="productSuppliersList">
+             <association javaType="com.departmentstore.entity.SuppliersEntity" property="suppliersEntity">
+                <id column="s_supplier_id" property="supplierId"/>
+                <result column="s_supplier_name" property="supplierName"/>
+                <result column="s_supplier_phone" property="supplierPhone"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findProductsWithSuppliersByIds_919c9835-c151-43a0-914c-4f4ad879237b" parameterType="java.util.List" resultMap="ProductWithSuppliersResultMap_133127a7-0f1e-4788-a92e-85f769345adb">
+        SELECT
+            p.product_id as p_product_id,
+            p.product_name as p_product_name,
+            p.product_price as p_product_price,
+            s.supplier_id as s_supplier_id,
+            s.supplier_name as s_supplier_name,
+            s.supplier_phone as s_supplier_phone
+        FROM
+            Products p
+        LEFT JOIN
+            Product_Suppliers ps ON p.product_id = ps.product_id
+        LEFT JOIN
+            Suppliers s ON ps.supplier_id = s.supplier_id
+        WHERE
+            p.product_id IN
+        <foreach close=")" collection="list" item="id" open="(" separator=",">
+            #{id}
+        </foreach>
+    </select>
+</mapper>

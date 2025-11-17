@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music4.mapper.ArtistMapper">
+  <select id="selectFamousTitlesWithoutVolume_4275f44d-76dd-40dc-9441-92abadfce03e" resultType="java.lang.String">
+    SELECT Famous_Title 
+    FROM artist 
+    WHERE Artist_ID NOT IN(
+      SELECT Artist_ID 
+      FROM volume
+    )
+  </select>
+</mapper>

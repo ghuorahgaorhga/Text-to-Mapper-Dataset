@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cinema.mapper.CinemaMapper">
+	
+    
+	<select id="getTotalShowTimesPerDayByCinema_3796c521-7b72-4c69-8847-67db95ad1cbb" resultMap="getTotalShowTimesPerDayByCinemaMap_61967bb7-c6d9-4e1c-b016-8c008e6f9392">
+        SELECT T2.name, sum(T1.show_times_per_day)
+        FROM schedule AS T1 
+        JOIN cinema AS T2 ON T1.cinema_id = T2.cinema_id 
+        GROUP BY T1.cinema_id
+    </select>
+	
+
+	<resultMap id="getTotalShowTimesPerDayByCinemaMap_61967bb7-c6d9-4e1c-b016-8c008e6f9392" type="java.util.Map">
+		<result column="name" property="name"/>
+		<result column="sum(T1.show_times_per_day)" property="totalShowTimes"/>
+	</resultMap>
+</mapper>

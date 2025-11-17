@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wrestler.mapper.EliminationMapper">
+    <select id="selectEliminationMovesByTeam_094def93-0038-4826-9097-9ba4dc6b27f1" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT Elimination_Move FROM Elimination WHERE Team = #{team}
+    </select>
+</mapper>

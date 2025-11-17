@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.book2.mapper.PublicationMapper">
+  <select id="getDistinctPublishersByPrice_5e68dc68-264c-48f2-9067-24ea4d8d6efb" parameterType="java.lang.Double" resultType="java.lang.String">
+    SELECT DISTINCT Publisher
+    FROM publication
+    WHERE Price &gt; #{price}
+  </select>
+</mapper>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer3.mapper.PlayerMapper">
+    <resultMap id="PlayerWithClubResultMap_5caf801f-1264-457b-bb40-f087e0396399" type="com.soccer3.entity.PlayerEntity">
+        <id column="player_id" property="playerId"/>
+        <result column="player_name" property="name"/>
+        <result column="country" property="country"/>
+        <result column="earnings" property="earnings"/>
+        <result column="wins_count" property="winsCount"/>
+        <association javaType="com.soccer3.entity.ClubEntity" property="clubEntity">
+            <id column="club_id" property="clubId"/>
+            <result column="club_name" property="name"/>
+        </association>
+    </resultMap>
+
+    <select id="findPlayersWithDynamicSorting_a405fc97-7e35-49b4-b141-9d6c857f826b" parameterType="map" resultMap="PlayerWithClubResultMap_5caf801f-1264-457b-bb40-f087e0396399">
+        SELECT
+            p.Player_ID as player_id,
+            p.Name as player_name,
+            p.Country as country,
+            p.Earnings as earnings,
+            p.Wins_count as wins_count,
+            c.Club_ID as club_id,
+            c.Name as club_name
+        FROM
+            player p
+        JOIN
+            club c ON p.Club_ID = c.Club_ID
+        WHERE p.Country = #{country}
+        ORDER BY
+        <choose>
+            <when test="sortBy == 'wins'">
+                p.Wins_count DESC
+            </when>
+            <when test="sortBy == 'events'">
+                p.Events_number DESC
+            </when>
+            <otherwise>
+                p.Earnings DESC
+            </otherwise>
+        </choose>
+    </select>
+</mapper>

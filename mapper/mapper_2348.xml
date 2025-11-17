@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.companyemployee.mapper.CompanyMapper">
+    <select id="listCompanyNamesBySales_5a14fc83-1d7b-4e2c-9998-2e32274e3035" resultType="java.lang.String">
+        SELECT Name
+        FROM company
+        ORDER BY Sales_in_Billion ASC
+    </select>
+</mapper>

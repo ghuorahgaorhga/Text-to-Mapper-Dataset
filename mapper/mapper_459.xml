@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chinook1.mapper.TrackMapper">
+    
+
+    
+    <select id="selectTracksByName_522b9c3b-cd0e-4bdf-81d9-3b36e2ed4604" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT Name 
+        FROM TRACK
+        WHERE Name LIKE #{trackName}
+    </select>
+
+</mapper>

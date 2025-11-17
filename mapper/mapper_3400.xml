@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandaddresses.mapper.CustomersMapper">
+    
+  
+    <select id="getDateBecameCustomer_c53d9e22-3f03-4cc9-9430-8eebdaa0f3ad" parameterType="java.util.Map" resultType="java.lang.String">
+    SELECT date_became_customer
+    FROM customers
+    WHERE customer_id BETWEEN #{startId} AND #{endId}
+  </select>
+</mapper>

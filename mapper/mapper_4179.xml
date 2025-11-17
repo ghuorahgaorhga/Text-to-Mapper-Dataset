@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.battledeath.mapper.BattleMapper">
+    
+    
+    <select id="selectBattlesWithBrigShipsLost_8a484fe8-2b9b-4d2a-9093-4027ac73ef04" parameterType="java.lang.String" resultMap="selectBattlesWithBrigShipsLostMap_07d775cf-ddcc-4537-94f6-1051c7a28c8b">
+        SELECT DISTINCT T1.id, T1.name
+        FROM battle AS T1
+        JOIN ship AS T2 ON T1.id = T2.lost_in_battle
+        WHERE T2.ship_type = #{shipType}
+    </select>
+    
+
+    <resultMap id="selectBattlesWithBrigShipsLostMap_07d775cf-ddcc-4537-94f6-1051c7a28c8b" type="com.battledeath.entity.BattleEntity">
+        <result column="id" property="id"/>
+        <result column="name" property="name"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dorm1.mapper.DormAmenityMapper">
+  <select id="listAllAmenities_8212ec12-bbf4-4209-ae0a-3515880e9a71" resultType="java.lang.String">
+    SELECT amenity_name
+    FROM dorm_amenity
+    ORDER BY amenity_name
+  </select>
+</mapper>

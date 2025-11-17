@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customerscardtransactions.mapper.CustomersCardsMapper">
+    
+    
+    <select id="getValidDatesByCardNumber_3df5d1ee-a95b-4105-ab20-dd5b26966865" parameterType="java.lang.String" resultMap="getValidDatesByCardNumberMap_fb892ca1-412f-406b-b96f-145bb80249f6">
+        SELECT date_valid_from, date_valid_to
+        FROM Customers_cards
+        WHERE card_number = #{cardNumber}
+    </select>
+    
+
+    <resultMap id="getValidDatesByCardNumberMap_fb892ca1-412f-406b-b96f-145bb80249f6" type="com.customerscardtransactions.entity.CustomersCardsEntity">
+        <result column="date_valid_from" property="dateValidFrom"/>
+        <result column="date_valid_to" property="dateValidTo"/>
+    </resultMap>
+</mapper>

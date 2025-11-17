@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hospital1.mapper.PhysicianMapper">
+    <select id="findTrainedProceduresByPhysicianName_3d8f22da-e07c-47aa-8fb7-32b6471e42ee" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT T3.name
+        FROM physician AS T1
+        JOIN trained_in AS T2 ON T1.employeeid = T2.physician
+        JOIN procedures AS T3 ON T3.code = T2.treatment
+        WHERE T1.name = #{name}
+    </select>
+</mapper>

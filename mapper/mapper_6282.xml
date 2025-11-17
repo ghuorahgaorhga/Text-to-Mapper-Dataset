@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.academic.mapper.AuthorMapper">
+    <resultMap id="AuthorWithPublicationsMap_3d28c966-998d-42ce-bee7-ac22bdea2524" type="com.academic.entity.AuthorEntity">
+        <id column="author_id" property="aid"/>
+        <result column="author_name" property="name"/>
+        <collection ofType="com.academic.entity.PublicationEntity" property="publicationList">
+            <id column="pub_id" property="pid"/>
+            <result column="pub_title" property="title"/>
+            <result column="pub_year" property="year"/>
+        </collection>
+    </resultMap>
+
+    <select id="findAuthorsInBatch_0fca16bc-90d8-4616-87a8-2207559e7a7f" parameterType="java.util.List" resultMap="AuthorWithPublicationsMap_3d28c966-998d-42ce-bee7-ac22bdea2524">
+        SELECT 
+            a.aid as author_id, a.name as author_name,
+            p.pid as pub_id, p.title as pub_title, p.year as pub_year
+        FROM author a
+        LEFT JOIN writes w ON a.aid = w.aid
+        LEFT JOIN publication p ON w.pid = p.pid
+        WHERE a.aid IN
+        <foreach close=")" collection="list" item="authorId" open="(" separator=",">
+            #{authorId}
+        </foreach>
+        ORDER BY a.name ASC, p.year DESC
+    </select>
+</mapper>

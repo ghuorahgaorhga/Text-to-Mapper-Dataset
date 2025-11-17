@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.apartmentrentals.mapper.ApartmentsMapper">
+    <resultMap id="ApartmentSearchResultMap_e5ff2c35-4f6c-46cd-80b3-7cfd59e0665b" type="com.apartmentrentals.entity.ApartmentsEntity">
+        <id column="apt_id" property="aptId"/>
+        <result column="apt_number" property="aptNumber"/>
+        <result column="bedroom_count" property="bedroomCount"/>
+        <result column="bathroom_count" property="bathroomCount"/>
+        <association javaType="com.apartmentrentals.entity.ApartmentBuildingsEntity" property="apartmentBuildingsEntity">
+            <result column="building_short_name" property="buildingShortName"/>
+        </association>
+    </resultMap>
+
+    <select id="findApartmentsWithDynamicSorting_f6b7138b-b569-4da9-8e5a-6a5c062b0e55" parameterType="map" resultMap="ApartmentSearchResultMap_e5ff2c35-4f6c-46cd-80b3-7cfd59e0665b">
+        SELECT
+            a.apt_id, a.apt_number, a.bedroom_count, a.bathroom_count,
+            b.building_short_name
+        FROM Apartments a
+        JOIN Apartment_Buildings b ON a.building_id = b.building_id
+        <where>
+            <if test="buildingName != null and buildingName != ''">
+                b.building_short_name = #{buildingName}
+            </if>
+        </where>
+        <choose>
+            <when test="sortBy == 'bedrooms'">
+                ORDER BY a.bedroom_count DESC
+            </when>
+            <when test="sortBy == 'bathrooms'">
+                ORDER BY a.bathroom_count DESC
+            </when>
+            <otherwise>
+                ORDER BY b.building_short_name ASC, a.apt_number ASC
+            </otherwise>
+        </choose>
+    </select>
+</mapper>

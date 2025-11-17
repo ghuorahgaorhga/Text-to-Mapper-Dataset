@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.electionrepresentative.mapper.RepresentativeMapper">
+    
+    
+    <select id="selectRepresentativesByParty_16baebbc-b530-4f7e-9a58-4fa70fc50a23" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT Name FROM Representative WHERE Party != #{party}
+    </select>
+</mapper>

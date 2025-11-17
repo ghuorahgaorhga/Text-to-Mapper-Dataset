@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.perpetrator.mapper.PerpetratorMapper">
+    <resultMap id="PerpetratorWithPeopleResultMap_5273f8ce-13bf-40f0-a2ed-55d3d5a0631a" type="com.perpetrator.entity.PerpetratorEntity">
+        <id column="perp_id" property="perpetratorId"/>
+        <result column="p_id" property="peopleId"/>
+        <result column="perp_date" property="date"/>
+        <result column="perp_year" property="year"/>
+        <result column="perp_location" property="location"/>
+        <result column="perp_country" property="country"/>
+        <result column="perp_killed" property="killed"/>
+        <result column="perp_injured" property="injured"/>
+        <association javaType="com.perpetrator.entity.PeopleEntity" property="peopleEntity">
+            <id column="p_id" property="peopleId"/>
+            <result column="p_name" property="name"/>
+            <result column="p_height" property="height"/>
+            <result column="p_weight" property="weight"/>
+            <result column="p_hometown" property="hometown"/>
+        </association>
+    </resultMap>
+
+    <select id="findPerpetratorsByNames_19a69ac8-35b5-4d23-a005-4d3c59922023" parameterType="java.util.List" resultMap="PerpetratorWithPeopleResultMap_5273f8ce-13bf-40f0-a2ed-55d3d5a0631a">
+        SELECT
+            t1.Perpetrator_ID as perp_id,
+            t1.People_ID as p_id,
+            t1.Date as perp_date,
+            t1.Year as perp_year,
+            t1.Location as perp_location,
+            t1.Country as perp_country,
+            t1.Killed as perp_killed,
+            t1.Injured as perp_injured,
+            t2.Name as p_name,
+            t2.Height as p_height,
+            t2.Weight as p_weight,
+            t2."Home Town" as p_hometown
+        FROM
+            perpetrator t1
+        JOIN
+            people t2 ON t1.People_ID = t2.People_ID
+        WHERE
+            t2.Name IN
+            <foreach close=")" collection="list" item="name" open="(" separator=",">
+                #{name}
+            </foreach>
+    </select>
+</mapper>

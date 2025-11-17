@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.productsgencharacteristics.mapper.CharacteristicsMapper">
+    <select id="findAllCharacteristicNames_0d852c51-47d1-40b5-a3c0-24b80db57020" resultType="java.lang.String">
+        SELECT DISTINCT characteristic_name FROM CHARACTERISTICS
+    </select>
+</mapper>

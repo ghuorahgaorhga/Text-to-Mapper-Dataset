@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.drivingschool.mapper.StaffMapper">
+    
+  
+    <select id="selectDateJoinedByFirstAndLastName_2e606ff7-0a81-4708-85bb-3a6f33646d77" parameterType="com.drivingschool.entity.StaffEntity" resultType="java.lang.String">
+    SELECT date_joined_staff
+    FROM Staff
+    WHERE first_name = #{firstName}
+      AND last_name = #{lastName};
+  </select>
+</mapper>

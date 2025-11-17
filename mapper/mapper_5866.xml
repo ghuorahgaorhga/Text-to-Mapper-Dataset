@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dogkennels.mapper.BreedsEntityMapper">
+    <resultMap id="BreedWithDogsResultMap_94f0d212-1b76-4949-ba83-9111478ca0e2" type="com.dogkennels.entity.BreedsEntity">
+        <id column="breed_code" property="breedCode"/>
+        <result column="breed_name" property="breedName"/>
+        <collection ofType="com.dogkennels.entity.DogsEntity" property="dogsList">
+            <id column="dog_id" property="dogId"/>
+            <result column="dog_name" property="name"/>
+            <result column="age" property="age"/>
+        </collection>
+    </resultMap>
+
+    <select id="findBreedsWithSizeCondition_87f1c88f-b0bd-4a8c-9b53-0248dff0d75e" parameterType="map" resultMap="BreedWithDogsResultMap_94f0d212-1b76-4949-ba83-9111478ca0e2">
+        SELECT
+            b.breed_code, b.breed_name,
+            d.dog_id, d.name as dog_name, d.age
+        FROM Breeds b
+        LEFT JOIN Dogs d ON b.breed_code = d.breed_code
+        <where>
+            b.breed_code = #{breedCode}
+            <choose>
+                <when test="sizeCode == 'SML'">
+                    AND d.size_code = 'SML'
+                </when>
+                <when test="sizeCode == 'MED'">
+                    AND d.size_code = 'MED'
+                </when>
+                <otherwise>
+                    AND d.size_code = 'LGE'
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

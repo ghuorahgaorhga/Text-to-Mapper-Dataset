@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.railway.mapper.TrainMapper">
+    <resultMap id="TrainWithRailwayResultMap_ba78317d-acbf-4444-8ce6-1a8e9261b025" type="com.railway.entity.TrainEntity">
+        <id column="Train_ID" property="trainId"/>
+        <result column="Train_Num" property="trainNum"/>
+        <result column="Name" property="name"/>
+        <association javaType="com.railway.entity.RailwayEntity" property="railwayEntity">
+            <id column="r_railway_id" property="railwayId"/>
+            <result column="r_railway" property="railway"/>
+            <result column="r_location" property="location"/>
+        </association>
+    </resultMap>
+
+    <select id="findTrainsByNumbers_4fb6a04c-d038-4c17-ab29-0f0255bb21cf" parameterType="map" resultMap="TrainWithRailwayResultMap_ba78317d-acbf-4444-8ce6-1a8e9261b025">
+        SELECT
+            t.Train_ID, t.Train_Num, t.Name,
+            r.Railway_ID as r_railway_id, r.Railway as r_railway, r.Location as r_location
+        FROM train t
+        JOIN railway r ON t.Railway_ID = r.Railway_ID
+        <where>
+            <if test="trainNumbers != null and !trainNumbers.isEmpty()">
+                t.Train_Num IN
+                <foreach close=")" collection="trainNumbers" item="num" open="(" separator=",">
+                    #{num}
+                </foreach>
+            </if>
+        </where>
+    </select>
+</mapper>

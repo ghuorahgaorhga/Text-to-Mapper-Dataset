@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.companyoffice.mapper.BuildingsEntityMapper">
+    <resultMap id="BuildingWithCompaniesResultMap_0e3e8d39-27fb-41f7-ba3d-f6dfe143fe1b" type="com.companyoffice.entity.BuildingsEntity">
+        <id column="building_id" property="id"/>
+        <result column="building_name" property="name"/>
+        <result column="building_city" property="city"/>
+        <collection ofType="com.companyoffice.entity.OfficeLocationsEntity" property="officeLocationsList">
+            <result column="move_in_year" property="moveInYear"/>
+            <association javaType="com.companyoffice.entity.CompaniesEntity" property="companiesEntity">
+                <id column="company_id" property="id"/>
+                <result column="company_name" property="name"/>
+                <result column="company_industry" property="industry"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findBuildingsByNames_8a8ef0a2-3689-4466-a26c-b309203097e6" parameterType="java.util.List" resultMap="BuildingWithCompaniesResultMap_0e3e8d39-27fb-41f7-ba3d-f6dfe143fe1b">
+        SELECT
+            b.id as building_id, b.name as building_name, b.City as building_city,
+            ol.move_in_year, c.id as company_id, c.name as company_name, c.Industry as company_industry
+        FROM buildings b
+        LEFT JOIN Office_locations ol ON b.id = ol.building_id
+        LEFT JOIN Companies c ON ol.company_id = c.id
+        WHERE b.name IN
+        <foreach close=")" collection="list" item="name" open="(" separator=",">
+            #{name}
+        </foreach>
+    </select>
+</mapper>

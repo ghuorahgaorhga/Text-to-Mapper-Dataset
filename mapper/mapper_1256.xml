@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoccontrolsystems.mapper.RolesMapper">
+	
+    
+	<select id="listRolesWithMoreThanOneEmployee_2a553715-d2e3-4d6a-940e-d67a284c28bb" parameterType="java.util.Map" resultMap="listRolesWithMoreThanOneEmployeeMap_62118295-cd00-4845-a05d-be6a9639bc2a">
+        SELECT Roles.role_description, count(Employees.employee_id)
+        FROM ROLES 
+        JOIN Employees ON Employees.role_code = Roles.role_code 
+        GROUP BY Employees.role_code 
+        HAVING count(Employees.employee_id) &gt; #{employeeCount}
+    </select>
+	
+
+	<resultMap id="listRolesWithMoreThanOneEmployeeMap_62118295-cd00-4845-a05d-be6a9639bc2a" type="java.util.Map">
+		<result column="role_description" property="roleDescription"/>
+		<result column="count(Employees.employee_id)" property="employeeCount"/>
+	</resultMap>
+</mapper>

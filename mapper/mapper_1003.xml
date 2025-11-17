@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ridingclub.mapper.MatchResultMapper">
+    <resultMap id="selectGoldMedalsOfTopCoachesClubMap_e205f045-9ac6-4177-be5f-1d18c5a2c31e" type="com.ridingclub.entity.MatchResultEntity">
+        <result column="club_id" property="clubId"/>
+        <result column="gold" property="gold"/>
+    </resultMap>
+    <select id="selectGoldMedalsOfTopCoachesClub_4bc563d1-5074-4f94-8fd9-ad32fc6a2cbf" resultMap="selectGoldMedalsOfTopCoachesClubMap_e205f045-9ac6-4177-be5f-1d18c5a2c31e">
+        SELECT T1.club_id , T1.gold 
+        FROM match_result AS T1 
+        JOIN coach AS T2 ON T1.club_id = T2.club_id 
+        GROUP BY T1.club_id 
+        ORDER BY count(*) DESC 
+        LIMIT 1
+    </select>
+</mapper>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.inn1.mapper.RoomsMapper">
+    
+
+    
+    <select id="findRoomsByPriceAndOccupancy_fdc7c76d-59f0-4349-bd0f-b13339c8eb9b" parameterType="java.util.Map" resultMap="findRoomsByPriceAndOccupancyMap_50a561de-0166-41b2-adc3-03eb9c5f4890">
+        SELECT roomName, RoomId
+        FROM Rooms
+        WHERE basePrice &gt; #{basePrice} AND maxOccupancy &gt; #{maxOccupancy};
+    </select>
+    
+
+
+    <resultMap id="findRoomsByPriceAndOccupancyMap_50a561de-0166-41b2-adc3-03eb9c5f4890" type="com.inn1.entity.RoomsEntity">
+        <result column="roomName" property="roomName"/>
+        <result column="roomId" property="roomId"/>
+    </resultMap>
+</mapper>

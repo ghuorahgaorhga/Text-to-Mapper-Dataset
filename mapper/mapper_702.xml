@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.apartmentrentals.mapper.ApartmentMapper">
+    
+    
+    <select id="selectApartmentDetails_e1970f80-608a-4d67-9d69-b9e8d0d2d301" parameterType="java.lang.String" resultMap="selectApartmentDetailsMap_c47c57b2-8c1e-40b6-a63c-0b0646ee6593">
+        SELECT T2.apt_type_code, T2.apt_number 
+        FROM Apartment_Buildings AS T1 
+        JOIN Apartments AS T2 
+        ON T1.building_id = T2.building_id 
+        WHERE T1.building_manager = #{buildingManager}
+    </select>
+    
+
+    <resultMap id="selectApartmentDetailsMap_c47c57b2-8c1e-40b6-a63c-0b0646ee6593" type="com.apartmentrentals.entity.ApartmentsEntity">
+        <result column="apt_type_code" property="aptTypeCode"/>
+        <result column="apt_number" property="aptNumber"/>
+    </resultMap>
+</mapper>

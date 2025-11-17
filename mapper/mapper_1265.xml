@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoccontrolsystems.mapper.AddressesMapper">
+  <select id="getAddressDetails_74ed2746-9f70-496c-99c4-d00f8bc60c5c" parameterType="java.lang.Integer" resultType="java.lang.String">
+    SELECT Addresses.address_details
+    FROM Addresses
+    JOIN Documents_Mailed ON Documents_Mailed.mailed_to_address_id = Addresses.address_id
+    WHERE document_id = #{documentId}
+  </select>
+</mapper>

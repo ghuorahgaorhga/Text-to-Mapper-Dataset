@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.decorationcompetition.mapper.CollegeMapper">
+    
+  
+    <select id="selectCollegeLeadersAndLocations_cc768971-ccad-4daf-99ee-d40ae30cfdf1" resultMap="selectCollegeLeadersAndLocationsMap_93a09d14-cd7f-4334-82a9-550f0ca2587f">
+    SELECT Leader_Name, College_Location
+    FROM college
+  </select>
+    
+
+    <resultMap id="selectCollegeLeadersAndLocationsMap_93a09d14-cd7f-4334-82a9-550f0ca2587f" type="com.decorationcompetition.entity.CollegeEntity">
+        <result column="Leader_Name" property="leaderName"/>
+        <result column="College_Location" property="collegeLocation"/>
+    </resultMap>
+</mapper>

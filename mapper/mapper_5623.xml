@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.advertisingagencies.mapper.InvoicesMapper">
+  <select id="countInvoices_9a97efee-e097-4397-be41-377dd154dc37" resultType="java.lang.Integer">
+    SELECT count(*) FROM Invoices
+  </select>
+</mapper>

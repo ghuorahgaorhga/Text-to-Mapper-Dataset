@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wedding.mapper.WeddingMapper">
+
+    <select id="selectChurchNamesForWeddingsOfOlderPeople_beb4f5b2-a128-4730-9425-d8a2874071cb" resultType="java.lang.String">
+        SELECT T4.name
+        FROM wedding AS T1
+        JOIN people AS T2 ON T1.male_id = T2.people_id
+        JOIN people AS T3 ON T1.female_id = T3.people_id
+        JOIN church AS T4 ON T4.church_id = T1.church_id
+        WHERE T2.age &gt; 30 OR T3.age &gt; 30
+    </select>
+
+</mapper>

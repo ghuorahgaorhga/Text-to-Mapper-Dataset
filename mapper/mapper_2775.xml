@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.schoolplayer.mapper.SchoolMapper"> 
+    <select id="getSchoolLocationsWithMoreThanOnePlayer_abb30410-e266-440a-b17a-1b6254ac40be" resultType="java.lang.String">
+      SELECT T2.Location 
+      FROM player AS T1 
+      JOIN school AS T2 
+      ON T1.School_ID = T2.School_ID 
+      GROUP BY T1.School_ID 
+      HAVING COUNT(*) &gt; 1
+    </select>
+  </mapper>

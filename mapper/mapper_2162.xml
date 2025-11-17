@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mountainphotos.mapper.PhotosMapper">
+    <select id="selectPopularCamera_b6c1fbb0-cebd-42de-b5a2-af01c27f7901" resultType="java.lang.String">
+        SELECT T2.name 
+        FROM photos AS T1 
+        JOIN camera_lens AS T2 ON T1.camera_lens_id = T2.id 
+        GROUP BY T2.id 
+        ORDER BY count(*) DESC 
+        LIMIT 1
+    </select>
+</mapper>

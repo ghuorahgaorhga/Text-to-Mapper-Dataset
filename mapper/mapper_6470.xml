@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music1.mapper.SongEntityMapper">
+    <resultMap id="SongResultMap_b6258050-d98e-405a-b5b7-f78c1b513a54" type="com.music1.entity.SongEntity">
+        <id column="song_name" property="songName"/>
+        <result column="artist_name" property="artistName"/>
+        <result column="genre_is" property="genreIs"/>
+        <result column="rating" property="rating"/>
+        <result column="languages" property="languages"/>
+    </resultMap>
+    
+    <select id="dynamicSongSearch_049cfa3b-3758-4573-beef-fb1414a5f3b9" parameterType="map" resultMap="SongResultMap_b6258050-d98e-405a-b5b7-f78c1b513a54">
+        SELECT
+            song_name, artist_name, genre_is, rating, languages
+        FROM
+            song
+        <where>
+            <if test="artistName != null and artistName != ''">
+                artist_name = #{artistName}
+            </if>
+            <if test="genre != null and genre != ''">
+                AND genre_is = #{genre}
+            </if>
+            <if test="language != null and language != ''">
+                AND languages = #{language}
+            </if>
+        </where>
+        ORDER BY rating DESC
+    </select>
+</mapper>

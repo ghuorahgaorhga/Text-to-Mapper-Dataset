@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college3.mapper.DepartmentMapper">
+  <select id="countDepartmentsByDivision_df256f50-6464-4cdb-9f17-ff37350e40a7" parameterType="java.lang.String" resultType="java.lang.Integer">
+    SELECT count(*)
+    FROM DEPARTMENT
+    WHERE Division = #{division}
+  </select>
+</mapper>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.realestaterentals.mapper.PropertyMapper">
+
+  <select id="getAverageRoomCountByFeature_53e08e86-657e-40ab-8a7a-bb0baac093e3" parameterType="java.lang.String" resultType="java.lang.Double">
+    SELECT avg(T3.room_count)
+    FROM Property_Features AS T1
+    JOIN Features AS T2 ON T1.feature_id = T2.feature_id
+    JOIN Properties AS T3 ON T1.property_id = T3.property_id
+    WHERE T2.feature_name = #{featureName}
+  </select>
+
+</mapper>

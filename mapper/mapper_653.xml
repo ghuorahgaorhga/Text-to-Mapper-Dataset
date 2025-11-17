@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bodybuilder.mapper.BodyBuilderMapper">
+    
+    
+    <select id="selectWeightBySnatchOrHeight_8b9b8ac9-5d51-4da5-ab46-7126b983f17a" parameterType="java.util.Map" resultType="java.lang.Double">
+        SELECT T2.weight 
+        FROM body_builder AS T1 
+        JOIN people AS T2 
+        ON T1.people_id = T2.people_id 
+        WHERE T1.snatch &gt; #{snatchThreshold} OR T2.height &gt; #{heightThreshold}
+    </select>
+    
+
+
+</mapper>

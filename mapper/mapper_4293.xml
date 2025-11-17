@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.voter1.mapper.AreaCodeMapper">
+    <select id="getAreaCodesByContestants_6a9f0b46-7df8-42ba-ae11-489da89231a5" parameterType="java.util.Map" resultType="java.lang.Integer">
+        SELECT T3.area_code 
+        FROM contestants AS T1 
+        JOIN votes AS T2 ON T1.contestant_number = T2.contestant_number 
+        JOIN area_code_state AS T3 ON T2.state = T3.state 
+        WHERE T1.contestant_name = #{contestantName1} 
+        INTERSECT 
+        SELECT T3.area_code 
+        FROM contestants AS T1 
+        JOIN votes AS T2 ON T1.contestant_number = T2.contestant_number 
+        JOIN area_code_state AS T3 ON T2.state = T3.state 
+        WHERE T1.contestant_name = #{contestantName2}
+    </select>
+</mapper>

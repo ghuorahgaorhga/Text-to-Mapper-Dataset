@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tvshow.mapper.CartoonMapper">
+    <resultMap id="CartoonResultMap_e980d9c9-7089-44fb-9ef1-501470305618" type="com.tvshow.entity.CartoonEntity">
+        <id column="id" property="id"/>
+        <result column="Title" property="title"/>
+        <result column="Directed_by" property="directedBy"/>
+        <result column="Written_by" property="writtenBy"/>
+        <result column="Channel" property="channel"/>
+    </resultMap>
+
+    <select id="findCartoonsByDirectorOrTitle_3899a1bc-0721-4e3a-95d8-a8084ac8c3cf" parameterType="map" resultMap="CartoonResultMap_e980d9c9-7089-44fb-9ef1-501470305618">
+        SELECT
+            id, Title, Directed_by, Written_by, Channel
+        FROM
+            Cartoon
+        <where>
+            <if test="directedBy != null and directedBy != ''">
+                Directed_by = #{directedBy}
+            </if>
+            <if test="titleKeyword != null and titleKeyword != ''">
+                AND Title LIKE '%' || #{titleKeyword} || '%'
+            </if>
+        </where>
+    </select>
+</mapper>

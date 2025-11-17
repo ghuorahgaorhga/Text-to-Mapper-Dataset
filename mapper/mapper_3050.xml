@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shopmembership.mapper.BranchMapper">
+    <select id="findIntersectBranchNamesByHometown_66cd843d-e504-4372-ac73-a07a6b3a7638" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT T2.name
+        FROM membership_register_branch AS T1
+        JOIN branch AS T2 ON T1.branch_id = T2.branch_id
+        JOIN member AS T3 ON T1.member_id = T3.member_id
+        WHERE T3.hometown = #{country1}
+        INTERSECT
+        SELECT T2.name
+        FROM membership_register_branch AS T1
+        JOIN branch AS T2 ON T1.branch_id = T2.branch_id
+        JOIN member AS T3 ON T1.member_id = T3.member_id
+        WHERE T3.hometown = #{country2}
+    </select>
+</mapper>

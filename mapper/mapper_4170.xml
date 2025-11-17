@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wta1.mapper.PlayerMapper">
+    
+    
+    <select id="findTopWinner_c538c6c7-a94c-4261-9f57-b984fa5fecfe" resultMap="findTopWinnerMap_3227f79a-b7f8-4b93-86eb-7a421467cd1b">
+        SELECT T1.first_name ,  T1.country_code ,  T1.birth_date 
+        FROM players AS T1 
+        JOIN matches AS T2 
+        ON T1.player_id = T2.winner_id 
+        ORDER BY T2.winner_rank_points DESC 
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="findTopWinnerMap_3227f79a-b7f8-4b93-86eb-7a421467cd1b" type="com.wta1.entity.PlayersEntity">
+        <result column="first_name" property="firstName"/>
+        <result column="country_code" property="countryCode"/>
+        <result column="birth_date" property="birthDate"/>
+    </resultMap>
+</mapper>

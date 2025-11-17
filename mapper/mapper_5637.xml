@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.advertisingagencies.mapper.InvoicesMapper">
+    
+    
+    <select id="getDistinctInvoiceIdsAndStatuses_4f8e9a9e-f83e-4902-8d09-df376e6b14ab" resultMap="getDistinctInvoiceIdsAndStatusesMap_5d7a1b48-2852-4688-b151-d46f6dc26f0b">
+        SELECT DISTINCT T1.invoice_id, T1.invoice_status 
+        FROM Invoices AS T1 
+        JOIN Payments AS T2 
+        ON T1.invoice_id = T2.invoice_id
+    </select>
+    
+
+    <resultMap id="getDistinctInvoiceIdsAndStatusesMap_5d7a1b48-2852-4688-b151-d46f6dc26f0b" type="com.advertisingagencies.entity.InvoicesEntity">
+        <result column="invoice_id" property="invoiceId"/>
+        <result column="invoice_status" property="invoiceStatus"/>
+    </resultMap>
+</mapper>

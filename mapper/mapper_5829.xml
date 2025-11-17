@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music2.mapper.BandEntityMapper">
+    <resultMap id="BandWithPerformancesResultMap_8a9b6c82-fb5c-4a17-b22f-95f6bc8e90b4" type="com.music2.entity.BandEntity">
+        <id column="band_id" property="id"/>
+        <result column="band_firstname" property="firstname"/>
+        <result column="band_lastname" property="lastname"/>
+        <collection ofType="com.music2.entity.PerformanceEntity" property="performanceList">
+            <result column="perf_stage_position" property="stagePosition"/>
+            <association javaType="com.music2.entity.SongsEntity" property="songsEntity">
+                <id column="song_id" property="songId"/>
+                <result column="song_title" property="title"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findBandMemberPerformances_ccb56aac-7b5d-40c2-8f39-e56808ca064d" parameterType="map" resultMap="BandWithPerformancesResultMap_8a9b6c82-fb5c-4a17-b22f-95f6bc8e90b4">
+        SELECT
+            b.Id as band_id,
+            b.Firstname as band_firstname,
+            b.Lastname as band_lastname,
+            p.StagePosition as perf_stage_position,
+            s.SongId as song_id,
+            s.Title as song_title
+        FROM
+            Band b
+        JOIN
+            Performance p ON b.Id = p.Bandmate
+        JOIN
+            Songs s ON p.SongId = s.SongId
+        <where>
+            <if test="bandmateId != null">
+                b.Id = #{bandmateId}
+            </if>
+            <if test="stagePosition != null and stagePosition != ''">
+                AND p.StagePosition = #{stagePosition}
+            </if>
+        </where>
+    </select>
+</mapper>

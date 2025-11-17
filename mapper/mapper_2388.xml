@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoctrackingdb.mapper.RefDocumentTypesMapper">
+    
+    
+    <select id="listDocumentTypes_27630ff6-3a8e-4ef3-b1f8-c96076998f44" resultMap="listDocumentTypesMap_6255136f-29f9-44d0-8efd-41b71edf5ab3">
+        SELECT document_type_code, document_type_name
+        FROM Ref_document_types
+    </select>
+    
+
+    <resultMap id="listDocumentTypesMap_6255136f-29f9-44d0-8efd-41b71edf5ab3" type="com.credoctrackingdb.entity.RefDocumentTypesEntity">
+        <result column="document_type_code" property="documentTypeCode"/>
+        <result column="document_type_name" property="documentTypeName"/>
+    </resultMap>
+</mapper>

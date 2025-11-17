@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.game1.mapper.StudentMapper">
+    <select id="selectStudentsByMajor_78f120ff-3062-4825-919a-e8d35450aeb3" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT Fname FROM Student WHERE Major = #{major}
+    </select>
+</mapper>

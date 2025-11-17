@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gymnast.mapper.PeopleMapper">
+    <select id="getSharedHometowns_55059ea8-83a1-4190-bd0a-358fcce6ec63" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT Hometown FROM people WHERE Age &gt; #{age1} INTERSECT SELECT Hometown FROM people WHERE Age &lt; #{age2}
+    </select>
+</mapper>

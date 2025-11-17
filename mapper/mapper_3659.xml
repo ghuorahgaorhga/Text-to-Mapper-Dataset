@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wine1.mapper.AppellationsMapper">
+
+    <select id="findMaxWinePrice_fb9d3660-8ffe-4642-9324-8da15c95633c" parameterType="java.util.Map" resultType="java.lang.Integer">
+        SELECT max(T2.Price)
+        FROM APPELLATIONS AS T1
+        JOIN WINE AS T2
+        ON T1.Appelation = T2.Appelation
+        WHERE T1.Area = #{area} AND T2.year &lt; #{year}
+    </select>
+
+</mapper>

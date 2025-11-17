@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crestudentsinformationsystems.mapper.AchievementsMapper">
+
+  <resultMap id="achievementResultMap_0dfe2dac-f82d-41ab-9412-6e98df888bf3" type="com.crestudentsinformationsystems.entity.AchievementsEntity">
+    <result column="achievement_details" property="achievementDetails"/>
+    <association javaType="com.crestudentsinformationsystems.entity.RefAchievementTypeEntity" property="refAchievementTypeEntity">
+      <result column="achievement_type_description" property="achievementTypeDescription"/>
+    </association>
+  </resultMap>
+
+  <select id="getAllAchievementsWithTypeDescriptions_7952c602-9c9c-4eeb-b8f9-47b990a78f47" resultMap="achievementResultMap_0dfe2dac-f82d-41ab-9412-6e98df888bf3">
+    SELECT T1.achievement_details ,  T2.achievement_type_description 
+    FROM Achievements AS T1 
+    JOIN Ref_Achievement_Type AS T2 
+    ON T1.achievement_type_code  =  T2.achievement_type_code
+  </select>
+
+</mapper>

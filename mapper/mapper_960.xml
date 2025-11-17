@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.epinions1.mapper.ItemMapper">
+
+    <select id="selectAllItems_5654e027-0cfd-4131-a008-35e00d04e199" resultMap="selectAllItemsMap_fd1db891-d29d-43ea-b987-6a797a0ecbe5">
+        SELECT * FROM item
+    </select>
+    
+    <resultMap id="selectAllItemsMap_fd1db891-d29d-43ea-b987-6a797a0ecbe5" type="com.epinions1.entity.ItemEntity">
+        <result column="i_id" property="iId"/>
+        <result column="title" property="title"/>
+    </resultMap>
+
+</mapper>

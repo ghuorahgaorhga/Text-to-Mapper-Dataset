@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.car1.mapper.CarsDataMapper">
+    <select id="selectAverageMpgByCylinders_cb310bb5-fcaf-4398-9938-565dcc00ba17" parameterType="java.lang.Integer" resultType="java.lang.Double">
+        SELECT avg(mpg) FROM CARS_DATA WHERE Cylinders = #{cylinders}
+    </select>
+</mapper>

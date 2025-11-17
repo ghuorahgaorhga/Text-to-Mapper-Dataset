@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.orchestra.mapper.OrchestraMapper">
+    <resultMap id="OrchestraWithPerformancesAndShows_52c3ddb4-cf5b-4def-ad4d-62e60e7a9f9a" type="com.orchestra.entity.OrchestraEntity">
+        <id column="o_orchestra_id" property="orchestraId"/>
+        <result column="o_orchestra_name" property="orchestra"/>
+        <collection ofType="com.orchestra.entity.PerformanceEntity" property="performanceEntity">
+            <id column="p_performance_id" property="performanceId"/>
+            <result column="p_type" property="type"/>
+            <result column="p_date" property="date"/>
+            <result column="p_official_ratings" property="officialRatings"/>
+            <collection ofType="com.orchestra.entity.ShowEntity" property="showEntity">
+                <id column="s_show_id" property="showId"/>
+                <result column="s_result" property="result"/>
+                <result column="s_attendance" property="attendance"/>
+            </collection>
+        </collection>
+    </resultMap>
+
+    <select id="findOrchestraWithDeepNesting_173a6b6c-968b-4346-844c-f60f24dad407" parameterType="java.lang.String" resultMap="OrchestraWithPerformancesAndShows_52c3ddb4-cf5b-4def-ad4d-62e60e7a9f9a">
+        SELECT
+            o.Orchestra_ID as o_orchestra_id,
+            o.Orchestra as o_orchestra_name,
+            p.Performance_ID as p_performance_id,
+            p.Type as p_type,
+            p.Date as p_date,
+            p."Official_ratings_(millions)" as p_official_ratings,
+            s.Show_ID as s_show_id,
+            s.Result as s_result,
+            s.Attendance as s_attendance
+        FROM
+            orchestra o
+        LEFT JOIN
+            performance p ON o.Orchestra_ID = p.Orchestra_ID
+        LEFT JOIN
+            `show` s ON p.Performance_ID = s.Performance_ID
+        WHERE
+            o.Orchestra = #{orchestraName}
+    </select>
+</mapper>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.medicineenzymeinteraction.mapper.EnzymeMapper">
+    <resultMap id="EnzymeDetailsResultMap_1669f6df-3508-41e7-9954-2880da3f8daa" type="com.medicineenzymeinteraction.entity.EnzymeEntity">
+        <id column="id" property="id"/>
+        <result column="name" property="name"/>
+        <result column="Location" property="location"/>
+        <result column="Chromosome" property="chromosome"/>
+        <result column="Porphyria" property="porphyria"/>
+        <collection ofType="com.medicineenzymeinteraction.entity.MedicineEnzymeInteractionEntity" property="medicineEnzymeInteractionList">
+            <result column="interaction_type" property="interactionType"/>
+            <association javaType="com.medicineenzymeinteraction.entity.MedicineEntity" property="medicineEntity">
+                <id column="med_id" property="id"/>
+                <result column="med_name" property="name"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findEnzymesByDynamicCriteria_53975bf0-5bfe-4396-9453-c9d81c7fdf5b" parameterType="map" resultMap="EnzymeDetailsResultMap_1669f6df-3508-41e7-9954-2880da3f8daa">
+        SELECT
+            e.id, e.name, e.Location, e.Chromosome, e.Porphyria,
+            mei.interaction_type,
+            m.id as med_id,
+            m.name as med_name
+        FROM
+            enzyme e
+        LEFT JOIN
+            medicine_enzyme_interaction mei ON e.id = mei.enzyme_id
+        LEFT JOIN
+            medicine m ON mei.medicine_id = m.id
+        <where>
+            <choose>
+                <when test="location != null and location != ''">
+                    e.Location = #{location}
+                </when>
+                <when test="porphyria != null and porphyria != ''">
+                    AND e.Porphyria = #{porphyria}
+                </when>
+                <otherwise>
+                    AND e.OMIM &gt; 125280
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

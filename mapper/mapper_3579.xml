@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flightcompany.mapper.FlightMapper">
+
+  <select id="getTopPilot_cdaa0b95-e457-4b1f-a203-098506c7b90a" resultType="java.lang.String">
+    SELECT pilot 
+    FROM flight 
+    GROUP BY pilot 
+    ORDER BY count(*) DESC 
+    LIMIT 1
+  </select>
+
+</mapper>

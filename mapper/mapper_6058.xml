@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wta1.mapper.PlayersEntityMapper">
+    <resultMap id="PlayerWithMatchesResultMap_b607a422-6fb5-4508-8df9-c27e1be87036" type="com.wta1.entity.PlayersEntity">
+        <id column="p_player_id" property="playerId"/>
+        <result column="p_first_name" property="firstName"/>
+        <result column="p_last_name" property="lastName"/>
+        <collection ofType="com.wta1.entity.MatchesEntity" property="matchesList">
+            <id column="m_tourney_id" property="tourneyId"/>
+            <id column="m_match_num" property="matchNum"/>
+            <result column="m_tourney_name" property="tourneyName"/>
+            <result column="m_round" property="round"/>
+            <result column="m_score" property="score"/>
+            <result column="m_year" property="year"/>
+        </collection>
+    </resultMap>
+
+    <select id="findPlayerWithMatchesByYear_bfc6575f-48e4-4a58-bdac-a6d533dc8ee3" parameterType="map" resultMap="PlayerWithMatchesResultMap_b607a422-6fb5-4508-8df9-c27e1be87036">
+        SELECT
+            p.player_id as p_player_id,
+            p.first_name as p_first_name,
+            p.last_name as p_last_name,
+            m.tourney_id as m_tourney_id,
+            m.match_num as m_match_num,
+            m.tourney_name as m_tourney_name,
+            m.round as m_round,
+            m.score as m_score,
+            m.year as m_year
+        FROM
+            players p
+        JOIN
+            matches m ON p.player_id = m.winner_id OR p.player_id = m.loser_id
+        <where>
+            <if test="playerId != null">
+                p.player_id = #{playerId}
+            </if>
+            <if test="year != null">
+                AND m.year = #{year}
+            </if>
+        </where>
+    </select>
+</mapper>

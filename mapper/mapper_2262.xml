@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hospital1.mapper.AffiliatedWithMapper">
+    <resultMap id="findPrimaryAffiliatedDepartmentsMap_eafacca9-f8ea-4b2d-a6a9-9e6bea3fe900" type="com.hospital1.entity.AffiliatedWithEntity">
+        <association javaType="com.hospital1.entity.PhysicianEntity" property="physicianEntity">
+            <result column="physician_name" property="name"/>
+        </association>
+        <association javaType="com.hospital1.entity.DepartmentEntity" property="departmentEntity">
+            <result column="department_name" property="name"/>
+        </association>
+    </resultMap>
+    <select id="findPrimaryAffiliatedDepartments_e8531806-5a15-4272-9e38-31768ebc9863" parameterType="java.lang.Integer" resultMap="findPrimaryAffiliatedDepartmentsMap_eafacca9-f8ea-4b2d-a6a9-9e6bea3fe900">
+        SELECT T1.name AS physician_name, T3.name AS department_name
+        FROM physician AS T1 
+        JOIN affiliated_with AS T2 ON T1.EmployeeID = T2.physician 
+        JOIN department AS T3 ON T2.department = T3.DepartmentID 
+        WHERE T2.PrimaryAffiliation = #{primaryAffiliation}
+    </select>
+</mapper>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackinggrantsforresearch.mapper.DocumentsMapper">
+	
+    
+	<select id="getMaxDocumentsPerGrant_73f39cbc-4737-442d-b73c-ed2c301cf56f" resultMap="getMaxDocumentsPerGrantMap_34333959-d105-4d55-a3b5-483693ba297a">
+        SELECT grant_id, count(*)
+        FROM Documents 
+        GROUP BY grant_id 
+        ORDER BY count(*) DESC
+        LIMIT 1
+    </select>
+	
+
+	<resultMap id="getMaxDocumentsPerGrantMap_34333959-d105-4d55-a3b5-483693ba297a" type="java.util.Map">
+		<result column="grant_id" property="grantId"/>
+		<result column="count(*)" property="documentCount"/>
+	</resultMap>
+</mapper>

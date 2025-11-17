@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.realestateproperties.mapper.RefPropertyTypesMapper">
+
+    <select id="selectPropertyTypeDescriptions_0ebd86e6-79c6-4d95-a761-b1e74462dc93" resultType="java.lang.String">
+        SELECT T2.property_type_description
+        FROM Properties AS T1
+                 JOIN Ref_Property_Types AS T2
+                      ON T1.property_type_code = T2.property_type_code
+        GROUP BY T1.property_type_code
+    </select>
+
+</mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pilot1.mapper.PilotskillsMapper">
+  <select id="getOldestPilotName_03475a38-09e1-422a-bead-a86fdfa67c3a" resultType="java.lang.String">
+    SELECT pilot_name FROM PilotSkills ORDER BY age DESC LIMIT 1
+  </select>
+</mapper>

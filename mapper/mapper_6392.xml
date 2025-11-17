@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.election.mapper.ElectionEntityMapper">
+    <resultMap id="ElectionWithPartyResultMap_d02f9567-18d6-4c13-9216-285188bc1ccd" type="com.election.entity.ElectionEntity">
+        <id column="e_election_id" property="electionId"/>
+        <result column="e_delegate" property="delegate"/>
+        <result column="e_first_elected" property="firstElected"/>
+        <result column="e_committee" property="committee"/>
+        <association javaType="com.election.entity.PartyEntity" property="partyEntity">
+            <id column="p_party_id" property="partyId"/>
+            <result column="p_party_name" property="party"/>
+            <result column="p_year" property="year"/>
+            <result column="p_governor" property="governor"/>
+        </association>
+    </resultMap>
+
+    <select id="findElectionsByCriteria_3f64c0d0-abe2-4c94-b0a2-9dd2615fcd25" parameterType="map" resultMap="ElectionWithPartyResultMap_d02f9567-18d6-4c13-9216-285188bc1ccd">
+        SELECT
+            e.Election_ID as e_election_id,
+            e.Delegate as e_delegate,
+            e.First_Elected as e_first_elected,
+            e.Committee as e_committee,
+            p.Party_ID as p_party_id,
+            p.Party as p_party_name,
+            p.Year as p_year,
+            p.Governor as p_governor
+        FROM
+            election e
+        JOIN
+            party p ON e.Party = p.Party_ID
+        <where>
+            <if test="partyName != null and partyName != ''">
+                p.Party = #{partyName}
+            </if>
+            <if test="delegateName != null and delegateName != ''">
+                AND e.Delegate LIKE '%' || #{delegateName} || '%'
+            </if>
+            <if test="minYear != null">
+                AND p.Year &gt;= #{minYear}
+            </if>
+        </where>
+        ORDER BY p.Year DESC, e.Delegate ASC
+    </select>
+</mapper>

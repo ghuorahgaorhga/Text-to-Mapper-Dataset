@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.newsreport.mapper.EventMapper">
+    
+
+  
+    <select id="getTopEvents_23024a98-4f8f-4bb3-922b-560695d74616" resultMap="getTopEventsMap_79188ce4-ee5d-4f7c-9845-fbf5cfe33379">
+    SELECT venue, name 
+    FROM event 
+    ORDER BY Event_Attendance DESC 
+    LIMIT 2
+  </select>
+    
+
+
+    <resultMap id="getTopEventsMap_79188ce4-ee5d-4f7c-9845-fbf5cfe33379" type="com.newsreport.entity.EventEntity">
+        <result column="venue" property="venue"/>
+        <result column="name" property="name"/>
+    </resultMap>
+</mapper>

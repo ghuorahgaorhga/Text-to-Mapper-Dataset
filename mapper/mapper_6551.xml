@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocsandepenses.mapper.DocumentsEntityMapper">
+    <resultMap id="DocumentWithExpensesResultMap_def9b552-1ec3-448e-af91-bc6b07da32e1" type="com.credocsandepenses.entity.DocumentsEntity">
+        <id column="doc_id" property="documentId"/>
+        <result column="doc_name" property="documentName"/>
+        <association javaType="com.credocsandepenses.entity.DocumentsWithExpensesEntity" property="documentsWithExpensesEntity">
+            <result column="dwe_details" property="documentDetails"/>
+            <association javaType="com.credocsandepenses.entity.RefBudgetCodesEntity" property="refBudgetCodesEntity">
+                <id column="rbc_code" property="budgetTypeCode"/>
+                <result column="rbc_desc" property="budgetTypeDescription"/>
+            </association>
+        </association>
+    </resultMap>
+    <select id="findDocumentsWithBudgets_a95ca8bc-dbf0-402a-8dc8-b76ffb0b2f7a" parameterType="java.lang.Integer" resultMap="DocumentWithExpensesResultMap_def9b552-1ec3-448e-af91-bc6b07da32e1">
+        SELECT
+            d.Document_ID as doc_id,
+            d.Document_Name as doc_name,
+            dwe.Document_Details as dwe_details,
+            rbc.Budget_Type_Code as rbc_code,
+            rbc.Budget_Type_Description as rbc_desc
+        FROM
+            Documents d
+        JOIN
+            Documents_with_Expenses dwe ON d.Document_ID = dwe.Document_ID
+        JOIN
+            Ref_Budget_Codes rbc ON dwe.Budget_Type_Code = rbc.Budget_Type_Code
+        WHERE
+            d.Document_ID = #{documentId}
+    </select>
+</mapper>

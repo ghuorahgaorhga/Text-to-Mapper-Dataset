@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.courseteach.mapper.TeacherMapper">
+    <select id="listTeacherNamesOrderByAge_88a6d5ea-75b1-4a78-bb42-f3b98bcd4d0c" resultType="java.lang.String">
+        SELECT Name FROM teacher ORDER BY Age ASC
+    </select>
+</mapper>

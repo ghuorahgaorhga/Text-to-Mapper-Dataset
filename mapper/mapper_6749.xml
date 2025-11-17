@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.regionbuilding.mapper.RegionEntityMapper">
+    <resultMap id="RegionWithBuildingsResultMap_15993676-48ac-4cc9-8bde-d7de9b8ea428" type="com.regionbuilding.entity.RegionEntity">
+        <id column="r_id" property="regionId"/>
+        <result column="r_name" property="name"/>
+        <result column="r_capital" property="capital"/>
+        <result column="r_area" property="area"/>
+        <result column="r_population" property="population"/>
+        <collection ofType="com.regionbuilding.entity.BuildingEntity" property="buildingEntity">
+            <id column="b_id" property="buildingId"/>
+            <result column="b_name" property="name"/>
+            <result column="b_address" property="address"/>
+            <result column="b_stories" property="numberOfStories"/>
+            <result column="b_year" property="completedYear"/>
+        </collection>
+    </resultMap>
+
+    <select id="findRegionWithBuildingsById_9b65b8d7-0406-47b7-abc5-a04f04549351" parameterType="java.lang.Integer" resultMap="RegionWithBuildingsResultMap_15993676-48ac-4cc9-8bde-d7de9b8ea428">
+        SELECT 
+            r.Region_ID as r_id, r.Name as r_name, r.Capital as r_capital,
+            r.Area as r_area, r.Population as r_population,
+            b.Building_ID as b_id, b.Name as b_name, b.Address as b_address,
+            b.Number_of_Stories as b_stories, b.Completed_Year as b_year
+        FROM region r
+        LEFT JOIN building b ON r.Region_ID = b.Region_ID
+        WHERE r.Region_ID = #{regionId}
+    </select>
+</mapper>

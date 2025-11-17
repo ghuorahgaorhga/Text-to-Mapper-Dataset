@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.world1.mapper.CountryMapper">
+    <resultMap id="selectCountriesWithOfficialLanguageMap_3bd5c8d6-29d8-4932-a25a-6381142b05dc" type="com.world1.entity.CountryEntity">
+        <id column="Code" property="code"/>
+        <result column="Name" property="name"/>
+        <result column="Continent" property="continent"/>
+        <result column="Region" property="region"/>
+        <result column="SurfaceArea" property="surfaceArea"/>
+        <result column="IndepYear" property="indepYear"/>
+        <result column="Population" property="population"/>
+        <result column="LifeExpectancy" property="lifeExpectancy"/>
+        <result column="GNP" property="gNP"/>
+        <result column="GNPOld" property="gNPOld"/>
+        <result column="LocalName" property="localName"/>
+        <result column="GovernmentForm" property="governmentForm"/>
+        <result column="HeadOfState" property="headOfState"/>
+        <result column="Capital" property="capital"/>
+        <result column="Code2" property="code2"/>
+    </resultMap>
+    
+    <select id="selectCountriesWithOfficialLanguage_4f4e95c8-7592-4568-8f08-8674d8419eb9" parameterType="java.util.Map" resultMap="selectCountriesWithOfficialLanguageMap_3bd5c8d6-29d8-4932-a25a-6381142b05dc">
+        SELECT * FROM country AS T1
+        JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode
+        WHERE (t2.language = #{language1} AND t2.isofficial = #{isOfficial})
+        UNION
+        SELECT * FROM country AS T1
+        JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode
+        WHERE (t2.language = #{language2} AND t2.isofficial = #{isOfficial})
+    </select>
+    
+
+</mapper>

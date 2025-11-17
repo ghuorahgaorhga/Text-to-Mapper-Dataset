@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.climbing.mapper.MountainMapper">
+    <select id="selectDistinctTop3Ranges_93e1fed1-0397-4ccb-b24f-3361afceabdf" resultType="java.lang.String">
+        SELECT DISTINCT Range 
+        FROM mountain 
+        ORDER BY Prominence DESC 
+        LIMIT 3
+    </select>
+</mapper>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.regionbuilding.mapper.BuildingMapper">
+    <select id="getMaxNumberOfStoriesNotCompletedInSpecificYear_4ab363b4-98cd-4c12-b553-d2022e87d39a" parameterType="java.lang.Integer" resultType="java.lang.Integer">
+        SELECT max(Number_of_Stories)
+        FROM building
+        WHERE Completed_Year != #{completedYear}
+    </select>
+</mapper>

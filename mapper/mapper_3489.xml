@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ship1.mapper.CaptainMapper">
+    
+
+  
+    <select id="findCaptainsByRanks_91a8d3bf-0117-4372-8c8e-5aa3c9259133" parameterType="java.util.Map" resultType="java.lang.String">
+    SELECT name 
+    FROM captain 
+    WHERE rank = #{rank1} 
+      OR rank = #{rank2}
+  </select>
+    
+
+
+</mapper>

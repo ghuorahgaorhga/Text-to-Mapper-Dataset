@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bakery1.mapper.GoodsMapper">
+    <select id="countGoodsByFood_5c64026e-b695-4caa-a8c3-9f40c1443e79" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT count(*) FROM goods WHERE food = #{food}
+    </select>
+</mapper>

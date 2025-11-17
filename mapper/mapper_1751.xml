@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sakila1.mapper.FilmMapper">
+
+  <select id="findFilms_c20cba10-639a-4a9c-a8da-44d24199d9dd" parameterType="java.util.Map" resultType="java.lang.String">
+    SELECT title
+    FROM film
+    WHERE LENGTH &gt; #{length} OR rating = #{rating}
+    EXCEPT
+    SELECT title
+    FROM film
+    WHERE replacement_cost &gt; #{replacementCost}
+  </select>
+
+</mapper>

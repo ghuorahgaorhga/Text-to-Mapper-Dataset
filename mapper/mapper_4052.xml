@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.employeehireevaluation.mapper.ShopMapper">
+    
+    
+    <select id="findShopWithMaxProducts_ecfdbd58-5b86-454c-abef-e861c38ca7b0" resultMap="findShopWithMaxProductsMap_bf5ad915-53f1-4dec-a762-b5518d9437b5">
+        SELECT manager_name,
+               district
+        FROM shop
+        ORDER BY number_products DESC
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="findShopWithMaxProductsMap_bf5ad915-53f1-4dec-a762-b5518d9437b5" type="com.employeehireevaluation.entity.ShopEntity">
+        <result column="manager_name" property="managerName"/>
+        <result column="district" property="district"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.twitter1.mapper.TweetsMapper">
+  <select id="countDistinctUID_e6810a72-026a-42d5-baf7-1047f01a40b6" resultType="java.lang.Integer">
+    SELECT count(DISTINCT UID) FROM tweets
+  </select>
+</mapper>

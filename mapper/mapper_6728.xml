@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.onlineexams.mapper.StudentsMapper">
+    <resultMap id="StudentWithAnswersResultMap_3fd99649-19b2-4f3c-ab13-e21da38cf19d" type="com.onlineexams.entity.StudentsEntity">
+        <id column="Student_ID" property="studentId"/>
+        <result column="First_Name" property="firstName"/>
+        <result column="Last_Name" property="lastName"/>
+        <result column="Email_Adress" property="emailAdress"/>
+        <collection ofType="com.onlineexams.entity.StudentAnswersEntity" property="studentAnswersList">
+            <id column="Student_Answer_ID" property="studentAnswerId"/>
+            <result column="Exam_ID" property="examId"/>
+            <result column="Question_ID" property="questionId"/>
+            <result column="Date_of_Answer" property="dateOfAnswer"/>
+            <result column="Satisfactory_YN" property="satisfactoryYn"/>
+            <result column="Student_Answer_Text" property="studentAnswerText"/>
+        </collection>
+    </resultMap>
+
+    <select id="findStudentsByNamesWithAnswers_aaaf82f9-9538-412a-aab8-ad729e3a5c51" parameterType="map" resultMap="StudentWithAnswersResultMap_3fd99649-19b2-4f3c-ab13-e21da38cf19d">
+        SELECT 
+            s.Student_ID, s.First_Name, s.Last_Name, s.Email_Adress, 
+            sa.Student_Answer_ID, sa.Exam_ID, sa.Question_ID, sa.Date_of_Answer, 
+            sa.Satisfactory_YN, sa.Student_Answer_Text
+        FROM Students s
+        LEFT JOIN Student_Answers sa ON s.Student_ID = sa.Student_ID
+        WHERE s.First_Name IN
+        <foreach close=")" collection="firstNames" item="name" open="(" separator=",">
+            #{name}
+        </foreach>
+    </select>
+</mapper>

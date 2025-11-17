@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer2.mapper.TryoutEntityMapper">
+    <resultMap id="TryoutWithPlayerAndCollegeMap_f68a4070-91b3-4a93-8599-4fa87136303f" type="com.soccer2.entity.TryoutEntity">
+        <result column="tryout_pID" property="pID"/>
+        <result column="tryout_cName" property="cName"/>
+        <result column="tryout_pPos" property="pPos"/>
+        <result column="tryout_decision" property="decision"/>
+        <association javaType="com.soccer2.entity.PlayerEntity" property="playerEntity">
+            <id column="player_pID" property="pID"/>
+            <result column="player_pName" property="pName"/>
+            <result column="player_yCard" property="yCard"/>
+            <result column="player_HS" property="hS"/>
+        </association>
+        <association javaType="com.soccer2.entity.CollegeEntity" property="collegeEntity">
+            <id column="college_cName" property="cName"/>
+            <result column="college_state" property="state"/>
+            <result column="college_enr" property="enr"/>
+        </association>
+    </resultMap>
+
+    <select id="findTryoutsByCriteria_1b7f584c-4212-4abd-bb7a-307bb4ba8584" parameterType="map" resultMap="TryoutWithPlayerAndCollegeMap_f68a4070-91b3-4a93-8599-4fa87136303f">
+        SELECT
+            t.pID as tryout_pID,
+            t.cName as tryout_cName,
+            t.pPos as tryout_pPos,
+            t.decision as tryout_decision,
+            p.pID as player_pID,
+            p.pName as player_pName,
+            p.yCard as player_yCard,
+            p.HS as player_HS,
+            c.cName as college_cName,
+            c.state as college_state,
+            c.enr as college_enr
+        FROM Tryout t
+        JOIN Player p ON t.pID = p.pID
+        JOIN College c ON t.cName = c.cName
+        <where>
+            <if test="pPos != null and pPos != ''">
+                AND t.pPos = #{pPos}
+            </if>
+            <if test="decision != null and decision != ''">
+                AND t.decision = #{decision}
+            </if>
+            <if test="state != null and state != ''">
+                AND c.state = #{state}
+            </if>
+        </where>
+    </select>
+</mapper>

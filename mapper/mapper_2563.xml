@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.documentmanagement.mapper.DocumentsMapper">
+  <select id="getDocumentTypesWithHighAccessCount_3e7579ce-e1e9-47bd-b616-28bd3948694c" parameterType="java.lang.Integer" resultType="java.lang.String">
+    SELECT document_type_code 
+    FROM documents 
+    GROUP BY document_type_code 
+    HAVING sum(access_count) &gt; ${accessCountThreshold}
+  </select>
+</mapper>

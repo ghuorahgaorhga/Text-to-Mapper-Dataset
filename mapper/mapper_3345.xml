@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crethemepark.mapper.TouristAttractionsMapper">
+	
+    
+	<select id="getAttractionsCountByHowToGetThere_fd37302e-7034-40ae-82b5-c22dffe5e57c" resultMap="getAttractionsCountByHowToGetThereMap_d666a2e6-c054-41b5-b91d-c7b5d55dddd7">
+        SELECT How_to_Get_There , COUNT(*)
+        FROM Tourist_Attractions
+        GROUP BY How_to_Get_There
+    </select>
+	
+
+	<resultMap id="getAttractionsCountByHowToGetThereMap_d666a2e6-c054-41b5-b91d-c7b5d55dddd7" type="java.util.Map">
+		<result column="How_to_Get_There" property="howToGetThere"/>
+		<result column="COUNT(*)" property="attractionCount"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.store1.mapper.EmployeeMapper">
+  <select id="getCustomerCountBySupportRep_43b26166-113e-4239-9bcb-2b4c27db2d67" parameterType="java.util.Map" resultType="java.lang.Integer">
+    SELECT count(*) 
+    FROM employees AS T1 
+    JOIN customers AS T2 ON T2.support_rep_id = T1.id 
+    WHERE T1.first_name = #{firstName} AND T1.last_name = #{lastName}
+  </select>
+</mapper>

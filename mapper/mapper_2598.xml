@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.solvencyii.mapper.ProductsMapper">
+    <select id="listProductsByPrice_e0042e3d-27c3-47e4-a8ca-ec1ee5d07a88" resultType="java.lang.String">
+        SELECT Product_Name 
+        FROM Products 
+        ORDER BY Product_Price ASC
+    </select>
+</mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.performanceattendance.mapper.PerformanceMapper">
+    <select id="countPerformances_d1ce9c62-91f3-4aa4-be0f-4289dfd16acb" resultType="java.lang.Integer">
+      SELECT count(*) FROM performance
+    </select>
+  </mapper>

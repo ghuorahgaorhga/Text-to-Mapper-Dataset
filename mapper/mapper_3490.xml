@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ship1.mapper.CaptainMapper">
+	
+  
+	<select id="selectAverageAndMinAgeByClass_ab59359b-5f3c-425a-a6ce-56e23ce90cb3" resultMap="selectAverageAndMinAgeByClassMap_a47898b3-f453-4e4d-b25e-fb2708f62089">
+    SELECT avg(age), min(age), class
+    FROM captain
+    GROUP BY class
+  </select>
+	
+
+	<resultMap id="selectAverageAndMinAgeByClassMap_a47898b3-f453-4e4d-b25e-fb2708f62089" type="java.util.Map">
+		<result column="avg(age)" property="avgAge"/>
+		<result column="min(age)" property="minAge"/>
+		<result column="class" property="class"/>
+	</resultMap>
+</mapper>

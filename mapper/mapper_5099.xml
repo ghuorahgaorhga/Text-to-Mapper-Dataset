@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pilot1.mapper.PilotskillsMapper">
+    <select id="countOwnedPlanesByPilotName_30ef99fa-9498-4438-8ea7-98b0b760a51d" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT count(plane_name)
+        FROM pilotskills
+        WHERE pilot_name = #{pilotName}
+    </select>
+</mapper>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.manufactory1.mapper.ManufacturersMapper">
+	
+    
+  
+    
+	<select id="selectManufacturersWithAveragePrice_cd1e82e8-fb81-44b1-9fa8-d5dd3b91501a" parameterType="java.lang.Double" resultMap="selectManufacturersWithAveragePriceMap_6f362d7f-00f5-4962-973e-56044db15dde">
+    SELECT avg(T1.Price), T2.name 
+    FROM products AS T1 
+    JOIN Manufacturers AS T2 ON T1.manufacturer = T2.code 
+    GROUP BY T2.name 
+    HAVING avg(T1.price) &gt;= #{minPrice}
+  </select>
+	
+
+	<resultMap id="selectManufacturersWithAveragePriceMap_6f362d7f-00f5-4962-973e-56044db15dde" type="java.util.Map">
+		<result column="avg(T1.Price)" property="avg_price"/>
+		<result column="name" property="name"/>
+	</resultMap>
+</mapper>

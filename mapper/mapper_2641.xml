@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customerscampaignsecommerce.mapper.CustomerMapper">
+
+  <select id="selectCustomerWithMostMailshots_438ee504-b9e6-4c4e-ad97-d13c431944ff" resultType="java.lang.String">
+    SELECT customer_name 
+    FROM mailshot_customers AS T1 
+    JOIN customers AS T2 
+    ON T1.customer_id = T2.customer_id 
+    GROUP BY T1.customer_id 
+    ORDER BY COUNT(*) DESC 
+    LIMIT 1
+  </select>
+
+</mapper>

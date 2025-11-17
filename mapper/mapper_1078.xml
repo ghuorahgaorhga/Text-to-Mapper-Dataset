@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wrestler.mapper.WrestlerMapper">
+    
+  
+    <select id="selectReignAndDaysHeld_dd419775-8eb0-489d-88c8-63bebeeeb31d" resultMap="selectReignAndDaysHeldMap_483f5478-2a78-4465-ab0d-d7f8e1bb8646">
+    SELECT Reign, Days_held FROM wrestler
+  </select>
+    
+
+    <resultMap id="selectReignAndDaysHeldMap_483f5478-2a78-4465-ab0d-d7f8e1bb8646" type="com.wrestler.entity.WrestlerEntity">
+        <result column="Reign" property="reign"/>
+        <result column="Days_held" property="daysHeld"/>
+    </resultMap>
+</mapper>

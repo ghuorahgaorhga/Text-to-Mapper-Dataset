@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.scientist1.mapper.ScientistsMapper">
+    <select id="countScientists_f2c97d56-f5e0-4802-8ed2-eaff5d4a9187" resultType="java.lang.Integer">
+        SELECT count(*) FROM scientists
+    </select>
+</mapper>

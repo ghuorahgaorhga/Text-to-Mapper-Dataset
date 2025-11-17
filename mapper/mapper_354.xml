@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.journalcommittee.mapper.EditorMapper">
+    <select id="selectAllEditorsOrderedByAge_acfa5655-cb0d-4d04-a9c5-906fd50927a2" resultType="java.lang.String">
+        SELECT Name FROM editor ORDER BY Age ASC
+    </select>
+</mapper>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credramaworkshopgroups.mapper.CustomersMapper">
+
+  <select id="countCustomers_443ef34a-0549-4884-b585-743f8e8819d3" resultType="java.lang.Integer">
+    SELECT count(*) FROM CUSTOMERS
+  </select>
+
+</mapper>

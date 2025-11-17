@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.movie1.mapper.MovieMapper">
+    <select id="findDirectorsByReviewerName_978561fc-a3de-40e4-8b28-4ee6073d6b9d" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT DISTINCT T2.director
+        FROM Rating AS T1
+        JOIN Movie AS T2 ON T1.mID = T2.mID
+        JOIN Reviewer AS T3 ON T1.rID = T3.rID
+        WHERE T3.name = #{reviewerName}
+    </select>
+</mapper>

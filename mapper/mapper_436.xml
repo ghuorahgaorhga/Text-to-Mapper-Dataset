@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.coffeeshop.mapper.MemberMapper">
+    <select id="selectMembershipCardHavingMoreThan5Members_b938ae5b-91ca-4472-8675-8bf834d63c9c" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT Membership_card
+        FROM member
+        GROUP BY Membership_card
+        HAVING count(*) &gt; #{memberCount}
+    </select>
+</mapper>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.musical.mapper.MusicalMapper">
+    <select id="listMusicalsWithoutActors_0dbe6803-e964-45a1-a8fc-0ffd88c8cb33" resultType="java.lang.String">
+        SELECT Name
+        FROM musical
+        WHERE Musical_ID NOT IN (SELECT Musical_ID FROM actor)
+    </select>
+</mapper>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.courseteach.mapper.TeacherMapper">
+    <select id="selectTeachersByAge_81719ae3-3488-4c28-b145-9a8179261ed7" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT Name 
+        FROM teacher 
+        WHERE Age = #{age1} OR Age = #{age2}
+    </select>
+</mapper>

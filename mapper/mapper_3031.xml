@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shopmembership.mapper.BranchMapper">
+    <select id="countBranchesAboveAverageMembership_0a59d821-0166-42de-8cf5-359fdea35958" resultType="java.lang.Integer">
+        SELECT count(*) 
+        FROM branch 
+        WHERE membership_amount &gt; (SELECT avg(membership_amount) FROM branch)
+    </select>
+</mapper>

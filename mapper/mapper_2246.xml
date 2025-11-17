@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.insurancepolicies.mapper.PaymentsMapper">
+
+  <select id="getTotalAmountOfPayments_7596aef2-ad49-4a58-a1aa-8ffb34b82297" resultType="java.lang.Integer">
+    SELECT sum(Amount_Payment) FROM Payments
+  </select>
+
+</mapper>

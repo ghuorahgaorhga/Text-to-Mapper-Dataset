@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dorm1.mapper.DormMapper">
+	
+    
+	<select id="selectDormStatsByGender_d3c16f8b-5d33-4b34-972e-82019e57d659" resultMap="selectDormStatsByGenderMap_76d39273-ea0b-46a2-adac-ae29e3d6902e">
+        SELECT count(*), sum(student_capacity), gender
+        FROM dorm
+        GROUP BY gender
+    </select>
+	
+
+	<resultMap id="selectDormStatsByGenderMap_76d39273-ea0b-46a2-adac-ae29e3d6902e" type="java.util.Map">
+		<result column="count(*)" property="dormCount"/>
+		<result column="sum(student_capacity)" property="totalCapacity"/>
+		<result column="gender" property="gender"/>
+	</resultMap>
+</mapper>

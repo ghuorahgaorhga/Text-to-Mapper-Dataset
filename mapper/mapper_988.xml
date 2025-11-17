@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ridingclub.mapper.PlayerMapper">
+    
+  
+    <select id="getPlayersOrderedByVotes_97870c02-2099-429c-8c67-4a33f7482fea" resultType="java.lang.String">
+    SELECT Player_name 
+    FROM player 
+    ORDER BY Votes ASC
+  </select>
+</mapper>

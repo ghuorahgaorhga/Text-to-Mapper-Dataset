@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ecommerce.mapper.CustomersMapper">
+    
+    
+    <select id="selectLoginNamesAndPasswords_9460b787-8b83-4a3a-b3bd-8fead946c592" parameterType="java.lang.String" resultMap="selectLoginNamesAndPasswordsMap_f437cdc9-c5ec-40e7-9e97-3ba91c20e0ac">
+        SELECT login_name, login_password
+        FROM Customers
+        WHERE phone_number LIKE #{phonePrefix}
+    </select>
+    
+
+    <resultMap id="selectLoginNamesAndPasswordsMap_f437cdc9-c5ec-40e7-9e97-3ba91c20e0ac" type="com.ecommerce.entity.CustomersEntity">
+        <result column="login_name" property="loginName"/>
+        <result column="login_password" property="loginPassword"/>
+    </resultMap>
+</mapper>

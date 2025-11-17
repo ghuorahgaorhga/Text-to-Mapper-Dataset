@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.inn1.mapper.ReservationsMapper">
+	
+  
+	<select id="getRoomReservationCounts_9bafcc59-2dc2-4f62-beb9-7ac1bd1ae09f" resultMap="getRoomReservationCountsMap_462bfcc2-9bf0-46bb-b12b-1d3fcb9297e6">
+    SELECT T2.roomName, count(*), T1.Room
+    FROM Reservations AS T1
+    JOIN Rooms AS T2 ON T1.Room = T2.RoomId
+    GROUP BY T1.Room
+  </select>
+	
+
+	<resultMap id="getRoomReservationCountsMap_462bfcc2-9bf0-46bb-b12b-1d3fcb9297e6" type="java.util.Map">
+		<result column="roomName" property="roomName"/>
+		<result column="count(*)" property="reservationsCount"/>
+		<result column="Room" property="room"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.debate.mapper.DebateMapper">
+    <select id="selectAffirmativePeopleNames_e554fe07-7d9b-488d-bef0-cf81b775a99b" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT T3.Name 
+        FROM debate_people AS T1 
+        JOIN debate AS T2 ON T1.Debate_ID = T2.Debate_ID 
+        JOIN people AS T3 ON T1.Affirmative = T3.People_ID 
+        WHERE T2.Num_of_Audience &gt; #{numOfAudience}
+    </select>
+</mapper>

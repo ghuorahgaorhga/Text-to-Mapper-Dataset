@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer3.mapper.PlayerMapper">
+    <resultMap id="PlayerWithClubResultMap_6ff7fbf2-4f5e-4eec-a03a-6f81bdb558d0" type="com.soccer3.entity.PlayerEntity">
+        <id column="player_id" property="playerId"/>
+        <result column="player_name" property="name"/>
+        <result column="country" property="country"/>
+        <association javaType="com.soccer3.entity.ClubEntity" property="clubEntity">
+            <id column="club_id" property="clubId"/>
+            <result column="club_name" property="name"/>
+        </association>
+    </resultMap>
+
+    <select id="findPlayersByNames_0b83c987-1639-4b0d-8cee-09fbcd4d6dbc" parameterType="java.util.List" resultMap="PlayerWithClubResultMap_6ff7fbf2-4f5e-4eec-a03a-6f81bdb558d0">
+        SELECT
+            p.Player_ID as player_id,
+            p.Name as player_name,
+            p.Country as country,
+            c.Club_ID as club_id,
+            c.Name as club_name
+        FROM
+            player p
+        JOIN
+            club c ON p.Club_ID = c.Club_ID
+        WHERE
+            p.Name IN
+        <foreach close=")" collection="list" item="name" open="(" separator=",">
+            #{name}
+        </foreach>
+    </select>
+</mapper>

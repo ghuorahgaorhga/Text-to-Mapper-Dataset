@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wta1.mapper.PlayerMapper">
+	
+    
+	<select id="countPlayersByHand_a2bb2aee-1eb1-40b6-8fc7-53b6f1e6ba00" resultMap="countPlayersByHandMap_2972788e-70b7-49f0-ad33-c6da499da1f2">
+        SELECT count(*), hand 
+        FROM players 
+        GROUP BY hand
+    </select>
+	
+
+	<resultMap id="countPlayersByHandMap_2972788e-70b7-49f0-ad33-c6da499da1f2" type="java.util.Map">
+		<result column="count(*)" property="playerCount"/>
+		<result column="hand" property="hand"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customerscampaignsecommerce.mapper.CustomerOrdersMapper">
+    <resultMap id="CustomerInfoMap_9af1de2a-9988-4d66-acf2-096bda2a540c" type="com.customerscampaignsecommerce.entity.CustomersEntity">
+        <id column="c_customer_id" property="customerId"/>
+        <result column="c_customer_name" property="customerName"/>
+        <result column="c_customer_email" property="customerEmail"/>
+    </resultMap>
+
+    <resultMap id="OrderWithCustomerMap_16796b4a-9e9b-4d34-9334-556a3116397a" type="com.customerscampaignsecommerce.entity.CustomerOrdersEntity">
+        <id column="co_order_id" property="orderId"/>
+        <result column="co_order_status_code" property="orderStatusCode"/>
+        <result column="co_order_placed_datetime" property="orderPlacedDatetime"/>
+        <association property="customersEntity" resultMap="CustomerInfoMap_9af1de2a-9988-4d66-acf2-096bda2a540c"/>
+    </resultMap>
+
+    <select id="findOrdersByStatus_a221c3c0-8b60-4194-b75d-b26cc4734ec9" parameterType="map" resultMap="OrderWithCustomerMap_16796b4a-9e9b-4d34-9334-556a3116397a">
+        SELECT
+            co.order_id AS co_order_id,
+            co.order_status_code AS co_order_status_code,
+            co.order_placed_datetime AS co_order_placed_datetime,
+            c.customer_id AS c_customer_id,
+            c.customer_name AS c_customer_name,
+            c.customer_email AS c_customer_email
+        FROM Customer_Orders co
+        JOIN Customers c ON co.customer_id = c.customer_id
+        WHERE c.customer_id = #{customerId}
+        <choose>
+            <when test="filterType == 'Delivered'">
+                AND co.order_status_code = 'Delivered'
+            </when>
+            <when test="filterType == 'Cancelled'">
+                AND co.order_status_code = 'Cancelled'
+            </when>
+        </choose>
+    </select>
+</mapper>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.candidatepoll.mapper.CandidateMapper">
+	
+    
+	<select id="findHighestSupportLowestConsiderOpposeRates_ca6f28c5-2d8c-493a-9870-edced28e178b" resultMap="findHighestSupportLowestConsiderOpposeRatesMap_3de77ef2-7a85-4364-9ea4-d57f8e820b4b">
+        SELECT max(support_rate), 
+               min(consider_rate), 
+               min(oppose_rate) 
+        FROM candidate
+    </select>
+	
+
+	<resultMap id="findHighestSupportLowestConsiderOpposeRatesMap_3de77ef2-7a85-4364-9ea4-d57f8e820b4b" type="java.util.Map">
+		<result column="max(support_rate)" property="highestSupportRate"/>
+		<result column="min(consider_rate)" property="lowestConsiderRate"/>
+		<result column="min(oppose_rate)" property="lowestOpposeRate"/>
+	</resultMap>
+</mapper>

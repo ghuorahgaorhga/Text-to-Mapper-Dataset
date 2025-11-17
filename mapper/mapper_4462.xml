@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.singer.mapper.SingerMapper">
+	
+  
+	<select id="getSingerSales_60c97222-109c-4e3d-be45-f0d5f28b7be0" resultMap="getSingerSalesMap_189588f4-d4f2-4fbf-a2ac-301eaf1f3e28">
+    SELECT T1.Name, sum(T2.Sales)
+    FROM singer AS T1
+    JOIN song AS T2 ON T1.Singer_ID = T2.Singer_ID
+    GROUP BY T1.Name
+  </select>
+	
+
+	<resultMap id="getSingerSalesMap_189588f4-d4f2-4fbf-a2ac-301eaf1f3e28" type="java.util.Map">
+		<result column="Name" property="name"/>
+		<result column="sum(T2.Sales)" property="totalSales"/>
+	</resultMap>
+</mapper>

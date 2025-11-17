@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.assetsmaintenance.mapper.MaintenanceEngineersMapper">
+    
+  
+    <select id="selectMostVisitedEngineer_1e3ba29f-441c-4380-804c-4a53ac8d6d95" resultMap="selectMostVisitedEngineerMap_445ecb71-a250-425e-b78e-1fd0f2916e12">
+    SELECT T1.engineer_id, T1.first_name, T1.last_name
+    FROM Maintenance_Engineers AS T1
+    JOIN Engineer_Visits AS T2
+    GROUP BY T1.engineer_id
+    ORDER BY COUNT(*) DESC
+    LIMIT 1
+  </select>
+    
+
+    <resultMap id="selectMostVisitedEngineerMap_445ecb71-a250-425e-b78e-1fd0f2916e12" type="com.assetsmaintenance.entity.MaintenanceEngineersEntity">
+        <result column="engineer_id" property="engineerId"/>
+        <result column="first_name" property="firstName"/>
+        <result column="last_name" property="lastName"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bakery1.mapper.GoodsEntityMapper">
+    <select id="findGoodsByCriteria_cc9f04ce-0730-465a-8f1a-d32e9e192e7f" parameterType="map" resultType="com.bakery1.entity.GoodsEntity">
+        SELECT
+            Id, Flavor, Food, Price
+        FROM
+            goods
+        <where>
+            <if test="flavor != null and flavor != ''">
+                Flavor = #{flavor}
+            </if>
+            <if test="food != null and food != ''">
+                AND Food = #{food}
+            </if>
+            <if test="maxPrice != null">
+                AND Price &lt;= #{maxPrice}
+            </if>
+        </where>
+        ORDER BY Price DESC
+    </select>
+</mapper>

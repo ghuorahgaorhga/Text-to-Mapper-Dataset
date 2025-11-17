@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college1.mapper.DepartmentMapper">
+	
+    
+	<select id="getDistinctDeptAddressCountBySchoolCode_3240d664-432b-4cba-958a-1f707c1fa610" resultMap="getDistinctDeptAddressCountBySchoolCodeMap_b27ad72c-9c56-4d76-9b9c-4d4bdd0f8b6d">
+        SELECT count(DISTINCT dept_address), school_code
+        FROM department 
+        GROUP BY school_code
+    </select>
+	
+
+	<resultMap id="getDistinctDeptAddressCountBySchoolCodeMap_b27ad72c-9c56-4d76-9b9c-4d4bdd0f8b6d" type="java.util.Map">
+		<result column="count(DISTINCT dept_address)" property="departmentCount"/>
+		<result column="school_code" property="schoolCode"/>
+	</resultMap>
+</mapper>

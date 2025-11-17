@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crestudentsinformationsystems.mapper.DetentionMapper">
+  <select id="countDistinctStudents_f46daabc-ff6f-44c9-948b-3f483e96ed77" resultType="java.lang.Integer">
+    SELECT count(DISTINCT student_id) FROM Detention
+  </select>
+</mapper>

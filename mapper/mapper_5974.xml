@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.stormrecord.mapper.StormMapper">
+    <resultMap id="StormWithRegionsResultMap_6efd9fdc-5816-4517-ae22-bfefb36f3558" type="com.stormrecord.entity.StormEntity">
+        <id column="storm_id" property="stormId"/>
+        <result column="storm_name" property="name"/>
+        <collection ofType="com.stormrecord.entity.AffectedRegionEntity" property="affectedRegionList">
+            <association javaType="com.stormrecord.entity.RegionEntity" property="regionEntity">
+                <result column="region_name" property="regionName"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findMultipleStormsByNameWithRegions_85bea77a-475d-4f13-a6c2-e7227a3dcaea" parameterType="java.util.List" resultMap="StormWithRegionsResultMap_6efd9fdc-5816-4517-ae22-bfefb36f3558">
+        SELECT
+            s.Storm_ID as storm_id,
+            s.Name as storm_name,
+            r.Region_name as region_name
+        FROM
+            storm s
+        LEFT JOIN
+            affected_region ar ON s.Storm_ID = ar.Storm_ID
+        LEFT JOIN
+            region r ON ar.Region_id = r.Region_id
+        WHERE s.Name IN
+        <foreach close=")" collection="list" item="name" open="(" separator=",">
+            #{name}
+        </foreach>
+        ORDER BY s.Name
+    </select>
+</mapper>

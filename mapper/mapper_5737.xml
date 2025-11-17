@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.rollercoaster.mapper.RollerCoasterMapper">
+    <resultMap id="BaseRollerCoasterResultMap_553e6455-9db8-4cc4-8e20-647bb7947946" type="com.rollercoaster.entity.RollerCoasterEntity">
+        <id column="Roller_Coaster_ID" property="rollerCoasterId"/>
+        <result column="Name" property="name"/>
+        <result column="Park" property="park"/>
+        <result column="Height" property="height"/>
+        <result column="Status" property="status"/>
+        <result column="Country_ID" property="countryId"/>
+    </resultMap>
+
+    <select id="findCoastersByNamesAndStatus_a95c62fb-97d4-47ba-8b60-7248a0c4d0b1" parameterType="map" resultMap="BaseRollerCoasterResultMap_553e6455-9db8-4cc4-8e20-647bb7947946">
+        SELECT
+            Roller_Coaster_ID, Name, Park, Height, Status, Country_ID
+        FROM
+            roller_coaster
+        <where>
+            <if test="names != null and !names.isEmpty()">
+                Name IN
+                <foreach close=")" collection="names" item="name" open="(" separator=",">
+                    #{name}
+                </foreach>
+            </if>
+            <if test="status != null and status != ''">
+                AND Status = #{status}
+            </if>
+        </where>
+    </select>
+</mapper>

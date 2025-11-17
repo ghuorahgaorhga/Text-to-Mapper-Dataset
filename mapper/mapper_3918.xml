@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.concertsinger.mapper.ConcertMapper">
+	
+    
+	<select id="selectConcertCountByStadium_ce046d6e-fc7b-49de-ad94-3bb72421cf46" resultMap="selectConcertCountByStadiumMap_1e870823-512d-45ad-aaf7-8df3d9a607af">
+        SELECT T2.name, count(*) 
+        FROM concert AS T1 
+        JOIN stadium AS T2 ON T1.stadium_id = T2.stadium_id 
+        GROUP BY T1.stadium_id
+    </select>
+	
+
+	<resultMap id="selectConcertCountByStadiumMap_1e870823-512d-45ad-aaf7-8df3d9a607af" type="java.util.Map">
+		<result column="name" property="name"/>
+		<result column="count(*)" property="concertCount"/>
+	</resultMap>
+</mapper>

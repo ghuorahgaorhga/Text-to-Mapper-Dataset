@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight4.mapper.AirportsMapper">
+	
+    
+	<select id="findAverageElevationByCountry_bed1ff4b-f721-419f-aa08-fce2b1e23584" resultMap="findAverageElevationByCountryMap_2a0fc21c-ce40-4fe5-b26a-ff64c6e10cf6">
+        SELECT avg(elevation), country
+        FROM airports
+        GROUP BY country
+    </select>
+	
+
+	<resultMap id="findAverageElevationByCountryMap_2a0fc21c-ce40-4fe5-b26a-ff64c6e10cf6" type="java.util.Map">
+		<result column="avg(elevation)" property="averageElevation"/>
+		<result column="country" property="country"/>
+	</resultMap>
+</mapper>

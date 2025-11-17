@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.inn1.mapper.RoomsMapper">
+    <select id="findModernRooms_a29db714-506f-4819-8513-e91137d861c7" parameterType="com.inn1.entity.RoomsEntity" resultType="java.lang.String">
+        SELECT roomName
+        FROM Rooms
+        WHERE basePrice &lt; #{basePrice} AND beds = #{beds} AND decor = #{decor};
+    </select>
+</mapper>

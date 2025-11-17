@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.realestaterentals.mapper.PropertiesEntityMapper">
+    <resultMap id="PropertyWithFeaturesResultMap_02ccd2ef-3473-4146-945e-068478e5170e" type="com.realestaterentals.entity.PropertiesEntity">
+        <id column="p_property_id" property="propertyId"/>
+        <result column="p_property_name" property="propertyName"/>
+        <collection ofType="com.realestaterentals.entity.PropertyFeaturesEntity" property="propertyFeaturesList">
+            <result column="pf_feature_value" property="featureValue"/>
+            <association javaType="com.realestaterentals.entity.FeaturesEntity" property="featuresEntity">
+                <id column="f_feature_id" property="featureId"/>
+                <result column="f_feature_name" property="featureName"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findPropertiesWithAllSpecifiedFeatures_7d57f918-b2d3-42a3-8b69-c8a6afe3ec3c" parameterType="map" resultMap="PropertyWithFeaturesResultMap_02ccd2ef-3473-4146-945e-068478e5170e">
+        SELECT
+            p.property_id as p_property_id,
+            p.property_name as p_property_name,
+            pf.feature_value as pf_feature_value,
+            f.feature_id as f_feature_id,
+            f.feature_name as f_feature_name
+        FROM
+            Properties p
+        JOIN
+            Property_Features pf ON p.property_id = pf.property_id
+        JOIN
+            Features f ON pf.feature_id = f.feature_id
+        <where>
+            <if test="featureNames != null and !featureNames.isEmpty()">
+                f.feature_name IN
+                <foreach close=")" collection="featureNames" item="name" open="(" separator=",">
+                    #{name}
+                </foreach>
+            </if>
+            <if test="propertyTypeCode != null and propertyTypeCode != ''">
+                AND p.property_type_code = #{propertyTypeCode}
+            </if>
+        </where>
+    </select>
+</mapper>

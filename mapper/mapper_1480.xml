@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.movie1.entity.MovieMapper">
+    
+    
+    <select id="getMostRatedMovie_35a7366a-6231-4a38-92cb-c5fbf51f5383" resultMap="getMostRatedMovieMap_076f536b-e49c-4a99-82ec-99329406ab14">
+        SELECT T2.title, T1.mID
+        FROM Rating AS T1
+        JOIN Movie AS T2 ON T1.mID = T2.mID
+        GROUP BY T1.mID
+        ORDER BY count(*) DESC
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="getMostRatedMovieMap_076f536b-e49c-4a99-82ec-99329406ab14" type="com.movie1.entity.MovieEntity">
+        <result column="title" property="title"/>
+        <result column="mID" property="mID"/>
+    </resultMap>
+</mapper>

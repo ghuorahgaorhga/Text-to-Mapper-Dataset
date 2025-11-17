@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shopmembership.mapper.MemberMapper">
+    
+
+    
+    <select id="selectAllMembersOrderedByLevel_d5ac3043-ab39-44d0-b60c-fa5ae8fa2dec" resultMap="selectAllMembersOrderedByLevelMap_e1067210-8834-47d7-86b8-e41026dfd5af">
+        SELECT card_number, name, hometown
+        FROM member
+        ORDER BY level DESC
+    </select>
+    
+
+
+    <resultMap id="selectAllMembersOrderedByLevelMap_e1067210-8834-47d7-86b8-e41026dfd5af" type="com.shopmembership.entity.MemberEntity">
+        <result column="card_number" property="cardNumber"/>
+        <result column="name" property="name"/>
+        <result column="hometown" property="hometown"/>
+    </resultMap>
+</mapper>

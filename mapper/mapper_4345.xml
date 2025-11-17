@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.world1.mapper.CityMapper">
+	
+    
+	<select id="countCitiesByDistrict_1f94fe7f-98a9-4064-8c24-aff13cfd10d2" resultMap="countCitiesByDistrictMap_e4a903b3-1c3f-481e-9d40-f453b84b5abc">
+        SELECT count(*), District
+        FROM city
+        WHERE Population &gt; (SELECT avg(Population) FROM city)
+        GROUP BY District
+    </select>
+	
+
+	<resultMap id="countCitiesByDistrictMap_e4a903b3-1c3f-481e-9d40-f453b84b5abc" type="java.util.Map">
+		<result column="count(*)" property="cityCount"/>
+		<result column="District" property="district"/>
+	</resultMap>
+</mapper>

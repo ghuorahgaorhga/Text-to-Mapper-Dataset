@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.scientist1.mapper.AssignedtoMapper">
+<resultMap id="listScientistsProjectsMap_8a79f182-79ad-47a7-9303-4f118eb47b19" type="com.scientist1.entity.ScientistsEntity">
+    <result column="scientistName" property="name"/>
+    <collection ofType="com.scientist1.entity.ProjectsEntity" property="projectsList">
+        <result column="projectName" property="name"/>
+        <result column="Hours" property="hours"/>
+    </collection>
+</resultMap>
+  <select id="listScientistsProjects_55462e09-a87c-4734-a3bb-2980783f651f" resultMap="listScientistsProjectsMap_8a79f182-79ad-47a7-9303-4f118eb47b19">
+    SELECT T1.Name AS scientistName,
+           T3.Name AS projectName,
+           T3.Hours AS hours 
+    FROM Scientists AS T1 
+    JOIN AssignedTo AS T2 ON T1.SSN = T2.Scientist 
+    JOIN Projects AS T3 ON T2.Project = T3.Code 
+    ORDER BY T3.Name, T1.Name
+  </select>
+
+</mapper>

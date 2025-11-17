@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.store1.mapper.InvoicesMapper">
+	
+    
+	<select id="getTop5CountriesByInvoices_65a4c01c-f3b4-4aa1-95b2-c0b5a49c14d9" resultMap="getTop5CountriesByInvoicesMap_a772e8b9-c86b-46ce-94d9-4e9c890d24be">
+        SELECT billing_country , COUNT(*)
+        FROM invoices
+        GROUP BY billing_country
+        ORDER BY COUNT(*) DESC
+        LIMIT 5;
+    </select>
+	
+
+	<resultMap id="getTop5CountriesByInvoicesMap_a772e8b9-c86b-46ce-94d9-4e9c890d24be" type="java.util.Map">
+		<result column="billing_country" property="billingCountry"/>
+		<result column="COUNT(*)" property="invoiceCount"/>
+	</resultMap>
+</mapper>

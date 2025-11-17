@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wta1.mapper.PlayersMapper">
+	
+    
+	<select id="findTotalRankingPointsForEachPlayer_bf727371-6be1-4eb9-876f-b29d3978529c" resultMap="findTotalRankingPointsForEachPlayerMap_475d1f7e-6da1-4796-9294-7082e021cb89">
+        SELECT SUM(T2.ranking_points), T1.first_name
+        FROM players AS T1 
+        JOIN rankings AS T2 ON T1.player_id = T2.player_id 
+        GROUP BY T1.first_name
+    </select>
+	
+
+	<resultMap id="findTotalRankingPointsForEachPlayerMap_475d1f7e-6da1-4796-9294-7082e021cb89" type="java.util.Map">
+		<result column="SUM(T2.ranking_points)" property="totalPoints"/>
+		<result column="first_name" property="firstName"/>
+	</resultMap>
+</mapper>

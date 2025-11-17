@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer2.mapper.PlayerMapper">
+    
+  
+    <select id="findPlayerNameAndHours_18f5de11-a214-4ecc-b758-454a8069390c" parameterType="java.lang.String" resultMap="findPlayerNameAndHoursMap_270f5065-a9a3-46ec-ae02-9a8bebdb5dcb">
+    SELECT T1.pName, T1.HS
+    FROM player AS T1
+    JOIN tryout AS T2 ON T1.pID = T2.pID
+    WHERE T2.decision = #{decision}
+  </select>
+    
+
+    <resultMap id="findPlayerNameAndHoursMap_270f5065-a9a3-46ec-ae02-9a8bebdb5dcb" type="com.soccer2.entity.PlayerEntity">
+        <result column="pName" property="pName"/>
+        <result column="HS" property="hS"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.concertsinger.mapper.StadiumMapper">
+    
+    
+    <select id="selectStadiumByCapacityRange_197af40a-bea3-416d-a63a-dec14aa87a54" parameterType="java.util.Map" resultMap="selectStadiumByCapacityRangeMap_bd71edf9-a511-4ed5-ac25-ed424b1f2971">
+        SELECT LOCATION, NAME
+        FROM stadium
+        WHERE capacity BETWEEN #{minCapacity} AND #{maxCapacity}
+    </select>
+    
+
+    <resultMap id="selectStadiumByCapacityRangeMap_bd71edf9-a511-4ed5-ac25-ed424b1f2971" type="com.concertsinger.entity.StadiumEntity">
+        <result column="LOCATION" property="location"/>
+        <result column="NAME" property="name"/>
+    </resultMap>
+</mapper>

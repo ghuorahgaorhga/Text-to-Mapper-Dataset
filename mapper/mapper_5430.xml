@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.warehouse1.mapper.BoxesMapper">
+	
+    
+	<select id="countBoxesByWarehouse_f8de7187-5604-4e9b-9235-daf2817e47b9" resultMap="countBoxesByWarehouseMap_5b7c6360-b371-4175-826b-e93f3adc0ea0">
+        SELECT warehouse, COUNT(*)
+        FROM boxes
+        GROUP BY warehouse
+    </select>
+	
+
+	<resultMap id="countBoxesByWarehouseMap_5b7c6360-b371-4175-826b-e93f3adc0ea0" type="java.util.Map">
+		<result column="warehouse" property="warehouse"/>
+		<result column="COUNT(*)" property="boxCount"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hr1.mapper.EmployeesMapper">
+    <select id="selectHireDateByFirstNameNotContaining_631b2711-1339-4a9a-8747-62b4d8e48dca" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT hire_date 
+        FROM employees 
+        WHERE first_name NOT LIKE #{firstNamePattern}
+    </select>
+</mapper>

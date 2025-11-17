@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sakila1.mapper.StoreMapper">
+    <select id="getStoreAddress_15f814e3-23fb-49b8-a267-4603ecb18edc" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT T2.address 
+        FROM store AS T1 
+        JOIN address AS T2 
+        ON T1.address_id = T2.address_id 
+        WHERE store_id = #{storeId}
+    </select>
+</mapper>

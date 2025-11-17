@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.employeehireevaluation.mapper.EmployeeMapper">
+    <resultMap id="employeeWithHiringAndShopResultMap_cfadbb29-b409-476a-bc7c-6e547bd4cc9b" type="com.employeehireevaluation.entity.EmployeeEntity">
+        <id column="e_id" property="employeeId"/>
+        <result column="e_name" property="name"/>
+        <result column="e_age" property="age"/>
+        <association javaType="com.employeehireevaluation.entity.HiringEntity" property="hiringEntity">
+            <result column="h_start_from" property="startFrom"/>
+            <result column="h_is_full_time" property="isFullTime"/>
+            <association javaType="com.employeehireevaluation.entity.ShopEntity" property="shopEntity">
+                <id column="s_id" property="shopId"/>
+                <result column="s_name" property="name"/>
+                <result column="s_location" property="location"/>
+            </association>
+        </association>
+    </resultMap>
+
+    <select id="findEmployeeWithHiringDetails_25a790d1-407a-40ee-a02c-140e2182b2aa" parameterType="java.lang.Integer" resultMap="employeeWithHiringAndShopResultMap_cfadbb29-b409-476a-bc7c-6e547bd4cc9b">
+        SELECT
+            e.Employee_ID as e_id,
+            e.Name as e_name,
+            e.Age as e_age,
+            h.Start_from as h_start_from,
+            h.Is_full_time as h_is_full_time,
+            s.Shop_ID as s_id,
+            s.Name as s_name,
+            s.Location as s_location
+        FROM
+            employee e
+        JOIN
+            hiring h ON e.Employee_ID = h.Employee_ID
+        JOIN
+            shop s ON h.Shop_ID = s.Shop_ID
+        WHERE
+            e.Employee_ID = #{employeeId}
+    </select>
+</mapper>

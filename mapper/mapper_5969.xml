@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.racetrack.mapper.TrackMapper">
+    <resultMap id="TrackWithRacesResultMap_aac2e16b-7784-404a-bd57-6bcb10c1d6d5" type="com.racetrack.entity.TrackEntity">
+        <id column="track_id" property="trackId"/>
+        <result column="track_name" property="name"/>
+        <result column="track_location" property="location"/>
+        <collection ofType="com.racetrack.entity.RaceEntity" property="raceList">
+            <id column="race_id" property="raceId"/>
+            <result column="race_name" property="name"/>
+            <result column="race_class" property="clazz"/>
+        </collection>
+    </resultMap>
+
+    <select id="findTracksByNamesWithRaces_9455168b-81d2-40ad-b94d-ef586808eaa3" parameterType="list" resultMap="TrackWithRacesResultMap_aac2e16b-7784-404a-bd57-6bcb10c1d6d5">
+        SELECT
+            t.Track_ID AS track_id,
+            t.Name AS track_name,
+            t.Location AS track_location,
+            r.Race_ID AS race_id,
+            r.Name AS race_name,
+            r.Class AS race_class
+        FROM
+            track t
+        LEFT JOIN
+            race r ON t.Track_ID = r.Track_ID
+        WHERE
+            t.Name IN
+        <foreach close=")" collection="list" item="name" open="(" separator=",">
+            #{name}
+        </foreach>
+    </select>
+</mapper>

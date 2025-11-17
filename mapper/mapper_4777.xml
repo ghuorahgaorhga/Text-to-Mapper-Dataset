@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.book1.mapper.BookMapper">
+	
+  
+	<select id="getMaxAndMinSalePrice_62c47111-1eb6-4843-9ec0-df7181957021" resultMap="getMaxAndMinSalePriceMap_f64a4bc4-7795-4c6e-8157-3f19c3364c94">
+    SELECT max(saleprice), min(saleprice) FROM Book
+  </select>
+	
+
+	<resultMap id="getMaxAndMinSalePriceMap_f64a4bc4-7795-4c6e-8157-3f19c3364c94" type="java.util.Map">
+		<result column="max(saleprice)" property="maxSalePrice"/>
+		<result column="min(saleprice)" property="minSalePrice"/>
+	</resultMap>
+</mapper>

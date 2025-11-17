@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college2.mapper.StudentMapper">
+	
+  
+	<select id="findTotalStudentsInEachDepartment_8b9f3241-0c13-468b-9eed-1eacb9eff3d4" resultMap="findTotalStudentsInEachDepartmentMap_9d1272d5-2814-431e-b731-cf67200d17e3">
+    SELECT count(*), dept_name FROM student GROUP BY dept_name
+  </select>
+	
+
+	<resultMap id="findTotalStudentsInEachDepartmentMap_9d1272d5-2814-431e-b731-cf67200d17e3" type="java.util.Map">
+		<result column="count(*)" property="totalStudents"/>
+		<result column="dept_name" property="deptName"/>
+	</resultMap>
+</mapper>

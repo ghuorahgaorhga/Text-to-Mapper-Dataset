@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.coffeeshop.mapper.ShopMapper">
+    <resultMap id="ShopWithHappyHourAndMemberInfoMap_00239c26-3ac4-44bc-a10b-fb518b2c5720" type="com.coffeeshop.entity.ShopEntity">
+        <id column="s_Shop_ID" property="shopId"/>
+        <result column="s_Address" property="address"/>
+        <result column="s_Score" property="score"/>
+        <collection ofType="com.coffeeshop.entity.HappyHourEntity" property="happyHourList">
+            <id column="hh_HH_ID" property="hHId"/>
+            <result column="hh_Month" property="month"/>
+            <association javaType="com.coffeeshop.entity.ShopEntity" property="shopEntity">
+                 <id column="s_Shop_ID" property="shopId"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findShopAndHappyHourDetails_7a38eca9-2f44-475a-b8ef-c29b7b17a08d" parameterType="java.lang.Integer" resultMap="ShopWithHappyHourAndMemberInfoMap_00239c26-3ac4-44bc-a10b-fb518b2c5720">
+        SELECT
+            s.Shop_ID AS s_Shop_ID,
+            s.Address AS s_Address,
+            s.Score AS s_Score,
+            hh.HH_ID AS hh_HH_ID,
+            hh.Month AS hh_Month
+        FROM shop AS s
+        LEFT JOIN happy_hour AS hh
+        ON s.Shop_ID = hh.Shop_ID
+        WHERE s.Shop_ID = #{shopId}
+    </select>
+</mapper>

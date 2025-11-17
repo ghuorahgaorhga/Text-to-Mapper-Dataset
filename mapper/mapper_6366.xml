@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pokerplayer.mapper.PokerPlayerMapper">
+    <resultMap id="PokerPlayerWithPeopleResultMap_da26afe4-213d-4d05-a7bc-60f519924aad" type="com.pokerplayer.entity.PokerPlayerEntity">
+        <id column="pp_poker_player_id" property="pokerPlayerId"/>
+        <result column="pp_people_id" property="peopleId"/>
+        <result column="pp_final_table_made" property="finalTableMade"/>
+        <result column="pp_best_finish" property="bestFinish"/>
+        <result column="pp_money_rank" property="moneyRank"/>
+        <result column="pp_earnings" property="earnings"/>
+        <association javaType="com.pokerplayer.entity.PeopleEntity" property="peopleEntity">
+            <id column="p_people_id" property="peopleId"/>
+            <result column="p_nationality" property="nationality"/>
+            <result column="p_name" property="name"/>
+            <result column="p_birth_date" property="birthDate"/>
+            <result column="p_height" property="height"/>
+        </association>
+    </resultMap>
+
+    <select id="findPlayersByCriteria_a1f79635-1899-4c57-8772-94c800547ad3" parameterType="map" resultMap="PokerPlayerWithPeopleResultMap_da26afe4-213d-4d05-a7bc-60f519924aad">
+        SELECT
+            T1.Poker_Player_ID as pp_poker_player_id,
+            T1.People_ID as pp_people_id,
+            T1.Final_Table_Made as pp_final_table_made,
+            T1.Best_Finish as pp_best_finish,
+            T1.Money_Rank as pp_money_rank,
+            T1.Earnings as pp_earnings,
+            T2.People_ID as p_people_id,
+            T2.Nationality as p_nationality,
+            T2.Name as p_name,
+            T2.Birth_Date as p_birth_date,
+            T2.Height as p_height
+        FROM
+            poker_player T1
+        JOIN
+            people T2 ON T1.People_ID = T2.People_ID
+        <where>
+            <if test="nationality != null and nationality != ''">
+                T2.Nationality = #{nationality}
+            </if>
+            <if test="minEarnings != null">
+                AND T1.Earnings &gt;= #{minEarnings}
+            </if>
+        </where>
+    </select>
+</mapper>

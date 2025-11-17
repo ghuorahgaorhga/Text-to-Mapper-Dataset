@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.art1.mapper.PaintingsEntityMapper">
+    <resultMap id="PaintingResultMap_86ccee31-5271-4e0e-a2f7-4a5161d9e17b" type="com.art1.entity.PaintingsEntity">
+        <id column="paintingID" property="paintingID"/>
+        <result column="title" property="title"/>
+        <result column="year" property="year"/>
+        <result column="medium" property="medium"/>
+        <result column="location" property="location"/>
+    </resultMap>
+
+    <select id="findPaintingsBySearchMode_b2c89b47-3720-4fc9-a7f9-6d23f9b2551d" parameterType="map" resultMap="PaintingResultMap_86ccee31-5271-4e0e-a2f7-4a5161d9e17b">
+        SELECT
+            paintingID, title, year, medium, location
+        FROM
+            Paintings
+        <where>
+            <choose>
+                <when test="searchMode == 'title' and titleKeyword != null">
+                    title LIKE #{titleKeyword}
+                </when>
+                <when test="searchMode == 'medium' and mediumValue != null">
+                    medium = #{mediumValue}
+                </when>
+                <otherwise>
+                    year &lt; 1885
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

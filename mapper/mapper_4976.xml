@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.boat1.mapper.SailorsMapper">
+    
+    
+    <select id="findOldestSailor_6852fca2-f68a-474a-b527-b14ecd625eec" resultMap="findOldestSailorMap_1c540114-21c3-41b1-a513-18c8eca12c53">
+        SELECT name, age
+        FROM Sailors
+        WHERE age = (SELECT max(age) FROM Sailors)
+    </select>
+    
+
+    <resultMap id="findOldestSailorMap_1c540114-21c3-41b1-a513-18c8eca12c53" type="com.boat1.entity.SailorsEntity">
+        <result column="name" property="name"/>
+        <result column="age" property="age"/>
+    </resultMap>
+</mapper>

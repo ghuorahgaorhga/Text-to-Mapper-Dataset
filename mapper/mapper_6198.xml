@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.companyemployee.mapper.PeopleMapper">
+    <resultMap id="PeopleWithEmploymentHistoryResultMap_4814e015-acce-439a-9dd2-aa8a661919b9" type="com.companyemployee.entity.PeopleEntity">
+        <id column="p_people_id" property="peopleId"/>
+        <result column="p_name" property="name"/>
+        <result column="p_age" property="age"/>
+        <result column="p_nationality" property="nationality"/>
+        <collection ofType="com.companyemployee.entity.EmploymentEntity" property="employmentsList">
+            <result column="e_year_working" property="yearWorking"/>
+            <association javaType="com.companyemployee.entity.CompanyEntity" property="companyEntity">
+                <id column="c_company_id" property="companyId"/>
+                <result column="c_name" property="name"/>
+                <result column="c_industry" property="industry"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findPersonWithEmploymentHistory_c8d48fc4-0f2d-4590-b45d-7f9a3c43ab01" parameterType="java.lang.Integer" resultMap="PeopleWithEmploymentHistoryResultMap_4814e015-acce-439a-9dd2-aa8a661919b9">
+        SELECT
+            p.People_ID as p_people_id,
+            p.Name as p_name,
+            p.Age as p_age,
+            p.Nationality as p_nationality,
+            e.Year_working as e_year_working,
+            c.Company_ID as c_company_id,
+            c.Name as c_name,
+            c.Industry as c_industry
+        FROM
+            people p
+        LEFT JOIN employment e ON p.People_ID = e.People_ID
+        LEFT JOIN company c ON e.Company_ID = c.Company_ID
+        WHERE
+            p.People_ID = #{peopleId}
+    </select>
+</mapper>

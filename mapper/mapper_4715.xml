@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crestudentsinformationsystems.mapper.StudentLoansMapper">
+    <select id="getAverageAmountOfLoan_8a93a4a9-f704-4eff-a84d-4f82ee8ecceb" resultType="java.lang.Double">
+        SELECT avg(amount_of_loan) FROM Student_Loans
+    </select>
+</mapper>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.orchestra.mapper.PerformanceMapper">
+	
+    
+	<select id="getMaxMinShare_4f09a6a7-c03e-48f7-8357-431cb34a1a4f" parameterType="java.lang.String" resultMap="getMaxMinShareMap_3a00da88-3c83-4e14-9125-b0c6bcda56c2">
+        SELECT max(SHARE), min(SHARE)
+        FROM performance
+        WHERE TYPE != #{type}
+    </select>
+	
+
+	<resultMap id="getMaxMinShareMap_3a00da88-3c83-4e14-9125-b0c6bcda56c2" type="java.util.Map">
+		<result column="max(SHARE)" property="maxShare"/>
+		<result column="min(SHARE)" property="minShare"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.apartmentrentals.mapper.ApartmentsMapper">
+  <select id="selectAvgRoomCount_afabfe38-e96e-4b4f-b65a-f419106ff8af" parameterType="java.lang.String" resultType="java.lang.Double">
+    SELECT avg(room_count) FROM Apartments WHERE apt_type_code = #{aptTypeCode}
+  </select>
+</mapper>

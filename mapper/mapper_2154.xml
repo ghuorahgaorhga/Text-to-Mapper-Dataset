@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mountainphotos.mapper.CameraLensMapper">
+  <select id="countCameraLensesByFocalLength_abb79fb0-2187-4fb0-b890-b254deee44ba" parameterType="java.lang.Integer" resultType="java.lang.Integer">
+    SELECT count(*) FROM camera_lens WHERE focal_length_mm  &gt;  #{focalLengthThreshold}
+  </select>
+</mapper>

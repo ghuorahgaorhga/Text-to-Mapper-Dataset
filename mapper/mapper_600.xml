@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.matchseason.mapper.MatchSeasonMapper">
+  <select id="countDistinctColleges_5a343cf3-0007-4625-bd21-1641a105166e" parameterType="java.lang.String" resultType="java.lang.Integer">
+    SELECT count(DISTINCT T1.College) 
+    FROM match_season AS T1 
+    JOIN team AS T2 
+    ON T1.Team = T2.Team_id 
+    WHERE T2.Name = #{teamName}
+  </select>
+</mapper>

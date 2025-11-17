@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.art1.mapper.PaintingsMapper">
+	
+  
+	<select id="getAverageDimensionsByMediumAndLocation_88cf310a-259f-4aeb-abad-4925a07b6cf5" parameterType="com.art1.entity.PaintingsEntity" resultMap="getAverageDimensionsByMediumAndLocationMap_862a1d2e-58d0-4e58-a3a7-310d20c181ce">
+    SELECT avg(height_mm), avg(width_mm)
+    FROM paintings
+    WHERE medium = #{medium} AND location = #{location}
+  </select>
+	
+
+	<resultMap id="getAverageDimensionsByMediumAndLocationMap_862a1d2e-58d0-4e58-a3a7-310d20c181ce" type="java.util.Map">
+		<result column="avg(height_mm)" property="avgHeight"/>
+		<result column="avg(width_mm)" property="avgWidth"/>
+	</resultMap>
+</mapper>

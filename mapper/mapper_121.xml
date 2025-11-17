@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.book2.mapper.BookMapper">
+    
+
+  
+    <select id="selectTitleAndIssues_4c7bd814-f84e-44e8-994d-3f5ffed3942e" resultMap="selectTitleAndIssuesMap_38a11c87-d20b-4206-9e76-1b9325e324f2">
+    SELECT Title, Issues FROM book
+  </select>
+    
+
+
+    <resultMap id="selectTitleAndIssuesMap_38a11c87-d20b-4206-9e76-1b9325e324f2" type="com.book2.entity.BookEntity">
+        <result column="Title" property="title"/>
+        <result column="Issues" property="issues"/>
+    </resultMap>
+</mapper>

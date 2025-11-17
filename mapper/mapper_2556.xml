@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.documentmanagement.mapper.DocumentsMapper">
+    
+    
+    <select id="findDocumentNamesAndAccessCounts_93df7b45-48cf-44de-897c-dfb9a79dd5ae" resultMap="findDocumentNamesAndAccessCountsMap_0ce4a1bf-6fab-4521-a1cf-7b1e4d6c34cc">
+        SELECT document_name ,  access_count
+        FROM documents
+        ORDER BY document_name
+    </select>
+    
+
+    <resultMap id="findDocumentNamesAndAccessCountsMap_0ce4a1bf-6fab-4521-a1cf-7b1e4d6c34cc" type="com.documentmanagement.entity.DocumentsEntity">
+        <result column="document_name" property="documentName"/>
+        <result column="access_count" property="accessCount"/>
+    </resultMap>
+</mapper>

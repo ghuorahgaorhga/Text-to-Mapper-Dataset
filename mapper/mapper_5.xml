@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.departmentmanagement.mapper.DepartmentMapper">
+    <select id="getAverageEmployeesByRankingRange_b1f42e44-b412-480e-bcb2-b11488cecfcf" parameterType="java.util.Map" resultType="java.lang.Double">
+        SELECT avg(num_employees) AS avgNumEmployees
+        FROM department 
+        WHERE ranking BETWEEN #{startRank} AND #{endRank}
+    </select>
+</mapper>

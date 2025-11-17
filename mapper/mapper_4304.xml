@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.world1.mapper.CountryMapper">
+    <select id="getCountryWithShortestLifeExpectancyInContinent_f79d564e-5b3a-46dd-96d6-0f1318bda063" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT Name 
+        FROM country 
+        WHERE Continent = #{continent} 
+        ORDER BY LifeExpectancy 
+        LIMIT 1
+    </select>
+</mapper>

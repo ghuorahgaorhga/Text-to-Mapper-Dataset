@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.scientist1.mapper.ProjectsEntityMapper">
+    <resultMap id="projectWithScientistsResultMap_9c31a3d5-e366-411c-a73a-0388ee1ae039" type="com.scientist1.entity.ProjectsEntity">
+        <id column="project_code" property="code"/>
+        <result column="project_name" property="name"/>
+        <result column="project_hours" property="hours"/>
+        <collection ofType="com.scientist1.entity.ScientistsEntity" property="scientistsList">
+            <id column="scientist_ssn" property="sSN"/>
+            <result column="scientist_name" property="name"/>
+        </collection>
+    </resultMap>
+
+    <select id="findProjectsByMinHoursAndName_8db1ec6b-d8e6-486e-93a7-2ef80abe947f" parameterType="map" resultMap="projectWithScientistsResultMap_9c31a3d5-e366-411c-a73a-0388ee1ae039">
+        SELECT
+            p.Code AS project_code,
+            p.Name AS project_name,
+            p.Hours AS project_hours,
+            s.SSN AS scientist_ssn,
+            s.Name AS scientist_name
+        FROM
+            Projects p
+        LEFT JOIN
+            AssignedTo a ON p.Code = a.Project
+        LEFT JOIN
+            Scientists s ON a.Scientist = s.SSN
+        <where>
+            <if test="minHours != null">
+                p.Hours &gt;= #{minHours}
+            </if>
+            <if test="projectName != null and projectName != ''">
+                AND p.Name LIKE '%' || #{projectName} || '%'
+            </if>
+        </where>
+        ORDER BY p.Hours DESC
+    </select>
+</mapper>

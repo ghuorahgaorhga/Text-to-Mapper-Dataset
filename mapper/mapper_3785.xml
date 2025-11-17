@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.activity1.mapper.ActivityMapper">
+
+  <select id="selectFacultyParticipatesAndAdvises_667d5d19-fefc-4fb6-9b02-5f97bdb795d9" resultType="java.lang.Integer">
+    SELECT FacID FROM Faculty_participates_in
+    INTERSECT
+    SELECT advisor FROM Student
+  </select>
+
+</mapper>

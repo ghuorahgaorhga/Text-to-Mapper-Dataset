@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.studentassessment.mapper.CandidateMapper">
+  <select id="findFailedCandidatesMobileNumbers_303ca39c-6f3b-4122-ab63-b9381cbc1a8c" parameterType="java.util.Map" resultType="java.lang.String">
+    SELECT T3.cell_mobile_number
+    FROM candidates AS T1
+    JOIN candidate_assessments AS T2 ON T1.candidate_id = T2.candidate_id
+    JOIN people AS T3 ON T1.candidate_id = T3.person_id
+    WHERE T2.asessment_outcome_code = #{asessmentOutcomeCode}
+  </select>
+</mapper>

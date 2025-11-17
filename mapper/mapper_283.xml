@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.allergy1.mapper.StudentMapper">
+    <select id="getStudentsWithoutAllergies_86f5cc90-1c65-456d-98ac-b453dadc4cb8" resultType="java.lang.Integer">
+        SELECT StuID FROM Student 
+        EXCEPT 
+        SELECT StuID FROM Has_allergy
+    </select>
+</mapper>

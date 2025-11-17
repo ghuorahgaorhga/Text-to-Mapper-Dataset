@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ecommerce.mapper.ProductsMapper">
+    <select id="countUnsoldProducts_96687d00-6d4d-44c5-8e62-2b1e4a40d075" resultType="java.lang.Integer">
+        SELECT count(*) FROM Products 
+        WHERE product_id NOT IN (
+            SELECT product_id FROM Order_items
+        )
+    </select>
+</mapper>

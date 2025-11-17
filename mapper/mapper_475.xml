@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chinook1.mapper.CustomerMapper">
+
+  <select id="selectCustomersByCountryWithInvoice_59dedd85-4fac-4d5c-b10a-e69594653f0f" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT DISTINCT T1.FirstName
+    FROM CUSTOMER AS T1
+    JOIN INVOICE AS T2 ON T1.CustomerId = T2.CustomerId
+    WHERE T1.country = #{country}
+  </select>
+
+</mapper>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.localgovtinalabama.mapper.ParticipantsMapper">
+    <resultMap id="getServiceWithLeastParticipantsMap_f35d3f75-d45f-4180-bcd1-ba85f2d41bb6" type="com.localgovtinalabama.entity.EventsEntity">
+        <result column="service_id" property="serviceId"/>
+        <association javaType="com.localgovtinalabama.entity.ServicesEntity" property="servicesEntity">
+            <result column="Service_Type_Code" property="serviceTypeCode"/>
+        </association>
+    </resultMap>
+    <select id="getServiceWithLeastParticipants_da605dcf-4c89-4cde-871c-7639d9c24913" resultMap="getServiceWithLeastParticipantsMap_f35d3f75-d45f-4180-bcd1-ba85f2d41bb6">
+        SELECT T3.service_id, T4.Service_Type_Code
+        FROM participants AS T1
+        JOIN Participants_in_Events AS T2 ON T1.Participant_ID = T2.Participant_ID
+        JOIN EVENTS AS T3 ON T2.Event_ID = T3.Event_ID
+        JOIN services AS T4 ON T3.service_id = T4.service_id
+        GROUP BY T3.service_id
+        ORDER BY count(*) ASC
+        LIMIT 1
+    </select>
+</mapper>

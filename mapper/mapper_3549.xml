@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.schoolbus.mapper.DriverMapper">
+  <select id="selectDriverParty_a0cf90ed-ef96-4599-9139-7650520f9533" parameterType="com.schoolbus.entity.DriverEntity" resultType="java.lang.String">
+    SELECT party
+    FROM driver
+    WHERE home_city = #{homeCity} AND age &gt; #{age}
+  </select>
+</mapper>

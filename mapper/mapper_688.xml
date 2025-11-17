@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.apartmentrentals.mapper.GuestsMapper">
+    
+    
+    <select id="getDateOfBirthByGender_839cb68c-f10e-4dff-9038-fbdac0ebd05c" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT date_of_birth 
+        FROM Guests 
+        WHERE gender_code = #{genderCode}
+    </select>
+</mapper>

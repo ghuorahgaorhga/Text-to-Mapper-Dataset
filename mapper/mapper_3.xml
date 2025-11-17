@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.departmentmanagement.mapper.DepartmentMapper">
+    
+    
+    <select id="selectDepartments_c62bf0e6-3af6-4c39-b047-2f0ef36e20ed" parameterType="java.util.Map" resultMap="selectDepartmentsMap_1fc14b24-7cee-42aa-81fd-a5e79fefe37c">
+        SELECT creation , name , budget_in_billions FROM department
+    </select>
+    
+
+    <resultMap id="selectDepartmentsMap_1fc14b24-7cee-42aa-81fd-a5e79fefe37c" type="com.departmentmanagement.entity.DepartmentEntity">
+        <result column="creation" property="creation"/>
+        <result column="name" property="name"/>
+        <result column="budget_in_billions" property="budgetInBillions"/>
+    </resultMap>
+</mapper>

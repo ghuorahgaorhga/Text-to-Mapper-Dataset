@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocworkflow.mapper.DocumentsMapper">
+    <select id="selectAuthorByDocumentName_a23917d0-e053-4b50-bfb1-b0dfc075b87c" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT author_name
+        FROM Documents
+        WHERE document_name = #{documentName}
+    </select>
+</mapper>

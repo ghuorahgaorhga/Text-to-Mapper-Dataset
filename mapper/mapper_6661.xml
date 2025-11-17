@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.conference.mapper.InstitutionMapper">
+    <resultMap id="fullInstitutionProfileMap_8c9442f2-2ca2-4d5e-887d-4f48c26b429b" type="com.conference.entity.InstitutionEntity">
+        <id column="inst_id" property="institutionId"/>
+        <result column="inst_name" property="institutionName"/>
+        <result column="inst_location" property="location"/>
+        <association javaType="com.conference.entity.StaffEntity" property="staffEntity">
+            <id column="staff_id" property="staffId"/>
+            <result column="staff_name" property="name"/>
+            <collection ofType="com.conference.entity.ConferenceParticipationEntity" property="conferenceParticipationList">
+                <result column="part_role" property="role"/>
+                <association javaType="com.conference.entity.ConferenceEntity" property="conferenceEntity">
+                    <id column="conf_id" property="conferenceId"/>
+                    <result column="conf_name" property="conferenceName"/>
+                    <result column="conf_year" property="year"/>
+                </association>
+            </collection>
+        </association>
+    </resultMap>
+
+    <select id="findFullInstitutionProfile_73d59ddd-8757-4057-bac7-fa5371780529" parameterType="java.lang.Integer" resultMap="fullInstitutionProfileMap_8c9442f2-2ca2-4d5e-887d-4f48c26b429b">
+        SELECT
+            i.Institution_ID as inst_id,
+            i.Institution_Name as inst_name,
+            i.Location as inst_location,
+            s.staff_ID as staff_id,
+            s.name as staff_name,
+            cp.role as part_role,
+            c.Conference_ID as conf_id,
+            c.Conference_Name as conf_name,
+            c.Year as conf_year
+        FROM
+            institution i
+        LEFT JOIN
+            staff s ON i.Institution_ID = s.Institution_ID
+        LEFT JOIN
+            conference_participation cp ON s.staff_ID = cp.staff_ID
+        LEFT JOIN
+            conference c ON cp.Conference_ID = c.Conference_ID
+        WHERE
+            i.Institution_ID = #{id}
+    </select>
+</mapper>

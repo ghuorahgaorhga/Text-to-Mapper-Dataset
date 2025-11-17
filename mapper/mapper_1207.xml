@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gascompany.mapper.StationCompanyMapper">
+    <resultMap id="findTop3CompanyGasStations_6bd66e64-e0f0-4ad2-b5fd-d2f8dd97c985" type="com.gascompany.entity.GasStationEntity">
+        <result column="Location" property="location"/>
+        <result column="Representative_Name" property="representativeName"/>
+    </resultMap>
+    <select id="findTop3CompanyGasStations_42864a08-cd30-4697-9382-06558775dd3c" resultMap="findTop3CompanyGasStations_6bd66e64-e0f0-4ad2-b5fd-d2f8dd97c985">
+        SELECT T3.Location, T3.Representative_Name
+        FROM station_company AS T1 
+        JOIN company AS T2 ON T1.company_id = T2.company_id 
+        JOIN gas_station AS T3 ON T1.station_id = T3.station_id 
+        ORDER BY T2.Assets_billion DESC 
+        LIMIT 3
+    </select>
+
+</mapper>

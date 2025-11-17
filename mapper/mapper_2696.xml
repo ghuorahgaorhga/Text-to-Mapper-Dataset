@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.departmentstore.mapper.CustomerMapper">
+    
+    
+    <select id="findCustomersWithNewAndPendingOrders_34baa607-3150-45ca-9bee-695540cfc596" parameterType="java.util.Map" resultMap="findCustomersWithNewAndPendingOrdersMap_b70ffc61-f882-4c33-bfb6-f7734a34836f">
+        SELECT T1.customer_name, T1.customer_address
+        FROM customers AS T1
+        JOIN customer_orders AS T2 ON T1.customer_id = T2.customer_id
+        WHERE T2.order_status_code = #{orderStatusCode1}
+        INTERSECT
+        SELECT T1.customer_name, T1.customer_address
+        FROM customers AS T1
+        JOIN customer_orders AS T2 ON T1.customer_id = T2.customer_id
+        WHERE T2.order_status_code = #{orderStatusCode2}
+    </select>
+    
+
+    <resultMap id="findCustomersWithNewAndPendingOrdersMap_b70ffc61-f882-4c33-bfb6-f7734a34836f" type="com.departmentstore.entity.CustomersEntity">
+        <result column="customer_name" property="customerName"/>
+        <result column="customer_address" property="customerAddress"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.orchestra.mapper.ConductorMapper">
+    <select id="listConductorNamesByYearsOfWorkDesc_9fc67597-9270-4ff5-a018-970bab8d6824" resultType="java.lang.String">
+        SELECT Name FROM conductor ORDER BY Year_of_Work DESC
+    </select>
+</mapper>

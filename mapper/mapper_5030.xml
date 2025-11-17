@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.aan1.mapper.AuthorMapper">
+    <select id="listAuthorsWithMoreThanFiftyPapers_1b76481f-4a73-497b-ba80-384bf5838733" resultType="java.lang.String">
+        SELECT T1.name 
+        FROM Author AS T1 
+        JOIN Author_list AS T2 
+        ON T1.author_id = T2.author_id 
+        GROUP BY T1.author_id 
+        HAVING count(*) &gt; 50
+    </select>
+</mapper>

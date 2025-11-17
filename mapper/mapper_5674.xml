@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.company1.mapper.EmployeeMapper">
+    <resultMap id="EmployeeWithSupervisorMap_774fe704-5eb1-4e1e-8582-ee5b5bf58ad3" type="com.company1.entity.EmployeeEntity">
+        <id column="emp_ssn" property="ssn"/>
+        <result column="emp_fname" property="fname"/>
+        <result column="emp_lname" property="lname"/>
+        <association javaType="com.company1.entity.EmployeeEntity" property="superEmployeeEntity">
+            <id column="sup_ssn" property="ssn"/>
+            <result column="sup_fname" property="fname"/>
+            <result column="sup_lname" property="lname"/>
+        </association>
+    </resultMap>
+
+    <select id="findEmployeeAndSupervisor_d9cdc72f-1910-4bcc-ad06-93af760b5bc2" parameterType="java.lang.Integer" resultMap="EmployeeWithSupervisorMap_774fe704-5eb1-4e1e-8582-ee5b5bf58ad3">
+        SELECT
+            e.Ssn as emp_ssn, e.Fname as emp_fname, e.Lname as emp_lname,
+            s.Ssn as sup_ssn, s.Fname as sup_fname, s.Lname as sup_lname
+        FROM
+            employee e
+        LEFT JOIN
+            employee s ON e.Super_ssn = s.Ssn
+        WHERE
+            e.Ssn = #{ssn}
+    </select>
+</mapper>

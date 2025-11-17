@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.address1.mapper.DirectDistanceMapper">
+    <select id="getTotalDistanceByCity1Code_a16ed232-2acc-4de5-a58a-0e45e40b69b1" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT SUM(distance)
+        FROM Direct_distance
+        WHERE city1_code = #{city1Code}
+    </select>
+</mapper>

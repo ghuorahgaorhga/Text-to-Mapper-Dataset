@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.entertainmentawards.mapper.ArtworkMapper">
+
+    <select id="getArtworkNamesByYear_28859716-4d6c-4a30-bbed-9a2b14902c46" resultType="java.lang.String">
+        SELECT T2.Name
+        FROM nomination AS T1
+        JOIN artwork AS T2 ON T1.Artwork_ID = T2.Artwork_ID
+        JOIN festival_detail AS T3 ON T1.Festival_ID = T3.Festival_ID
+        ORDER BY T3.Year
+    </select>
+
+</mapper>

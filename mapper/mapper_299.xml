@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.store1.mapper.InvoicesMapper">
+	
+  
+	<select id="getTopCountriesByInvoice_65de38ba-39c0-4951-8e15-085f587447ee" resultMap="getTopCountriesByInvoiceMap_191063b5-bff4-4ce1-b3c1-f42646fccf80">
+    SELECT billing_country , SUM(total)
+    FROM invoices
+    GROUP BY billing_country
+    ORDER BY SUM(total) DESC
+    LIMIT 8
+  </select>
+	
+
+	<resultMap id="getTopCountriesByInvoiceMap_191063b5-bff4-4ce1-b3c1-f42646fccf80" type="java.util.Map">
+		<result column="billing_country" property="billingCountry"/>
+		<result column="SUM(total)" property="grossTotal"/>
+	</resultMap>
+</mapper>

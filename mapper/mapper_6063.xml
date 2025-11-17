@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.baseball1.mapper.TeamEntityMapper">
+    <resultMap id="TeamWithManagersResultMap_4ca06469-ec7c-4fac-a4f3-6ab270d65e7a" type="com.baseball1.entity.TeamEntity">
+        <id column="t_team_id" property="teamId"/>
+        <id column="t_year" property="year"/>
+        <result column="t_name" property="name"/>
+        <result column="t_league_id" property="leagueId"/>
+        <collection ofType="com.baseball1.entity.ManagerEntity" property="managerList">
+            <id column="m_player_id" property="playerId"/>
+            <id column="m_year" property="year"/>
+            <id column="m_inseason" property="inseason"/>
+            <result column="m_g" property="g"/>
+            <result column="m_w" property="w"/>
+            <result column="m_l" property="l"/>
+        </collection>
+    </resultMap>
+
+    <select id="findTeamsWithManagersByLeagueAndYear_bbd13ce0-c8c8-4f48-ae61-4166dd94a4bc" parameterType="map" resultMap="TeamWithManagersResultMap_4ca06469-ec7c-4fac-a4f3-6ab270d65e7a">
+        SELECT
+            t.team_id as t_team_id, t.year as t_year, t.name as t_name, t.league_id as t_league_id,
+            m.player_id as m_player_id, m.year as m_year, m.inseason as m_inseason, m.g as m_g, m.w as m_w, m.l as m_l
+        FROM
+            team t
+        LEFT JOIN
+            manager m ON t.team_id = m.team_id AND t.year = m.year
+        <where>
+            <if test="leagueId != null and leagueId != ''">
+                t.league_id = #{leagueId}
+            </if>
+            <if test="startYear != null">
+                AND t.year &gt;= #{startYear}
+            </if>
+            <if test="endYear != null">
+                AND t.year &lt;= #{endYear}
+            </if>
+        </where>
+        ORDER BY t.year, t.name
+    </select>
+</mapper>

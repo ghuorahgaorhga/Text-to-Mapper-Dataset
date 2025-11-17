@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.singer.mapper.SingerMapper">
+    <resultMap id="getSongTitlesAndSingerNamesMap_1301ad79-076c-41fe-ad9a-0bf49c35c9ba" type="com.singer.entity.SingerEntity">
+        <result column="Name" property="name"/>
+        <collection ofType="com.singer.entity.SongEntity" property="songList">
+            <result column="Title" property="title"/>
+        </collection>
+    </resultMap>
+    <select id="getSongTitlesAndSingerNames_00d62c48-441a-424a-9a5f-a55a9cc4af42" resultMap="getSongTitlesAndSingerNamesMap_1301ad79-076c-41fe-ad9a-0bf49c35c9ba">
+        SELECT T2.Title, T1.Name
+        FROM singer AS T1
+        JOIN song AS T2 ON T1.Singer_ID = T2.Singer_ID
+    </select>
+
+</mapper>

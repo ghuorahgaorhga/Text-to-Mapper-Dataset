@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college1.mapper.StudentMapper">
+    
+    
+    <select id="findStudentsByGrades_9438726f-5502-4a82-9316-2a3d186691da" parameterType="java.util.Map" resultMap="findStudentsByGradesMap_92cc17e9-d38d-44e9-bc91-52adc7b3a80c">
+        SELECT T1.stu_fname, T1.stu_lname
+        FROM student AS T1
+        JOIN enroll AS T2 ON T1.stu_num = T2.stu_num
+        WHERE T2.enroll_grade = #{grade1} OR T2.enroll_grade = #{grade2}
+    </select>
+    
+
+    <resultMap id="findStudentsByGradesMap_92cc17e9-d38d-44e9-bc91-52adc7b3a80c" type="com.college1.entity.StudentEntity">
+        <result column="stu_fname" property="stuFname"/>
+        <result column="stu_lname" property="stuLname"/>
+    </resultMap>
+</mapper>

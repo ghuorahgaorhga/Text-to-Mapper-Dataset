@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.scientist1.mapper.ProjectsMapper">
+  <select id="findAverageHours_de41e75e-0204-4922-8423-a533ba7fcd53" resultType="java.lang.Double">
+    SELECT avg(hours) FROM projects
+  </select>
+</mapper>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cityrecord.mapper.CityMapper">
+    <select id="getCityWithHighestFebTemperature_a567491b-59c6-481e-8262-a02f743faa8e" resultType="java.lang.String">
+        SELECT T1.city 
+        FROM city AS T1 
+        JOIN temperature AS T2 
+        ON T1.city_id = T2.city_id 
+        ORDER BY T2.Feb DESC 
+        LIMIT 1
+    </select>
+</mapper>

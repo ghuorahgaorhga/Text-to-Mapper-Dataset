@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smallbank1.mapper.AccountsEntityMapper">
+    <resultMap id="AccountDetailsResultMap_8b5b344d-e614-4691-8058-5629bfc5efb9" type="com.smallbank1.entity.AccountsEntity">
+        <id column="acct_custid" property="custid"/>
+        <result column="acct_name" property="name"/>
+        <association javaType="com.smallbank1.entity.SavingsEntity" property="savingsEntity">
+            <result column="sav_balance" property="balance"/>
+        </association>
+        <association javaType="com.smallbank1.entity.CheckingEntity" property="checkingEntity">
+            <result column="chk_balance" property="balance"/>
+        </association>
+    </resultMap>
+
+    <select id="findAccountsByBalanceType_5eac7793-a000-4789-a677-f94570f4a536" parameterType="map" resultMap="AccountDetailsResultMap_8b5b344d-e614-4691-8058-5629bfc5efb9">
+        SELECT
+            a.custid as acct_custid,
+            a.name as acct_name,
+            s.balance as sav_balance,
+            c.balance as chk_balance
+        FROM
+            ACCOUNTS a
+        LEFT JOIN SAVINGS s ON a.custid = s.custid
+        LEFT JOIN CHECKING c ON a.custid = c.custid
+        <where>
+            <choose>
+                <when test="accountType == 'SAVINGS' and minBalance != null">
+                    s.balance &gt; #{minBalance}
+                </when>
+                <when test="accountType == 'CHECKING' and minBalance != null">
+                    c.balance &gt; #{minBalance}
+                </when>
+            </choose>
+        </where>
+    </select>
+</mapper>

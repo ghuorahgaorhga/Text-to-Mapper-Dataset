@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college1.mapper.ProfessorMapper">
+    <select id="countPhDProfessors_e52516a7-7a4e-4f68-b964-b09031238c1b" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT count(*) FROM professor WHERE prof_high_degree = #{degree}
+    </select>
+</mapper>

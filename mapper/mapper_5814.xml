@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.elearning.mapper.CourseAuthorsAndTutorsEntityMapper">
+    <resultMap id="AuthorWithCoursesMap_d91d9f97-1832-4ea9-8904-0a9684f432b2" type="com.elearning.entity.CourseAuthorsAndTutorsEntity">
+        <id column="author_id" property="authorId"/>
+        <result column="login_name" property="loginName"/>
+        <result column="personal_name" property="personalName"/>
+        <collection ofType="com.elearning.entity.CoursesEntity" property="coursesList">
+            <id column="course_id" property="courseId"/>
+            <result column="course_name" property="courseName"/>
+        </collection>
+    </resultMap>
+
+    <select id="findAuthorsByLoginNames_9d783339-18de-4ce5-921c-e5430b3c88a6" parameterType="java.util.List" resultMap="AuthorWithCoursesMap_d91d9f97-1832-4ea9-8904-0a9684f432b2">
+        SELECT
+            ca.author_id,
+            ca.login_name,
+            ca.personal_name,
+            c.course_id,
+            c.course_name
+        FROM Course_Authors_and_Tutors ca
+        LEFT JOIN Courses c ON ca.author_id = c.author_id
+        WHERE ca.login_name IN
+        <foreach close=")" collection="list" item="loginName" open="(" separator=",">
+            #{loginName}
+        </foreach>
+    </select>
+</mapper>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.aan1.mapper.AffiliationMapper">
+    <select id="selectTop3AffiliationsByYear_81c17923-9b14-421d-9426-241994e23344" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT T3.name
+        FROM Paper AS T1
+        JOIN Author_list AS T2 ON T1.paper_id  =  T2.paper_id
+        JOIN Affiliation AS T3 ON T2.affiliation_id  =  T3.affiliation_id
+        WHERE T1.year = #{year}
+        GROUP BY T2.affiliation_id
+        ORDER BY count(*) DESC
+        LIMIT 3
+    </select>
+</mapper>

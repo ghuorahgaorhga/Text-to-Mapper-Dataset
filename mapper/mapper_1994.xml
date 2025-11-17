@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.manufacturer.mapper.ManufacturerMapper">
+    
+
+    
+    <select id="selectManufacturerWithMostShops_5fb8dbc0-b80d-4a04-aac3-99a2c746354f" resultMap="selectManufacturerWithMostShopsMap_bbb12f5e-e966-41ee-919b-1f0313f2ef93">
+        SELECT open_year, name 
+        FROM manufacturer 
+        ORDER BY num_of_shops DESC 
+        LIMIT 1
+    </select>
+    
+
+
+    <resultMap id="selectManufacturerWithMostShopsMap_bbb12f5e-e966-41ee-919b-1f0313f2ef93" type="com.manufacturer.entity.ManufacturerEntity">
+        <result column="open_year" property="openYear"/>
+        <result column="name" property="name"/>
+    </resultMap>
+</mapper>

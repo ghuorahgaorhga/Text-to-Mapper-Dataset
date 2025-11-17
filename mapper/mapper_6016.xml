@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pilotrecord.mapper.PilotRecordEntityMapper">
+    <resultMap id="PilotRecordDetailResultMap_a729cc17-151a-4d21-97fc-6fdc75d98db1" type="com.pilotrecord.entity.PilotRecordEntity">
+        <id column="record_id" property="recordId"/>
+        <result column="record_date" property="date"/>
+        <association javaType="com.pilotrecord.entity.PilotEntity" property="pilotEntity">
+            <id column="pilot_id" property="pilotId"/>
+            <result column="pilot_name" property="pilotName"/>
+            <result column="pilot_rank" property="rank"/>
+        </association>
+        <association javaType="com.pilotrecord.entity.AircraftEntity" property="aircraftEntity">
+            <id column="aircraft_id" property="aircraftId"/>
+            <result column="aircraft_manufacturer" property="manufacturer"/>
+            <result column="aircraft_model" property="model"/>
+        </association>
+    </resultMap>
+
+    <select id="findRecordsByChoice_debcdfa1-cfea-480a-9c6e-c89b30198356" parameterType="map" resultMap="PilotRecordDetailResultMap_a729cc17-151a-4d21-97fc-6fdc75d98db1">
+        SELECT 
+            pr.Record_ID as record_id,
+            pr.Date as record_date,
+            p.Pilot_ID as pilot_id,
+            p.Pilot_name as pilot_name,
+            p.Rank as pilot_rank,
+            a.Aircraft_ID as aircraft_id,
+            a.Manufacturer as aircraft_manufacturer,
+            a.Model as aircraft_model
+        FROM pilot_record pr
+        JOIN pilot p ON pr.Pilot_ID = p.Pilot_ID
+        JOIN aircraft a ON pr.Aircraft_ID = a.Aircraft_ID
+        <where>
+            <choose>
+                <when test="pilotName != null and pilotName != ''">
+                    p.Pilot_name = #{pilotName}
+                </when>
+                <when test="manufacturer != null and manufacturer != ''">
+                    a.Manufacturer = #{manufacturer}
+                </when>
+                <otherwise>
+                    pr.Date &gt;= '2005/01/01'
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

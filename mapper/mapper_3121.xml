@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.productsgencharacteristics.mapper.ProductMapper">
+    <select id="getMostCommonColorDescription_3ed31e4a-e952-4d69-af46-d155b4529d8e" resultType="java.lang.String">
+        SELECT t2.color_description 
+        FROM products AS t1 
+        JOIN ref_colors AS t2 
+        ON t1.color_code = t2.color_code 
+        GROUP BY t2.color_description 
+        ORDER BY count(*) DESC 
+        LIMIT 1
+    </select>
+</mapper>

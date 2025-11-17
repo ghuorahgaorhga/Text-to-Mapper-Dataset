@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.restaurants.mapper.GeographicMapper">
+    <resultMap id="GeographicWithNestedRestaurantsAndLocations_7cd19aed-5950-45ca-88a0-bc7ff61b2eff" type="com.restaurants.entity.GeographicEntity">
+        <id column="geo_city_name" property="cITYName"/>
+        <result column="geo_county" property="cOUNTY"/>
+        <result column="geo_region" property="rEGION"/>
+        <collection ofType="com.restaurants.entity.RestaurantEntity" property="restaurantList">
+            <id column="rest_id" property="iD"/>
+            <result column="rest_name" property="nAME"/>
+            <result column="rest_food_type" property="fOODType"/>
+            <result column="rest_rating" property="rATING"/>
+            <collection ofType="com.restaurants.entity.LocationEntity" property="locationList">
+                <id column="loc_restaurant_id" property="rESTAURANTId"/>
+                <result column="loc_house_number" property="hOUSENumber"/>
+                <result column="loc_street_name" property="sTREETName"/>
+            </collection>
+        </collection>
+    </resultMap>
+
+    <select id="findGeographicDetailsWithNestedRestaurantsAndLocations_bc9cf3dd-6296-46d1-bace-9273f45771b1" parameterType="java.lang.String" resultMap="GeographicWithNestedRestaurantsAndLocations_7cd19aed-5950-45ca-88a0-bc7ff61b2eff">
+        SELECT
+            g.CITY_NAME AS geo_city_name,
+            g.COUNTY AS geo_county,
+            g.REGION AS geo_region,
+            r.ID AS rest_id,
+            r.NAME AS rest_name,
+            r.FOOD_TYPE AS rest_food_type,
+            r.RATING AS rest_rating,
+            l.RESTAURANT_ID AS loc_restaurant_id,
+            l.HOUSE_NUMBER AS loc_house_number,
+            l.STREET_NAME AS loc_street_name
+        FROM
+            GEOGRAPHIC g
+        LEFT JOIN RESTAURANT r ON g.CITY_NAME = r.CITY_NAME
+        LEFT JOIN LOCATION l ON r.ID = l.RESTAURANT_ID
+        WHERE
+            g.CITY_NAME = #{cityName}
+        ORDER BY
+            r.RATING DESC, r.NAME ASC
+    </select>
+</mapper>

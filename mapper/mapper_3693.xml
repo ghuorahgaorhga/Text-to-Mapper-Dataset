@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trainstation.mapper.StationMapper">
+
+  <select id="selectDistinctLocation_2eca4d0c-f8bd-49cb-8862-c12a357b17f1" parameterType="com.trainstation.entity.StationEntity" resultType="java.lang.String">
+    SELECT DISTINCT LOCATION
+    FROM station
+    WHERE number_of_platforms  &gt;=  #{numberOfPlatforms}
+      AND total_passengers  &gt;  #{totalPassengers}
+  </select>
+
+</mapper>

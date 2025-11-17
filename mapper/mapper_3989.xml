@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.car1.mapper.CarMarketsMapper">
+    
+    
+    <select id="selectMakersWithMoreThanThreeModels_2bec2830-6f35-4552-8a25-3ca894c121f5" parameterType="java.lang.Integer" resultMap="selectMakersWithMoreThanThreeModelsMap_d84af07b-9c4d-43cd-be5f-3b35774b582f">
+        SELECT T1.FullName, T1.Id
+        FROM CAR_MAKERS AS T1
+        JOIN MODEL_LIST AS T2 ON T1.Id = T2.Maker
+        GROUP BY T1.Id
+        HAVING count(*) &gt; #{modelCount}
+    </select>
+    
+
+    <resultMap id="selectMakersWithMoreThanThreeModelsMap_d84af07b-9c4d-43cd-be5f-3b35774b582f" type="com.car1.entity.CarMakersEntity">
+        <result column="FullName" property="fullName"/>
+        <result column="Id" property="id"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flightcompany.mapper.FlightMapper">
+	
+    
+	<select id="getCompanyOperationsPerAirport_c22efb93-5eb9-497d-b2c8-00e84287987f" resultMap="getCompanyOperationsPerAirportMap_cda22e93-31e2-4cce-8490-615de3517c77">
+        SELECT T3.id, count(*)
+        FROM operate_company AS T1 
+            JOIN flight AS T2 ON T1.id = T2.company_id 
+            JOIN airport AS T3 ON T2.airport_id = T3.id 
+        GROUP BY T3.id
+    </select>
+	
+
+	<resultMap id="getCompanyOperationsPerAirportMap_cda22e93-31e2-4cce-8490-615de3517c77" type="java.util.Map">
+		<result column="id" property="id"/>
+		<result column="count(*)" property="companyOperationCount"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.farm.mapper.FarmCompetitionMapper">
+  <select id="selectHostsByThemeNotAliens_6bb2584e-8916-49d4-a902-c6101aa0f0d4" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT Hosts FROM farm_competition WHERE Theme != #{theme}
+  </select>
+</mapper>

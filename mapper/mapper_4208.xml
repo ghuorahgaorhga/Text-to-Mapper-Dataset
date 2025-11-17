@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.studenttranscriptstracking.mapper.CoursesMapper">
+    <select id="getDistinctEnrolledCourseNames_d7cfd60b-ed9b-4b42-8c4a-ee851fa9816a" resultType="java.lang.String">
+        SELECT DISTINCT T1.course_name
+        FROM Courses AS T1
+        JOIN Student_Enrolment_Courses AS T2 ON T1.course_id = T2.course_id
+    </select>
+</mapper>

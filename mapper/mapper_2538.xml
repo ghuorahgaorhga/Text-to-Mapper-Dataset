@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.network2.mapper.PersonMapper">
+	
+    
+	<select id="findPersonWithOldestAverageAgeOfFriends_dc6c6de5-c3b4-4084-805f-06ff772772ec" resultMap="findPersonWithOldestAverageAgeOfFriendsMap_1e640288-1cd2-4c85-9ebf-9ddc4c5902de">
+        SELECT
+            T2.name,
+            avg(T1.age)
+        FROM
+            Person AS T1
+        JOIN
+            PersonFriend AS T2
+        ON
+            T1.name = T2.friend
+        GROUP BY
+            T2.name
+        ORDER BY
+            avg(T1.age) DESC
+        LIMIT 1
+    </select>
+	
+
+	<resultMap id="findPersonWithOldestAverageAgeOfFriendsMap_1e640288-1cd2-4c85-9ebf-9ddc4c5902de" type="java.util.Map">
+		<result column="name" property="name"/>
+		<result column="avg(T1.age)" property="avgAge"/>
+	</resultMap>
+</mapper>

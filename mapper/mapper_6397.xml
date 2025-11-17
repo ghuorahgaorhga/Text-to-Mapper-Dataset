@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.schoolplayer.mapper.SchoolEntityMapper">
+    <resultMap id="SchoolWithPlayersResultMap_f5239ca5-5cbb-451d-8a65-cb1efad803db" type="com.schoolplayer.entity.SchoolEntity">
+        <id column="s_id" property="schoolId"/>
+        <result column="s_name" property="school"/>
+        <result column="s_location" property="location"/>
+        <result column="s_denomination" property="denomination"/>
+        <collection ofType="com.schoolplayer.entity.PlayerEntity" property="playerList">
+            <id column="p_id" property="playerId"/>
+            <result column="p_name" property="player"/>
+            <result column="p_age" property="age"/>
+        </collection>
+    </resultMap>
+
+    <select id="findSchoolsByCriteria_5bda6b58-f2ea-4bb5-9421-8f672e92848d" parameterType="map" resultMap="SchoolWithPlayersResultMap_f5239ca5-5cbb-451d-8a65-cb1efad803db">
+        SELECT
+            s.School_ID as s_id, s.School as s_name, s.Location as s_location, s.Denomination as s_denomination,
+            p.Player_ID as p_id, p.Player as p_name, p.Age as p_age
+        FROM
+            school s
+        LEFT JOIN player p ON s.School_ID = p.School_ID
+        <where>
+            <if test="location != null and location != ''">
+                s.Location = #{location}
+            </if>
+            <if test="denomination != null and denomination != ''">
+                AND s.Denomination = #{denomination}
+            </if>
+            <if test="minEnrollment != null">
+                AND s.Enrollment &gt; #{minEnrollment}
+            </if>
+        </where>
+        ORDER BY s.School, p.Player
+    </select>
+</mapper>

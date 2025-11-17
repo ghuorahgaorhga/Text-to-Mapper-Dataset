@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.onlineexams.mapper.QuestionsMapper">
+	
+    
+	<select id="getQuestionTypesAndCounts_0b025b6d-8d84-480f-9d7a-1197d9500693" resultMap="getQuestionTypesAndCountsMap_aac0010b-89ef-458d-9bf3-c65bf6d27806">
+        SELECT Type_of_Question_Code, COUNT(*)
+        FROM Questions 
+        GROUP BY Type_of_Question_Code
+    </select>
+	
+
+	<resultMap id="getQuestionTypesAndCountsMap_aac0010b-89ef-458d-9bf3-c65bf6d27806" type="java.util.Map">
+		<result column="Type_of_Question_Code" property="typeOfQuestionCode"/>
+		<result column="COUNT(*)" property="questionCount"/>
+	</resultMap>
+</mapper>

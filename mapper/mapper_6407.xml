@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flightcompany.mapper.AirportEntityMapper">
+    <resultMap id="AirportWithFlightsResultMap_aa79c39a-3d33-48af-85c5-976521e2c0b4" type="com.flightcompany.entity.AirportEntity">
+        <id column="airport_id" property="id"/>
+        <result column="airport_city" property="city"/>
+        <result column="airport_country" property="country"/>
+        <result column="airport_iata" property="iATA"/>
+        <result column="airport_name" property="name"/>
+        <collection ofType="com.flightcompany.entity.FlightEntity" property="flightList">
+            <id column="flight_id" property="id"/>
+            <result column="Vehicle_Flight_number" property="vehicleFlightNumber"/>
+            <result column="Date" property="date"/>
+            <result column="Pilot" property="pilot"/>
+            <result column="Velocity" property="velocity"/>
+            <result column="Altitude" property="altitude"/>
+        </collection>
+    </resultMap>
+
+    <select id="findAirportWithFlights_8c029ae2-938b-41a6-aa85-88b52bc945f6" parameterType="map" resultMap="AirportWithFlightsResultMap_aa79c39a-3d33-48af-85c5-976521e2c0b4">
+        SELECT
+            a.id as airport_id,
+            a.City as airport_city,
+            a.Country as airport_country,
+            a.IATA as airport_iata,
+            a.name as airport_name,
+            f.id as flight_id,
+            f.Vehicle_Flight_number,
+            f.Date,
+            f.Pilot,
+            f.Velocity,
+            f.Altitude
+        FROM
+            airport a
+        LEFT JOIN
+            flight f ON a.id = f.airport_id
+        <where>
+            <if test="iata != null and iata != ''">
+                a.IATA = #{iata}
+            </if>
+            <if test="pilot != null and pilot != ''">
+                AND f.Pilot = #{pilot}
+            </if>
+        </where>
+    </select>
+</mapper>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dogkennels.mapper.OwnerMapper">
+    
+    
+    <select id="findOwnerWithMostDogs_6b28a24b-8c97-41c9-822c-81f02335935b" resultMap="findOwnerWithMostDogsMap_007946ff-c430-4501-bd97-1a7d63f636a7">
+        SELECT T1.owner_id, T2.first_name, T2.last_name
+        FROM Dogs AS T1
+        JOIN Owners AS T2 ON T1.owner_id = T2.owner_id
+        GROUP BY T1.owner_id
+        ORDER BY count(*) DESC
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="findOwnerWithMostDogsMap_007946ff-c430-4501-bd97-1a7d63f636a7" type="com.dogkennels.entity.OwnersEntity">
+        <result column="owner_id" property="ownerId"/>
+        <result column="first_name" property="firstName"/>
+        <result column="last_name" property="lastName"/>
+    </resultMap>
+</mapper>

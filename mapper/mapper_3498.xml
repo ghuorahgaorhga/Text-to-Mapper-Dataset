@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ship1.mapper.ShipMapper">
+  <select id="findCommonShipTypes_0199c4ef-9bda-427e-9d9a-1e6b7b33ef4a" parameterType="java.util.Map" resultType="java.lang.String">
+    SELECT TYPE
+    FROM ship
+    WHERE flag = #{country1}
+    INTERSECT
+    SELECT TYPE
+    FROM ship
+    WHERE flag = #{country2}
+  </select>
+</mapper>

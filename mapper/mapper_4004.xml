@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.car1.mapper.CarMakersMapper">
+    
+    
+    <select id="getCarMakersWithModelsAndCarsCount_b9d77bc9-5520-4a42-ab59-d237fb558fba" resultMap="getCarMakersWithModelsAndCarsCountMap_c3662524-2843-4f58-b11e-7f7c3f555d0a">
+        SELECT T1.Id, T1.Maker
+        FROM CAR_MAKERS AS T1
+        JOIN MODEL_LIST AS T2 ON T1.Id = T2.Maker
+        GROUP BY T1.Id
+        HAVING COUNT(*) &gt;= #{modelCount}
+        INTERSECT
+        SELECT T1.Id, T1.Maker
+        FROM CAR_MAKERS AS T1
+        JOIN MODEL_LIST AS T2 ON T1.Id = T2.Maker
+        JOIN CAR_NAMES AS T3 ON T2.model = T3.model
+        GROUP BY T1.Id
+        HAVING COUNT(*) &gt; #{carCount}
+    </select>
+    
+
+    <resultMap id="getCarMakersWithModelsAndCarsCountMap_c3662524-2843-4f58-b11e-7f7c3f555d0a" type="com.car1.entity.CarMakersEntity">
+        <result column="Id" property="id"/>
+        <result column="Maker" property="maker"/>
+    </resultMap>
+</mapper>

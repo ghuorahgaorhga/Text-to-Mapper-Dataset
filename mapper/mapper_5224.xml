@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.carroadrace.mapper.DriverMapper">
+    <select id="selectConstructorsByAgeRange_cdb9fe7c-abd1-4b4c-b5fe-dc0817d5a823" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT constructor
+        FROM driver
+        WHERE age &lt; #{lowerAge}
+        INTERSECT
+        SELECT constructor
+        FROM driver
+        WHERE age &gt; #{upperAge}
+    </select>
+</mapper>

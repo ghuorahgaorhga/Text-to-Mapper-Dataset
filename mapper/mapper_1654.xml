@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.restaurant1.mapper.RestaurantMapper">
+    
+  
+    <select id="selectHighestRatedRestaurant_f3daa5eb-bca7-4b17-881b-08520ffe84ad" resultMap="selectHighestRatedRestaurantMap_b1312a39-b35a-4562-a9f3-d4279733401d">
+    SELECT ResName, Rating 
+    FROM Restaurant 
+    ORDER BY Rating DESC 
+    LIMIT 1;
+  </select>
+    
+
+    <resultMap id="selectHighestRatedRestaurantMap_b1312a39-b35a-4562-a9f3-d4279733401d" type="com.restaurant1.entity.RestaurantEntity">
+        <result column="ResName" property="resName"/>
+        <result column="rating" property="rating"/>
+    </resultMap>
+</mapper>

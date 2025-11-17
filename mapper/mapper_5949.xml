@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gymnast.mapper.PeopleEntityMapper">
+    <resultMap id="PeopleWithGymnastResultMap_339bfaf5-3c23-45bb-9449-99d034f02b14" type="com.gymnast.entity.PeopleEntity">
+        <id column="p_people_id" property="peopleId"/>
+        <result column="p_name" property="name"/>
+        <result column="p_age" property="age"/>
+        <result column="p_hometown" property="hometown"/>
+        <association javaType="com.gymnast.entity.GymnastEntity" property="gymnastEntity">
+            <id column="g_gymnast_id" property="gymnastId"/>
+            <result column="g_floor_points" property="floorExercisePoints"/>
+            <result column="g_pommel_points" property="pommelHorsePoints"/>
+            <result column="g_total_points" property="totalPoints"/>
+        </association>
+    </resultMap>
+
+    <select id="findPersonByNameWithScores_19efbc9b-db21-4ae3-a759-2db218aae7cd" parameterType="java.lang.String" resultMap="PeopleWithGymnastResultMap_339bfaf5-3c23-45bb-9449-99d034f02b14">
+        SELECT
+            p.People_ID as p_people_id,
+            p.Name as p_name,
+            p.Age as p_age,
+            p.Hometown as p_hometown,
+            g.Gymnast_ID as g_gymnast_id,
+            g.Floor_Exercise_Points as g_floor_points,
+            g.Pommel_Horse_Points as g_pommel_points,
+            g.Total_Points as g_total_points
+        FROM
+            people p
+        LEFT JOIN
+            gymnast g ON p.People_ID = g.Gymnast_ID
+        WHERE
+            p.Name = #{name}
+    </select>
+</mapper>

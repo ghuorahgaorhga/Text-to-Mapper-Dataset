@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.entrepreneur.mapper.EntrepreneurMapper">
+    
+  
+    <select id="listCompaniesAndInvestors_fe934d90-9e6d-4098-b26b-c3b782e778d1" resultMap="listCompaniesAndInvestorsMap_af302ab9-052e-4d89-95b3-79ecb5ce4800">
+    SELECT Company, Investor 
+    FROM entrepreneur
+  </select>
+    
+
+    <resultMap id="listCompaniesAndInvestorsMap_af302ab9-052e-4d89-95b3-79ecb5ce4800" type="com.entrepreneur.entity.EntrepreneurEntity">
+        <result column="Company" property="company"/>
+        <result column="Investor" property="investor"/>
+    </resultMap>
+</mapper>

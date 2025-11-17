@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.candidatepoll.mapper.PeopleMapper">
+	
+    
+	<select id="findAvgAndMinWeightByGender_3656549b-a83c-481c-8bea-3e211ac85084" resultMap="findAvgAndMinWeightByGenderMap_8b2d1c4f-0b8c-4378-896e-d251a7e6e175">
+        SELECT avg(weight), min(weight), sex 
+        FROM people 
+        GROUP BY sex
+    </select>
+	
+
+	<resultMap id="findAvgAndMinWeightByGenderMap_8b2d1c4f-0b8c-4378-896e-d251a7e6e175" type="java.util.Map">
+		<result column="avg(weight)" property="avgWeight"/>
+		<result column="min(weight)" property="minWeight"/>
+		<result column="sex" property="sex"/>
+	</resultMap>
+</mapper>

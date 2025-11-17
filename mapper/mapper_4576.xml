@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vehicledriver.mapper.VehicleMapper">
+  <select id="findVehiclesByProductionOrSpeed_2d96dd31-4c28-43b0-aa2c-15a5cf70c449" parameterType="com.vehicledriver.entity.VehicleEntity" resultType="java.lang.String">
+    SELECT model
+    FROM vehicle
+    WHERE total_production &gt; #{totalProduction}
+    OR top_speed &gt; #{topSpeed}
+  </select>
+</mapper>

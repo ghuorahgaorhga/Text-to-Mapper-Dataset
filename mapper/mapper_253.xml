@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.allergy1.mapper.AllergyTypeMapper">
+    <select id="selectDistinctAllergiesByType_89bf5a3a-e504-46c9-b17a-d316e3ae936d" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT DISTINCT allergy
+        FROM Allergy_type
+        WHERE allergytype = #{allergyType}
+    </select>
+</mapper>

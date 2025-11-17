@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.csu1.mapper.CampusesEntityMapper">
+    <resultMap id="CampusWithEnrollmentsMap_aad956c4-d87f-45ed-8420-425bac2c8010" type="com.csu1.entity.CampusesEntity">
+        <id column="c_id" property="id"/>
+        <result column="c_campus" property="campus"/>
+        <result column="c_location" property="location"/>
+        <result column="c_county" property="county"/>
+        <result column="c_year" property="year"/>
+        <collection ofType="com.csu1.entity.EnrollmentsEntity" property="enrollmentsList">
+            <result column="e_year" property="year"/>
+            <result column="e_totalEnrollmentAy" property="totalEnrollmentAy"/>
+            <result column="e_fTEAy" property="fTEAy"/>
+        </collection>
+    </resultMap>
+
+    <select id="findCampusWithEnrollments_18b88b30-d409-4eb4-9d7c-753a0e7f5f37" parameterType="map" resultMap="CampusWithEnrollmentsMap_aad956c4-d87f-45ed-8420-425bac2c8010">
+        SELECT
+            c.Id as c_id,
+            c.Campus as c_campus,
+            c.Location as c_location,
+            c.County as c_county,
+            c.Year as c_year,
+            e.Year as e_year,
+            e.TotalEnrollment_AY as e_totalEnrollmentAy,
+            e.FTE_AY as e_fTEAy
+        FROM
+            Campuses c
+        LEFT JOIN
+            enrollments e ON c.Id = e.Campus
+        <where>
+            <if test="campusName != null and campusName != ''">
+                c.Campus = #{campusName}
+            </if>
+            <if test="startYear != null">
+                AND e.Year &gt;= #{startYear}
+            </if>
+        </where>
+        ORDER BY e.Year ASC
+    </select>
+</mapper>

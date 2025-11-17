@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.art1.mapper.PaintingsMapper">
+    
+    
+    <select id="getOldestPainting_b3d01587-50c9-4888-97d4-fbe2a0c38c62" resultMap="getOldestPaintingMap_0bab382b-2eaa-41ab-8e4d-eec286d62e56">
+        SELECT title, location, year
+        FROM paintings
+        ORDER BY year
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="getOldestPaintingMap_0bab382b-2eaa-41ab-8e4d-eec286d62e56" type="com.art1.entity.PaintingsEntity">
+        <result column="title" property="title"/>
+        <result column="location" property="location"/>
+        <result column="year" property="year"/>
+    </resultMap>
+</mapper>

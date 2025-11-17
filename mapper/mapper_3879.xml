@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.architecture.mapper.ArchitectMapper">
+    
+    
+    <select id="selectTopArchitect_7cee56be-d078-4c9b-a68c-186740f13f93" resultMap="selectTopArchitectMap_7d30b4c7-dd96-40b9-a3d4-355ce14555a9">
+        SELECT T1.id , T1.name , T1.nationality 
+        FROM architect AS T1 
+        JOIN mill AS T2 ON T1.id = T2.architect_id 
+        GROUP BY T1.id 
+        ORDER BY count(*) DESC 
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="selectTopArchitectMap_7d30b4c7-dd96-40b9-a3d4-355ce14555a9" type="com.architecture.entity.ArchitectEntity">
+        <result column="id" property="id"/>
+        <result column="name" property="name"/>
+        <result column="nationality" property="nationality"/>
+    </resultMap>
+</mapper>

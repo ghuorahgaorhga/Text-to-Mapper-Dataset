@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.drivingschool.mapper.AddressesEntityMapper">
+    <resultMap id="AddressWithNestedStaffAndLessons_d2076f12-fea5-4ddb-9590-884ad1415ca5" type="com.drivingschool.entity.AddressesEntity">
+        <id column="a_address_id" property="addressId"/>
+        <result column="a_city" property="city"/>
+        <result column="a_country" property="country"/>
+        <collection columnPrefix="s_" ofType="com.drivingschool.entity.StaffEntity" property="staffList" resultMap="StaffWithLessonsMap_6209dacb-e7eb-4a9b-bcd8-1082281d9825"/>
+    </resultMap>
+    <resultMap id="StaffWithLessonsMap_6209dacb-e7eb-4a9b-bcd8-1082281d9825" type="com.drivingschool.entity.StaffEntity">
+        <id column="staff_id" property="staffId"/>
+        <result column="nickname" property="nickname"/>
+        <collection columnPrefix="l_" ofType="com.drivingschool.entity.LessonsEntity" property="lessonsList" resultMap="LessonOnlyMap_799faa42-71e9-4f99-8d89-02f9ecc12b8a"/>
+    </resultMap>
+    <resultMap id="LessonOnlyMap_799faa42-71e9-4f99-8d89-02f9ecc12b8a" type="com.drivingschool.entity.LessonsEntity">
+        <id column="lesson_id" property="lessonId"/>
+        <result column="lesson_date" property="lessonDate"/>
+        <result column="price" property="price"/>
+    </resultMap>
+
+    <select id="findAddressesWithStaffAndTheirLessons_634ed664-a24c-4f4b-89b3-61c6d93a256b" parameterType="java.lang.String" resultMap="AddressWithNestedStaffAndLessons_d2076f12-fea5-4ddb-9590-884ad1415ca5">
+        SELECT
+            a.address_id AS a_address_id, a.city AS a_city, a.country AS a_country,
+            s.staff_id AS s_staff_id, s.nickname AS s_nickname,
+            l.lesson_id AS l_lesson_id, l.lesson_date AS l_lesson_date, l.price AS l_price
+        FROM Addresses a
+        JOIN Staff s ON a.address_id = s.staff_address_id
+        LEFT JOIN Lessons l ON s.staff_id = l.staff_id
+        WHERE a.country = #{country}
+        ORDER BY a.city, s.nickname
+    </select>
+</mapper>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pilotrecord.mapper.PilotMapper">
+    <select id="selectPilotsFromTeams_4e08ec69-0d33-4853-be61-9898c1c5252e" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT Pilot_name 
+        FROM pilot 
+        WHERE Team = #{team1} OR Team = #{team2}
+    </select>
+</mapper>

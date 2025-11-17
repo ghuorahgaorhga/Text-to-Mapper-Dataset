@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.decorationcompetition.mapper.MemberMapper">
+	
+  
+	<select id="selectCountryMemberCount_e42ee604-b91e-40fb-accc-3b98b2f137e9" resultMap="selectCountryMemberCountMap_036562ac-d5c3-42dc-a928-45af049f49cf">
+    SELECT Country, COUNT(*)
+    FROM member
+    GROUP BY Country
+  </select>
+	
+
+	<resultMap id="selectCountryMemberCountMap_036562ac-d5c3-42dc-a928-45af049f49cf" type="java.util.Map">
+		<result column="Country" property="country"/>
+		<result column="COUNT(*)" property="memberCount"/>
+	</resultMap>
+</mapper>

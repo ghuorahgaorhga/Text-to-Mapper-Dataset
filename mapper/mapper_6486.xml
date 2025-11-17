@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.inn1.mapper.RoomsEntityMapper">
+    <resultMap id="RoomResultMap_252fff0b-47a3-4f61-ada5-267464d67867" type="com.inn1.entity.RoomsEntity">
+        <id column="RoomId" property="roomId"/>
+        <result column="roomName" property="roomName"/>
+        <result column="beds" property="beds"/>
+        <result column="bedType" property="bedType"/>
+        <result column="maxOccupancy" property="maxOccupancy"/>
+        <result column="basePrice" property="basePrice"/>
+        <result column="decor" property="decor"/>
+    </resultMap>
+    <select id="findRoomsWithDynamicSort_6afd3ddf-73db-4490-ac89-e94fb553c7e0" parameterType="map" resultMap="RoomResultMap_252fff0b-47a3-4f61-ada5-267464d67867">
+        SELECT * FROM Rooms
+        <where>
+            <if test="decor != null and decor != ''">
+                decor = #{decor}
+            </if>
+        </where>
+        <if test="sortBy != null">
+            ORDER BY ${sortBy} ${sortOrder}
+        </if>
+    </select>
+</mapper>

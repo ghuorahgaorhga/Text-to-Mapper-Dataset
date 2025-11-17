@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swimming.mapper.StadiumMapper">
+    <select id="findStadiumsWithNoEvents_d14a31e3-73b7-40a4-ae07-9515d6e1b061" resultType="java.lang.String">
+        SELECT name
+        FROM stadium
+        WHERE id NOT IN (SELECT stadium_id FROM event)
+    </select>
+</mapper>

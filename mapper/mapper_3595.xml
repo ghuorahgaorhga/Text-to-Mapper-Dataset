@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocsandepenses.mapper.DocumentsMapper">
+	
+  
+	<select id="listDocumentTypeCodes_4f4a7ab0-2aac-486f-8afc-f2e722f388c9" resultMap="listDocumentTypeCodesMap_97b3d202-3f93-464d-8458-e26caec6327d">
+    SELECT document_type_code, count(*)
+    FROM Documents
+    GROUP BY document_type_code
+  </select>
+	
+
+	<resultMap id="listDocumentTypeCodesMap_97b3d202-3f93-464d-8458-e26caec6327d" type="java.util.Map">
+		<result column="document_type_code" property="documentTypeCode"/>
+		<result column="count(*)" property="documentCount"/>
+	</resultMap>
+</mapper>

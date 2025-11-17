@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.onlineexams.mapper.StudentMapper">
+    <resultMap id="getStudentEmailAndAnswerDatesMap_52c3e6db-9c14-48bf-9094-024f6fa207f1" type="com.onlineexams.entity.StudentsEntity">
+        <result column="Email_Adress" property="emailAdress"/>
+        <collection ofType="com.onlineexams.entity.StudentAnswersEntity" property="studentAnswersList">
+            <result column="Date_of_Answer" property="dateOfAnswer"/>
+        </collection>
+    </resultMap>
+    <select id="getStudentEmailAndAnswerDates_3eb9d4bd-b651-4f89-b0a0-e99820237c94" resultMap="getStudentEmailAndAnswerDatesMap_52c3e6db-9c14-48bf-9094-024f6fa207f1">
+        SELECT 
+            T2.Email_Adress,  
+            T1.Date_of_Answer 
+        FROM Student_Answers AS T1 
+        JOIN Students AS T2 ON T1.Student_ID = T2.Student_ID 
+        ORDER BY T1.Date_of_Answer DESC
+    </select>
+</mapper>

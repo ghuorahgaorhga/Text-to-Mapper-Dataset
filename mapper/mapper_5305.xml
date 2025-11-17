@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bakery1.mapper.ReceiptMapper">
+    <select id="selectDistinctCustomerIds_719b9ea3-0def-4501-89b6-c112ea202033" parameterType="com.bakery1.entity.GoodsEntity" resultType="java.lang.Integer">
+        SELECT DISTINCT T3.CustomerId
+        FROM goods AS T1
+        JOIN items AS T2 ON T1.Id = T2.Item
+        JOIN receipts AS T3 ON T2.Receipt = T3.ReceiptNumber
+        WHERE T1.Flavor = #{flavor} AND T1.Food = #{food}
+    </select>
+</mapper>

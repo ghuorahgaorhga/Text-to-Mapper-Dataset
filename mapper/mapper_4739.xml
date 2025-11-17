@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crestudentsinformationsystems.mapper.ClassesMapper">
+	
+    
+	<select id="getMaxCoursesAndStudentId_ace5fe8b-8b22-43bf-afe8-3fc4d83e3d3b" resultMap="getMaxCoursesAndStudentIdMap_67108d8b-ba43-47c2-a511-4d2f214a7a92">
+        SELECT count(*), student_id
+        FROM Classes 
+        GROUP BY student_id 
+        ORDER BY count(*) DESC
+        LIMIT 1
+    </select>
+	
+
+	<resultMap id="getMaxCoursesAndStudentIdMap_67108d8b-ba43-47c2-a511-4d2f214a7a92" type="java.util.Map">
+		<result column="count(*)" property="courseCount"/>
+		<result column="student_id" property="studentId"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.activity1.mapper.FacultyMapper">
+
+    <select id="countFemaleProfessors_fc76c50b-34d0-4119-aae4-ced0097c4b9c" parameterType="com.activity1.entity.FacultyEntity" resultType="java.lang.Integer">
+        SELECT count(*)
+        FROM Faculty
+        WHERE Sex = #{sex} AND Rank = #{rank}
+    </select>
+
+</mapper>

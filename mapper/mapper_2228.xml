@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.elearning.mapper.UserMapper">
+    <select id="findCommonLoginNames_46d2cd31-6b6e-4975-8221-710388c7634e" resultType="java.lang.String">
+        SELECT login_name FROM Course_Authors_and_Tutors
+        INTERSECT
+        SELECT login_name FROM Students
+    </select>
+</mapper>

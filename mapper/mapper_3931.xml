@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.concertsinger.mapper.ConcertMapper">
+    <select id="countConcertsInLargestStadium_f67aff8b-bb4f-4c95-8357-9b22a2fcc9a7" resultType="java.lang.Integer">
+        SELECT COUNT(*)
+        FROM concert
+        WHERE stadium_id = (
+            SELECT stadium_id FROM stadium ORDER BY capacity DESC LIMIT 1
+        )
+    </select>
+</mapper>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.formula1.mapper.DriverMapper">
+  <select id="getDistinctDriverForenames_39acb6e5-ea34-482c-af2c-779978433404" parameterType="java.util.Map" resultType="java.lang.String">
+    SELECT DISTINCT T1.forename
+    FROM drivers AS T1
+    JOIN driverstandings AS T2 ON T1.driverid = T2.driverid
+    WHERE T2.position = #{position} AND T2.wins = #{wins}
+  </select>
+</mapper>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ecommerce.mapper.ShipmentMapper">
+  <resultMap id="listProductsAndShipmentDatesMap_09cdb5da-573d-4c86-a4b5-a0feaa24866a" type="com.ecommerce.entity.ProductsEntity">
+    <result column="product_name" property="productName"/>
+    <collection ofType="com.ecommerce.entity.OrderItemsEntity" property="orderItemsList">
+      <collection ofType="com.ecommerce.entity.ShipmentsEntity" property="shipmentsList">
+        <result column="shipment_date" property="shipmentDate"/>
+      </collection>
+    </collection>
+  </resultMap>
+  <select id="listProductsAndShipmentDates_cd10f082-b307-4743-b4ed-1162f69039b7" resultMap="listProductsAndShipmentDatesMap_09cdb5da-573d-4c86-a4b5-a0feaa24866a">
+    SELECT T1.product_name , T4.shipment_date
+    FROM Products AS T1
+    JOIN Order_items AS T2 ON T1.product_id = T2.product_id
+    JOIN Shipment_Items AS T3 ON T2.order_item_id = T3.order_item_id
+    JOIN Shipments AS T4 ON T3.shipment_id = T4.shipment_id
+  </select>
+</mapper>

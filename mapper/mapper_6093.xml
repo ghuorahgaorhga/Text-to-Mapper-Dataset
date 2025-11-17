@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.proteininstitute.mapper.InstitutionMapper">
+    <resultMap id="InstitutionWithBuildingResultMap_fabe7c2a-ab2e-47c2-9d1c-bc582f20bc4e" type="com.proteininstitute.entity.InstitutionEntity">
+        <id column="inst_id" property="institutionId"/>
+        <result column="inst_name" property="institution"/>
+        <result column="inst_location" property="location"/>
+        <result column="inst_founded" property="founded"/>
+        <result column="inst_type" property="type"/>
+        <result column="inst_enrollment" property="enrollment"/>
+        <association javaType="com.proteininstitute.entity.BuildingEntity" property="buildingEntity">
+            <id column="b_id" property="buildingId"/>
+            <result column="b_name" property="name"/>
+            <result column="b_street_address" property="streetAddress"/>
+            <result column="b_height_feet" property="heightFeet"/>
+        </association>
+    </resultMap>
+
+    <select id="findInstitutionsByIds_01a0740a-60de-4b4b-ab16-abe1cf9a13ca" parameterType="java.util.List" resultMap="InstitutionWithBuildingResultMap_fabe7c2a-ab2e-47c2-9d1c-bc582f20bc4e">
+        SELECT
+            i.Institution_id as inst_id,
+            i.Institution as inst_name,
+            i.Location as inst_location,
+            i.Founded as inst_founded,
+            i.Type as inst_type,
+            i.Enrollment as inst_enrollment,
+            b.building_id as b_id,
+            b.Name as b_name,
+            b.Street_address as b_street_address,
+            b.Height_feet as b_height_feet
+        FROM
+            Institution i
+        JOIN
+            building b ON i.building_id = b.building_id
+        WHERE
+            i.Institution_id IN
+        <foreach close=")" collection="list" item="id" open="(" separator=",">
+            #{id}
+        </foreach>
+    </select>
+</mapper>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.store1.mapper.CustomersMapper">
+    <select id="countCustomersByState_09ae61d0-5cd6-41dd-807f-d011cd0dff43" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT count(*) 
+        FROM customers 
+        WHERE state = #{state}
+    </select>
+</mapper>

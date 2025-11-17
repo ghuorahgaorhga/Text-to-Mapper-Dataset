@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.student1.mapper.TeacherMapper">
+    
+  
+    <select id="findTeachersByStudentName_30da3736-df59-48ba-b45e-9f3dae57b887" parameterType="com.student1.entity.ListEntity" resultMap="findTeachersByStudentNameMap_54cb8281-51b1-41b7-b1ca-c72d045a3920">
+    SELECT T2.firstname, T2.lastname 
+    FROM list AS T1 
+    JOIN teachers AS T2 
+    ON T1.classroom = T2.classroom 
+    WHERE T1.firstname = #{firstName}
+    AND T1.lastname = #{lastName}
+  </select>
+    
+
+    <resultMap id="findTeachersByStudentNameMap_54cb8281-51b1-41b7-b1ca-c72d045a3920" type="com.student1.entity.TeachersEntity">
+        <result column="firstname" property="firstName"/>
+        <result column="lastname" property="lastName"/>
+    </resultMap>
+</mapper>

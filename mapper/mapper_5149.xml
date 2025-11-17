@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.art1.mapper.SculpturesMapper">
+    <select id="findSculpturesByLocation_2ebf00c2-d6f1-47af-814d-96d3af42e718" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT title
+        FROM sculptures
+        WHERE location = #{location}
+    </select>
+</mapper>

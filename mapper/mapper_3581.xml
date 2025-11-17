@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocsandepenses.mapper.StatementsEntityMapper">
+  <select id="countStatements_bfcb1983-8517-42ec-a824-f4b2981f2267" resultType="java.lang.Integer">
+    SELECT count(*) FROM Statements
+  </select>
+</mapper>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.governmentshift.mapper.CustomerInteractionsMapper">
+    <resultMap id="InteractionDetailsMap_2daf4751-c7d4-45d1-9875-2cbb5b72ef7a" type="com.governmentshift.entity.CustomerInteractionsEntity">
+        <id column="ci_id" property="customerInteractionId"/>
+        <result column="ci_status" property="statusCode"/>
+        <result column="ci_details" property="servicesAndChannelsDetails"/>
+        <association javaType="com.governmentshift.entity.CustomersEntity" property="customersEntity">
+            <id column="customer_id" property="customerId"/>
+            <result column="customer_details" property="customerDetails"/>
+        </association>
+        <association javaType="com.governmentshift.entity.ServicesEntity" property="servicesEntity">
+            <id column="service_id" property="serviceId"/>
+            <result column="service_details" property="serviceDetails"/>
+        </association>
+    </resultMap>
+
+    <select id="findInteractionsByCriteria_b733dd87-1bb4-4b1a-8a08-211197467f48" parameterType="map" resultMap="InteractionDetailsMap_2daf4751-c7d4-45d1-9875-2cbb5b72ef7a">
+        SELECT
+            ci.Customer_Interaction_ID as ci_id,
+            ci.Status_Code as ci_status,
+            ci.Services_and_Channels_Details as ci_details,
+            c.Customer_ID as customer_id,
+            c.Customer_Details as customer_details,
+            s.Service_ID as service_id,
+            s.Service_Details as service_details
+        FROM
+            Customer_Interactions ci
+        JOIN
+            Customers c ON ci.Customer_ID = c.Customer_ID
+        JOIN
+            Services s ON ci.Service_ID = s.Service_ID
+        <where>
+            <if test="status != null">
+                ci.Status_Code = #{status}
+            </if>
+            <if test="serviceDetail != null">
+                AND s.Service_Details LIKE #{serviceDetail}
+            </if>
+            <if test="interactionDetail != null">
+                AND ci.Services_and_Channels_Details = #{interactionDetail}
+            </if>
+        </where>
+    </select>
+</mapper>

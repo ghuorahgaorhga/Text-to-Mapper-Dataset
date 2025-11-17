@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.institutionsports.mapper.InstitutionMapper">
+	
+    
+	<select id="selectInstitutionsFoundedInSameYear_c78cf894-9bb5-4bb9-9a26-7dcd81df6974" resultMap="selectInstitutionsFoundedInSameYearMap_5475cca5-e1df-442b-9f0d-16fbc8bf0ee3">
+        SELECT Founded, COUNT(*)
+        FROM institution 
+        GROUP BY Founded 
+        HAVING COUNT(*) &gt; 1
+    </select>
+	
+
+	<resultMap id="selectInstitutionsFoundedInSameYearMap_5475cca5-e1df-442b-9f0d-16fbc8bf0ee3" type="java.util.Map">
+		<result column="Founded" property="founded"/>
+		<result column="COUNT(*)" property="institutionCount"/>
+	</resultMap>
+</mapper>

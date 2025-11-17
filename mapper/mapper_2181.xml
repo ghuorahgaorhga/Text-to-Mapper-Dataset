@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.programshare.mapper.BroadcastMapper">
+	
+  
+	<select id="countProgramsByTimeOfDay_3edc9690-3b71-4292-b96f-c4a9e2bd16a1" resultMap="countProgramsByTimeOfDayMap_5831fdf6-4af7-4c47-9a57-2bf1b59a8245">
+    SELECT count(*), time_of_day 
+    FROM broadcast 
+    GROUP BY time_of_day
+  </select>
+	
+
+	<resultMap id="countProgramsByTimeOfDayMap_5831fdf6-4af7-4c47-9a57-2bf1b59a8245" type="java.util.Map">
+		<result column="count(*)" property="programCount"/>
+		<result column="time_of_day" property="timeOfDay"/>
+	</resultMap>
+</mapper>

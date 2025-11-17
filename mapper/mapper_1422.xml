@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.csu1.mapper.CampusesMapper">
+
+    <select id="countCampuses_47cff5d6-c7f1-499d-b6e7-1694461722a9" resultType="java.lang.Integer">
+        SELECT count(*) FROM campuses
+    </select>
+
+</mapper>

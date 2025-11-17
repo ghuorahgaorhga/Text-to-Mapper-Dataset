@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mountainphotos.mapper.MountainMapper">
+    <resultMap id="MountainWithPhotosResultMap_973adb1c-51ab-4933-ade3-3d982262fb63" type="com.mountainphotos.entity.MountainEntity">
+        <id column="m_id" property="id"/>
+        <result column="m_name" property="name"/>
+        <result column="m_height" property="height"/>
+        <result column="m_prominence" property="prominence"/>
+        <result column="m_range" property="range"/>
+        <result column="m_country" property="country"/>
+        <collection ofType="com.mountainphotos.entity.PhotosEntity" property="photosList">
+            <id column="p_id" property="id"/>
+            <result column="p_camera_lens_id" property="cameraLensId"/>
+            <result column="p_mountain_id" property="mountainId"/>
+            <result column="p_color" property="color"/>
+            <result column="p_name" property="name"/>
+        </collection>
+    </resultMap>
+
+    <select id="findMountainByNameWithPhotos_d0faf702-96c9-41aa-8232-98781cf53ea9" parameterType="java.lang.String" resultMap="MountainWithPhotosResultMap_973adb1c-51ab-4933-ade3-3d982262fb63">
+        SELECT
+            m.id AS m_id,
+            m.name AS m_name,
+            m.Height AS m_height,
+            m.Prominence AS m_prominence,
+            m.Range AS m_range,
+            m.Country AS m_country,
+            p.id AS p_id,
+            p.camera_lens_id AS p_camera_lens_id,
+            p.mountain_id AS p_mountain_id,
+            p.color AS p_color,
+            p.name AS p_name
+        FROM
+            mountain m
+        LEFT JOIN photos p ON m.id = p.mountain_id
+        WHERE
+            m.name = #{name}
+    </select>
+</mapper>

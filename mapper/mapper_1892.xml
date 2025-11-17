@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college1.mapper.CourseMapper">
+    
+    
+    <select id="findCourseDetails_dd8823a2-81fc-4539-be79-8e8fa3837a05" parameterType="java.lang.String" resultMap="findCourseDetailsMap_76330d70-43fa-4054-89df-49172b88343b">
+        SELECT crs_credit , crs_description 
+        FROM course 
+        WHERE crs_code = #{crsCode}
+    </select>
+    
+
+    <resultMap id="findCourseDetailsMap_76330d70-43fa-4054-89df-49172b88343b" type="com.college1.entity.CourseEntity">
+        <result column="crs_credit" property="crsCredit"/>
+        <result column="crs_description" property="crsDescription"/>
+    </resultMap>
+</mapper>

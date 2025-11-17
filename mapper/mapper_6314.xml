@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.egovernment.mapper.ServicesMapper">
+    <resultMap id="ServicesResultMap_62d0e623-bc2a-46ed-97e3-4637edaae7f8" type="com.egovernment.entity.ServicesEntity">
+        <id column="service_id" property="serviceId"/>
+        <result column="service_type_code" property="serviceTypeCode"/>
+        <result column="service_name" property="serviceName"/>        <result column="service_descriptio" property="serviceDescriptio"/>
+    </resultMap>
+
+    <select id="findServicesByTypeCodes_91de9a50-baa1-46fb-977c-a95ed7c3568a" parameterType="java.util.List" resultMap="ServicesResultMap_62d0e623-bc2a-46ed-97e3-4637edaae7f8">
+        SELECT
+            service_id,
+            service_type_code,
+            service_name,
+            service_descriptio
+        FROM
+            Services
+        WHERE
+            service_type_code IN
+        <foreach close=")" collection="list" item="item" open="(" separator=",">
+            #{item}
+        </foreach>
+    </select>
+</mapper>

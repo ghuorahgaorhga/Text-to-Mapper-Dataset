@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="CourseAuthorsAndTutorsMapper">
+  <select id="selectAllAddresses_5d1638c1-b2c7-49f9-ae0b-6f4d7a8cb275" resultType="java.lang.String">
+    SELECT address_line_1 FROM Course_Authors_and_Tutors
+  </select>
+</mapper>

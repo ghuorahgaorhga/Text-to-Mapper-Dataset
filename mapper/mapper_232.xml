@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight1.mapper.FlightMapper">
+	
+    
+	<select id="selectDestinationsWithFlightCount_1902a792-3cb7-4c4a-b227-98bec3d2e065" resultMap="selectDestinationsWithFlightCountMap_71b492d3-6b50-4818-9eff-bb9ec42cd562">
+        SELECT destination, count(*)
+        FROM Flight
+        GROUP BY destination
+    </select>
+	
+
+	<resultMap id="selectDestinationsWithFlightCountMap_71b492d3-6b50-4818-9eff-bb9ec42cd562" type="java.util.Map">
+		<result column="destination" property="destination"/>
+		<result column="count(*)" property="flightCount"/>
+	</resultMap>
+</mapper>

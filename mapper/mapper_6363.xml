@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.departmentstore.mapper.CustomersEntityMapper">
+    <resultMap id="CustomerWithOrdersResultMap_e545dfc6-9c66-450a-b244-eedfdb2b95c3" type="com.departmentstore.entity.CustomersEntity">
+        <id column="c_customer_id" property="customerId"/>
+        <result column="c_customer_name" property="customerName"/>
+        <result column="c_customer_email" property="customerEmail"/>
+        <result column="c_payment_method_code" property="paymentMethodCode"/>
+        <collection ofType="com.departmentstore.entity.CustomerOrdersEntity" property="customerOrdersList">
+            <id column="co_order_id" property="orderId"/>
+            <result column="co_order_status_code" property="orderStatusCode"/>
+            <result column="co_order_date" property="orderDate"/>
+        </collection>
+    </resultMap>
+
+    <select id="findCustomersWithOrdersByCriteria_5ab0c1cc-5579-4421-95f2-7541fc8cbd27" parameterType="map" resultMap="CustomerWithOrdersResultMap_e545dfc6-9c66-450a-b244-eedfdb2b95c3">
+        SELECT
+            c.customer_id as c_customer_id,
+            c.customer_name as c_customer_name,
+            c.customer_email as c_customer_email,
+            c.payment_method_code as c_payment_method_code,
+            co.order_id as co_order_id,
+            co.order_status_code as co_order_status_code,
+            co.order_date as co_order_date
+        FROM
+            Customers c
+        LEFT JOIN
+            Customer_Orders co ON c.customer_id = co.customer_id
+        <where>
+            <if test="customerName != null and customerName != ''">
+                c.customer_name LIKE '%' || #{customerName} || '%'
+            </if>
+            <if test="paymentMethodCode != null and paymentMethodCode != ''">
+                AND c.payment_method_code = #{paymentMethodCode}
+            </if>
+        </where>
+        ORDER BY c.customer_name ASC, co.order_date DESC
+    </select>
+</mapper>

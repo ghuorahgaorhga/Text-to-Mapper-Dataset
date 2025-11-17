@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackingsharetransactions.mapper.TransactionsMapper">
+	
+  
+	<select id="getTransactionsCountByType_841ebaff-6dbe-47d8-8608-2e142def8ba0" parameterType="java.lang.String" resultMap="getTransactionsCountByTypeMap_2dbc31de-1ecf-4d7d-b797-73195c0358ec">
+    SELECT investor_id, COUNT(*)
+    FROM TRANSACTIONS
+    WHERE transaction_type_code = #{transactionTypeCode}
+    GROUP BY investor_id
+    HAVING COUNT(*) &gt; 0
+  </select>
+	
+
+	<resultMap id="getTransactionsCountByTypeMap_2dbc31de-1ecf-4d7d-b797-73195c0358ec" type="java.util.Map">
+		<result column="investor_id" property="investorId"/>
+		<result column="COUNT(*)" property="transactionCount"/>
+	</resultMap>
+</mapper>

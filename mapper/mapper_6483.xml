@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocsandepenses.mapper.StatementsEntityMapper">
+    <resultMap id="StatementWithAccountsResultMap_775501f4-8f91-4d60-a8d6-b71a806499f6" type="com.credocsandepenses.entity.StatementsEntity">
+        <id column="statement_id" property="statementId"/>
+        <result column="statement_details" property="statementDetails"/>
+        <collection ofType="com.credocsandepenses.entity.AccountsEntity" property="accountsList">
+            <id column="account_id" property="accountId"/>
+            <result column="account_details" property="accountDetails"/>
+        </collection>
+    </resultMap>
+
+    <select id="findStatementsWithAccountsByDetails_57eabdde-d153-4134-b997-047104933636" parameterType="map" resultMap="StatementWithAccountsResultMap_775501f4-8f91-4d60-a8d6-b71a806499f6">
+        SELECT
+            s.Statement_ID as statement_id,
+            s.Statement_Details as statement_details,
+            a.Account_ID as account_id,
+            a.Account_Details as account_details
+        FROM
+            Statements s
+        LEFT JOIN
+            Accounts a ON s.Statement_ID = a.Statement_ID
+        <where>
+            <choose>
+                <when test="detailType == 'open'">
+                    s.Statement_Details = 'Open Project'
+                </when>
+                <when test="detailType == 'private'">
+                    s.Statement_Details = 'Private Project'
+                </when>
+            </choose>
+            <if test="minAccountId != null">
+                AND a.Account_ID &gt; #{minAccountId}
+            </if>
+        </where>
+    </select>
+</mapper>

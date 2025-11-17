@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.twitter1.mapper.TweetsEntityMapper">
+    <resultMap id="TweetWithAuthorMap_e81bcd76-e728-44c6-8ac0-a7cf4c83ea68" type="com.twitter1.entity.TweetsEntity">
+        <id column="t_id" property="id"/>
+        <result column="t_uid" property="uid"/>
+        <result column="t_text" property="text"/>
+        <association javaType="com.twitter1.entity.UserProfilesEntity" property="userProfilesEntity">
+            <id column="u_uid" property="uid"/>
+            <result column="u_name" property="name"/>
+            <result column="u_email" property="email"/>
+        </association>
+    </resultMap>
+
+    <select id="findTweetWithAuthorById_7c8e75d1-2c85-477c-865e-8b0b08ecb7b5" parameterType="java.lang.Long" resultMap="TweetWithAuthorMap_e81bcd76-e728-44c6-8ac0-a7cf4c83ea68">
+        SELECT
+            t.id as t_id,
+            t.uid as t_uid,
+            t.text as t_text,
+            u.uid as u_uid,
+            u.name as u_name,
+            u.email as u_email
+        FROM
+            tweets t
+        JOIN
+            user_profiles u ON t.uid = u.uid
+        WHERE
+            t.id = #{id}
+    </select>
+</mapper>

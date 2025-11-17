@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.movie2.mapper.MoviesMapper">
+    <select id="findMoviesByRatings_6f94f958-6f19-4435-af51-e7cf2b08f929" parameterType="java.util.ArrayList" resultType="java.lang.String">
+        SELECT title FROM movies
+        WHERE rating IN
+        <foreach close=")" collection="list" item="rating" open="(" separator=",">
+            #{rating}
+        </foreach>
+    </select>
+</mapper>

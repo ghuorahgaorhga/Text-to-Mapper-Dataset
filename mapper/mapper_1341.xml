@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.machinerepair.mapper.TechnicianMapper">
+    
+    
+    <select id="getTeamAndStartingYear_a1ca9c76-b595-4d2d-9217-71baf39c477a" resultMap="getTeamAndStartingYearMap_f6e2d734-37ac-42b7-94ee-ece95a54ecf9">
+        SELECT Team , Starting_Year 
+        FROM technician
+    </select>
+    
+
+    <resultMap id="getTeamAndStartingYearMap_f6e2d734-37ac-42b7-94ee-ece95a54ecf9" type="com.machinerepair.entity.TechnicianEntity">
+        <result column="Team" property="team"/>
+        <result column="Starting_Year" property="startingYear"/>
+    </resultMap>
+</mapper>

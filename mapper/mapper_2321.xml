@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.student1.mapper.ListMapper">
+    
+  
+    <select id="selectClassroomAndGrade_ba15c6ac-1586-4f63-9a7d-8cdb1f3680a4" resultMap="selectClassroomAndGradeMap_c4c25b1d-9366-4208-9372-f2ce0aff5d26">
+    SELECT DISTINCT classroom, grade
+    FROM list
+  </select>
+    
+
+    <resultMap id="selectClassroomAndGradeMap_c4c25b1d-9366-4208-9372-f2ce0aff5d26" type="com.student1.entity.ListEntity">
+        <result column="distinct classroom" property="distinct classroom"/>
+        <result column="grade" property="grade"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.schoolfinance.mapper.SchoolMapper">
+    <select id="selectSchoolWithSmallestEnrollment_7313b274-c2be-4231-9087-19aa4338b261" resultType="java.lang.String">
+        SELECT school_name
+        FROM school
+        ORDER BY enrollment
+        LIMIT 1
+    </select>
+</mapper>

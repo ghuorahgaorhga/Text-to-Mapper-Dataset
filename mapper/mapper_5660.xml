@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.studenttranscriptstracking.mapper.StudentsEntityMapper">
+    <resultMap id="StudentWithAddressMap_c819e3cf-55a8-4e5d-8571-1850bc021ea2" type="com.studenttranscriptstracking.entity.StudentsEntity">
+        <id column="student_id" property="studentId"/>
+        <result column="first_name" property="firstName"/>
+        <result column="last_name" property="lastName"/>
+        <result column="date_first_registered" property="dateFirstRegistered"/>
+        <association javaType="com.studenttranscriptstracking.entity.AddressesEntity" property="addressesEntity">
+            <id column="address_id" property="addressId"/>
+            <result column="line_1" property="line1"/>
+            <result column="city" property="city"/>
+            <result column="country" property="country"/>
+        </association>
+    </resultMap>
+
+    <select id="findStudentsByDynamicCriteria_9f2308f1-e783-4f6d-8203-09acce3dcaab" parameterType="map" resultMap="StudentWithAddressMap_c819e3cf-55a8-4e5d-8571-1850bc021ea2">
+        SELECT
+            s.student_id, s.first_name, s.last_name, s.date_first_registered,
+            a.address_id, a.line_1, a.city, a.country
+        FROM
+            Students s
+        JOIN Addresses a ON s.permanent_address_id = a.address_id
+        <where>
+            <if test="startDate != null">
+                s.date_first_registered &gt;= #{startDate}
+            </if>
+            <if test="endDate != null">
+                AND s.date_first_registered &lt;= #{endDate}
+            </if>
+            <if test="country != null and country != ''">
+                AND a.country = #{country}
+            </if>
+        </where>
+    </select>
+</mapper>

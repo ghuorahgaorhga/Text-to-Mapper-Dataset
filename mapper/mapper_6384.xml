@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.railway.mapper.ManagerMapper">
+    <resultMap id="ManagerWithRailwaysResultMap_8e2382ba-36b9-4ac8-ae24-b1f8caaea014" type="com.railway.entity.ManagerEntity">
+        <id column="m_manager_id" property="managerId"/>
+        <result column="m_name" property="name"/>
+        <result column="m_country" property="country"/>
+        <result column="m_age" property="age"/>
+        <collection ofType="com.railway.entity.RailwayManageEntity" property="railwayManageEntity">
+            <result column="rm_from_year" property="fromYear"/>
+            <association javaType="com.railway.entity.RailwayEntity" property="railwayEntity">
+                <id column="r_railway_id" property="railwayId"/>
+                <result column="r_railway" property="railway"/>
+                <result column="r_location" property="location"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findManagersByCriteria_34cbcf26-d605-4a0c-b30e-9fe21f6ab4b9" parameterType="map" resultMap="ManagerWithRailwaysResultMap_8e2382ba-36b9-4ac8-ae24-b1f8caaea014">
+        SELECT
+            m.Manager_ID as m_manager_id, m.Name as m_name, m.Country as m_country, m.Age as m_age,
+            rm.From_Year as rm_from_year,
+            r.Railway_ID as r_railway_id, r.Railway as r_railway, r.Location as r_location
+        FROM manager m
+        LEFT JOIN railway_manage rm ON m.Manager_ID = rm.Manager_ID
+        LEFT JOIN railway r ON rm.Railway_ID = r.Railway_ID
+        <where>
+            <if test="country != null and country != ''">
+                m.Country = #{country}
+            </if>
+            <if test="minAge != null">
+                AND m.Age &gt;= #{minAge}
+            </if>
+        </where>
+        ORDER BY m.Name, r.Railway
+    </select>
+</mapper>

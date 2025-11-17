@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swimming.mapper.StadiumMapper">
+    <resultMap id="StadiumBaseMap_a9f81215-18e5-423d-abeb-c74c346513d5" type="com.swimming.entity.StadiumEntity">
+        <id column="ID" property="iD"/>
+        <result column="name" property="name"/>
+        <result column="Capacity" property="capacity"/>
+        <result column="City" property="city"/>
+        <result column="Country" property="country"/>
+        <result column="Opening_year" property="openingYear"/>
+    </resultMap>
+
+    <select id="findStadiumsByDynamicCriteria_ea06140c-22d6-428e-82e8-4330b4c022f2" parameterType="map" resultMap="StadiumBaseMap_a9f81215-18e5-423d-abeb-c74c346513d5">
+        SELECT ID, name, Capacity, City, Country, Opening_year
+        FROM stadium
+        <where>
+            <if test="city != null and city != ''">
+                City = #{city}
+            </if>
+            <if test="country != null and country != ''">
+                AND Country = #{country}
+            </if>
+            <if test="minCapacity != null">
+                AND Capacity &gt;= #{minCapacity}
+            </if>
+            <if test="maxOpeningYear != null">
+                AND Opening_year &lt;= #{maxOpeningYear}
+            </if>
+        </where>
+    </select>
+</mapper>

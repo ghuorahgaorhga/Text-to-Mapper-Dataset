@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.car1.mapper.CarsDataMapper">
+  <select id="selectYearsByWeightRange_39d566a8-e861-4345-953f-1bf51e461cd2" parameterType="java.util.Map" resultType="java.lang.Integer">
+    SELECT DISTINCT year
+    FROM cars_data
+    WHERE weight BETWEEN #{minWeight} AND #{maxWeight}
+  </select>
+</mapper>

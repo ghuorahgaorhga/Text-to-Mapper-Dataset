@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.coffeeshop.mapper.MemberMapper">
+    
+  
+    <select id="findMembersByCriteria_f3a79971-9a4d-415c-9b03-7e71a4a03eac" parameterType="com.coffeeshop.entity.MemberEntity" resultMap="findMembersByCriteriaMap_a98509ab-5eb2-4eae-8083-93eff4c4ffda">
+    SELECT name, member_id
+    FROM member
+    WHERE Membership_card = #{membershipCard} OR age &lt; #{age}
+  </select>
+    
+
+    <resultMap id="findMembersByCriteriaMap_a98509ab-5eb2-4eae-8083-93eff4c4ffda" type="com.coffeeshop.entity.MemberEntity">
+        <result column="name" property="name"/>
+        <result column="member_id" property="memberId"/>
+    </resultMap>
+</mapper>

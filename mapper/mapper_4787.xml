@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.book1.mapper.BookMapper">
+    <select id="getAuthorByBookTitle_99832cc7-1e56-4dff-bfad-a2a184b62ef2" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT T3.name 
+        FROM Book AS T1 
+        JOIN Author_book AS T2 ON T1.isbn = T2.isbn 
+        JOIN Author AS T3 ON T2.Author = T3.idAuthor 
+        WHERE T1.title = #{title}
+    </select>
+</mapper>

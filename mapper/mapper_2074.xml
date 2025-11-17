@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music1.mapper.FilesMapper">
+    <select id="getMostPopularFormat_e04e25d9-ea4a-424d-bec7-03c65ee69f47" resultType="java.lang.String">
+        SELECT formats FROM files GROUP BY formats ORDER BY COUNT(*) DESC LIMIT 1
+    </select>
+</mapper>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chinook1.mapper.GenreMapper">
+	
+    
+	<select id="getDurationOfLongestAndShortestPopTracks_8da9ffcd-39cc-4cdb-8a86-fc119645b29b" parameterType="java.lang.String" resultMap="getDurationOfLongestAndShortestPopTracksMap_21be2336-ac22-48c8-b23a-4e6eb738e7d2">
+        SELECT max(Milliseconds) ,  min(Milliseconds)
+        FROM GENRE AS T1 
+        JOIN TRACK AS T2 ON T1.GenreId  =  T2.GenreId 
+        WHERE T1.Name  =  #{genreName}
+    </select>
+	
+
+	<resultMap id="getDurationOfLongestAndShortestPopTracksMap_21be2336-ac22-48c8-b23a-4e6eb738e7d2" type="java.util.Map">
+		<result column="max(Milliseconds)" property="maxMilliseconds"/>
+		<result column="min(Milliseconds)" property="minMilliseconds"/>
+	</resultMap>
+</mapper>

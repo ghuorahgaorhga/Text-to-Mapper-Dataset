@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.network2.mapper.PersonMapper">
+	
+  
+	<select id="getMinAgeByJob_1ddbeb18-099c-4beb-a2bd-b2fa79adb1ee" resultMap="getMinAgeByJobMap_50dd03e9-7580-44c0-b99b-efa3a6844801">
+    SELECT min(age), job
+    FROM Person
+    GROUP BY job
+  </select>
+	
+
+	<resultMap id="getMinAgeByJobMap_50dd03e9-7580-44c0-b99b-efa3a6844801" type="java.util.Map">
+		<result column="min(age)" property="minAge"/>
+		<result column="job" property="job"/>
+	</resultMap>
+</mapper>

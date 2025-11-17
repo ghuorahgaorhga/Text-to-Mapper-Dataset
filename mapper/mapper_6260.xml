@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.geo.mapper.StateEntityMapper">
+    <resultMap id="StateWithHighLowResultMap_33ab1e50-c06e-4f0c-89b7-e2e2c8051930" type="com.geo.entity.StateEntity">
+        <id column="state_name" property="stateName"/>
+        <result column="population" property="population"/>
+        <association javaType="com.geo.entity.HighlowEntity" property="highlow">
+            <result column="highest_point" property="highestPoint"/>
+            <result column="lowest_point" property="lowestPoint"/>
+        </association>
+    </resultMap>
+
+    <select id="findStatesWithHighLowByNames_1478b1c9-b724-402f-9380-1491ad278810" parameterType="list" resultMap="StateWithHighLowResultMap_33ab1e50-c06e-4f0c-89b7-e2e2c8051930">
+        SELECT
+            s.state_name, s.population, h.highest_point, h.lowest_point
+        FROM
+            state s
+        JOIN
+            highlow h ON s.state_name = h.state_name
+        WHERE
+            s.state_name IN
+        <foreach close=")" collection="list" item="name" open="(" separator=",">
+            #{name}
+        </foreach>
+    </select>
+</mapper>

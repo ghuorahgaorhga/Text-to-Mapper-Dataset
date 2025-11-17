@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gameinjury.mapper.InjuryAccidentMapper">
+    <resultMap id="InjuryWithGameResultMap_d2ac25a4-9db5-4132-90d5-2c92ae4aa45b" type="com.gameinjury.entity.InjuryAccidentEntity">
+        <id column="injury_id" property="id"/>
+        <result column="injury_player" property="player"/>
+        <result column="injury_description" property="injury"/>
+        <association javaType="com.gameinjury.entity.GameEntity" property="gameEntity">
+            <id column="game_id" property="id"/>
+            <result column="game_date" property="date"/>
+            <result column="game_home_team" property="homeTeam"/>
+            <result column="game_away_team" property="awayTeam"/>
+            <result column="game_competition" property="competition"/>
+        </association>
+    </resultMap>
+
+    <select id="findInjuriesByPlayerAndDate_29625050-ee04-48ed-b441-c3522c4ebb56" parameterType="map" resultMap="InjuryWithGameResultMap_d2ac25a4-9db5-4132-90d5-2c92ae4aa45b">
+        SELECT
+            i.id as injury_id, i.Player as injury_player, i.Injury as injury_description,
+            g.id as game_id, g.Date as game_date, g.Home_team as game_home_team,
+            g.Away_team as game_away_team, g.Competition as game_competition
+        FROM
+            injury_accident i
+        JOIN
+            game g ON i.game_id = g.id
+        <where>
+            <if test="player != null and player != ''">
+                i.Player = #{player}
+            </if>
+            <if test="injuryType != null and injuryType != ''">
+                AND i.Injury LIKE #{injuryType}
+            </if>
+        </where>
+    </select>
+</mapper>

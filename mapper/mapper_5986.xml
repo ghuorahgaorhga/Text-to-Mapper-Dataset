@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gymnast.mapper.GymnastEntityMapper">
+    <resultMap id="GymnastWithPeopleResultMap_81a8b945-002f-4de8-b78b-428149631240" type="com.gymnast.entity.GymnastEntity">
+        <id column="g_gymnast_id" property="gymnastId"/>
+        <result column="g_total_points" property="totalPoints"/>
+        <association javaType="com.gymnast.entity.PeopleEntity" property="peopleEntity">
+            <id column="p_people_id" property="peopleId"/>
+            <result column="p_name" property="name"/>
+            <result column="p_hometown" property="hometown"/>
+        </association>
+    </resultMap>
+
+    <select id="findGymnastsByIds_801996a9-8608-4b7f-9cad-dbe3b0291bb5" parameterType="java.util.List" resultMap="GymnastWithPeopleResultMap_81a8b945-002f-4de8-b78b-428149631240">
+        SELECT
+            g.Gymnast_ID as g_gymnast_id,
+            g.Total_Points as g_total_points,
+            p.People_ID as p_people_id,
+            p.Name as p_name,
+            p.Hometown as p_hometown
+        FROM
+            gymnast g
+        JOIN
+            people p ON g.Gymnast_ID = p.People_ID
+        WHERE
+            g.Gymnast_ID IN
+        <foreach close=")" collection="list" item="id" open="(" separator=",">
+            #{id}
+        </foreach>
+    </select>
+</mapper>

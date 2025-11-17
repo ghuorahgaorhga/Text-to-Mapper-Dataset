@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.universitybasketball.mapper.BasketballMatchMapper">
+    <select id="countDistinctSchools_c7df0b93-ab12-4d62-8d9b-7a4e3fada7b9" resultType="java.lang.Integer">
+        SELECT count(DISTINCT school_id) FROM basketball_match
+    </select>
+</mapper>

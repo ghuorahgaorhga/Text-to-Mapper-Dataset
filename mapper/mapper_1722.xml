@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sakila1.mapper.AddressMapper">
+	
+    
+    
+    
+	<select id="getCityWithMostAddresses_14979600-275a-47ae-8f20-5e988dc18f40" resultMap="getCityWithMostAddressesMap_8046fb34-207d-4c15-84fa-29e6c54b70bf">
+        SELECT T2.city , count(*) , T1.city_id
+        FROM address AS T1 
+        JOIN city AS T2 
+        ON T1.city_id = T2.city_id 
+        GROUP BY T1.city_id 
+        ORDER BY count(*) DESC
+        LIMIT 1
+    </select>
+	
+
+
+	<resultMap id="getCityWithMostAddressesMap_8046fb34-207d-4c15-84fa-29e6c54b70bf" type="java.util.Map">
+		<result column="city" property="city"/>
+		<result column="count(*)" property="addressCount"/>
+		<result column="city_id" property="cityId"/>
+	</resultMap>
+</mapper>

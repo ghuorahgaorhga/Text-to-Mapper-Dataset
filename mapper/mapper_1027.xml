@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smallbank1.mapper.CheckingMapper">
+    <select id="findAvgCheckingBalance_c40d2817-f27b-4f49-b0da-b9d3b2a34a24" resultType="java.lang.Float">
+        SELECT avg(balance) FROM checking
+    </select>
+</mapper>

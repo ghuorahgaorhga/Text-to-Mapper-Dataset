@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.phone1.mapper.PhoneEntityMapper">
+    <resultMap id="PhoneWithChipResultMap_8df85419-c58c-4630-84e7-53efe0d3a2af" type="com.phone1.entity.PhoneEntity">
+        <id column="phone_hardware_model_name" property="hardwareModelName"/>
+        <result column="phone_company_name" property="companyName"/>
+        <association javaType="com.phone1.entity.ChipModelEntity" property="chipModelEntity">
+            <id column="chip_model_name" property="modelName"/>
+            <result column="chip_launch_year" property="launchYear"/>
+            <result column="chip_wifi" property="wiFi"/>
+        </association>
+    </resultMap>
+
+    <select id="findPhonesWithPrioritySearch_b237be70-8d2a-4241-acd4-3a93588d3444" parameterType="map" resultMap="PhoneWithChipResultMap_8df85419-c58c-4630-84e7-53efe0d3a2af">
+        SELECT
+            p.Hardware_Model_name as phone_hardware_model_name,
+            p.Company_name as phone_company_name,
+            cm.Model_name as chip_model_name,
+            cm.Launch_year as chip_launch_year,
+            cm.WiFi as chip_wifi
+        FROM
+            phone p
+        LEFT JOIN chip_model cm ON p.chip_model = cm.Model_name
+        <where>
+            <choose>
+                <when test="hardwareModelName != null and hardwareModelName != ''">
+                    p.Hardware_Model_name = #{hardwareModelName}
+                </when>
+                <when test="companyName != null and companyName != ''">
+                    p.Company_name = #{companyName}
+                </when>
+                <otherwise>
+                    1 = 2 -- Return no results if no criteria provided
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

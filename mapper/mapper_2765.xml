@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.localgovtandlot.mapper.CustomersMapper">
+  <select id="countCustomersWithoutEvents_06f193a8-1655-434c-93a3-c784fb98723f" resultType="java.lang.Integer">
+    SELECT count(*) 
+    FROM customers 
+    WHERE customer_id NOT IN (
+      SELECT customer_id 
+      FROM customer_events
+    )
+  </select>
+</mapper>

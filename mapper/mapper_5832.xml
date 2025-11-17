@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.musical.mapper.MusicalEntityMapper">
+    <resultMap id="MusicalWithActorsResultMap_78b839f8-03eb-40d2-976d-5ab3e8fba545" type="com.musical.entity.MusicalEntity">
+        <id column="m_musical_id" property="musicalId"/>
+        <result column="m_name" property="name"/>
+        <result column="m_year" property="year"/>
+        <result column="m_award" property="award"/>
+        <result column="m_category" property="category"/>
+        <result column="m_nominee" property="nominee"/>
+        <result column="m_result" property="result"/>
+        <collection ofType="com.musical.entity.ActorEntity" property="actorList">
+            <id column="a_actor_id" property="actorId"/>
+            <result column="a_name" property="name"/>
+            <result column="a_character" property="character"/>
+            <result column="a_duration" property="duration"/>
+            <result column="a_age" property="age"/>
+        </collection>
+    </resultMap>
+
+    <select id="findMusicalsByCriteria_df302e4e-f107-473e-9d86-fca9fb6767ad" parameterType="map" resultMap="MusicalWithActorsResultMap_78b839f8-03eb-40d2-976d-5ab3e8fba545">
+        SELECT
+            m.Musical_ID as m_musical_id, m.Name as m_name, m.Year as m_year, m.Award as m_award, 
+            m.Category as m_category, m.Nominee as m_nominee, m.Result as m_result,
+            a.Actor_ID as a_actor_id, a.Name as a_name, a.Character as a_character, 
+            a.Duration as a_duration, a.age as a_age
+        FROM
+            musical m
+        LEFT JOIN
+            actor a ON m.Musical_ID = a.Musical_ID
+        <where>
+            <if test="name != null and name != ''">
+                m.Name LIKE #{name}
+            </if>
+            <if test="year != null">
+                AND m.Year = #{year}
+            </if>
+            <if test="award != null and award != ''">
+                AND m.Award = #{award}
+            </if>
+        </where>
+        ORDER BY m.Name, a.Name
+    </select>
+</mapper>

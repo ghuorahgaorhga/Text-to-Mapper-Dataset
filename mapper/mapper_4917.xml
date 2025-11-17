@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.address1.mapper.CityMapper">
+    
+    
+    <select id="getCoordinatesByCityName_6afaf0cd-bdff-4597-be34-10c5d82ceb59" parameterType="java.lang.String" resultMap="getCoordinatesByCityNameMap_00dfb718-e9fa-472e-bbb3-357aae06e4a8">
+        SELECT latitude, longitude FROM City WHERE city_name = #{cityName}
+    </select>
+    
+
+    <resultMap id="getCoordinatesByCityNameMap_00dfb718-e9fa-472e-bbb3-357aae06e4a8" type="com.address1.entity.CityEntity">
+        <result column="latitude" property="latitude"/>
+        <result column="longitude" property="longitude"/>
+    </resultMap>
+</mapper>

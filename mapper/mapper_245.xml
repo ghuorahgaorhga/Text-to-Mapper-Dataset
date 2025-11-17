@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight1.mapper.AircraftMapper">
+    
+    
+    <select id="selectAircraftWithFewestCertificates_36b2b1cb-0e8d-4631-affc-1a67d0237371" resultType="java.lang.String">
+        SELECT T2.name 
+        FROM Certificate AS T1 
+        JOIN Aircraft AS T2 ON T2.aid  =  T1.aid 
+        GROUP BY T1.aid 
+        ORDER BY count(*) ASC 
+        LIMIT 1
+    </select>
+</mapper>

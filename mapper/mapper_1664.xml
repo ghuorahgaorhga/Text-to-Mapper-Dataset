@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.restaurant1.mapper.StudentMapper">
+    
+  
+    <select id="selectFemaleStudents_de407502-3100-4e46-9fc6-864e94211130" parameterType="java.util.Map" resultMap="selectFemaleStudentsMap_b26d0080-044e-4477-b340-428d05d65298">
+    SELECT Fname, Lname
+    FROM Student
+    WHERE Age &gt; #{age}
+      AND Major != #{major}
+      AND Sex = #{sex}
+  </select>
+    
+
+    <resultMap id="selectFemaleStudentsMap_b26d0080-044e-4477-b340-428d05d65298" type="com.restaurant1.entity.StudentEntity">
+        <result column="Fname" property="fname"/>
+        <result column="Lname" property="lname"/>
+    </resultMap>
+</mapper>

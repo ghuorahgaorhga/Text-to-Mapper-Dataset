@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.programshare.mapper.ProgramMapper">
+    <resultMap id="ProgramWithChannelSharesResultMap_ab9f5d7a-ff74-4b25-94bf-7a9a516829fd" type="com.programshare.entity.ProgramEntity">
+        <id column="p_id" property="programId"/>
+        <result column="p_name" property="name"/>
+        <collection ofType="com.programshare.entity.BroadcastShareEntity" property="broadcastShareList">
+            <result column="bs_date" property="date"/>
+            <result column="bs_share" property="shareInPercent"/>
+            <association javaType="com.programshare.entity.ChannelEntity" property="channelEntity">
+                <id column="c_id" property="channelId"/>
+                <result column="c_name" property="name"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findProgramWithSharesOnDate_07fde6be-4eed-4875-ad5f-73545703c728" parameterType="map" resultMap="ProgramWithChannelSharesResultMap_ab9f5d7a-ff74-4b25-94bf-7a9a516829fd">
+        SELECT
+            p.Program_ID as p_id,
+            p.Name as p_name,
+            bs.Date as bs_date,
+            bs.Share_in_percent as bs_share,
+            c.Channel_ID as c_id,
+            c.Name as c_name
+        FROM
+            program p
+        JOIN
+            broadcast_share bs ON p.Program_ID = bs.Program_ID
+        JOIN
+            channel c ON bs.Channel_ID = c.Channel_ID
+        WHERE
+            p.Name = #{programName}
+            AND bs.Date = #{shareDate}
+    </select>
+</mapper>

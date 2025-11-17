@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college2.mapper.InstructorMapper">
+    <select id="findHighestAvgSalaryDept_638b00aa-9b62-4f98-a336-75fe7671265a" resultType="java.lang.String">
+        SELECT dept_name 
+        FROM instructor 
+        GROUP BY dept_name 
+        ORDER BY avg(salary) DESC 
+        LIMIT 1
+    </select>
+</mapper>

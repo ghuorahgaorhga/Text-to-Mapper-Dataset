@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.club1.mapper.StudentMapper">
+    <resultMap id="StudentBaseResultMap_fc8c113d-5691-42e7-a8db-49087f78de8c" type="com.club1.entity.StudentEntity">
+        <id column="StuID" property="stuID"/>
+        <result column="LName" property="lname"/>
+        <result column="Fname" property="fname"/>
+        <result column="Age" property="age"/>
+        <result column="Major" property="major"/>
+    </resultMap>
+
+    <select id="findStudentByCriteria_a17a8a4a-a074-4a85-834c-6d17766a1380" parameterType="map" resultMap="StudentBaseResultMap_fc8c113d-5691-42e7-a8db-49087f78de8c">
+        SELECT
+            StuID, LName, Fname, Age, Major
+        FROM
+            Student
+        <where>
+            <choose>
+                <when test="searchType == 'byName' and fname != null and lname != null">
+                    Fname = #{fname} AND LName = #{lname}
+                </when>
+                <when test="searchType == 'byMajor' and major != null">
+                    Major = #{major}
+                </when>
+                <when test="searchType == 'byAge' and minAge != null">
+                    Age &gt; #{minAge}
+                </when>
+            </choose>
+        </where>
+    </select>
+</mapper>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hr1.mapper.EmployeesMapper">
+	
+    
+	<select id="findAverageSalaryByDepartment_58c1693c-506f-46e5-ab41-cf7da1d475b1" resultMap="findAverageSalaryByDepartmentMap_ba896f14-d47b-4b4d-adf4-4526c7f28275">
+        SELECT department_id, AVG(salary)
+        FROM employees 
+        WHERE commission_pct != "null" 
+        GROUP BY department_id
+    </select>
+	
+
+	<resultMap id="findAverageSalaryByDepartmentMap_ba896f14-d47b-4b4d-adf4-4526c7f28275" type="java.util.Map">
+		<result column="department_id" property="departmentId"/>
+		<result column="AVG(salary)" property="avgSalary"/>
+	</resultMap>
+</mapper>

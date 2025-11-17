@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight4.mapper.AirportsMapper">
+    
+  
+  
+    <select id="findHighestElevationAirport_14fb7219-84c6-40a3-8ff8-3cb14b31352e" resultMap="findHighestElevationAirportMap_ae6846b1-8f81-483f-8c8a-5580f728fab3">
+    SELECT name, city, country
+    FROM airports
+    ORDER BY elevation DESC
+    LIMIT 1
+  </select>
+    
+ 
+
+    <resultMap id="findHighestElevationAirportMap_ae6846b1-8f81-483f-8c8a-5580f728fab3" type="com.flight4.entity.AirportsEntity">
+        <result column="name" property="name"/>
+        <result column="city" property="city"/>
+        <result column="country" property="country"/>
+    </resultMap>
+</mapper>

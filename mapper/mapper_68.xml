@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bike1.mapper.StationMapper">
+	
+    
+	<select id="getAverageLatLonByCity_0ba90747-3235-4470-86f5-6feaa18a499b" parameterType="java.lang.String" resultMap="getAverageLatLonByCityMap_0c4a5d95-5159-4a4a-9c2d-0347dee0263b">
+        SELECT avg(lat), avg(long)
+        FROM station 
+        WHERE city = #{city}
+    </select>
+	
+
+	<resultMap id="getAverageLatLonByCityMap_0c4a5d95-5159-4a4a-9c2d-0347dee0263b" type="java.util.Map">
+		<result column="avg(lat)" property="avgLat"/>
+		<result column="avg(long)" property="avgLon"/>
+	</resultMap>
+</mapper>

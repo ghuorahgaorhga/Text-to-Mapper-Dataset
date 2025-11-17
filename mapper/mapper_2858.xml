@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer2.mapper.CollegeMapper">
+    <select id="getStateCountWithHigherEnrollment_34dcf416-9ea6-4033-9d03-c3fd2acf18d9" resultType="java.lang.Integer">
+        SELECT COUNT(DISTINCT state)
+        FROM college
+        WHERE enr &gt; (SELECT AVG(enr) FROM college)
+    </select>
+</mapper>

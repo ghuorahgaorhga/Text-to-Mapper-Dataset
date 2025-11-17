@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.restaurantbills.mapper.DataMapper">
+    <resultMap id="OrderWithDetailsResultMap_a7bdda16-318c-47f2-a289-5c8f19f2efd1" type="com.restaurantbills.entity.CustomerOrderEntity">
+        <result column="co_customer_id" property="customerId"/>
+        <result column="co_branch_id" property="branchId"/>
+        <result column="co_dish_name" property="dishName"/>
+        <result column="co_quantity" property="quantity"/>
+        <association javaType="com.restaurantbills.entity.CustomerEntity" property="customerEntity">
+            <id column="c_customer_id" property="customerId"/>
+            <result column="c_name" property="name"/>
+            <result column="c_nationality" property="nationality"/>
+        </association>
+        <association javaType="com.restaurantbills.entity.BranchEntity" property="branchEntity">
+            <id column="b_branch_id" property="branchId"/>
+            <result column="b_manager" property="manager"/>
+            <result column="b_location" property="locationOfOffice"/>
+        </association>
+    </resultMap>
+
+    <select id="findOrdersByComplexCriteria_11f008a3-7b61-417d-9083-bef6c2365d56" parameterType="map" resultMap="OrderWithDetailsResultMap_a7bdda16-318c-47f2-a289-5c8f19f2efd1">
+        SELECT
+            co.Customer_ID as co_customer_id,
+            co.Branch_ID as co_branch_id,
+            co.Dish_Name as co_dish_name,
+            co.Quantity as co_quantity,
+            c.Customer_ID as c_customer_id,
+            c.Name as c_name,
+            c.Nationality as c_nationality,
+            b.Branch_ID as b_branch_id,
+            b.Manager as b_manager,
+            b.Location_of_office as b_location
+        FROM
+            customer_order co
+        JOIN
+            customer c ON co.Customer_ID = c.Customer_ID
+        JOIN
+            branch b ON co.Branch_ID = b.Branch_ID
+        <where>
+            <if test="customerIds != null and !customerIds.isEmpty()">
+                c.Customer_ID IN
+                <foreach close=")" collection="customerIds" item="id" open="(" separator=",">
+                    #{id}
+                </foreach>
+            </if>
+            <if test="branchLocation != null and branchLocation != ''">
+                AND b.Location_of_office = #{branchLocation}
+            </if>
+        </where>
+    </select>
+</mapper>

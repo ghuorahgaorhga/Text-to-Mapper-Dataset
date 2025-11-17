@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.drivingschool.mapper.LessonsMapper">
+    <select id="countCancelledLessons_b15a9891-2054-4bf6-b9dd-e6b9ccf8c871" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT count(*) FROM Lessons WHERE lesson_status_code = #{lessonStatusCode}
+    </select>
+</mapper>

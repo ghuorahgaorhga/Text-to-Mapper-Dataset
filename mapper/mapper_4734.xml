@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crestudentsinformationsystems.mapper.AchievementsMapper">
+    
+    
+    <select id="listAchievements_003b52ee-57f9-4c20-9e37-f960128496d6" resultMap="listAchievementsMap_b4820fd6-d180-46d0-904e-d7ce8b56abcc">
+        SELECT achievement_type_code, achievement_details, date_achievement
+        FROM Achievements
+    </select>
+    
+
+    <resultMap id="listAchievementsMap_b4820fd6-d180-46d0-904e-d7ce8b56abcc" type="com.crestudentsinformationsystems.entity.AchievementsEntity">
+        <result column="achievement_type_code" property="achievementTypeCode"/>
+        <result column="achievement_details" property="achievementDetails"/>
+        <result column="date_achievement" property="dateAchievement"/>
+    </resultMap>
+</mapper>

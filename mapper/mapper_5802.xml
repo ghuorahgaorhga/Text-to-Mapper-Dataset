@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.machinerepair.mapper.TechnicianMapper">
+    <resultMap id="TechnicianWithMachineAssignments_c6f5e4e4-03dd-466f-b2f0-60841eff9f59" type="com.machinerepair.entity.TechnicianEntity">
+        <id column="tech_id" property="technicianId"/>
+        <result column="tech_name" property="name"/>
+        <result column="tech_team" property="team"/>
+        <collection ofType="com.machinerepair.entity.MachineEntity" property="machineList">
+            <id column="machine_id" property="machineId"/>
+            <result column="making_year" property="makingYear"/>
+            <result column="machine_series" property="machineSeries"/>
+        </collection>
+    </resultMap>
+    <select id="findTechniciansByMachineSeries_a81cb31a-7a90-446a-87d2-61ec0cf38c7e" parameterType="java.lang.String" resultMap="TechnicianWithMachineAssignments_c6f5e4e4-03dd-466f-b2f0-60841eff9f59">
+        SELECT DISTINCT
+            t.technician_id as tech_id,
+            t.Name as tech_name,
+            t.Team as tech_team,
+            m.Machine_ID as machine_id,
+            m.Making_Year as making_year,
+            m.Machine_series as machine_series
+        FROM
+            technician t
+        JOIN
+            repair_assignment ra ON t.technician_id = ra.technician_id
+        JOIN
+            machine m ON ra.Machine_ID = m.Machine_ID
+        WHERE
+            m.Machine_series = #{machineSeries}
+    </select>
+</mapper>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.behaviormonitoring.mapper.AssessmentNotesMapper">
+    
+    <resultMap id="getStudentWithMostAssessmentNotesMap_20527e35-ff54-496c-a133-bedf534a7c21" type="com.behaviormonitoring.entity.AssessmentNotesEntity">
+        <result column="student_id" property="studentId"/>
+        <association javaType="com.behaviormonitoring.entity.StudentsEntity" property="studentsEntity">
+            <result column="first_name" property="firstName"/>
+        </association>
+    </resultMap>
+    <select id="getStudentWithMostAssessmentNotes_a7ff66a5-9149-4826-a187-fa6c50d729bf" resultMap="getStudentWithMostAssessmentNotesMap_20527e35-ff54-496c-a133-bedf534a7c21">
+        SELECT T1.student_id , T2.first_name 
+        FROM Assessment_Notes AS T1 
+        JOIN Students AS T2 ON T1.student_id = T2.student_id 
+        GROUP BY T1.student_id 
+        ORDER BY count(*) DESC 
+        LIMIT 1
+    </select>
+</mapper>

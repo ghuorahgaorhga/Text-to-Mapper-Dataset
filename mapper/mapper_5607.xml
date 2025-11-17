@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocworkflow.mapper.StaffInProcessesMapper">
+	
+    
+	<select id="selectStaffIdAndProcessCount_78a8fd77-c635-44d6-90ac-f05bb99cc7b6" resultMap="selectStaffIdAndProcessCountMap_182dcdd8-39ed-4d02-b9af-c9b062317953">
+        SELECT staff_id, count(*)
+        FROM Staff_in_processes 
+        GROUP BY staff_id
+    </select>
+	
+
+	<resultMap id="selectStaffIdAndProcessCountMap_182dcdd8-39ed-4d02-b9af-c9b062317953" type="java.util.Map">
+		<result column="staff_id" property="staffId"/>
+		<result column="count(*)" property="processCount"/>
+	</resultMap>
+</mapper>

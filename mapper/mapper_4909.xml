@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.singcontest.mapper.ParticipantsMapper">
+    
+    
+    <select id="findParticipantsByLanguages_9b2bd5e1-956d-402d-9b12-422b4385efd8" parameterType="java.util.Map" resultMap="findParticipantsByLanguagesMap_fd894e86-9cb8-424e-9c70-dc04dba44fad">
+        SELECT T1.name, T1.popularity 
+        FROM participants AS T1 
+        JOIN performance_score AS T2 ON T2.participant_id = T1.id 
+        JOIN songs AS T3 ON T3.id = T2.songs_id 
+        WHERE T3.language = #{language1} 
+        INTERSECT 
+        SELECT T1.name, T1.popularity 
+        FROM participants AS T1 
+        JOIN performance_score AS T2 ON T2.participant_id = T1.id 
+        JOIN songs AS T3 ON T3.id = T2.songs_id 
+        WHERE T3.language = #{language2}
+    </select>
+    
+
+    <resultMap id="findParticipantsByLanguagesMap_fd894e86-9cb8-424e-9c70-dc04dba44fad" type="com.singcontest.entity.ParticipantsEntity">
+        <result column="name" property="name"/>
+        <result column="popularity" property="popularity"/>
+    </resultMap>
+</mapper>

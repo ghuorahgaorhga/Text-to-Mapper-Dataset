@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.realestaterentals.mapper.PropertiesMapper">
+    <select id="getAverageRoomCount_0dbf97d4-cf5e-4940-a763-fb1ed05e4e9b" resultType="java.lang.Double">
+        SELECT avg(room_count) FROM Properties
+    </select>
+</mapper>

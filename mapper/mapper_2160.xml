@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mountainphotos.mapper.MountainMapper">
+    
+  
+    <select id="getMountainPhotos_e8a682f2-c8b6-456d-9bf8-3b06936f9fd0" parameterType="java.lang.Double" resultMap="getMountainPhotosMap_da262208-3fc0-4eeb-a8c0-6e2c196265d8">
+    SELECT T1.id , T1.name
+    FROM mountain AS T1
+    JOIN photos AS T2 ON T1.id = T2.mountain_id
+    WHERE T1.height &gt; #{height}
+  </select>
+    
+
+    <resultMap id="getMountainPhotosMap_da262208-3fc0-4eeb-a8c0-6e2c196265d8" type="com.mountainphotos.entity.MountainEntity">
+        <result column="id" property="id"/>
+        <result column="name" property="name"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.machinerepair.mapper.RepairMapper">
+    <resultMap id="RepairWithDetailsResultMap_8540c6f6-db0e-42ee-88c2-10c397d2b4fd" type="com.machinerepair.entity.RepairEntity">
+        <id column="repair_id" property="repairId"/>
+        <result column="repair_name" property="name"/>
+        <result column="repair_launch_date" property="launchDate"/>
+        <result column="repair_notes" property="notes"/>
+        <collection ofType="com.machinerepair.entity.MachineEntity" property="machineList">
+            <id column="machine_id" property="machineId"/>
+            <result column="machine_making_year" property="makingYear"/>
+            <result column="machine_class" property="clazz"/>
+            <result column="machine_team" property="team"/>
+            <result column="machine_series" property="machineSeries"/>
+        </collection>
+        <collection ofType="com.machinerepair.entity.TechnicianEntity" property="technicianList">
+            <id column="tech_id" property="technicianId"/>
+            <result column="tech_name" property="name"/>
+            <result column="tech_team" property="team"/>
+            <result column="tech_age" property="age"/>
+        </collection>
+    </resultMap>
+
+    <select id="findRepairWithDetailsById_5e2da617-60e0-4b9c-902f-fe39a1999f89" parameterType="java.lang.Integer" resultMap="RepairWithDetailsResultMap_8540c6f6-db0e-42ee-88c2-10c397d2b4fd">
+        SELECT
+            r.repair_ID AS repair_id,
+            r.name AS repair_name,
+            r.Launch_Date AS repair_launch_date,
+            r.Notes AS repair_notes,
+            m.Machine_ID AS machine_id,
+            m.Making_Year AS machine_making_year,
+            m.Class AS machine_class,
+            m.Team AS machine_team,
+            m.Machine_series AS machine_series,
+            t.technician_id AS tech_id,
+            t.Name AS tech_name,
+            t.Team AS tech_team,
+            t.Age AS tech_age
+        FROM
+            repair r
+        LEFT JOIN
+            repair_assignment ra ON r.repair_ID = ra.repair_ID
+        LEFT JOIN
+            machine m ON ra.Machine_ID = m.Machine_ID
+        LEFT JOIN
+            technician t ON ra.technician_id = t.technician_id
+        WHERE
+            r.repair_ID = #{repairId}
+    </select>
+</mapper>

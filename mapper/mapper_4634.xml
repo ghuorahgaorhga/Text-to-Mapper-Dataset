@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandorders.mapper.ProductsMapper">
+    <select id="getProductTypeWithLeastProducts_03b185ed-b76d-4a14-aa9d-7411268a89b6" resultType="java.lang.String">
+        SELECT product_type_code 
+        FROM Products 
+        GROUP BY product_type_code 
+        ORDER BY count(*) ASC 
+        LIMIT 1
+    </select>
+</mapper>

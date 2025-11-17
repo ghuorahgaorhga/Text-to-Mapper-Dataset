@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.storeproduct.mapper.ProductMapper">
+    <resultMap id="ProductWithTopStoreResultMap_cfae60c6-4a66-4e1f-be69-db0ac5a8eac0" type="com.storeproduct.entity.ProductEntity">
+        <id column="product_id" property="productId"/>
+        <result column="product_name" property="product"/>
+        <result column="product_dpi" property="dpi"/>
+        <collection ofType="com.storeproduct.entity.StoreEntity" property="storeList">
+            <id column="store_id" property="storeId"/>
+            <result column="store_name" property="storeName"/>
+            <result column="store_ranking" property="ranking"/>
+        </collection>
+    </resultMap>
+
+    <select id="findProductsWithTopStore_b044c22c-234b-4bd6-b649-a0d02717d5d0" parameterType="map" resultMap="ProductWithTopStoreResultMap_cfae60c6-4a66-4e1f-be69-db0ac5a8eac0">
+        SELECT
+            p.product_id, p.product as product_name, p.dpi as product_dpi,
+            s.Store_ID as store_id, s.Store_Name as store_name, s.Ranking as store_ranking
+        FROM product p
+        JOIN store_product sp ON p.product_id = sp.Product_ID
+        JOIN store s ON sp.Store_ID = s.Store_ID
+        JOIN (
+            SELECT sp_inner.Product_ID, MIN(s_inner.Ranking) as min_rank
+            FROM store_product sp_inner
+            JOIN store s_inner ON sp_inner.Store_ID = s_inner.Store_ID
+            GROUP BY sp_inner.Product_ID
+        ) top_rank ON sp.Product_ID = top_rank.Product_ID AND s.Ranking = top_rank.min_rank
+        <where>
+            <if test="minDpi != null">
+                p.dpi &gt;= #{minDpi}
+            </if>
+            <if test="interfaceType != null and interfaceType != ''">
+                AND p.interface = #{interfaceType}
+            </if>
+        </where>
+    </select>
+</mapper>

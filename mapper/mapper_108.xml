@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bike1.mapper.WeatherMapper">
+  <select id="findZipCodesWithMaxDewPointLimit_ba1b7285-aee1-44e7-b054-32775addc927" parameterType="java.lang.Integer" resultType="java.lang.Integer">
+    SELECT DISTINCT zip_code 
+    FROM weather 
+    EXCEPT 
+    SELECT DISTINCT zip_code 
+    FROM weather 
+    WHERE max_dew_point_f &gt;= #{maxDewPointF}
+  </select>
+</mapper>

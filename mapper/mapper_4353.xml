@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.world1.mapper.CountryMapper">
+	
+    
+	<select id="selectPopulationAndSurfaceAreaStats_b43635e7-b4d2-4ddb-abad-0427b061f668" parameterType="java.util.Map" resultMap="selectPopulationAndSurfaceAreaStatsMap_4a44ed0d-f1bd-447a-93cb-70e360214b4b">
+        SELECT SUM(population), AVG(surfacearea)
+        FROM country
+        WHERE continent = #{continent} AND surfacearea &gt; #{minSurfaceArea}
+    </select>
+	
+
+	<resultMap id="selectPopulationAndSurfaceAreaStatsMap_4a44ed0d-f1bd-447a-93cb-70e360214b4b" type="java.util.Map">
+		<result column="SUM(population)" property="totalPopulation"/>
+		<result column="AVG(surfacearea)" property="averageSurfaceArea"/>
+	</resultMap>
+</mapper>

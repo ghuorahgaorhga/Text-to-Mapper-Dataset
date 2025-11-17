@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandinvoices.mapper.CustomerMapper">
+    
+    
+    <select id="getCustomerNameByAccountName_608c6b85-f055-4105-ac9e-9c3725cbf252" parameterType="java.lang.String" resultMap="getCustomerNameByAccountNameMap_7ad0017b-d0ec-4ad5-a0bd-cd061f1c2180">
+        SELECT T2.customer_first_name, T2.customer_last_name
+        FROM Accounts AS T1
+        JOIN Customers AS T2 ON T1.customer_id = T2.customer_id
+        WHERE T1.account_name = #{accountName}
+    </select>
+    
+
+    <resultMap id="getCustomerNameByAccountNameMap_7ad0017b-d0ec-4ad5-a0bd-cd061f1c2180" type="com.customersandinvoices.entity.CustomersEntity">
+        <result column="customer_first_name" property="customerFirstName"/>
+        <result column="customer_last_name" property="customerLastName"/>
+    </resultMap>
+</mapper>

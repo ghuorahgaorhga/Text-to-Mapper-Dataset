@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ecommerce.mapper.OrdersMapper">
+    
+    
+    <select id="getAllOrderStatusesAndDates_846bef7d-ecf7-450c-94a9-97fe0ad4e394" resultMap="getAllOrderStatusesAndDatesMap_a13f3b43-63e7-466d-b7b2-b88bd28d6399">
+        SELECT order_status_code, date_order_placed FROM Orders
+    </select>
+    
+
+    <resultMap id="getAllOrderStatusesAndDatesMap_a13f3b43-63e7-466d-b7b2-b88bd28d6399" type="com.ecommerce.entity.OrdersEntity">
+        <result column="order_status_code" property="orderStatusCode"/>
+        <result column="date_order_placed" property="dateOrderPlaced"/>
+    </resultMap>
+</mapper>

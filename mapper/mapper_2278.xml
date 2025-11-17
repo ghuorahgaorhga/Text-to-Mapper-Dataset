@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hospital1.mapper.PhysicianMapper">
+  <select id="getPhysicianNamesByPosition_3345491c-f29c-49e3-8172-f41b70c5738f" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT name
+    FROM physician
+    WHERE POSITION LIKE '%' || #{position} || '%'
+  </select>
+</mapper>

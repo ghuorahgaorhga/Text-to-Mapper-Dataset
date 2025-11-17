@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.companyoffice.mapper.BuildingsMapper">
+  <select id="selectBuildingNamesOrderedByHeight_fe951439-be9c-4312-bff9-a9928b424f99" resultType="java.lang.String">
+    SELECT name
+    FROM buildings
+    ORDER BY Height DESC
+  </select>
+</mapper>

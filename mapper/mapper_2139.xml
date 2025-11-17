@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.baseball1.mapper.SalaryMapper">
+    <select id="listTopSalaries_925ca59b-2376-4be2-99c9-a1a87efec611" parameterType="java.lang.Integer" resultType="java.lang.Integer">
+        SELECT salary
+        FROM salary
+        WHERE YEAR = #{year}
+        ORDER BY salary DESC
+        LIMIT 3;
+    </select>
+</mapper>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight2.mapper.AirportsMapper">
+    
+    
+    <select id="getAirportsByCity_a3df73fe-cdfc-4c15-9ea9-cec6b74a6a00" parameterType="java.lang.String" resultMap="getAirportsByCityMap_1d44bba5-ba7d-4ddd-b787-3649543d3430">
+        SELECT AirportCode, AirportName
+        FROM AIRPORTS
+        WHERE city = #{city}
+    </select>
+    
+
+    <resultMap id="getAirportsByCityMap_1d44bba5-ba7d-4ddd-b787-3649543d3430" type="com.flight2.entity.AirportsEntity">
+        <result column="AirportCode" property="airportCode"/>
+        <result column="AirportName" property="airportName"/>
+    </resultMap>
+</mapper>

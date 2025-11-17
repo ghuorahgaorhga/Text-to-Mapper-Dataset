@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer2.mapper.CollegeMapper">
+    <select id="findStatesWithCollegeStudentsInTryout_e3d1ce03-7178-4901-89d6-15e4bd11ddc6" resultType="java.lang.String">
+        SELECT DISTINCT state 
+        FROM college AS T1 
+        JOIN tryout AS T2 ON T1.cName = T2.cName
+    </select>
+</mapper>

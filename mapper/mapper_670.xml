@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.electionrepresentative.mapper.RepresentativeMapper">
+	
+
+    
+	<select id="getPartyWithLargestRepresentatives_cb4d7078-049a-4f8a-b127-b389fab985a4" resultMap="getPartyWithLargestRepresentativesMap_3c289af1-2a23-4ac5-8572-4d67308ed82a">
+        SELECT Party, COUNT(*)
+        FROM representative
+        GROUP BY Party
+        ORDER BY COUNT(*) DESC
+        LIMIT 1
+    </select>
+	
+
+
+	<resultMap id="getPartyWithLargestRepresentativesMap_3c289af1-2a23-4ac5-8572-4d67308ed82a" type="java.util.Map">
+		<result column="Party" property="party"/>
+		<result column="COUNT(*)" property="partyCount"/>
+	</resultMap>
+</mapper>

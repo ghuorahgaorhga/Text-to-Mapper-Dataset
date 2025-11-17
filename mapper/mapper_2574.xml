@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.documentmanagement.mapper.ImagesMapper">
+    
+  
+    <select id="listAllImages_52a89cd7-a7b8-4f44-b108-da66414ad7a7" resultMap="listAllImagesMap_cc3dbca9-93ac-44be-a8e0-7b77638d7812">
+    SELECT image_name, image_url
+    FROM images
+    ORDER BY image_name
+  </select>
+    
+
+    <resultMap id="listAllImagesMap_cc3dbca9-93ac-44be-a8e0-7b77638d7812" type="com.documentmanagement.entity.ImagesEntity">
+        <result column="image_name" property="imageName"/>
+        <result column="image_url" property="imageUrl"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crethemepark.mapper.TouristAttractionsMapper">
+    <resultMap id="getVisitorAttractionsMap_0b156c8c-f9a4-476b-8a31-b99730127d16" type="com.crethemepark.entity.VisitsEntity">
+        <result column="Visit_date" property="visitDate"/>
+        <association javaType="com.crethemepark.entity.TouristAttractionsEntity" property="touristAttractionsEntity">
+            <result column="Name" property="name"/>
+        </association>
+    </resultMap>
+    <select id="getVisitorAttractions_6b23bb23-7dce-4781-b656-38ca0bdd12f9" parameterType="java.util.Map" resultMap="getVisitorAttractionsMap_0b156c8c-f9a4-476b-8a31-b99730127d16">
+        SELECT T1.Name , T3.Visit_Date 
+        FROM Tourist_Attractions AS T1 
+        JOIN VISITORS AS T2 
+        JOIN VISITS AS T3 
+        ON T1.Tourist_Attraction_ID = T3.Tourist_Attraction_ID 
+        AND T2.Tourist_ID = T3.Tourist_ID 
+        WHERE T2.Tourist_Details = #{touristDetail1} 
+        OR T2.Tourist_Details = #{touristDetail2}
+    </select>
+
+</mapper>

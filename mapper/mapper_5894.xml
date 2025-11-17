@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.schoolplayer.mapper.PlayerEntityMapper">
+    <resultMap id="PlayerResultMap_4f37b1f9-3788-4af8-a9c7-f1973b6e9752" type="com.schoolplayer.entity.PlayerEntity">
+        <id column="Player_ID" property="playerId"/>
+        <result column="Player" property="player"/>
+        <result column="Team" property="team"/>
+        <result column="Age" property="age"/>
+        <result column="Position" property="position"/>
+        <result column="School_ID" property="schoolId"/>
+    </resultMap>
+
+    <select id="findPlayersBySchoolsAndAge_9fa5e5cd-ceb5-4055-a8ef-7167cbe67556" parameterType="map" resultMap="PlayerResultMap_4f37b1f9-3788-4af8-a9c7-f1973b6e9752">
+        SELECT 
+            Player_ID, Player, Team, Age, Position, School_ID 
+        FROM 
+            player
+        <where>
+            <if test="schoolIds != null and !schoolIds.isEmpty()">
+                School_ID IN
+                <foreach close=")" collection="schoolIds" item="id" open="(" separator=",">
+                    #{id}
+                </foreach>
+            </if>
+            <if test="minAge != null">
+                AND Age &gt;= #{minAge}
+            </if>
+        </where>
+    </select>
+</mapper>

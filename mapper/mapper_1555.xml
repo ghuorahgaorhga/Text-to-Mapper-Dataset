@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.localgovtmdm.mapper.CmiCrossReferencesMapper">
+    <select id="countDistinctSourceSystemCode_59430b84-cde3-4d2b-8a12-709f2ddec180" resultType="java.lang.Integer">
+        SELECT count(DISTINCT source_system_code) FROM CMI_cross_references
+    </select>
+</mapper>

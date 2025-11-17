@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.restaurantbills.mapper.DataMapper">
+    <resultMap id="CustomerWithOrdersResultMap_41dc0ffd-2d85-41ed-9fcc-e30071d3bf79" type="com.restaurantbills.entity.CustomerEntity">
+        <id column="c_customer_id" property="customerId"/>
+        <result column="c_name" property="name"/>
+        <result column="c_nationality" property="nationality"/>
+        <result column="c_card_credit" property="cardCredit"/>
+        <result column="c_level_of_membership" property="levelOfMembership"/>
+        <collection ofType="com.restaurantbills.entity.CustomerOrderEntity" property="customerOrderList">
+            <result column="co_branch_id" property="branchId"/>
+            <result column="co_dish_name" property="dishName"/>
+            <result column="co_quantity" property="quantity"/>
+        </collection>
+    </resultMap>
+
+    <select id="findCustomerWithOrders_2445b4a1-b02e-4f55-be8b-3a5aa312ccf3" parameterType="map" resultMap="CustomerWithOrdersResultMap_41dc0ffd-2d85-41ed-9fcc-e30071d3bf79">
+        SELECT
+            c.Customer_ID as c_customer_id,
+            c.Name as c_name,
+            c.Nationality as c_nationality,
+            c.Card_Credit as c_card_credit,
+            c.Level_of_Membership as c_level_of_membership,
+            co.Branch_ID as co_branch_id,
+            co.Dish_Name as co_dish_name,
+            co.Quantity as co_quantity
+        FROM
+            customer c
+        LEFT JOIN
+            customer_order co ON c.Customer_ID = co.Customer_ID
+        <where>
+            <if test="customerName != null and customerName != ''">
+                c.Name = #{customerName}
+            </if>
+            <if test="dishName != null and dishName != ''">
+                AND co.Dish_Name = #{dishName}
+            </if>
+        </where>
+    </select>
+</mapper>

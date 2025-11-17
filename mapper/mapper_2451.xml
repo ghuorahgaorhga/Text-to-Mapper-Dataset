@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.club1.mapper.ClubMapper">
+      <select id="countMembersOlderThan18_4de86b76-c369-47a6-ad5a-8f8ee4aad6fd" parameterType="java.util.Map" resultType="java.lang.Integer">
+        SELECT count(*)
+        FROM club AS t1
+        JOIN member_of_club AS t2 ON t1.clubid = t2.clubid
+        JOIN student AS t3 ON t2.stuid = t3.stuid
+        WHERE t1.clubname = #{clubName} AND t3.age &gt; #{age}
+      </select>
+    </mapper>

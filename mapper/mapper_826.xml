@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college2.mapper.ClassroomMapper">
+    
+    
+    <select id="selectCourseByLargestClassroom_bae82c06-f9b7-49e0-8fe9-477529297d53" resultMap="selectCourseByLargestClassroomMap_904b2fb6-7adc-4c03-9558-bffe2908d673">
+        SELECT T3.title ,  T3.credits 
+        FROM classroom AS T1 
+        JOIN SECTION AS T2 ON T1.building  =  T2.building AND T1.room_number  =  T2.room_number 
+        JOIN course AS T3 ON T2.course_id  =  T3.course_id 
+        WHERE T1.capacity  =  (SELECT max(capacity) FROM classroom)
+    </select>
+    
+
+    <resultMap id="selectCourseByLargestClassroomMap_904b2fb6-7adc-4c03-9558-bffe2908d673" type="com.college2.entity.CourseEntity">
+        <result column="title" property="title"/>
+        <result column="credits" property="credits"/>
+    </resultMap>
+</mapper>

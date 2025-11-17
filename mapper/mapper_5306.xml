@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bakery1.mapper.GoodsMapper">
+    <select id="countCustomersByFood_fddf36ae-2e02-45ea-929e-b0d855ef400a" resultMap="foodCustomerCountResult_b9ce4993-aeae-4fba-bf29-1a58914b8953">
+        SELECT T1.food, count(DISTINCT T3.CustomerId) AS customerCount
+        FROM goods AS T1
+        JOIN items AS T2 ON T1.Id = T2.Item
+        JOIN receipts AS T3 ON T2.Receipt = T3.ReceiptNumber
+        GROUP BY T1.food
+    </select>
+
+    <resultMap id="foodCustomerCountResult_b9ce4993-aeae-4fba-bf29-1a58914b8953" type="map">
+        <result column="food" property="food"/>
+        <result column="customerCount" property="customerCount"/>
+    </resultMap>
+</mapper>

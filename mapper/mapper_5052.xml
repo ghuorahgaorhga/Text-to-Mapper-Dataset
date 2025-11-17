@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.aan1.mapper.PaperMapper">
+    
+    
+    <select id="findUncitedPapers_b75018c4-0fdf-45a0-9899-028a6eca6e97" resultMap="findUncitedPapersMap_0e415510-159b-447c-8297-eb5c4e80fb84">
+        SELECT paper_id, title
+        FROM Paper
+        WHERE paper_id NOT IN (
+            SELECT cited_paper_id
+            FROM Citation
+        )
+    </select>
+    
+
+    <resultMap id="findUncitedPapersMap_0e415510-159b-447c-8297-eb5c4e80fb84" type="com.aan1.entity.PaperEntity">
+        <result column="paper_id" property="paperId"/>
+        <result column="title" property="title"/>
+    </resultMap>
+</mapper>

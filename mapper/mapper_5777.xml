@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.schoolfinance.mapper.BudgetMapper">
+    <resultMap id="BudgetWithSchoolResultMap_f7aa2350-94ed-4615-ac57-3664700fbdd0" type="com.schoolfinance.entity.BudgetEntity">
+        <result column="b_year" property="year"/>
+        <result column="b_budgeted" property="budgeted"/>
+        <result column="b_invested" property="invested"/>
+        <association javaType="com.schoolfinance.entity.SchoolEntity" property="schoolEntity">
+            <id column="s_school_id" property="schoolId"/>
+            <result column="s_school_name" property="schoolName"/>
+            <result column="s_location" property="location"/>
+        </association>
+    </resultMap>
+
+    <select id="findBudgetsWithSchoolInfo_44405ea8-9c24-4e53-b002-a0bca4463e17" parameterType="map" resultMap="BudgetWithSchoolResultMap_f7aa2350-94ed-4615-ac57-3664700fbdd0">
+        SELECT
+            b.Year as b_year,
+            b.Budgeted as b_budgeted,
+            b.Invested as b_invested,
+            s.School_id as s_school_id,
+            s.School_name as s_school_name,
+            s.Location as s_location
+        FROM
+            budget b
+        JOIN
+            School s ON b.School_id = s.School_id
+        <where>
+            <if test="minInvested != null">
+                b.Invested &gt; #{minInvested}
+            </if>
+            <if test="year != null">
+                AND b.Year = #{year}
+            </if>
+        </where>
+    </select>
+</mapper>

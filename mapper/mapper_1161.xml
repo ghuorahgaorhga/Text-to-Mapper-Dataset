@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.productsforhire.mapper.CustomersMapper">
+    
+    
+    <select id="getCustomersType_807e91cb-93e0-49b0-8190-7cc09696d96c" parameterType="java.lang.String" resultMap="getGoodCustomersMap_f635b0b8-78cb-46f5-bd79-e5f798e0a967">
+        SELECT first_name, last_name, gender_mf
+        FROM customers
+        WHERE good_or_bad_customer = #{goodOrBadCustomer}
+        ORDER BY last_name
+    </select>
+    
+
+    <resultMap id="getGoodCustomersMap_f635b0b8-78cb-46f5-bd79-e5f798e0a967" type="com.productsforhire.entity.CustomersEntity">
+        <result column="first_name" property="firstName"/>
+        <result column="last_name" property="lastName"/>
+        <result column="gender_mf" property="genderMf"/>
+    </resultMap>
+</mapper>

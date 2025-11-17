@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.elearning.mapper.StudentsMapper">
+    
+
+  
+    <select id="listStudentNames_dc23acce-5dd8-4c90-884c-16c896abc887" resultMap="listStudentNamesMap_74f6fc50-d2da-4f30-911b-0ec045fd0926">
+    SELECT personal_name, family_name
+    FROM Students
+    ORDER BY family_name
+  </select>
+    
+
+
+    <resultMap id="listStudentNamesMap_74f6fc50-d2da-4f30-911b-0ec045fd0926" type="com.elearning.entity.StudentsEntity">
+        <result column="personal_name" property="personalName"/>
+        <result column="family_name" property="familyName"/>
+    </resultMap>
+</mapper>

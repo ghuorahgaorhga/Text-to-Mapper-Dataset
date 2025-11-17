@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bike1.mapper.TripMapper">
+  <select id="countDistinctBikes_486e5051-be59-4684-8f1c-8098585f1045" resultType="java.lang.Integer">
+    SELECT count(DISTINCT bike_id) FROM trip
+  </select>
+</mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bodybuilder.mapper.BodyBuilderMapper">
+    <select id="listTotalScores_65596ce7-9cfa-4f86-9695-99e9fdeea24f" resultType="java.lang.Double">
+        SELECT Total FROM body_builder ORDER BY Total ASC
+    </select>
+</mapper>

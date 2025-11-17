@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.egovernment.mapper.AddressesMapper">
+
+    <select id="findCitiesAndStates_b775dc76-4b44-41dc-b010-ceaaf558b76a" resultType="java.lang.String">
+        SELECT town_city FROM addresses
+        UNION
+        SELECT state_province_county FROM addresses
+    </select>
+</mapper>

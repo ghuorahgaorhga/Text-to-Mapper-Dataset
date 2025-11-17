@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.inn1.mapper.ReservationsMapper">
+  <select id="getLeastFrequentDecor_2c69ae03-4477-4ab7-a397-5df6db49e3b4" resultType="java.lang.String">
+    SELECT T2.decor
+    FROM Reservations AS T1
+    JOIN Rooms AS T2 ON T1.Room = T2.RoomId
+    GROUP BY T2.decor
+    ORDER BY count(T2.decor) ASC
+    LIMIT 1
+  </select>
+</mapper>

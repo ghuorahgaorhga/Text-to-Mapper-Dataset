@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandproductscontacts.mapper.CustomersEntityMapper">
+    <resultMap id="CustomerWithContactsResultMap_194aecf1-8158-485d-a4b8-9b8c2c6ecbd0" type="com.customersandproductscontacts.entity.CustomersEntity">
+        <id column="c_customer_id" property="customerId"/>
+        <result column="c_customer_name" property="customerName"/>
+        <result column="c_customer_number" property="customerNumber"/>
+        <collection ofType="com.customersandproductscontacts.entity.ContactsEntity" property="contactsList">
+            <id column="ct_contact_id" property="contactId"/>
+            <result column="ct_first_name" property="firstName"/>
+            <result column="ct_last_name" property="lastName"/>
+            <result column="ct_gender" property="gender"/>
+        </collection>
+    </resultMap>
+
+    <select id="findCustomersByNumbersInBatch_20e4488f-63a3-4fe0-b9e7-9e8ba6d21db2" parameterType="map" resultMap="CustomerWithContactsResultMap_194aecf1-8158-485d-a4b8-9b8c2c6ecbd0">
+        SELECT
+            c.customer_id as c_customer_id,
+            c.customer_name as c_customer_name,
+            c.customer_number as c_customer_number,
+            ct.contact_id as ct_contact_id,
+            ct.first_name as ct_first_name,
+            ct.last_name as ct_last_name,
+            ct.gender as ct_gender
+        FROM
+            Customers c
+        LEFT JOIN
+            Contacts ct ON c.customer_id = ct.customer_id
+        WHERE
+            c.customer_number IN
+        <foreach close=")" collection="customerNumbers" item="item" open="(" separator=",">
+            #{item}
+        </foreach>
+    </select>
+</mapper>

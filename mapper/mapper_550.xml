@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.universitybasketball.mapper.BasketballMapper">
+  <select id="findTeamsByEnrollment_b81b0ba0-4adb-4279-8a51-fda7638a2e7e" resultType="java.lang.String">
+    SELECT t2.team_name 
+    FROM university AS t1 
+    JOIN basketball_match AS t2 
+    ON t1.school_id = t2.school_id 
+    WHERE enrollment &lt; (SELECT avg(enrollment) FROM university)
+  </select>
+</mapper>

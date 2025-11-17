@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.epinions1.mapper.ReviewMapper">
+    <select id="countDistinctItemsReviewed_d0f52b6b-9484-4de9-90f6-aa44e542fb69" resultType="java.lang.Integer">
+        SELECT count(DISTINCT i_id) FROM review
+    </select>
+</mapper>

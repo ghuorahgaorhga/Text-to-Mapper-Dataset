@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.game1.mapper.PlaysGamesMapper">
+	
+    
+	<select id="getGameHoursPlayed_89d4d7a2-b97f-40ab-a96b-2e6a88d9f626" resultMap="getGameHoursPlayedMap_486290cc-117a-4832-a92e-d7b03a5255b4">
+        SELECT gameid, SUM(hours_played) FROM Plays_games GROUP BY gameid
+    </select>
+	
+
+	<resultMap id="getGameHoursPlayedMap_486290cc-117a-4832-a92e-d7b03a5255b4" type="java.util.Map">
+		<result column="gameid" property="gameId"/>
+		<result column="SUM(hours_played)" property="sumHoursPlayed"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trainstation.mapper.TrainEntityMapper">
+    <resultMap id="TrainResultMap_7b317e22-b835-4529-ab17-9d046ba30545" type="com.trainstation.entity.TrainEntity">
+        <id column="Train_ID" property="trainId"/>
+        <result column="Name" property="name"/>
+        <result column="Time" property="time"/>
+        <result column="Service" property="service"/>
+    </resultMap>
+
+    <select id="findTrainsByIds_07d26fd6-9154-4541-addd-ccf4f1705f4c" parameterType="java.util.List" resultMap="TrainResultMap_7b317e22-b835-4529-ab17-9d046ba30545">
+        SELECT
+            Train_ID, Name, Time, Service
+        FROM
+            train
+        WHERE
+            Train_ID IN
+        <foreach close=")" collection="list" item="id" open="(" separator=",">
+            #{id}
+        </foreach>
+    </select>
+</mapper>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.baseball1.mapper.PlayerEntityMapper">
+    <resultMap id="PlayerWithDetailsResultMap_ee6ea81d-a9e4-4f77-82a4-25af7f341aa6" type="com.baseball1.entity.PlayerEntity">
+        <id column="p_player_id" property="playerId"/>
+        <result column="p_name_first" property="nameFirst"/>
+        <result column="p_name_last" property="nameLast"/>
+        <result column="p_birth_country" property="birthCountry"/>
+        <result column="p_debut" property="debut"/>
+        <collection ofType="com.baseball1.entity.PlayerAwardEntity" property="playerAwardList">
+            <id column="pa_player_id" property="playerId"/>
+            <id column="pa_award_id" property="awardId"/>
+            <id column="pa_year" property="year"/>
+            <result column="pa_league_id" property="leagueId"/>
+        </collection>
+        <collection ofType="com.baseball1.entity.BattingEntity" property="battingList">
+            <id column="b_player_id" property="playerId"/>
+            <id column="b_year" property="year"/>
+            <id column="b_stint" property="stint"/>
+            <result column="b_team_id" property="teamId"/>
+            <result column="b_hr" property="hr"/>
+            <result column="b_rbi" property="rbi"/>
+            <result column="b_h" property="h"/>
+        </collection>
+    </resultMap>
+
+    <select id="findPlayersWithAwardsAndBattingByIds_f580b096-5c8f-43f3-996a-3d688dbf059f" parameterType="map" resultMap="PlayerWithDetailsResultMap_ee6ea81d-a9e4-4f77-82a4-25af7f341aa6">
+        SELECT 
+            p.player_id as p_player_id,
+            p.name_first as p_name_first,
+            p.name_last as p_name_last,
+            p.birth_country as p_birth_country,
+            p.debut as p_debut,
+            pa.player_id as pa_player_id, pa.award_id as pa_award_id, pa.year as pa_year, pa.league_id as pa_league_id,
+            b.player_id as b_player_id, b.year as b_year, b.stint as b_stint, b.team_id as b_team_id, b.hr as b_hr, b.rbi as b_rbi, b.h as b_h
+        FROM 
+            player p
+        LEFT JOIN player_award pa ON p.player_id = pa.player_id
+        LEFT JOIN batting b ON p.player_id = b.player_id
+        <where>
+            <if test="playerIds != null and !playerIds.isEmpty()">
+                p.player_id IN
+                <foreach close=")" collection="playerIds" item="item" open="(" separator=",">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="birthCountry != null and birthCountry != ''">
+                AND p.birth_country = #{birthCountry}
+            </if>
+        </where>
+        ORDER BY p.name_last, pa.year DESC, b.year DESC
+    </select>
+</mapper>

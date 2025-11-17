@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chinook1.mapper.CustomerMapper">
+    <select id="getEmployeeCityByCustomerPostalCode_32660f41-a55b-4596-9015-8efd9898828f" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT T2.City
+        FROM CUSTOMER AS T1
+        JOIN EMPLOYEE AS T2
+        ON T1.SupportRepId = T2.EmployeeId
+        WHERE T1.PostalCode = #{postalCode}
+    </select>
+</mapper>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.manufactory1.mapper.ManufacturersMapper">
+
+  <select id="findCompaniesNotMakingDVDDrive_50bd9a47-8568-4682-beff-10d66588460c" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT name FROM manufacturers
+    EXCEPT
+    SELECT T2.name FROM products AS T1 JOIN manufacturers AS T2 ON T1.Manufacturer  =  T2.code
+    WHERE T1.name = #{productName}
+  </select>
+
+</mapper>

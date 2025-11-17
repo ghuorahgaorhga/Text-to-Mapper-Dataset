@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoctemplatemgt.mapper.TemplatesMapper">
+	
+    
+	<select id="getMinVersionAndTemplateType_4beaf31e-73ac-44b2-b637-712fb9bc7aaf" resultMap="getMinVersionAndTemplateTypeMap_f0843fe3-4099-42e2-93f3-327c783ea594">
+        SELECT MIN(version_number), template_type_code
+        FROM Templates
+    </select>
+	
+
+	<resultMap id="getMinVersionAndTemplateTypeMap_f0843fe3-4099-42e2-93f3-327c783ea594" type="java.util.Map">
+		<result column="MIN(version_number)" property="minVersionNumber"/>
+		<result column="template_type_code" property="templateTypeCode"/>
+	</resultMap>
+</mapper>

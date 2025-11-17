@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocsandepenses.mapper.DocumentMapper">
+  <resultMap id="getDocumentDetailsMap_2a0a49ba-19ba-493a-b603-4245b83b2efa" type="com.credocsandepenses.entity.DocumentsEntity">
+    <result column="document_date" property="documentDate"/>
+    <association javaType="com.credocsandepenses.entity.RefDocumentTypesEntity" property="refDocumentTypesEntity">
+      <result column="document_type_name" property="documentTypeName"/>
+      <result column="document_type_description" property="documentTypeDescription"/>
+
+    </association>
+  </resultMap>
+
+  <select id="getDocumentDetails_fabbe97f-a7d8-435d-aaa9-d9734661230f" resultMap="getDocumentDetailsMap_2a0a49ba-19ba-493a-b603-4245b83b2efa">
+    SELECT T1.document_type_name, T1.document_type_description, T2.document_date
+    FROM Ref_document_types AS T1 
+    JOIN Documents AS T2 ON T1.document_type_code = T2.document_type_code
+  </select>
+</mapper>

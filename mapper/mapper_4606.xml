@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.onlineexams.mapper.StudentsMapper">
+
+    <resultMap id="selectAllStudentsMap_a1b25b77-3fba-4fc7-b519-ff3d29b7ecfd" type="com.onlineexams.entity.StudentsEntity">
+        <id column="Student_Id" property="studentId"/>
+        <result column="First_Name" property="firstName"/>
+        <result column="Middle_Name" property="middleName"/>
+        <result column="Last_Name" property="lastName"/>
+        <result column="Gender_Mfu" property="genderMfu"/>
+        <result column="Student_Address" property="studentAddress"/>
+        <result column="Email_Adress" property="emailAdress"/>
+        <result column="Cell_Mobile_Phone" property="cellMobilePhone"/>
+        <result column="Home_Phone" property="homePhone"/>
+    </resultMap>
+
+    <select id="selectAllStudents_fab0c991-08ee-4410-b7cd-5cf9b9f92401" resultMap="selectAllStudentsMap_a1b25b77-3fba-4fc7-b519-ff3d29b7ecfd">
+        SELECT * FROM Students
+    </select>
+    
+
+</mapper>

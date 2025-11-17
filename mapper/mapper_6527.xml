@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ridingclub.mapper.PlayerMapper">
+    <resultMap id="PlayerResultMap_5879bf8e-aaf9-4e02-a084-814cf914be97" type="com.ridingclub.entity.PlayerEntity">
+        <id column="Player_ID" property="playerId"/>
+        <result column="Sponsor_name" property="sponsorName"/>
+        <result column="Player_name" property="playerName"/>
+        <result column="Gender" property="gender"/>
+        <result column="Residence" property="residence"/>
+        <result column="Occupation" property="occupation"/>
+        <result column="Votes" property="votes"/>
+        <result column="Rank" property="rank"/>
+    </resultMap>
+
+    <select id="findPlayersByCriteria_93a1cc3c-edb4-43f9-8eda-7691e05fb993" parameterType="map" resultMap="PlayerResultMap_5879bf8e-aaf9-4e02-a084-814cf914be97">
+        SELECT
+            Player_ID, Sponsor_name, Player_name, Gender, Residence, Occupation, Votes, Rank
+        FROM player
+        <where>
+            <if test="sponsorName != null and sponsorName != ''">
+                Sponsor_name = #{sponsorName}
+            </if>
+            <if test="gender != null and gender != ''">
+                AND Gender = #{gender}
+            </if>
+            <if test="minVotes != null">
+                AND Votes &gt; #{minVotes}
+            </if>
+        </where>
+        ORDER BY Votes DESC
+    </select>
+</mapper>

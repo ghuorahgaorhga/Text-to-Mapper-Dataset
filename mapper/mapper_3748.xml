@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.drivingschool.mapper.LessonsMapper">
+    <select id="getLessonsByStaff_73735c8b-8286-4789-ac87-0c0f912e5aaa" parameterType="java.util.Map" resultType="java.lang.Integer">
+        SELECT T1.lesson_id 
+        FROM Lessons AS T1 
+        JOIN Staff AS T2 ON T1.staff_id = T2.staff_id 
+        WHERE 
+            T2.first_name = #{firstName} 
+            AND T2.last_name = #{lastName} 
+            AND T2.nickname LIKE '%' || #{nicknameHint} || '%';
+    </select>
+</mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocandcollections.mapper.CollectionsMapper">
+    <select id="listAllCollectionNames_2665963b-3b01-4da3-a54d-eabb692a3a86" resultType="java.lang.String">
+        SELECT Collection_Name FROM Collections;
+    </select>
+</mapper>

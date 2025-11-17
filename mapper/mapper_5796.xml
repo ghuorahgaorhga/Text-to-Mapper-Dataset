@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.twitter1.mapper.UserProfilesEntityMapper">
+    <resultMap id="BaseUserProfileMap_c7bc464c-d2f4-49d5-ad81-7e19161abc18" type="com.twitter1.entity.UserProfilesEntity">
+        <id column="uid" property="uid"/>
+        <result column="name" property="name"/>
+        <result column="email" property="email"/>
+    </resultMap>
+
+    <select id="findUsersByUidList_b2cc992a-659b-430a-8141-dadcfa9c7d4c" parameterType="map" resultMap="BaseUserProfileMap_c7bc464c-d2f4-49d5-ad81-7e19161abc18">
+        SELECT
+            uid, name, email
+        FROM
+            user_profiles
+        WHERE
+            uid IN
+            <foreach close=")" collection="uidList" item="userId" open="(" separator=",">
+                #{userId}
+            </foreach>
+    </select>
+</mapper>

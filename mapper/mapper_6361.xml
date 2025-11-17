@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackingsharetransactions.mapper.TransactionsMapper">
+    <resultMap id="PurchaseTransactionWithDetailsMap_652b14b0-e1de-4b09-a03f-31a2591f632c" type="com.trackingsharetransactions.entity.TransactionsEntity">
+        <id column="trans_id" property="transactionId"/>
+        <result column="trans_date" property="dateOfTransaction"/>
+        <result column="trans_amount" property="amountOfTransaction"/>
+        <association javaType="com.trackingsharetransactions.entity.PurchasesEntity" property="purchasesEntity">
+            <id column="pur_trans_id" property="purchaseTransactionId"/>
+            <result column="pur_details" property="purchaseDetails"/>
+        </association>
+        <collection ofType="com.trackingsharetransactions.entity.LotsEntity" property="lotsList">
+            <id column="lot_id" property="lotId"/>
+            <result column="lot_details" property="lotDetails"/>
+        </collection>
+    </resultMap>
+
+    <select id="findAllPurchasesWithDetails_51c41063-aded-44f7-993e-353a3af95e98" resultMap="PurchaseTransactionWithDetailsMap_652b14b0-e1de-4b09-a03f-31a2591f632c">
+        SELECT
+            t.transaction_id as trans_id,
+            t.date_of_transaction as trans_date,
+            t.amount_of_transaction as trans_amount,
+            p.purchase_transaction_id as pur_trans_id,
+            p.purchase_details as pur_details,
+            l.lot_id,
+            l.lot_details
+        FROM
+            Transactions t
+        JOIN
+            Purchases p ON t.transaction_id = p.purchase_transaction_id
+        LEFT JOIN
+            Transactions_Lots tl ON t.transaction_id = tl.transaction_id
+        LEFT JOIN
+            Lots l ON tl.lot_id = l.lot_id
+        WHERE
+            t.transaction_type_code = 'PUR'
+    </select>
+</mapper>

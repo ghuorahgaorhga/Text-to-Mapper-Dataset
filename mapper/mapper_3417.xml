@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandaddresses.mapper.CustomersMapper">
+    
+  
+    <select id="getLatestActiveToDateByName_6a0447ff-e433-441c-ac2a-3d97ed76dcd1" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT max(t2.active_to_date) 
+    FROM customers AS t1 
+    JOIN customer_contact_channels AS t2 
+    ON t1.customer_id = t2.customer_id 
+    WHERE t1.customer_name = #{customerName}
+  </select>
+</mapper>

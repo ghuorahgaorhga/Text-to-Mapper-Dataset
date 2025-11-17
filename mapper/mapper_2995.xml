@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.manufactory1.mapper.ProductsMapper">
+    <resultMap id="selectProductsByPriceRangeMap_f37697ae-2ea7-4fb4-b133-25b6723c07c1" type="com.manufactory1.entity.ProductsEntity">
+        <result column="Code" property="code"/>
+        <result column="Name" property="name"/>
+        <result column="Price" property="price"/>
+        <result column="Manufacturer" property="manufacturer"/>
+    </resultMap>
+    
+    <select id="selectProductsByPriceRange_8e4d6d0a-e79e-4955-aace-ee997dc8def0" parameterType="java.util.Map" resultMap="selectProductsByPriceRangeMap_f37697ae-2ea7-4fb4-b133-25b6723c07c1">
+        SELECT * FROM products WHERE price BETWEEN #{minPrice} AND #{maxPrice}
+    </select>
+    
+
+</mapper>

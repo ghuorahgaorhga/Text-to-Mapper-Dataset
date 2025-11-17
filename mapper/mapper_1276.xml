@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoccontrolsystems.mapper.CirculationHistoryMapper">
+	
+
+    
+	<select id="getEmployeeCountByDocument_779ea22e-2971-4dcc-ac2e-50abee67ca0d" resultMap="getEmployeeCountByDocumentMap_6ebff85d-dea0-40ba-96e8-e10d637b4d94">
+        SELECT document_id, count(DISTINCT employee_id)
+        FROM Circulation_History
+        GROUP BY document_id
+    </select>
+	
+
+	<resultMap id="getEmployeeCountByDocumentMap_6ebff85d-dea0-40ba-96e8-e10d637b4d94" type="java.util.Map">
+		<result column="document_id" property="documentId"/>
+		<result column="count(DISTINCT employee_id)" property="employeeCount"/>
+	</resultMap>
+</mapper>

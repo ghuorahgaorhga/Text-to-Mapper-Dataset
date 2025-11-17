@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wrestler.mapper.WrestlerMapper">
+    <select id="selectWrestlersNotEliminated_eca2e115-3fd9-47a5-9970-82d421c593ea" resultType="java.lang.String">
+        SELECT Name FROM wrestler 
+        WHERE Wrestler_ID NOT IN 
+        (SELECT Wrestler_ID FROM elimination)
+    </select>
+</mapper>

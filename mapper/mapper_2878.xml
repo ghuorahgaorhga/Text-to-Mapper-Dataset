@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.device.mapper.DeviceMapper">
+    <select id="listCarriersOfDevicesNotInStock_1df83a74-1f1a-4824-83e4-6b83fc926240" resultType="java.lang.String">
+        SELECT Carrier FROM device WHERE Device_ID NOT IN (SELECT Device_ID FROM stock)
+    </select>
+</mapper>

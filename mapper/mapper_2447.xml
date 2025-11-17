@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.club1.mapper.ClubMapper">
+    <select id="countClubsByLocation_f3bea078-f2b2-4536-9ed3-8ca6fd9fd51b" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT count(*) FROM club WHERE clublocation = #{location}
+    </select>
+</mapper>

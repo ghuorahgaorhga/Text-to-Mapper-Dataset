@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yelp.mapper.ReviewMapper">
+    <resultMap id="ReviewWithBusinessAndUserMap_fb5b620b-a107-40f9-a76b-616a354f404f" type="com.yelp.entity.ReviewEntity">
+        <id column="r_rid" property="rid"/>
+        <result column="r_text" property="text"/>
+        <result column="r_rating" property="rating"/>
+        <association javaType="com.yelp.entity.BusinessEntity" property="businessEntity">
+            <id column="b_bid" property="bid"/>
+            <result column="b_name" property="name"/>
+        </association>
+        <association javaType="com.yelp.entity.UserEntity" property="userEntity">
+            <id column="u_uid" property="uid"/>
+            <result column="u_name" property="name"/>
+        </association>
+    </resultMap>
+    
+    <select id="findReviewsByBusinessIds_9daed528-35a1-4271-be83-9b28f2814731" parameterType="map" resultMap="ReviewWithBusinessAndUserMap_fb5b620b-a107-40f9-a76b-616a354f404f">
+        SELECT
+            r.rid as r_rid, r.text as r_text, r.rating as r_rating,
+            b.bid as b_bid, b.name as b_name,
+            u.uid as u_uid, u.name as u_name
+        FROM review r
+        JOIN business b ON r.business_id = b.business_id
+        JOIN user u ON r.user_id = u.user_id
+        WHERE r.business_id IN
+        <foreach close=")" collection="businessIds" item="id" open="(" separator=",">
+            #{id}
+        </foreach>
+        <if test="minRating != null">
+            AND r.rating &gt;= #{minRating}
+        </if>
+    </select>
+</mapper>

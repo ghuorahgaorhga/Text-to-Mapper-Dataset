@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tvshow.mapper.TvChannelMapper">
+    <resultMap id="ChannelResultMap_bb00b8b2-7b11-4856-8f21-3a88511427b0" type="com.tvshow.entity.TvChannelEntity">
+        <id column="id" property="id"/>
+        <result column="series_name" property="seriesName"/>
+        <result column="Country" property="country"/>
+        <result column="Language" property="language"/>
+    </resultMap>
+
+    <select id="findChannelsByIds_763d9cec-c8a7-4d50-9c24-c6852c367009" parameterType="java.util.List" resultMap="ChannelResultMap_bb00b8b2-7b11-4856-8f21-3a88511427b0">
+        SELECT
+            id, series_name, Country, Language
+        FROM
+            TV_Channel
+        WHERE
+            id IN
+        <foreach close=")" collection="list" item="channelId" open="(" separator=",">
+            #{channelId}
+        </foreach>
+    </select>
+</mapper>

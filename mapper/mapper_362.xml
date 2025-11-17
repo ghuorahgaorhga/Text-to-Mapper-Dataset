@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.journalcommittee.mapper.JournalCommitteeMapper">
+  <resultMap id="selectEditorsAndThemesMap_57f86692-f4e1-4826-976b-ea1b3f158880" type="com.journalcommittee.entity.JournalCommitteeEntity">
+    <association javaType="com.journalcommittee.entity.EditorEntity" property="editorEntity">
+      <result column="Name" property="name"/>
+    </association>
+    <association javaType="com.journalcommittee.entity.JournalEntity" property="journalEntity">
+      <result column="Theme" property="theme"/>
+    </association>
+  </resultMap>
+  <select id="selectEditorsAndThemes_06d61835-a763-42e6-9c6e-7301c7831aff" resultMap="selectEditorsAndThemesMap_57f86692-f4e1-4826-976b-ea1b3f158880">
+    SELECT T2.Name , T3.Theme
+    FROM journal_committee AS T1
+    JOIN editor AS T2 ON T1.Editor_ID = T2.Editor_ID
+    JOIN journal AS T3 ON T1.Journal_ID = T3.Journal_ID
+  </select>
+
+</mapper>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.schoolfinance.mapper.BudgetMapper">
+
+    <select id="getTotalBudgetBySchoolName_ade19367-594d-45fb-aa07-4fca99e9ff03" parameterType="java.lang.String" resultType="java.lang.Double">
+        SELECT sum(T1.budgeted) 
+        FROM budget AS T1 
+        JOIN school AS T2 ON T1.school_id = T2.school_id 
+        WHERE T2.school_name = #{schoolName}
+    </select>
+
+</mapper>

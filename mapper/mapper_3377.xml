@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.game1.mapper.SportsinfoMapper">
+  <select id="selectStudentIDsWithMoreThan10HoursPerWeek_6924a800-f9a0-423f-ac1e-1d4259b0af38" resultType="java.lang.Integer">
+    SELECT StuID
+    FROM Sportsinfo
+    GROUP BY StuID
+    HAVING SUM(hoursPerWeek) &gt; 10
+  </select>
+</mapper>

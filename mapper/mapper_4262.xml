@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pokerplayer.mapper.PokerPlayerMapper">
+    
+    
+    <select id="listFinalTablesAndBestFinishes_33996d0e-8785-436b-bc39-8753c54563f8" resultMap="listFinalTablesAndBestFinishesMap_d333124f-06e5-4ecb-a2a1-dc3191052ba4">
+        SELECT Final_Table_Made , Best_Finish 
+        FROM poker_player
+    </select>
+    
+
+    <resultMap id="listFinalTablesAndBestFinishesMap_d333124f-06e5-4ecb-a2a1-dc3191052ba4" type="com.pokerplayer.entity.PokerPlayerEntity">
+        <result column="Final_Table_Made" property="finalTableMade"/>
+        <result column="Best_Finish" property="bestFinish"/>
+    </resultMap>
+</mapper>

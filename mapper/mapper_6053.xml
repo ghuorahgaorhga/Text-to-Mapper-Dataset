@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.formula1.mapper.DriversEntityMapper">
+    <resultMap id="DriverWithPitstopsMap_6d3b4d36-afe1-479a-9296-609fa60bd91b" type="com.formula1.entity.DriversEntity">
+        <id column="d_driverId" property="driverId"/>
+        <result column="d_forename" property="forename"/>
+        <result column="d_surname" property="surname"/>
+        <result column="d_nationality" property="nationality"/>
+        <collection ofType="com.formula1.entity.PitstopsEntity" property="pitstopsList">
+            <result column="p_raceId" property="raceId"/>
+            <result column="p_stop" property="stop"/>
+            <result column="p_lap" property="lap"/>
+            <result column="p_duration" property="duration"/>
+        </collection>
+    </resultMap>
+
+    <select id="findDriversAndPitstops_a5d816ae-c29e-450c-9f56-3b31a50441bc" parameterType="map" resultMap="DriverWithPitstopsMap_6d3b4d36-afe1-479a-9296-609fa60bd91b">
+        SELECT 
+            d.driverId as d_driverId, 
+            d.forename as d_forename, 
+            d.surname as d_surname, 
+            d.nationality as d_nationality,
+            p.raceId as p_raceId, 
+            p.stop as p_stop, 
+            p.lap as p_lap, 
+            p.duration as p_duration
+        FROM drivers d
+        LEFT JOIN pitstops p ON d.driverId = p.driverId
+        <where>
+            <if test="nationality != null and nationality != ''">
+                d.nationality = #{nationality}
+            </if>
+            <if test="raceIds != null and !raceIds.isEmpty()">
+                AND p.raceId IN
+                <foreach close=")" collection="raceIds" item="id" open="(" separator=",">
+                    #{id}
+                </foreach>
+            </if>
+        </where>
+        ORDER BY d.surname, p.raceId, p.stop
+    </select>
+</mapper>

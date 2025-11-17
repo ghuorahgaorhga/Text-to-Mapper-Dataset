@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.scientist1.mapper.AssignedtoMapper">
+    
+    
+    <select id="getScientistsOfLongestProject_1401f6e1-def1-40a9-be9e-7bc1a3ba1040" resultMap="getScientistsOfLongestProjectMap_f02657da-f03f-4964-9dc3-8cf7ef735c54">
+        SELECT T3.ssn , T3.name
+        FROM assignedto AS T1
+        JOIN projects AS T2 ON T1.project = T2.code
+        JOIN scientists AS T3 ON T1.scientist = T3.ssn
+        WHERE T2.hours  = (SELECT max(hours) FROM projects)
+    </select>
+    
+
+    <resultMap id="getScientistsOfLongestProjectMap_f02657da-f03f-4964-9dc3-8cf7ef735c54" type="com.scientist1.entity.ScientistsEntity">
+        <result column="ssn" property="ssn"/>
+        <result column="name" property="name"/>
+    </resultMap>
+</mapper>

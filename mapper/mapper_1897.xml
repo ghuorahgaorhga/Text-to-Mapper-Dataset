@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college1.mapper.ClassMapper">
+	
+    
+	<select id="findClassesByRoomCount_9ba2a3ca-e29a-405b-ba5b-d9f57ee53b1c" parameterType="java.lang.Integer" resultMap="findClassesByRoomCountMap_b82d667c-ba8d-4019-a552-ddb9302a4edd">
+        SELECT count(*), class_room
+        FROM CLASS 
+        GROUP BY class_room 
+        HAVING count(*) &gt;= #{minimumClassCount}
+    </select>
+	
+
+	<resultMap id="findClassesByRoomCountMap_b82d667c-ba8d-4019-a552-ddb9302a4edd" type="java.util.Map">
+		<result column="count(*)" property="classCount"/>
+		<result column="class_room" property="classRoom"/>
+	</resultMap>
+</mapper>

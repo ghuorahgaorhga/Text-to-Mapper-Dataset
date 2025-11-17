@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocandcollections.mapper.DocumentObjectsEntityMapper">
+    <select id="findDocumentsByOwnersInBatch_adef6359-3bfa-4f7a-af0f-6b5ae1c4bcad" parameterType="java.util.List" resultType="com.credocandcollections.entity.DocumentObjectsEntity">
+        SELECT
+            Document_Object_ID as documentObjectId,
+            Owner as owner,
+            Description as description
+        FROM
+            Document_Objects
+        WHERE
+            Owner IN
+        <foreach close=")" collection="list" item="ownerName" open="(" separator=",">
+            #{ownerName}
+        </foreach>
+    </select>
+</mapper>

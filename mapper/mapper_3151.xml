@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swimming.mapper.SwimmerMapper">
+
+  <select id="getSwimmersWithWinAndLoss_1afdbbc5-22b9-4796-ba0b-68c941395a38" parameterType="java.util.Map" resultType="java.lang.String">
+    SELECT t1.name
+    FROM swimmer AS t1
+    JOIN record AS t2 ON t1.id = t2.swimmer_id
+    WHERE t2.RESULT = #{resultWin}
+    INTERSECT
+    SELECT t1.name
+    FROM swimmer AS t1
+    JOIN record AS t2 ON t1.id = t2.swimmer_id
+    WHERE t2.RESULT = #{resultLoss}
+  </select>
+
+</mapper>

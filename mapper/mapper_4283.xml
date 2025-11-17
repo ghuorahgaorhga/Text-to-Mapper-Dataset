@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.voter1.mapper.AreaCodeStateMapper">
+	
+  
+	<select id="getMaxAndMinAreaCode_af16f9d1-35d9-44c6-8d8e-4e6bea83988f" resultMap="getMaxAndMinAreaCodeMap_388c7b2c-c0d8-4863-b3b1-b3e4af1f2785">
+    SELECT max(area_code), min(area_code) FROM area_code_state
+  </select>
+	
+
+	<resultMap id="getMaxAndMinAreaCodeMap_388c7b2c-c0d8-4863-b3b1-b3e4af1f2785" type="java.util.Map">
+		<result column="max(area_code)" property="maxAreaCode"/>
+		<result column="min(area_code)" property="minAreaCode"/>
+	</resultMap>
+</mapper>

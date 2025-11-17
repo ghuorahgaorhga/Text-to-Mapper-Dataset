@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.courseteach.mapper.TeacherMapper">
+    <select id="countTeachers_a848bd33-7c30-4279-a747-a4c69a8eb061" resultType="java.lang.Integer">
+        SELECT count(*) FROM teacher
+    </select>
+</mapper>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college3.mapper.EnrolledInMapper">
+	
+    
+	<select id="getMaxAndMinGradePointByCity_9d1f0c46-bb6d-4292-b075-b0c359b3745c" parameterType="java.lang.String" resultMap="getMaxAndMinGradePointByCityMap_ffd0ee3d-5a81-4152-9684-d43f1e30e24d">
+        SELECT max(T2.gradepoint), min(T2.gradepoint) 
+        FROM ENROLLED_IN AS T1 
+        JOIN GRADECONVERSION AS T2 
+        JOIN STUDENT AS T3 
+        ON T1.Grade = T2.lettergrade 
+        AND T1.StuID = T3.StuID 
+        WHERE T3.city_code = #{cityCode}
+    </select>
+	
+
+	<resultMap id="getMaxAndMinGradePointByCityMap_ffd0ee3d-5a81-4152-9684-d43f1e30e24d" type="java.util.Map">
+		<result column="max(T2.gradepoint)" property="maxGradepoint"/>
+		<result column="min(T2.gradepoint)" property="minGradepoint"/>
+	</resultMap>
+</mapper>

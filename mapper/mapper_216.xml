@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight1.mapper.EmployeeMapper">
+    
+
+  
+    <select id="selectMaxSalaryEmployee_5cae979e-7212-459c-9d04-71e7b4608f34" resultMap="selectMaxSalaryEmployeeMap_b8401af9-26a4-4745-9b69-89912bc9bec9">
+    SELECT eid, name
+    FROM Employee
+    ORDER BY salary DESC
+    LIMIT 1
+  </select>
+    
+
+
+    <resultMap id="selectMaxSalaryEmployeeMap_b8401af9-26a4-4745-9b69-89912bc9bec9" type="com.flight1.entity.EmployeeEntity">
+        <result column="eid" property="eid"/>
+        <result column="name" property="name"/>
+    </resultMap>
+</mapper>

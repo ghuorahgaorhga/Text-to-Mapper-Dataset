@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credramaworkshopgroups.mapper.PerformersEntityMapper">
+    <resultMap id="PerformerWithAddressResultMap_227887bf-6181-4215-b691-ad01f98f39be" type="com.credramaworkshopgroups.entity.PerformersEntity">
+        <id column="performer_id" property="performerId"/>
+        <result column="performer_name" property="customerName"/>
+        <result column="performer_phone" property="customerPhone"/>
+        <result column="performer_email" property="customerEmailAddress"/>
+        <association javaType="com.credramaworkshopgroups.entity.AddressesEntity" property="addressesEntity">
+            <id column="address_id" property="addressId"/>
+            <result column="line_1" property="line1"/>
+            <result column="city_town" property="cityTown"/>
+        </association>
+    </resultMap>
+
+    <select id="findPerformersByCriteria_a5909eec-221c-404b-b49b-8dbc68b1733c" parameterType="map" resultMap="PerformerWithAddressResultMap_227887bf-6181-4215-b691-ad01f98f39be">
+        SELECT
+            p.Performer_ID as performer_id,
+            p.Customer_Name as performer_name,
+            p.Customer_Phone as performer_phone,
+            p.Customer_Email_Address as performer_email,
+            a.Address_ID as address_id,
+            a.Line_1 as line_1,
+            a.City_Town as city_town
+        FROM
+            Performers p
+        LEFT JOIN Addresses a ON p.Address_ID = a.Address_ID
+        <where>
+            <if test="customerName != null and customerName != ''">
+                p.Customer_Name = #{customerName}
+            </if>
+            <if test="customerPhone != null and customerPhone != ''">
+                AND p.Customer_Phone = #{customerPhone}
+            </if>
+        </where>
+    </select>
+</mapper>

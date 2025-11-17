@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college2.mapper.InstructorMapper">
+    
+  
+    <select id="selectInstructorsByDeptAndSalary_ae0f77da-c843-465b-8f91-2b6e003ec738" parameterType="com.college2.entity.InstructorEntity" resultType="java.lang.String">
+    SELECT name FROM instructor WHERE dept_name = #{deptName} AND salary &gt; #{salary}
+  </select>
+
+</mapper>

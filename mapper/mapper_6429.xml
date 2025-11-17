@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chinook1.mapper.EmployeeEntityMapper">
+    <resultMap id="EmployeeWithHierarchyAndCustomers_dff54cb6-22d4-45c0-9b7d-399ab41d763b" type="com.chinook1.entity.EmployeeEntity">
+        <id column="emp_id" property="employeeId"/>
+        <result column="emp_firstName" property="firstName"/>
+        <result column="emp_lastName" property="lastName"/>
+        <result column="emp_title" property="title"/>
+        <association column="emp_reportsTo" property="employeeEntity" select="findSimpleEmployeeById_c836a350-1214-4c6b-a1cd-43901b6fc1fd"/>
+        <collection ofType="com.chinook1.entity.CustomerEntity" property="customerList">
+            <id column="cust_id" property="customerId"/>
+            <result column="cust_firstName" property="firstName"/>
+            <result column="cust_lastName" property="lastName"/>
+        </collection>
+    </resultMap>
+    
+    <select id="findSimpleEmployeeById_c836a350-1214-4c6b-a1cd-43901b6fc1fd" resultType="com.chinook1.entity.EmployeeEntity">
+        SELECT EmployeeId as employeeId, FirstName as firstName, LastName as lastName, Title as title
+        FROM Employee WHERE EmployeeId = #{id}
+    </select>
+
+    <select id="findEmployeesByHireDate_6ceba9c1-5a6d-4261-946d-825797d09fa4" parameterType="map" resultMap="EmployeeWithHierarchyAndCustomers_dff54cb6-22d4-45c0-9b7d-399ab41d763b">
+        SELECT 
+            e.EmployeeId as emp_id, e.FirstName as emp_firstName, e.LastName as emp_lastName, e.Title as emp_title, e.ReportsTo as emp_reportsTo,
+            c.CustomerId as cust_id, c.FirstName as cust_firstName, c.LastName as cust_lastName
+        FROM Employee e
+        LEFT JOIN Customer c ON e.EmployeeId = c.SupportRepId
+        <where>
+            <if test="startDate != null">
+                e.HireDate &gt;= #{startDate}
+            </if>
+            <if test="endDate != null">
+                AND e.HireDate &lt;= #{endDate}
+            </if>
+        </where>
+    </select>
+</mapper>

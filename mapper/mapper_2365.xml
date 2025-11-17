@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.filmrank.mapper.FilmMarketEstimationMapper">
+    <resultMap id="getLowAndHighEstimatesMap_e23f690f-20a0-4540-8145-1b056f8c7324" type="com.filmrank.entity.FilmMarketEstimationEntity">
+        <result column="Low_Estimate" property="lowEstimate"/>
+        <result column="High_Estimate" property="highEstimate"/>
+    </resultMap>
+    <select id="getLowAndHighEstimates_01147112-c521-41e2-ad92-9040639cfc87" resultMap="getLowAndHighEstimatesMap_e23f690f-20a0-4540-8145-1b056f8c7324">
+        SELECT Low_Estimate, High_Estimate FROM film_market_estimation
+    </select>
+</mapper>

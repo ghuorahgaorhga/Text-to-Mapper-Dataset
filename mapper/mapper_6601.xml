@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.art1.mapper.ArtistsEntityMapper">
+    <resultMap id="ArtistWithFilteredPaintingsResultMap_98fe09da-63d4-436d-9b09-6c47fe1bceb9" type="com.art1.entity.ArtistsEntity">
+        <id column="artistID" property="artistID"/>
+        <result column="lname" property="lname"/>
+        <result column="fname" property="fname"/>
+        <collection column="{artistId=artistID}" ofType="com.art1.entity.PaintingsEntity" property="paintingsList" select="selectFilteredPaintingsForArtist_4e689dee-02f2-4690-ba9f-80e8efe61656"/>
+    </resultMap>
+
+    <select id="findArtistWithFilteredPaintings_045ade3c-49ad-450f-9390-12091bedc0de" parameterType="map" resultMap="ArtistWithFilteredPaintingsResultMap_98fe09da-63d4-436d-9b09-6c47fe1bceb9">
+        SELECT
+            artistID, lname, fname
+        FROM
+            Artists
+        WHERE lname = #{lastName}
+    </select>
+
+    <select id="selectFilteredPaintingsForArtist_4e689dee-02f2-4690-ba9f-80e8efe61656" parameterType="map" resultType="com.art1.entity.PaintingsEntity">
+        SELECT
+            paintingID, title, year, medium
+        FROM
+            Paintings
+        WHERE
+            painterID = #{artistId}
+            <if test="mediumFilter != null and mediumFilter != ''">
+                AND medium = #{mediumFilter}
+            </if>
+    </select>
+</mapper>

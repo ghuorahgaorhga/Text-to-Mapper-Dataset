@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.matchseason.mapper.MatchSeasonMapper">
+	
+    
+	<select id="selectPositionCount_a87c748d-354c-45b4-805e-3361445f2006" resultMap="selectPositionCountMap_c6d65b2e-f15f-4ced-a4cb-eb0aad29a0bf">
+        SELECT POSITION, COUNT(*)
+        FROM match_season 
+        GROUP BY POSITION
+    </select>
+	
+
+	<resultMap id="selectPositionCountMap_c6d65b2e-f15f-4ced-a4cb-eb0aad29a0bf" type="java.util.Map">
+		<result column="POSITION" property="position"/>
+		<result column="COUNT(*)" property="mathchCount"/>
+	</resultMap>
+</mapper>

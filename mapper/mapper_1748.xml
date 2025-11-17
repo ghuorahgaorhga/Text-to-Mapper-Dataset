@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sakila1.mapper.InventoryMapper">
+  <select id="countItemsInInventory_175d75e6-c049-4a58-866a-94fcb4d15977" parameterType="java.lang.Integer" resultType="java.lang.Integer">
+    SELECT count(*) FROM inventory WHERE store_id = #{storeId}
+  </select>
+</mapper>

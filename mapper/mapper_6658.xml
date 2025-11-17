@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.conference.mapper.StaffMapper">
+    <resultMap id="staffWithInstitutionMap_27e0cb84-9a16-41db-8b4b-ef81e2f7d0dc" type="com.conference.entity.StaffEntity">
+        <id column="staff_id" property="staffId"/>
+        <result column="staff_name" property="name"/>
+        <result column="staff_age" property="age"/>
+        <result column="staff_nationality" property="nationality"/>
+        <association javaType="com.conference.entity.InstitutionEntity" property="institutionEntity">
+            <id column="inst_id" property="institutionId"/>
+            <result column="inst_name" property="institutionName"/>
+            <result column="inst_location" property="location"/>
+        </association>
+    </resultMap>
+
+    <select id="findStaffWithInstitutionByRole_2e28b203-92e8-4c62-b5a1-6ea5936f1336" parameterType="java.lang.String" resultMap="staffWithInstitutionMap_27e0cb84-9a16-41db-8b4b-ef81e2f7d0dc">
+        SELECT
+            s.staff_ID as staff_id,
+            s.name as staff_name,
+            s.Age as staff_age,
+            s.Nationality as staff_nationality,
+            i.Institution_ID as inst_id,
+            i.Institution_Name as inst_name,
+            i.Location as inst_location
+        FROM
+            staff s
+        JOIN
+            institution i ON s.Institution_ID = i.Institution_ID
+        WHERE s.staff_ID IN (
+            SELECT cp.staff_ID FROM conference_participation cp
+            WHERE cp.role = #{role}
+        )
+    </select>
+</mapper>

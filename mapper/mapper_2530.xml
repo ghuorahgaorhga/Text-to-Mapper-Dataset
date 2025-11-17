@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.network2.mapper.PersonMapper">
+    <select id="getFriendsFromCity_77b46658-4f9d-44ec-b793-15cfc22589d6" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT T2.name
+        FROM Person AS T1
+        JOIN PersonFriend AS T2 ON T1.name = T2.friend
+        WHERE T1.city = #{city}
+    </select>
+</mapper>

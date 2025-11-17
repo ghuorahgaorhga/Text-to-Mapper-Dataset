@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocandcollections.mapper.DocumentMapper">
+    <select id="listDocumentsByOwner_cb1b8f8c-a439-4cda-a6d2-12753e2e9dab" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT t1.document_object_id 
+        FROM document_subset_members AS t1 
+        JOIN document_objects AS t2 ON t1.document_object_id = t2.document_object_id 
+        WHERE t2.owner = #{owner}
+    </select>
+</mapper>

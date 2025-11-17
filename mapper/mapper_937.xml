@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wedding.mapper.PeopleMapper">
+	
+    
+	<select id="selectPeopleCountByCountry_0dd50333-b179-4542-a66f-6e20f593abc2" resultMap="selectPeopleCountByCountryMap_41df76b1-7726-4a10-951b-ffea4a6057e2">
+        SELECT country ,  count(*)
+        FROM people 
+        GROUP BY country
+    </select>
+	
+
+	<resultMap id="selectPeopleCountByCountryMap_41df76b1-7726-4a10-951b-ffea4a6057e2" type="java.util.Map">
+		<result column="country" property="country"/>
+		<result column="count(*)" property="peopleCount"/>
+	</resultMap>
+</mapper>

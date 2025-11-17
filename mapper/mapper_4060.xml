@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.employeehireevaluation.mapper.ShopMapper">
+    <select id="findShopsNotHiringEmployees_d7de0ce2-e47a-4f64-8adb-f19bb968835b" resultType="java.lang.String">
+        SELECT name FROM shop 
+        WHERE shop_id NOT IN (SELECT shop_id FROM hiring)
+    </select>
+</mapper>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.carroadrace.mapper.DriverMapper">
+    <resultMap id="DriverWithRacesResultMap_d57bd86a-8895-482e-8497-3de4d3a1733c" type="com.carroadrace.entity.DriverEntity">
+        <id column="driver_id" property="driverId"/>
+        <result column="driver_name" property="driverName"/>
+        <result column="entrant" property="entrant"/>
+        <result column="constructor" property="constructor"/>
+        <result column="chassis" property="chassis"/>
+        <result column="engine" property="engine"/>
+        <result column="age" property="age"/>
+        <collection ofType="com.carroadrace.entity.RaceEntity" property="raceList">
+            <id column="race_road" property="road"/>
+            <result column="driver_id" property="driverId"/>
+            <result column="race_name" property="raceName"/>
+            <result column="pole_position" property="polePosition"/>
+            <result column="fastest_lap" property="fastestLap"/>
+            <result column="winning_driver" property="winningDriver"/>
+            <result column="winning_team" property="winningTeam"/>
+        </collection>
+    </resultMap>
+
+    <select id="findDriversWithRacesByAdvancedCriteria_23c60221-93d3-4d6b-8ff8-a917d29fe742" parameterType="map" resultMap="DriverWithRacesResultMap_d57bd86a-8895-482e-8497-3de4d3a1733c">
+        SELECT
+            d.Driver_ID AS driver_id,
+            d.Driver_Name AS driver_name,
+            d.Entrant AS entrant,
+            d.Constructor AS constructor,
+            d.Chassis AS chassis,
+            d.Engine AS engine,
+            d.Age AS age,
+            r.Road AS race_road,
+            r.Race_Name AS race_name,
+            r.Pole_Position AS pole_position,
+            r.Fastest_Lap AS fastest_lap,
+            r.Winning_driver AS winning_driver,
+            r.Winning_team AS winning_team
+        FROM
+            driver d
+        LEFT JOIN
+            race r ON d.Driver_ID = r.Driver_ID
+        <where>
+            <if test="entrant != null and entrant != ''">
+                d.Entrant = #{entrant}
+            </if>
+            <if test="constructor != null and constructor != ''">
+                AND d.Constructor = #{constructor}
+            </if>
+            <if test="driverName != null and driverName != ''">
+                AND d.Driver_Name LIKE '%' || #{driverName} || '%'
+            </if>
+        </where>
+        ORDER BY d.Driver_ID
+    </select>
+</mapper>

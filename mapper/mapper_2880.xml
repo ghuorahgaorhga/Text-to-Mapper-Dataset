@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credramaworkshopgroups.mapper.BookingsMapper">
+    <select id="countBookings_f7b01130-393b-4bc8-bb8e-5a97134a43dc" resultType="java.lang.Integer">
+        SELECT count(*) FROM BOOKINGS
+    </select>
+</mapper>

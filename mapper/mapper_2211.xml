@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.elearning.mapper.CourseMapper">
+
+    <select id="selectCoursesByTutorName_9a0a5480-d687-4911-8247-ecd249820be3" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT T2.course_name 
+        FROM Course_Authors_and_Tutors AS T1 
+        JOIN Courses AS T2 ON T1.author_id = T2.author_id 
+        WHERE T1.personal_name = #{personalName}
+    </select>
+</mapper>

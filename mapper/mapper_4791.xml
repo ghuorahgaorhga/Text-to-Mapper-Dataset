@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.book1.mapper.ClientMapper">
+    <select id="getCommonBookIsbnsOrderedByClients_ed629492-d99c-44e3-986b-7a8b05306d42" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT T2.isbn
+        FROM Orders AS T1
+        JOIN Books_Order AS T2 ON T1.idOrder = T2.idOrder
+        JOIN Client AS T3 ON T1.idClient = T3.idClient
+        WHERE T3.name = #{clientName1}
+        INTERSECT
+        SELECT T2.isbn
+        FROM Orders AS T1
+        JOIN Books_Order AS T2 ON T1.idOrder = T2.idOrder
+        JOIN Client AS T3 ON T1.idClient = T3.idClient
+        WHERE T3.name = #{clientName2}
+    </select>
+</mapper>

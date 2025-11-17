@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.apartmentrentals.mapper.ApartmentMapper">
+    <select id="selectDistinctAptNumberByBookingStatus_ff7a0ecc-0970-4dad-8c40-a57d157b7225" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT DISTINCT T2.apt_number 
+        FROM Apartment_Bookings AS T1 
+        JOIN Apartments AS T2 
+        ON T1.apt_id = T2.apt_id 
+        WHERE T1.booking_status_code = #{bookingStatusCode}
+    </select>
+</mapper>

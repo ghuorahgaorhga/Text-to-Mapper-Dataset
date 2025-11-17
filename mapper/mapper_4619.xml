@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandorders.mapper.ProductsMapper">
+    <select id="listAllProductNamesDescendingOrderByPrice_4256614a-8f19-4c27-ae0a-ae372ed74a94" resultType="java.lang.String">
+        SELECT product_name FROM Products ORDER BY product_price DESC
+    </select>
+</mapper>

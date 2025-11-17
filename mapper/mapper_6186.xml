@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.machinerepair.mapper.MachineMapper">
+    <resultMap id="MachineWithRepairHistory_af64d698-fff2-44cf-a914-b24cd5f5ce25" type="com.machinerepair.entity.MachineEntity">
+        <id column="machine_id" property="machineId"/>
+        <result column="making_year" property="makingYear"/>
+        <result column="machine_series" property="machineSeries"/>
+        <collection ofType="com.machinerepair.entity.RepairEntity" property="repairList">
+            <id column="repair_id" property="repairId"/>
+            <result column="repair_name" property="name"/>
+            <result column="launch_date" property="launchDate"/>
+            <collection ofType="com.machinerepair.entity.TechnicianEntity" property="technicianList">
+                <id column="technician_id" property="technicianId"/>
+                <result column="technician_name" property="name"/>
+            </collection>
+        </collection>
+    </resultMap>
+    <select id="findMachineWithRepairHistory_59a867b1-d109-45d3-97e1-1382638baec7" parameterType="java.lang.Integer" resultMap="MachineWithRepairHistory_af64d698-fff2-44cf-a914-b24cd5f5ce25">
+        SELECT
+            m.Machine_ID as machine_id,
+            m.Making_Year as making_year,
+            m.Machine_series as machine_series,
+            r.repair_ID as repair_id,
+            r.name as repair_name,
+            r.Launch_Date as launch_date,
+            t.technician_id as technician_id,
+            t.Name as technician_name
+        FROM
+            machine m
+        JOIN
+            repair_assignment ra ON m.Machine_ID = ra.Machine_ID
+        JOIN
+            repair r ON ra.repair_ID = r.repair_ID
+        JOIN
+            technician t ON ra.technician_id = t.technician_id
+        WHERE
+            m.Machine_ID = #{machineId}
+    </select>
+</mapper>

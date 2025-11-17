@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.carroadrace.mapper.RaceMapper">
+    
+    
+    <select id="listWinningDriversAndTeams_9d2b9165-0482-44e5-8ec0-93d59f288c24" resultMap="listWinningDriversAndTeamsMap_453ba384-b0b9-41fe-826c-7258b94d2b1d">
+        SELECT Winning_driver, Winning_team
+        FROM race
+        ORDER BY Winning_team ASC
+    </select>
+    
+
+    <resultMap id="listWinningDriversAndTeamsMap_453ba384-b0b9-41fe-826c-7258b94d2b1d" type="com.carroadrace.entity.RaceEntity">
+        <result column="Winning_driver" property="winningDriver"/>
+        <result column="Winning_team" property="winningTeam"/>
+    </resultMap>
+</mapper>

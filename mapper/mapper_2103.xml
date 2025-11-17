@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music1.mapper.ArtistMapper">
+	
+    
+	<select id="findTopArtistsBySongCount_417d3bbf-9768-4c84-8d7b-d54fae58bb44" resultMap="findTopArtistsBySongCountMap_60637e69-ae30-4e7a-a8f6-1d1a712f0945">
+        SELECT T1.artist_name ,  count(*)
+        FROM artist AS T1 
+        JOIN song AS T2 
+        ON T1.artist_name  =  T2.artist_name 
+        GROUP BY T2.artist_name 
+        ORDER BY count(*) DESC 
+        LIMIT 3
+    </select>
+	
+
+	<resultMap id="findTopArtistsBySongCountMap_60637e69-ae30-4e7a-a8f6-1d1a712f0945" type="java.util.Map">
+		<result column="artist_name" property="artistName"/>
+		<result column="count(*)" property="songCount"/>
+	</resultMap>
+</mapper>

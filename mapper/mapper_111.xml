@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bike1.mapper.WeatherMapper">
+	
+    
+	<select id="findDayWithSmallestTemperatureDifference_7bc74738-c9ed-4022-9c84-87ba5cd10c84" resultMap="findDayWithSmallestTemperatureDifferenceMap_e563b1d3-afd0-4ea2-9609-9a7713801754">
+        SELECT date, max_temperature_f - min_temperature_f
+        FROM weather
+        ORDER BY max_temperature_f - min_temperature_f
+        LIMIT 1
+    </select>
+	
+
+	<resultMap id="findDayWithSmallestTemperatureDifferenceMap_e563b1d3-afd0-4ea2-9609-9a7713801754" type="java.util.Map">
+		<result column="date" property="date"/>
+		<result column="max_temperature_f - min_temperature_f" property="temperatureDifference"/>
+	</resultMap>
+</mapper>

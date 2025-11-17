@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.culturecompany.mapper.MovieMapper">
+    <resultMap id="MovieWithCompanyResultMap_6ce1da04-c5ce-4fd5-9dc6-7dbec9157e59" type="com.culturecompany.entity.MovieEntity">
+        <id column="m_movie_id" property="movieId"/>
+        <result column="m_title" property="title"/>
+        <result column="m_year" property="year"/>
+        <result column="m_director" property="director"/>
+        <association javaType="com.culturecompany.entity.CultureCompanyEntity" property="cultureCompanyEntity">
+            <result column="cc_company_name" property="companyName"/>
+            <result column="cc_type" property="type"/>
+        </association>
+    </resultMap>
+    <select id="findMoviesByYearAndDirectors_68fbf12a-5dd9-4403-baa9-a87fac241d17" parameterType="map" resultMap="MovieWithCompanyResultMap_6ce1da04-c5ce-4fd5-9dc6-7dbec9157e59">
+        SELECT
+            m.movie_id as m_movie_id,
+            m.Title as m_title,
+            m.Year as m_year,
+            m.Director as m_director,
+            cc.Company_name as cc_company_name,
+            cc.Type as cc_type
+        FROM
+            movie m
+        LEFT JOIN culture_company cc ON m.movie_id = cc.movie_id
+        <where>
+            <if test="minYear != null">
+                m.Year &gt;= #{minYear}
+            </if>
+            <if test="directors != null and !directors.isEmpty()">
+                AND m.Director IN
+                <foreach close=")" collection="directors" item="director" open="(" separator=",">
+                    #{director}
+                </foreach>
+            </if>
+        </where>
+    </select>
+</mapper>

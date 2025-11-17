@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.companyoffice.mapper.CompaniesMapper">
+    <select id="listCompaniesByMarketValue_3a6395a4-14d1-4933-b4db-abd56c3795d0" resultType="java.lang.String">
+        SELECT name FROM Companies
+        ORDER BY Market_Value_billion DESC
+    </select>
+</mapper>

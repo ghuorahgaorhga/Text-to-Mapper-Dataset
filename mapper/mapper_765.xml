@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college2.mapper.DepartmentMapper">
+    
+
+  
+    <select id="selectDeptsWithBudgetMoreThanAvg_71c6f935-78f4-42b2-824f-605c6f7be4a4" resultMap="selectDeptsWithBudgetMoreThanAvgMap_8e20d833-ce7a-4c5e-8721-0d155df898f6">
+    SELECT dept_name, building
+    FROM department
+    WHERE budget &gt; (SELECT avg(budget) FROM department)
+  </select>
+    
+
+
+    <resultMap id="selectDeptsWithBudgetMoreThanAvgMap_8e20d833-ce7a-4c5e-8721-0d155df898f6" type="com.college2.entity.DepartmentEntity">
+        <result column="dept_name" property="deptName"/>
+        <result column="building" property="building"/>
+    </resultMap>
+</mapper>

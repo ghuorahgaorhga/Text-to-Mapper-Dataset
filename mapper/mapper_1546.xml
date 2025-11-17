@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.inn1.mapper.RoomsMapper">
+
+    <select id="findRoomsByPriceRange_5724a3ee-920b-45cf-8181-10df3f1823a0" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT roomname
+        FROM rooms
+        WHERE baseprice BETWEEN #{minPrice} AND #{maxPrice}
+    </select>
+</mapper>

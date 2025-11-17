@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.art1.mapper.ArtistsMapper">
+    
+    
+    <select id="selectLongestLivedArtist_723421dc-fbd3-4e06-87aa-9034e1eddbd4" resultMap="selectLongestLivedArtistMap_e7ce1736-00df-4501-a83b-b3231ab7e8e1">
+        SELECT lname, fname FROM artists 
+        ORDER BY deathYear - birthYear DESC 
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="selectLongestLivedArtistMap_e7ce1736-00df-4501-a83b-b3231ab7e8e1" type="com.art1.entity.ArtistsEntity">
+        <result column="lname" property="lname"/>
+        <result column="fname" property="fname"/>
+    </resultMap>
+</mapper>

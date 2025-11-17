@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.store1.mapper.EmployeesMapper">
+    <select id="selectAddressByName_5cd57f57-13fd-4509-8ff0-dc931d043a6f" parameterType="com.store1.entity.EmployeesEntity" resultType="java.lang.String">
+        SELECT address
+        FROM employees
+        WHERE first_name = #{firstName} AND last_name = #{lastName}
+    </select>
+</mapper>

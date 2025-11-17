@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pokerplayer.mapper.PeopleMapper">
+	
+  
+	<select id="getNationalityCount_7068400c-abf6-491b-ba07-1ba60d173531" resultMap="getNationalityCountMap_ec6dec02-0ba5-4cbd-828d-3dc9f6e53568">
+    SELECT Nationality, COUNT(*)
+    FROM people
+    GROUP BY Nationality
+  </select>
+	
+
+	<resultMap id="getNationalityCountMap_ec6dec02-0ba5-4cbd-828d-3dc9f6e53568" type="java.util.Map">
+		<result column="Nationality" property="nationality"/>
+		<result column="COUNT(*)" property="peopleCount"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.performanceattendance.mapper.PerformanceMapper">
+
+    <select id="selectLocationsWithMixedPerformanceAttendance_f5044b8a-e3c1-41ea-8e3e-4c8e5f7c0868" resultType="java.lang.String">
+        SELECT LOCATION FROM performance WHERE Attendance  &gt;  2000
+        INTERSECT
+        SELECT LOCATION FROM performance WHERE Attendance  &lt;  1000
+    </select>
+
+</mapper>

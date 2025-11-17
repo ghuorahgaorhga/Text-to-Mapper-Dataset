@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.studenttranscriptstracking.mapper.SectionsMapper">
+    <select id="listSectionsByReversedOrder_52d52311-a266-4de5-8f0b-b2a464a0c1b6" resultType="java.lang.String">
+        SELECT section_name FROM Sections ORDER BY section_name DESC
+    </select>
+</mapper>

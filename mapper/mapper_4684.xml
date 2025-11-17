@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.governmentshift.mapper.CustomersMapper">
+    <select id="findCustomersByInteractionStatusAndDetail_c5f8291c-8143-4fe9-acb0-c12e11ba7127" parameterType="com.governmentshift.entity.CustomerInteractionsEntity" resultType="java.lang.String">
+        SELECT t1.customer_details
+        FROM customers AS t1
+        JOIN customer_interactions AS t2 ON t1.customer_id = t2.customer_id
+        WHERE t2.status_code = #{statusCode} AND services_and_channels_details = #{servicesAndChannelsDetails}
+    </select>
+</mapper>

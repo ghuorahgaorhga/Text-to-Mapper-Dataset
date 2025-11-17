@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tvshow.mapper.TvChannelMapper">
+    <select id="findPackageOption_a1d44e76-6160-4173-9974-0f053a11a387" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT package_option
+        FROM TV_Channel
+        WHERE id NOT IN (
+            SELECT channel
+            FROM cartoon
+            WHERE directed_by = #{director}
+        )
+    </select>
+</mapper>

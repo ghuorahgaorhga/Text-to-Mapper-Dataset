@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.schoolbus.mapper.SchoolMapper">
+    
+
+  
+    <select id="getSchoolsWithoutBus_8fa9b0f3-aa00-4e9c-9a95-00ebb7167d40" resultMap="getSchoolsWithoutBusMap_96a452c2-02a9-4fe4-969b-66bd0446c0fa">
+    SELECT school, type 
+    FROM school 
+    WHERE school_id NOT IN (
+      SELECT school_id 
+      FROM school_bus
+    )
+  </select>
+    
+
+
+    <resultMap id="getSchoolsWithoutBusMap_96a452c2-02a9-4fe4-969b-66bd0446c0fa" type="com.schoolbus.entity.SchoolEntity">
+        <result column="school" property="school"/>
+        <result column="type" property="type"/>
+    </resultMap>
+</mapper>

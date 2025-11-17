@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight1.mapper.FlightMapper">
+    
+    
+    <select id="selectFlightsByPrice_d90ae40d-bf98-4f1c-87e4-3b086585bccb" parameterType="java.lang.Double" resultMap="selectFlightsByPriceMap_aeff8368-241e-4ea0-8525-283b4707a176">
+        SELECT origin, destination
+        FROM Flight
+        WHERE price &gt; #{price}
+    </select>
+    
+
+    <resultMap id="selectFlightsByPriceMap_aeff8368-241e-4ea0-8525-283b4707a176" type="com.flight1.entity.FlightEntity">
+        <result column="origin" property="origin"/>
+        <result column="destination" property="destination"/>
+    </resultMap>
+</mapper>

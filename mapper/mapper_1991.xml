@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.manufacturer.mapper.FurnitureMapper">
+    
+
+  
+    <select id="selectFurnituresWithMoreThan10Components_35c42667-d577-4436-b3e7-2117b26f48dd" parameterType="java.lang.Integer" resultMap="selectFurnituresWithMoreThan10ComponentsMap_96f79fe5-3b3c-4bfd-b3a0-3a51faa4d107">
+    SELECT Num_of_Component, name FROM furniture WHERE Num_of_Component &gt; #{componentThreshold}
+  </select>
+    
+
+
+    <resultMap id="selectFurnituresWithMoreThan10ComponentsMap_96f79fe5-3b3c-4bfd-b3a0-3a51faa4d107" type="com.manufacturer.entity.FurnitureEntity">
+        <result column="Num_of_Component" property="numOfComponent"/>
+        <result column="name" property="name"/>
+    </resultMap>
+</mapper>

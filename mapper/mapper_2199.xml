@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.elearning.mapper.StudentTestsTakenMapper">
+    <select id="countFailTestResults_304bc5da-750b-46d9-9138-d830687058f3" resultType="java.lang.Integer">
+        SELECT count(*) FROM Student_Tests_Taken WHERE test_result = 'Fail'
+    </select>
+</mapper>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.inn1.mapper.RoomsEntityMapper">
+    <resultMap id="RoomResultMap_9d1afbec-b4ea-4b35-9e8b-b641b55179a3" type="com.inn1.entity.RoomsEntity">
+        <id column="RoomId" property="roomId"/>
+        <result column="roomName" property="roomName"/>
+        <result column="beds" property="beds"/>
+        <result column="bedType" property="bedType"/>
+        <result column="maxOccupancy" property="maxOccupancy"/>
+        <result column="basePrice" property="basePrice"/>
+        <result column="decor" property="decor"/>
+    </resultMap>
+
+    <select id="findRoomsByMultipleIds_6da0cb34-cf60-486e-a689-8ad629d04d4c" parameterType="java.util.List" resultMap="RoomResultMap_9d1afbec-b4ea-4b35-9e8b-b641b55179a3">
+        SELECT * FROM Rooms
+        WHERE RoomId IN
+        <foreach close=")" collection="list" index="index" item="item" open="(" separator=",">
+            #{item}
+        </foreach>
+    </select>
+</mapper>

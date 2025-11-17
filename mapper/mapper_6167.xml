@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.academic.mapper.PublicationMapper">
+    <resultMap id="PublicationWithAuthorsKeywordsMap_10e2ba31-0086-4223-9c23-291178b229b4" type="com.academic.entity.PublicationEntity">
+        <id column="pub_id" property="pid"/>
+        <result column="pub_title" property="title"/>
+        <result column="pub_year" property="year"/>
+        <result column="pub_citation_num" property="citationNum"/>
+        <collection ofType="com.academic.entity.AuthorEntity" property="authorList">
+            <id column="author_id" property="aid"/>
+            <result column="author_name" property="name"/>
+        </collection>
+        <collection ofType="com.academic.entity.KeywordEntity" property="keywordList">
+            <id column="keyword_id" property="kid"/>
+            <result column="keyword_name" property="keyword"/>
+        </collection>
+    </resultMap>
+
+    <select id="findPublicationsByCriteria_57109628-3c72-4e94-8428-c469e43c2860" parameterType="map" resultMap="PublicationWithAuthorsKeywordsMap_10e2ba31-0086-4223-9c23-291178b229b4">
+        SELECT
+            p.pid as pub_id, p.title as pub_title, p.year as pub_year, p.citation_num as pub_citation_num,
+            a.aid as author_id, a.name as author_name,
+            k.kid as keyword_id, k.keyword as keyword_name
+        FROM publication p
+        JOIN writes w ON p.pid = w.pid
+        JOIN author a ON w.aid = a.aid
+        LEFT JOIN publication_keyword pk ON p.pid = pk.pid
+        LEFT JOIN keyword k ON pk.kid = k.kid
+        <where>
+            <if test="jid != null">
+                p.jid = #{jid}
+            </if>
+            <if test="minYear != null">
+                AND p.year &gt;= #{minYear}
+            </if>
+        </where>
+        ORDER BY p.year DESC, p.title ASC
+    </select>
+</mapper>

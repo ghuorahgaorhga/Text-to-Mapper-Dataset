@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sportscompetition.mapper.PlayerMapper">
+	<select id="selectPlayerPositionWithAvgPoints_85f79906-e56b-4f91-a636-c6819447a566" parameterType="java.lang.Integer" resultType="java.lang.String">
+		SELECT POSITION 
+		FROM player 
+		GROUP BY name 
+		HAVING avg(Points) &gt;= #{averagePoints}
+	</select>
+</mapper>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customerscardtransactions.mapper.CustomerMapper">
+    
+  
+    <select id="findCustomersWithoutAccounts_e5a0b1b2-b132-4098-8a6b-3f0264eb676d" resultMap="findCustomersWithoutAccountsMap_c117d876-0749-48e6-b0ea-bc4c5ee98bb6">
+    SELECT customer_first_name, customer_last_name
+    FROM Customers
+    EXCEPT
+    SELECT T1.customer_first_name, T1.customer_last_name
+    FROM Customers AS T1
+    JOIN Accounts AS T2 ON T1.customer_id = T2.customer_id
+  </select>
+    
+
+    <resultMap id="findCustomersWithoutAccountsMap_c117d876-0749-48e6-b0ea-bc4c5ee98bb6" type="com.customerscardtransactions.entity.CustomersEntity">
+        <result column="customer_first_name" property="customerFirstName"/>
+        <result column="customer_last_name" property="customerLastName"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.loan1.mapper.CustomerMapper">
+    
+    
+    <select id="findTopCustomerByCreditScore_1daf5edd-40a2-404b-9601-cc9dee174ca7" resultMap="findTopCustomerByCreditScoreMap_a49b4a9b-75d2-403b-8174-1ab059ead556">
+        SELECT cust_name, acc_type, acc_bal
+        FROM customer
+        ORDER BY credit_score DESC
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="findTopCustomerByCreditScoreMap_a49b4a9b-75d2-403b-8174-1ab059ead556" type="com.loan1.entity.CustomerEntity">
+        <result column="cust_name" property="custName"/>
+        <result column="acc_type" property="accType"/>
+        <result column="acc_bal" property="accBal"/>
+    </resultMap>
+</mapper>

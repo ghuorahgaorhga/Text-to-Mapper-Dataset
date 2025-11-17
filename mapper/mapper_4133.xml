@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.museumvisit.mapper.MuseumMapper">
+    
+    
+    <select id="getMostVisitedMuseum_03be34bb-540e-4520-bc35-23118fea7fac" resultMap="getMostVisitedMuseumMap_03a80527-ff17-4757-92d2-cf8ed3ccf835">
+        SELECT t2.Museum_ID, t1.name 
+        FROM museum AS t1 
+        JOIN visit AS t2 ON t1.Museum_ID = t2.Museum_ID 
+        GROUP BY t2.Museum_ID 
+        ORDER BY count(*) DESC 
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="getMostVisitedMuseumMap_03a80527-ff17-4757-92d2-cf8ed3ccf835" type="com.museumvisit.entity.MuseumEntity">
+        <result column="Museum_ID" property="museumId"/>
+        <result column="name" property="name"/>
+    </resultMap>
+</mapper>

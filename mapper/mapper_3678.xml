@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wine1.mapper.WineMapper">
+  
+  <select id="selectWineNamesBeforeBranderYear_829833ad-21d7-499c-9755-461b5d02a14c" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT Name
+    FROM WINE
+    WHERE YEAR &lt; (
+      SELECT min(YEAR)
+      FROM WINE
+      WHERE Winery = #{winery}
+    )
+  </select>
+</mapper>

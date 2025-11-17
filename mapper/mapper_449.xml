@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chinook1.mapper.AlbumMapper">
+  <select id="countAlbums_bdd43c81-8110-4eaf-bcfe-60c1aa40ac16" resultType="java.lang.Integer">
+    SELECT count(*) FROM ALBUM
+  </select>
+</mapper>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hr1.mapper.JobsMapper">
+	
+  
+	<select id="selectJobTitleAndSalaryDifference_6b9af4b6-39b1-4fe8-bfd1-d2fc16698df8" parameterType="java.util.Map" resultMap="selectJobTitleAndSalaryDifferenceMap_8f95a50e-5582-4bd5-9d9e-5daf54d2cbb9">
+    SELECT job_title, (max_salary - min_salary)
+    FROM jobs
+    WHERE max_salary BETWEEN #{minSalary} AND #{maxSalary}
+  </select>
+	
+
+	<resultMap id="selectJobTitleAndSalaryDifferenceMap_8f95a50e-5582-4bd5-9d9e-5daf54d2cbb9" type="java.util.Map">
+		<result column="job_title" property="jobTitle"/>
+		<result column="(max_salary - min_salary)" property="salaryDifference"/>
+	</resultMap>
+</mapper>

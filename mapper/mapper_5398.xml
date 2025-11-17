@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.warehouse1.mapper.WarehousesMapper">
+    <resultMap id="selectAllWarehousesMap_6efc88d3-353e-4b28-bad5-4620ad8e853b" type="com.warehouse1.entity.WarehousesEntity">
+        <result column="Code" property="code"/>
+        <result column="Location" property="location"/>
+        <result column="Capacity" property="capacity"/>
+    </resultMap>
+    
+    <select id="selectAllWarehouses_79bba7b6-42d6-4205-9e11-206983af7048" resultMap="selectAllWarehousesMap_6efc88d3-353e-4b28-bad5-4620ad8e853b">
+        SELECT * FROM warehouses
+    </select>
+    
+
+</mapper>

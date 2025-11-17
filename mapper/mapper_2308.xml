@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shipmission.mapper.ShipMapper">
+  <select id="selectShipWithLargestTonnage_b9337077-4f7e-462b-bfe8-1fb96469068a" resultType="java.lang.String">
+    SELECT Name
+    FROM ship
+    ORDER BY Tonnage DESC
+    LIMIT 1
+  </select>
+</mapper>

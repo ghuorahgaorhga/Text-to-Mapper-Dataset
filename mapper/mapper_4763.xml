@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.book1.mapper.OrdersMapper">
+    <resultMap id="getAllOrderIdsAndClientNamesMap_60907829-c29a-45b8-b35c-8bf44f803c5d" type="com.book1.entity.OrdersEntity">
+        <result column="idOrder" property="idOrder"/>
+        <association javaType="com.book1.entity.ClientEntity" property="clientEntity">
+            <result column="name" property="name"/>
+        </association>
+    </resultMap>
+    <select id="getAllOrderIdsAndClientNames_37ae7097-7e2f-4864-b805-ee635e3d2b64" resultMap="getAllOrderIdsAndClientNamesMap_60907829-c29a-45b8-b35c-8bf44f803c5d">
+        SELECT T1.idOrder, T2.name 
+        FROM Orders AS T1 
+        JOIN Client AS T2 ON T1.idClient = T2.idClient
+    </select>
+</mapper>

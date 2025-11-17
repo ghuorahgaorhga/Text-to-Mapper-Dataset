@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.localgovtmdm.mapper.ParkingFinesMapper">
+    
+
+    
+    <select id="listCouncilTaxAndCmiCrossReferences_07a140f0-597e-4110-b6e7-c9eb23dc6dac" resultMap="listCouncilTaxAndCmiCrossReferencesMap_13dcdd70-05f6-431d-8aca-45e0c9bfed02">
+        SELECT
+            council_tax_id,
+            cmi_cross_ref_id
+        FROM
+            parking_fines
+    </select>
+    
+
+
+    <resultMap id="listCouncilTaxAndCmiCrossReferencesMap_13dcdd70-05f6-431d-8aca-45e0c9bfed02" type="com.localgovtmdm.entity.ParkingFinesEntity">
+        <result column="council_tax_id" property="councilTaxId"/>
+        <result column="cmi_cross_ref_id" property="cmiCrossRefId"/>
+    </resultMap>
+</mapper>

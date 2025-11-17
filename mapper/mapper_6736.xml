@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pilot1.mapper.HangarMapper">
+    <resultMap id="HangarWithPilotsResultMap_b6c7311e-9684-4298-9092-686d01c5e5d8" type="com.pilot1.entity.HangarEntity">
+        <id column="h_plane_name" property="planeName"/>
+        <result column="h_location" property="location"/>
+        <collection ofType="com.pilot1.entity.PilotskillsEntity" property="pilotskillsList">
+            <id column="ps_pilot_name" property="pilotName"/>
+            <result column="ps_age" property="age"/>
+        </collection>
+    </resultMap>
+
+    <select id="findHangarsAndFilteredPilots_9bac7b1f-24bf-4fa6-a955-52db82a938be" parameterType="map" resultMap="HangarWithPilotsResultMap_b6c7311e-9684-4298-9092-686d01c5e5d8">
+        SELECT
+            h.plane_name as h_plane_name,
+            h.location as h_location,
+            ps.pilot_name as ps_pilot_name,
+            ps.age as ps_age
+        FROM
+            Hangar h
+        LEFT JOIN
+            PilotSkills ps ON h.plane_name = ps.plane_name
+        <where>
+            <if test="locations != null and !locations.isEmpty()">
+                h.location IN
+                <foreach close=")" collection="locations" item="loc" open="(" separator=",">
+                    #{loc}
+                </foreach>
+            </if>
+            <if test="minPilotAge != null">
+                AND ps.age &gt; #{minPilotAge}
+            </if>
+        </where>
+    </select>
+</mapper>

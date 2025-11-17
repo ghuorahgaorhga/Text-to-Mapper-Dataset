@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.partypeople.mapper.PartyEventsMapper">
+    <resultMap id="EventWithMemberAndPartyResultMap_a71c577c-38ce-4c83-8e17-0956ca03a73e" type="com.partypeople.entity.PartyEventsEntity">
+        <id column="event_id" property="eventId"/>
+        <result column="event_name" property="eventName"/>
+        <association javaType="com.partypeople.entity.PartyEntity" property="partyEntity">
+            <id column="party_id" property="partyId"/>
+            <result column="party_name" property="partyName"/>
+        </association>
+        <association javaType="com.partypeople.entity.MemberEntity" property="memberEntity">
+            <id column="member_id" property="memberId"/>
+            <result column="member_name" property="memberName"/>
+        </association>
+    </resultMap>
+
+    <select id="findEventsByCriteria_89373c43-ebd5-4f88-995f-da388a9ced5c" parameterType="map" resultMap="EventWithMemberAndPartyResultMap_a71c577c-38ce-4c83-8e17-0956ca03a73e">
+        SELECT
+            pe.Event_ID as event_id,
+            pe.Event_Name as event_name,
+            p.Party_ID as party_id,
+            p.Party_name as party_name,
+            m.Member_ID as member_id,
+            m.Member_Name as member_name
+        FROM
+            party_events pe
+        JOIN
+            party p ON pe.Party_ID = p.Party_ID
+        JOIN
+            member m ON pe.Member_in_charge_ID = m.Member_ID
+        <where>
+            <if test="eventName != null and eventName != ''">
+                pe.Event_Name = #{eventName}
+            </if>
+            <if test="partyName != null and partyName != ''">
+                AND p.Party_name LIKE '%' || #{partyName} || '%'
+            </if>
+        </where>
+    </select>
+</mapper>

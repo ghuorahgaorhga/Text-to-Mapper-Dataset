@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.network2.mapper.PersonMapper">
+	
+
+  
+	<select id="getAverageAgeByJob_bbd5c437-fa7c-40f1-80e9-4be1c81d6a6c" resultMap="getAverageAgeByJobMap_76190267-9903-4130-aefa-4ae0b25a519c">
+    SELECT avg(age), job 
+    FROM Person 
+    GROUP BY job
+  </select>
+	
+
+
+	<resultMap id="getAverageAgeByJobMap_76190267-9903-4130-aefa-4ae0b25a519c" type="java.util.Map">
+		<result column="avg(age)" property="averageAge"/>
+		<result column="job" property="job"/>
+	</resultMap>
+</mapper>

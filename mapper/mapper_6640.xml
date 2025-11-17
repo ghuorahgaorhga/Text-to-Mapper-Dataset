@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.carracing.mapper.DriverMapper">
+    <resultMap id="DriverWithCountryResultMap_c72923c7-f5f7-4a35-8894-53ba48167f12" type="com.carracing.entity.DriverEntity">
+        <id column="driver_id" property="driverId"/>
+        <result column="driver_name" property="driver"/>
+        <result column="driver_age" property="age"/>
+        <result column="driver_make" property="make"/>
+        <result column="driver_points" property="points"/>
+        <association javaType="com.carracing.entity.CountryEntity" property="countryEntity">
+            <id column="country_id" property="countryId"/>
+            <result column="country_name" property="country"/>
+            <result column="country_capital" property="capital"/>
+            <result column="country_region" property="regoin"/>
+        </association>
+    </resultMap>
+
+    <select id="findDriversByCriteria_dfd0e2a7-2a14-46d6-8095-bb8b61496ccf" parameterType="map" resultMap="DriverWithCountryResultMap_c72923c7-f5f7-4a35-8894-53ba48167f12">
+        SELECT
+            d.Driver_ID as driver_id, d.Driver as driver_name, d.Age as driver_age,
+            d.Make as driver_make, d.Points as driver_points,
+            c.Country_Id as country_id, c.Country as country_name,
+            c.Capital as country_capital, c.Regoin as country_region
+        FROM driver d
+        JOIN country c ON d.Country = c.Country_Id
+        <where>
+            <if test="minAge != null">
+                AND d.Age &gt;= #{minAge}
+            </if>
+            <if test="makes != null and !makes.isEmpty()">
+                AND d.Make IN
+                <foreach close=")" collection="makes" item="item" open="(" separator=",">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="region != null and region != ''">
+                AND c.Regoin = #{region}
+            </if>
+        </where>
+        ORDER BY d.Age DESC
+    </select>
+</mapper>

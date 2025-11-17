@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.scholar.mapper.PaperMapper">
+    <resultMap id="PaperWithAuthorsResultMap_d6dec608-d8f6-49bd-9c02-f3228de2c4f4" type="com.scholar.entity.PaperEntity">
+        <id column="p_paperId" property="paperId"/>
+        <result column="p_title" property="title"/>
+        <result column="p_year" property="year"/>
+        <collection ofType="com.scholar.entity.AuthorEntity" property="authorList">
+            <id column="a_authorId" property="authorId"/>
+            <result column="a_authorName" property="authorName"/>
+        </collection>
+    </resultMap>
+
+    <select id="findPapersInBulk_f7643ef1-503e-4d69-b688-f11708948192" parameterType="java.util.List" resultMap="PaperWithAuthorsResultMap_d6dec608-d8f6-49bd-9c02-f3228de2c4f4">
+        SELECT
+            p.paperId as p_paperId, p.title as p_title, p.year as p_year,
+            a.authorId as a_authorId, a.authorName as a_authorName
+        FROM
+            paper p
+        LEFT JOIN writes w ON p.paperId = w.paperId
+        LEFT JOIN author a ON w.authorId = a.authorId
+        WHERE p.paperId IN
+        <foreach close=")" collection="list" item="paperId" open="(" separator=",">
+            #{paperId}
+        </foreach>
+    </select>
+</mapper>

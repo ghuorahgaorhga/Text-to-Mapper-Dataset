@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tvshows.mapper.CityChannelRadioMapper">
+    <resultMap id="selectTransmittersAndStationsMap_367e00d2-4d51-4ffa-bf0c-ec156a001d81" type="com.tvshows.entity.CityChannelRadioEntity">
+        <association javaType="com.tvshows.entity.RadioEntity" property="radioEntity">
+            <result column="Transmitter" property="transmitter"/>
+        </association>
+        <association javaType="com.tvshows.entity.CityChannelEntity" property="cityChannelEntity">
+            <result column="Station_name" property="stationName"/>
+        </association>
+    </resultMap>
+    <select id="selectTransmittersAndStations_ce3be855-06b6-4f22-9357-b6a96d6512f3" resultMap="selectTransmittersAndStationsMap_367e00d2-4d51-4ffa-bf0c-ec156a001d81">
+        SELECT T3.Transmitter, T2.Station_name
+        FROM city_channel_radio AS T1
+        JOIN city_channel AS T2 ON T1.City_channel_ID = T2.ID
+        JOIN radio AS T3 ON T1.Radio_ID = T3.Radio_ID
+        ORDER BY T3.ERP_kW DESC
+    </select>
+</mapper>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.localgovtandlot.dao.PropertiesMapper">
+	
+
+  
+	<select id="getPropertyResidentCounts_4b137e6b-34b3-4f4a-915b-79ca5da40e1c" resultMap="getPropertyResidentCountsMap_fcea6262-0fc7-4615-808e-b3c493002c53">
+    SELECT T1.property_id, count(*)
+    FROM properties AS T1 
+    JOIN residents AS T2 ON T1.property_id = T2.property_id 
+    GROUP BY T1.property_id
+  </select>
+	
+
+	<resultMap id="getPropertyResidentCountsMap_fcea6262-0fc7-4615-808e-b3c493002c53" type="java.util.Map">
+		<result column="property_id" property="propertyId"/>
+		<result column="count(*)" property="residentCount"/>
+	</resultMap>
+</mapper>

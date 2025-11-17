@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.restaurantbills.mapper.CustomerMapper">
+  <select id="selectCustomersWithoutOrders_ea460b67-83a0-4eea-a171-3d72b279342d" resultType="java.lang.String">
+    SELECT name 
+    FROM customer
+    WHERE Customer_ID NOT IN (
+      SELECT Customer_ID FROM customer_order
+    )
+  </select>
+</mapper>

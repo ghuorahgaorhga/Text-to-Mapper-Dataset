@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.book2.mapper.PublicationMapper">
+	
+  
+	<select id="selectPublishersWithPublicationCount_6041a9dc-ec6f-47e6-ab32-6b101ec9f5f1" resultMap="selectPublishersWithPublicationCountMap_f100bd1b-1a92-4e50-91ff-cfb60d427707">
+    SELECT Publisher, COUNT(*)
+    FROM publication
+    GROUP BY Publisher
+  </select>
+	
+
+	<resultMap id="selectPublishersWithPublicationCountMap_f100bd1b-1a92-4e50-91ff-cfb60d427707" type="java.util.Map">
+		<result column="Publisher" property="publisher"/>
+		<result column="COUNT(*)" property="publicationCount"/>
+	</resultMap>
+</mapper>

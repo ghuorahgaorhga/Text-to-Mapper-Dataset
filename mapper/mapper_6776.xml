@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.universityrank.mapper.UniversityMapper">
+    <resultMap id="UniversityDetailsResultMap_dae14497-e1cc-4aa9-a0db-5332f48ef1bb" type="com.universityrank.entity.UniversityEntity">
+        <id column="u_university_id" property="universityId"/>
+        <result column="u_university_name" property="universityName"/>
+        <result column="u_city" property="city"/>
+        <result column="u_state" property="state"/>
+        <association javaType="com.universityrank.entity.OverallRankingEntity" property="overallRankingEntity">
+            <result column="or_rank" property="rank"/>
+            <result column="or_reputation_point" property="reputationPoint"/>
+            <result column="or_research_point" property="researchPoint"/>
+            <result column="or_citation_point" property="citationPoint"/>
+            <result column="or_total" property="total"/>
+        </association>
+        <collection ofType="com.universityrank.entity.MajorRankingEntity" property="majorRankingList">
+            <result column="mr_rank" property="rank"/>
+            <association javaType="com.universityrank.entity.MajorEntity" property="majorEntity">
+                <id column="m_major_id" property="majorId"/>
+                <result column="m_major_name" property="majorName"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findUniversitiesByStateAndEnrollment_4110bca7-3f46-407d-bc47-daa0b16e2bb2" parameterType="map" resultMap="UniversityDetailsResultMap_dae14497-e1cc-4aa9-a0db-5332f48ef1bb">
+        SELECT
+            u.University_ID as u_university_id,
+            u.University_Name as u_university_name,
+            u.City as u_city,
+            u.State as u_state,
+            o.Rank as or_rank,
+            o.Reputation_point as or_reputation_point,
+            o.Research_point as or_research_point,
+            o.Citation_point as or_citation_point,
+            o.Total as or_total,
+            mr.Rank as mr_rank,
+            m.Major_ID as m_major_id,
+            m.Major_Name as m_major_name
+        FROM
+            university u
+        LEFT JOIN
+            overall_ranking o ON u.University_ID = o.University_ID
+        LEFT JOIN
+            major_ranking mr ON u.University_ID = mr.University_ID
+        LEFT JOIN
+            major m ON mr.Major_ID = m.Major_ID
+        <where>
+            <if test="state != null and state != ''">
+                u.State = #{state}
+            </if>
+            <if test="minEnrollment != null">
+                AND u.Enrollment &gt;= #{minEnrollment}
+            </if>
+        </where>
+        ORDER BY u.University_Name, m.Major_Name
+    </select>
+</mapper>

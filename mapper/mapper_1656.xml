@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.StudentMapper">
+  <select id="getStudentGender_9a9b38c6-bf5a-4333-b1e7-92295f1e266b" parameterType="com.restaurant1.entity.StudentEntity" resultType="java.lang.String">
+    SELECT Sex FROM Student WHERE Fname = #{fname} AND Lname = #{lname}
+  </select>
+</mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.planet1.mapper.EmployeeMapper">
+    <select id="selectEmployeesBySalaryRange_4e29afbe-2bd7-43b6-a299-59d40bed6881" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT Name FROM Employee WHERE Salary BETWEEN #{salaryMin} AND #{salaryMax}
+    </select>
+</mapper>

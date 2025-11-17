@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandorders.mapper.ProductsMapper">
+    <select id="selectProductsByTypeOrderedByPrice_c335d4ac-674e-4aeb-ad98-534c023d5191" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT product_name 
+        FROM Products 
+        WHERE product_type_code = #{productTypeCode} 
+        ORDER BY product_price ASC
+    </select>
+</mapper>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bakery1.mapper.GoodsMapper">
+    
+    
+    <select id="selectGoodsBelowAveragePrice_7c4272f1-6c55-4de8-a217-db94a092bc95" resultMap="selectGoodsBelowAveragePriceMap_e6f8bbc8-175c-4df9-91a2-e300b3d25201">
+        SELECT DISTINCT id, price
+        FROM goods
+        WHERE price &lt; (SELECT AVG(price) FROM goods)
+    </select>
+    
+
+    <resultMap id="selectGoodsBelowAveragePriceMap_e6f8bbc8-175c-4df9-91a2-e300b3d25201" type="com.bakery1.entity.GoodsEntity">
+        <result column="id" property="id"/>
+        <result column="price" property="price"/>
+    </resultMap>
+</mapper>

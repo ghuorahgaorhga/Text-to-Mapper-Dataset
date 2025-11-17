@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.phonemarket.mapper.PhoneEntityMapper">
+    <resultMap id="PhoneResult_fcebdff9-23a2-4760-820d-54f99549a93a" type="com.phonemarket.entity.PhoneEntity">
+        <id column="Phone_ID" property="phoneId"/>
+        <result column="Name" property="name"/>
+        <result column="Memory_in_G" property="memoryInG"/>
+        <result column="Carrier" property="carrier"/>
+        <result column="Price" property="price"/>
+    </resultMap>
+
+    <select id="findPhonesByDynamicCriteria_59f4a291-0402-41ef-b9f8-b5ea0bc0cdde" parameterType="map" resultMap="PhoneResult_fcebdff9-23a2-4760-820d-54f99549a93a">
+        SELECT * FROM phone
+        <where>
+            <if test="carrier != null and carrier != ''">
+                Carrier = #{carrier}
+            </if>
+            <if test="maxPrice != null">
+                AND Price &lt;= #{maxPrice}
+            </if>
+            <if test="minMemory != null">
+                AND Memory_in_G &gt;= #{minMemory}
+            </if>
+        </where>
+    </select>
+</mapper>

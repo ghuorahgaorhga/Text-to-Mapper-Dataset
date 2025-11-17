@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ecommerce.mapper.ProductMapper">
+  <select id="getAverageProductPrice_0b82e8f0-bd94-419a-ad0e-1aca3c43af05" resultType="java.lang.Double">
+    SELECT AVG(T1.product_price) 
+    FROM Products AS T1 
+    JOIN Order_items AS T2 ON T1.product_id = T2.product_id
+  </select>
+</mapper>

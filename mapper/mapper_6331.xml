@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.apartmentrentals.mapper.ApartmentsMapper">
+    <resultMap id="ApartmentWithBuildingResultMap_b82bb754-7cda-45a4-9cd4-61b20ed82fac" type="com.apartmentrentals.entity.ApartmentsEntity">
+        <id column="apt_id" property="aptId"/>
+        <result column="apt_number" property="aptNumber"/>
+        <result column="bedroom_count" property="bedroomCount"/>
+        <association javaType="com.apartmentrentals.entity.ApartmentBuildingsEntity" property="apartmentBuildingsEntity">
+            <result column="building_short_name" property="buildingShortName"/>
+        </association>
+    </resultMap>
+
+    <select id="findApartmentsByComplexCriteria_ab670938-fedb-4c01-ad4d-c6395f6b1b06" parameterType="map" resultMap="ApartmentWithBuildingResultMap_b82bb754-7cda-45a4-9cd4-61b20ed82fac">
+        SELECT
+            A.apt_id, A.apt_number, A.bedroom_count, B.building_short_name
+        FROM Apartments A
+        JOIN Apartment_Buildings B ON A.building_id = B.building_id
+        WHERE A.apt_id IN (
+            SELECT apt_id FROM Apartment_Facilities
+            WHERE facility_code IN
+            <foreach close=")" collection="requiredFacilities" item="item" open="(" separator=",">
+                #{item}
+            </foreach>
+            GROUP BY apt_id
+            HAVING COUNT(DISTINCT facility_code) = #{facilityCount}
+        )
+        <if test="aptTypeCode != null and aptTypeCode != ''">
+            AND A.apt_type_code = #{aptTypeCode}
+        </if>
+        ORDER BY B.building_short_name, A.apt_number
+    </select>
+</mapper>

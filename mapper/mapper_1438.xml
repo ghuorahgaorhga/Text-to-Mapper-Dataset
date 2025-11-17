@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.candidatepoll.mapper.PeopleMapper">
+	
+    
+	<select id="countPeopleByWeightAndGender_09922bfc-c380-48a1-9b5c-df13395bcc92" parameterType="java.lang.Double" resultMap="countPeopleByWeightAndGenderMap_252bab31-ae0c-4457-a2f6-c6534896c662">
+        SELECT count(*), sex
+        FROM people 
+        WHERE weight &gt; #{weight}
+        GROUP BY sex
+    </select>
+	
+
+	<resultMap id="countPeopleByWeightAndGenderMap_252bab31-ae0c-4457-a2f6-c6534896c662" type="java.util.Map">
+		<result column="count(*)" property="peopleCount"/>
+		<result column="sex" property="sex"/>
+	</resultMap>
+</mapper>

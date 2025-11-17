@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.studentassessment.mapper.CourseMapper">
+	
+    
+	<select id="getCourseRegistrationCount_dbaa02c5-917a-4482-862d-d3d131df48ad" resultMap="getCourseRegistrationCountMap_9ae3ef9e-dc8b-40b5-bd84-81d4b98e8045">
+        SELECT T3.course_name, count(*)
+        FROM students AS T1
+        JOIN student_course_registrations AS T2 ON T1.student_id = T2.student_id
+        JOIN courses AS T3 ON T2.course_id = T3.course_id
+        GROUP BY T2.course_id
+    </select>
+	
+
+	<resultMap id="getCourseRegistrationCountMap_9ae3ef9e-dc8b-40b5-bd84-81d4b98e8045" type="java.util.Map">
+		<result column="course_name" property="courseName"/>
+		<result column="count(*)" property="registrationCount"/>
+	</resultMap>
+</mapper>

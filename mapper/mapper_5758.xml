@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.movie1.mapper.MovieMapper">
+    <resultMap id="BaseMovieResultMap_9c916311-ea42-40e7-8e2e-78c1887dfe7b" type="com.movie1.entity.MovieEntity">
+        <id column="mID" property="mID"/>
+        <result column="title" property="title"/>
+        <result column="year" property="year"/>
+        <result column="director" property="director"/>
+    </resultMap>
+
+    <select id="findMoviesByTitles_2394a8ec-3b0d-48dd-a546-f23070ce1d95" parameterType="java.util.List" resultMap="BaseMovieResultMap_9c916311-ea42-40e7-8e2e-78c1887dfe7b">
+        SELECT mID, title, year, director
+        FROM Movie
+        WHERE title IN
+        <foreach close=")" collection="list" item="titleItem" open="(" separator=",">
+            #{titleItem}
+        </foreach>
+    </select>
+</mapper>

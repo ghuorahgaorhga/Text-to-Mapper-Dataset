@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.assetsmaintenance.mapper.PartsMapper">
+	
+    
+	<select id="findPartUsage_ad5b6884-91c3-415d-a3a8-8ec77c113e6e" resultMap="findPartUsageMap_2b76771f-a0eb-4595-a31f-901eb34a3c70">
+        SELECT T1.part_name, count(*)
+        FROM Parts AS T1 
+        JOIN Asset_Parts AS T2 
+        ON T1.part_id = T2.part_id 
+        GROUP BY T1.part_name
+    </select>
+	
+
+	<resultMap id="findPartUsageMap_2b76771f-a0eb-4595-a31f-901eb34a3c70" type="java.util.Map">
+		<result column="part_name" property="partyName"/>
+		<result column="count(*)" property="partsCount"/>
+	</resultMap>
+</mapper>

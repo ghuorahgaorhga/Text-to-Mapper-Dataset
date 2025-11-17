@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandproductscontacts.mapper.CustomersMapper">
+    
+    
+    <select id="getCustomerWithMostOrderedProductQuantity_3d79e6fd-a39a-4b1d-990f-f445990f72dd" resultMap="getCustomerWithMostOrderedProductQuantityMap_154420fa-7f6e-4e9e-9749-3da57f0ee48f">
+        SELECT T1.customer_name, T1.customer_phone 
+        FROM customers AS T1 
+        JOIN customer_orders AS T2 ON T1.customer_id = T2.customer_id 
+        JOIN order_items AS T3 ON T3.order_id = T2.order_id 
+        GROUP BY T1.customer_id 
+        ORDER BY SUM(T3.order_quantity) DESC 
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="getCustomerWithMostOrderedProductQuantityMap_154420fa-7f6e-4e9e-9749-3da57f0ee48f" type="com.customersandproductscontacts.entity.CustomersEntity">
+        <result column="customer_name" property="customerName"/>
+        <result column="customer_phone" property="customerPhone"/>
+    </resultMap>
+</mapper>

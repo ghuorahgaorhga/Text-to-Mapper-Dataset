@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.allergy1.mapper.AllergyTypeMapper">
+    <resultMap id="AllergyTypeWithStudentsResultMap_87e1283c-1bf9-4783-978c-ecf566ce99e0" type="com.allergy1.entity.AllergyTypeEntity">
+        <id column="at_allergy" property="allergy"/>
+        <result column="at_allergyType" property="allergyType"/>
+        <collection ofType="com.allergy1.entity.StudentEntity" property="studentList">
+            <id column="s_stuID" property="stuID"/>
+            <result column="s_lName" property="lName"/>
+            <result column="s_fname" property="fname"/>
+            <result column="s_age" property="age"/>
+        </collection>
+    </resultMap>
+
+    <select id="findAllergyTypesWithStudents_cd881ae5-aaf8-43f1-beb3-48a08b01a8b0" parameterType="map" resultMap="AllergyTypeWithStudentsResultMap_87e1283c-1bf9-4783-978c-ecf566ce99e0">
+        SELECT
+            at.Allergy as at_allergy,
+            at.AllergyType as at_allergyType,
+            s.StuID as s_stuID,
+            s.LName as s_lName,
+            s.Fname as s_fname,
+            s.Age as s_age
+        FROM
+            Allergy_Type at
+        JOIN
+            Has_Allergy ha ON at.Allergy = ha.Allergy
+        JOIN
+            Student s ON ha.StuID = s.StuID
+        <where>
+            <if test="allergyType != null and allergyType != ''">
+                at.AllergyType = #{allergyType}
+            </if>
+            <if test="lName != null and lName != ''">
+                AND s.LName = #{lName}
+            </if>
+        </where>
+    </select>
+</mapper>

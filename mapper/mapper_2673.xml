@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college3.mapper.EnrollmentMapper">
+    <resultMap id="findStudentGradesMap_6302431a-185c-452f-b035-ee53d7be4218" type="com.college3.entity.StudentEntity">
+        <result column="Fname" property="fname"/>
+        <result column="LName" property="lname"/>
+        <collection ofType="com.college3.entity.EnrolledInEntity" property="enrolledInList">
+            <association javaType="com.college3.entity.GradeconversionEntity" property="gradeconversionEntity">
+            <result column="gradepoint" property="gradepoint"/>
+            </association>
+        </collection>
+    </resultMap>
+    <select id="findStudentGrades_eac46c0f-8f36-4d3e-8987-4e92e09c226d" resultMap="findStudentGradesMap_6302431a-185c-452f-b035-ee53d7be4218">
+        SELECT T3.Fname,
+               T3.LName,
+               T2.gradepoint
+        FROM ENROLLED_IN AS T1
+        JOIN GRADECONVERSION AS T2 ON T1.Grade = T2.lettergrade
+        JOIN STUDENT AS T3 ON T1.StuID = T3.StuID
+    </select>
+</mapper>

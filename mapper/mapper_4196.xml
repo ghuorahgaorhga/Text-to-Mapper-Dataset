@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.studenttranscriptstracking.mapper.DegreeProgramsMapper">
+  <select id="countDegreesByDepartmentName_2f9667c7-07b6-47ff-93c8-e853e3e44d09" parameterType="java.lang.String" resultType="java.lang.Integer">
+    SELECT count(*) 
+    FROM Departments AS T1 
+    JOIN Degree_Programs AS T2 
+    ON T1.department_id = T2.department_id 
+    WHERE T1.department_name = #{departmentName}
+  </select>
+</mapper>

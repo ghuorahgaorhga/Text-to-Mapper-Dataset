@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.browserweb.mapper.WebClientAcceleratorMapper">
+
+  <select id="getAcceleratorNamesBySubstring_a238ccba-1d0f-41b8-8860-64dcce214677" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT name
+    FROM web_client_accelerator
+    WHERE name LIKE '%' || #{substring} || '%'
+  </select>
+
+</mapper>

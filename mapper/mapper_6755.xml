@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.restaurantbills.mapper.DataMapper">
+    <resultMap id="CustomerResultMap_fa2a775e-61b2-41fa-b30a-63b2d4373b6e" type="com.restaurantbills.entity.CustomerEntity">
+        <id column="Customer_ID" property="customerId"/>
+        <result column="Name" property="name"/>
+        <result column="Nationality" property="nationality"/>
+        <result column="Card_Credit" property="cardCredit"/>
+        <result column="Level_of_Membership" property="levelOfMembership"/>
+    </resultMap>
+
+    <select id="findCustomersByCriteria_694d5119-95db-4174-a660-aae0d0ceb1be" parameterType="map" resultMap="CustomerResultMap_fa2a775e-61b2-41fa-b30a-63b2d4373b6e">
+        SELECT
+            Customer_ID,
+            Name,
+            Nationality,
+            Card_Credit,
+            Level_of_Membership
+        FROM
+            customer
+        <where>
+            <if test="nationality != null and nationality != ''">
+                Nationality = #{nationality}
+            </if>
+            <if test="minMembershipLevel != null">
+                AND Level_of_Membership &gt;= #{minMembershipLevel}
+            </if>
+        </where>
+        ORDER BY Level_of_Membership DESC, Name ASC
+    </select>
+</mapper>

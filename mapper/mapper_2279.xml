@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hospital1.mapper.UndergoesMapper">
+    <select id="findMostRecentPatient_3bdd1480-b9dc-4b88-a166-8ee06bc34c72" resultType="java.lang.Integer">
+        SELECT patient FROM undergoes ORDER BY dateundergoes DESC LIMIT 1
+    </select>
+</mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gymnast.mapper.GymnastMapper">
+    <select id="selectTotalPoints_4d8509f5-4585-46e8-a4f8-8c709b4c4f1e" resultType="java.lang.Double">
+        SELECT Total_Points FROM gymnast ORDER BY Total_Points DESC
+    </select>
+</mapper>

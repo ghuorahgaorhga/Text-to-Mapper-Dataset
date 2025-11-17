@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college2.mapper.SectionMapper">
+
+  <select id="findYearWithMostCourses_281a408f-2c72-4418-bf53-e49ce1697df8" resultType="java.lang.Double">
+    SELECT year FROM SECTION
+    GROUP BY YEAR 
+    ORDER BY count(*) DESC 
+    LIMIT 1
+  </select>
+
+</mapper>

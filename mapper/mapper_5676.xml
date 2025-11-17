@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.apartmentrentals.mapper.ApartmentBookingsMapper">
+    <resultMap id="BookingDetailsResultMap_b98c2dcd-6ab5-4320-9f1b-bc4409921f92" type="com.apartmentrentals.entity.ApartmentBookingsEntity">
+        <id column="apt_booking_id" property="aptBookingId"/>
+        <result column="booking_start_date" property="bookingStartDate"/>
+        <result column="booking_end_date" property="bookingEndDate"/>
+        <association javaType="com.apartmentrentals.entity.GuestsEntity" property="guestsEntity">
+            <id column="guest_id" property="guestId"/>
+            <result column="guest_first_name" property="guestFirstName"/>
+            <result column="guest_last_name" property="guestLastName"/>
+        </association>
+        <association javaType="com.apartmentrentals.entity.ApartmentsEntity" property="apartmentsEntity">
+            <id column="apt_id" property="aptId"/>
+            <result column="apt_number" property="aptNumber"/>
+        </association>
+    </resultMap>
+
+    <select id="findBookingsByDateAndStatus_6b6453e2-3589-49bf-9b48-856ad72e36b0" parameterType="map" resultMap="BookingDetailsResultMap_b98c2dcd-6ab5-4320-9f1b-bc4409921f92">
+        SELECT
+            ab.apt_booking_id, ab.booking_start_date, ab.booking_end_date,
+            g.guest_id, g.guest_first_name, g.guest_last_name,
+            a.apt_id, a.apt_number
+        FROM Apartment_Bookings ab
+        JOIN Guests g ON ab.guest_id = g.guest_id
+        JOIN Apartments a ON ab.apt_id = a.apt_id
+        <where>
+            <if test="startDate != null">
+                ab.booking_start_date &gt;= #{startDate}
+            </if>
+            <if test="endDate != null">
+                AND ab.booking_end_date &lt;= #{endDate}
+            </if>
+            <if test="statusCode != null and statusCode != ''">
+                AND ab.booking_status_code = #{statusCode}
+            </if>
+        </where>
+    </select>
+</mapper>

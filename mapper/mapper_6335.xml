@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer2.mapper.PlayerEntityMapper">
+    <resultMap id="PlayerWithTryoutAndCollegeMap_3fcb4a15-21d0-4bc6-b425-a3c567ccc9e7" type="com.soccer2.entity.PlayerEntity">
+        <id column="player_pID" property="pID"/>
+        <result column="player_pName" property="pName"/>
+        <collection ofType="com.soccer2.entity.TryoutEntity" property="tryoutList">
+            <result column="tryout_pPos" property="pPos"/>
+            <result column="tryout_decision" property="decision"/>
+            <association javaType="com.soccer2.entity.CollegeEntity" property="collegeEntity">
+                <id column="college_cName" property="cName"/>
+                <result column="college_state" property="state"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findPlayersByNames_0cc31967-be62-4800-9c0e-ee523d1c2c3c" parameterType="java.util.List" resultMap="PlayerWithTryoutAndCollegeMap_3fcb4a15-21d0-4bc6-b425-a3c567ccc9e7">
+        SELECT
+            p.pID as player_pID,
+            p.pName as player_pName,
+            t.pPos as tryout_pPos,
+            t.decision as tryout_decision,
+            c.cName as college_cName,
+            c.state as college_state
+        FROM Player p
+        LEFT JOIN Tryout t ON p.pID = t.pID
+        LEFT JOIN College c ON t.cName = c.cName
+        WHERE p.pName IN
+        <foreach close=")" collection="list" item="name" open="(" separator=",">
+            #{name}
+        </foreach>
+    </select>
+</mapper>

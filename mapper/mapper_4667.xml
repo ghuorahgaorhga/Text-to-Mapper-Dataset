@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.regionbuilding.mapper.BuildingMapper">
+  <select id="selectCompletedYearsOrderByStories_612f014f-4365-4d3b-828c-223ae45c7cc3" resultType="java.lang.Integer">
+    SELECT Completed_Year
+    FROM building
+    ORDER BY Number_of_Stories DESC
+  </select>
+</mapper>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.schoolbus.mapper.SchoolEntityMapper">
+    <resultMap id="SchoolWithDriversResultMap_506995be-9508-4b2d-a7d9-bb5bd670bf57" type="com.schoolbus.entity.SchoolEntity">
+        <id column="school_id" property="schoolId"/>
+        <result column="school_name" property="school"/>
+        <result column="school_grade" property="grade"/>
+        <result column="school_location" property="location"/>
+        <collection ofType="com.schoolbus.entity.SchoolBusEntity" property="schoolBusList">
+            <association javaType="com.schoolbus.entity.DriverEntity" property="driverEntity">
+            <id column="driver_id" property="driverId"/>
+            <result column="driver_name" property="name"/>
+            <result column="driver_age" property="age"/>
+            <result column="driver_home_city" property="homeCity"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findSchoolWithDriversById_5672198d-0f90-443a-a4d0-222abc147a22" parameterType="java.lang.Integer" resultMap="SchoolWithDriversResultMap_506995be-9508-4b2d-a7d9-bb5bd670bf57">
+        SELECT
+            s.School_ID as school_id,
+            s.School as school_name,
+            s.Grade as school_grade,
+            s.Location as school_location,
+            d.Driver_ID as driver_id,
+            d.Name as driver_name,
+            d.Age as driver_age,
+            d.Home_city as driver_home_city
+        FROM
+            school s
+        LEFT JOIN school_bus sb ON s.School_ID = sb.School_ID
+        LEFT JOIN driver d ON sb.Driver_ID = d.Driver_ID
+        WHERE
+            s.School_ID = #{schoolId}
+    </select>
+</mapper>

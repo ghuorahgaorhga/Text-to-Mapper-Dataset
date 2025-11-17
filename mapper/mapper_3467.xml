@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.rollercoaster.mapper.RollerCoasterMapper">
+    
+    
+    <select id="getLengthsAndHeights_1f381e88-b799-41cc-b8bd-4c777e22c4ce" resultMap="getLengthsAndHeightsMap_b5bde257-d6ae-47ab-a989-dd998b21b2d7">
+        SELECT LENGTH, Height FROM roller_coaster
+    </select>
+    
+
+    <resultMap id="getLengthsAndHeightsMap_b5bde257-d6ae-47ab-a989-dd998b21b2d7" type="com.rollercoaster.entity.RollerCoasterEntity">
+        <result column="LENGTH" property="length"/>
+        <result column="Height" property="height"/>
+    </resultMap>
+</mapper>

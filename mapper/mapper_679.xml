@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.apartmentrentals.mapper.ApartmentBuildingsMapper">
+    <select id="selectBuildingShortNameByManager_6442a8a1-9a8c-4299-a41a-c4c68a3018b8" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT building_short_name
+        FROM Apartment_Buildings
+        WHERE building_manager = #{buildingManager}
+    </select>
+</mapper>

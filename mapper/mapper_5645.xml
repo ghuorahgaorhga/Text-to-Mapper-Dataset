@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.advertisingagencies.mapper.MeetingsMapper">
+    
+    
+    <select id="selectAllMeetingsWithClientDetails_3b267f68-89de-4d53-8b0a-0fa457061563" resultMap="selectAllMeetingsWithClientDetailsMap_7187330f-86a2-4958-b87d-6ec11dc5c7df">
+        SELECT 
+            T1.meeting_id,
+            T1.meeting_outcome,
+            T1.meeting_type,
+            T2.client_details
+        FROM 
+            meetings AS T1
+        JOIN 
+            clients AS T2 
+        ON 
+            T1.client_id = T2.client_id
+    </select>
+    
+
+    <resultMap id="selectAllMeetingsWithClientDetailsMap_7187330f-86a2-4958-b87d-6ec11dc5c7df" type="com.advertisingagencies.entity.MeetingsEntity">
+        <result column="meeting_id" property="meetingId"/>
+        <result column="meeting_outcome" property="meetingOutcome"/>
+        <result column="meeting_type" property="meetingType"/>
+        <association javaType="com.advertisingagencies.entity.ClientsEntity" property="clientsEntity">
+            <result column="client_details" property="clientDetails"/>
+        </association>
+    </resultMap>
+</mapper>

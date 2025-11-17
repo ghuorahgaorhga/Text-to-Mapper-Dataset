@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.musical.mapper.ActorMapper">
+    
+  
+      
+    <select id="getActorCharactersAndDuration_d38486af-565f-4abd-8f4b-051ae3dd5853" resultMap="getActorCharactersAndDurationMap_13d74685-aa17-497e-b134-c4e61017a53b">
+          SELECT Character, Duration
+          FROM actor
+      </select>
+    
+  
+  
+    <resultMap id="getActorCharactersAndDurationMap_13d74685-aa17-497e-b134-c4e61017a53b" type="com.musical.entity.ActorEntity">
+        <result column="Character" property="character"/>
+        <result column="Duration" property="duration"/>
+    </resultMap>
+</mapper>

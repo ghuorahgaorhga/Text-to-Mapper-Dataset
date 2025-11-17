@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customerscardtransactions.mapper.AccountsMapper">
+    <resultMap id="AccountWithTransactionsResultMap_f2ab2d17-99eb-4c86-a497-65654c9f21e3" type="com.customerscardtransactions.entity.AccountsEntity">
+        <id column="acc_account_id" property="accountId"/>
+        <result column="acc_customer_id" property="customerId"/>
+        <result column="acc_account_name" property="accountName"/>
+        <result column="acc_other_account_details" property="otherAccountDetails"/>
+        <collection ofType="com.customerscardtransactions.entity.FinancialTransactionsEntity" property="financialTransactionsList">
+            <id column="ft_transaction_id" property="transactionId"/>
+            <result column="ft_previous_transaction_id" property="previousTransactionId"/>
+            <result column="ft_account_id" property="accountId"/>
+            <result column="ft_card_id" property="cardId"/>
+            <result column="ft_transaction_type" property="transactionType"/>
+            <result column="ft_transaction_date" property="transactionDate"/>
+            <result column="ft_transaction_amount" property="transactionAmount"/>
+            <result column="ft_transaction_comment" property="transactionComment"/>
+        </collection>
+    </resultMap>
+
+    <select id="findAccountWithTransactions_3af384d9-837c-4734-8358-f98f884c194f" parameterType="map" resultMap="AccountWithTransactionsResultMap_f2ab2d17-99eb-4c86-a497-65654c9f21e3">
+        SELECT
+            a.account_id as acc_account_id,
+            a.customer_id as acc_customer_id,
+            a.account_name as acc_account_name,
+            a.other_account_details as acc_other_account_details,
+            ft.transaction_id as ft_transaction_id,
+            ft.previous_transaction_id as ft_previous_transaction_id,
+            ft.account_id as ft_account_id,
+            ft.card_id as ft_card_id,
+            ft.transaction_type as ft_transaction_type,
+            ft.transaction_date as ft_transaction_date,
+            ft.transaction_amount as ft_transaction_amount,
+            ft.transaction_comment as ft_transaction_comment
+        FROM
+            Accounts a
+        LEFT JOIN
+            Financial_Transactions ft ON a.account_id = ft.account_id
+        <where>
+            <if test="accountName != null and accountName != ''">
+                a.account_name = #{accountName}
+            </if>
+            <if test="transactionType != null and transactionType != ''">
+                AND ft.transaction_type = #{transactionType}
+            </if>
+        </where>
+        ORDER BY ft.transaction_date DESC
+    </select>
+</mapper>

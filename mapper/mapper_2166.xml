@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mountainphotos.mapper.PhotosMapper">
+	<select id="countDistinctCameraLenses_5c890768-e1e3-4a69-907c-03bdbc521e70" parameterType="java.lang.String" resultType="java.lang.Integer">
+		SELECT count(DISTINCT T2.camera_lens_id)
+		FROM mountain AS T1
+		JOIN photos AS T2 ON T1.id = T2.mountain_id
+		WHERE T1.country = #{country}
+	</select>
+</mapper>

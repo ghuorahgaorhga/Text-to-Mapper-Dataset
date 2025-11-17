@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.regionbuilding.mapper.BuildingMapper">
+	
+    
+	<select id="getCompletedYearAndCounts_3c91c881-acea-4fff-ae57-9e712e166eb3" resultMap="getCompletedYearAndCountsMap_e55b163c-3b1a-4ddd-aa03-d3908e8b40d0">
+        SELECT Completed_Year, COUNT(*)
+        FROM building
+        GROUP BY Completed_Year
+    </select>
+	
+
+	<resultMap id="getCompletedYearAndCountsMap_e55b163c-3b1a-4ddd-aa03-d3908e8b40d0" type="java.util.Map">
+		<result column="Completed_Year" property="completedYear"/>
+		<result column="COUNT(*)" property="buildingCount"/>
+	</resultMap>
+</mapper>

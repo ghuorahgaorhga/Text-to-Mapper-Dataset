@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crestudentsinformationsystems.mapper.StudentMapper">
+    <select id="selectBioDataByStudentDetails_83bb7e6c-fcfb-4b83-905a-bf6e14c2a5f0" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT bio_data
+        FROM Students
+        WHERE student_details LIKE '%' || #{studentDetails} || '%'
+    </select>
+</mapper>

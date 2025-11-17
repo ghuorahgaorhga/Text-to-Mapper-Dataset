@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.network2.dao.PersonMapper">
+
+    <select id="findPersonWithFriendsAgeAbove40AndUnder30_1f33e71b-bd55-4835-a956-3e3d32cf4226" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT T1.name
+        FROM Person AS T1
+        JOIN PersonFriend AS T2 ON T1.name = T2.name
+        WHERE T2.friend IN (SELECT name FROM Person WHERE age &gt; #{param1})
+        INTERSECT
+        SELECT T1.name
+        FROM Person AS T1
+        JOIN PersonFriend AS T2 ON T1.name = T2.name
+        WHERE T2.friend IN (SELECT name FROM Person WHERE age &lt; #{param2})
+    </select>
+
+</mapper>

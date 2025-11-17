@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.journalcommittee.mapper.EditorMapper">
+    
+  
+    <select id="getEditorNamesAndAges_60c1a8fd-6f6e-4eeb-881e-0802d214c7c3" resultMap="getEditorNamesAndAgesMap_c1d3b560-4c2e-4e08-be2a-fe4747a4f739">
+    SELECT Name, Age
+    FROM editor
+  </select>
+    
+
+    <resultMap id="getEditorNamesAndAgesMap_c1d3b560-4c2e-4e08-be2a-fe4747a4f739" type="com.journalcommittee.entity.EditorEntity">
+        <result column="name" property="name"/>
+        <result column="age" property="age"/>
+    </resultMap>
+</mapper>

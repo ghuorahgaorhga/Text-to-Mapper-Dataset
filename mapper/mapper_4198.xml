@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.studenttranscriptstracking.mapper.CoursesMapper">
+    
+
+    
+    <select id="selectCoursesWithAtMostTwoSections_0a268a28-efb6-46ab-ade8-bd496de0b805" resultMap="selectCoursesWithAtMostTwoSectionsMap_1303a713-4fa4-4661-97bc-243e39112bdf">
+        SELECT T1.course_name, T1.course_id 
+        FROM Courses AS T1 
+        JOIN Sections AS T2 ON T1.course_id = T2.course_id 
+        GROUP BY T1.course_id 
+        HAVING COUNT(*) &lt;= 2
+    </select>
+    
+
+
+    <resultMap id="selectCoursesWithAtMostTwoSectionsMap_1303a713-4fa4-4661-97bc-243e39112bdf" type="com.studenttranscriptstracking.entity.CoursesEntity">
+        <result column="course_name" property="courseName"/>
+        <result column="course_id" property="courseId"/>
+    </resultMap>
+</mapper>

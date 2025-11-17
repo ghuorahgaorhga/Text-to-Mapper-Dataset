@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer1.mapper.PlayerEntityMapper">
+    <resultMap id="PlayerResultMap_c4e9ae4f-f477-4224-b2a9-6c807249c7e8" type="com.soccer1.entity.PlayerEntity">
+        <id column="id" property="id"/>
+        <result column="player_api_id" property="playerApiId"/>
+        <result column="player_name" property="playerName"/>
+        <result column="player_fifa_api_id" property="playerFifaApiId"/>
+        <result column="birthday" property="birthday"/>
+        <result column="height" property="height"/>
+        <result column="weight" property="weight"/>
+    </resultMap>
+
+    <select id="findPlayersByDynamicCriteria_95c341ed-6a75-4a49-89c4-05335c01d3a3" parameterType="map" resultMap="PlayerResultMap_c4e9ae4f-f477-4224-b2a9-6c807249c7e8">
+        SELECT DISTINCT p.*
+        FROM Player p
+        JOIN Player_Attributes pa ON p.player_api_id = pa.player_api_id
+        <where>
+            <choose>
+                <when test="searchType == 'BY_POTENTIAL' and minPotential != null">
+                    pa.potential &gt; #{minPotential}
+                </when>
+                <when test="searchType == 'BY_SKILL' and minFinishing != null and minDribbling != null">
+                    pa.finishing &gt; #{minFinishing} AND pa.dribbling &gt; #{minDribbling}
+                </when>
+                <when test="searchType == 'BY_PHYSIQUE' and minStrength != null and minStamina != null">
+                    pa.strength &gt; #{minStrength} AND pa.stamina &gt; #{minStamina}
+                </when>
+                <otherwise>
+                    -- Default condition to prevent returning all players if no valid searchType is provided
+                    1=0
+                </otherwise>
+            </choose>
+        </where>
+        ORDER BY p.player_name
+    </select>
+</mapper>

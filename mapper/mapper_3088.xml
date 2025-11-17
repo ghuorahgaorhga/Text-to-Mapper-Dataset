@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.productsgencharacteristics.mapper.CharacteristicsMapper">
+    <select id="countCharacteristics_b14f924b-7ad5-4379-adf6-4998cbfd01df" resultType="java.lang.Integer">
+        SELECT count(*) FROM CHARACTERISTICS
+    </select>
+</mapper>

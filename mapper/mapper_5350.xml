@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bakery1.mapper.CustomerMapper">
+    <select id="findCustomersByTotalSpent_74489c8e-2e63-46ab-ab0e-556199f85a6c" parameterType="java.lang.Double" resultType="java.lang.Integer">
+        SELECT T3.CustomerId
+        FROM goods AS T1
+        JOIN items AS T2 ON T1.id = T2.item
+        JOIN receipts AS T3 ON T2.receipt = T3.ReceiptNumber
+        GROUP BY T3.CustomerId
+        HAVING sum(T1.price) &gt; #{totalSpent}
+    </select>
+</mapper>

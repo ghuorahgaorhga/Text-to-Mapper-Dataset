@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.book2.mapper.PublicationMapper">
+    <select id="selectPublicationDatesByPriceDesc_c0977e73-4f02-4a64-8565-8ee4dfb5ec97" resultType="java.lang.String">
+        SELECT Publication_Date
+        FROM publication
+        ORDER BY Price DESC
+    </select>
+</mapper>

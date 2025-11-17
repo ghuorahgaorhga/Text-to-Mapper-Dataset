@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.institutionsports.mapper.InstitutionMapper">
+    <resultMap id="InstitutionWithChampionshipResultMap_84daa7e9-2149-4a11-9d47-07b83122112e" type="com.institutionsports.entity.InstitutionEntity">
+        <id column="inst_id" property="institutionId"/>
+        <result column="inst_name" property="name"/>
+        <result column="inst_team" property="team"/>
+        <result column="inst_province" property="province"/>
+        <association javaType="com.institutionsports.entity.ChampionshipEntity" property="championshipEntity">
+            <result column="champ_nickname" property="nickname"/>
+            <result column="champ_joined" property="joined"/>
+            <result column="champ_num_champs" property="numberOfChampionships"/>
+        </association>
+    </resultMap>
+
+    <select id="findInstitutionsWithChampionshipsByFilter_a22413cc-cfac-4417-8931-1660e295d2da" parameterType="map" resultMap="InstitutionWithChampionshipResultMap_84daa7e9-2149-4a11-9d47-07b83122112e">
+        SELECT
+            i.Institution_ID as inst_id,
+            i.Name as inst_name,
+            i.Team as inst_team,
+            i.Province as inst_province,
+            c.Nickname as champ_nickname,
+            c.Joined as champ_joined,
+            c.Number_of_Championships as champ_num_champs
+        FROM
+            institution i
+        INNER JOIN
+            Championship c ON i.Institution_ID = c.Institution_ID
+        <where>
+            <if test="province != null and province != ''">
+                i.Province = #{province}
+            </if>
+            <if test="minChampionships != null">
+                AND c.Number_of_Championships &gt;= #{minChampionships}
+            </if>
+        </where>
+    </select>
+</mapper>

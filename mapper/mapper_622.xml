@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.climbing.mapper.ClimberMapper">
+    <resultMap id="getClimberNamesAndMountainHeightsMap_4269c615-5ff0-4458-8d3c-117c2c244406" type="com.climbing.entity.ClimberEntity">
+        <result column="Name" property="name"/>
+        <association javaType="com.climbing.entity.MountainEntity" property="mountainEntity">
+            <result column="Height" property="height"/>
+        </association>
+    </resultMap>
+    <select id="getClimberNamesAndMountainHeights_bfe86dd2-2f52-4919-9db2-080d7961075c" resultMap="getClimberNamesAndMountainHeightsMap_4269c615-5ff0-4458-8d3c-117c2c244406">
+        SELECT T1.Name , T2.Height 
+        FROM climber AS T1 
+        JOIN mountain AS T2 
+        ON T1.Mountain_ID = T2.Mountain_ID
+    </select>
+</mapper>

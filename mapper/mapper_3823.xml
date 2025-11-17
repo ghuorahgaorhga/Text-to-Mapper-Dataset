@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight4.mapper.AirportsMapper">
+    <select id="getCitiesWithMoreThan3AirportsInUS_9d02ac14-69e5-49b5-88a8-6e40c1e2c9f1" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT city
+        FROM airports
+        WHERE country = #{country}
+        GROUP BY city
+        HAVING count(*) &gt; #{airportThreshold}
+    </select>
+</mapper>

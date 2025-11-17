@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mountainphotos.mapper.CameraLensMapper">
+    <select id="countUnusedCameraLenses_d8b83edc-7649-4aee-a1c9-df6dbc7ab217" resultType="java.lang.Integer">
+        SELECT count(*) 
+        FROM camera_lens 
+        WHERE id NOT IN ( 
+            SELECT camera_lens_id 
+            FROM photos 
+        )
+    </select>
+</mapper>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.employeehireevaluation.mapper.EmployeeMapper">
+    <select id="findEmployeesWithoutAwards_c67b798b-c8f6-4c9e-a542-a1a0dbb54f14" resultType="java.lang.String">
+        SELECT name FROM employee
+        WHERE Employee_ID NOT IN (
+            SELECT Employee_ID FROM evaluation
+        )
+    </select>
+</mapper>

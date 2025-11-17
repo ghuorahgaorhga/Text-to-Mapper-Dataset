@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.csu1.mapper.DegreesMapper">
+    <select id="selectYearWithMostDegrees_4a54933b-5f03-4688-99ea-367843b9cab4" resultType="java.lang.Integer">
+        SELECT YEAR 
+        FROM degrees 
+        GROUP BY YEAR 
+        ORDER BY SUM(degrees) DESC 
+        LIMIT 1
+    </select>
+</mapper>

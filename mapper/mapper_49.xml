@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.studentassessment.mapper.StudentMapper">
+	
+
+    
+	<select id="listStudentRegistrations_41cedc68-307e-4396-a4e6-7981b63c8944" resultMap="listStudentRegistrationsMap_167c671b-0ce7-44eb-9540-31dbdd9fb632">
+        SELECT T1.student_id, COUNT(*)
+        FROM students AS T1
+        JOIN student_course_registrations AS T2
+        ON T1.student_id = T2.student_id
+        GROUP BY T1.student_id
+    </select>
+	
+
+
+	<resultMap id="listStudentRegistrationsMap_167c671b-0ce7-44eb-9540-31dbdd9fb632" type="java.util.Map">
+		<result column="student_id" property="studentId"/>
+		<result column="COUNT(*)" property="registrationCount"/>
+	</resultMap>
+</mapper>

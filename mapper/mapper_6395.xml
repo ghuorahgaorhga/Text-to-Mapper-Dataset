@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.epinions1.mapper.ReviewEntityMapper">
+    <resultMap id="ReviewWithDetailsResultMap_95452fa6-a55f-4fe2-b303-29682bc1c517" type="com.epinions1.entity.ReviewEntity">
+        <id column="review_aid" property="aId"/>
+        <result column="review_rating" property="rating"/>
+        <result column="review_rank" property="rank"/>
+        <association javaType="com.epinions1.entity.ItemEntity" property="itemEntity">
+            <id column="item_id" property="iId"/>
+            <result column="item_title" property="title"/>
+        </association>
+        <association javaType="com.epinions1.entity.UseracctEntity" property="useracctEntity">
+            <id column="user_id" property="uId"/>
+            <result column="user_name" property="name"/>
+        </association>
+    </resultMap>
+
+    <select id="findReviewsWithDynamicOrdering_57e47580-3d22-405e-a67d-fa8526ca7135" parameterType="map" resultMap="ReviewWithDetailsResultMap_95452fa6-a55f-4fe2-b303-29682bc1c517">
+        SELECT
+            r.a_id as review_aid,
+            r.rating as review_rating,
+            r.rank as review_rank,
+            i.i_id as item_id,
+            i.title as item_title,
+            u.u_id as user_id,
+            u.name as user_name
+        FROM
+            review r
+        JOIN item i ON r.i_id = i.i_id
+        JOIN useracct u ON r.u_id = u.u_id
+        ORDER BY
+        <choose>
+            <when test="sortBy == 'rating'">
+                r.rating DESC
+            </when>
+            <when test="sortBy == 'rank'">
+                r.rank ASC
+            </when>
+            <otherwise>
+                r.a_id ASC
+            </otherwise>
+        </choose>
+    </select>
+</mapper>

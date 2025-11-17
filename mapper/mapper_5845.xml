@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.electionrepresentative.mapper.ElectionMapper">
+    <resultMap id="ElectionWithRepresentativeResultMap_59ca42b9-02be-446f-b2aa-9f3bec9580e1" type="com.electionrepresentative.entity.ElectionEntity">
+        <id column="election_id" property="electionId"/>
+        <result column="representative_id" property="representativeId"/>
+        <result column="election_date" property="date"/>
+        <result column="votes" property="votes"/>
+        <result column="vote_percent" property="votePercent"/>
+        <result column="seats" property="seats"/>
+        <result column="place" property="place"/>
+        <association javaType="com.electionrepresentative.entity.RepresentativeEntity" property="representativeEntity">
+            <id column="representative_id" property="representativeId"/>
+            <result column="representative_name" property="name"/>
+            <result column="state" property="state"/>
+            <result column="party" property="party"/>
+            <result column="lifespan" property="lifespan"/>
+        </association>
+    </resultMap>
+
+    <select id="findElectionsByRepresentativeAndDate_38f2e42e-b41f-4743-bf10-8f858b72a86f" parameterType="map" resultMap="ElectionWithRepresentativeResultMap_59ca42b9-02be-446f-b2aa-9f3bec9580e1">
+        SELECT
+            e.Election_ID as election_id,
+            e.Representative_ID as representative_id,
+            e.Date as election_date,
+            e.Votes as votes,
+            e.Vote_Percent as vote_percent,
+            e.Seats as seats,
+            e.Place as place,
+            r.Name as representative_name,
+            r.State as state,
+            r.Party as party,
+            r.Lifespan as lifespan
+        FROM
+            election e
+        JOIN
+            representative r ON e.Representative_ID = r.Representative_ID
+        <where>
+            <if test="representativeName != null and representativeName != ''">
+                r.Name = #{representativeName}
+            </if>
+            <if test="electionDate != null and electionDate != ''">
+                AND e.Date = #{electionDate}
+            </if>
+        </where>
+    </select>
+</mapper>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.stormrecord.mapper.StormMapper">
+    <resultMap id="StormBaseResultMap_5daa6c6a-9429-4c4c-8539-bd51bd7d0d57" type="com.stormrecord.entity.StormEntity">
+        <id column="Storm_ID" property="stormId"/>
+        <result column="Name" property="name"/>
+        <result column="Dates_active" property="datesActive"/>
+        <result column="Max_speed" property="maxSpeed"/>
+        <result column="Damage_millions_USD" property="damageMillionsUsd"/>
+        <result column="Number_Deaths" property="numberDeaths"/>
+    </resultMap>
+
+    <select id="findStormsByDynamicCriteria_9de6bab6-18fe-4663-86fb-c99df3d7c0bb" parameterType="map" resultMap="StormBaseResultMap_5daa6c6a-9429-4c4c-8539-bd51bd7d0d57">
+        SELECT
+            Storm_ID, Name, Dates_active, Max_speed, Damage_millions_USD, Number_Deaths
+        FROM
+            storm
+        <where>
+            <if test="minSpeed != null">
+                AND Max_speed &gt;= #{minSpeed}
+            </if>
+            <if test="minDamage != null">
+                AND Damage_millions_USD &gt;= #{minDamage}
+            </if>
+            <if test="minDeaths != null">
+                AND Number_Deaths &gt;= #{minDeaths}
+            </if>
+        </where>
+        ORDER BY Max_speed DESC
+    </select>
+</mapper>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.election.mapper.CountyMapper">
+    
+    
+    <select id="selectCountyPopulation_d55dc44c-484b-4d13-b985-ecfd5d79f261" resultMap="selectCountyPopulationMap_a82e140f-6423-401e-89c8-d2408ce316a3">
+        SELECT County_name, Population FROM county
+    </select>
+    
+
+    <resultMap id="selectCountyPopulationMap_a82e140f-6423-401e-89c8-d2408ce316a3" type="com.election.entity.CountyEntity">
+        <result column="County_name" property="countyName"/>
+        <result column="Population" property="population"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.climbing.mapper.ClimberMapper">
+
+  <select id="getTallestMountainClimbedByTopClimber_5c302113-4d92-471b-a3cf-779132e1c626" resultType="java.lang.Double">
+    SELECT T2.Height 
+    FROM climber AS T1 
+    JOIN mountain AS T2 
+    ON T1.Mountain_ID = T2.Mountain_ID 
+    ORDER BY T1.Points DESC 
+    LIMIT 1
+  </select>
+
+</mapper>

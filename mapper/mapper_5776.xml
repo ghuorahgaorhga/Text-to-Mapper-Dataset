@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.partypeople.mapper.MemberMapper">
+    <resultMap id="MemberDetailsResultMap_9bce74f6-ca97-4b44-ac35-f4b33fb397fd" type="com.partypeople.entity.MemberEntity">
+        <id column="member_id" property="memberId"/>
+        <result column="member_name" property="memberName"/>
+        <result column="in_office" property="inOffice"/>
+    </resultMap>
+
+    <select id="findMembersByPartyIds_fa2674a3-24bb-4d2f-af4a-bd7d5c9b264d" parameterType="java.util.List" resultMap="MemberDetailsResultMap_9bce74f6-ca97-4b44-ac35-f4b33fb397fd">
+        SELECT
+            Member_ID as member_id,
+            Member_Name as member_name,
+            In_office as in_office
+        FROM
+            member
+        WHERE
+            Party_ID IN
+        <foreach close=")" collection="list" item="partyId" open="(" separator=",">
+            #{partyId}
+        </foreach>
+    </select>
+</mapper>

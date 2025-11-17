@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.art1.mapper.PaintingsMapper">
+	
+    
+	<select id="selectAvgHeightByMedium_401bbf24-83a3-44a8-8527-edcfff299ca1" resultMap="selectAvgHeightByMediumMap_265a3863-8bc0-4374-b827-bc2b2f6ca52f">
+        SELECT avg(height_mm), medium 
+        FROM paintings 
+        GROUP BY medium
+    </select>
+	
+
+	<resultMap id="selectAvgHeightByMediumMap_265a3863-8bc0-4374-b827-bc2b2f6ca52f" type="java.util.Map">
+		<result column="avg(height_mm)" property="avgHeight"/>
+		<result column="medium" property="medium"/>
+	</resultMap>
+</mapper>

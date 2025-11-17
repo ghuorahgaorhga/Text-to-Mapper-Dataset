@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sportscompetition.mapper.PlayerMapper">
+    <resultMap id="PlayerWithClubResultMap_e44e5285-f288-4982-824c-4e4f01c0bb4e" type="com.sportscompetition.entity.PlayerEntity">
+        <id column="p_player_id" property="playerId"/>
+        <result column="p_name" property="name"/>
+        <result column="p_position" property="position"/>
+        <association javaType="com.sportscompetition.entity.ClubEntity" property="clubEntity">
+            <id column="c_club_id" property="clubId"/>
+            <result column="c_name" property="name"/>
+            <result column="c_region" property="region"/>
+        </association>
+    </resultMap>
+
+    <select id="findPlayerByName_79052e32-6edc-4dd0-ba5e-e0618ba786c9" parameterType="java.lang.String" resultMap="PlayerWithClubResultMap_e44e5285-f288-4982-824c-4e4f01c0bb4e">
+        SELECT
+            p.Player_ID as p_player_id, p.name as p_name, p.Position as p_position,
+            c.Club_ID as c_club_id, c.name as c_name, c.Region as c_region
+        FROM player p
+        JOIN club c ON p.Club_ID = c.Club_ID
+        WHERE p.name = #{playerName}
+    </select>
+</mapper>

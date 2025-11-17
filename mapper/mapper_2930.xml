@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music2.mapper.AlbumsMapper">
+    <select id="countUniqueLabels_cc00d9af-27a1-4783-aac6-bea1682418aa" resultType="java.lang.Integer">
+        SELECT count(DISTINCT label) FROM albums
+    </select>
+</mapper>

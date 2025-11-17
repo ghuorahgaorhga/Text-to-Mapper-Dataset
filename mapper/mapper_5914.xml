@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sportscompetition.mapper.PlayerMapper">
+    <resultMap id="PlayerResultMap_36796fa1-1bc0-411f-9771-9b92770244ff" type="com.sportscompetition.entity.PlayerEntity">
+        <id column="Player_ID" property="playerId"/>
+        <result column="name" property="name"/>
+        <result column="Position" property="position"/>
+        <result column="Club_ID" property="clubId"/>
+        <result column="Points" property="points"/>
+    </resultMap>
+
+    <select id="findPlayersByPositionsInBatch_c4ce53cf-637a-4185-b3d9-38ec1e722a1d" parameterType="list" resultMap="PlayerResultMap_36796fa1-1bc0-411f-9771-9b92770244ff">
+        SELECT Player_ID, name, Position, Club_ID, Points
+        FROM player
+        WHERE Position IN
+        <foreach close=")" collection="list" item="position" open="(" separator=",">
+            #{position}
+        </foreach>
+    </select>
+</mapper>

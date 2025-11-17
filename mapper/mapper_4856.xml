@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocandcollections.mapper.DocumentObjectsMapper">
+    <select id="selectDistinctParentDescriptions_4523ea78-1767-46ac-9855-0ca86d5f261b" resultType="java.lang.String">
+        SELECT DISTINCT T2.Description FROM Document_Objects AS T1 
+        JOIN Document_Objects AS T2 
+        ON T1.Parent_Document_Object_ID = T2.Document_Object_ID
+    </select>
+</mapper>

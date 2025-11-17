@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.car1.mapper.CarsDataMapper">
+	
+    
+	<select id="selectAverageWeightByYear_50c9736f-87b3-4496-a9d8-8f659d47b3a8" resultMap="selectAverageWeightByYearMap_eff830aa-955c-4476-b766-7bbac844383f">
+        SELECT avg(Weight), YEAR
+        FROM CARS_DATA
+        GROUP BY YEAR
+    </select>
+	
+
+	<resultMap id="selectAverageWeightByYearMap_eff830aa-955c-4476-b766-7bbac844383f" type="java.util.Map">
+		<result column="avg(Weight)" property="averageWeight"/>
+		<result column="YEAR" property="year"/>
+	</resultMap>
+</mapper>

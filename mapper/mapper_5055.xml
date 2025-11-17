@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.aan1.mapper.AffiliationMapper">
+	
+    
+	<select id="findTotalNumberOfPapersForEachAffiliation_a0937a2f-d084-4a93-ad00-5401e6f55372" resultMap="findTotalNumberOfPapersForEachAffiliationMap_7bcb47c8-7fad-4a18-ba3e-ad8f8e0508f8">
+        SELECT count(DISTINCT T2.paper_id), T1.name 
+        FROM Affiliation AS T1 
+        JOIN Author_list AS T2 ON T1.affiliation_id = T2.affiliation_id 
+        GROUP BY T1.affiliation_id
+    </select>
+	
+
+	<resultMap id="findTotalNumberOfPapersForEachAffiliationMap_7bcb47c8-7fad-4a18-ba3e-ad8f8e0508f8" type="java.util.Map">
+		<result column="count(DISTINCT T2.paper_id)" property="paperCount"/>
+		<result column="name" property="name"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.game1.mapper.VideoGamesMapper">
+    <select id="selectDistinctGtype_71a95466-5fa6-40f1-9d11-6eabfdeb90ce" resultType="java.lang.String">
+        SELECT DISTINCT gtype FROM Video_games
+    </select>
+</mapper>

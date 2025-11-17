@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cityrecord.mapper.CityMapper">
+    <resultMap id="CityWithTemperatureMap_d2024194-cd96-450a-bd0a-34493fc4ca88" type="com.cityrecord.entity.CityEntity">
+        <id column="City_ID" property="cityId"/>
+        <result column="City" property="city"/>
+        <association javaType="com.cityrecord.entity.TemperatureEntity" property="temperatureEntity">
+            <result column="Jan" property="jan"/>
+            <result column="Feb" property="feb"/>
+            <result column="Mar" property="mar"/>
+        </association>
+    </resultMap>
+
+    <select id="findCitiesByDynamicTemperature_4fd11dda-7917-463e-b1fa-2124ad756269" parameterType="map" resultMap="CityWithTemperatureMap_d2024194-cd96-450a-bd0a-34493fc4ca88">
+        SELECT
+            c.City_ID, c.City, t.Jan, t.Feb, t.Mar
+        FROM
+            city c
+        JOIN
+            temperature t ON c.City_ID = t.City_ID
+        <where>
+            <if test="minJanTemp != null">
+                t.Jan &gt; #{minJanTemp}
+            </if>
+            <if test="maxFebTemp != null">
+                AND t.Feb &lt; #{maxFebTemp}
+            </if>
+            <if test="cityIds != null and !cityIds.isEmpty()">
+                AND c.City_ID IN
+                <foreach close=")" collection="cityIds" item="id" open="(" separator=",">
+                    #{id}
+                </foreach>
+            </if>
+        </where>
+    </select>
+</mapper>

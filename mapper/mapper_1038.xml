@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smallbank1.mapper.AccountsCheckingMapper">
+	
+    
+  
+    
+	<select id="findCheckingCountsByAccountName_d079a30c-383c-43b0-aeee-61639ed28e92" resultMap="findCheckingCountsByAccountNameMap_759aa8b1-3469-41f9-9c7c-088612f35434">
+    SELECT count(*), T1.name
+    FROM accounts AS T1 
+    JOIN checking AS T2 
+    ON T1.custid = T2.custid 
+    GROUP BY T1.name
+  </select>
+	
+
+	<resultMap id="findCheckingCountsByAccountNameMap_759aa8b1-3469-41f9-9c7c-088612f35434" type="java.util.Map">
+		<result column="count(*)" property="checkCount"/>
+		<result column="name" property="name"/>
+	</resultMap>
+</mapper>

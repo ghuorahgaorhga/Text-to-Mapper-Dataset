@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dogkennels.mapper.ProfessionalsEntityMapper">
+    <resultMap id="ProfessionalWithTreatmentsResultMap_2d0f9809-c076-44f7-b05d-df433ab9f60c" type="com.dogkennels.entity.ProfessionalsEntity">
+        <id column="prof_id" property="professionalId"/>
+        <result column="prof_first_name" property="firstName"/>
+        <result column="prof_last_name" property="lastName"/>
+        <result column="role_code" property="roleCode"/>
+        <collection ofType="com.dogkennels.entity.TreatmentsEntity" property="treatmentsList">
+            <id column="treatment_id" property="treatmentId"/>
+            <result column="date_of_treatment" property="dateOfTreatment"/>
+            <association javaType="com.dogkennels.entity.DogsEntity" property="dogsEntity">
+                <id column="dog_id" property="dogId"/>
+                <result column="dog_name" property="name"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findProfessionalsByRoleWithRecentTreatments_ec3b0828-77cd-4bd6-b4eb-750ee7b23e8f" parameterType="map" resultMap="ProfessionalWithTreatmentsResultMap_2d0f9809-c076-44f7-b05d-df433ab9f60c">
+        SELECT 
+            p.professional_id as prof_id, p.first_name as prof_first_name, 
+            p.last_name as prof_last_name, p.role_code, 
+            t.treatment_id, t.date_of_treatment, 
+            d.dog_id, d.name as dog_name
+        FROM Professionals p
+        LEFT JOIN Treatments t ON p.professional_id = t.professional_id
+        LEFT JOIN Dogs d ON t.dog_id = d.dog_id
+        <where>
+            <if test="roleCode != null">
+                p.role_code = #{roleCode}
+            </if>
+            <if test="startDate != null">
+                AND t.date_of_treatment &gt;= #{startDate}
+            </if>
+        </where>
+        ORDER BY p.last_name, t.date_of_treatment DESC
+    </select>
+</mapper>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.aan1.mapper.AffiliationMapper">
+    <select id="findTopAffiliationByCountry_3187496a-6c4a-4ccf-a3a1-73aca3fe80d0" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT T1.name
+        FROM Affiliation AS T1
+        JOIN Author_list AS T2 ON T1.affiliation_id = T2.affiliation_id
+        WHERE T1.address LIKE '%' || #{country} || '%'
+        GROUP BY T1.affiliation_id
+        ORDER BY COUNT(*) DESC
+        LIMIT 1
+    </select>
+</mapper>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customercomplaints.mapper.ComplaintsEntityMapper">
+    <resultMap id="FullComplaintDetailsResultMap_11997fae-b6ca-4cd4-a376-ed094db1661d" type="com.customercomplaints.entity.ComplaintsEntity">
+        <id column="complaint_id" property="complaintId"/>
+        <result column="complaint_status_code" property="complaintStatusCode"/>
+        <result column="date_complaint_raised" property="dateComplaintRaised"/>
+        <association javaType="com.customercomplaints.entity.CustomersEntity" property="customersEntity">
+            <id column="customer_id" property="customerId"/>
+            <result column="customer_type_code" property="customerTypeCode"/>
+            <result column="address_line_1" property="addressLine1"/>
+            <result column="town_city" property="townCity"/>
+            <result column="state" property="state"/>
+        </association>
+        <association javaType="com.customercomplaints.entity.ProductsEntity" property="productsEntity">
+            <id column="product_id" property="productId"/>
+            <result column="product_name" property="productName"/>
+            <result column="product_price" property="productPrice"/>
+        </association>
+    </resultMap>
+
+    <select id="findComplaintWithCustomerAndProduct_ca858f30-5a18-44b2-b086-fde5e90d194a" parameterType="java.lang.Integer" resultMap="FullComplaintDetailsResultMap_11997fae-b6ca-4cd4-a376-ed094db1661d">
+        SELECT
+            comp.complaint_id, comp.complaint_status_code, comp.date_complaint_raised,
+            cust.customer_id, cust.customer_type_code, cust.address_line_1, cust.town_city, cust.state,
+            prod.product_id, prod.product_name, prod.product_price
+        FROM
+            Complaints comp
+        INNER JOIN Customers cust ON comp.customer_id = cust.customer_id
+        INNER JOIN Products prod ON comp.product_id = prod.product_id
+        WHERE
+            comp.complaint_id = #{complaintId}
+    </select>
+</mapper>

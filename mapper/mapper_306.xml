@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.store1.mapper.AlbumsMapper">
+	<select id="selectAlbumsByTitleStart_bd6cebd1-f0e5-4206-8011-a6c3aa7c6d31" parameterType="java.lang.String" resultType="java.lang.String">
+		SELECT title FROM albums WHERE title LIKE #{titleStart} ORDER BY title;
+	</select>
+</mapper>

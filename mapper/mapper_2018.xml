@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hr1.mapper.EmployeesMapper">
+    
+    
+    <select id="findSalariesAndManagers_e0b3b1e0-544f-4da3-9d09-504dbafe65be" resultMap="findSalariesAndManagersMap_a211bee5-e384-4af7-b48d-113ee69af268">
+        SELECT salary, manager_id FROM employees WHERE manager_id IS NOT NULL
+    </select>
+    
+
+    <resultMap id="findSalariesAndManagersMap_a211bee5-e384-4af7-b48d-113ee69af268" type="com.hr1.entity.EmployeesEntity">
+        <result column="salary" property="salary"/>
+        <result column="manager_id" property="managerId"/>
+    </resultMap>
+</mapper>

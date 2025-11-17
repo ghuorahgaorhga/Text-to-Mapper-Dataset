@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.assetsmaintenance.mapper.MaintenanceEngineersMapper">
+    <select id="getDistinctLastNames_bbe183e8-ba87-4f76-b6ab-992c21524f51" resultType="java.lang.String">
+        SELECT DISTINCT last_name FROM Maintenance_Engineers
+    </select>
+</mapper>

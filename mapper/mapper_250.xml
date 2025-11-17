@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.allergy1.mapper.AllergyTypeMapper">
+    <select id="countDistinctAllergyTypes_0056d1de-46e5-4c0f-84e6-aaf5b00f0bef" resultType="java.lang.Integer">
+        SELECT count(DISTINCT allergytype) FROM Allergy_type
+    </select>
+</mapper>

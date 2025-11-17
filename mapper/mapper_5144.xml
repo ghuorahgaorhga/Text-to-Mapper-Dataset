@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.districtspokesman.mapper.SpokesmanMapper">
+    <select id="findUnnamedSpokesmen_417f9c10-9f1b-4dcc-8dfe-4fd1064ea3bd" resultType="java.lang.String">
+        SELECT name 
+        FROM spokesman 
+        WHERE Spokesman_ID NOT IN 
+            (SELECT Spokesman_ID 
+             FROM spokesman_district)
+    </select>
+</mapper>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dogkennels.mapper.OwnersMapper">
+    
+    
+    <select id="selectOwnersByState_e8b83945-04aa-44e1-bf40-ac431e3f98ac" parameterType="java.lang.String" resultMap="selectOwnersByStateMap_3c2bb000-d0dc-4130-b683-6499140ad8c3">
+        SELECT first_name, last_name, email_address 
+        FROM Owners 
+        WHERE state LIKE '%' || #{state} || '%'
+    </select>
+    
+
+    <resultMap id="selectOwnersByStateMap_3c2bb000-d0dc-4130-b683-6499140ad8c3" type="com.dogkennels.entity.OwnersEntity">
+        <result column="first_name" property="firstName"/>
+        <result column="last_name" property="lastName"/>
+        <result column="email_address" property="emailAddress"/>
+    </resultMap>
+</mapper>

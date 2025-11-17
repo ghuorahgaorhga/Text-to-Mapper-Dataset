@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandaddresses.mapper.ProductsMapper">
+    
+	
+    <select id="getAllProductDetails_6ced0b9c-5874-4c8e-bf4e-e20baa74da98" resultType="java.lang.String">
+		SELECT DISTINCT product_details
+		FROM products
+	</select>
+</mapper>

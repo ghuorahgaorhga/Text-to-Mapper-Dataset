@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.inn1.mapper.RoomsEntityMapper">
+    <resultMap id="RoomWithReservationsResultMap_4d26559b-e68a-4479-a3ca-ad3faeecec55" type="com.inn1.entity.RoomsEntity">
+        <id column="r_RoomId" property="roomId"/>
+        <result column="r_roomName" property="roomName"/>
+        <result column="r_beds" property="beds"/>
+        <result column="r_bedType" property="bedType"/>
+        <result column="r_maxOccupancy" property="maxOccupancy"/>
+        <result column="r_basePrice" property="basePrice"/>
+        <result column="r_decor" property="decor"/>
+        <collection ofType="com.inn1.entity.ReservationsEntity" property="reservationsList">
+            <id column="res_Code" property="code"/>
+            <result column="res_CheckIn" property="checkIn"/>
+            <result column="res_CheckOut" property="checkOut"/>
+            <result column="res_Rate" property="rate"/>
+            <result column="res_LastName" property="lastName"/>
+            <result column="res_FirstName" property="firstName"/>
+            <result column="res_Adults" property="adults"/>
+            <result column="res_Kids" property="kids"/>
+        </collection>
+    </resultMap>
+
+    <select id="findRoomWithReservationsById_f23b0134-bc6a-40e9-9fc7-7daee297161c" parameterType="java.lang.String" resultMap="RoomWithReservationsResultMap_4d26559b-e68a-4479-a3ca-ad3faeecec55">
+        SELECT
+            r.RoomId as r_RoomId,
+            r.roomName as r_roomName,
+            r.beds as r_beds,
+            r.bedType as r_bedType,
+            r.maxOccupancy as r_maxOccupancy,
+            r.basePrice as r_basePrice,
+            r.decor as r_decor,
+            res.Code as res_Code,
+            res.CheckIn as res_CheckIn,
+            res.CheckOut as res_CheckOut,
+            res.Rate as res_Rate,
+            res.LastName as res_LastName,
+            res.FirstName as res_FirstName,
+            res.Adults as res_Adults,
+            res.Kids as res_Kids
+        FROM
+            Rooms r
+        LEFT JOIN
+            Reservations res ON r.RoomId = res.Room
+        WHERE
+            r.RoomId = #{roomId}
+    </select>
+</mapper>

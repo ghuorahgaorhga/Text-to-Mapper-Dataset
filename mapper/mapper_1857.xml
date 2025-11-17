@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.assetsmaintenance.mapper.FaultLogMapper">
+    
+    
+    <select id="getMaxFaultPartsLog_3751dd19-306d-4649-87d0-1ef054921ba5" resultMap="getMaxFaultPartsLogMap_e2b6d89f-1d46-449f-b603-5354bbbdaf90">
+        SELECT T1.fault_log_entry_id ,  T1.fault_description ,  T1.fault_log_entry_datetime 
+        FROM Fault_Log AS T1 
+        JOIN Fault_Log_Parts AS T2 ON T1.fault_log_entry_id  = T2.fault_log_entry_id 
+        GROUP BY T1.fault_log_entry_id 
+        ORDER BY count(*) DESC 
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="getMaxFaultPartsLogMap_e2b6d89f-1d46-449f-b603-5354bbbdaf90" type="com.assetsmaintenance.entity.FaultLogEntity">
+        <result column="fault_log_entry_id" property="faultLogEntryId"/>
+        <result column="fault_description" property="faultDescription"/>
+        <result column="fault_log_entry_datetime" property="faultLogEntryDatetime"/>
+    </resultMap>
+</mapper>

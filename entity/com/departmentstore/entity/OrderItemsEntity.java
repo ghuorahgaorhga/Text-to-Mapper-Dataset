@@ -1,0 +1,70 @@
+package com.departmentstore.entity;
+
+import java.io.Serializable;
+
+public class OrderItemsEntity implements Serializable{
+
+	private static final long serialVersionUID = 1L;
+
+	private int orderItemId;
+
+	private int orderId;
+
+	private int productId;
+
+	private ProductsEntity productsEntity;
+
+	private CustomerOrdersEntity customerOrdersEntity;
+
+	public int getOrderItemId() {
+		return orderItemId;
+	}
+
+	public void setOrderItemId(int orderItemId) {
+		this.orderItemId = orderItemId;
+	}
+
+	public int getOrderId() {
+		return orderId;
+	}
+
+	public void setOrderId(int orderId) {
+		this.orderId = orderId;
+	}
+
+	public int getProductId() {
+		return productId;
+	}
+
+	public void setProductId(int productId) {
+		this.productId = productId;
+	}
+
+	public ProductsEntity getProductsEntity() {
+		return productsEntity;
+	}
+
+	public void setProductsEntity(ProductsEntity productsEntity) {
+		this.productsEntity = productsEntity;
+	}
+
+	public CustomerOrdersEntity getCustomerOrdersEntity() {
+		return customerOrdersEntity;
+	}
+
+	public void setCustomerOrdersEntity(CustomerOrdersEntity customerOrdersEntity) {
+		this.customerOrdersEntity = customerOrdersEntity;
+	}
+
+	@Override
+	public String toString() {
+		return "OrderItemsEntity{" +
+			(orderItemId != 0 ? "orderItemId=" + orderItemId + "," : "") +
+			(orderId != 0 ? "orderId=" + orderId + "," : "") +
+			(productId != 0 ? "productId=" + productId + "," : "") +
+			(productsEntity != null ? " productsEntity=" + productsEntity + "," : "") +
+			(customerOrdersEntity != null ? " customerOrdersEntity=" + customerOrdersEntity + "," : "") +
+			"}";
+	}
+
+}

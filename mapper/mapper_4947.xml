@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.address1.mapper.CityMapper">
+    <select id="findClosestCity_7e918e9f-b076-4e06-a80f-c6387e3ce346" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT T3.city_name 
+        FROM Direct_distance AS T1 
+        JOIN City AS T2 ON T1.city1_code = T2.city_code 
+        JOIN City AS T3 ON T1.city2_code = T3.city_code 
+        WHERE T2.city_name = #{cityName} 
+        ORDER BY distance 
+        LIMIT 1
+    </select>
+</mapper>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hr1.mapper.EmployeesMapper">
+
+    <resultMap id="selectEmployeesByLastNameMap_ad7954c8-df1d-4ba7-8e59-01d176f27c96" type="com.hr1.entity.EmployeesEntity">
+        <result column="first_name" property="firstName"/>
+        <association javaType="com.hr1.entity.DepartmentsEntity" property="departmentsEntity">
+            <id column="department_id" property="departmentId"/>
+        </association>
+    </resultMap>
+    <select id="selectEmployeesByLastName_3484a748-d4b8-4029-835d-a95a2fcfd5f0" parameterType="java.lang.String" resultMap="selectEmployeesByLastNameMap_ad7954c8-df1d-4ba7-8e59-01d176f27c96">
+        SELECT first_name ,  department_id
+        FROM employees
+        WHERE last_name = #{lastName}
+    </select>
+</mapper>

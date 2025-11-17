@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gameinjury.mapper.InjuryAccidentMapper">
+    <select id="countDistinctSource_5708a7bd-9bfa-474f-81bf-f48aaebd7cbc" resultType="java.lang.Integer">
+        SELECT count(DISTINCT SOURCE) FROM injury_accident
+    </select>
+</mapper>

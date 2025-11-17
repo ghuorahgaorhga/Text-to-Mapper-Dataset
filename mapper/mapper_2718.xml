@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.departmentstore.mapper.SupplierMapper">
+    
+    
+    <select id="getDistinctSuppliers_5aff8e41-f571-45d2-8ae5-8968f125d90b" parameterType="java.lang.String" resultMap="getDistinctSuppliersMap_7c14afb6-874c-45bb-9957-2a0beaa370c9">
+        SELECT DISTINCT T1.supplier_name, T1.supplier_phone 
+        FROM suppliers AS T1 
+        JOIN product_suppliers AS T2 ON T1.supplier_id = T2.supplier_id 
+        JOIN products AS T3 ON T2.product_id = T3.product_id 
+        WHERE T3.product_name = #{productName}
+    </select>
+    
+
+    <resultMap id="getDistinctSuppliersMap_7c14afb6-874c-45bb-9957-2a0beaa370c9" type="com.departmentstore.entity.SuppliersEntity">
+        <result column="supplier_name" property="supplierName"/>
+        <result column="supplier_phone" property="supplierPhone"/>
+    </resultMap>
+</mapper>

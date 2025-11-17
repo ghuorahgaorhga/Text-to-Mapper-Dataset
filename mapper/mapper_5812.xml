@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chinook1.mapper.InvoiceEntityMapper">
+    <resultMap id="InvoiceDetailsResultMap_cb268d96-3c14-4f16-b4c5-44f3616a8a18" type="com.chinook1.entity.InvoiceEntity">
+        <id column="invoice_id" property="invoiceId"/>
+        <result column="invoice_date" property="invoiceDate"/>
+        <result column="total" property="total"/>
+        <association javaType="com.chinook1.entity.CustomerEntity" property="customerEntity">
+            <id column="customer_id" property="customerId"/>
+            <result column="customer_firstName" property="firstName"/>
+            <result column="customer_lastName" property="lastName"/>
+        </association>
+        <collection ofType="com.chinook1.entity.InvoicelineEntity" property="invoicelineList">
+            <id column="line_id" property="invoiceLineId"/>
+            <result column="line_unitPrice" property="unitPrice"/>
+            <result column="line_quantity" property="quantity"/>
+            <association javaType="com.chinook1.entity.TrackEntity" property="trackEntity">
+                <id column="track_id" property="trackId"/>
+                <result column="track_name" property="name"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findInvoicesByFilterType_8fc534cc-1977-47ad-b28a-1e9ec8986358" parameterType="map" resultMap="InvoiceDetailsResultMap_cb268d96-3c14-4f16-b4c5-44f3616a8a18">
+        SELECT
+            i.InvoiceId AS invoice_id, i.InvoiceDate AS invoice_date, i.Total AS total,
+            c.CustomerId AS customer_id, c.FirstName AS customer_firstName, c.LastName AS customer_lastName,
+            il.InvoiceLineId AS line_id, il.UnitPrice AS line_unitPrice, il.Quantity AS line_quantity,
+            t.TrackId AS track_id, t.Name AS track_name
+        FROM Invoice i
+        JOIN Customer c ON i.CustomerId = c.CustomerId
+        JOIN InvoiceLine il ON i.InvoiceId = il.InvoiceId
+        JOIN Track t ON il.TrackId = t.TrackId
+        <where>
+            <choose>
+                <when test="filterType == 'customer'">
+                    c.FirstName = #{filterValue}
+                </when>
+                <when test="filterType == 'city'">
+                    i.BillingCity = #{filterValue}
+                </when>
+                <otherwise>
+                    i.Total &gt;= 5.0
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

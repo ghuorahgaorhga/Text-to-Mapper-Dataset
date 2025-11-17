@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.boat1.mapper.BoatsEntityMapper">
+    <resultMap id="SailorWithBoatReservationsResultMap_a04c1100-29e1-446d-ade2-ee62d21193d3" type="com.boat1.entity.BoatsEntity">
+        <id column="boat_bid" property="bid"/>
+        <result column="boat_name" property="name"/>
+        <collection ofType="com.boat1.entity.ReservesEntity" property="reservesList">
+            <result column="reserve_day" property="day"/>
+            <association javaType="com.boat1.entity.SailorsEntity" property="sailorsEntity">
+                <id column="sailor_sid" property="sid"/>
+                <result column="sailor_name" property="name"/>
+            </association>
+        </collection>
+    </resultMap>
+   <select id="findBoatsReservedOnDays_9e85e601-5970-4f30-aad2-1ff4be3133be" parameterType="java.util.List" resultMap="SailorWithBoatReservationsResultMap_a04c1100-29e1-446d-ade2-ee62d21193d3">
+        SELECT
+            s.sid as sailor_sid,
+            s.name as sailor_name,
+            r.day as reserve_day,
+            b.bid as boat_bid,
+            b.name as boat_name
+        FROM Boats b
+        JOIN Reserves r ON b.bid = r.bid
+        JOIN Sailors s ON r.sid = s.sid
+        WHERE r.day IN
+        <foreach close=")" collection="list" item="day" open="(" separator=",">
+            #{day}
+        </foreach>
+        ORDER BY s.name, r.day
+    </select>
+</mapper>

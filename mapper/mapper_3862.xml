@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackingorders.mapper.OrdersMapper">
+    <resultMap id="OrdersResultMap_3ebe5582-f5d4-492f-86a0-1f129dfcc20e" type="com.trackingorders.entity.OrdersEntity">
+        <id column="order_id" property="orderId"/>
+    </resultMap>
+
+    <select id="getOrderIdWithMostItems_c388aff2-24b0-420d-9a55-9a4f74ecdf60" parameterType="java.util.Map" resultType="java.lang.Integer">
+        SELECT T1.order_id 
+        FROM orders AS T1 
+        JOIN order_items AS T2 ON T1.order_id = T2.order_id 
+        GROUP BY T1.order_id 
+        ORDER BY count(*) DESC 
+        LIMIT 1
+    </select>
+</mapper>

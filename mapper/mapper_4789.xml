@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.book1.mapper.BookMapper">
+    <select id="countOrdersForTitle_3d5d626b-5baf-4e1d-864c-bdcbfef96fca" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT count(*) 
+        FROM Book AS T1 
+        JOIN Books_Order AS T2 ON T1.isbn = T2.isbn 
+        WHERE T1.title = #{title}
+    </select>
+</mapper>

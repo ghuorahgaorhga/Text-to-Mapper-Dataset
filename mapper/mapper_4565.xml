@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vehicledriver.mapper.DriverMapper">
+    <select id="selectDriverNamesByCitizenship_ae272b26-8ea6-47d9-9020-803a4c78ff6b" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT name FROM driver WHERE citizenship = #{citizenship}
+    </select>
+</mapper>

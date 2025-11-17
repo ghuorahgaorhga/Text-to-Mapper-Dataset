@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college1.mapper.DepartmentMapper">
+    <resultMap id="getTop3DepartmentsByStudentCountMap_c8b23a52-a220-4b24-a5f9-6e168ddd0abf" type="java.util.Map">
+        <result column="dept_name" property="deptName"/>
+        <result column="dept_address" property="deptAddress"/>
+        <result column="count(*)" property="studentCount"/>
+    </resultMap>
+    
+  
+    <select id="getTop3DepartmentsByStudentCount_52b6984b-b4e8-4923-b58a-efc2db8a6ecf" resultMap="getTop3DepartmentsByStudentCountMap_c8b23a52-a220-4b24-a5f9-6e168ddd0abf">
+    SELECT T2.dept_name, T2.dept_address, count(*)
+    FROM student AS T1 
+    JOIN department AS T2 ON T1.dept_code  =  T2.dept_code 
+    GROUP BY T1.dept_code 
+    ORDER BY count(*) DESC
+    LIMIT 3
+  </select>
+
+</mapper>

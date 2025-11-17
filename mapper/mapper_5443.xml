@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.universityrank.mapper.UniversityMapper">
+    <select id="getAllHomeConferences_45c786a6-9be8-4b68-8993-36c77ab4fbd1" resultType="java.lang.String">
+        SELECT DISTINCT home_conference FROM University
+    </select>
+</mapper>

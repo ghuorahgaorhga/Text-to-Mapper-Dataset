@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.entrepreneur.mapper.EntrepreneurMapper">
+  <select id="findInvestorsWithAtLeastTwoInvestments_a69c68df-b25f-476b-8f89-2eeed358b30a" resultType="java.lang.String">
+    SELECT Investor 
+    FROM entrepreneur 
+    GROUP BY Investor 
+    HAVING COUNT(*) &gt;= 2
+  </select>
+</mapper>

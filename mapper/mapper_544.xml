@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.universitybasketball.mapper.UniversityMapper">
+	
+
+    
+	<select id="getTotalAndMinimumEnrollment_2f5dfce3-20e3-4d74-9396-9f621746d911" resultMap="getTotalAndMinimumEnrollmentMap_b2f8c031-6fba-4b81-bc7c-383aeae1a44a">
+        SELECT sum(enrollment), min(enrollment) 
+        FROM university
+    </select>
+	
+
+	<resultMap id="getTotalAndMinimumEnrollmentMap_b2f8c031-6fba-4b81-bc7c-383aeae1a44a" type="java.util.Map">
+		<result column="sum(enrollment)" property="totalEnrollment"/>
+		<result column="min(enrollment)" property="minimumEnrollment"/>
+	</resultMap>
+</mapper>

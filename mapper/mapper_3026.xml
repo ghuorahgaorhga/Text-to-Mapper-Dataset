@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackingsoftwareproblems.mapper.ProblemMapper">
+    <select id="getProblemIdsReportedAfterRylanHomenick_c7df0386-5d3d-479b-878c-4dee20ee0ab5" parameterType="com.trackingsoftwareproblems.entity.StaffEntity" resultType="java.lang.Integer">
+        SELECT T1.problem_id
+        FROM problems AS T1
+        JOIN staff AS T2 ON T1.reported_by_staff_id = T2.staff_id
+        WHERE date_problem_reported &gt; (
+            SELECT max(date_problem_reported)
+            FROM problems AS T3
+            JOIN staff AS T4 ON T3.reported_by_staff_id = T4.staff_id
+            WHERE T4.staff_first_name = #{staffFirstName} AND T4.staff_last_name = #{staffLastName}
+        )
+    </select>
+</mapper>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.departmentmanagement.mapper.DepartmentMapper">
+	
+
+    
+	<select id="getMaxAndMinBudget_e9fa6e2a-eec7-428c-97b6-74efa8f12e8d" resultMap="getMaxAndMinBudgetMap_136f7bd5-718c-4837-a1ca-f8541bbb2d7c">
+        SELECT max(budget_in_billions), min(budget_in_billions)
+        FROM department
+    </select>
+	
+
+
+	<resultMap id="getMaxAndMinBudgetMap_136f7bd5-718c-4837-a1ca-f8541bbb2d7c" type="java.util.Map">
+		<result column="max(budget_in_billions)" property="maxBudget"/>
+		<result column="min(budget_in_billions)" property="minBudget"/>
+	</resultMap>
+</mapper>

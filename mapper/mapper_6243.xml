@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music4.mapper.ArtistMapper">
+    <resultMap id="ArtistResultMap_5627f53d-e2f1-4237-bd51-cd0e5cfb0b73" type="com.music4.entity.ArtistEntity">
+        <id column="Artist_ID" property="artistId"/>
+        <result column="Artist" property="artist"/>
+        <result column="Age" property="age"/>
+    </resultMap>
+
+    <select id="findArtistsByFamousTitles_44755cb5-4415-482b-a753-3bbd7e361718" parameterType="java.util.List" resultMap="ArtistResultMap_5627f53d-e2f1-4237-bd51-cd0e5cfb0b73">
+        SELECT Artist_ID, Artist, Age FROM artist
+        WHERE Famous_Title IN
+        <foreach close=")" collection="list" item="title" open="(" separator=",">
+            #{title}
+        </foreach>
+    </select>
+</mapper>

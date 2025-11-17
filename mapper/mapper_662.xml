@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.electionrepresentative.mapper.RepresentativeMapper">
+    <select id="selectLifespanByStates_0f4a707d-f593-4d74-86bb-941fab9376bc" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT Lifespan FROM representative WHERE State = #{country1} OR State = #{country2}
+    </select>
+</mapper>

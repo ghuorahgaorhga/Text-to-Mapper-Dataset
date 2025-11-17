@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.culturecompany.mapper.BookClubMapper">
+    
+
+    
+    <select id="selectBooksAfterYear_9f2bef6e-a28e-4954-9fcb-83505f94d975" parameterType="java.lang.Integer" resultMap="selectBooksAfterYearMap_a370b6c3-ba69-4fa8-9484-5698c32b8aac">
+        SELECT book_title, author_or_editor
+        FROM book_club
+        WHERE YEAR &gt; #{year}
+    </select>
+    
+
+
+    <resultMap id="selectBooksAfterYearMap_a370b6c3-ba69-4fa8-9484-5698c32b8aac" type="com.culturecompany.entity.BookClubEntity">
+        <result column="book_title" property="bookTitle"/>
+        <result column="author_or_editor" property="authorOrEditor"/>
+    </resultMap>
+</mapper>

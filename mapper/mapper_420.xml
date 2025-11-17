@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.racetrack.mapper.RaceMapper">
+	
+
+  
+	<select id="selectRaceClassCount_58e41bbc-59b9-42b5-a66b-213c63095001" resultMap="selectRaceClassCountMap_55004dba-71be-4050-a649-14a2a6288d37">
+    SELECT CLASS , count(*) FROM race GROUP BY CLASS
+  </select>
+	
+
+
+	<resultMap id="selectRaceClassCountMap_55004dba-71be-4050-a649-14a2a6288d37" type="java.util.Map">
+		<result column="CLASS" property="class"/>
+		<result column="count(*)" property="raceCount"/>
+	</resultMap>
+</mapper>

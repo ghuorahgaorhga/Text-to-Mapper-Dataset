@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer3.mapper.PlayerMapper">
+  <select id="getCountryOfTopEarnerWithMinWins_15adf8f7-d196-4816-99b7-0d13bd272d99" parameterType="java.lang.Integer" resultType="java.lang.String">
+    SELECT Country FROM player
+    WHERE Wins_count &gt; #{winsCount}
+    ORDER BY Earnings DESC
+    LIMIT 1
+  </select>
+</mapper>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gameinjury.mapper.GameMapper">
+    <select id="countGamesFreeOfInjuryAccidents_56cfa508-36f5-4eb8-89f5-b1cb44a47c51" resultType="java.lang.Integer">
+        SELECT count(*) 
+        FROM game 
+        WHERE id NOT IN ( SELECT game_id FROM injury_accident )
+    </select>
+</mapper>

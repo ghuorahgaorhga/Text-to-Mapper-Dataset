@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.climbing.mapper.MountainMapper">
+    <resultMap id="BaseMountainResultMap_ef836a23-5216-4df5-8576-2f5d0ac059eb" type="com.climbing.entity.MountainEntity">
+        <id column="Mountain_ID" property="mountainId"/>
+        <result column="Name" property="name"/>
+        <result column="Height" property="height"/>
+        <result column="Prominence" property="prominence"/>
+        <result column="Range" property="range"/>
+        <result column="Country" property="country"/>
+    </resultMap>
+
+    <select id="findMountainsByRanges_84db462b-cc46-47ba-be78-355f827c412e" parameterType="list" resultMap="BaseMountainResultMap_ef836a23-5216-4df5-8576-2f5d0ac059eb">
+        SELECT
+            Mountain_ID, Name, Height, Prominence, Range, Country
+        FROM
+            mountain
+        <where>
+            <if test="list != null and !list.isEmpty()">
+                `Range` IN
+                <foreach close=")" collection="list" item="item" open="(" separator=",">
+                    #{item}
+                </foreach>
+            </if>
+        </where>
+    </select>
+</mapper>

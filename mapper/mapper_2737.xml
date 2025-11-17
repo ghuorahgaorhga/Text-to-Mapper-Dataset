@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.aircraft.mapper.AircraftMapper">
+    
+    
+    <select id="getAircraftsByPassengerLimit_7d36aa82-d5cb-4523-ba4d-ae20faa53581" parameterType="java.lang.Integer" resultMap="getAircraftsByPassengerLimitMap_d45fe085-37f1-4abc-b7d4-94cfbadaf567">
+        SELECT T1.Aircraft, T1.Description 
+        FROM aircraft AS T1 
+        JOIN airport_aircraft AS T2 ON T1.Aircraft_ID = T2.Aircraft_ID 
+        JOIN airport AS T3 ON T2.Airport_ID = T3.Airport_ID 
+        WHERE T3.Total_Passengers &gt; #{totalPassengersLimit}
+    </select>
+    
+
+    <resultMap id="getAircraftsByPassengerLimitMap_d45fe085-37f1-4abc-b7d4-94cfbadaf567" type="com.aircraft.entity.AircraftEntity">
+        <result column="Aircraft" property="aircraft"/>
+        <result column="Description" property="description"/>
+    </resultMap>
+</mapper>

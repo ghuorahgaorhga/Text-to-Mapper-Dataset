@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer3.mapper.PlayerClubMapper">
+  <resultMap id="ClubPlayerMap_f737cc10-38e6-4ceb-8d4d-d2e0f302afd8" type="com.soccer3.entity.PlayerEntity">
+    <result column="player_name" property="name"/>
+    <association javaType="com.soccer3.entity.ClubEntity" property="clubEntity">
+      <result column="club_name" property="name"/>
+    </association>
+  </resultMap>
+
+  <select id="getPlayerClubNames_d63a4313-6882-47f4-8da5-eb3e8b49d838" resultMap="ClubPlayerMap_f737cc10-38e6-4ceb-8d4d-d2e0f302afd8">
+    SELECT T2.Name AS player_name, T1.Name AS club_name
+    FROM club AS T1
+    JOIN player AS T2 ON T1.Club_ID = T2.Club_ID
+  </select>
+</mapper>

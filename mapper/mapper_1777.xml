@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.loan1.mapper.CustomerMapper">
+        <select id="findCustomersBelowAvgCreditScore_45e670dc-49f6-4e14-90f0-18e814afec79" resultType="java.lang.String">
+            SELECT cust_name 
+            FROM customer 
+            WHERE credit_score &lt; (SELECT avg(credit_score) FROM customer)
+        </select>
+    </mapper>

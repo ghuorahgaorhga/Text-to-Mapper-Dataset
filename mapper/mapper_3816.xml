@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight4.mapper.AirportMapper">
+    
+    
+    <select id="findMostSourceRoutesAirport_00bffe98-e671-425e-a8c7-40853560b313" resultMap="findMostSourceRoutesAirportMap_f36c1528-c396-409e-b999-124f1e9e0c06">
+        SELECT T1.name ,  T1.city ,  T2.src_apid 
+        FROM airports AS T1 
+        JOIN routes AS T2 ON T1.apid  =  T2.src_apid 
+        GROUP BY T2.src_apid 
+        ORDER BY count(*) DESC 
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="findMostSourceRoutesAirportMap_f36c1528-c396-409e-b999-124f1e9e0c06" type="com.flight4.entity.AirportsEntity">
+        <result column="name" property="name"/>
+        <result column="city" property="city"/>
+        <result column="src_apid" property="apid"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sakila1.mapper.CustomerEntityMapper">
+    <resultMap id="CustomerSearchResultMap_0ffd2fa9-996e-417c-840a-f3bfa83ee73d" type="com.sakila1.entity.CustomerEntity">
+        <id column="customer_id" property="customerId"/>
+        <result column="first_name" property="firstName"/>
+        <result column="last_name" property="lastName"/>
+        <result column="email" property="email"/>
+        <result column="active" property="active"/>
+    </resultMap>
+
+    <select id="searchCustomers_32222f8f-b197-45f2-8cf2-74cd05ebf0f5" parameterType="map" resultMap="CustomerSearchResultMap_0ffd2fa9-996e-417c-840a-f3bfa83ee73d">
+        SELECT customer_id, first_name, last_name, email, active
+        FROM customer
+        <where>
+            <choose>
+                <when test="email != null and email != ''">
+                    email = #{email}
+                </when>
+                <when test="lastName != null and lastName != ''">
+                    last_name = #{lastName}
+                </when>
+                <otherwise>
+                    active = 1
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

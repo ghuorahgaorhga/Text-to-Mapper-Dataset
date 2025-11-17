@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cinema.mapper.CinemaMapper">
+	
+    
+	<select id="getCinemaStatistics_1a68a897-fdb7-4625-b08b-4f97e760113f" parameterType="java.lang.Integer" resultMap="getCinemaStatisticsMap_c632482f-6f00-4d52-958c-457356ad4f81">
+        SELECT avg(capacity),
+               min(capacity),
+               max(capacity)
+        FROM cinema
+        WHERE openning_year &gt;= #{openningYear}
+    </select>
+	
+
+	<resultMap id="getCinemaStatisticsMap_c632482f-6f00-4d52-958c-457356ad4f81" type="java.util.Map">
+		<result column="avg(capacity)" property="avgCapacity"/>
+		<result column="min(capacity)" property="minCapacity"/>
+		<result column="max(capacity)" property="maxCapacity"/>
+	</resultMap>
+</mapper>

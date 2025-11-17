@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vehiclerent.mapper.CustomersEntityMapper">
+    <resultMap id="CustomerWithRentingHistoryResultMap_e319a0ed-d0cc-4ce7-8972-d25c69153364" type="com.vehiclerent.entity.CustomersEntity">
+        <id column="c_id" property="id"/>
+        <result column="c_name" property="name"/>
+        <result column="c_age" property="age"/>
+        <result column="c_membership_credit" property="membershipCredit"/>
+        <collection ofType="com.vehiclerent.entity.RentingHistoryEntity" property="rentingHistoryList">
+            <id column="rh_id" property="id"/>
+            <result column="rh_total_hours" property="totalHours"/>
+            <association javaType="com.vehiclerent.entity.VehiclesEntity" property="vehiclesEntity">
+                <id column="v_id" property="id"/>
+                <result column="v_name" property="name"/>
+                <result column="v_model_year" property="modelYear"/>
+                <result column="v_type_of_powertrain" property="typeOfPowertrain"/>
+            </association>
+            <association javaType="com.vehiclerent.entity.DiscountEntity" property="discountEntity">
+                <id column="d_id" property="id"/>
+                <result column="d_name" property="name"/>
+                <result column="d_membership_credit" property="membershipCredit"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findCustomerWithRentalHistoryById_5385f790-aafc-41cf-9a3e-b04d66823539" parameterType="java.lang.Integer" resultMap="CustomerWithRentingHistoryResultMap_e319a0ed-d0cc-4ce7-8972-d25c69153364">
+        SELECT
+            c.id AS c_id,
+            c.name AS c_name,
+            c.age AS c_age,
+            c.membership_credit AS c_membership_credit,
+            rh.id AS rh_id,
+            rh.total_hours AS rh_total_hours,
+            v.id AS v_id,
+            v.name AS v_name,
+            v.Model_year AS v_model_year,
+            v.Type_of_powertrain AS v_type_of_powertrain,
+            d.id AS d_id,
+            d.name AS d_name,
+            d.membership_credit AS d_membership_credit
+        FROM
+            Customers c
+        LEFT JOIN
+            Renting_history rh ON c.id = rh.customer_id
+        LEFT JOIN
+            Vehicles v ON rh.vehicles_id = v.id
+        LEFT JOIN
+            Discount d ON rh.discount_id = d.id
+        WHERE
+            c.id = #{id}
+    </select>
+</mapper>

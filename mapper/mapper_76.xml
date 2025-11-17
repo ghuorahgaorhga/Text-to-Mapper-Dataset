@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bike1.mapper.TripMapper">
+    
+    
+    <select id="getMostPopularStartStationInAugust_0f23fb36-3c18-43a3-9a61-cd2bee1b67e2" parameterType="java.lang.String" resultMap="getMostPopularStartStationInAugustMap_271666d0-dd79-4a5d-823b-84164f6e323d">
+        SELECT start_station_name , start_station_id 
+        FROM trip 
+        WHERE start_date LIKE #{startDate}
+        GROUP BY start_station_name 
+        ORDER BY COUNT(*) DESC 
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="getMostPopularStartStationInAugustMap_271666d0-dd79-4a5d-823b-84164f6e323d" type="com.bike1.entity.TripEntity">
+        <result column="start_station_name" property="startStationName"/>
+        <result column="start_station_id" property="startStationId"/>
+    </resultMap>
+</mapper>

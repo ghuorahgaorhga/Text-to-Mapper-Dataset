@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.singer.mapper.SingerMapper">
+    
+    
+    <select id="selectSingerBirthYearAndCitizenship_eb99b554-b4b9-4d60-9dee-15396dcc2e11" resultMap="selectSingerBirthYearAndCitizenshipMap_f9ec938d-890e-458a-8e49-fa46c9496698">
+        SELECT Birth_Year, Citizenship FROM singer
+    </select>
+    
+
+    <resultMap id="selectSingerBirthYearAndCitizenshipMap_f9ec938d-890e-458a-8e49-fa46c9496698" type="com.singer.entity.SingerEntity">
+        <result column="Birth_Year" property="birthYear"/>
+        <result column="Citizenship" property="citizenship"/>
+    </resultMap>
+</mapper>

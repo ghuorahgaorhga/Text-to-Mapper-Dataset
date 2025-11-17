@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bodybuilder.mapper.BodyBuilderMapper">
+    
+  
+  
+    <select id="findTotalScoresByBirthDate_78f553a1-cc0d-48c8-b38a-24654641cde0" parameterType="java.lang.String" resultType="java.lang.Double">
+    SELECT T1.total 
+    FROM body_builder AS T1 
+    JOIN people AS T2 
+    ON T1.people_id = T2.people_id 
+    WHERE T2.Birth_Date LIKE '%' || #{birthDate} || '%'
+  </select>
+</mapper>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.videogame.mapper.GameMapper">
+    <select id="selectGameTitlesByMarketDistrict_6029eb94-aa1f-49e6-b0d0-84a7fa1a7a51" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT T1.Title
+        FROM game AS T1
+        JOIN platform AS T2 ON T1.Platform_ID = T2.Platform_ID
+        WHERE T2.Market_district = #{marketDistrict1}
+        OR T2.Market_district = #{marketDistrict2}
+    </select>
+</mapper>

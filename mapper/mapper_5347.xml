@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bakery1.mapper.ItemsMapper">
+  <select id="selectItemsByFlavorAndCount_751c55dd-aebd-459b-bc4e-88c8ce879998" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT DISTINCT T1.item 
+    FROM items AS T1 
+    JOIN goods AS T2 ON T1.item = T2.id 
+    WHERE T2.flavor = #{flavor} 
+    GROUP BY item 
+    HAVING count(*) &lt;= 10
+  </select>
+</mapper>

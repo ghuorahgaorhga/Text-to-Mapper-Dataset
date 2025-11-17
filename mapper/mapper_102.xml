@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bike1.mapper.StationMapper">
+  <select id="selectCitiesByHighestLatitude_5dde3af7-7d9b-4ad3-8bc7-a5212022b835" resultType="java.lang.String">
+    SELECT city 
+    FROM station 
+    GROUP BY city 
+    ORDER BY max(lat) DESC
+  </select>
+</mapper>

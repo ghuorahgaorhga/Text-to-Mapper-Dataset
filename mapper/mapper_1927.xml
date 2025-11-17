@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college1.mapper.EmployeeMapper">
+    
+
+    
+    <select id="selectOldestEmployee_22ee18db-38f0-440b-a9e5-ed0b83882a17" resultMap="selectOldestEmployeeMap_cb573f0e-47e5-4d47-91f1-b32879470c07">
+        SELECT emp_fname, emp_lname
+        FROM employee
+        ORDER BY emp_dob
+        LIMIT 1
+    </select>
+    
+
+
+    <resultMap id="selectOldestEmployeeMap_cb573f0e-47e5-4d47-91f1-b32879470c07" type="com.college1.entity.EmployeeEntity">
+        <result column="emp_fname" property="empFname"/>
+        <result column="emp_lname" property="empLname"/>
+    </resultMap>
+</mapper>

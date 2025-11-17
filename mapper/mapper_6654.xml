@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.clubleader.mapper.ClubEntityMapper">
+    <resultMap id="ClubWithLeaderMemberResultMap_777aedf1-b27d-4f76-94b5-b3143bc30304" type="com.clubleader.entity.ClubEntity">
+        <id column="c_club_id" property="clubId"/>
+        <result column="c_club_name" property="clubName"/>
+        <collection ofType="com.clubleader.entity.ClubLeaderEntity" property="clubLeaderList">
+            <result column="cl_year_join" property="yearJoin"/>
+            <association javaType="com.clubleader.entity.MemberEntity" property="memberEntity">
+                <id column="m_member_id" property="memberId"/>
+                <result column="m_name" property="name"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findClubsByTeamLeadersAndYear_c6cdaa02-f9bc-4d04-9f4d-0dbbf5b52b29" parameterType="map" resultMap="ClubWithLeaderMemberResultMap_777aedf1-b27d-4f76-94b5-b3143bc30304">
+        SELECT
+            c.Club_ID as c_club_id,
+            c.Club_Name as c_club_name,
+            cl.Year_Join as cl_year_join,
+            m.Member_ID as m_member_id,
+            m.Name as m_name
+        FROM
+            club c
+        JOIN
+            club_leader cl ON c.Club_ID = cl.Club_ID
+        JOIN
+            member m ON cl.Member_ID = m.Member_ID
+        <where>
+            <if test="teamLeaders != null and !teamLeaders.isEmpty()">
+                c.Team_Leader IN
+                <foreach close=")" collection="teamLeaders" item="leader" open="(" separator=",">
+                    #{leader}
+                </foreach>
+            </if>
+            <if test="yearJoin != null">
+                AND cl.Year_Join = #{yearJoin}
+            </if>
+        </where>
+    </select>
+</mapper>

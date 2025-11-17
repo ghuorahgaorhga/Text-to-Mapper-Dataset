@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.localgovtandlot.mapper.ResidentsMapper">
+	
+
+
+
+  
+	<select id="getResidentsServiceCount_92afb662-2761-4a92-8b5c-25463136479b" resultMap="getResidentsServiceCountMap_2fd78943-b526-43c9-b3db-ad0094a3a9f8">
+    SELECT T1.resident_id, T1.other_details, count(*)
+    FROM Residents AS T1
+    JOIN Residents_Services AS T2 ON T1.resident_id = T2.resident_id
+    GROUP BY T1.resident_id
+    ORDER BY count(*) DESC
+  </select>
+	
+
+
+	<resultMap id="getResidentsServiceCountMap_2fd78943-b526-43c9-b3db-ad0094a3a9f8" type="java.util.Map">
+		<result column="resident_id" property="residentId"/>
+		<result column="other_details" property="otherDetails"/>
+		<result column="count(*)" property="count"/>
+	</resultMap>
+</mapper>

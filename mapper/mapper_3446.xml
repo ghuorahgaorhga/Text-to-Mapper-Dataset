@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music4.mapper.VolumeMapper">
+
+  <select id="countDistinctArtists_d9872aa8-29df-41f4-bcf7-a03f32ce2f0f" resultType="java.lang.Integer">
+    SELECT COUNT(DISTINCT Artist_ID) FROM volume
+  </select>
+
+</mapper>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.boat1.mapper.SailorsMapper">
+    
+  
+    <select id="getSailorsWithoutReservation_0f1cac6b-bae0-4aca-819e-dbde427c7d13" resultMap="getSailorsWithoutReservationMap_3bb4b8c0-79f3-4320-9acd-a6190f2916ae">
+    SELECT sid , name 
+    FROM Sailors 
+    EXCEPT 
+    SELECT T1.sid , T1.name 
+    FROM Sailors AS T1 
+    JOIN Reserves AS T2 
+    ON T1.sid = T2.sid
+  </select>
+    
+
+    <resultMap id="getSailorsWithoutReservationMap_3bb4b8c0-79f3-4320-9acd-a6190f2916ae" type="com.boat1.entity.SailorsEntity">
+        <result column="sid" property="sid"/>
+        <result column="name" property="name"/>
+    </resultMap>
+</mapper>

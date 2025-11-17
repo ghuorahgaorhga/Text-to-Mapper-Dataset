@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.csu1.mapper.CampusesEntityMapper">
+    <resultMap id="CampusResultMap_659e70d8-43ce-44bc-a958-be4b483c1a2b" type="com.csu1.entity.CampusesEntity">
+        <id column="Id" property="id"/>
+        <result column="Campus" property="campus"/>
+        <result column="Location" property="location"/>
+        <result column="County" property="county"/>
+        <result column="Year" property="year"/>
+    </resultMap>
+
+    <select id="findCampusesByLocations_10e57b92-01ef-4c1a-abc1-e60cbe65db70" parameterType="java.util.List" resultMap="CampusResultMap_659e70d8-43ce-44bc-a958-be4b483c1a2b">
+        SELECT
+            Id, Campus, Location, County, Year
+        FROM
+            Campuses
+        WHERE
+            Location IN
+        <foreach close=")" collection="list" item="location" open="(" separator=",">
+            #{location}
+        </foreach>
+    </select>
+</mapper>

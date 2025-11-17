@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customerscardtransactions.mapper.CustomersCardsMapper">
+
+  <select id="selectMostCommonCardTypeCode_c9fb9dee-3274-473f-8d74-4d46a8ef716f" resultType="java.lang.String">
+    SELECT card_type_code 
+    FROM Customers_cards 
+    GROUP BY card_type_code 
+    ORDER BY count(*) DESC 
+    LIMIT 1
+  </select>
+
+</mapper>

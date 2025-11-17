@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.advertisingagencies.mapper.ClientsMapper">
+    
+  
+    <select id="selectClientsWithMeetingsOrInvoices_83e156c0-252b-4836-aa24-1d48db357381" resultMap="selectClientsWithMeetingsOrInvoicesMap_6adef58a-31ff-41ae-93b8-9127f7c95ba5">
+    SELECT
+      T1.client_id,
+      T1.client_details
+    FROM
+      Clients AS T1
+    JOIN
+      meetings AS T2
+    ON
+      T1.client_id = T2.client_id
+    UNION
+    SELECT
+      T1.client_id,
+      T1.client_details
+    FROM
+      Clients AS T1
+    JOIN
+      invoices AS T2
+    ON
+      T1.client_id = T2.client_id
+  </select>
+    
+
+    <resultMap id="selectClientsWithMeetingsOrInvoicesMap_6adef58a-31ff-41ae-93b8-9127f7c95ba5" type="com.advertisingagencies.entity.ClientsEntity">
+        <result column="client_id" property="clientId"/>
+        <result column="client_details" property="clientDetails"/>
+    </resultMap>
+</mapper>

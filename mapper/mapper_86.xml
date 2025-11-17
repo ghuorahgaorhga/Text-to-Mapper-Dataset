@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bike1.mapper.WeatherMapper">
+    
+    
+    <select id="selectWeatherByTemperature_11781848-04c1-4e80-a3b0-35de1e89693a" parameterType="java.lang.Integer" resultMap="selectWeatherByTemperatureMap_0a247564-2303-49c7-a479-f00688db3b17">
+        SELECT date, zip_code
+        FROM weather
+        WHERE max_temperature_f &gt;= #{maxTemperatureF}
+    </select>
+    
+
+    <resultMap id="selectWeatherByTemperatureMap_0a247564-2303-49c7-a479-f00688db3b17" type="com.bike1.entity.WeatherEntity">
+        <result column="date" property="date"/>
+        <result column="zip_code" property="zipCode"/>
+    </resultMap>
+</mapper>

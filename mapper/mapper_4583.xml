@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vehicledriver.mapper.DriverMapper">
+	
+    
+	<select id="getDriverCountByRacingSeries_b01272bd-71ab-42ff-a625-9bf0e5f88835" resultMap="getDriverCountByRacingSeriesMap_1c369fcb-02f6-440e-a070-6a4d935543b5">
+        SELECT count(*), racing_series
+        FROM driver
+        GROUP BY racing_series
+    </select>
+	
+
+	<resultMap id="getDriverCountByRacingSeriesMap_1c369fcb-02f6-440e-a070-6a4d935543b5" type="java.util.Map">
+		<result column="count(*)" property="driverCount"/>
+		<result column="racing_series" property="racingSeries"/>
+	</resultMap>
+</mapper>

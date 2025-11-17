@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.solvencyii.mapper.ProductsMapper">
+    <select id="selectProductTypeCodesWithAtLeastTwoProducts_554ac25d-5e4a-4198-8c8c-bc4475c81fe8" resultType="java.lang.String">
+        SELECT Product_Type_Code 
+        FROM Products 
+        GROUP BY Product_Type_Code 
+        HAVING COUNT(*) &gt;= 2
+    </select>
+</mapper>

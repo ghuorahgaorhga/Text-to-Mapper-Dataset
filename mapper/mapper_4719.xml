@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crestudentinformationsystems.mapper.StudentLoansMapper">
+    
+  
+    <select id="selectStudentLoansWithAchievements_edf9b904-90a9-4d11-9f86-dc0db50c5a0f" resultMap="selectStudentLoansWithAchievementsMap_c64934ad-c41f-4332-b220-7bb6dc94f955">
+    SELECT amount_of_loan, date_of_loan
+    FROM Student_Loans
+    WHERE student_id IN (
+      SELECT student_id
+      FROM Achievements
+      GROUP BY student_id
+      HAVING count(*) &gt;= 2
+    )
+  </select>
+    
+
+    <resultMap id="selectStudentLoansWithAchievementsMap_c64934ad-c41f-4332-b220-7bb6dc94f955" type="com.crestudentsinformationsystems.entity.StudentLoansEntity">
+        <result column="amount_of_loan" property="amountOfLoan"/>
+        <result column="date_of_loan" property="dateOfLoan"/>
+    </resultMap>
+</mapper>

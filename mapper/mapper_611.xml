@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.matchseason.mapper.MatchSeasonMapper">
+    <select id="findCollegesWithBothPlayerPositions_720ebe1a-597a-400d-be7f-372c0c93a5d2" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT College 
+        FROM match_season 
+        WHERE position = #{position1}
+        INTERSECT 
+        SELECT College 
+        FROM match_season 
+        WHERE position = #{position2}
+    </select>
+</mapper>

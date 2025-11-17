@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.decorationcompetition.mapper.MemberMapper">
+    <resultMap id="MemberWithRoundResultMap_3b4d073d-d3b8-42a1-89b0-d88544172a3e" type="com.decorationcompetition.entity.MemberEntity">
+        <id column="m_member_id" property="memberId"/>
+        <result column="m_name" property="name"/>
+        <result column="m_country" property="country"/>
+        <association javaType="com.decorationcompetition.entity.RoundEntity" property="roundEntity">
+            <id column="r_round_id" property="roundId"/>
+            <result column="r_decoration_theme" property="decorationTheme"/>
+            <result column="r_rank_in_round" property="rankInRound"/>
+        </association>
+    </resultMap>
+
+    <select id="findMembersAndRoundsByIds_b66b11fe-980c-4118-a906-18580fa6f6a9" parameterType="java.util.List" resultMap="MemberWithRoundResultMap_3b4d073d-d3b8-42a1-89b0-d88544172a3e">
+        SELECT
+            m.Member_ID as m_member_id,
+            m.Name as m_name,
+            m.Country as m_country,
+            r.Round_ID as r_round_id,
+            r.Decoration_Theme as r_decoration_theme,
+            r.Rank_in_Round as r_rank_in_round
+        FROM
+            member m
+        LEFT JOIN
+            round r ON m.Member_ID = r.Member_ID
+        WHERE
+            m.Member_ID IN
+            <foreach close=")" collection="list" item="memberId" open="(" separator=",">
+                #{memberId}
+            </foreach>
+    </select>
+</mapper>

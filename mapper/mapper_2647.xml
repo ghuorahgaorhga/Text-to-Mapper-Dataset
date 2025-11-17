@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college3.mapper.CourseMapper">
+    <select id="countTotalCourses_d40be8a4-f167-4d75-a34d-f8d97c0b9ac7" resultType="java.lang.Integer">
+        SELECT count(*) FROM COURSE
+    </select>
+</mapper>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wta1.mapper.PlayersMapper">
+	
+    
+	<select id="findAverageRankingByFirstName_1131ca46-5f17-4901-a5b2-26580b5f2ad0" resultMap="findAverageRankingByFirstNameMap_0f818e10-47f4-445d-ba48-d5ea7b47775c">
+        SELECT AVG(T2.ranking), T1.first_name
+        FROM players AS T1
+        JOIN rankings AS T2 ON T1.player_id = T2.player_id
+        GROUP BY T1.first_name
+    </select>
+	
+
+	<resultMap id="findAverageRankingByFirstNameMap_0f818e10-47f4-445d-ba48-d5ea7b47775c" type="java.util.Map">
+		<result column="AVG(T2.ranking)" property="avgRanking"/>
+		<result column="first_name" property="firstName"/>
+	</resultMap>
+</mapper>

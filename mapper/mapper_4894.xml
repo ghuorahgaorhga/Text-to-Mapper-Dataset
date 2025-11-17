@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.singcontest.mapper.SongsMapper">
+    
+    
+    <select id="listSongs_e6e9a2b2-e11f-48cc-ad17-c2ab1f7f4e1a" resultMap="listSongsMap_7160ae58-bbcc-4d24-8704-dc4ead1f9e2a">
+        SELECT name, language FROM songs
+    </select>
+    
+
+    <resultMap id="listSongsMap_7160ae58-bbcc-4d24-8704-dc4ead1f9e2a" type="com.singcontest.entity.SongsEntity">
+        <result column="name" property="name"/>
+        <result column="language" property="language"/>
+    </resultMap>
+</mapper>

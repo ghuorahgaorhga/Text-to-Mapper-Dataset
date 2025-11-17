@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college3.mapper.StudentMapper">
+    
+  
+    <select id="getStudentsByDepartment_5bb42f8d-c287-4d0b-a19b-d040aae84ccd" parameterType="java.lang.Integer" resultMap="getStudentsByDepartmentMap_aab03c84-c120-4dde-8777-7d31951c88fb">
+    SELECT T2.Fname ,  T2.Lname 
+    FROM MINOR_IN AS T1 
+    JOIN STUDENT AS T2 ON T1.StuID  =  T2.StuID 
+    WHERE T1.DNO  =  #{dNO}
+  </select>
+    
+
+    <resultMap id="getStudentsByDepartmentMap_aab03c84-c120-4dde-8777-7d31951c88fb" type="com.college3.entity.StudentEntity">
+        <result column="Fname" property="fname"/>
+        <result column="Lname" property="lname"/>
+    </resultMap>
+</mapper>

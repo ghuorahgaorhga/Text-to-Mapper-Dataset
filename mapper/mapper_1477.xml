@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.movie1.mapper.MovieMapper">
+	
+  
+	<select id="selectTopRatedMoviesByDirector_d6320cbb-500c-45f8-9c56-c5c8eeca4607" parameterType="java.lang.String" resultMap="selectTopRatedMoviesByDirectorMap_107d58dd-4c9a-43ae-afab-3d0d51d776f4">
+    SELECT T2.title, T1.stars, T2.director, max(T1.stars)
+    FROM Rating AS T1 
+    JOIN Movie AS T2 
+    ON T1.mID = T2.mID 
+    WHERE director != #{director} 
+    GROUP BY director
+  </select>
+	
+
+	<resultMap id="selectTopRatedMoviesByDirectorMap_107d58dd-4c9a-43ae-afab-3d0d51d776f4" type="java.util.Map">
+		<result column="title" property="title"/>
+		<result column="stars" property="stars"/>
+		<result column="director" property="director"/>
+		<result column="max(T1.stars)" property="maxRating"/>
+	</resultMap>
+</mapper>

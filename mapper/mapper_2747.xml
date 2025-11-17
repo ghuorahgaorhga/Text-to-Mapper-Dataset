@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.aircraft.mapper.PilotMapper">
+    
+
+    
+    <select id="findTopWinningPilotUnder30_6dac660f-6d2b-4b6b-8c7c-2ca99b7089a2" resultMap="findTopWinningPilotUnder30Map_3912b7d5-fc01-45f9-ab0a-7af1118d4795">
+        SELECT t1.name , t1.age 
+        FROM pilot AS t1 
+        JOIN match AS t2 
+        ON t1.pilot_id  =  t2.winning_pilot 
+        WHERE t1.age  &lt;  30 
+        GROUP BY t2.winning_pilot 
+        ORDER BY count(*) DESC 
+        LIMIT 1
+    </select>
+    
+
+
+    <resultMap id="findTopWinningPilotUnder30Map_3912b7d5-fc01-45f9-ab0a-7af1118d4795" type="com.aircraft.entity.PilotEntity">
+        <result column="name" property="name"/>
+        <result column="age" property="age"/>
+    </resultMap>
+</mapper>

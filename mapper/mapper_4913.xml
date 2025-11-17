@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.address1.mapper.CityMapper">
+    <select id="listDistinctStates_3c3465bd-25d0-4c21-ac18-857e273e96c9" resultType="java.lang.String">
+        SELECT DISTINCT state FROM city
+    </select>
+</mapper>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.insurancefnol.mapper.CustomerMapper">
+    <select id="countPoliciesByCustomerName_655956ec-7965-4876-b1b8-9b1a8057f9c6" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT count(*) 
+        FROM customers AS t1 
+        JOIN customers_policies AS t2 
+        ON t1.customer_id = t2.customer_id 
+        WHERE t1.customer_name = #{customerName}
+    </select>
+</mapper>

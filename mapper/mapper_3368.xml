@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.game1.mapper.StudentMapper">
+	
+
+  
+	<select id="getAgeStatisticsByMajor_5e04b76d-d1ce-4dba-8e36-7df408ea94f8" resultMap="getAgeStatisticsByMajorMap_e5ead842-5812-4184-a4f8-60b8f6809486">
+    SELECT major, avg(age), min(age), max(age)
+    FROM Student
+    GROUP BY major
+  </select>
+	
+
+
+	<resultMap id="getAgeStatisticsByMajorMap_e5ead842-5812-4184-a4f8-60b8f6809486" type="java.util.Map">
+		<result column="major" property="major"/>
+		<result column="avg(age)" property="avgAge"/>
+		<result column="min(age)" property="minAge"/>
+		<result column="max(age)" property="maxAge"/>
+	</resultMap>
+</mapper>

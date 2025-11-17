@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.aan1.mapper.PaperMapper">
+    <select id="findTitlesWithMoreThanFiftyCitations_da575d12-81f8-4c6d-9b81-0e7a3ac39e1e" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT T2.title 
+        FROM Citation AS T1 
+        JOIN Paper AS T2 
+        ON T1.cited_paper_id = T2.paper_id 
+        GROUP BY T1.cited_paper_id 
+        HAVING count(*) &gt; #{citationCount}
+    </select>
+</mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandorders.mapper.CustomerOrdersMapper">
+  <select id="countDistinctCustomers_fd003fe9-2dfd-43f3-a5ce-e1d9a419013f" resultType="java.lang.Integer">
+    SELECT count(DISTINCT customer_id) FROM Customer_orders
+  </select>
+</mapper>

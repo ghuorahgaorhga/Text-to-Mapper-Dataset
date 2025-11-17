@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chinook1.mapper.AlbumEntityMapper">
+    <resultMap id="AlbumWithTracksResultMap_ec1a85bb-d37f-4503-abfd-b9e41cf00a17" type="com.chinook1.entity.AlbumEntity">
+        <id column="album_id" property="albumId"/>
+        <result column="album_title" property="title"/>
+        <collection ofType="com.chinook1.entity.TrackEntity" property="trackList">
+            <id column="track_id" property="trackId"/>
+            <result column="track_name" property="name"/>
+            <result column="unit_price" property="unitPrice"/>
+        </collection>
+    </resultMap>
+
+    <select id="findAlbumsByTitles_4a9d314a-1669-4ce0-ab2c-c68ee1e1af54" parameterType="java.util.List" resultMap="AlbumWithTracksResultMap_ec1a85bb-d37f-4503-abfd-b9e41cf00a17">
+        SELECT
+            al.AlbumId as album_id,
+            al.Title as album_title,
+            t.TrackId as track_id,
+            t.Name as track_name,
+            t.UnitPrice as unit_price
+        FROM Album al
+        LEFT JOIN Track t ON al.AlbumId = t.AlbumId
+        WHERE al.Title IN
+        <foreach close=")" collection="list" item="title" open="(" separator=",">
+            #{title}
+        </foreach>
+    </select>
+</mapper>

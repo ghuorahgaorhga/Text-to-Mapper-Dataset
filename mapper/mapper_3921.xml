@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.concertsinger.mapper.ConcertMapper">
+    <select id="getYearWithMostConcerts_c2172ede-1374-4260-bc49-a6938aaa40a6" resultType="java.lang.String">
+        SELECT YEAR
+        FROM concert
+        GROUP BY YEAR
+        ORDER BY count(*) DESC
+        LIMIT 1
+    </select>
+</mapper>

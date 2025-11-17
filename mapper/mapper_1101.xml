@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.schoolfinance.mapper.BudgetMapper">
+    <select id="countBudgetsAbove_e45a3f94-32ab-477b-a93b-83519cf86717" parameterType="java.util.Map" resultType="java.lang.Integer">
+        SELECT count(*) 
+        FROM budget 
+        WHERE budgeted &gt; #{budgeted} 
+          AND YEAR &lt;= #{year}
+    </select>
+</mapper>

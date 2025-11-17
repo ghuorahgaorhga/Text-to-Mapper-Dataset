@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.districtspokesman.mapper.DistrictMapper">
+    
+    
+    <select id="findDistrictsWithAreaGreaterThanAverage_88b779d5-62bc-4f83-ba88-6c789fa09ce7" resultMap="findDistrictsWithAreaGreaterThanAverageMap_578ea234-ca90-45a6-acbd-2767a33ef0fe">
+        SELECT name, population
+        FROM district
+        WHERE area_km &gt; (SELECT avg(area_km) FROM district)
+    </select>
+    
+
+    <resultMap id="findDistrictsWithAreaGreaterThanAverageMap_578ea234-ca90-45a6-acbd-2767a33ef0fe" type="com.districtspokesman.entity.DistrictEntity">
+        <result column="name" property="name"/>
+        <result column="population" property="population"/>
+    </resultMap>
+</mapper>

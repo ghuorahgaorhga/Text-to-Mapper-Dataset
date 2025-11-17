@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.art1.mapper.PaintingsMapper">
+    <select id="selectPaintingIdsByHeightRange_444eed24-1245-4ded-9983-ee205b09a5cc" parameterType="java.util.Map" resultType="java.lang.Integer">
+        SELECT paintingID
+        FROM paintings
+        WHERE height_mm &gt; #{minHeight} AND height_mm &lt; #{maxHeight}
+    </select>
+</mapper>

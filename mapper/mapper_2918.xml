@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credramaworkshopgroups.mapper.InvoicesMapper">
+    <select id="selectMostFrequentlyOrderedProduct_3a529497-078a-4caf-aa4e-c600ef2fc27b" resultType="java.lang.Integer">
+        SELECT Product_ID 
+        FROM INVOICES 
+        GROUP BY Product_ID 
+        ORDER BY COUNT(*) DESC 
+        LIMIT 1
+    </select>
+</mapper>

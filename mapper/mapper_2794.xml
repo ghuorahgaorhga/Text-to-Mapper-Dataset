@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.storeproduct.mapper.StoreMapper">
+    <select id="findAllStoresInMostPopulatedDistrict_673eecb3-6b67-476b-b487-92ed6d2e927b" resultType="java.lang.String">
+        SELECT t1.store_name 
+        FROM store AS t1 
+        JOIN store_district AS t2 ON t1.store_id = t2.store_id 
+        WHERE district_id = (SELECT district_id FROM district ORDER BY city_population DESC LIMIT 1)
+    </select>
+</mapper>

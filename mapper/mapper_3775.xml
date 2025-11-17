@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.activity1.mapper.FacultyMapper">
+    
+
+  
+    <select id="getStudentsByAdvisorName_537b6f32-62dc-4a54-90f4-274bce9d981c" parameterType="com.activity1.entity.FacultyEntity" resultMap="getStudentsByAdvisorNameMap_981aca3a-a165-4bcb-92b3-de352e6f91be">
+    SELECT T2.fname, T2.lname 
+    FROM Faculty AS T1 
+    JOIN Student AS T2 ON T1.FacID = T2.advisor 
+    WHERE T1.fname = #{fname} AND T1.lname = #{lname}
+  </select>
+    
+
+
+    <resultMap id="getStudentsByAdvisorNameMap_981aca3a-a165-4bcb-92b3-de352e6f91be" type="com.activity1.entity.StudentEntity">
+        <result column="fname" property="fname"/>
+        <result column="lname" property="lname"/>
+    </resultMap>
+</mapper>

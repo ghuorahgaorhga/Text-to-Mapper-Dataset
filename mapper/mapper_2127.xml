@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.baseball1.mapper.TeamMapper">
+	
+  
+	<select id="getHighestSalaryPerTeam_2771e54a-f53d-4617-8c23-3527ea0df793" resultMap="getHighestSalaryPerTeamMap_7dab964f-8646-4d4b-a2ac-aecb29b4366b">
+    SELECT T1.name, T1.team_id, max(T2.salary)
+    FROM team AS T1
+    JOIN salary AS T2 ON T1.team_id = T2.team_id
+    GROUP BY T1.team_id
+  </select>
+	
+
+	<resultMap id="getHighestSalaryPerTeamMap_7dab964f-8646-4d4b-a2ac-aecb29b4366b" type="java.util.Map">
+		<result column="name" property="name"/>
+		<result column="team_id" property="teamId"/>
+		<result column="max(T2.salary)" property="maxSalary"/>
+	</resultMap>
+</mapper>

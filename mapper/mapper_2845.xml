@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer2.mapper.PlayerMapper">
+
+  <select id="findPlayerNamesFromLargestCollege_950c85a1-7c75-4cda-bfe2-9fa8ff73f3f3" resultType="java.lang.String">
+    SELECT T2.pName
+    FROM tryout AS T1
+    JOIN player AS T2 ON T1.pID = T2.pID
+    WHERE T1.cName = (
+      SELECT cName
+      FROM college
+      ORDER BY enr DESC
+      LIMIT 1
+    )
+  </select>
+
+</mapper>

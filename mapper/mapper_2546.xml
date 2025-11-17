@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.decorationcompetition.mapper.MemberMapper">
+
+  <select id="getMostCommonCountry_c5332118-6d62-49f3-b322-b94950282efe" resultType="java.lang.String">
+    SELECT Country 
+    FROM member 
+    GROUP BY Country 
+    ORDER BY COUNT(*) DESC 
+    LIMIT 1
+  </select>
+
+</mapper>

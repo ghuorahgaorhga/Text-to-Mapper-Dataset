@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vehiclerent.mapper.CustomerMapper">
+    <select id="getAverageAgeAboveAverageMembershipCredit_b4069be2-f589-4f22-bfe0-71d628e761e8" resultType="java.lang.Double">
+        SELECT avg(age) 
+        FROM customers 
+        WHERE membership_credit &gt; (SELECT avg(membership_credit) FROM customers)
+    </select>
+</mapper>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dogkennels.mapper.DogsEntityMapper">
+    <resultMap id="DogWithTreatmentsResultMap_75e6b110-510b-4ab7-894d-168b240f1988" type="com.dogkennels.entity.DogsEntity">
+        <id column="dog_id" property="dogId"/>
+        <result column="dog_name" property="name"/>
+        <collection ofType="com.dogkennels.entity.TreatmentsEntity" property="treatmentsList">
+            <id column="treatment_id" property="treatmentId"/>
+            <result column="date_of_treatment" property="dateOfTreatment"/>
+            <result column="cost_of_treatment" property="costOfTreatment"/>
+            <association javaType="com.dogkennels.entity.TreatmentTypesEntity" property="treatmentTypesEntity">
+                <id column="treatment_type_code" property="treatmentTypeCode"/>
+                <result column="treatment_type_description" property="treatmentTypeDescription"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findDogWithTreatmentsById_c4d43bb0-e051-417d-8a29-8c48e604f77f" parameterType="java.lang.Integer" resultMap="DogWithTreatmentsResultMap_75e6b110-510b-4ab7-894d-168b240f1988">
+        SELECT
+            d.dog_id, d.name as dog_name,
+            t.treatment_id, t.date_of_treatment, t.cost_of_treatment,
+            tt.treatment_type_code, tt.treatment_type_description
+        FROM
+            Dogs d
+        LEFT JOIN
+            Treatments t ON d.dog_id = t.dog_id
+        LEFT JOIN
+            Treatment_Types tt ON t.treatment_type_code = tt.treatment_type_code
+        WHERE
+            d.dog_id = #{dogId}
+    </select>
+</mapper>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crestudentsinformationsystems.mapper.StudentsEntityMapper">
+    <resultMap id="StudentProfileResultMap_1d6b646d-baf6-4eef-8a21-93964398ca0a" type="com.crestudentsinformationsystems.entity.StudentsEntity">
+        <id column="s_student_id" property="studentId"/>
+        <result column="s_bio_data" property="bioData"/>
+        <result column="s_student_details" property="studentDetails"/>
+        <collection ofType="com.crestudentsinformationsystems.entity.AchievementsEntity" property="achievementsList">
+            <id column="ach_achievement_id" property="achievementId"/>
+            <result column="ach_achievement_type_code" property="achievementTypeCode"/>
+            <result column="ach_date_achievement" property="dateAchievement"/>
+            <result column="ach_achievement_details" property="achievementDetails"/>
+        </collection>
+        <collection ofType="com.crestudentsinformationsystems.entity.DetentionEntity" property="detentionList">
+            <id column="det_detention_id" property="detentionId"/>
+            <result column="det_detention_type_code" property="detentionTypeCode"/>
+            <result column="det_start" property="datetimeDetentionStart"/>
+            <result column="det_end" property="datetimeDetentionEnd"/>
+            <result column="det_summary" property="detentionSummary"/>
+        </collection>
+    </resultMap>
+
+    <select id="findStudentProfile_da42d919-6480-4ec4-bd54-c4376937de4c" parameterType="map" resultMap="StudentProfileResultMap_1d6b646d-baf6-4eef-8a21-93964398ca0a">
+        SELECT
+            s.student_id as s_student_id,
+            s.bio_data as s_bio_data,
+            s.student_details as s_student_details,
+            ach.achievement_id as ach_achievement_id,
+            ach.achievement_type_code as ach_achievement_type_code,
+            ach.date_achievement as ach_date_achievement,
+            ach.achievement_details as ach_achievement_details,
+            det.detention_id as det_detention_id,
+            det.detention_type_code as det_detention_type_code,
+            det.datetime_detention_start as det_start,
+            det.datetime_detention_end as det_end,
+            det.detention_summary as det_summary
+        FROM
+            Students s
+        LEFT JOIN Achievements ach ON s.student_id = ach.student_id
+        LEFT JOIN Detention det ON s.student_id = det.student_id
+        <where>
+            <if test="bioData != null and bioData != ''">
+                s.bio_data = #{bioData}
+            </if>
+            <if test="studentId != null">
+                AND s.student_id = #{studentId}
+            </if>
+        </where>
+    </select>
+</mapper>

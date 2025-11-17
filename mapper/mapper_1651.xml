@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.restaurant1.mapper.RestaurantMapper">
+  <select id="getRatingByResName_92bda070-8152-4d0b-9cfe-d29c8d514c05" parameterType="java.lang.String" resultType="java.lang.Integer">
+    SELECT Rating FROM Restaurant WHERE ResName = #{resName}
+  </select>
+</mapper>

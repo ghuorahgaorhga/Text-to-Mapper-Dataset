@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.departmentstore.mapper.CustomersMapper">
+	
+    
+	<select id="selectMaxAndMinCustomerCode_6c99e012-de05-4261-9646-cfd40bcdec71" resultMap="selectMaxAndMinCustomerCodeMap_557f0856-1e16-479b-b920-dc849bb3b63f">
+        SELECT max(customer_code), min(customer_code) FROM Customers
+    </select>
+	
+
+	<resultMap id="selectMaxAndMinCustomerCodeMap_557f0856-1e16-479b-b920-dc849bb3b63f" type="java.util.Map">
+		<result column="max(customer_code)" property="maxCustomerCode"/>
+		<result column="min(customer_code)" property="minCustomerCode"/>
+	</resultMap>
+</mapper>

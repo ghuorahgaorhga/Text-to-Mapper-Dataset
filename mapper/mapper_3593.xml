@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocsandepenses.mapper.DocumentsEntityMapper">
+  <select id="getProjectWithLeastDocuments_217bfa87-8b41-4884-a5e0-82eaca7aaebd" resultType="java.lang.Integer">
+    SELECT project_id 
+    FROM Documents 
+    GROUP BY project_id 
+    ORDER BY count(*) ASC 
+    LIMIT 1
+  </select>
+</mapper>

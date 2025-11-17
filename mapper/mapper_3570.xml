@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flightcompany.mapper.AirportMapper">
+    
+    
+    <select id="selectAirportWithMostFlights_7ba4c065-a723-4c29-baaf-6fb9f0366dea" resultMap="selectAirportWithMostFlightsMap_0c2989ed-9d86-4f52-abe1-7fdfc40b6e77">
+        SELECT T1.id, T1.name, T1.IATA 
+        FROM airport AS T1 
+        JOIN flight AS T2 ON T1.id = T2.airport_id 
+        GROUP BY T2.id 
+        ORDER BY count(*) DESC 
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="selectAirportWithMostFlightsMap_0c2989ed-9d86-4f52-abe1-7fdfc40b6e77" type="com.flightcompany.entity.AirportEntity">
+        <result column="id" property="id"/>
+        <result column="name" property="name"/>
+        <result column="IATA" property="iATA"/>
+    </resultMap>
+</mapper>

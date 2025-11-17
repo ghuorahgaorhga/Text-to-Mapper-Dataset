@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.videogame.mapper.PlayerMapper">
+    
+    
+    <select id="selectPlayerNamesAndRanksByGameTitle_f02ee2fb-9746-4eed-a1ed-c799e0a9fc38" parameterType="java.lang.String" resultMap="selectPlayerNamesAndRanksByGameTitleMap_ef2ee3e4-7939-4426-9f3c-daef1536c55a">
+        SELECT T3.Player_name, T3.rank_of_the_year
+        FROM game AS T1
+        JOIN game_player AS T2 ON T1.Game_ID = T2.Game_ID
+        JOIN player AS T3 ON T2.Player_ID = T3.Player_ID
+        WHERE T1.Title = #{title}
+    </select>
+    
+
+    <resultMap id="selectPlayerNamesAndRanksByGameTitleMap_ef2ee3e4-7939-4426-9f3c-daef1536c55a" type="com.videogame.entity.PlayerEntity">
+        <result column="Player_name" property="playerName"/>
+        <result column="rank_of_the_year" property="rankOfTheYear"/>
+    </resultMap>
+</mapper>

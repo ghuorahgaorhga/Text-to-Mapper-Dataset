@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.drivingschool.mapper.StaffMapper">
+  <select id="getNicknameByFirstAndLastName_8436220f-02bf-41d0-be2d-f0d79fd37e14" parameterType="com.drivingschool.entity.StaffEntity" resultType="java.lang.String">
+    SELECT nickname FROM Staff WHERE first_name = #{firstName} AND last_name = #{lastName}
+  </select>
+</mapper>

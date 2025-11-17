@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.phonemarket.mapper.PhoneMarketMapper">
+  <select id="selectPhonesWithHighStock_a0b8a4c0-59b7-497a-aa48-1a54c9b430c9" parameterType="java.lang.Integer" resultType="java.lang.String">
+    SELECT T2.Name 
+    FROM phone_market AS T1 
+    JOIN phone AS T2 
+    ON T1.Phone_ID = T2.Phone_ID 
+    GROUP BY T2.Name 
+    HAVING sum(T1.Num_of_stock) &gt;= #{minStock} 
+    ORDER BY sum(T1.Num_of_stock) DESC
+  </select>
+</mapper>

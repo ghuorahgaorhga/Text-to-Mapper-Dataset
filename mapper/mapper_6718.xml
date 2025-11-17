@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.institutionsports.mapper.InstitutionMapper">
+    <resultMap id="InstitutionBaseResultMap_7f5e982b-1c9c-49df-9119-f4dce9613272" type="com.institutionsports.entity.InstitutionEntity">
+        <id column="Institution_ID" property="institutionId"/>
+        <result column="Name" property="name"/>
+        <result column="Team" property="team"/>
+        <result column="Enrollment" property="enrollment"/>
+        <result column="Capacity" property="capacity"/>
+        <result column="Founded" property="founded"/>
+    </resultMap>
+
+    <select id="findAndSortInstitutions_b7819fd5-e137-4e42-bfb3-0c4fd5dede44" parameterType="map" resultMap="InstitutionBaseResultMap_7f5e982b-1c9c-49df-9119-f4dce9613272">
+        SELECT
+            Institution_ID, Name, Team, Enrollment, Capacity, Founded
+        FROM
+            institution
+        WHERE
+            Affiliation = #{affiliation}
+        <choose>
+            <when test="sortBy == 'enrollment'">
+                ORDER BY Enrollment DESC
+            </when>
+            <when test="sortBy == 'capacity'">
+                ORDER BY Capacity DESC
+            </when>
+            <when test="sortBy == 'founded'">
+                ORDER BY Founded ASC
+            </when>
+            <otherwise>
+                ORDER BY Name ASC
+            </otherwise>
+        </choose>
+    </select>
+</mapper>

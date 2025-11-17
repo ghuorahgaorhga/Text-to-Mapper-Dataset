@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gameinjury.mapper.StadiumMapper">
+	
+    
+	<select id="getStadiumStats_8ab6e6dd-501a-4940-a5b5-6e2e7d8266d8" resultMap="getStadiumStatsMap_b39e5c49-331a-4a57-a4b5-9c6864a3635d">
+        SELECT max(home_games), 
+               min(home_games), 
+               avg(home_games)
+        FROM stadium
+    </select>
+	
+
+	<resultMap id="getStadiumStatsMap_b39e5c49-331a-4a57-a4b5-9c6864a3635d" type="java.util.Map">
+		<result column="max(home_games)" property="maxHomeGames"/>
+		<result column="min(home_games)" property="minHomeGames"/>
+		<result column="avg(home_games)" property="avgHomeGames"/>
+	</resultMap>
+</mapper>

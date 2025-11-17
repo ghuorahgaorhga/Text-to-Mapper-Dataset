@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.themegallery.mapper.ExhibitionMapper">
+    <select id="selectExhibitionThemes_2329d8e0-6b3f-447b-94f5-09f5f80e7de0" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT T2.theme 
+        FROM exhibition_record AS T1 
+        JOIN exhibition AS T2 ON T1.exhibition_id = T2.exhibition_id 
+        WHERE T1.attendance &lt; #{attendance1}
+        INTERSECT 
+        SELECT T2.theme 
+        FROM exhibition_record AS T1 
+        JOIN exhibition AS T2 ON T1.exhibition_id =  T2.exhibition_id 
+        WHERE T1.attendance &gt; #{attendance2}
+    </select>
+</mapper>

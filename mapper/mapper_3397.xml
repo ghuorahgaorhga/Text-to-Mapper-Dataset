@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandaddresses.mapper.CustomersMapper">
+    <select id="findAllCustomerNames_328eac3e-3e22-4b7a-a5dc-257ea5c83b1e" resultType="java.lang.String">
+        SELECT customer_name FROM customers
+    </select>
+</mapper>

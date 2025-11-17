@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.network1.mapper.FriendMapper">
+	
+    
+	<select id="selectStudentFriendCounts_9e33471f-ae7c-48ea-8e6c-95256315b852" resultMap="selectStudentFriendCountsMap_5f0c6b84-bbba-4611-bef1-82c2fe657b7c">
+        SELECT student_id, count(*)
+        FROM Friend 
+        GROUP BY student_id
+    </select>
+	
+
+	<resultMap id="selectStudentFriendCountsMap_5f0c6b84-bbba-4611-bef1-82c2fe657b7c" type="java.util.Map">
+		<result column="student_id" property="studentId"/>
+		<result column="count(*)" property="friendCount"/>
+	</resultMap>
+</mapper>

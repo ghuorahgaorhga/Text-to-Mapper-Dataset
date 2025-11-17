@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.voter2.mapper.StudentMapper">
+  <select id="selectDistinctLastNames_a1d65d2f-5bfc-4824-9995-9dc9b959421e" parameterType="java.lang.Integer" resultType="java.lang.String">
+    SELECT DISTINCT T1.LName
+    FROM STUDENT AS T1
+    JOIN VOTING_RECORD AS T2 ON T1.StuID = T2.President_Vote
+    INTERSECT
+    SELECT DISTINCT LName
+    FROM STUDENT
+    WHERE Advisor = #{advisor}
+  </select>
+</mapper>

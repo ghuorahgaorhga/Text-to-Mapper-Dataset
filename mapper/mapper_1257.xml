@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoccontrolsystems.mapper.DocumentsMapper">
+  <select id="getDocumentStatusDescription_9d7886fb-4437-4e22-9ad8-195d3821cb29" parameterType="java.lang.Integer" resultType="java.lang.String">
+    SELECT Ref_Document_Status.document_status_description 
+    FROM Ref_Document_Status 
+    JOIN Documents 
+    ON Documents.document_status_code = Ref_Document_Status.document_status_code 
+    WHERE Documents.document_id = #{documentId}
+  </select>
+</mapper>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college3.mapper.FacultyMapper">
+    <select id="getRankOfFewestFaculties_5f8506d1-4e8f-4a81-bff1-8ad5ddb4d234" resultType="java.lang.String">
+        SELECT Rank 
+        FROM FACULTY 
+        GROUP BY Rank 
+        ORDER BY count(*) ASC 
+        LIMIT 1
+    </select>
+</mapper>

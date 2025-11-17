@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoctrackingdb.mapper.DocumentsToBeDestroyedEntityMapper">
+	
+    
+	<select id="selectDocumentDestructionCountByEmployee_2616a032-246c-4d82-8070-0990ef391ab6" resultMap="selectDocumentDestructionCountByEmployeeMap_3a699be9-93d7-4e7c-aaa1-7b0d081d662f">
+        SELECT Destroyed_by_Employee_ID, count(*)
+        FROM Documents_to_be_destroyed 
+        GROUP BY Destroyed_by_Employee_ID
+    </select>
+	
+
+	<resultMap id="selectDocumentDestructionCountByEmployeeMap_3a699be9-93d7-4e7c-aaa1-7b0d081d662f" type="java.util.Map">
+		<result column="Destroyed_by_Employee_ID" property="destructionAuthoriesdByEmployeeId"/>
+		<result column="count(*)" property="documentCount"/>
+	</resultMap>
+</mapper>

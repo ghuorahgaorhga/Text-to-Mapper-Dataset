@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.schoolplayer.mapper.PlayerEntityMapper">
+    <resultMap id="PlayerWithSchoolResultMap_05de2a22-3b6b-4149-8762-7a766de9387b" type="com.schoolplayer.entity.PlayerEntity">
+        <id column="p_id" property="playerId"/>
+        <result column="p_name" property="player"/>
+        <result column="p_team" property="team"/>
+        <result column="p_age" property="age"/>
+        <association javaType="com.schoolplayer.entity.SchoolEntity" property="schoolEntity">
+            <id column="s_id" property="schoolId"/>
+            <result column="s_name" property="school"/>
+        </association>
+    </resultMap>
+
+    <select id="findPlayersByFlexibleCriteria_db1f27e2-4dc1-467a-b705-46f61d4153d1" parameterType="map" resultMap="PlayerWithSchoolResultMap_05de2a22-3b6b-4149-8762-7a766de9387b">
+        SELECT
+            p.Player_ID as p_id, p.Player as p_name, p.Team as p_team, p.Age as p_age,
+            s.School_ID as s_id, s.School as s_name
+        FROM
+            player p
+        LEFT JOIN school s ON p.School_ID = s.School_ID
+        <where>
+            <choose>
+                <when test="playerNames != null and !playerNames.isEmpty()">
+                    p.Player IN 
+                    <foreach close=")" collection="playerNames" item="name" open="(" separator=",">
+                        #{name}
+                    </foreach>
+                </when>
+                <when test="teamName != null and teamName != ''">
+                    p.Team = #{teamName}
+                </when>
+                <otherwise>
+                    <if test="minAge != null">
+                        p.Age &gt;= #{minAge}
+                    </if>
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

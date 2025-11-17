@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.club1.mapper.StudentMapper">
+  <select id="selectDistinctFname_1b882eb7-2a2e-43ce-82e7-c3aa90b430e9" resultType="java.lang.String">
+    SELECT DISTINCT fname FROM student
+  </select>
+</mapper>

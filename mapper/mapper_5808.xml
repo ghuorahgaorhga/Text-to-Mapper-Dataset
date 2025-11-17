@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.twitter1.mapper.UserProfilesEntityMapper">
+    <resultMap id="BaseUserProfileMap_acf06516-8bb0-4ffb-b5ab-ef83fd7f5df8" type="com.twitter1.entity.UserProfilesEntity">
+        <id column="uid" property="uid"/>
+        <result column="name" property="name"/>
+        <result column="email" property="email"/>
+        <result column="followers" property="followers"/>
+    </resultMap>
+
+    <select id="findUsersByCriteria_eb4ec22a-07e6-409c-a3c3-5e46ca3cb70e" parameterType="map" resultMap="BaseUserProfileMap_acf06516-8bb0-4ffb-b5ab-ef83fd7f5df8">
+        SELECT
+            uid, name, email, followers
+        FROM
+            user_profiles
+        <where>
+            <if test="name != null and name != ''">
+                name LIKE #{name}
+            </if>
+            <if test="minFollowers != null">
+                AND followers &gt; #{minFollowers}
+            </if>
+        </where>
+    </select>
+</mapper>

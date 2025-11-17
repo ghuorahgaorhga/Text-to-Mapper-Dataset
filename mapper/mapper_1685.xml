@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customerdeliveries.mapper.DeliveryRoutesMapper">
+  <select id="findRouteWithHighestDeliveries_d5d8b1e4-7f3a-4ea2-bb87-e53faf824835" resultType="java.lang.String">
+    SELECT t1.route_name 
+    FROM Delivery_Routes AS t1 
+    JOIN Delivery_Route_Locations AS t2 
+    ON t1.route_id = t2.route_id 
+    GROUP BY t1.route_id 
+    ORDER BY count(*) DESC 
+    LIMIT 1
+  </select>
+</mapper>

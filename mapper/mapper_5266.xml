@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.realestaterentals.mapper.UsersMapper">
+    <select id="getAgeCategoryOfFirstSearchUser_b03a286d-c34f-4bdc-9461-7fd2af468429" resultType="java.lang.String">
+        SELECT T1.age_category_code
+        FROM Users AS T1
+        JOIN User_Searches AS T2 ON T1.user_id = T2.user_id
+        ORDER BY T2.search_datetime
+        LIMIT 1
+    </select>
+</mapper>

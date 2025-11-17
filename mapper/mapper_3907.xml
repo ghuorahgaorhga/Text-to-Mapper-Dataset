@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.concertsinger.mapper.SingerMapper">
+    
+    
+    <select id="selectAllSingers_704fffb3-d2ca-4804-89da-731453ebca9c" resultMap="selectAllSingersMap_ff8cd081-52d1-4ab9-bb56-95fb8e5ac84d">
+        SELECT name, country, age FROM singer ORDER BY age DESC
+    </select>
+    
+
+    <resultMap id="selectAllSingersMap_ff8cd081-52d1-4ab9-bb56-95fb8e5ac84d" type="com.concertsinger.entity.SingerEntity">
+        <result column="name" property="name"/>
+        <result column="country" property="country"/>
+        <result column="age" property="age"/>
+    </resultMap>
+</mapper>

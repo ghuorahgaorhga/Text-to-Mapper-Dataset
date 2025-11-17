@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.coffeeshop.mapper.ShopMapper">
+    
+    
+    <select id="findShopsWithoutHappyHour_4d598733-4594-4d2e-82f8-a23f5066f0dc" resultMap="findShopsWithoutHappyHourMap_ca046138-7c43-4ef0-960c-2921a0e58cb2">
+        SELECT address, num_of_staff
+        FROM shop
+        WHERE shop_id NOT IN (
+            SELECT shop_id
+            FROM happy_hour
+        )
+    </select>
+    
+
+    <resultMap id="findShopsWithoutHappyHourMap_ca046138-7c43-4ef0-960c-2921a0e58cb2" type="com.coffeeshop.entity.ShopEntity">
+        <result column="address" property="address"/>
+        <result column="num_of_staff" property="numOfStaff"/>
+    </resultMap>
+</mapper>

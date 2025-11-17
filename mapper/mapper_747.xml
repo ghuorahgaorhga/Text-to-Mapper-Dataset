@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer1.mapper.PlayerMapper">
+    
+    
+    <select id="listTopPlayersByPotential_23ea8f3a-67e7-4b69-a8c5-792383b48dc7" parameterType="java.util.Map" resultMap="listTopPlayersByPotentialMap_4606352a-af1f-40a7-9605-91662a82c663">
+        SELECT DISTINCT T1.player_name, T1.birthday 
+        FROM Player AS T1 
+        JOIN Player_Attributes AS T2 
+        ON T1.player_api_id = T2.player_api_id 
+        ORDER BY T2.potential DESC 
+        LIMIT 5
+    </select>
+    
+
+    <resultMap id="listTopPlayersByPotentialMap_4606352a-af1f-40a7-9605-91662a82c663" type="com.soccer1.entity.PlayerEntity">
+        <result column="player_name" property="playerName"/>
+        <result column="birthday" property="birthday"/>
+    </resultMap>
+</mapper>

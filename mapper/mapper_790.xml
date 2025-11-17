@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college2.mapper.DepartmentMapper">
+    <select id="selectLowestBudgetDepartment_c2593573-007d-41f6-a62f-ad6907c63866" resultType="java.lang.String">
+        SELECT dept_name FROM department ORDER BY budget LIMIT 1
+    </select>
+</mapper>

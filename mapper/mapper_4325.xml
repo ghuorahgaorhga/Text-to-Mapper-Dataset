@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.world1.mapper.CityMapper">
+    
+    
+    <select id="findCityWithLargestPopulationForLanguage_3fd1711a-8635-454b-a10f-ad9ab05dc365" parameterType="java.lang.String" resultMap="findCityWithLargestPopulationForLanguageMap_b4247d46-f328-4187-9043-bd4fd1e303db">
+        SELECT T1.Name, T1.Population
+        FROM city AS T1
+        JOIN countrylanguage AS T2 ON T1.CountryCode = T2.CountryCode
+        WHERE T2.Language = #{language}
+        ORDER BY T1.Population DESC
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="findCityWithLargestPopulationForLanguageMap_b4247d46-f328-4187-9043-bd4fd1e303db" type="com.world1.entity.CityEntity">
+        <result column="name" property="name"/>
+        <result column="population" property="population"/>
+    </resultMap>
+</mapper>

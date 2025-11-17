@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college3.mapper.DepartmentMapper">
+  <select id="findFacultyLastNamesByDepartment_29ef424f-f170-464f-aa3f-1aa66ef2a746" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT T2.Lname
+    FROM DEPARTMENT AS T1
+    JOIN MEMBER_OF AS T3 ON T1.DNO = T3.DNO
+    JOIN FACULTY AS T2 ON T2.FacID = T3.FacID
+    WHERE T1.DName = #{dName}
+  </select>
+</mapper>

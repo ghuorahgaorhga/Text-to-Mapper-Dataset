@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.journalcommittee.mapper.EditorMapper">
+    <resultMap id="EditorWithWorkResultMap_8e40f765-a225-4f2d-a88a-34dcd4cb1a7d" type="com.journalcommittee.entity.EditorEntity">
+        <id column="editor_id" property="editorId"/>
+        <result column="editor_name" property="name"/>
+        <result column="editor_age" property="age"/>
+        <collection ofType="com.journalcommittee.entity.JournalCommitteeEntity" property="journalCommitteeList">
+            <result column="journal_id" property="journalId"/>
+            <result column="work_type" property="workType"/>
+        </collection>
+    </resultMap>
+
+    <select id="findEditorsByDynamicFilter_29b80229-3802-428a-8aa9-d25feb2b09a8" parameterType="map" resultMap="EditorWithWorkResultMap_8e40f765-a225-4f2d-a88a-34dcd4cb1a7d">
+        SELECT DISTINCT
+            e.Editor_ID as editor_id,
+            e.Name as editor_name,
+            e.Age as editor_age,
+            jc.Journal_ID as journal_id,
+            jc.Work_Type as work_type
+        FROM
+            editor e
+        LEFT JOIN
+            journal_committee jc ON e.Editor_ID = jc.Editor_ID
+        <where>
+            <choose>
+                <when test="filterType == &quot;byAge&quot; and minAge != null and maxAge != null">
+                    e.Age BETWEEN #{minAge} AND #{maxAge}
+                </when>
+                <when test="filterType == &quot;byWorkType&quot; and workType != null">
+                    jc.Work_Type = #{workType}
+                </when>
+                <otherwise>
+                    -- No filter applied or invalid filter type
+                    1=1
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

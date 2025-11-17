@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.regionbuilding.mapper.BuildingMapper">
+    <select id="listAddressesInDescendingOrderOfCompletionYear_fb5932da-296f-4146-afb9-8dd293ca5501" resultType="java.lang.String">
+        SELECT Address FROM building ORDER BY Completed_Year DESC
+    </select>
+</mapper>

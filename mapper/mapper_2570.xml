@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.documentmanagement.mapper.DocumentsMapper">
+    <select id="selectDocumentsContainingCV_edd90cb7-5859-4c80-a569-6627b00bbfcd" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT document_name
+        FROM documents
+        WHERE document_name LIKE '%' || #{searchTerm} || '%'
+    </select>
+</mapper>

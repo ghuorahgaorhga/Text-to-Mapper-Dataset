@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bookreview.mapper.BookMapper">
+	
+    
+	<select id="selectBookTypeCount_dde12e5a-9bab-40f1-a53c-e76b3459a482" resultMap="selectBookTypeCountMap_d3582748-616e-4cce-ba95-2091942171c3">
+        SELECT TYPE, COUNT(*)
+        FROM book
+        GROUP BY TYPE
+    </select>
+	
+
+	<resultMap id="selectBookTypeCountMap_d3582748-616e-4cce-ba95-2091942171c3" type="java.util.Map">
+		<result column="TYPE" property="type"/>
+		<result column="COUNT(*)" property="bookCount"/>
+	</resultMap>
+</mapper>

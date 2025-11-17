@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandinvoices.mapper.AccountsMapper">
+	
+
+  
+	<select id="getAccountCountByCustomer_b9d012be-8a98-4986-81e3-728c0248b873" resultMap="getAccountCountByCustomerMap_af840fd2-06d0-4a68-8702-cb3f170ebbdf">
+    SELECT count(*), customer_id
+    FROM Accounts
+    GROUP BY customer_id
+  </select>
+	
+
+
+	<resultMap id="getAccountCountByCustomerMap_af840fd2-06d0-4a68-8702-cb3f170ebbdf" type="java.util.Map">
+		<result column="count(*)" property="accountCount"/>
+		<result column="customer_id" property="customerId"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.loan1.mapper.CustomerMapper">
+	
+  
+	<select id="findAverageAccountBalanceByAccTypeAndCreditScore_f7e359fa-79ef-4b60-8c51-eaefbadfe005" resultMap="findAverageAccountBalanceByAccTypeAndCreditScoreMap_f6d6b04b-2214-471e-8219-40e0cca10730">
+    SELECT avg(acc_bal), acc_type 
+    FROM customer 
+    WHERE credit_score &lt; #{creditScore} 
+    GROUP BY acc_type
+  </select>
+	
+
+	<resultMap id="findAverageAccountBalanceByAccTypeAndCreditScoreMap_f6d6b04b-2214-471e-8219-40e0cca10730" type="java.util.Map">
+		<result column="avg(acc_bal)" property="avgAccBal"/>
+		<result column="acc_type" property="accType"/>
+	</resultMap>
+</mapper>

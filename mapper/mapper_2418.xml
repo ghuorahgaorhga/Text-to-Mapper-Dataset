@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoctrackingdb.mapper.DocumentLocationsMapper">
+	
+
+    
+	<select id="getLocationCodesAndDocumentCount_2a786cc2-97d6-48f4-90c2-60cb36001015" resultMap="getLocationCodesAndDocumentCountMap_eb79f672-9fbc-4386-835f-aba953e13004">
+        SELECT location_code, count(*)
+        FROM Document_locations
+        GROUP BY location_code
+    </select>
+	
+
+	<resultMap id="getLocationCodesAndDocumentCountMap_eb79f672-9fbc-4386-835f-aba953e13004" type="java.util.Map">
+		<result column="location_code" property="locationCode"/>
+		<result column="count(*)" property="documentCount"/>
+	</resultMap>
+</mapper>

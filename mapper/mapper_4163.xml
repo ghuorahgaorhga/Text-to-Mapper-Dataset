@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wta1.mapper.PlayersMapper">
+	
+    
+	<select id="findPlayerCountByCountry_ee5b5d03-ebf9-4521-bb22-100ab4551529" resultMap="findPlayerCountByCountryMap_4e3bbd49-c135-4fa4-a0bc-76116b25e95e">
+        SELECT count(*), country_code
+        FROM players 
+        GROUP BY country_code
+    </select>
+	
+
+	<resultMap id="findPlayerCountByCountryMap_4e3bbd49-c135-4fa4-a0bc-76116b25e95e" type="java.util.Map">
+		<result column="count(*)" property="playerCount"/>
+		<result column="country_code" property="countryCode"/>
+	</resultMap>
+</mapper>

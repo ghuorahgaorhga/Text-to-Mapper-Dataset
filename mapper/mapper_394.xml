@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customerscardtransactions.mapper.CustomersCardsMapper">
+    
+    
+    <select id="selectCustomersWithMultipleCards_eb0f3668-7092-4304-b82f-122b061f529a" resultMap="selectCustomersWithMultipleCardsMap_bf285264-3ec2-4142-89c7-0a61ea896ff0">
+        SELECT T1.customer_id ,  T2.customer_first_name ,  T2.customer_last_name 
+        FROM Customers_cards AS T1 
+        JOIN Customers AS T2 ON T1.customer_id  =  T2.customer_id 
+        GROUP BY T1.customer_id 
+        HAVING count(*)  &gt;=  2
+    </select>
+    
+
+    <resultMap id="selectCustomersWithMultipleCardsMap_bf285264-3ec2-4142-89c7-0a61ea896ff0" type="com.customerscardtransactions.entity.CustomersEntity">
+        <result column="customer_id" property="customerId"/>
+        <result column="customer_first_name" property="customerFirstName"/>
+        <result column="customer_last_name" property="customerLastName"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.loan1.mapper.CustomerMapper">
+    
+    
+    <select id="findCustomerDetailsWithNoLoans_2b2389a2-14c4-4c27-9621-5b3eaf9abb96" parameterType="java.lang.Integer" resultMap="findCustomerDetailsWithNoLoansMap_f9bc699a-9276-43c6-8c3c-d54846ace152">
+        SELECT state, acc_type, credit_score
+        FROM customer
+        WHERE no_of_loans = #{noOfLoans}
+    </select>
+    
+
+    <resultMap id="findCustomerDetailsWithNoLoansMap_f9bc699a-9276-43c6-8c3c-d54846ace152" type="com.loan1.entity.CustomerEntity">
+        <result column="state" property="state"/>
+        <result column="acc_type" property="accType"/>
+        <result column="credit_score" property="creditScore"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight1.mapper.EmployeeMapper">
+	<select id="selectEmployeesWithoutCertificates_e8544477-e822-4418-9d96-8a4648ca8de2" resultType="java.lang.Double">
+		SELECT eid FROM Employee EXCEPT SELECT eid FROM Certificate
+	</select>
+</mapper>

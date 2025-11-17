@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cinema.mapper.CinemaMapper">
+
+  <resultMap id="getCinemaFilmScheduleMap_f84fe6e2-8b06-4d49-bb4e-66123d6818bb" type="com.cinema.entity.ScheduleEntity">
+    <result column="date" property="date"/>
+    <result column="price" property="price"/>
+    <association javaType="com.cinema.entity.CinemaEntity" property="cinemaEntity">
+      <result column="name" property="name"/>
+    </association>
+    <association javaType="com.cinema.entity.FilmEntity" property="filmEntity">
+      <result column="title" property="title"/>
+    </association>
+  </resultMap>
+
+  <select id="getCinemaFilmSchedule_97728a34-0692-4618-b7a0-44e8a3a352f0" parameterType="java.util.Map" resultMap="getCinemaFilmScheduleMap_f84fe6e2-8b06-4d49-bb4e-66123d6818bb">
+    SELECT T3.name , T2.title , T1.date , T1.price
+    FROM schedule AS T1
+    JOIN film AS T2 ON T1.film_id = T2.film_id
+    JOIN cinema AS T3 ON T1.cinema_id = T3.cinema_id
+    WHERE T1.film_id = #{filmId} AND T1.cinema_id = #{cinemaId}
+  </select>
+
+</mapper>

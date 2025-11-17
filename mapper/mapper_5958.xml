@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.proteininstitute.mapper.BuildingMapper">
+    <resultMap id="BuildingWithInstitutionsMap_492eb7c5-db90-4fb7-b7e7-eb11554b0a9c" type="com.proteininstitute.entity.BuildingEntity">
+        <id column="b_id" property="buildingId"/>
+        <result column="b_name" property="name"/>
+        <result column="b_floors" property="floors"/>
+        <collection ofType="com.proteininstitute.entity.InstitutionEntity" property="institutionList">
+            <id column="i_id" property="institutionId"/>
+            <result column="i_name" property="institution"/>
+            <result column="i_type" property="type"/>
+            <result column="i_enrollment" property="enrollment"/>
+        </collection>
+    </resultMap>
+
+    <select id="findBuildingByNameWithInstitutions_9f9446d1-f41a-4afe-840e-2450817b86e9" parameterType="java.lang.String" resultMap="BuildingWithInstitutionsMap_492eb7c5-db90-4fb7-b7e7-eb11554b0a9c">
+        SELECT
+            b.building_id as b_id,
+            b.Name as b_name,
+            b.Floors as b_floors,
+            i.Institution_id as i_id,
+            i.Institution as i_name,
+            i.Type as i_type,
+            i.Enrollment as i_enrollment
+        FROM
+            building b
+        LEFT JOIN
+            Institution i ON b.building_id = i.building_id
+        WHERE
+            b.Name = #{buildingName}
+    </select>
+</mapper>

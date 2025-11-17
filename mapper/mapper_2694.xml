@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.departmentstore.mapper.ProductMapper">
+    
+  
+    <select id="getProductsBySupplierId_8559b5b8-8ad0-45f0-8229-e390acbd1b7a" parameterType="java.lang.Integer" resultMap="getProductsBySupplierIdMap_7416f79d-816e-4ea4-b5a2-bf67bb6134f9">
+    SELECT T2.product_type_code, T2.product_name, T2.product_price
+    FROM product_suppliers AS T1
+    JOIN products AS T2 ON T1.product_id = T2.product_id
+    WHERE T1.supplier_id = #{supplierId}
+  </select>
+    
+
+    <resultMap id="getProductsBySupplierIdMap_7416f79d-816e-4ea4-b5a2-bf67bb6134f9" type="com.departmentstore.entity.ProductsEntity">
+        <result column="product_type_code" property="productTypeCode"/>
+        <result column="product_name" property="productName"/>
+        <result column="product_price" property="productPrice"/>
+    </resultMap>
+</mapper>

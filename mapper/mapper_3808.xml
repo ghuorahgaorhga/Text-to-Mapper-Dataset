@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight4.mapper.AirportsMapper">
+    <select id="countAirportsByNamePattern_2dbb7202-6287-46aa-a011-83388b373814" resultType="java.lang.Integer">
+        SELECT count(*) FROM airports WHERE name LIKE '%'|| #{name} ||'%'
+    </select>
+</mapper>

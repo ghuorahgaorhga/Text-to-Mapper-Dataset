@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.art1.mapper.SculpturesMapper">
+    <select id="selectMostRecentSculptureTitle_fc471b7f-4fce-4991-afc5-f58cf7176b12" resultType="java.lang.String">
+        SELECT title FROM sculptures ORDER BY year DESC LIMIT 1
+    </select>
+</mapper>

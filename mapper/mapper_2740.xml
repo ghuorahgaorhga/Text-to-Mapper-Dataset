@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.aircraft.mapper.AircraftMapper">
+    <select id="getMostWinningAircraft_743cc67c-06df-480c-aaeb-b903b6a9cc2a" resultType="java.lang.String">
+        SELECT T1.Aircraft 
+        FROM aircraft AS T1 
+        JOIN match AS T2 ON T1.Aircraft_ID = T2.Winning_Aircraft 
+        GROUP BY T2.Winning_Aircraft 
+        ORDER BY COUNT(*) DESC 
+        LIMIT 1
+    </select>
+</mapper>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.perpetrator.mapper.PerpetratorMapper">
+
+        <select id="getMostRecentCrimeYear_e349382f-741a-4497-8dc0-1132804f5704" resultType="java.lang.Integer">
+            SELECT max(YEAR) FROM perpetrator
+        </select>
+    </mapper>

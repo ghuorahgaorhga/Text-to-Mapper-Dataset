@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vehiclerent.mapper.VehiclesMapper">
+	
+    
+	<select id="getFuelCostStatistics_8f113c17-1635-4fd9-913d-f7da6a79c0d4" resultMap="getFuelCostStatisticsMap_99f25aec-0f62-4048-aabc-32388d96b3b1">
+        SELECT
+            MIN(annual_fuel_cost),
+            MAX(annual_fuel_cost),
+            AVG(annual_fuel_cost)
+        FROM vehicles
+      </select>
+	
+
+	<resultMap id="getFuelCostStatisticsMap_99f25aec-0f62-4048-aabc-32388d96b3b1" type="java.util.Map">
+		<result column="MIN(annual_fuel_cost)" property="minAnnualFuelCost"/>
+		<result column="MAX(annual_fuel_cost)" property="maxAnnualFuelCost"/>
+		<result column="AVG(annual_fuel_cost)" property="avgAnnualFuelCost"/>
+	</resultMap>
+</mapper>

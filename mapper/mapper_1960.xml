@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college1.mapper.ClassMapper">
+    <select id="findProfessorsTeachingMoreThanOneClass_1da54d4a-c74d-4bc2-abde-5ff0df8857ff" resultType="java.lang.String">
+        SELECT T2.emp_fname
+        FROM CLASS AS T1
+        JOIN employee AS T2 ON T1.prof_num = T2.emp_num
+        GROUP BY T1.prof_num
+        HAVING count(*) &gt; 1
+    </select>
+</mapper>

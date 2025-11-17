@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.behaviormonitoring.mapper.StudentsEntityMapper">
+    <resultMap id="StudentWithAddressResultMap_18ee94af-8bed-4d99-aa52-75e6e4a86146" type="com.behaviormonitoring.entity.StudentsEntity">
+        <id column="student_id" property="studentId"/>
+        <result column="first_name" property="firstName"/>
+        <result column="last_name" property="lastName"/>
+        <result column="email_address" property="emailAddress"/>
+        <association javaType="com.behaviormonitoring.entity.AddressesEntity" property="addressesEntity">
+            <id column="address_id" property="addressId"/>
+            <result column="line_1" property="line1"/>
+            <result column="city" property="city"/>
+            <result column="country" property="country"/>
+        </association>
+    </resultMap>
+
+    <select id="findStudentsByCriteria_476d35c1-122e-4d21-896c-35f8aff40d8b" parameterType="map" resultMap="StudentWithAddressResultMap_18ee94af-8bed-4d99-aa52-75e6e4a86146">
+        SELECT
+            s.student_id, s.first_name, s.last_name, s.email_address,
+            a.address_id, a.line_1, a.city, a.country
+        FROM
+            Students s
+        LEFT JOIN
+            Addresses a ON s.address_id = a.address_id
+        <where>
+            <if test="firstName != null and firstName != ''">
+                s.first_name LIKE #{firstName} || '%'
+            </if>
+            <if test="emailAddress != null and emailAddress != ''">
+                AND s.email_address = #{emailAddress}
+            </if>
+        </where>
+    </select>
+</mapper>

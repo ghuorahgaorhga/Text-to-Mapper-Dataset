@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.documentmanagement.mapper.UsersMapper">
+    
+    
+    <select id="getUsersWithMostPopularRole_47d798ed-d15f-4ebb-a6f4-f57557ac7faa" resultMap="getUsersWithMostPopularRoleMap_047047d0-1625-46ce-aa12-d8a09f390b29">
+        SELECT user_name, password
+        FROM users
+        GROUP BY role_code
+        ORDER BY COUNT(*) DESC
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="getUsersWithMostPopularRoleMap_047047d0-1625-46ce-aa12-d8a09f390b29" type="com.documentmanagement.entity.UsersEntity">
+        <result column="user_name" property="userName"/>
+        <result column="password" property="password"/>
+    </resultMap>
+</mapper>

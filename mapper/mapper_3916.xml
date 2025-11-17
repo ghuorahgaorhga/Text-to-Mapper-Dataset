@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.concertsinger.mapper.StadiumMapper">
+    
+    
+    <select id="findStadiumWithHighestAverageAttendance_ef2c60a4-4c69-47d0-82c9-533d07d98134" resultMap="findStadiumWithHighestAverageAttendanceMap_b391657c-eb32-469d-943e-2572b71a5c12">
+        SELECT name, capacity
+        FROM stadium
+        ORDER BY average DESC
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="findStadiumWithHighestAverageAttendanceMap_b391657c-eb32-469d-943e-2572b71a5c12" type="com.concertsinger.entity.StadiumEntity">
+        <result column="name" property="name"/>
+        <result column="capacity" property="capacity"/>
+    </resultMap>
+</mapper>

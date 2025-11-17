@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackingsoftwareproblems.mapper.StaffMapper">
+    
+    
+    <select id="getDistinctStaffByProblemId_8b61fb6f-06af-4aa6-9646-40784a61ad64" parameterType="java.lang.Integer" resultMap="getDistinctStaffByProblemIdMap_3ac195d3-37c8-4768-b363-71bfb60d54b0">
+        SELECT DISTINCT staff_first_name, staff_last_name
+        FROM staff AS T1
+        JOIN problem_log AS T2
+        ON T1.staff_id = T2.assigned_to_staff_id
+        WHERE T2.problem_id = #{problemId}
+    </select>
+    
+
+    <resultMap id="getDistinctStaffByProblemIdMap_3ac195d3-37c8-4768-b363-71bfb60d54b0" type="com.trackingsoftwareproblems.entity.StaffEntity">
+        <result column="distinct staff_first_name" property="distinct staffFirstName"/>
+        <result column="staff_last_name" property="staffLastName"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.conference.mapper.InstitutionMapper">
+    <select id="countInstitutionsFoundedBetweenYears_73bdbd12-a76e-4a82-81b3-7401742aa1e1" parameterType="java.util.Map" resultType="java.lang.Integer">
+        SELECT count(*) FROM institution WHERE founded BETWEEN #{startYear} AND #{endYear}
+    </select>
+</mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.departmentstore.mapper.ProductSuppliersMapper">
+    <select id="selectTopThreeProducts_8899dfbc-3fd4-41f9-8fe0-f08afef9b0a8" resultType="java.lang.Integer">
+        SELECT product_id FROM product_suppliers ORDER BY total_amount_purchased DESC LIMIT 3
+    </select>
+</mapper>

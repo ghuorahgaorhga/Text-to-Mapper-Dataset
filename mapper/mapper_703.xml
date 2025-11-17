@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.apartmentrentals.mapper.ApartmentBookingsMapper">
+	
+  
+	<select id="getBookingStatusesAndCounts_ce6cae75-e151-4551-a1bb-623800374b2e" resultMap="getBookingStatusesAndCountsMap_c479aba9-19e2-4243-b28d-957735cb6b31">
+    SELECT booking_status_code, COUNT(*)
+    FROM Apartment_Bookings
+    GROUP BY booking_status_code
+  </select>
+	
+
+	<resultMap id="getBookingStatusesAndCountsMap_c479aba9-19e2-4243-b28d-957735cb6b31" type="java.util.Map">
+		<result column="booking_status_code" property="bookingStatusCode"/>
+		<result column="COUNT(*)" property="bookingsCount"/>
+	</resultMap>
+</mapper>

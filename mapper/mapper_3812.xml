@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight4.mapper.AirportsMapper">
+    
+    
+    <select id="findLowestAltitudeAirport_5342a380-f343-4611-9d24-5da9c36ee43f" resultMap="findLowestAltitudeAirportMap_500b4b35-27b9-48e2-ad16-6ca8222f0152">
+        SELECT name, city, country FROM airports ORDER BY elevation LIMIT 1
+    </select>
+    
+
+    <resultMap id="findLowestAltitudeAirportMap_500b4b35-27b9-48e2-ad16-6ca8222f0152" type="com.flight4.entity.AirportsEntity">
+        <result column="name" property="name"/>
+        <result column="city" property="city"/>
+        <result column="country" property="country"/>
+    </resultMap>
+</mapper>

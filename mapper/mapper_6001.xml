@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dogkennels.mapper.OwnersEntityMapper">
+    <resultMap id="OwnerWithDogsResultMap_0867ee72-f31f-4f58-acef-a7b8b2c29ca2" type="com.dogkennels.entity.OwnersEntity">
+        <id column="owner_id" property="ownerId"/>
+        <result column="first_name" property="firstName"/>
+        <result column="last_name" property="lastName"/>
+        <result column="email_address" property="emailAddress"/>
+        <collection ofType="com.dogkennels.entity.DogsEntity" property="dogsList">
+            <id column="dog_id" property="dogId"/>
+            <result column="dog_name" property="name"/>
+            <result column="dog_age" property="age"/>
+            <result column="breed_code" property="breedCode"/>
+            <result column="size_code" property="sizeCode"/>
+        </collection>
+    </resultMap>
+
+    <select id="findOwnersWithDogsByCriteria_d43a60f0-0802-4813-bb4c-7f0a48bff76b" parameterType="map" resultMap="OwnerWithDogsResultMap_0867ee72-f31f-4f58-acef-a7b8b2c29ca2">
+        SELECT
+            o.owner_id, o.first_name, o.last_name, o.email_address,
+            d.dog_id, d.name as dog_name, d.age as dog_age, d.breed_code, d.size_code
+        FROM
+            Owners o
+        LEFT JOIN
+            Dogs d ON o.owner_id = d.owner_id
+        <where>
+            <if test="lastName != null and lastName != ''">
+                o.last_name = #{lastName}
+            </if>
+            <if test="city != null and city != ''">
+                AND o.city = #{city}
+            </if>
+        </where>
+        ORDER BY o.last_name, o.first_name
+    </select>
+</mapper>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.districtspokesman.mapper.DistrictMapper">
+    <select id="selectTop3DistrictsPopulation_a8ae77d7-fdc9-4819-99fc-1fdbfa6d6500" resultType="java.lang.Double">
+        SELECT sum(population) 
+        FROM district 
+        ORDER BY area_km DESC 
+        LIMIT 3
+    </select>
+</mapper>

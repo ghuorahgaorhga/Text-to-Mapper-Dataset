@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yelp.mapper.BusinessMapper">
+    <resultMap id="BusinessWithDetailsResultMap_93efe77d-a4db-411e-a392-f84ed5649a28" type="com.yelp.entity.BusinessEntity">
+        <id column="b_bid" property="bid"/>
+        <result column="b_business_id" property="businessId"/>
+        <result column="b_name" property="name"/>
+        <result column="b_city" property="city"/>
+        <result column="b_state" property="state"/>
+        <result column="b_rating" property="rating"/>
+        <collection ofType="com.yelp.entity.ReviewEntity" property="reviewList">
+            <id column="r_rid" property="rid"/>
+            <result column="r_rating" property="rating"/>
+            <result column="r_text" property="text"/>
+            <result column="r_year" property="year"/>
+            <association javaType="com.yelp.entity.UserEntity" property="userEntity">
+                <id column="u_uid" property="uid"/>
+                <result column="u_user_id" property="userId"/>
+                <result column="u_name" property="name"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findBusinessWithRecentReviewsAndUser_e1309d9b-a043-4629-9939-d519d17ede1b" parameterType="map" resultMap="BusinessWithDetailsResultMap_93efe77d-a4db-411e-a392-f84ed5649a28">
+        SELECT
+            b.bid as b_bid, b.business_id as b_business_id, b.name as b_name, b.city as b_city, b.state as b_state, b.rating as b_rating,
+            r.rid as r_rid, r.rating as r_rating, r.text as r_text, r.year as r_year,
+            u.uid as u_uid, u.user_id as u_user_id, u.name as u_name
+        FROM
+            business b
+        LEFT JOIN review r ON b.business_id = r.business_id
+        LEFT JOIN user u ON r.user_id = u.user_id
+        <where>
+            <if test="businessId != null and businessId != ''">
+                b.business_id = #{businessId}
+            </if>
+            <if test="minReviewYear != null">
+                AND r.year &gt;= #{minReviewYear}
+            </if>
+        </where>
+        ORDER BY r.year DESC
+    </select>
+</mapper>

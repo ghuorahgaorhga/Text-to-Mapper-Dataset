@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customercomplaints.entity.ProductsMapper">
+  
+  <select id="selectProductDescription_1b87c2ff-e5c0-4b85-bb3a-df171ce70861" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT product_description FROM products WHERE product_name = #{productName}
+  </select>
+  
+</mapper>

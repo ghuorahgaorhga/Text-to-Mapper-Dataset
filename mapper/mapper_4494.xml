@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ecommerce.mapper.ProductsMapper">
+    
+    
+    <select id="getProductsListedInLessThanTwoOrders_6e063da9-3af3-4af3-8af7-72be052d614c" resultMap="getProductsListedInLessThanTwoOrdersMap_1f6cabdd-6840-436f-9fb3-7b42f054eb05">
+        SELECT t1.product_id, t1.product_name, t1.product_price, t1.product_color 
+        FROM products AS t1 
+        JOIN order_items AS t2 ON t1.product_id = t2.product_id 
+        JOIN orders AS t3 ON t2.order_id = t3.order_id 
+        GROUP BY t1.product_id 
+        HAVING COUNT(*) &lt; 2
+    </select>
+    
+
+    <resultMap id="getProductsListedInLessThanTwoOrdersMap_1f6cabdd-6840-436f-9fb3-7b42f054eb05" type="com.ecommerce.entity.ProductsEntity">
+        <result column="product_id" property="productId"/>
+        <result column="product_name" property="productName"/>
+        <result column="product_price" property="productPrice"/>
+        <result column="product_color" property="productColor"/>
+    </resultMap>
+</mapper>

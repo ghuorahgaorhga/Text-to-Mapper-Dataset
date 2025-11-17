@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.perpetrator.mapper.PerpetratorMapper">
+
+  <select id="findCountryWithMostPerpetrators_fdadddfb-2e0c-4d8f-9e8d-6d93752617cc" resultType="java.lang.String">
+    SELECT Country 
+    FROM perpetrator 
+    GROUP BY Country 
+    ORDER BY COUNT(*) DESC 
+    LIMIT 1
+  </select>
+
+</mapper>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.voter2.mapper.VotingRecordMapper">
+    
+    
+    <select id="getDistinctRegAndElectionCycle_9df57669-20fb-47ee-aa66-a1d9769bf402" resultMap="getDistinctRegAndElectionCycleMap_9ed0a40b-9c61-45e4-9926-e78af9963b5c">
+        SELECT DISTINCT Registration_Date, Election_Cycle
+        FROM VOTING_RECORD
+    </select>
+    
+
+    <resultMap id="getDistinctRegAndElectionCycleMap_9ed0a40b-9c61-45e4-9926-e78af9963b5c" type="com.voter2.entity.VotingRecordEntity">
+        <result column="distinct registration_date" property="distinct registrationDate"/>
+        <result column="election_cycle" property="electionCycle"/>
+    </resultMap>
+</mapper>

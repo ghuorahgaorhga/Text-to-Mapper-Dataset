@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college2.mapper.DepartmentEntityMapper">
+    <resultMap id="DepartmentDetailsResultMap_f22bb0fe-8ee8-434b-87ec-849b7cfad256" type="com.college2.entity.DepartmentEntity">
+        <id column="d_dept_name" property="deptName"/>
+        <result column="d_building" property="building"/>
+        <result column="d_budget" property="budget"/>
+        <collection ofType="com.college2.entity.CourseEntity" property="courseList">
+            <id column="c_course_id" property="courseId"/>
+            <result column="c_title" property="title"/>
+            <result column="c_credits" property="credits"/>
+        </collection>
+        <collection ofType="com.college2.entity.InstructorEntity" property="instructorList">
+            <id column="i_id" property="iD"/>
+            <result column="i_name" property="name"/>
+            <result column="i_salary" property="salary"/>
+        </collection>
+    </resultMap>
+
+    <select id="findDepartmentsWithCoursesAndInstructors_2e73e169-ed27-405c-b862-f4da03879bc1" parameterType="java.util.List" resultMap="DepartmentDetailsResultMap_f22bb0fe-8ee8-434b-87ec-849b7cfad256">
+        SELECT
+            d.dept_name as d_dept_name,
+            d.building as d_building,
+            d.budget as d_budget,
+            c.course_id as c_course_id,
+            c.title as c_title,
+            c.credits as c_credits,
+            i.ID as i_id,
+            i.name as i_name,
+            i.salary as i_salary
+        FROM
+            department d
+        LEFT JOIN
+            course c ON d.dept_name = c.dept_name
+        LEFT JOIN
+            instructor i ON d.dept_name = i.dept_name
+        WHERE
+            d.dept_name IN
+        <foreach close=")" collection="list" item="deptName" open="(" separator=",">
+            #{deptName}
+        </foreach>
+        ORDER BY d.dept_name, c.course_id, i.ID
+    </select>
+</mapper>

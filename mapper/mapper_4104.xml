@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoctemplatemgt.mapper.DocumentsMapper">
+    <select id="getDocumentWithGreatestParagraphs_a07f4c04-42ae-4c09-b065-b69fabd1fde4" resultMap="documentMap_4039bde4-c407-4126-89eb-44262bc889e5">
+        SELECT T1.document_id,
+               T2.document_name
+        FROM Paragraphs AS T1
+        JOIN Documents AS T2
+        ON T1.document_id = T2.document_id
+        GROUP BY T1.document_id
+        ORDER BY count(*) DESC
+        LIMIT 1
+    </select>
+
+    <resultMap id="documentMap_4039bde4-c407-4126-89eb-44262bc889e5" type="com.credoctemplatemgt.entity.DocumentsEntity">
+        <result column="document_id" property="documentId"/>
+        <result column="document_name" property="documentName"/>
+    </resultMap>
+</mapper>

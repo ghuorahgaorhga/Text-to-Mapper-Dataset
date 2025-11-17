@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wrestler.mapper.EliminationMapper">
+    <select id="selectEliminationTimes_dffe5c72-3a85-49fd-a8b6-421f69d2efea" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT TIME FROM elimination WHERE Eliminated_By = #{country1} OR Eliminated_By = #{country2}
+    </select>
+</mapper>

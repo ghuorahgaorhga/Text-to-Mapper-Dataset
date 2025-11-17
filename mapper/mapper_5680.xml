@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.drivingschool.mapper.CustomersEntityMapper">
+    <resultMap id="CustomerWithPaymentsResultMap_07662913-d3b9-4c97-aae4-31e7f00a57c5" type="com.drivingschool.entity.CustomersEntity">
+        <id column="c_customer_id" property="customerId"/>
+        <result column="c_first_name" property="firstName"/>
+        <result column="c_last_name" property="lastName"/>
+        <result column="c_amount_outstanding" property="amountOutstanding"/>
+        <collection ofType="com.drivingschool.entity.CustomerPaymentsEntity" property="customerPaymentsList">
+            <result column="p_datetime_payment" property="datetimePayment"/>
+            <result column="p_payment_method_code" property="paymentMethodCode"/>
+            <result column="p_amount_payment" property="amountPayment"/>
+        </collection>
+    </resultMap>
+
+    <select id="findCustomersWithOutstandingBalance_9a12c483-3e5a-4add-b4f9-f4928cb1ac01" parameterType="map" resultMap="CustomerWithPaymentsResultMap_07662913-d3b9-4c97-aae4-31e7f00a57c5">
+        SELECT
+            c.customer_id as c_customer_id,
+            c.first_name as c_first_name,
+            c.last_name as c_last_name,
+            c.amount_outstanding as c_amount_outstanding,
+            p.datetime_payment as p_datetime_payment,
+            p.payment_method_code as p_payment_method_code,
+            p.amount_payment as p_amount_payment
+        FROM Customers c
+        LEFT JOIN Customer_Payments p ON c.customer_id = p.customer_id
+        <where>
+            <if test="minAmountOutstanding != null">
+                c.amount_outstanding &gt; #{minAmountOutstanding}
+            </if>
+            <if test="paymentMethods != null and !paymentMethods.isEmpty()">
+                AND p.payment_method_code IN
+                <foreach close=")" collection="paymentMethods" item="method" open="(" separator=",">
+                    #{method}
+                </foreach>
+            </if>
+        </where>
+        ORDER BY c.amount_outstanding DESC
+    </select>
+</mapper>

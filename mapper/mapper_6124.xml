@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.drivingschool.mapper.CustomersEntityMapper">
+    <resultMap id="CustomerWithLessonsResultMap_3ad477ea-e703-444f-89f0-3c6c8562f2d9" type="com.drivingschool.entity.CustomersEntity">
+        <id column="c_customer_id" property="customerId"/>
+        <result column="c_customer_status_code" property="customerStatusCode"/>
+        <result column="c_first_name" property="firstName"/>
+        <result column="c_last_name" property="lastName"/>
+        <result column="c_email_address" property="emailAddress"/>
+        <association javaType="com.drivingschool.entity.AddressesEntity" property="addressesEntity">
+            <id column="a_address_id" property="addressId"/>
+            <result column="a_line_1_number_building" property="line1NumberBuilding"/>
+            <result column="a_city" property="city"/>
+            <result column="a_country" property="country"/>
+        </association>
+        <collection ofType="com.drivingschool.entity.LessonsEntity" property="lessonsList">
+            <id column="l_lesson_id" property="lessonId"/>
+            <result column="l_lesson_status_code" property="lessonStatusCode"/>
+            <result column="l_lesson_date" property="lessonDate"/>
+            <result column="l_price" property="price"/>
+        </collection>
+    </resultMap>
+
+    <select id="findCustomersWithLessonsByStatusAndCity_102a9002-14cd-49c2-913e-99125c34f02f" parameterType="map" resultMap="CustomerWithLessonsResultMap_3ad477ea-e703-444f-89f0-3c6c8562f2d9">
+        SELECT
+            c.customer_id as c_customer_id,
+            c.customer_status_code as c_customer_status_code,
+            c.first_name as c_first_name,
+            c.last_name as c_last_name,
+            c.email_address as c_email_address,
+            a.address_id as a_address_id,
+            a.line_1_number_building as a_line_1_number_building,
+            a.city as a_city,
+            a.country as a_country,
+            l.lesson_id as l_lesson_id,
+            l.lesson_status_code as l_lesson_status_code,
+            l.lesson_date as l_lesson_date,
+            l.price as l_price
+        FROM Customers c
+        JOIN Addresses a ON c.customer_address_id = a.address_id
+        LEFT JOIN Lessons l ON c.customer_id = l.customer_id AND l.lesson_status_code = #{lessonStatus}
+        <where>
+            <if test="customerStatus != null and customerStatus != ''">
+                c.customer_status_code = #{customerStatus}
+            </if>
+            <if test="city != null and city != ''">
+                AND a.city = #{city}
+            </if>
+        </where>
+        ORDER BY c.customer_id, l.lesson_date DESC
+    </select>
+</mapper>

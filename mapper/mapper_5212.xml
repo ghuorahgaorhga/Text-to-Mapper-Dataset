@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.carroadrace.mapper.DriverMapper">
+    <select id="countDistinctEnginesByAgeCriteria_4998cf97-1fd0-4b15-b042-e8bf673a4f9e" parameterType="java.util.Map" resultType="java.lang.Integer">
+        SELECT count(DISTINCT Engine) 
+        FROM driver 
+        WHERE Age &gt; #{age1} OR Age &lt; #{age2}
+    </select>
+</mapper>

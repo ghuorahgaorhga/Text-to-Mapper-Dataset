@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.singer.mapper.SingerMapper">
+<select id="findSharedCitizenship_d84f9e5b-87f7-4cef-a87e-3e0f09f633d8" parameterType="java.util.Map" resultType="java.lang.String">
+    SELECT Citizenship FROM singer WHERE Birth_Year &lt; #{birthYear1}
+    INTERSECT
+    SELECT Citizenship FROM singer WHERE Birth_Year &gt; #{birthYear2}
+</select>
+</mapper>

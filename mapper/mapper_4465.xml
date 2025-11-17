@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.realestateproperties.mapper.OtherAvailableFeaturesMapper">
+    <select id="countAvailableFeatures_67308e41-8885-4160-98c0-77bf73cfb7c7" resultType="java.lang.Integer">
+        SELECT count(*) FROM Other_Available_Features
+    </select>
+</mapper>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.museumvisit.mapper.VisitorMapper">
+    <select id="selectVisitorByMuseumYear_157e359c-ead8-4470-b923-8ddec5a9bc5d" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT t1.name 
+        FROM visitor AS t1 
+        JOIN visit AS t2 ON t1.id = t2.visitor_id 
+        JOIN museum AS t3 ON t3.Museum_ID = t2.Museum_ID
+        WHERE t3.open_year &lt; #{openYearBefore} 
+        INTERSECT 
+        SELECT t1.name 
+        FROM visitor AS t1 
+        JOIN visit AS t2 ON t1.id = t2.visitor_id 
+        JOIN museum AS t3 ON t3.Museum_ID = t2.Museum_ID
+        WHERE t3.open_year &gt; #{openYearAfter}
+    </select>
+</mapper>

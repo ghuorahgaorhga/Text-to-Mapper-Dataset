@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.baseball1.mapper.PlayerEntityMapper">
+    <resultMap id="PlayerWithCollegeAndHallOfFameResultMap_e53b22ab-3e47-46a8-973e-71076075c67f" type="com.baseball1.entity.PlayerEntity">
+        <id column="p_player_id" property="playerId"/>
+        <result column="p_name_first" property="nameFirst"/>
+        <result column="p_name_last" property="nameLast"/>
+        <collection ofType="com.baseball1.entity.HallOfFameEntity" property="hallOfFameList">
+            <id column="hof_player_id" property="playerId"/>
+            <id column="hof_yearid" property="yearid"/>
+            <result column="hof_votedby" property="votedby"/>
+            <result column="hof_inducted" property="inducted"/>
+        </collection>
+        <collection ofType="com.baseball1.entity.PlayerCollegeEntity" property="playerCollegeList">
+            <id column="pc_player_id" property="playerId"/>
+            <id column="pc_college_id" property="collegeId"/>
+            <association javaType="com.baseball1.entity.CollegeEntity" property="collegeEntity">
+                <id column="c_college_id" property="collegeId"/>
+                <result column="c_name_full" property="nameFull"/>
+                <result column="c_city" property="city"/>
+                <result column="c_state" property="state"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findHallOfFamersWithCollegeHistory_d52efad6-038e-49fa-8bc4-c4ec8de7880d" parameterType="map" resultMap="PlayerWithCollegeAndHallOfFameResultMap_e53b22ab-3e47-46a8-973e-71076075c67f">
+        SELECT
+            p.player_id as p_player_id, p.name_first as p_name_first, p.name_last as p_name_last,
+            hof.player_id as hof_player_id, hof.yearid as hof_yearid, hof.votedby as hof_votedby, hof.inducted as hof_inducted,
+            pc.player_id as pc_player_id, pc.college_id as pc_college_id,
+            c.college_id as c_college_id, c.name_full as c_name_full, c.city as c_city, c.state as c_state
+        FROM player p
+        JOIN hall_of_fame hof ON p.player_id = hof.player_id
+        LEFT JOIN player_college pc ON p.player_id = pc.player_id
+        LEFT JOIN college c ON pc.college_id = c.college_id
+        <where>
+            <if test="inducted != null and inducted != ''">
+                hof.inducted = #{inducted}
+            </if>
+            <choose>
+                <when test="votedby == 'BBWAA'">
+                    AND hof.votedby = 'BBWAA'
+                </when>
+                <when test="votedby == 'Veterans'">
+                    AND hof.votedby = 'Veterans'
+                </when>
+            </choose>
+        </where>
+    </select>
+</mapper>

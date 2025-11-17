@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.perpetrator.mapper.PerpetratorMapper">
+    <select id="countPerpetrators_0dc63cd0-4f3e-4ee2-b7b7-39a40766e089" resultType="java.lang.Integer">
+        SELECT count(*) FROM perpetrator
+    </select>
+</mapper>

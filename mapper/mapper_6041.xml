@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.scientist1.mapper.ProjectsEntityMapper">
+    <resultMap id="simpleProjectResultMap_b6ed20bd-0818-4cd2-9b95-21a3c12f0e30" type="com.scientist1.entity.ProjectsEntity">
+        <id column="Code" property="code"/>
+        <result column="Name" property="name"/>
+        <result column="Hours" property="hours"/>
+    </resultMap>
+
+    <select id="findProjectsByDurationCategory_9186b3f1-f2b0-4fca-8dec-60e46097c0f9" parameterType="map" resultMap="simpleProjectResultMap_b6ed20bd-0818-4cd2-9b95-21a3c12f0e30">
+        SELECT
+            Code, Name, Hours
+        FROM
+            Projects
+        <where>
+            <choose>
+                <when test="durationCategory == 'long'">
+                    Hours &gt; 180
+                </when>
+                <when test="durationCategory == 'medium'">
+                    Hours BETWEEN 150 AND 180
+                </when>
+                <otherwise>
+                    Hours &lt; 150
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

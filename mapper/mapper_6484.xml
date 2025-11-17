@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.network2.mapper.PersonEntityMapper">
+    <resultMap id="PersonWithFriendsResultMap_4c8ecaf6-919a-457f-92a2-ff1d0460b253" type="com.network2.entity.PersonEntity">
+        <id column="person_name" property="name"/>
+        <result column="person_age" property="age"/>
+        <result column="person_city" property="city"/>
+        <result column="person_gender" property="gender"/>
+        <result column="person_job" property="job"/>
+        <collection ofType="com.network2.entity.PersonfriendEntity" property="personfriendList">
+            <result column="friendship_year" property="year"/>
+            <association javaType="com.network2.entity.PersonEntity" property="personEntity">
+                <id column="friend_name" property="name"/>
+                <result column="friend_age" property="age"/>
+                <result column="friend_city" property="city"/>
+                <result column="friend_gender" property="gender"/>
+                <result column="friend_job" property="job"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findPeopleWithFriendsByCriteria_06d73f66-4ac0-42cf-a5c5-5a8a8a6f7b07" parameterType="map" resultMap="PersonWithFriendsResultMap_4c8ecaf6-919a-457f-92a2-ff1d0460b253">
+        SELECT
+            p.name as person_name,
+            p.age as person_age,
+            p.city as person_city,
+            p.gender as person_gender,
+            p.job as person_job,
+            pf.year as friendship_year,
+            f.name as friend_name,
+            f.age as friend_age,
+            f.city as friend_city,
+            f.gender as friend_gender,
+            f.job as friend_job
+        FROM
+            Person p
+        LEFT JOIN PersonFriend pf ON p.name = pf.name
+        LEFT JOIN Person f ON pf.friend = f.name
+        <where>
+            <if test="city != null and city != ''">
+                p.city = #{city}
+            </if>
+            <if test="minAge != null">
+                AND p.age &gt; #{minAge}
+            </if>
+        </where>
+        ORDER BY p.name ASC
+    </select>
+</mapper>

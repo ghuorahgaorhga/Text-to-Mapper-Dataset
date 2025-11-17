@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.electionrepresentative.mapper.ElectionMapper">
+    <resultMap id="ElectionWithRepResultMap_039d3d5c-82b9-40d2-a16a-61c37422a827" type="com.electionrepresentative.entity.ElectionEntity">
+        <id column="Election_ID" property="electionId"/>
+        <result column="Date" property="date"/>
+        <result column="Votes" property="votes"/>
+        <association javaType="com.electionrepresentative.entity.RepresentativeEntity" property="representativeEntity">
+            <id column="Representative_ID" property="representativeId"/>
+            <result column="Name" property="name"/>
+            <result column="State" property="state"/>
+        </association>
+    </resultMap>
+
+    <select id="findRecentElectionsByMinVotes_8b30cf90-9a46-4322-b9ab-4af40dbb4a25" parameterType="java.lang.Double" resultMap="ElectionWithRepResultMap_039d3d5c-82b9-40d2-a16a-61c37422a827">
+        SELECT
+            e.Election_ID, e.Date, e.Votes, r.Representative_ID, r.Name, r.State
+        FROM
+            election e
+        JOIN
+            representative r ON e.Representative_ID = r.Representative_ID
+        WHERE
+            e.Votes &gt; #{minVotes}
+        ORDER BY e.Date DESC
+    </select>
+</mapper>

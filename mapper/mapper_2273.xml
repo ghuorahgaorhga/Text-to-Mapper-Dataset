@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hospital1.mapper.RoomMapper">
+    <select id="getDistinctAvailableBlockCodes_28e536ab-3cce-4b1a-b0bf-4c5052d2eac1" parameterType="java.lang.Integer" resultType="java.lang.Integer">
+        SELECT DISTINCT blockcode FROM room WHERE unavailable = #{unavailable}
+    </select>
+</mapper>

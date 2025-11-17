@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tvshow.mapper.TvChannelMapper">
+    <select id="getContentBySeriesName_46085341-50d8-4144-8688-d8249b7dcefa" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT Content FROM TV_Channel WHERE series_name = #{seriesName}
+    </select>
+</mapper>

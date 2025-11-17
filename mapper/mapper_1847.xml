@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.assetsmaintenance.mapper.FaultLogMapper">
+	
+
+  
+	<select id="selectMaxEngineerVisits_d24e5fbe-340e-4a1a-9c6a-669c7ffaef90" resultMap="selectMaxEngineerVisitsMap_6089ef3a-4b96-4b68-9606-8c1fa016893f">
+    SELECT count(*), T1.fault_log_entry_id 
+    FROM Fault_Log AS T1 
+    JOIN Engineer_Visits AS T2 ON T1.fault_log_entry_id = T2.fault_log_entry_id 
+    GROUP BY T1.fault_log_entry_id 
+    ORDER BY count(*) DESC
+    LIMIT 1
+  </select>
+	
+
+
+	<resultMap id="selectMaxEngineerVisitsMap_6089ef3a-4b96-4b68-9606-8c1fa016893f" type="java.util.Map">
+		<result column="count(*)" property="visit_count"/>
+		<result column="fault_log_entry_id" property="fault_log_entry_id"/>
+	</resultMap>
+</mapper>

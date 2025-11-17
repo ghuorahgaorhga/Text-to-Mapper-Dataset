@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.institutionsports.mapper.InstitutionMapper">
+    <resultMap id="InstitutionBaseResultMap_3ff84f63-2698-46f4-ac07-6891296091c4" type="com.institutionsports.entity.InstitutionEntity">
+        <id column="Institution_ID" property="institutionId"/>
+        <result column="Name" property="name"/>
+        <result column="Team" property="team"/>
+        <result column="City" property="city"/>
+        <result column="Province" property="province"/>
+    </resultMap>
+
+    <select id="findInstitutionsByTeamNames_189ddfb2-71e9-4200-9778-8fc6484371be" parameterType="java.util.List" resultMap="InstitutionBaseResultMap_3ff84f63-2698-46f4-ac07-6891296091c4">
+        SELECT
+            Institution_ID, Name, Team, City, Province
+        FROM
+            institution
+        WHERE
+            Team IN
+        <foreach close=")" collection="list" item="teamName" open="(" separator=",">
+            #{teamName}
+        </foreach>
+    </select>
+</mapper>

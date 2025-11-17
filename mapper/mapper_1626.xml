@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.election.mapper.PartyMapper">
+    <select id="getMostFrequentGovernor_6b7b7d42-2ba7-4654-b376-c2bf707dc3f5" resultType="java.lang.String">
+        SELECT Governor
+        FROM party
+        GROUP BY Governor
+        ORDER BY COUNT(*) DESC
+        LIMIT 1
+    </select>
+</mapper>

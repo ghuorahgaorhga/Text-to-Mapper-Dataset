@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.rollercoaster.mapper.CountryMapper">
+    
+    
+    <select id="getCountryWithHighestRollerCoaster_44b1fd3c-d5cf-4b34-89d6-3fd44252b43e" resultMap="getCountryWithHighestRollerCoasterMap_5be99ccd-2e5f-4b1b-934d-0ef92f09d8ec">
+        SELECT T1.Name, T1.population 
+        FROM country AS T1 
+        JOIN roller_coaster AS T2 
+        ON T1.Country_ID = T2.Country_ID 
+        ORDER BY T2.Height DESC 
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="getCountryWithHighestRollerCoasterMap_5be99ccd-2e5f-4b1b-934d-0ef92f09d8ec" type="com.rollercoaster.entity.CountryEntity">
+        <result column="name" property="name"/>
+        <result column="population" property="population"/>
+    </resultMap>
+</mapper>

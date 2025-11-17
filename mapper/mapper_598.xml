@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.matchseason.mapper.MatchSeasonMapper">
+    <resultMap id="getMatchSeasonDetailsMap_9d2bbad9-ce59-402c-bcc7-6816d83f0cea" type="com.matchseason.entity.MatchSeasonEntity">
+        <result column="Season" property="season"/>
+        <result column="Player" property="player"/>
+        <association javaType="com.matchseason.entity.TeamEntity" property="teamEntity">
+            <result column="Name" property="name"/>
+        </association>
+    </resultMap>
+
+    <select id="getMatchSeasonDetails_63d66e7f-3814-44b3-87e9-90bc340e56f3" resultMap="getMatchSeasonDetailsMap_9d2bbad9-ce59-402c-bcc7-6816d83f0cea">
+        SELECT T1.Season ,  T1.Player ,  T2.Name
+        FROM match_season AS T1
+        JOIN team AS T2 ON T1.Team  =  T2.Team_id
+    </select>
+</mapper>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.themegallery.mapper.ArtistMapper">
+	
+    
+	<select id="selectAverageAndMinimumAge_b6ae4e6b-0860-4722-9ab5-464d495528c8" parameterType="java.lang.String" resultMap="selectAverageAndMinimumAgeMap_f1d74c29-9968-4108-bc60-0d2b9ed69e61">
+        SELECT avg(age), min(age)
+        FROM artist
+        WHERE country = #{country}
+    </select>
+	
+
+	<resultMap id="selectAverageAndMinimumAgeMap_f1d74c29-9968-4108-bc60-0d2b9ed69e61" type="java.util.Map">
+		<result column="avg(age)" property="averageAge"/>
+		<result column="min(age)" property="minimumAge"/>
+	</resultMap>
+</mapper>

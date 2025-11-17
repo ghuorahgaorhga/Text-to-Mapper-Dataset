@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackingorders.mapper.CustomerMapper">
+    <select id="getCancelledFoodPurchasers_bc427246-d000-4796-974e-9826d5c7c1eb" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT T1.customer_name 
+        FROM customers AS T1 
+        JOIN orders AS T2 
+        JOIN order_items AS T3 
+        JOIN products AS T4 
+        ON T1.customer_id = T2.customer_id 
+        AND T2.order_id = T3.order_id 
+        AND T3.product_id = T4.product_id 
+        WHERE T3.order_item_status = #{orderItemStatus} 
+        AND T4.product_name = #{productName} 
+        GROUP BY T1.customer_id 
+        HAVING count(*) &gt;= 1
+    </select>
+</mapper>

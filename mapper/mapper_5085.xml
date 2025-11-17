@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pilot1.mapper.PilotSkillsMapper">
+    <resultMap id="findPilotsByAgeMap_622a637e-e5ae-4351-803e-1810ba42685b" type="com.pilot1.entity.PilotskillsEntity">
+        <result column="pilot_name" property="pilotName"/>
+        <result column="plane_name" property="planeName"/>
+        <result column="age" property="age"/>
+    </resultMap>
+    
+    <select id="findPilotsByAge_327c8299-ffb3-4dc1-93eb-6265fc04cf99" parameterType="java.lang.Integer" resultMap="findPilotsByAgeMap_622a637e-e5ae-4351-803e-1810ba42685b">
+        SELECT * FROM PilotSkills WHERE age &lt; #{age}
+    </select>
+    
+
+</mapper>

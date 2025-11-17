@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wine1.mapper.WineEntityMapper">
+    <resultMap id="WineWithDetailsResultMap_f834e5f0-6fd0-4e98-9fff-7ceb4c1aeaa4" type="com.wine1.entity.WineEntity">
+        <id column="wine_no" property="no"/>
+        <result column="wine_grape" property="grape"/>
+        <result column="wine_winery" property="winery"/>
+        <result column="wine_name" property="name"/>
+        <result column="wine_year" property="year"/>
+        <result column="wine_price" property="price"/>
+        <result column="wine_score" property="score"/>
+        <association javaType="com.wine1.entity.GrapesEntity" property="grapesEntity">
+            <id column="grape_id" property="iD"/>
+            <result column="grape_grape" property="grape"/>
+            <result column="grape_color" property="color"/>
+        </association>
+        <association javaType="com.wine1.entity.AppellationsEntity" property="appellationsEntity">
+            <id column="appel_no" property="no"/>
+            <result column="appel_appelation" property="appelation"/>
+            <result column="appel_county" property="county"/>
+            <result column="appel_state" property="state"/>
+        </association>
+    </resultMap>
+
+    <select id="findWinesWithDetails_6d257e1d-48d2-4deb-9c03-19561fa9ecf9" parameterType="map" resultMap="WineWithDetailsResultMap_f834e5f0-6fd0-4e98-9fff-7ceb4c1aeaa4">
+        SELECT
+            w.No as wine_no, w.Grape as wine_grape, w.Winery as wine_winery, w.Name as wine_name,
+            w.Year as wine_year, w.Price as wine_price, w.Score as wine_score,
+            g.ID as grape_id, g.Grape as grape_grape, g.Color as grape_color,
+            a.No as appel_no, a.Appelation as appel_appelation, a.County as appel_county, a.State as appel_state
+        FROM
+            wine w
+        LEFT JOIN grapes g ON w.Grape = g.Grape
+        LEFT JOIN appellations a ON w.Appelation = a.Appelation
+        <where>
+            <if test="winery != null and winery != ''">
+                w.Winery = #{winery}
+            </if>
+            <if test="minScore != null">
+                AND w.Score &gt;= #{minScore}
+            </if>
+        </where>
+        ORDER BY w.Score DESC
+    </select>
+</mapper>

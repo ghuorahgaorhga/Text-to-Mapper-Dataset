@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.activity1.mapper.FacultyMapper">
+    <select id="getBuildingsWithAtLeastTenProfessors_e923219a-974c-4861-a906-f9a7b3359758" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT building 
+        FROM Faculty 
+        WHERE rank = #{rank} 
+        GROUP BY building 
+        HAVING count(*) &gt;= #{count}
+    </select>
+</mapper>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wrestler.mapper.EliminationMapper">
+    <select id="getEliminationTime_f4b3db69-c0b8-46ce-93fa-126d92325739" resultType="java.lang.String">
+        SELECT T1.Time FROM elimination AS T1
+        JOIN wrestler AS T2
+        ON T1.Wrestler_ID = T2.Wrestler_ID
+        ORDER BY T2.Days_Held DESC
+        LIMIT 1
+    </select>
+</mapper>

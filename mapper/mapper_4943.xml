@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.address1.mapper.DirectDistanceMapper">
+    
+  
+    <select id="selectCitiesWithDistanceGreaterThanAverage_ee69a403-1c44-4897-a7ec-1cc4545cc2f5" resultMap="selectCitiesWithDistanceGreaterThanAverageMap_3bf7cfcb-2423-448d-92cf-fe9d034f79ba">
+    SELECT city1_code, city2_code 
+    FROM Direct_distance 
+    WHERE distance &gt; (SELECT AVG(distance) FROM Direct_distance)
+  </select>
+    
+
+    <resultMap id="selectCitiesWithDistanceGreaterThanAverageMap_3bf7cfcb-2423-448d-92cf-fe9d034f79ba" type="com.address1.entity.DirectDistanceEntity">
+        <result column="city1_code" property="city1Code"/>
+        <result column="city2_code" property="city2Code"/>
+    </resultMap>
+</mapper>

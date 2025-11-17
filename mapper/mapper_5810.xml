@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.manufacturer.mapper.ManufacturerMapper">
+    <resultMap id="ManufacturerDetailResultMap_5df8e431-0537-4d1e-95dc-f46755bee5b4" type="com.manufacturer.entity.ManufacturerEntity">
+        <id column="Manufacturer_ID" property="manufacturerId"/>
+        <result column="Name" property="name"/>
+        <result column="Open_Year" property="openYear"/>
+        <collection ofType="com.manufacturer.entity.FurnitureManufacteEntity" property="furnitureManufacteList">
+            <result column="Manufacturer_ID" property="manufacturerId"/>
+            <result column="f_furniture_id" property="furnitureId"/>
+            <result column="Price_in_Dollar" property="priceInDollar"/>
+            <association javaType="com.manufacturer.entity.FurnitureEntity" property="furnitureEntity">
+                <id column="f_furniture_id" property="furnitureId"/>
+                <result column="f_name" property="name"/>
+                <result column="Num_of_Component" property="numOfComponent"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findManufacturerDetailById_8a90ea31-db3f-4fdc-a887-c18415110d2f" parameterType="int" resultMap="ManufacturerDetailResultMap_5df8e431-0537-4d1e-95dc-f46755bee5b4">
+        SELECT
+            m.Manufacturer_ID,
+            m.Name,
+            m.Open_Year,
+            fm.Price_in_Dollar,
+            f.Furniture_ID as f_furniture_id,
+            f.Name as f_name,
+            f.Num_of_Component
+        FROM
+            manufacturer m
+        LEFT JOIN
+            furniture_manufacte fm ON m.Manufacturer_ID = fm.Manufacturer_ID
+        LEFT JOIN
+            furniture f ON fm.Furniture_ID = f.Furniture_ID
+        WHERE
+            m.Manufacturer_ID = #{id}
+    </select>
+</mapper>

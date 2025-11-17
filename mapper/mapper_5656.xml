@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.scientist1.mapper.ScientistsEntityMapper">
+    <resultMap id="simpleScientistResultMap_197573fc-7ee7-4381-943e-1a1460cbb32d" type="com.scientist1.entity.ScientistsEntity">
+        <id column="SSN" property="sSN"/>
+        <result column="Name" property="name"/>
+    </resultMap>
+
+    <select id="findScientistsByProjectList_836ec44a-7136-45e9-8c45-b4e60d1f4a4a" parameterType="map" resultMap="simpleScientistResultMap_197573fc-7ee7-4381-943e-1a1460cbb32d">
+        SELECT DISTINCT
+            s.SSN,
+            s.Name
+        FROM
+            Scientists s
+        JOIN
+            AssignedTo a ON s.SSN = a.Scientist
+        WHERE a.Project IN
+        <foreach close=")" collection="projectCodes" item="code" open="(" separator=",">
+            #{code}
+        </foreach>
+    </select>
+</mapper>

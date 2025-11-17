@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hr1.mapper.RegionsEntityMapper">
+    <resultMap id="RegionWithCountriesAndLocationsMap_4a06497f-bb12-4113-adce-f6a6e4ab8016" type="com.hr1.entity.RegionsEntity">
+        <id column="region_id" property="regionId"/>
+        <result column="region_name" property="regionName"/>
+        <collection ofType="com.hr1.entity.CountriesEntity" property="countriesList">
+            <id column="country_id" property="countryId"/>
+            <result column="country_name" property="countryName"/>
+            <collection ofType="com.hr1.entity.LocationsEntity" property="locationsList">
+                <id column="location_id" property="locationId"/>
+                <result column="street_address" property="streetAddress"/>
+                <result column="city" property="city"/>
+            </collection>
+        </collection>
+    </resultMap>
+
+    <select id="findRegionWithCountriesAndLocations_1891e97c-3d22-453b-8079-1bb75e5ba4a3" parameterType="java.lang.Double" resultMap="RegionWithCountriesAndLocationsMap_4a06497f-bb12-4113-adce-f6a6e4ab8016">
+        SELECT
+            r.REGION_ID as region_id,
+            r.REGION_NAME as region_name,
+            c.COUNTRY_ID as country_id,
+            c.COUNTRY_NAME as country_name,
+            l.LOCATION_ID as location_id,
+            l.STREET_ADDRESS as street_address,
+            l.CITY as city
+        FROM
+            regions r
+        LEFT JOIN
+            countries c ON r.REGION_ID = c.REGION_ID
+        LEFT JOIN
+            locations l ON c.COUNTRY_ID = l.COUNTRY_ID
+        WHERE
+            r.REGION_ID = #{regionId}
+    </select>
+</mapper>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocsandepenses.mapper.StatementMapper">
+  <resultMap id="selectStatementDetailsAndDocumentNameMap_d4c3ca38-493a-4ea7-9803-70b7952f671e" type="com.credocsandepenses.entity.StatementsEntity">
+    <result column="statement_details" property="statementDetails"/>
+    <association javaType="com.credocsandepenses.entity.DocumentsEntity" property="documentsEntity">
+      <result column="document_name" property="documentName"/>
+    </association>
+  </resultMap>
+  <select id="selectStatementDetailsAndDocumentName_609f70ba-fff3-411d-b6f2-78235ef52acd" parameterType="java.lang.String" resultMap="selectStatementDetailsAndDocumentNameMap_d4c3ca38-493a-4ea7-9803-70b7952f671e">
+    SELECT T1.statement_details, T2.document_name
+    FROM Statements AS T1
+    JOIN Documents AS T2
+    ON T1.statement_id = T2.document_id
+    WHERE T1.statement_details = #{statementDetails}
+  </select>
+</mapper>

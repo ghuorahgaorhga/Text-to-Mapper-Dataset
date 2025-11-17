@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocsandepenses.mappers.AccountsMapper">
+	
+
+  
+	<select id="selectStatementCounts_458e5901-1fe1-4482-86e2-c4eb3dcd315f" resultMap="selectStatementCountsMap_714500ef-7d6c-4511-a2a6-17e4fcf91a66">
+    SELECT STATEMENT_ID, COUNT(*)
+    FROM Accounts
+    GROUP BY STATEMENT_ID
+  </select>
+	
+
+
+	<resultMap id="selectStatementCountsMap_714500ef-7d6c-4511-a2a6-17e4fcf91a66" type="java.util.Map">
+		<result column="STATEMENT_ID" property="statementId"/>
+		<result column="COUNT(*)" property="accountCount"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.device.mapper.ShopEntityMapper">
+    <resultMap id="ShopWithDevicesResultMap_3a8ae9a3-30cd-4bd8-b2a8-a4afe6018e1e" type="com.device.entity.ShopEntity">
+        <id column="shop_id" property="shopId"/>
+        <result column="shop_name" property="shopName"/>
+        <result column="location" property="location"/>
+        <collection ofType="com.device.entity.StockEntity" property="stockList">
+            <result column="quantity" property="quantity"/>
+            <association javaType="com.device.entity.DeviceEntity" property="deviceEntity">
+                <id column="device_id" property="deviceId"/>
+                <result column="device_name" property="device"/>
+                <result column="carrier" property="carrier"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findShopsWithDevicesByIds_d2688670-4349-4ab6-9518-67303a2577a2" parameterType="list" resultMap="ShopWithDevicesResultMap_3a8ae9a3-30cd-4bd8-b2a8-a4afe6018e1e">
+        SELECT
+            sh.Shop_ID as shop_id,
+            sh.Shop_Name as shop_name,
+            sh.Location as location,
+            s.Quantity as quantity,
+            d.Device_ID as device_id,
+            d.Device as device_name,
+            d.Carrier as carrier
+        FROM
+            shop sh
+        LEFT JOIN stock s ON sh.Shop_ID = s.Shop_ID
+        LEFT JOIN device d ON s.Device_ID = d.Device_ID
+        WHERE sh.Shop_ID IN
+        <foreach close=")" collection="list" item="id" open="(" separator=",">
+            #{id}
+        </foreach>
+    </select>
+</mapper>

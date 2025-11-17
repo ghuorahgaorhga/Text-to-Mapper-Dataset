@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.entertainmentawards.mapper.FestivalDetailMapper">
+    <resultMap id="FestivalWithWinningNominationsMap_79e3d8d4-e4f9-4465-930f-297901c6e612" type="com.entertainmentawards.entity.FestivalDetailEntity">
+        <id column="f_id" property="festivalId"/>
+        <result column="f_name" property="festivalName"/>
+        <result column="f_chair" property="chairName"/>
+        <result column="f_location" property="location"/>
+        <result column="f_year" property="year"/>
+        <result column="f_audience" property="numOfAudience"/>
+        <collection ofType="com.entertainmentawards.entity.NominationEntity" property="nominationList">
+            <result column="n_result" property="result"/>
+            <association javaType="com.entertainmentawards.entity.ArtworkEntity" property="artworkEntity">
+                <id column="a_id" property="artworkId"/>
+                <result column="a_type" property="type"/>
+                <result column="a_name" property="name"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findFestivalWithNominations_8d2f31b8-3831-42e2-985b-272c49053e20" parameterType="map" resultMap="FestivalWithWinningNominationsMap_79e3d8d4-e4f9-4465-930f-297901c6e612">
+        SELECT
+            fd.Festival_ID as f_id,
+            fd.Festival_Name as f_name,
+            fd.Chair_Name as f_chair,
+            fd.Location as f_location,
+            fd.Year as f_year,
+            fd.Num_of_Audience as f_audience,
+            n.Result as n_result,
+            a.Artwork_ID as a_id,
+            a.Type as a_type,
+            a.Name as a_name
+        FROM
+            festival_detail fd
+        LEFT JOIN nomination n ON fd.Festival_ID = n.Festival_ID
+        LEFT JOIN artwork a ON n.Artwork_ID = a.Artwork_ID
+        <where>
+            <if test="festivalName != null and festivalName != ''">
+                fd.Festival_Name = #{festivalName}
+            </if>
+            <if test="minAudience != null">
+                AND fd.Num_of_Audience &gt; #{minAudience}
+            </if>
+            <if test="nominationResult != null and nominationResult != ''">
+                AND n.Result = #{nominationResult}
+            </if>
+        </where>
+    </select>
+</mapper>

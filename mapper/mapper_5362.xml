@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.carracing.mapper.DriverMapper">
+    <select id="listDriversOrderedByAge_0ba8aef6-7cf4-48d9-9f61-4bfc874d53f5" resultType="java.lang.String">
+        SELECT Driver FROM driver ORDER BY Age ASC
+    </select>
+</mapper>

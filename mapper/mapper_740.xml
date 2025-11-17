@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer1.mapper.PlayerMapper">
+
+  <select id="listPlayersWithCriteria_c519545a-1f1b-44f1-a613-b706ae3b99e2" parameterType="java.util.Map" resultType="java.lang.String">
+    SELECT DISTINCT T1.player_name
+    FROM Player AS T1
+    JOIN Player_Attributes AS T2 ON T1.player_api_id = T2.player_api_id
+    WHERE T2.crossing &gt; #{crossing}
+    AND T2.preferred_foot = #{preferredFoot}
+  </select>
+
+</mapper>

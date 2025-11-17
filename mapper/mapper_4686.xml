@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.governmentshift.mapper.IntegrationPlatformMapper">
+    <select id="countSuccessfulIntegrationPlatforms_d66e998d-91ad-4e84-b38a-c809ab1fccb6" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT count(*) 
+        FROM integration_platform 
+        WHERE integration_platform_details = #{integrationPlatformDetails}
+    </select>
+</mapper>

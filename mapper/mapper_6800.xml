@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.warehouse1.mapper.BoxesMapper">
+    <resultMap id="BaseBoxesResultMap_27d3cb00-6754-4371-8e05-1594fa32941d" type="com.warehouse1.entity.BoxesEntity">
+        <id column="Code" property="code"/>
+        <result column="Contents" property="contents"/>
+        <result column="Value" property="value"/>
+        <result column="Warehouse" property="warehouse"/>
+    </resultMap>
+
+    <select id="findBoxesByDynamicCriteria_fad4ff8f-2d12-4618-ba84-b2c1b075306c" parameterType="map" resultMap="BaseBoxesResultMap_27d3cb00-6754-4371-8e05-1594fa32941d">
+        SELECT Code, Contents, Value, Warehouse FROM Boxes
+        <where>
+            <choose>
+                <when test="searchType == 'contents'">
+                    AND Contents = #{contents}
+                </when>
+                <when test="searchType == 'valueRange'">
+                    AND Value BETWEEN #{minValue} AND #{maxValue}
+                </when>
+                <otherwise>
+                    AND Warehouse = #{warehouseCode}
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

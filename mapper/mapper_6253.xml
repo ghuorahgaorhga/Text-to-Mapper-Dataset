@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.electionrepresentative.mapper.RepresentativeMapper">
+    <resultMap id="RepresentativeResultMap_f6f5d1f0-6b13-434b-92c7-74f9ed97990e" type="com.electionrepresentative.entity.RepresentativeEntity">
+        <id column="Representative_ID" property="representativeId"/>
+        <result column="Name" property="name"/>
+        <result column="State" property="state"/>
+        <result column="Party" property="party"/>
+        <result column="Lifespan" property="lifespan"/>
+    </resultMap>
+
+    <select id="findRepresentativesByCriteria_a14624bf-a99e-416b-bc0c-9a3491934d45" parameterType="map" resultMap="RepresentativeResultMap_f6f5d1f0-6b13-434b-92c7-74f9ed97990e">
+        SELECT * FROM representative
+        <where>
+            <choose>
+                <when test="searchMode == 'state'">
+                    State = #{searchValue}
+                </when>
+                <when test="searchMode == 'party'">
+                    Party = #{searchValue}
+                </when>
+                <otherwise>
+                    Name LIKE '%' || #{searchValue} || '%'
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

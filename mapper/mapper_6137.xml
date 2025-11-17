@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocsandepenses.mapper.RefDocumentTypesEntityMapper">
+    <resultMap id="DocTypeWithDocsAndProjectResultMap_c5eced7b-2970-4f1b-8786-7540a4cc7309" type="com.credocsandepenses.entity.RefDocumentTypesEntity">
+        <id column="rdt_document_type_code" property="documentTypeCode"/>
+        <result column="rdt_document_type_name" property="documentTypeName"/>
+        <collection ofType="com.credocsandepenses.entity.DocumentsEntity" property="documentsList">
+            <id column="doc_id" property="documentId"/>
+            <result column="doc_name" property="documentName"/>
+            <result column="doc_date" property="documentDate"/>
+            <association javaType="com.credocsandepenses.entity.ProjectsEntity" property="projectsEntity">
+                <id column="proj_id" property="projectId"/>
+                <result column="proj_details" property="projectDetails"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findDocTypeWithNestedDocsAndProject_9d44d8e2-6241-4224-ad19-33a90b5212b7" parameterType="java.lang.String" resultMap="DocTypeWithDocsAndProjectResultMap_c5eced7b-2970-4f1b-8786-7540a4cc7309">
+        SELECT
+            rdt.Document_Type_Code as rdt_document_type_code,
+            rdt.Document_Type_Name as rdt_document_type_name,
+            d.Document_ID as doc_id,
+            d.Document_Name as doc_name,
+            d.Document_Date as doc_date,
+            p.Project_ID as proj_id,
+            p.Project_Details as proj_details
+        FROM
+            Ref_Document_Types rdt
+        LEFT JOIN
+            Documents d ON rdt.Document_Type_Code = d.Document_Type_Code
+        LEFT JOIN
+            Projects p ON d.Project_ID = p.Project_ID
+        WHERE
+            rdt.Document_Type_Code = #{documentTypeCode}
+    </select>
+</mapper>

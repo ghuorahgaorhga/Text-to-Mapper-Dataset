@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.localgovtandlot.mapper.PropertiesEntityMapper">
+    <resultMap id="PropertyWithResidentsResultMap_c44f8dbd-62a4-4cca-b352-9153573db194" type="com.localgovtandlot.entity.PropertiesEntity">
+        <id column="p_property_id" property="propertyId"/>
+        <result column="p_property_type_code" property="propertyTypeCode"/>
+        <result column="p_property_address" property="propertyAddress"/>
+        <result column="p_other_details" property="otherDetails"/>
+        <collection ofType="com.localgovtandlot.entity.ResidentsEntity" property="residentsList">
+            <id column="r_resident_id" property="residentId"/>
+            <result column="r_date_moved_in" property="dateMovedIn"/>
+            <result column="r_other_details" property="otherDetails"/>
+        </collection>
+    </resultMap>
+
+    <select id="findPropertiesWithCurrentResidents_aaf31973-9b79-4bd3-a84b-f5da34d568cc" parameterType="map" resultMap="PropertyWithResidentsResultMap_c44f8dbd-62a4-4cca-b352-9153573db194">
+        SELECT
+            p.property_id as p_property_id,
+            p.property_type_code as p_property_type_code,
+            p.property_address as p_property_address,
+            p.other_details as p_other_details,
+            r.resident_id as r_resident_id,
+            r.date_moved_in as r_date_moved_in,
+            r.other_details as r_other_details
+        FROM
+            Properties p
+        LEFT JOIN
+            Residents r ON p.property_id = r.property_id
+        <where>
+            r.date_moved_out IS NULL
+            <if test="propertyTypeCode != null and propertyTypeCode != ''">
+                AND p.property_type_code = #{propertyTypeCode}
+            </if>
+            <if test="propertyAddress != null and propertyAddress != ''">
+                AND p.property_address LIKE '%' || #{propertyAddress} || '%'
+            </if>
+        </where>
+        ORDER BY p.property_address ASC
+    </select>
+</mapper>

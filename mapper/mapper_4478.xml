@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer3.mapper.ClubMapper">
+    <select id="selectClubNamesByWinsCount_010cd59f-8f78-4825-81dc-c61f672a1fa8" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT T1.Name
+        FROM club AS T1
+        JOIN player AS T2 ON T1.Club_ID = T2.Club_ID
+        WHERE T2.Wins_count &gt; #{winsCount}
+    </select>
+</mapper>

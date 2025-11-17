@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.coffeeshop.mapper.ShopMapper">
+    <resultMap id="ShopResultMap_58fbf89e-4137-42cd-b712-383bbe965478" type="com.coffeeshop.entity.ShopEntity">
+        <id column="Shop_ID" property="shopId"/>
+        <result column="Address" property="address"/>
+        <result column="Num_of_staff" property="numOfStaff"/>
+        <result column="Score" property="score"/>
+        <result column="Open_Year" property="openYear"/>
+    </resultMap>
+
+    <select id="findShopsWithDynamicSort_e894c73d-f424-4ed8-ae74-0c56c6f30149" parameterType="map" resultMap="ShopResultMap_58fbf89e-4137-42cd-b712-383bbe965478">
+        SELECT
+            Shop_ID, Address, Num_of_staff, Score, Open_Year
+        FROM
+            shop
+        <where>
+            <if test="addressLike != null and addressLike != ''">
+                Address LIKE '%' || #{addressLike} || '%'
+            </if>
+        </where>
+        <choose>
+            <when test="sortBy == 'score'">
+                ORDER BY Score DESC
+            </when>
+            <when test="sortBy == 'staff'">
+                ORDER BY CAST(Num_of_staff AS INTEGER) DESC
+            </when>
+            <when test="sortBy == 'year'">
+                ORDER BY Open_Year ASC
+            </when>
+            <otherwise>
+                ORDER BY Shop_ID ASC
+            </otherwise>
+        </choose>
+    </select>
+</mapper>

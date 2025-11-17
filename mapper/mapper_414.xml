@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.racetrack.mapper.TrackMapper">
+	
+    
+	<select id="getSeatingStats_2c27fbb4-0168-4cb1-9a46-ced17fa1d2a5" resultMap="getSeatingStatsMap_522a286c-78d0-4643-aaba-f49761e6ab65">
+        SELECT min(seating), max(seating), avg(seating)
+        FROM track
+    </select>
+	
+
+	<resultMap id="getSeatingStatsMap_522a286c-78d0-4643-aaba-f49761e6ab65" type="java.util.Map">
+		<result column="min(seating)" property="minSeating"/>
+		<result column="max(seating)" property="maxSeating"/>
+		<result column="avg(seating)" property="avgSeating"/>
+	</resultMap>
+</mapper>

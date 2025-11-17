@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.boat1.mapper.SailorsMapper">
+    
+    
+    <select id="findSailorsWithMultipleReservations_d0b59f80-b8c6-42e3-a814-cf22dedef327" resultMap="findSailorsWithMultipleReservationsMap_d26d47ba-0926-4740-8fb9-035e3be75bdd">
+        SELECT DISTINCT T1.name, T1.sid 
+        FROM Sailors AS T1 
+        JOIN Reserves AS T2 ON T1.sid = T2.sid 
+        GROUP BY T2.sid 
+        HAVING COUNT(*) &gt; 1
+    </select>
+    
+
+    <resultMap id="findSailorsWithMultipleReservationsMap_d26d47ba-0926-4740-8fb9-035e3be75bdd" type="com.boat1.entity.SailorsEntity">
+        <result column="name" property="name"/>
+        <result column="sid" property="sid"/>
+    </resultMap>
+</mapper>

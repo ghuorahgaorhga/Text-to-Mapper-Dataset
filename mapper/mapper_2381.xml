@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.filmrank.mapper.FilmMapper">
+     
+    
+    <select id="findFilmsByStudio_681f193a-d8c0-48b2-a0ec-bcf33d8be003" parameterType="java.lang.String" resultMap="findFilmsByStudioMap_86220be6-41fe-4c75-831b-a9aa18ea7df9">
+        SELECT title, Studio
+        FROM film
+        WHERE Studio LIKE '%' || #{studioKeyword} || '%'
+    </select>
+    
+
+    <resultMap id="findFilmsByStudioMap_86220be6-41fe-4c75-831b-a9aa18ea7df9" type="com.filmrank.entity.FilmEntity">
+        <result column="title" property="title"/>
+        <result column="Studio" property="studio"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dogkennels.mapper.OwnersMapper">
+    <select id="getYoungestOwnerLastName_21dbbccd-8ee3-460f-8e67-8ba2685f0238" resultType="java.lang.String">
+        SELECT T1.last_name
+        FROM Owners AS T1
+        JOIN Dogs AS T2 ON T1.owner_id = T2.owner_id
+        WHERE T2.age = (SELECT max(age) FROM Dogs)
+  </select>
+</mapper>

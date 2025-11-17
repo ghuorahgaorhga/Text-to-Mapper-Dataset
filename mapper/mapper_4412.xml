@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dogkennels.mapper.FirstNameMapper">
+    <select id="selectUniqueFirstNames_5376afe7-c702-40ab-ad6b-4a5f07bcd70b" resultType="java.lang.String">
+        SELECT first_name FROM Professionals
+        UNION
+        SELECT first_name FROM Owners
+        EXCEPT
+        SELECT name FROM Dogs
+    </select>
+</mapper>

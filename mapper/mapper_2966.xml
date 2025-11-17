@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music2.mapper.SongMapper">
+
+
+    <select id="selectSongsByLabel_2a5ac359-5641-484a-985b-7eb6a16d086e" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT T3.title 
+        FROM albums AS T1 
+        JOIN tracklists AS T2 ON T1.aid = T2.albumid 
+        JOIN songs AS T3 ON T2.songid = T3.songid 
+        WHERE T1.label = #{label}
+    </select>
+
+</mapper>

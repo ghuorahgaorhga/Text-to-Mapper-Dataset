@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.insuranceandeclaims.mapper.ClaimHeadersMapper">
+	
+  
+	<select id="findTotalAndAverageAmountPaid_fdea3c86-fb71-4fa9-b4f0-7b189200a3b4" resultMap="findTotalAndAverageAmountPaidMap_82f19288-3b13-4292-a1f2-1434b5e2797f">
+    SELECT sum(amount_piad), avg(amount_piad)
+    FROM claim_headers
+  </select>
+	
+
+	<resultMap id="findTotalAndAverageAmountPaidMap_82f19288-3b13-4292-a1f2-1434b5e2797f" type="java.util.Map">
+		<result column="sum(amount_piad)" property="totalAmountPaid"/>
+		<result column="avg(amount_piad)" property="averageAmountPaid"/>
+	</resultMap>
+</mapper>

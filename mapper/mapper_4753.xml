@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crestudentsinformationsystems.mapper.StudentAddressesMapper">
+    
+    
+    <select id="listAddressesForStudentsWithTwoTranscripts_812a3681-0bd6-49e7-bf84-4773b67851e5" resultMap="listAddressesForStudentsWithTwoTranscriptsMap_5f680ecb-22b3-4edb-aba8-db2c03b54b0e">
+        SELECT date_from, date_to
+        FROM Students_Addresses
+        WHERE student_id IN (
+            SELECT student_id
+            FROM Transcripts
+            GROUP BY student_id
+            HAVING count(*) = 2
+        )
+    </select>
+    
+
+    <resultMap id="listAddressesForStudentsWithTwoTranscriptsMap_5f680ecb-22b3-4edb-aba8-db2c03b54b0e" type="com.crestudentsinformationsystems.entity.StudentsAddressesEntity">
+        <result column="date_from" property="dateFrom"/>
+        <result column="date_to" property="dateTo"/>
+    </resultMap>
+</mapper>

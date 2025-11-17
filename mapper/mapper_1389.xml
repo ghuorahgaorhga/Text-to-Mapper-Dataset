@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.perpetrator.mapper.PerpetratorMapper">
+    <select id="countDistinctLocations_dfe755ce-9b97-4632-b9b1-cfb4e7ca504a" resultType="java.lang.Integer">
+        SELECT count(DISTINCT location) FROM perpetrator
+    </select>
+</mapper>

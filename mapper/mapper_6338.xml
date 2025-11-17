@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.universitybasketball.mapper.UniversityMapper">
+    <resultMap id="UniversityWithMatchResultMap_d86184b9-06a0-49b0-b7ea-88caba6365ef" type="com.universitybasketball.entity.UniversityEntity">
+        <id column="school_id" property="schoolId"/>
+        <result column="school" property="school"/>
+        <result column="location" property="location"/>
+        <association javaType="com.universitybasketball.entity.BasketballMatchEntity" property="basketballMatchEntity">
+            <id column="team_id" property="teamId"/>
+            <result column="team_name" property="teamName"/>
+            <result column="all_home" property="allHome"/>
+            <result column="all_road" property="allRoad"/>
+        </association>
+    </resultMap>
+
+    <select id="findUniversitiesWithDynamicSort_57c9d63b-30cb-4d32-b47c-e9dd81f442f2" parameterType="map" resultMap="UniversityWithMatchResultMap_d86184b9-06a0-49b0-b7ea-88caba6365ef">
+        SELECT
+            u.School_ID as school_id,
+            u.School as school,
+            u.Location as location,
+            bm.Team_ID as team_id,
+            bm.Team_Name as team_name,
+            bm.All_Home as all_home,
+            bm.All_Road as all_road
+        FROM
+            university u
+        JOIN
+            basketball_match bm ON u.School_ID = bm.School_ID
+        <where>
+            <if test="location != null and location != ''">
+                u.Location = #{location}
+            </if>
+        </where>
+        ORDER BY
+        <choose>
+            <when test="sortBy == 'roadWins'">
+                bm.All_Road DESC
+            </when>
+            <when test="sortBy == 'homeWins'">
+                bm.All_Home DESC
+            </when>
+            <otherwise>
+                u.School ASC
+            </otherwise>
+        </choose>
+    </select>
+</mapper>

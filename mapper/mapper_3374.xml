@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.game1.mapper.SportsinfoMapper">
+    <select id="sumGamesPlayedForFootballOnScholarship_2e8f8752-482d-478e-a5ed-97a60c670898" parameterType="com.game1.entity.SportsinfoEntity" resultType="java.lang.Integer">
+        SELECT sum(gamesplayed) 
+        FROM Sportsinfo 
+        WHERE sportname  =  #{sportName} 
+        AND onscholarship  =  #{onScholarship}
+    </select>
+</mapper>

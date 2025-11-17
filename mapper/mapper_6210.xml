@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.browserweb.mapper.WebClientAcceleratorMapper">
+    <resultMap id="AcceleratorWithCategoryResultMap_5a695c23-6447-499f-b565-3e87c5377502" type="com.browserweb.entity.WebClientAcceleratorEntity">
+        <id column="id" property="id"/>
+        <result column="name" property="name"/>
+        <result column="Operating_system" property="operatingSystem"/>
+        <result column="Client" property="client"/>
+        
+        <discriminator column="Operating_system" javaType="java.lang.String">
+            <case resultType="java.lang.String" value="Windows">
+                 <result column="'Desktop'" property="category"/>
+            </case>
+            <case resultType="java.lang.String" value="Appliance (Linux)">
+                 <result column="'Server/Appliance'" property="category"/>
+            </case>
+            <case resultType="java.lang.String" value="Any">
+                <result column="'Universal'" property="category"/>
+            </case>
+        </discriminator>
+    </resultMap>
+
+    <select id="findAllAcceleratorsWithCategory_847e12c7-e52a-4ec2-bbd9-affa07b80541" resultMap="AcceleratorWithCategoryResultMap_5a695c23-6447-499f-b565-3e87c5377502">
+        SELECT id, name, Operating_system, Client, 'Desktop' as category FROM Web_client_accelerator WHERE Operating_system = 'Windows'
+        UNION ALL
+        SELECT id, name, Operating_system, Client, 'Server/Appliance' as category FROM Web_client_accelerator WHERE Operating_system = 'Appliance (Linux)'
+        UNION ALL
+        SELECT id, name, Operating_system, Client, 'Universal' as category FROM Web_client_accelerator WHERE Operating_system = 'Any'
+    </select>
+</mapper>

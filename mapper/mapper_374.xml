@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customerscardtransactions.mapper.AccountsMapper">
+      
+      <select id="countAccountsByCustomerName_3e38856d-b99f-4589-b1d8-a4ce34352190" parameterType="com.customerscardtransactions.entity.CustomersEntity" resultType="java.lang.Integer">
+        SELECT count(*)
+        FROM Accounts AS T1
+        JOIN Customers AS T2
+        ON T1.customer_id = T2.customer_id
+        WHERE T2.customer_first_name = #{customerFirstName} 
+        AND T2.customer_last_name = #{customerLastName}
+      </select>
+
+    </mapper>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sakila1.mapper.ActorMapper">
+
+    <select id="countDistinctLastNames_19b0bbd5-d7b5-46c8-a9ad-f4159f8e120e" resultType="java.lang.Integer">
+        SELECT count(DISTINCT last_name) FROM actor
+    </select>
+
+</mapper>

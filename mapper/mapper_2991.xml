@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.manufactory1.mapper.ProductMapper">
+	
+
+    
+	<select id="getProductCountByManufacturer_5dc5906a-5b02-437c-92e7-0a2d3f5fe436" resultMap="getProductCountByManufacturerMap_cef2c1eb-d7b6-4766-8931-6935b4693bae">
+        SELECT count(*), T2.name
+        FROM products AS T1
+        JOIN manufacturers AS T2 ON T1.Manufacturer = T2.code
+        GROUP BY T2.name
+    </select>
+	
+
+
+	<resultMap id="getProductCountByManufacturerMap_cef2c1eb-d7b6-4766-8931-6935b4693bae" type="java.util.Map">
+		<result column="count(*)" property="productCount"/>
+		<result column="name" property="manufacturerName"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hospital1.mapper.StayMapper">
+  <select id="findMostRecentPatientByRoom_695761e4-9922-4da0-b0bb-23dca23ae795" parameterType="java.lang.Integer" resultType="java.lang.Integer">
+    SELECT patient 
+    FROM stay 
+    WHERE room = #{room} 
+    ORDER BY staystart DESC 
+    LIMIT 1
+  </select>
+</mapper>

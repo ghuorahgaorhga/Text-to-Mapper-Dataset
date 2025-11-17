@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crethemepark.mapper.TouristAttractionsEntityMapper">
+
+    <resultMap id="attractionWithLocationAndStaff_31293949-9bc9-4a51-826c-4808a4a218b6" type="com.crethemepark.entity.TouristAttractionsEntity">
+        <id column="ta_id" property="touristAttractionId"/>
+        <result column="ta_name" property="name"/>
+        <association javaType="com.crethemepark.entity.LocationsEntity" property="locationsEntity">
+            <id column="loc_id" property="locationId"/>
+            <result column="loc_name" property="locationName"/>
+        </association>
+        <collection ofType="com.crethemepark.entity.StaffEntity" property="staffList">
+            <id column="staff_id" property="staffId"/>
+            <result column="staff_name" property="name"/>
+        </collection>
+    </resultMap>
+
+    <select id="findAttractionsByType_6d301cc8-eea2-44c5-a8c2-670b2e2bb68a" parameterType="java.lang.String" resultMap="attractionWithLocationAndStaff_31293949-9bc9-4a51-826c-4808a4a218b6">
+        SELECT
+            ta.Tourist_Attraction_ID AS ta_id,
+            ta.Name AS ta_name,
+            l.Location_ID AS loc_id,
+            l.Location_Name AS loc_name,
+            s.Staff_ID AS staff_id,
+            s.Name AS staff_name
+        FROM
+            Ref_Attraction_Types rat
+        JOIN
+            Tourist_Attractions ta ON rat.Attraction_Type_Code = ta.Attraction_Type_Code
+        JOIN
+            Locations l ON ta.Location_ID = l.Location_ID
+        LEFT JOIN
+            Staff s ON ta.Tourist_Attraction_ID = s.Tourist_Attraction_ID
+        WHERE
+            rat.Attraction_Type_Description = #{value}
+    </select>
+</mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.proteininstitute.mapper.BuildingMapper">
+  <select id="getTallestBuildingName_95f226ba-ea78-4891-a54a-2aa522dea1c6" resultType="java.lang.String">
+    SELECT name FROM building ORDER BY height_feet DESC LIMIT 1
+  </select>
+</mapper>

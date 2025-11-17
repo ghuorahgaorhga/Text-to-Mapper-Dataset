@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer1.mapper.PlayerMapper">
+	
+
+
+  
+	<select id="getMaxMinWeight_f8578734-d767-45fe-8998-92b6130ff0b2" resultMap="getMaxMinWeightMap_1e0e23ec-da04-41fc-aece-a933732864cf">
+    SELECT max(weight), min(weight)
+    FROM Player
+  </select>
+	
+
+
+	<resultMap id="getMaxMinWeightMap_1e0e23ec-da04-41fc-aece-a933732864cf" type="java.util.Map">
+		<result column="max(weight)" property="maxWeight"/>
+		<result column="min(weight)" property="minWeight"/>
+	</resultMap>
+</mapper>

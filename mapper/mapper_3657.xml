@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wine1.mapper.WineMapper">
+    <select id="selectAverageWinePriceByCounty_8273280e-931a-4d49-a2d3-bed4fb76a7fb" parameterType="java.lang.String" resultType="java.lang.Double">
+        SELECT AVG(T2.Price)
+        FROM APPELLATIONS AS T1
+        JOIN WINE AS T2 ON T1.Appelation = T2.Appelation
+        WHERE T1.County = #{county}
+    </select>
+</mapper>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.voter2.mapper.StudentMapper">
+	
+
+    
+	<select id="getStudentAgeRangeByMajor_c36f474f-9f24-427e-ba3d-9c271d9e4553" parameterType="java.lang.Integer" resultMap="getStudentAgeRangeByMajorMap_70bd3ac9-b848-4525-a0f4-9a0f5b04a656">
+        SELECT max(Age), min(Age) 
+        FROM STUDENT 
+        WHERE Major = #{major}
+    </select>
+	
+
+
+	<resultMap id="getStudentAgeRangeByMajorMap_70bd3ac9-b848-4525-a0f4-9a0f5b04a656" type="java.util.Map">
+		<result column="max(Age)" property="maxAge"/>
+		<result column="min(Age)" property="minAge"/>
+	</resultMap>
+</mapper>

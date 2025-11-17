@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.restaurant1.mapper.RestaurantMapper">
+    <resultMap id="restaurantWithTypesResultMap_d9c8f767-dc55-4625-aa00-4cee3857d440" type="com.restaurant1.entity.RestaurantEntity">
+        <id column="r_res_id" property="resID"/>
+        <result column="r_res_name" property="resName"/>
+        <result column="r_address" property="address"/>
+        <result column="r_rating" property="rating"/>
+        <collection ofType="com.restaurant1.entity.RestaurantTypeEntity" property="restaurantTypeList">
+            <id column="rt_res_type_id" property="resTypeID"/>
+            <result column="rt_res_type_name" property="resTypeName"/>
+        </collection>
+    </resultMap>
+
+    <select id="findRestaurantsWithComplexLogic_b435fc5f-c09c-4392-95c8-a3991b3a22d6" parameterType="map" resultMap="restaurantWithTypesResultMap_d9c8f767-dc55-4625-aa00-4cee3857d440">
+        SELECT
+            r.ResID as r_res_id,
+            r.ResName as r_res_name,
+            r.Address as r_address,
+            r.Rating as r_rating,
+            rt.ResTypeID as rt_res_type_id,
+            rt.ResTypeName as rt_res_type_name
+        FROM Restaurant r
+        LEFT JOIN Type_Of_Restaurant tor ON r.ResID = tor.ResID
+        LEFT JOIN Restaurant_Type rt ON tor.ResTypeID = rt.ResTypeID
+        <where>
+            <choose>
+                <when test="resNames != null and !resNames.isEmpty()">
+                    r.ResName IN
+                    <foreach close=")" collection="resNames" item="name" open="(" separator=",">
+                        #{name}
+                    </foreach>
+                </when>
+                <when test="minRating != null">
+                    r.Rating &gt;= #{minRating}
+                </when>
+                <otherwise>
+                    1 = 1
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

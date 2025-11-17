@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight2.mapper.FightsMapper">
+    <select id="getFlightNumbersByAirline_eaae5e18-3e1e-4f9e-bbb1-30afa5e3196f" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT T1.FlightNo
+        FROM FLIGHTS AS T1
+        JOIN AIRLINES AS T2 ON T2.uid  =  T1.Airline
+        WHERE T2.Airline  =  #{airline}
+    </select>
+</mapper>

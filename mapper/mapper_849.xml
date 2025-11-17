@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.debate.mapper.DebateMapper">
+    
+    
+    <select id="selectDebateDateAndVenue_a474f0b4-e5b6-49bc-9580-610c030f011f" resultMap="selectDebateDateAndVenueMap_c5db2b6d-d7b0-4b4a-aef3-e9165e704aa3">
+        SELECT Date, Venue FROM debate
+    </select>
+    
+
+    <resultMap id="selectDebateDateAndVenueMap_c5db2b6d-d7b0-4b4a-aef3-e9165e704aa3" type="com.debate.entity.DebateEntity">
+        <result column="Date" property="date"/>
+        <result column="Venue" property="venue"/>
+    </resultMap>
+</mapper>

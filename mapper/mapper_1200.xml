@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gascompany.mapper.CompanyMapper">
+	
+  
+	<select id="selectCompanyGasStationCount_66066d06-a5e0-4b80-974c-72bc89055325" resultMap="selectCompanyGasStationCountMap_1f07e4e3-90c7-4b61-ae98-33044c5395a1">
+    SELECT T2.company, count(*)
+    FROM station_company AS T1 
+    JOIN company AS T2 ON T1.company_id = T2.company_id 
+    GROUP BY T1.company_id
+  </select>
+	
+
+	<resultMap id="selectCompanyGasStationCountMap_1f07e4e3-90c7-4b61-ae98-33044c5395a1" type="java.util.Map">
+		<result column="company" property="company"/>
+		<result column="count(*)" property="gasStationCount"/>
+	</resultMap>
+</mapper>

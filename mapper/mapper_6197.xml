@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.farm.mapper.CompetitionRecordMapper">
+    <resultMap id="FullRecordResultMap_9bc32f73-1977-4431-8b53-0ff8c0f9adba" type="com.farm.entity.CompetitionRecordEntity">
+        <result column="cr_rank" property="rank"/>
+        <association javaType="com.farm.entity.FarmEntity" property="farmEntity">
+            <id column="f_farm_id" property="farmId"/>
+            <result column="f_year" property="year"/>
+            <result column="f_pigs" property="pigs"/>
+        </association>
+        <association javaType="com.farm.entity.FarmCompetitionEntity" property="farmCompetitionEntity">
+            <id column="fc_competition_id" property="competitionId"/>
+            <result column="fc_theme" property="theme"/>
+            <result column="fc_hosts" property="hosts"/>
+        </association>
+    </resultMap>
+
+    <select id="findRecordsByCriteria_16cf1a87-e821-4e48-ada1-3f07a35e1d20" parameterType="map" resultMap="FullRecordResultMap_9bc32f73-1977-4431-8b53-0ff8c0f9adba">
+        SELECT
+            cr.Rank AS cr_rank,
+            f.Farm_ID AS f_farm_id,
+            f.Year AS f_year,
+            f.Pigs AS f_pigs,
+            fc.Competition_ID AS fc_competition_id,
+            fc.Theme AS fc_theme,
+            fc.Hosts AS fc_hosts
+        FROM
+            competition_record cr
+        JOIN
+            farm f ON cr.Farm_ID = f.Farm_ID
+        JOIN
+            farm_competition fc ON cr.Competition_ID = fc.Competition_ID
+        <where>
+            <choose>
+                <when test="farmId != null">
+                    cr.Farm_ID = #{farmId}
+                </when>
+                <when test="competitionId != null">
+                    cr.Competition_ID = #{competitionId}
+                </when>
+            </choose>
+            <if test="maxRank != null">
+                AND cr.Rank &lt;= #{maxRank}
+            </if>
+        </where>
+    </select>
+</mapper>

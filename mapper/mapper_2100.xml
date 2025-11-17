@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music1.mapper.SongMapper">
+	
+  
+	<select id="getShortestDurationAndLowestRatingByGenre_752dbafb-11ef-4dd8-99fd-dae7d38866b5" resultMap="getShortestDurationAndLowestRatingByGenreMap_be7ff8e4-dfa1-40a0-be74-86eba756507c">
+    SELECT min(T1.duration),
+           min(T2.rating),
+           T2.genre_is
+    FROM files AS T1
+    JOIN song AS T2 ON T1.f_id = T2.f_id
+    GROUP BY T2.genre_is
+    ORDER BY T2.genre_is
+  </select>
+	
+
+	<resultMap id="getShortestDurationAndLowestRatingByGenreMap_be7ff8e4-dfa1-40a0-be74-86eba756507c" type="java.util.Map">
+		<result column="min(T1.duration)" property="shortestDuration"/>
+		<result column="min(T2.rating)" property="lowestRating"/>
+		<result column="genre_is" property="genreIs"/>
+	</resultMap>
+</mapper>

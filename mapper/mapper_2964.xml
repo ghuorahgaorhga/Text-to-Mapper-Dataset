@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music2.mapper.PerformanceMapper">
+    
+
+    
+    <select id="findPerformersBySongAndStagePosition_5c790905-f94b-449e-89db-59e939ef2c8e" parameterType="java.util.Map" resultMap="findPerformersBySongAndStagePositionMap_0675c5b7-6c0c-4c0f-96d2-2b2c710fad7c">
+        SELECT T2.firstname, T2.lastname
+        FROM Performance AS T1
+        JOIN Band AS T2 ON T1.bandmate = T2.id
+        JOIN Songs AS T3 ON T3.SongId = T1.SongId
+        WHERE T3.Title = #{title} AND T1.StagePosition = #{stagePosition}
+    </select>
+    
+
+
+    <resultMap id="findPerformersBySongAndStagePositionMap_0675c5b7-6c0c-4c0f-96d2-2b2c710fad7c" type="com.music2.entity.BandEntity">
+        <result column="firstname" property="firstname"/>
+        <result column="lastname" property="lastname"/>
+    </resultMap>
+</mapper>

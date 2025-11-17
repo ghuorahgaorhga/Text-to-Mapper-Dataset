@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.loan1.mapper.CustomerMapper">
+    <select id="findCustomersWithSavingAndChecking_68c18178-4175-4f3d-b8e3-8a608803a997" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT cust_name 
+        FROM customer 
+        WHERE acc_type = #{accountType1} 
+        INTERSECT 
+        SELECT cust_name 
+        FROM customer 
+        WHERE acc_type = #{accountType2}
+    </select>
+</mapper>

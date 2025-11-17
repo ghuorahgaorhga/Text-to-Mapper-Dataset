@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.newsreport.mapper.JournalistMapper">
+  <select id="getTopJournalistNationality_65056623-26fb-481d-b74f-fb1f79597243" resultType="java.lang.String">
+    SELECT Nationality FROM journalist ORDER BY Years_working DESC LIMIT 1
+  </select>
+</mapper>

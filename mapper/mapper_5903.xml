@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.matchseason.mapper.PlayerEntityMapper">
+    <resultMap id="PlayerWithTeamResultMap_711c1fc0-81aa-432b-aac9-275b5f89ccd0" type="com.matchseason.entity.PlayerEntity">
+        <id column="p_player_id" property="playerId"/>
+        <result column="p_player_name" property="player"/>
+        <result column="p_years_played" property="yearsPlayed"/>
+        <association javaType="com.matchseason.entity.TeamEntity" property="teamEntity">
+            <id column="t_team_id" property="teamId"/>
+            <result column="t_name" property="name"/>
+        </association>
+    </resultMap>
+
+    <select id="findPlayersByTeamAndOptionalYear_44e379a2-0b14-4f5b-81ac-eefd8f312f35" parameterType="map" resultMap="PlayerWithTeamResultMap_711c1fc0-81aa-432b-aac9-275b5f89ccd0">
+        SELECT
+            p.Player_ID as p_player_id,
+            p.Player as p_player_name,
+            p.Years_Played as p_years_played,
+            t.Team_id as t_team_id,
+            t.Name as t_name
+        FROM
+            player p
+        JOIN
+            team t ON p.Team = t.Team_id
+        <where>
+            <if test="teamId != null">
+                p.Team = #{teamId}
+            </if>
+            <if test="year != null and year != ''">
+                AND p.Years_Played LIKE '%' || #{year} || '%'
+            </if>
+        </where>
+    </select>
+</mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.game1.mapper.StudentMapper">
+    <select id="getStudentsByCityCode_0128193f-758f-4c7e-9821-c0f50a0ee4ee" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT StuID FROM Student WHERE city_code = #{cityCode}
+    </select>
+</mapper>

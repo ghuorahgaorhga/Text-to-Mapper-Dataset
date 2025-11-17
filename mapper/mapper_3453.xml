@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music4.mapper.ArtistMapper">
+    
+    
+    <select id="selectArtistsByAgeDesc_49d0fa9e-a364-4752-89ab-be33de99e349" resultMap="selectArtistsByAgeDescMap_3669574a-f67b-4910-ad2a-18fbd96e2f00">
+        SELECT Famous_Title , Age FROM artist
+        ORDER BY Age DESC
+    </select>
+    
+
+    <resultMap id="selectArtistsByAgeDescMap_3669574a-f67b-4910-ad2a-18fbd96e2f00" type="com.music4.entity.ArtistEntity">
+        <result column="Famous_Title" property="famousTitle"/>
+        <result column="Age" property="age"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.musical.mapper.MusicalMapper">
+    <select id="getDistinctNominees_bcbf098e-13a2-4966-ba45-d697c27b0173" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT DISTINCT Nominee FROM musical WHERE Award != #{award}
+    </select>
+</mapper>

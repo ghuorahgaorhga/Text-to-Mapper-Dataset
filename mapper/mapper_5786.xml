@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.world1.mapper.CountryEntityMapper">
+    <resultMap id="CountryWithAllCitiesResultMap_5ed348ec-e813-4883-9099-660897853284" type="com.world1.entity.CountryEntity">
+        <id column="country_code" property="code"/>
+        <result column="country_name" property="name"/>
+        <result column="country_continent" property="continent"/>
+        <result column="country_indep_year" property="indepYear"/>
+        <collection ofType="com.world1.entity.CityEntity" property="cityList">
+            <id column="city_id" property="iD"/>
+            <result column="city_name" property="name"/>
+            <result column="city_population" property="population"/>
+        </collection>
+    </resultMap>
+
+    <select id="findCountriesWithCitiesByCriteria_89b2f4b0-10a9-48a3-a42f-91f1e73bafc4" parameterType="map" resultMap="CountryWithAllCitiesResultMap_5ed348ec-e813-4883-9099-660897853284">
+        SELECT
+            c.Code as country_code,
+            c.Name as country_name,
+            c.Continent as country_continent,
+            c.IndepYear as country_indep_year,
+            ci.ID as city_id,
+            ci.Name as city_name,
+            ci.Population as city_population
+        FROM
+            country c
+        LEFT JOIN
+            city ci ON c.Code = ci.CountryCode
+        <where>
+            <if test="continent != null and continent != ''">
+                c.Continent = #{continent}
+            </if>
+            <if test="indepYearAfter != null">
+                AND c.IndepYear &gt; #{indepYearAfter}
+            </if>
+        </where>
+        ORDER BY c.Name
+    </select>
+</mapper>

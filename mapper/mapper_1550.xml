@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.localgovtmdm.mapper.BusinessRatesMapper">
+	
+
+  
+	<select id="getBusinessRatesCountByCmiCrossRefId_efc5c57f-41e1-4327-9d3f-cfa1ee4110e8" resultMap="getBusinessRatesCountByCmiCrossRefIdMap_7e3f3254-e192-4cb8-b866-d062315c6251">
+    SELECT T2.cmi_cross_ref_id,  T2.master_customer_id,  count(*)
+    FROM Business_Rates AS T1 
+    JOIN CMI_Cross_References AS T2 ON T1.cmi_cross_ref_id  =  T2.cmi_cross_ref_id 
+    GROUP BY T2.cmi_cross_ref_id
+  </select>
+	
+
+
+	<resultMap id="getBusinessRatesCountByCmiCrossRefIdMap_7e3f3254-e192-4cb8-b866-d062315c6251" type="java.util.Map">
+		<result column="cmi_cross_ref_id" property="cmiCrossRefId"/>
+		<result column="master_customer_id" property="masterCustomerId"/>
+		<result column="count(*)" property="businessRatesId"/>
+	</resultMap>
+</mapper>

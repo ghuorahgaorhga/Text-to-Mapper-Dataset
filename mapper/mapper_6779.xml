@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.universityrank.mapper.MajorRankingMapper">
+    <resultMap id="MajorRankingDetailsResultMap_173ed995-bbf5-4a81-afce-ea3f33fe71e4" type="com.universityrank.entity.MajorRankingEntity">
+        <result column="mr_rank" property="rank"/>
+        <association javaType="com.universityrank.entity.UniversityEntity" property="universityEntity">
+            <id column="u_id" property="universityId"/>
+            <result column="u_name" property="universityName"/>
+            <result column="u_city" property="city"/>
+        </association>
+        <association javaType="com.universityrank.entity.MajorEntity" property="majorEntity">
+            <id column="m_id" property="majorId"/>
+            <result column="m_name" property="majorName"/>
+        </association>
+    </resultMap>
+
+    <select id="findMajorRankingsByCriteria_c8d4932c-e28b-4719-af76-c3b199fd4adc" parameterType="map" resultMap="MajorRankingDetailsResultMap_173ed995-bbf5-4a81-afce-ea3f33fe71e4">
+        SELECT
+            mr.Rank as mr_rank,
+            u.University_ID as u_id,
+            u.University_Name as u_name,
+            u.City as u_city,
+            m.Major_ID as m_id,
+            m.Major_Name as m_name
+        FROM
+            major_ranking mr
+        JOIN
+            university u ON mr.University_ID = u.University_ID
+        JOIN
+            major m ON mr.Major_ID = m.Major_ID
+        <where>
+            <if test="city != null and city != ''">
+                u.City = #{city}
+            </if>
+            <if test="majorName != null and majorName != ''">
+                AND m.Major_Name = #{majorName}
+            </if>
+            <if test="maxRank != null">
+                AND mr.Rank &lt;= #{maxRank}
+            </if>
+        </where>
+    </select>
+</mapper>

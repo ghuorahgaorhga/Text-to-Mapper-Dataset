@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trainstation.mapper.StationMapper">
+	
+
+  
+	<select id="getAllLocationsData_473c45e2-d313-49e9-a6a9-eab633a5764d" resultMap="getAllLocationsDataMap_d6849d4d-b7ab-4f99-a9ef-6c0b4eb75223">
+    SELECT LOCATION, sum(number_of_platforms) , sum(total_passengers)
+    FROM station GROUP BY LOCATION
+  </select>
+	
+
+
+	<resultMap id="getAllLocationsDataMap_d6849d4d-b7ab-4f99-a9ef-6c0b4eb75223" type="java.util.Map">
+		<result column="LOCATION" property="location"/>
+		<result column="sum(number_of_platforms)" property="totalPlatforms"/>
+		<result column="sum(total_passengers)" property="totalPassengers"/>
+	</resultMap>
+</mapper>

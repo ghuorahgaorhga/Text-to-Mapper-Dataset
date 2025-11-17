@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.debate.mapper.DebateMapper">
+    <resultMap id="DebateWithPeopleResultMap_2c3521a5-c842-4868-ac14-71548a82d647" type="com.debate.entity.DebateEntity">
+        <id column="Debate_ID" property="debateId"/>
+        <result column="Date" property="date"/>
+        <result column="Venue" property="venue"/>
+        <result column="Num_of_Audience" property="numOfAudience"/>
+    </resultMap>
+
+    <select id="findDebatesByDistricts_72e3d73f-57ad-46b5-bf24-483bbd5e82a8" parameterType="map" resultMap="DebateWithPeopleResultMap_2c3521a5-c842-4868-ac14-71548a82d647">
+        SELECT DISTINCT d.Debate_ID, d.Date, d.Venue, d.Num_of_Audience
+        FROM debate d
+        JOIN debate_people dp ON d.Debate_ID = dp.Debate_ID
+        JOIN people p ON p.People_ID = dp.Affirmative OR p.People_ID = dp.Negative
+        WHERE p.District IN
+        <foreach close=")" collection="districts" item="district" open="(" separator=",">
+            #{district}
+        </foreach>
+        <if test="winningSideOnly == true">
+            AND dp.If_Affirmative_Win = 'T'
+        </if>
+    </select>
+</mapper>

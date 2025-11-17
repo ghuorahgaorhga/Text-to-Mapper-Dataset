@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.countypublicsafety.mapper.CountyPublicSafetyMapper">
+  <select id="selectCaseBurdenOrderedByPopulation_57d6b62a-a797-4c16-a6c5-b72471d4ef6e" resultType="java.lang.Integer">
+    SELECT Case_burden 
+    FROM county_public_safety 
+    ORDER BY Population DESC
+  </select>
+</mapper>

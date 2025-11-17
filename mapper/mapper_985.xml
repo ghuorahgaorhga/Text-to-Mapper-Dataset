@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.epinions1.mapper.ItemMapper">
+    <select id="findItemsWithNoReviews_9fcbf1e8-e60e-4072-bd63-dd64739d8685" resultType="java.lang.String">
+        SELECT title FROM item WHERE i_id NOT IN (SELECT i_id FROM review)
+    </select>
+</mapper>

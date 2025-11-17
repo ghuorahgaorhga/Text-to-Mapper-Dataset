@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hospital1.mapper.BlockMapper">
+	
+    
+	<select id="findRoomCountsByBlockFloor_7ba83627-761c-49fa-babb-bad402ea223c" resultMap="findRoomCountsByBlockFloorMap_11cb68b2-22b4-4680-b107-0d1b67bcb8ff">
+        SELECT count(*), T1.blockfloor
+        FROM BLOCK AS T1
+        JOIN room AS T2 ON T1.blockfloor = T2.blockfloor AND T1.blockcode = T2.blockcode
+        GROUP BY T1.blockfloor
+    </select>
+	
+
+	<resultMap id="findRoomCountsByBlockFloorMap_11cb68b2-22b4-4680-b107-0d1b67bcb8ff" type="java.util.Map">
+		<result column="count(*)" property="roomCount"/>
+		<result column="blockfloor" property="blockfloor"/>
+	</resultMap>
+</mapper>

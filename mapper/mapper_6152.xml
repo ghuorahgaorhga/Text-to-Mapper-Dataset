@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight2.mapper.AirportsEntityMapper">
+    <resultMap id="AirportsWithFlightsResultMap_9a76c684-b4fd-47c5-b089-b02855c8bda7" type="com.flight2.entity.AirportsEntity">
+        <id column="airport_code" property="airportCode"/>
+        <result column="airport_city" property="city"/>
+        <result column="airport_name" property="airportName"/>
+        <result column="airport_country" property="country"/>
+        <collection ofType="com.flight2.entity.FlightsEntity" property="flightsList">
+            <id column="flight_no" property="flightNo"/>
+            <result column="flight_airline_id" property="airline"/>
+            <result column="flight_source_airport" property="sourceAirport"/>
+            <result column="flight_dest_airport" property="destAirport"/>
+        </collection>
+    </resultMap>
+
+    <select id="findAirportsWithDynamicFlights_5b343c57-8195-4e81-ab1c-a4293152ec0c" parameterType="map" resultMap="AirportsWithFlightsResultMap_9a76c684-b4fd-47c5-b089-b02855c8bda7">
+        SELECT
+            ap.AirportCode as airport_code,
+            ap.City as airport_city,
+            ap.AirportName as airport_name,
+            ap.Country as airport_country,
+            fl.FlightNo as flight_no,
+            fl.Airline as flight_airline_id,
+            fl.SourceAirport as flight_source_airport,
+            fl.DestAirport as flight_dest_airport
+        FROM
+            airports ap
+        LEFT JOIN
+            flights fl ON ap.AirportCode = fl.SourceAirport
+        LEFT JOIN
+            airlines al ON fl.Airline = al.uid
+        <where>
+            <if test="city != null and city != ''">
+                ap.City = #{city}
+            </if>
+            <if test="airlineAbbreviation != null and airlineAbbreviation != ''">
+                AND al.Abbreviation = #{airlineAbbreviation}
+            </if>
+        </where>
+        ORDER BY ap.AirportName
+    </select>
+</mapper>

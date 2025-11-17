@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.network1.mapper.HighschoolerMapper">
+    <select id="findMinimumGradeOfFriendlessStudents_5bffbb28-5e9b-4826-8fa7-ef11070e109c" resultType="java.lang.Integer">
+        SELECT min(grade) 
+        FROM Highschooler 
+        WHERE id NOT IN (
+            SELECT T1.student_id 
+            FROM Friend AS T1 
+            JOIN Highschooler AS T2 
+            ON T1.student_id = T2.id
+        )
+    </select>
+</mapper>

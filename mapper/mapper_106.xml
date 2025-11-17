@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bike1.mapper.StationMapper">
+	
+    
+
+    
+    
+	<select id="findStationAndMinimumTripDuration_c7e85458-4581-409a-90f2-61bc9e333597" resultMap="findStationAndMinimumTripDurationMap_bbdec546-4a26-4733-80ca-3e0880d77eb0">
+        SELECT
+            T1.name,
+            T1.lat,
+            min(T2.duration)
+        FROM
+            station AS T1
+        JOIN
+            trip AS T2
+        ON
+            T1.id = T2.end_station_id
+        GROUP BY
+            T2.end_station_id
+    </select>
+	
+
+	<resultMap id="findStationAndMinimumTripDurationMap_bbdec546-4a26-4733-80ca-3e0880d77eb0" type="java.util.Map">
+		<result column="name" property="name"/>
+		<result column="lat" property="lat"/>
+		<result column="min(T2.duration)" property="minDuration"/>
+	</resultMap>
+</mapper>

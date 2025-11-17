@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chinook1.mapper.AlbumMapper">
+    <select id="selectArtistWithMostAlbums_5092f254-83dc-4266-ad5f-a91be4cf7a76" resultType="java.lang.String">
+        SELECT T2.Name 
+        FROM ALBUM AS T1 
+        JOIN ARTIST AS T2 ON T1.ArtistId = T2.ArtistId 
+        GROUP BY T2.Name 
+        ORDER BY COUNT(*) DESC 
+        LIMIT 1
+    </select>
+</mapper>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackinggrantsforresearch.mapper.ProjectsMapper">
+    <select id="getProjectsWithoutOutcomes_56e197e9-4a91-4969-9791-a2dfb45f898e" resultType="java.lang.String">
+        SELECT project_details
+        FROM Projects
+        WHERE project_id NOT IN (
+            SELECT project_id
+            FROM Project_outcomes
+        )
+    </select>
+</mapper>

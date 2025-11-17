@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.assetsmaintenance.mapper.MaintenanceEngineersMapper">
+    
+    
+    <select id="selectEngineersNeverVisited_d29f004b-ec7a-4c87-bb52-0736f037fcaa" resultMap="selectEngineersNeverVisitedMap_47ba8838-b057-4b62-a869-5bb316dfc32d">
+        SELECT first_name, last_name 
+        FROM Maintenance_Engineers 
+        WHERE engineer_id NOT IN 
+        (SELECT engineer_id FROM Engineer_Visits)
+    </select>
+    
+
+    <resultMap id="selectEngineersNeverVisitedMap_47ba8838-b057-4b62-a869-5bb316dfc32d" type="com.assetsmaintenance.entity.MaintenanceEngineersEntity">
+        <result column="first_name" property="firstName"/>
+        <result column="last_name" property="lastName"/>
+    </resultMap>
+</mapper>

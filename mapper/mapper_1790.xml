@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.loan1.mapper.BankMapper">
+  <select id="findBankBranchesWithLoans_ead6ee13-1bbe-4218-a4f5-3ab970c1b1c1" resultType="java.lang.String">
+    SELECT DISTINCT T1.bname 
+    FROM bank AS T1 
+    JOIN loan AS T2 ON T1.branch_id = T2.branch_id
+  </select>
+</mapper>

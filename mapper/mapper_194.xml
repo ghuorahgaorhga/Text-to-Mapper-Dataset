@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.productcatalog.mapper.CatalogContentsMapper">
+    <select id="selectHighestProduct_c3dc6f86-e251-4112-be95-70f0724c541f" resultType="java.lang.String">
+        SELECT catalog_entry_name 
+        FROM catalog_contents 
+        ORDER BY height DESC 
+        LIMIT 1
+    </select>
+</mapper>

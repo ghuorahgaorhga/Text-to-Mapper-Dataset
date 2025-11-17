@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bakery1.mapper.ReceiptsMapper">
+	
+    
+	<select id="getDistinctCustomerCountByDate_99e7036d-536e-4c83-b9ad-67871c0c8ee3" resultMap="getDistinctCustomerCountByDateMap_af94ed72-64ae-4c8f-b6c9-aa8adce61cbf">
+        SELECT date, COUNT(DISTINCT CustomerId)
+        FROM receipts
+        GROUP BY date
+    </select>
+	
+
+	<resultMap id="getDistinctCustomerCountByDateMap_af94ed72-64ae-4c8f-b6c9-aa8adce61cbf" type="java.util.Map">
+		<result column="date" property="date"/>
+		<result column="COUNT(DISTINCT CustomerId)" property="distinctCustomerCount"/>
+	</resultMap>
+</mapper>

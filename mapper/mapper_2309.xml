@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shipmission.mapper.ShipMapper">
+	
+    
+	<select id="selectShipTypesAndCount_a94dc1ef-454e-42f3-a3b4-20bdfe6d36dc" resultMap="selectShipTypesAndCountMap_19848708-b062-4263-809d-f71906db22c8">
+        SELECT TYPE, COUNT(*) FROM ship GROUP BY TYPE
+    </select>
+	
+
+	<resultMap id="selectShipTypesAndCountMap_19848708-b062-4263-809d-f71906db22c8" type="java.util.Map">
+		<result column="TYPE" property="type"/>
+		<result column="COUNT(*)" property="shipCount"/>
+	</resultMap>
+</mapper>

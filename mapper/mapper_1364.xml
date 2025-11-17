@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.entrepreneur.mapper.EntrepreneurMapper">
+    <select id="selectTopInvestor_24bc44ac-59f5-4e3c-b3b0-6ae2025eddaa" resultType="java.lang.String">
+        SELECT Investor 
+        FROM entrepreneur 
+        GROUP BY Investor 
+        ORDER BY COUNT(*) DESC 
+        LIMIT 1
+    </select>
+</mapper>

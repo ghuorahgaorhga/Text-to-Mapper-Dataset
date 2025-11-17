@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trainstation.mapper.StationMapper">
+    
+      <select id="selectDistinctLocations_ec029f6c-087f-4b39-822f-e216d8fae6f8" resultType="java.lang.String">
+        SELECT DISTINCT LOCATION FROM station
+      </select>
+    
+    </mapper>

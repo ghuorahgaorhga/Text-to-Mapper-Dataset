@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.drivingschool.mapper.CustomerMapper">
+    <select id="countCustomersWithoutPayments_99696a47-a30c-45c9-a6f4-d2dd8d7095b2" resultType="java.lang.Integer">
+        SELECT count(*) 
+        FROM Customers 
+        WHERE customer_id NOT IN (
+            SELECT customer_id FROM Customer_Payments
+        )
+    </select>
+</mapper>

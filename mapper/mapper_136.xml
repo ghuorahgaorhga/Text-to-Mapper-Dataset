@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.book2.mapper.PublicationMapper">
+    <select id="selectPublicationPricesByPublisher_7131d428-b730-42ec-be29-4e581304b8d2" parameterType="java.util.Map" resultType="java.lang.Double">
+        SELECT Price 
+        FROM publication 
+        WHERE Publisher = #{publisher1} 
+        OR Publisher = #{publisher2}
+    </select>
+</mapper>

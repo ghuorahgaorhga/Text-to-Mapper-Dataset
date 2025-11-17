@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandorders.mapper.CustomersEntityMapper">
+    <resultMap id="CustomerWithAddressAndOrdersMap_2ac03029-f9ef-48c1-a2fb-253c4b6c517c" type="com.customersandorders.entity.CustomersEntity">
+        <id column="c_id" property="customerId"/>
+        <result column="c_name" property="customerName"/>
+        <association javaType="com.customersandorders.entity.AddressesEntity" property="address">
+            <id column="a_id" property="addressId"/>
+            <result column="a_details" property="addressDetails"/>
+        </association>
+        <collection ofType="com.customersandorders.entity.CustomerOrdersEntity" property="customerOrdersList">
+            <id column="o_id" property="orderId"/>
+            <result column="o_date" property="orderDate"/>
+            <result column="o_status" property="orderStatusCode"/>
+        </collection>
+    </resultMap>
+    <select id="findCustomersByAddressWithRecentOrders_b61090f1-f3ae-44b8-bf33-07ab86eeb8be" parameterType="map" resultMap="CustomerWithAddressAndOrdersMap_2ac03029-f9ef-48c1-a2fb-253c4b6c517c">
+        SELECT
+            c.customer_id as c_id, c.customer_name as c_name,
+            a.address_id as a_id, a.address_details as a_details,
+            co.order_id as o_id, co.order_date as o_date, co.order_status_code as o_status
+        FROM Customers c
+        JOIN Addresses a ON c.address_id = a.address_id
+        LEFT JOIN Customer_Orders co ON c.customer_id = co.customer_id
+        <where>
+             a.address_details = #{addressDetails}
+            <if test="minOrderDate != null">
+                AND co.order_date &gt;= #{minOrderDate}
+            </if>
+        </where>
+    </select>
+</mapper>

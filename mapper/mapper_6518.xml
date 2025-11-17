@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.schoolfinance.mapper.SchoolMapper">
+    <resultMap id="SchoolResultMap_71aaf612-3a8f-4ac6-a70f-0fad3de903ad" type="com.schoolfinance.entity.SchoolEntity">
+        <id column="School_id" property="schoolId"/>
+        <result column="School_name" property="schoolName"/>
+        <result column="Enrollment" property="enrollment"/>
+        <result column="County" property="county"/>
+    </resultMap>
+
+    <select id="searchSchools_8ffb496a-a963-42b5-b1d8-7bf1786c269d" parameterType="map" resultMap="SchoolResultMap_71aaf612-3a8f-4ac6-a70f-0fad3de903ad">
+        SELECT
+            School_id, School_name, Enrollment, County
+        FROM
+            School
+        <where>
+            <if test="nameFragment != null and nameFragment != ''">
+                School_name LIKE #{nameFragment}
+            </if>
+            <if test="minEnrollment != null">
+                AND Enrollment &gt;= #{minEnrollment}
+            </if>
+        </where>
+        <choose>
+            <when test="sortBy == 'name'">
+                ORDER BY School_name ASC
+            </when>
+            <when test="sortBy == 'enrollment'">
+                ORDER BY Enrollment DESC
+            </when>
+            <otherwise>
+                ORDER BY School_id ASC
+            </otherwise>
+        </choose>
+    </select>
+</mapper>

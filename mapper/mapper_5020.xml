@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.aan1.mapper.AffiliationMapper">
+    
+    
+    <select id="listAffiliations_63be14b9-6fc0-4b27-9941-0b4fe17f1259" resultMap="listAffiliationsMap_a6b96f40-48e4-4a88-bd3c-6517c3aa2fcd">
+        SELECT DISTINCT name, address FROM Affiliation
+    </select>
+    
+
+    <resultMap id="listAffiliationsMap_a6b96f40-48e4-4a88-bd3c-6517c3aa2fcd" type="com.aan1.entity.AffiliationEntity">
+        <result column="name" property="name"/>
+        <result column="address" property="address"/>
+    </resultMap>
+</mapper>

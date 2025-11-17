@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackingsharetransactions.mapper.InvestorsMapper">
+    
+    
+    <select id="selectInvestorsWithMultipleSales_a5528f20-6a6b-4921-b615-31cedb4b2d69" parameterType="java.util.Map" resultMap="selectInvestorsWithMultipleSalesMap_9d09eae4-eb72-402c-bc23-4e17df3eac25">
+        SELECT T2.investor_id ,  T1.Investor_details
+        FROM INVESTORS AS T1
+        JOIN TRANSACTIONS AS T2
+        ON T1.investor_id = T2.investor_id
+        WHERE T2.transaction_type_code = #{transactionTypeCode}
+        GROUP BY T2.investor_id
+        HAVING COUNT(*) &gt;= #{transactionCount}
+    </select>
+    
+
+    <resultMap id="selectInvestorsWithMultipleSalesMap_9d09eae4-eb72-402c-bc23-4e17df3eac25" type="com.trackingsharetransactions.entity.InvestorsEntity">
+        <result column="investor_id" property="investorId"/>
+        <result column="investor_details" property="investorDetails"/>
+    </resultMap>
+</mapper>

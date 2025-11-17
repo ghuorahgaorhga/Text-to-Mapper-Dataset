@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight2.mapper.FlightsEntityMapper">
+    <resultMap id="FlightWithAirlineDetailsResultMap_37a27811-416e-4b15-95da-024f107d2c2b" type="com.flight2.entity.FlightsEntity">
+        <id column="flight_no" property="flightNo"/>
+        <result column="airline_id" property="airline"/>
+        <result column="source_airport" property="sourceAirport"/>
+        <result column="dest_airport" property="destAirport"/>
+        <association javaType="com.flight2.entity.AirlinesEntity" property="airlinesEntity">
+            <id column="al_uid" property="uid"/>
+            <result column="al_name" property="airline"/>
+            <result column="al_abbr" property="abbreviation"/>
+            <result column="al_country" property="country"/>
+        </association>
+    </resultMap>
+
+    <select id="findFlightsBySourceAirport_594d0b3d-69fa-4892-ac2e-86826d0dab67" parameterType="java.lang.String" resultMap="FlightWithAirlineDetailsResultMap_37a27811-416e-4b15-95da-024f107d2c2b">
+        SELECT
+            fl.FlightNo as flight_no,
+            fl.Airline as airline_id,
+            fl.SourceAirport as source_airport,
+            fl.DestAirport as dest_airport,
+            al.uid as al_uid,
+            al.Airline as al_name,
+            al.Abbreviation as al_abbr,
+            al.Country as al_country
+        FROM
+            flights fl
+        JOIN
+            airlines al ON fl.Airline = al.uid
+        WHERE
+            fl.SourceAirport = #{sourceAirportCode}
+    </select>
+</mapper>

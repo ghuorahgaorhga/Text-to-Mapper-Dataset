@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.productcatalog.mapper.CatalogContentsMapper">
+
+   <select id="findDistinctCatalogEntryNames_aa444b07-a285-439f-a1b8-cd76c20f9b46" resultType="java.lang.String">
+      SELECT distinct(catalog_entry_name)
+      FROM catalog_contents
+   </select>
+
+</mapper>

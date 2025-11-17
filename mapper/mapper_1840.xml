@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.assetsmaintenance.mapper.StaffMapper">
+    
+
+  
+    <select id="getStaffWhoRecordedFaultLogButNotContactedEngineer_7bd38af5-9e25-4442-bee3-17c7dacc3c4c" resultMap="getStaffWhoRecordedFaultLogButNotContactedEngineerMap_2af55eae-2551-47b9-9423-0cf577e49f60">
+    SELECT 
+      T1.staff_name, 
+      T1.staff_id 
+    FROM 
+      Staff AS T1 
+    JOIN Fault_Log AS T2 
+      ON T1.staff_id = T2.recorded_by_staff_id 
+    EXCEPT 
+    SELECT 
+      T3.staff_name, 
+      T3.staff_id 
+    FROM 
+      Staff AS T3 
+    JOIN Engineer_Visits AS T4 
+      ON T3.staff_id = T4.contact_staff_id
+  </select>
+    
+
+
+    <resultMap id="getStaffWhoRecordedFaultLogButNotContactedEngineerMap_2af55eae-2551-47b9-9423-0cf577e49f60" type="com.assetsmaintenance.entity.StaffEntity">
+        <result column="staff_name" property="staffName"/>
+        <result column="staff_id" property="staffId"/>
+    </resultMap>
+</mapper>

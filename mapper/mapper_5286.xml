@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bikeracing.mapper.CyclistMapper">
+    
+    
+    <select id="selectCyclistDetails_43b2f01b-67b7-477a-96d4-b6c0d871c0dc" resultMap="selectCyclistDetailsMap_78842a91-26ee-4fb4-961d-3f201cc44aaa">
+        SELECT heat, name, nation FROM cyclist
+    </select>
+    
+
+    <resultMap id="selectCyclistDetailsMap_78842a91-26ee-4fb4-961d-3f201cc44aaa" type="com.bikeracing.entity.CyclistEntity">
+        <result column="heat" property="heat"/>
+        <result column="name" property="name"/>
+        <result column="nation" property="nation"/>
+    </resultMap>
+</mapper>

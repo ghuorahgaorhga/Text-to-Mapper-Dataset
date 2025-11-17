@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wedding.mapper.PeopleMapper">
+    
+
+  
+    <select id="selectMalePeopleWithoutWedding_8b423bb9-e893-4d80-90bd-464bb0e09caf" parameterType="java.lang.String" resultMap="selectMalePeopleWithoutWeddingMap_7f99675e-aa6e-4f9e-9f7b-43dc6e577dc6">
+    SELECT name, age
+    FROM people
+    WHERE is_male = #{isMale}
+      AND people_id NOT IN (
+        SELECT male_id
+        FROM wedding
+      )
+  </select>
+    
+
+
+    <resultMap id="selectMalePeopleWithoutWeddingMap_7f99675e-aa6e-4f9e-9f7b-43dc6e577dc6" type="com.wedding.entity.PeopleEntity">
+        <result column="name" property="name"/>
+        <result column="age" property="age"/>
+    </resultMap>
+</mapper>

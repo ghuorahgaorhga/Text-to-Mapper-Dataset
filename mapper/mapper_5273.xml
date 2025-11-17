@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.realestaterentals.mapper.PropertyPhotosMapper">
+	
+    
+	<select id="countPhotosByProperty_62aee4ac-b956-44d2-ba1d-3ff24e53e5ad" resultMap="countPhotosByPropertyMap_668559e4-ce57-49b7-8041-48cb6531af98">
+        SELECT count(*), property_id
+        FROM Property_Photos
+        GROUP BY property_id
+    </select>
+	
+
+	<resultMap id="countPhotosByPropertyMap_668559e4-ce57-49b7-8041-48cb6531af98" type="java.util.Map">
+		<result column="count(*)" property="photoCount"/>
+		<result column="property_id" property="propertyId"/>
+	</resultMap>
+</mapper>

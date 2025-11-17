@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.game1.mapper.VideoGamesMapper">
+	
+    
+	<select id="selectGameTypeAndCount_f1509f6a-ab55-4099-b06e-b60fca86a97b" resultMap="selectGameTypeAndCountMap_007c5b46-5953-4a9e-8bfc-46762e2b66cc">
+        SELECT gtype, count(*)
+        FROM Video_games
+        GROUP BY gtype
+    </select>
+	
+
+	<resultMap id="selectGameTypeAndCountMap_007c5b46-5953-4a9e-8bfc-46762e2b66cc" type="java.util.Map">
+		<result column="gtype" property="gType"/>
+		<result column="count(*)" property="gameCount"/>
+	</resultMap>
+</mapper>

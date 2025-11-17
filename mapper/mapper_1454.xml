@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.movie1.mapper.ReviewerMapper">
+	
+
+  
+	<select id="getAverageRatingByReviewer_eef4ed60-d7b6-450f-9b9f-3814abae1d04" resultMap="getAverageRatingByReviewerMap_e57d4104-4263-49a5-81b8-43eb510d8208">
+    SELECT T2.name, avg(T1.stars) 
+    FROM Rating AS T1 
+    JOIN Reviewer AS T2 ON T1.rID = T2.rID 
+    GROUP BY T2.name
+  </select>
+	
+
+
+	<resultMap id="getAverageRatingByReviewerMap_e57d4104-4263-49a5-81b8-43eb510d8208" type="java.util.Map">
+		<result column="name" property="name"/>
+		<result column="avg(T1.stars)" property="averageRating"/>
+	</resultMap>
+</mapper>

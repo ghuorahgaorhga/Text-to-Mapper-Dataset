@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wedding.mapper.ChurchMapper">
+    
+  
+    <select id="selectChurchByDateRange_6837014c-adec-406f-b698-c44292b8f532" parameterType="java.util.Map" resultMap="selectChurchByDateRangeMap_d98d5ca1-afd5-47a5-92a3-49c3e48d032f">
+    SELECT organized_by, name 
+    FROM church 
+    WHERE open_date BETWEEN #{startDate} AND #{endDate}
+  </select>
+    
+
+    <resultMap id="selectChurchByDateRangeMap_d98d5ca1-afd5-47a5-92a3-49c3e48d032f" type="com.wedding.entity.ChurchEntity">
+        <result column="organized_by" property="organizedBy"/>
+        <result column="name" property="name"/>
+    </resultMap>
+</mapper>

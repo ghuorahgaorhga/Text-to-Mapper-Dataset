@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.onlineexams.mapper.StudentsMapper">
+    <resultMap id="StudentBaseResultMap_117ede19-f1a1-463c-8bd5-bf0114a277b9" type="com.onlineexams.entity.StudentsEntity">
+        <id column="Student_ID" property="studentId"/>
+        <result column="First_Name" property="firstName"/>
+        <result column="Middle_Name" property="middleName"/>
+        <result column="Last_Name" property="lastName"/>
+        <result column="Gender_MFU" property="genderMfu"/>
+        <result column="Email_Adress" property="emailAdress"/>
+    </resultMap>
+
+    <select id="findStudentsByComplexCriteria_b2de1ed2-91ab-410f-b2be-4a2e7cf96fff" parameterType="map" resultMap="StudentBaseResultMap_117ede19-f1a1-463c-8bd5-bf0114a277b9">
+        SELECT DISTINCT s.*
+        FROM Students s
+        <if test="examName != null and examName != ''">
+            JOIN Student_Answers sa ON s.Student_ID = sa.Student_ID
+            JOIN Exams e ON sa.Exam_ID = e.Exam_ID
+        </if>
+        <where>
+            <if test="lastName != null and lastName != ''">
+                s.Last_Name = #{lastName}
+            </if>
+            <if test="gender != null and gender != ''">
+                AND s.Gender_MFU = #{gender}
+            </if>
+            <if test="examName != null and examName != ''">
+                AND e.Exam_Name = #{examName}
+            </if>
+        </where>
+    </select>
+</mapper>

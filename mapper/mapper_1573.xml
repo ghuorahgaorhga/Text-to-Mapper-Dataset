@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.partyhost.mapper.PartyHostMapper">
+  <select id="getPartyLocationsByHostAge_5059792c-3ad8-465c-9ed9-3f5678b96724" parameterType="java.lang.Integer" resultType="java.lang.String">
+    SELECT T3.Location
+    FROM party_host AS T1
+    JOIN HOST AS T2 ON T1.Host_ID = T2.Host_ID
+    JOIN party AS T3 ON T1.Party_ID = T3.Party_ID
+    WHERE T2.Age &gt; #{age}
+  </select>
+</mapper>

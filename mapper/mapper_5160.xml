@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.art1.mapper.ArtistsMapper">
+	
+    
+	<select id="getOldestArtist_1dbfeda8-3a86-446e-ab03-d56fc1059565" resultMap="getOldestArtistMap_6735cebd-d598-4eb9-9888-7f616b98328f">
+        SELECT fname, deathYear - birthYear
+        FROM artists
+        ORDER BY deathYear - birthYear DESC
+        LIMIT 1
+    </select>
+	
+
+	<resultMap id="getOldestArtistMap_6735cebd-d598-4eb9-9888-7f616b98328f" type="java.util.Map">
+		<result column="fname" property="fname"/>
+		<result column="deathYear - birthYear" property="age"/>
+	</resultMap>
+</mapper>

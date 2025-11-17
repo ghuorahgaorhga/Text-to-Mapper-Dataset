@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.car1.mapper.CarMakersEntityMapper">
+    <resultMap id="MakerWithModelsAndCarsMap_a2601e29-744b-48e8-ad42-e12a9f0ede58" type="com.car1.entity.CarMakersEntity">
+        <id column="maker_id" property="id"/>
+        <result column="maker_name" property="maker"/>
+        <result column="maker_full_name" property="fullName"/>
+        <collection ofType="com.car1.entity.ModelListEntity" property="modelListList">
+            <id column="model_id" property="modelId"/>
+            <result column="model_name" property="model"/>
+            <collection ofType="com.car1.entity.CarNamesEntity" property="carNamesList">
+                <id column="car_make_id" property="makeId"/>
+                <result column="car_make_name" property="make"/>
+                <association javaType="com.car1.entity.CarsDataEntity" property="carsDataEntity">
+                    <id column="car_data_id" property="id"/>
+                    <result column="car_year" property="year"/>
+                    <result column="car_horsepower" property="horsepower"/>
+                </association>
+            </collection>
+        </collection>
+    </resultMap>
+
+    <select id="findMakerDetailsById_480a29b9-39d8-4e9d-a7b1-c09c421c212c" parameterType="java.lang.Integer" resultMap="MakerWithModelsAndCarsMap_a2601e29-744b-48e8-ad42-e12a9f0ede58">
+        SELECT
+            cm.Id as maker_id, cm.Maker as maker_name, cm.FullName as maker_full_name,
+            ml.ModelId as model_id, ml.Model as model_name,
+            cn.MakeId as car_make_id, cn.Make as car_make_name,
+            cd.Id as car_data_id, cd.Year as car_year, cd.Horsepower as car_horsepower
+        FROM
+            car_makers cm
+        LEFT JOIN model_list ml ON cm.Id = ml.Maker
+        LEFT JOIN car_names cn ON ml.Model = cn.Model
+        LEFT JOIN cars_data cd ON cn.MakeId = cd.Id
+        WHERE cm.Id = #{id}
+    </select>
+</mapper>

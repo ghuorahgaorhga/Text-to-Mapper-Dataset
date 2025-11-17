@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocandcollections.mapper.DocumentsInCollectionsMapper">
+	
+  
+	<select id="countCollectionsPerDocument_630673c7-b79a-48b4-865d-a5c80439853e" resultMap="countCollectionsPerDocumentMap_2fca0afc-5b29-4696-837d-ae95761ed2a0">
+    SELECT count(*), T2.Document_Object_ID
+    FROM Collections AS T1
+    JOIN Documents_in_Collections AS T2
+    ON T1.Collection_ID = T2.Collection_ID
+    GROUP BY T2.Document_Object_ID
+  </select>
+	
+
+	<resultMap id="countCollectionsPerDocumentMap_2fca0afc-5b29-4696-837d-ae95761ed2a0" type="java.util.Map">
+		<result column="count(*)" property="collectionCount"/>
+		<result column="Document_Object_ID" property="documentObjectId"/>
+	</resultMap>
+</mapper>

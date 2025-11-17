@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.csu1.mapper.CampusesMapper">
+	
+    
+	<select id="getDegreeCountByCampus_3dd16b0e-cd93-4d2a-a18c-68bf11a23253" parameterType="java.util.Map" resultMap="getDegreeCountByCampusMap_6077bad6-82d4-464a-a6cd-78ad20e2a630">
+        SELECT T1.campus , sum(T2.degrees)
+        FROM campuses AS T1
+        JOIN degrees AS T2 ON T1.id = T2.campus
+        WHERE T1.county = #{county} AND T2.year &gt;= #{year}
+        GROUP BY T1.campus
+    </select>
+	
+
+	<resultMap id="getDegreeCountByCampusMap_6077bad6-82d4-464a-a6cd-78ad20e2a630" type="java.util.Map">
+		<result column="campus" property="campus"/>
+		<result column="sum(T2.degrees)" property="totalDegress"/>
+	</resultMap>
+</mapper>

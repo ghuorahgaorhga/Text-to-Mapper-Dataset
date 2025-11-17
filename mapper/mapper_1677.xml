@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customerdeliveries.mapper.CustomerMapper">
+  <select id="findCustomersNotInCalifornia_e3d4ced1-17f5-40e1-878a-2dd9edcc8dd4" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT customer_name
+    FROM customers
+    EXCEPT
+    SELECT t1.customer_name
+    FROM customers AS t1
+    JOIN customer_addresses AS t2 ON t1.customer_id = t2.customer_id
+    JOIN addresses AS t3 ON t2.address_id = t3.address_id
+    WHERE t3.state_province_county = #{stateProvinceCounty}
+  </select>
+</mapper>

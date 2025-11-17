@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.regionbuilding.mapper.BuildingMapper">
+    <select id="listBuildingNamesOrderedByStories_5c5d3b68-a40d-48c6-926c-1dcf878617e8" resultType="java.lang.String">
+        SELECT Name FROM building ORDER BY Number_of_Stories ASC
+    </select>
+</mapper>

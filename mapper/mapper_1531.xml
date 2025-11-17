@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.inn1.mapper.RoomsMapper">
+	
+  
+	<select id="countRoomsGroupByBedType_9871e707-5263-4727-ad69-3002551e7574" resultMap="countRoomsGroupByBedTypeMap_2cffac4b-2656-4220-8252-3a2a1b77f246">
+    SELECT bedType , count(*)
+    FROM Rooms
+    GROUP BY bedType;
+  </select>
+	
+
+	<resultMap id="countRoomsGroupByBedTypeMap_2cffac4b-2656-4220-8252-3a2a1b77f246" type="java.util.Map">
+		<result column="bedType" property="bedType"/>
+		<result column="count(*)" property="roomsCount"/>
+	</resultMap>
+</mapper>

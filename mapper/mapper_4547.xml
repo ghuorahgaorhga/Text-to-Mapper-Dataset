@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bbcchannels.mapper.ChannelMapper">
+    <select id="getChannelsWithDirectorsOfSpecificAges_e3e6f81f-3ba7-48d0-bc51-fa73fb738ef5" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT t1.name
+        FROM channel AS t1
+        JOIN director_admin AS t2 ON t1.channel_id = t2.channel_id
+        JOIN director AS t3 ON t2.director_id = t3.director_id
+        WHERE t3.age &lt; #{age1}
+        INTERSECT
+        SELECT t1.name
+        FROM channel AS t1
+        JOIN director_admin AS t2 ON t1.channel_id = t2.channel_id
+        JOIN director AS t3 ON t2.director_id = t3.director_id
+        WHERE t3.age &gt; #{age2}
+    </select>
+</mapper>

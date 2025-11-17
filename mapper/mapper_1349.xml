@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.machinerepair.mapper.RepairAssignmentMapper">
+    <select id="selectTechnicianNamesOrderByMachineQualityRank_cf1a2bdc-6b43-4882-8ccc-fa314befcf9b" resultType="java.lang.String">
+        SELECT T3.Name
+        FROM repair_assignment AS T1
+        JOIN machine AS T2 ON T1.machine_id = T2.machine_id
+        JOIN technician AS T3 ON T1.technician_ID = T3.technician_ID
+        ORDER BY T2.quality_rank
+    </select>
+</mapper>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.productsgencharacteristics.mapper.CharacteristicsEntityMapper">
+    <resultMap id="CharacteristicWithTypeResultMap_0ce82b9b-4f78-46fa-8935-0fe20e5bc1d8" type="com.productsgencharacteristics.entity.CharacteristicsEntity">
+        <id column="characteristic_id" property="characteristicId"/>
+        <result column="characteristic_name" property="characteristicName"/>
+        <result column="characteristic_data_type" property="characteristicDataType"/>
+        <association javaType="com.productsgencharacteristics.entity.RefCharacteristicTypesEntity" property="refCharacteristicTypesEntity">
+            <id column="characteristic_type_code" property="characteristicTypeCode"/>
+            <result column="characteristic_type_description" property="characteristicTypeDescription"/>
+        </association>
+    </resultMap>
+
+    <select id="findCharacteristicsBySearchMode_24fe97cd-5933-47ad-957c-01e4e29a708f" parameterType="map" resultMap="CharacteristicWithTypeResultMap_0ce82b9b-4f78-46fa-8935-0fe20e5bc1d8">
+        SELECT
+            c.characteristic_id,
+            c.characteristic_name,
+            c.characteristic_data_type,
+            rct.characteristic_type_code,
+            rct.characteristic_type_description
+        FROM
+            Characteristics c
+        LEFT JOIN
+            Ref_Characteristic_Types rct ON c.characteristic_type_code = rct.characteristic_type_code
+        <where>
+            <choose>
+                <when test="searchMode == 'byType' and searchValue != null and searchValue != ''">
+                    c.characteristic_type_code = #{searchValue}
+                </when>
+                <when test="searchMode == 'byName' and searchValue != null and searchValue != ''">
+                    c.characteristic_name LIKE '%' || #{searchValue} || '%'
+                </when>
+            </choose>
+        </where>
+    </select>
+</mapper>

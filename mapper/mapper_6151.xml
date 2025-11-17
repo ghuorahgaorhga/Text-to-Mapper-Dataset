@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.machinerepair.mapper.RepairMapper">
+    <select id="findRepairsByLaunchDateOrNames_f04fb880-07f9-401b-a538-d73cec4bc6af" parameterType="map" resultType="com.machinerepair.entity.RepairEntity">
+        SELECT
+            repair_ID as repairId,
+            name,
+            Launch_Date as launchDate,
+            Notes as notes
+        FROM
+            repair
+        WHERE
+        <choose>
+            <when test="nameList != null and !nameList.isEmpty()">
+                name IN
+                <foreach close=")" collection="nameList" item="name" open="(" separator=",">
+                    #{name}
+                </foreach>
+            </when>
+            <when test="launchDate != null">
+                Launch_Date = #{launchDate}
+            </when>
+            <otherwise>
+                1 = 1 -- Return all if no specific criteria given
+            </otherwise>
+        </choose>
+    </select>
+</mapper>

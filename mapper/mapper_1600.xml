@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.election.mapper.CountyMapper">
+  <select id="selectAvgPopulation_50e7449a-1cba-4c49-922d-1e68436f2c22" resultType="java.lang.Double">
+    SELECT avg(Population) FROM county
+  </select>
+</mapper>

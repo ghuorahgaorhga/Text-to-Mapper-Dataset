@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vehicledriver.mapper.VehicleMapper">
+    <select id="countDistinctDriversByBuildYear_b956e05a-0822-4b7d-a871-765cc25cf4c3" parameterType="java.lang.Integer" resultType="java.lang.Integer">
+        SELECT count(DISTINCT T1.driver_id) 
+        FROM vehicle_driver AS T1 
+        JOIN vehicle AS T2 ON T1.vehicle_id = T2.vehicle_id 
+        WHERE T2.build_year = #{buildYear}
+    </select>
+</mapper>

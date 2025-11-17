@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.clubleader.mapper.ClubMapper">
+  <select id="selectClubNamesByPattern_a7d3d52b-f8ad-4662-bc67-8fb445a11ff8" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT club_name
+    FROM club
+    WHERE club_name LIKE '%' || #{pattern} || '%'
+  </select>
+</mapper>

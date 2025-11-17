@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sakila1.mapper.StaffMapper">
+
+  <select id="selectAddressByFirstName_d2798ed7-7fbb-449d-91e2-49788ea8f969" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT T2.address
+    FROM staff AS T1
+    JOIN address AS T2 ON T1.address_id = T2.address_id
+    WHERE T1.first_name = #{firstName}
+  </select>
+
+</mapper>

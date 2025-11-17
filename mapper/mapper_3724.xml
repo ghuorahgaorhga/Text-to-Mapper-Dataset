@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.drivingschool.mapper.StaffMapper">
+    
+  
+    <select id="findStaffByCity_5146dced-75a2-44a7-86b5-6fb3691a68bd" parameterType="java.lang.String" resultMap="findStaffByCityMap_6852740f-d51b-4c29-85aa-a49520cafad6">
+    SELECT T2.first_name, T2.last_name
+    FROM Addresses AS T1
+    JOIN Staff AS T2 ON T1.address_id = T2.staff_address_id
+    WHERE T1.city = #{city}
+  </select>
+    
+
+    <resultMap id="findStaffByCityMap_6852740f-d51b-4c29-85aa-a49520cafad6" type="com.drivingschool.entity.StaffEntity">
+        <result column="first_name" property="firstName"/>
+        <result column="last_name" property="lastName"/>
+    </resultMap>
+</mapper>

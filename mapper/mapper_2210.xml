@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.elearning.mapper.CourseAuthorsAndTutorsMapper">
+    <resultMap id="findAuthorsWithMultipleCoursesMap_b5f17427-79eb-495b-94fd-ee33bd715b30" type="com.elearning.entity.CoursesEntity">
+        <result column="author_id" property="authorId"/>
+        <association javaType="com.elearning.entity.CourseAuthorsAndTutorsEntity" property="courseAuthorsAndTutorsEntity">
+            <result column="address_line_1" property="addressLine1"/>
+        </association>
+    </resultMap>
+    <select id="findAuthorsWithMultipleCourses_7523862b-a9c0-4e23-9e95-8c4b7bce79fb" resultMap="findAuthorsWithMultipleCoursesMap_b5f17427-79eb-495b-94fd-ee33bd715b30">
+        SELECT T1.address_line_1, T2.author_id
+        FROM Course_Authors_and_Tutors AS T1
+        JOIN Courses AS T2 ON T1.author_id = T2.author_id
+        GROUP BY T2.author_id
+        HAVING Count(*) &gt;= 2
+    </select>
+</mapper>

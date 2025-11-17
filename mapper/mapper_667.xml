@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.electionrepresentative.mapper.ElectionMapper">
+    <select id="selectRepresentativesLifespanByVotePercent_99e5f057-fc46-4704-bdb9-fec37c639d0f" resultType="java.lang.String">
+        SELECT T2.Lifespan 
+        FROM election AS T1 
+        JOIN representative AS T2 
+        ON T1.Representative_ID = T2.Representative_ID 
+        ORDER BY T1.Vote_Percent DESC
+    </select>
+</mapper>

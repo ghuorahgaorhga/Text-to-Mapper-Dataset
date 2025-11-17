@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.store1.mapper.ArtistMapper">
+    <select id="getAlbumsByArtistNamePattern_1afca2a3-cd90-4a39-9ff1-4ea608205028" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT T2.title 
+        FROM artists AS T1 
+        JOIN albums AS T2 
+        ON T1.id = T2.artist_id 
+        WHERE T1.name LIKE '%'|| #{namePattern} || '%'
+    </select>
+</mapper>

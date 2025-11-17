@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ridingclub.mapper.PlayerMapper">
+    
+    
+    <select id="getPlayerGenderAndOccupation_0169ab33-43ff-44db-94a1-51cb10bef8bf" resultMap="getPlayerGenderAndOccupationMap_1cb760ad-bd54-4c9c-90df-d6401120c2f2">
+        SELECT Gender, Occupation
+        FROM player
+    </select>
+    
+
+    <resultMap id="getPlayerGenderAndOccupationMap_1cb760ad-bd54-4c9c-90df-d6401120c2f2" type="com.ridingclub.entity.PlayerEntity">
+        <result column="Gender" property="gender"/>
+        <result column="Occupation" property="occupation"/>
+    </resultMap>
+</mapper>

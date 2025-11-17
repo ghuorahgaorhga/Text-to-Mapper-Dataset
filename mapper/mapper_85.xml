@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bike1.mapper.StationMapper">
+
+    <select id="getAverageLongitude_ff75fae0-5dd5-4b5e-a416-1842465da0f9" parameterType="java.lang.Integer" resultType="java.lang.Double">
+        SELECT avg(long)
+        FROM station 
+        WHERE id NOT IN (
+            SELECT station_id 
+            FROM status 
+            GROUP BY station_id 
+            HAVING max(bikes_available) &gt; #{bikesAvailable}
+        )
+    </select>
+
+</mapper>

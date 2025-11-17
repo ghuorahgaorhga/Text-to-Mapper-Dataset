@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.localgovtinalabama.mapper.ParticipantsMapper">
+
+    <select id="countByParticipantTypeCode_d7717c77-04f6-4662-8286-1f09b5564340" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT count(*) 
+        FROM participants 
+        WHERE participant_type_code = #{participantTypeCode}
+    </select>
+
+</mapper>

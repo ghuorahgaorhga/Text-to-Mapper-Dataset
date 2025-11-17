@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight1.mapper.AircraftMapper">
+    
+    
+    <select id="getAircraftNamesAndDistances_d32eeade-bb24-47aa-a044-2cca73d2911c" parameterType="java.util.Map" resultMap="getAircraftNamesAndDistancesMap_049618bf-7e7e-475c-ab6c-6469e5a16fad">
+        SELECT T2.name, T2.distance 
+        FROM Certificate AS T1 
+        JOIN Aircraft AS T2 ON T2.aid = T1.aid 
+        WHERE T2.distance &gt; #{distance} 
+        GROUP BY T1.aid 
+        HAVING COUNT(*) &gt;= #{minCertificates} 
+        ORDER BY T2.name
+    </select>
+    
+
+    <resultMap id="getAircraftNamesAndDistancesMap_049618bf-7e7e-475c-ab6c-6469e5a16fad" type="com.flight1.entity.AircraftEntity">
+        <result column="name" property="name"/>
+        <result column="distance" property="distance"/>
+    </resultMap>
+</mapper>

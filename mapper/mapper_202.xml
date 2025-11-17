@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.productcatalog.mapper.CatalogContentsMapper">
+    <select id="selectCatalogEntryNameByNextEntryId_9841f4f2-e0be-496d-bce7-273d70467b2c" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT catalog_entry_name FROM catalog_contents WHERE next_entry_id &gt; #{nextEntryId}
+    </select>
+</mapper>

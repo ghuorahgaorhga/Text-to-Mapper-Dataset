@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.musical.mapper.ActorMapper">
+  <select id="selectCharactersOrderByAgeDesc_681f93e0-9fa9-49d9-b059-57b3db588707" resultType="java.lang.String">
+    SELECT character FROM actor ORDER BY age DESC
+  </select>
+</mapper>

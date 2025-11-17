@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pets1.mapper.StudentEntityMapper">
+    <resultMap id="StudentWithSpecificPetsResultMap_1fa7bc68-4161-4c8d-9ce2-2cd89994a821" type="com.pets1.entity.StudentEntity">
+        <id column="s_stuID" property="stuID"/>
+        <result column="s_lName" property="lName"/>
+        <result column="s_fname" property="fname"/>
+        <collection ofType="com.pets1.entity.PetsEntity" property="petsList">
+            <id column="p_petID" property="petID"/>
+            <result column="p_petType" property="petType"/>
+            <result column="p_pet_age" property="petAge"/>
+        </collection>
+    </resultMap>
+
+    <select id="findStudentsByPetOwnership_70202f13-96aa-4e90-94c8-e5c7bfdb7917" parameterType="map" resultMap="StudentWithSpecificPetsResultMap_1fa7bc68-4161-4c8d-9ce2-2cd89994a821">
+        SELECT
+            s.StuID as s_stuID, s.LName as s_lName, s.Fname as s_fname,
+            p.PetID as p_petID, p.PetType as p_petType, p.pet_age as p_pet_age
+        FROM
+            Student s
+        JOIN
+            Has_Pet hp ON s.StuID = hp.StuID
+        JOIN
+            Pets p ON hp.PetID = p.PetID
+        WHERE
+            s.StuID IN (
+                SELECT DISTINCT hp_inner.StuID
+                FROM Has_Pet hp_inner
+                JOIN Pets p_inner ON hp_inner.PetID = p_inner.PetID
+                WHERE p_inner.PetType = #{petType}
+            )
+        <if test="studentAge != null">
+            AND s.Age &gt; #{studentAge}
+        </if>
+        AND p.PetType = #{petType}
+        ORDER BY s.StuID
+    </select>
+</mapper>

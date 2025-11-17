@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.car1.mapper.CountriesEntityMapper">
+    <resultMap id="CountryWithMakersMap_ae2d6111-c912-4d5b-8913-26b718882f49" type="com.car1.entity.CountriesEntity">
+        <id column="country_id" property="countryId"/>
+        <result column="country_name" property="countryName"/>
+        <collection ofType="com.car1.entity.CarMakersEntity" property="carMakersList">
+            <id column="maker_id" property="id"/>
+            <result column="maker_short_name" property="maker"/>
+            <result column="maker_full_name" property="fullName"/>
+        </collection>
+    </resultMap>
+    
+    <select id="findCountriesAndMakersByNames_4e0bd6fa-0fa6-49c4-b157-a6e5b64cc733" parameterType="map" resultMap="CountryWithMakersMap_ae2d6111-c912-4d5b-8913-26b718882f49">
+        SELECT
+            c.CountryId as country_id,
+            c.CountryName as country_name,
+            cm.Id as maker_id,
+            cm.Maker as maker_short_name,
+            cm.FullName as maker_full_name
+        FROM
+            countries c
+        LEFT JOIN
+            car_makers cm ON c.CountryId = cm.Country
+        WHERE
+            c.CountryName IN
+            <foreach close=")" collection="countryNames" item="name" open="(" separator=",">
+                #{name}
+            </foreach>
+    </select>
+</mapper>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flightcompany.mapper.FlightMapper">
+    <select id="selectDistinctPilots_b6dbecc1-9c30-4e74-baaa-dbc3fb2c5b6d" parameterType="com.flightcompany.entity.AirportEntity" resultType="java.lang.String">
+        SELECT DISTINCT T2.pilot
+        FROM airport AS T1
+        JOIN flight AS T2 ON T1.id = T2.airport_id
+        WHERE T1.country = #{country} OR T1.name = #{name}
+    </select>
+</mapper>

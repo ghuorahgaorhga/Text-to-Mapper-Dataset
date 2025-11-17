@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.filmrank.mapper.FilmMapper">
+
+    <select id="selectStudiosWithAvgGrossAbove_64494204-e291-4c11-966c-c892c32e2063" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT Studio
+        FROM film
+        GROUP BY Studio
+        HAVING avg(Gross_in_dollar) &gt;= #{avgGross}
+    </select>
+
+</mapper>

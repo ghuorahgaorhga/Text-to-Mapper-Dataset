@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cinema.mapper.ScheduleMapper">
+    <resultMap id="ScheduleWithFilmResultMap_35f78125-f434-4fec-a5ab-aa0900296622" type="com.cinema.entity.ScheduleEntity">
+        <result column="cinema_id" property="cinemaId"/>
+        <result column="film_id" property="filmId"/>
+        <result column="schedule_date" property="date"/>
+        <result column="schedule_show_times" property="showTimesPerDay"/>
+        <result column="schedule_price" property="price"/>
+        <association javaType="com.cinema.entity.FilmEntity" property="filmEntity">
+            <id column="film_id" property="filmId"/>
+            <result column="film_title" property="title"/>
+            <result column="film_directed_by" property="directedBy"/>
+        </association>
+    </resultMap>
+
+    <select id="findSchedulesByFilmTitles_8554df77-55ec-4a77-b638-1bdb8840bcb5" parameterType="java.util.List" resultMap="ScheduleWithFilmResultMap_35f78125-f434-4fec-a5ab-aa0900296622">
+        SELECT
+            s.Cinema_ID as cinema_id,
+            s.Film_ID as film_id,
+            s.Date as schedule_date,
+            s.Show_times_per_day as schedule_show_times,
+            s.Price as schedule_price,
+            f.Title as film_title,
+            f.Directed_by as film_directed_by
+        FROM
+            schedule s
+        JOIN
+            film f ON s.Film_ID = f.Film_ID
+        WHERE
+            f.Title IN
+            <foreach close=")" collection="list" item="title" open="(" separator=",">
+                #{title}
+            </foreach>
+    </select>
+</mapper>

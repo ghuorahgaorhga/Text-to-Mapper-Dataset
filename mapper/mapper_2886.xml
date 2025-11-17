@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credramaworkshopgroups.mapper.InvoiceMapper">
+	
+
+  
+	<select id="selectOrderQuantities_b23a9e6b-18a1-4677-b168-4d9103c6366a" resultMap="selectOrderQuantitiesMap_c00f6d76-8265-41d8-8896-927bcc4726ee">
+    SELECT min(Order_Quantity), 
+           avg(Order_Quantity), 
+           max(Order_Quantity) 
+    FROM INVOICES
+  </select>
+	
+
+
+	<resultMap id="selectOrderQuantitiesMap_c00f6d76-8265-41d8-8896-927bcc4726ee" type="java.util.Map">
+		<result column="min(Order_Quantity)" property="minQuantity"/>
+		<result column="avg(Order_Quantity)" property="avgQuantity"/>
+		<result column="max(Order_Quantity)" property="maxQuantity"/>
+	</resultMap>
+</mapper>

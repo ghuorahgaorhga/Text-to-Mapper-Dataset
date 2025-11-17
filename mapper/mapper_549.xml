@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.universitybasketball.mapper.UniversityMapper">
+  <select id="countByLocation_cfdb087e-417b-4cbb-a0b0-77c22eb92c9a" parameterType="java.lang.String" resultType="java.lang.Integer">
+    SELECT count(*) FROM university WHERE LOCATION LIKE #{location}
+  </select>
+</mapper>

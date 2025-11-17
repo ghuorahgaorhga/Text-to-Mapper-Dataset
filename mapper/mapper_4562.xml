@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tvshows.mapper.RadioMapper">
+	
+    
+	<select id="getTransmitterWithChannelCount_0fc300bc-82f6-49f6-97b5-fb0e5706b21e" resultMap="getTransmitterWithChannelCountMap_b783a9a4-59e4-436d-9d2c-12fd08eac8dd">
+        SELECT T2.Transmitter, COUNT(*)
+        FROM city_channel_radio AS T1 
+        JOIN radio AS T2 ON T1.Radio_ID = T2.Radio_ID 
+        GROUP BY T2.Transmitter
+    </select>
+	
+
+	<resultMap id="getTransmitterWithChannelCountMap_b783a9a4-59e4-436d-9d2c-12fd08eac8dd" type="java.util.Map">
+		<result column="Transmitter" property="transmitter"/>
+		<result column="COUNT(*)" property="channelCount"/>
+	</resultMap>
+</mapper>

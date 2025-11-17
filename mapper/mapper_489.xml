@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chinook1.mapper.AlbumMapper">
+    <select id="getAlbumTitlesByGenres_2a3f0e9f-cadb-4b04-adcc-7d337abef130" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT T1.Title
+        FROM Album AS T1
+        JOIN Track AS T2 ON T1.AlbumId = T2.AlbumId
+        JOIN Genre AS T3 ON T2.GenreID = T3.GenreID
+        WHERE T3.Name = #{genre1}
+        INTERSECT
+        SELECT T1.Title
+        FROM Album AS T1
+        JOIN Track AS T2 ON T1.AlbumId = T2.AlbumId
+        JOIN Genre AS T3 ON T2.GenreID = T3.GenreID
+        WHERE T3.Name = #{genre2}
+    </select>
+</mapper>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.address1.mapper.DirectDistanceMapper">
+    
+    
+    <select id="selectMaxDistanceCities_d1af80e6-42f1-4269-98af-836c2c983392" resultMap="selectMaxDistanceCitiesMap_a2f4b3fd-266a-427e-a160-5926249cf25a">
+        SELECT city1_code, city2_code 
+        FROM Direct_distance 
+        ORDER BY distance DESC 
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="selectMaxDistanceCitiesMap_a2f4b3fd-266a-427e-a160-5926249cf25a" type="com.address1.entity.DirectDistanceEntity">
+        <result column="city1_code" property="city1Code"/>
+        <result column="city2_code" property="city2Code"/>
+    </resultMap>
+</mapper>

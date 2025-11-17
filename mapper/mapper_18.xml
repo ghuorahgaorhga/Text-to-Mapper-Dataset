@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.farm.mapper.FarmMapper">
+  <select id="selectTotalHorses_86123e03-6d37-4308-960c-ddd1f61e7b07" resultType="java.lang.Double">
+    SELECT Total_Horses FROM farm ORDER BY Total_Horses ASC
+  </select>
+</mapper>

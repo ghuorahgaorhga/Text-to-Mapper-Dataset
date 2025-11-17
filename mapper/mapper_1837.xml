@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.assetsmaintenance.mapper.MaintenanceContractsMapper">
+	
+    
+    
+    
+	<select id="getAssetsCountPerMaintenanceContract_7aa58811-538f-45b8-948c-8061a102027e" resultMap="getAssetsCountPerMaintenanceContractMap_ae3f6830-7a70-4211-9bc8-defa65cb68df">
+        SELECT count(*), T1.maintenance_contract_id
+        FROM Maintenance_Contracts AS T1 
+        JOIN Assets AS T2 ON T1.maintenance_contract_id = T2.maintenance_contract_id 
+        GROUP BY T1.maintenance_contract_id
+    </select>
+	
+    
+
+
+	<resultMap id="getAssetsCountPerMaintenanceContractMap_ae3f6830-7a70-4211-9bc8-defa65cb68df" type="java.util.Map">
+		<result column="count(*)" property="assetCount"/>
+		<result column="maintenance_contract_id" property="maintenanceContractId"/>
+	</resultMap>
+</mapper>

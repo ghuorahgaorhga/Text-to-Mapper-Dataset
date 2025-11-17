@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vehicledriver.mapper.VehicleMapper">
+    
+  
+    <select id="selectVehicleDetails_4670ca91-e4a8-4328-8975-0817e81b4189" resultMap="selectVehicleDetailsMap_b922b3e7-f50d-4510-b348-5426eff641e7">
+    SELECT build_year, model, builder FROM vehicle
+  </select>
+    
+
+    <resultMap id="selectVehicleDetailsMap_b922b3e7-f50d-4510-b348-5426eff641e7" type="com.vehicledriver.entity.VehicleEntity">
+        <result column="build_year" property="buildYear"/>
+        <result column="model" property="model"/>
+        <result column="builder" property="builder"/>
+    </resultMap>
+</mapper>

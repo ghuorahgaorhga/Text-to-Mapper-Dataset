@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandproductscontacts.mapper.ProductsMapper">
+	
+    
+	<select id="getMinMaxAvgPrice_cd06814e-ba62-4be4-a9f2-f7c58f39586b" resultMap="getMinMaxAvgPriceMap_00f9885f-d064-4419-a9ca-ffb3a027d96e">
+        SELECT min(product_price), max(product_price), avg(product_price)
+        FROM products
+    </select>
+	
+
+	<resultMap id="getMinMaxAvgPriceMap_00f9885f-d064-4419-a9ca-ffb3a027d96e" type="java.util.Map">
+		<result column="min(product_price)" property="minPrice"/>
+		<result column="max(product_price)" property="maxPrice"/>
+		<result column="avg(product_price)" property="avgPrice"/>
+	</resultMap>
+</mapper>

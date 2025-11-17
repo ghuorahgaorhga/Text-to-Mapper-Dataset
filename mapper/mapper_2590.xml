@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.companyoffice.mapper.CompaniesMapper">
+	
+    
+	<select id="selectIndustryAndCompanyCount_c10b2e83-81ce-429d-a14c-552583423bab" resultMap="selectIndustryAndCompanyCountMap_4a6c3606-e7a1-4f5e-8196-f9ae79ee88ff">
+        SELECT Industry,  COUNT(*)
+        FROM Companies 
+        GROUP BY Industry
+    </select>
+	
+
+	<resultMap id="selectIndustryAndCompanyCountMap_4a6c3606-e7a1-4f5e-8196-f9ae79ee88ff" type="java.util.Map">
+		<result column="Industry" property="industry"/>
+		<result column="COUNT(*)" property="companyCount"/>
+	</resultMap>
+</mapper>

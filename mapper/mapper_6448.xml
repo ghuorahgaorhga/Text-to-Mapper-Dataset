@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.museumvisit.mapper.MuseumEntityMapper">
+    <resultMap id="MuseumWithFilteredVisitsResultMap_9d503912-8bcb-4ac5-aa05-476d74720342" type="com.museumvisit.entity.MuseumEntity">
+        <id column="m_museum_id" property="museumId"/>
+        <result column="m_name" property="name"/>
+        <result column="m_num_of_staff" property="numOfStaff"/>
+        <collection ofType="com.museumvisit.entity.VisitEntity" property="visitList">
+            <id column="v_visitor_id" property="visitorId"/>
+            <result column="v_total_spent" property="totalSpent"/>
+            <association javaType="com.museumvisit.entity.VisitorEntity" property="visitorEntity">
+                <id column="vr_id" property="iD"/>
+                <result column="vr_name" property="name"/>
+                <result column="vr_age" property="age"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findMuseumsByStaffAndVisitorAge_8f73b6e0-8d99-428a-a490-94c7f66de639" parameterType="map" resultMap="MuseumWithFilteredVisitsResultMap_9d503912-8bcb-4ac5-aa05-476d74720342">
+        SELECT
+            m.Museum_ID as m_museum_id,
+            m.Name as m_name,
+            m.Num_of_Staff as m_num_of_staff,
+            v.visitor_ID as v_visitor_id,
+            v.Total_spent as v_total_spent,
+            vr.ID as vr_id,
+            vr.Name as vr_name,
+            vr.Age as vr_age
+        FROM
+            museum m
+        LEFT JOIN visit v ON m.Museum_ID = v.Museum_ID
+        LEFT JOIN visitor vr ON v.visitor_ID = vr.ID
+        <where>
+            <if test="minStaff != null">
+                m.Num_of_Staff &gt; #{minStaff}
+            </if>
+            <if test="visitorMinAge != null">
+                AND (vr.Age &gt; #{visitorMinAge} OR vr.Age IS NULL)
+            </if>
+        </where>
+        ORDER BY m.Name
+    </select>
+</mapper>

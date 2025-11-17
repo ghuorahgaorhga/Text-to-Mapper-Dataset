@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.manufactory1.mapper.ProductsMapper">
+    
+
+    
+    <select id="selectProductsByPriceUpper_2a69f28d-8cc2-4a44-83e5-c48f1a9c5e1d" parameterType="java.lang.Double" resultMap="selectProductsByPriceUpperMap_27b1fb85-6096-4101-95b0-b9c7299bf9eb">
+        SELECT name, price
+        FROM products
+        WHERE price &gt;= #{price}
+        ORDER BY price DESC, name ASC
+    </select>
+    
+    
+
+    <resultMap id="selectProductsByPriceUpperMap_27b1fb85-6096-4101-95b0-b9c7299bf9eb" type="com.manufactory1.entity.ProductsEntity">
+        <result column="name" property="name"/>
+        <result column="price" property="price"/>
+    </resultMap>
+</mapper>

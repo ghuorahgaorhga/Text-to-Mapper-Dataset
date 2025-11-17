@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.institutionsports.mapper.InstitutionMapper">
+    <select id="getTotalEnrollmentByCities_9d02c423-96f9-48f6-b0a0-b1121350b245" parameterType="java.util.Map" resultType="java.lang.Double">
+        SELECT SUM(enrollment) FROM institution
+        WHERE city = #{city1} OR city = #{city2}
+    </select>
+</mapper>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.network1.mapper.HighSchoolerMapper">
+    <select id="selectHighSchoolersWithFriendsAndLiked_25eaa04c-0c15-4148-bd88-2d2bb8047abd" resultType="java.lang.Integer">
+        SELECT student_id FROM Friend 
+        INTERSECT 
+        SELECT liked_id FROM Likes
+    </select>
+</mapper>

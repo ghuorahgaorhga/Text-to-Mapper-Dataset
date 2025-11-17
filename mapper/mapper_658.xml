@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.electionrepresentative.mapper.ElectionMapper">
+    
+
+    
+    <select id="listElectionDatesAndVotePercents_7c4fb704-1430-4d84-ac53-ecf543404be1" resultMap="listElectionDatesAndVotePercentsMap_466884df-c46e-482e-993a-5668e9314d5a">
+        SELECT Date, Vote_Percent
+        FROM election
+    </select>
+    
+
+
+    <resultMap id="listElectionDatesAndVotePercentsMap_466884df-c46e-482e-993a-5668e9314d5a" type="com.electionrepresentative.entity.ElectionEntity">
+        <result column="Date" property="date"/>
+        <result column="Vote_Percent" property="votePercent"/>
+    </resultMap>
+</mapper>

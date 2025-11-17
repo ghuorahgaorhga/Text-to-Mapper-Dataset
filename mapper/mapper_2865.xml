@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.device.mapper.ShopMapper">
+    
+
+    
+    <select id="getAllShops_5eb28d18-7bdc-42e3-b466-b43604d72d8d" resultMap="getAllShopsMap_0aa1b52a-ef0f-4a74-9848-94380bb2acf6">
+        SELECT Shop_Name, LOCATION
+        FROM shop 
+        ORDER BY Shop_Name ASC
+    </select>
+    
+
+
+    <resultMap id="getAllShopsMap_0aa1b52a-ef0f-4a74-9848-94380bb2acf6" type="com.device.entity.ShopEntity">
+        <result column="Shop_Name" property="shopName"/>
+        <result column="LOCATION" property="location"/>
+    </resultMap>
+</mapper>

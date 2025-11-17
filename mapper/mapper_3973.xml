@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.car1.mapper.ModelListMapper">
+    
+    
+    <select id="selectAllMakersAndModels_6bb9be75-9fbe-4556-ab09-3cbef3993757" resultMap="selectAllMakersAndModelsMap_76664b57-f267-4447-ac91-2e794493046a">
+        SELECT Maker, Model
+        FROM MODEL_LIST
+    </select>
+    
+
+    <resultMap id="selectAllMakersAndModelsMap_76664b57-f267-4447-ac91-2e794493046a" type="com.car1.entity.ModelListEntity">
+        <result column="Maker" property="maker"/>
+        <result column="Model" property="model"/>
+    </resultMap>
+</mapper>

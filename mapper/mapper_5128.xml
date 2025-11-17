@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.districtspokesman.mapper.DistrictMapper">
+	
+    
+	<select id="getMaxAndAvgArea_f1a55d04-89bb-4901-b763-a119d7f8793b" resultMap="getMaxAndAvgAreaMap_92d87ac1-e0a4-4261-93cd-7b1a8b59717d">
+        SELECT 
+            MAX(area_km),  
+            AVG(area_km) 
+        FROM district
+    </select>
+	
+
+	<resultMap id="getMaxAndAvgAreaMap_92d87ac1-e0a4-4261-93cd-7b1a8b59717d" type="java.util.Map">
+		<result column="MAX(area_km)" property="maxArea"/>
+		<result column="AVG(area_km)" property="avgArea"/>
+	</resultMap>
+</mapper>

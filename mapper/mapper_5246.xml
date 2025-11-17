@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.countrylanguage.mapper.CountryMapper">
+    <select id="selectCountriesWithoutOfficialLanguage_c8b819d6-2658-4d5b-b2d9-c841d3a622b8" resultType="java.lang.String">
+        SELECT name FROM countries 
+        WHERE id NOT IN (
+            SELECT country_id FROM official_languages
+        )
+    </select>
+</mapper>

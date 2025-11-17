@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.art1.mapper.PaintingsMapper">
+    <select id="selectMediumByPaintingID_d3de32b9-247f-4fc1-a508-9718bb992655" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT medium FROM paintings WHERE paintingID = #{paintingID}
+    </select>
+</mapper>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.videogame.mapper.GameMapper">
+    
+    
+    <select id="listGamesOrderedByUnitsSold_e44a8afc-82f9-4780-8bfe-a0e5c965aa64" resultMap="listGamesOrderedByUnitsSoldMap_0f645602-15e2-47f8-9479-7b7556de5c99">
+        SELECT Title, Developers
+        FROM game
+        ORDER BY Units_sold_Millions DESC
+    </select>
+    
+
+    <resultMap id="listGamesOrderedByUnitsSoldMap_0f645602-15e2-47f8-9479-7b7556de5c99" type="com.videogame.entity.GameEntity">
+        <result column="Title" property="title"/>
+        <result column="Developers" property="developers"/>
+    </resultMap>
+</mapper>

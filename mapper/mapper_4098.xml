@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoctemplatemgt.entity.ParagraphsMapper">
+    <select id="selectParagraphDetailsByText_47fe8e9c-88ba-4f27-9381-36ebe29d3d2f" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT other_details
+        FROM paragraphs
+        WHERE paragraph_text LIKE #{paragraphText}
+    </select>
+</mapper>

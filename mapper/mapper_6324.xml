@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.studenttranscriptstracking.mapper.DepartmentsEntityMapper">
+    <resultMap id="DepartmentWithProgramsMap_80435847-37d0-4889-9067-079b16a5debb" type="com.studenttranscriptstracking.entity.DepartmentsEntity">
+        <id column="d_department_id" property="departmentId"/>
+        <result column="d_department_name" property="departmentName"/>
+        <collection ofType="com.studenttranscriptstracking.entity.DegreeProgramsEntity" property="degreeProgramsList">
+            <id column="dp_degree_program_id" property="degreeProgramId"/>
+            <result column="dp_degree_summary_name" property="degreeSummaryName"/>
+            <result column="dp_degree_summary_description" property="degreeSummaryDescription"/>
+        </collection>
+    </resultMap>
+
+    <select id="findDepartmentWithFilteredPrograms_cb19e66d-d894-4ab3-ac73-46c126878b55" parameterType="map" resultMap="DepartmentWithProgramsMap_80435847-37d0-4889-9067-079b16a5debb">
+        SELECT
+            d.department_id as d_department_id,
+            d.department_name as d_department_name,
+            dp.degree_program_id as dp_degree_program_id,
+            dp.degree_summary_name as dp_degree_summary_name,
+            dp.degree_summary_description as dp_degree_summary_description
+        FROM
+            Departments d
+        LEFT JOIN
+            Degree_Programs dp ON d.department_id = dp.department_id
+        WHERE
+            d.department_name = #{departmentName}
+        <if test="programLevel == 'graduate'">
+            AND dp.degree_summary_name IN ('Master', 'PHD')
+        </if>
+    </select>
+</mapper>

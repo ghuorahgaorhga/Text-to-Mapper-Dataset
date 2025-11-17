@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shopmembership.mapper.BranchMapper">
+	
+
+  
+	<select id="selectMinMaxMembershipAmount_dbe73102-1859-40b5-8de7-f670ba582301" parameterType="com.shopmembership.entity.BranchEntity" resultMap="selectMinMaxMembershipAmountMap_3e4f17f1-8f29-48ce-8c10-523ba3d1ba84">
+    SELECT min(membership_amount), max(membership_amount)
+    FROM branch
+    WHERE open_year = #{openYear} OR city = #{city}
+  </select>
+	
+
+
+	<resultMap id="selectMinMaxMembershipAmountMap_3e4f17f1-8f29-48ce-8c10-523ba3d1ba84" type="java.util.Map">
+		<result column="min(membership_amount)" property="minAmount"/>
+		<result column="max(membership_amount)" property="maxAmount"/>
+	</resultMap>
+</mapper>

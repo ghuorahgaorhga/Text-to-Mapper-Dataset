@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.insuranceandeclaims.mapper.PoliciesMapper">
+  <select id="findPolicyTypesWithMoreThanTwoCustomers_f65d9dcf-0bb0-4fbd-963b-832afb4bee4b" resultType="java.lang.String">
+    SELECT policy_type_code 
+    FROM policies 
+    GROUP BY policy_type_code 
+    HAVING count(*) &gt; 2
+  </select>
+</mapper>

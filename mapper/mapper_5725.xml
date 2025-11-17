@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pilotrecord.mapper.AircraftEntityMapper">
+    <resultMap id="BaseAircraftResultMap_e75c3279-f9fa-4fa3-b09f-fd73967a347d" type="com.pilotrecord.entity.AircraftEntity">
+        <id column="Aircraft_ID" property="aircraftId"/>
+        <result column="Order_Year" property="orderYear"/>
+        <result column="Manufacturer" property="manufacturer"/>
+        <result column="Model" property="model"/>
+        <result column="Fleet_Series" property="fleetSeries"/>
+    </resultMap>
+
+    <select id="findAircraftByModels_1ee71000-074f-4a75-b016-971353b7cc46" parameterType="java.util.List" resultMap="BaseAircraftResultMap_e75c3279-f9fa-4fa3-b09f-fd73967a347d">
+        SELECT
+            Aircraft_ID, Order_Year, Manufacturer, Model, Fleet_Series
+        FROM
+            aircraft
+        WHERE
+            Model IN
+        <foreach close=")" collection="list" item="modelName" open="(" separator=",">
+            #{modelName}
+        </foreach>
+    </select>
+</mapper>

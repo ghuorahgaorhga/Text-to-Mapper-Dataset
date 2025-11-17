@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pilot1.mapper.PilotskillsMapper">
+    <select id="countPilotsByAgeRange_2b560580-d903-49d7-bcda-aea57f2bb168" parameterType="java.util.Map" resultType="java.lang.Integer">
+        SELECT COUNT(pilot_name) 
+        FROM pilotskills 
+        WHERE age &gt; #{age1} OR age &lt; #{age2}
+    </select>
+</mapper>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customerdeliveries.mapper.DeliveryRoutesMapper">
+
+    <select id="listAllRoutes_67e9e49e-ca40-4237-a933-66ce66105dfd" resultType="java.lang.String">
+        SELECT route_name 
+        FROM Delivery_Routes 
+        ORDER BY route_name
+    </select>
+
+</mapper>

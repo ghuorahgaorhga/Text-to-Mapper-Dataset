@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chinook1.mapper.CustomerMapper">
+
+  <select id="countCustomersWithEmailDomain_febdd277-c0b4-42b2-8ede-1cfa31aaae39" parameterType="java.lang.String" resultType="java.lang.Integer">
+    SELECT COUNT(*)
+    FROM CUSTOMER
+    WHERE Email LIKE '%' || #{emailDomain} || '%'
+  </select>
+
+</mapper>

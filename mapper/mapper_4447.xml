@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dogkennels.mapper.ProfessionalsMapper">
+    
+    
+    <select id="listProfessionalContacts_53b4ddeb-e741-4f0c-956c-5ac128889438" resultMap="listProfessionalContactsMap_9e629f6e-a313-451a-aff8-2da97ac32114">
+        SELECT email_address,
+               cell_number,
+               home_phone
+        FROM professionals
+    </select>
+    
+
+    <resultMap id="listProfessionalContactsMap_9e629f6e-a313-451a-aff8-2da97ac32114" type="com.dogkennels.entity.ProfessionalsEntity">
+        <result column="email_address" property="emailAddress"/>
+        <result column="cell_number" property="cellNumber"/>
+        <result column="home_phone" property="homePhone"/>
+    </resultMap>
+</mapper>

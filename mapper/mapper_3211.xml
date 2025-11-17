@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dorm1.mapper.StudentMapper">
+    <select id="findMostPopularCityCode_a5bd8d29-0228-4762-a306-e29420e89264" resultType="java.lang.String">
+        SELECT city_code 
+        FROM student 
+        GROUP BY city_code 
+        ORDER BY count(*) DESC 
+        LIMIT 1
+    </select>
+</mapper>

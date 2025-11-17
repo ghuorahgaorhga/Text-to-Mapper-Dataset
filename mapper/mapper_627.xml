@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.climbing.mapper.MountainMapper">
+    <select id="listCountriesWithMultipleMountains_4326892f-274b-4bea-9b2f-6ad40c5b89f5" resultType="java.lang.String">
+        SELECT Country 
+        FROM mountain 
+        GROUP BY Country 
+        HAVING COUNT(*)  &gt;  1
+    </select>
+</mapper>

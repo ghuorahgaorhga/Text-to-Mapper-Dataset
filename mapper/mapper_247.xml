@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight1.mapper.EmployeeMapper">
+    
+  
+    <select id="selectTopEmployeeWithMostCertificates_57fd73b2-f0e9-4889-be0d-eec920cdc035" resultMap="selectTopEmployeeWithMostCertificatesMap_271c6108-86f7-4313-a9eb-5fa162b31c19">
+    SELECT T1.name , T1.salary
+    FROM Employee AS T1 
+    JOIN Certificate AS T2 
+    ON T1.eid = T2.eid 
+    GROUP BY T1.eid 
+    ORDER BY count(*) DESC 
+    LIMIT 1
+  </select>
+    
+
+    <resultMap id="selectTopEmployeeWithMostCertificatesMap_271c6108-86f7-4313-a9eb-5fa162b31c19" type="com.flight1.entity.EmployeeEntity">
+        <result column="name" property="name"/>
+        <result column="salary" property="salary"/>
+    </resultMap>
+</mapper>

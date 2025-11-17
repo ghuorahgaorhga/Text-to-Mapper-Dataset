@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.orchestra.mapper.ConductorMapper">
+    <resultMap id="ConductorWithOrchestraResultMap_d7bb31d6-1494-49a3-9da7-97bfa02dcf7e" type="com.orchestra.entity.ConductorEntity">
+        <id column="c_conductor_id" property="conductorId"/>
+        <result column="c_name" property="name"/>
+        <result column="c_age" property="age"/>
+        <result column="c_nationality" property="nationality"/>
+        <result column="c_year_of_work" property="yearOfWork"/>
+        <association javaType="com.orchestra.entity.OrchestraEntity" property="orchestraEntity">
+            <id column="o_orchestra_id" property="orchestraId"/>
+            <result column="o_orchestra_name" property="orchestra"/>
+            <result column="o_record_company" property="recordCompany"/>
+            <result column="o_year_of_founded" property="yearOfFounded"/>
+        </association>
+    </resultMap>
+
+    <select id="findConductorsWithDetails_c6bd5aaf-e249-43f8-91e5-62f37e202a3a" parameterType="map" resultMap="ConductorWithOrchestraResultMap_d7bb31d6-1494-49a3-9da7-97bfa02dcf7e">
+        SELECT
+            c.Conductor_ID as c_conductor_id,
+            c.Name as c_name,
+            c.Age as c_age,
+            c.Nationality as c_nationality,
+            c.Year_of_Work as c_year_of_work,
+            o.Orchestra_ID as o_orchestra_id,
+            o.Orchestra as o_orchestra_name,
+            o.Record_Company as o_record_company,
+            o.Year_of_Founded as o_year_of_founded
+        FROM
+            conductor c
+        LEFT JOIN
+            orchestra o ON c.Conductor_ID = o.Conductor_ID
+        <where>
+            <if test="nationality != null and nationality != ''">
+                c.Nationality = #{nationality}
+            </if>
+            <if test="minYearsOfWork != null">
+                AND c.Year_of_Work &gt;= #{minYearsOfWork}
+            </if>
+        </where>
+    </select>
+</mapper>

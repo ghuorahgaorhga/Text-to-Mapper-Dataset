@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.architecture.mapper.MillMapper">
+    
+
+  
+    <select id="selectMillsByType_fd65f130-b382-4d71-8f88-bbf7d27a12fe" parameterType="java.lang.String" resultMap="selectMillsByTypeMap_7cc021f9-dda5-4c69-ab25-ca27610995df">
+    SELECT name , built_year
+    FROM mill
+    WHERE type = #{type}
+  </select>
+    
+
+
+    <resultMap id="selectMillsByTypeMap_7cc021f9-dda5-4c69-ab25-ca27610995df" type="com.architecture.entity.MillEntity">
+        <result column="name" property="name"/>
+        <result column="built_year" property="builtYear"/>
+    </resultMap>
+</mapper>

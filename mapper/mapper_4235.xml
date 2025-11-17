@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tvshow.mapper.TvChannelMapper">
+	
+    
+	<select id="countDistinctSeriesAndContent_5e55868e-ed0e-4b01-b40a-091f6bab3de6" resultMap="countDistinctSeriesAndContentMap_7d6d8c79-889a-49f6-8aab-8c98a2c4bf18">
+        SELECT count(DISTINCT series_name),
+               count(DISTINCT content)
+        FROM TV_Channel
+    </select>
+	
+
+	<resultMap id="countDistinctSeriesAndContentMap_7d6d8c79-889a-49f6-8aab-8c98a2c4bf18" type="java.util.Map">
+		<result column="count(DISTINCT series_name)" property="seriesCount"/>
+		<result column="count(DISTINCT content)" property="contentCount"/>
+	</resultMap>
+</mapper>

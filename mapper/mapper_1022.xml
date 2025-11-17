@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gymnast.mapper.PeopleMapper">
+    <select id="countDistinctHometowns_8dda4552-43db-407a-a505-e7e3e90b3fa5" resultType="java.lang.Integer">
+        SELECT COUNT(DISTINCT hometown) FROM people
+    </select>
+</mapper>

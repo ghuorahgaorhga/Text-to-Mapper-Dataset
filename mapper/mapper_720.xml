@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gameinjury.mapper.StadiumMapper">
+    <select id="selectAverageAttendanceByCapacityPercentage_d1321ab6-f703-4553-9dc4-4a065cc91fb9" parameterType="java.lang.Double" resultType="java.lang.Double">
+        SELECT average_attendance FROM stadium WHERE capacity_percentage &gt; #{capacityPercentage}
+    </select>
+</mapper>

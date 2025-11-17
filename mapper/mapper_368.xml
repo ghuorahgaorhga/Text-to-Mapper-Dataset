@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.journalcommittee.mapper.JournalMapper">
+    
+    
+    <select id="getJournalsWithoutEditors_f2c49492-2c40-4ac0-b073-415f6f402c80" resultMap="getJournalsWithoutEditorsMap_8456f653-d74b-4aea-981f-aa0f4d9d9d0c">
+        SELECT date, theme, sales
+        FROM journal
+        EXCEPT
+        SELECT T1.date, T1.theme, T1.sales
+        FROM journal AS T1
+        JOIN journal_committee AS T2
+        ON T1.journal_ID = T2.journal_ID
+    </select>
+    
+
+    <resultMap id="getJournalsWithoutEditorsMap_8456f653-d74b-4aea-981f-aa0f4d9d9d0c" type="com.journalcommittee.entity.JournalEntity">
+        <result column="date" property="date"/>
+        <result column="theme" property="theme"/>
+        <result column="sales" property="sales"/>
+    </resultMap>
+</mapper>

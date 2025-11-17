@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music1.mapper.SongMapper">
+    <select id="findSongIdsWithHigherResolution_7bffcda6-a6ea-4919-8974-d15e439cebfd" parameterType="java.lang.String" resultType="java.lang.Double">
+        SELECT f_id 
+        FROM song 
+        WHERE resolution &gt; (SELECT avg(resolution) 
+                             FROM song 
+                             WHERE genre_is = #{genreIs})
+    </select>
+</mapper>

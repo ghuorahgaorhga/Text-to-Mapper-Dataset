@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yelp.mapper.BusinessMapper">
+    <resultMap id="BusinessBaseResultMap_0a7f1479-12fd-44c4-948c-5d35b4b05cff" type="com.yelp.entity.BusinessEntity">
+        <id column="bid" property="bid"/>
+        <result column="business_id" property="businessId"/>
+        <result column="name" property="name"/>
+        <result column="city" property="city"/>
+        <result column="state" property="state"/>
+        <result column="review_count" property="reviewCount"/>
+        <result column="rating" property="rating"/>
+    </resultMap>
+
+    <select id="findBusinessesByDynamicCriteria_256e9c29-b8c9-47b8-a956-7ef120e842fd" parameterType="map" resultMap="BusinessBaseResultMap_0a7f1479-12fd-44c4-948c-5d35b4b05cff">
+        SELECT
+            bid, business_id, name, city, state, review_count, rating
+        FROM
+            business
+        <where>
+            <if test="city != null and city != ''">
+                city = #{city}
+            </if>
+            <if test="state != null and state != ''">
+                AND state = #{state}
+            </if>
+            <if test="minRating != null">
+                AND rating &gt;= #{minRating}
+            </if>
+            <if test="minReviewCount != null">
+                AND review_count &gt;= #{minReviewCount}
+            </if>
+            <if test="isOpen != null">
+                AND is_open = #{isOpen}
+            </if>
+        </where>
+        <choose>
+            <when test="sortBy == 'rating'">
+                ORDER BY rating DESC
+            </when>
+            <when test="sortBy == 'review_count'">
+                ORDER BY review_count DESC
+            </when>
+            <otherwise>
+                ORDER BY name ASC
+            </otherwise>
+        </choose>
+        LIMIT #{limit}
+    </select>
+</mapper>

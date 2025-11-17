@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college3.mapper.CourseEntityMapper">
+    <resultMap id="CourseWithEnrolledStudentsMap_d6e8b93c-ffff-4c72-a526-26d575be249d" type="com.college3.entity.CourseEntity">
+        <id column="c_cid" property="cID"/>
+        <result column="c_cname" property="cName"/>
+        <result column="c_credits" property="credits"/>
+        <collection ofType="com.college3.entity.StudentEntity" property="studentList">
+            <id column="s_stuid" property="stuID"/>
+            <result column="s_lname" property="lname"/>
+            <result column="s_fname" property="fname"/>
+        </collection>
+    </resultMap>
+
+    <select id="getCourseWithRoster_1238aaf1-a896-4364-8b96-f1b13338b380" parameterType="java.lang.String" resultMap="CourseWithEnrolledStudentsMap_d6e8b93c-ffff-4c72-a526-26d575be249d">
+        SELECT
+            c.CID as c_cid, c.CName as c_cname, c.Credits as c_credits,
+            s.StuID as s_stuid, s.LName as s_lname, s.Fname as s_fname
+        FROM
+            Course c
+        LEFT JOIN Enrolled_in ei ON c.CID = ei.CID
+        LEFT JOIN Student s ON ei.StuID = s.StuID
+        WHERE
+            c.CID = #{cid}
+    </select>
+</mapper>

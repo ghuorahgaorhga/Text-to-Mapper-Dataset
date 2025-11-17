@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.aircraft.mapper.MatchEntityMapper">
+    <resultMap id="MatchWithDetailsResultMap_3f21539c-bbfc-4acb-bf36-4b2ddb3e38c7" type="com.aircraft.entity.MatchEntity">
+        <result column="m_round" property="round"/>
+        <result column="m_location" property="location"/>
+        <result column="m_country" property="country"/>
+        <result column="m_date" property="date"/>
+        <association javaType="com.aircraft.entity.PilotEntity" property="pilotEntity">
+            <id column="p_pilot_id" property="pilotId"/>
+            <result column="p_name" property="name"/>
+            <result column="p_age" property="age"/>
+        </association>
+        <association javaType="com.aircraft.entity.AircraftEntity" property="aircraftEntity">
+            <id column="a_aircraft_id" property="aircraftId"/>
+            <result column="a_aircraft" property="aircraft"/>
+            <result column="a_description" property="description"/>
+        </association>
+    </resultMap>
+
+    <select id="findMatchDetailsByCountryAndPilotName_9b0a540b-a225-42fd-a0e6-a11e6b4fe536" parameterType="map" resultMap="MatchWithDetailsResultMap_3f21539c-bbfc-4acb-bf36-4b2ddb3e38c7">
+        SELECT 
+            m.Round as m_round,
+            m.Location as m_location,
+            m.Country as m_country,
+            m.Date as m_date,
+            p.Pilot_Id as p_pilot_id,
+            p.Name as p_name,
+            p.Age as p_age,
+            a.Aircraft_ID as a_aircraft_id,
+            a.Aircraft as a_aircraft,
+            a.Description as a_description
+        FROM `match` m
+        JOIN `pilot` p ON m.Winning_Pilot = p.Pilot_Id
+        JOIN `aircraft` a ON m.Winning_Aircraft = a.Aircraft_ID
+        <where>
+            <if test="country != null and country != ''">
+                m.Country = #{country}
+            </if>
+            <if test="pilotName != null and pilotName != ''">
+                AND p.Name = #{pilotName}
+            </if>
+        </where>
+    </select>
+</mapper>

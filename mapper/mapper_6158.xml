@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.matchseason.mapper.MatchSeasonEntityMapper">
+    <resultMap id="SeasonDetailResultMap_ddd963c4-163b-4f16-bf06-094f6869a5dc" type="com.matchseason.entity.MatchSeasonEntity">
+        <result column="season" property="season"/>
+        <result column="player" property="player"/>
+        <result column="position" property="position"/>
+        <result column="draft_pick_number" property="draftPickNumber"/>
+        <association javaType="com.matchseason.entity.TeamEntity" property="teamEntity">
+            <id column="team_id" property="teamId"/>
+            <result column="team_name" property="name"/>
+        </association>
+        <association javaType="com.matchseason.entity.CountryEntity" property="countryEntity">
+            <id column="country_id" property="countryId"/>
+            <result column="country_name" property="countryName"/>
+        </association>
+    </resultMap>
+
+    <select id="findSeasonsByCriteria_75426588-b16f-4e58-bd0d-57d663d0caca" parameterType="map" resultMap="SeasonDetailResultMap_ddd963c4-163b-4f16-bf06-094f6869a5dc">
+        SELECT
+            ms.Season, ms.Player, ms.Position, ms.Draft_Pick_Number,
+            t.Team_id, t.Name as team_name,
+            c.Country_id, c.Country_name
+        FROM
+            match_season ms
+        JOIN team t ON ms.Team = t.Team_id
+        JOIN country c ON ms.Country = c.Country_id
+        <where>
+            <if test="teamName != null and teamName != ''">
+                t.Name = #{teamName}
+            </if>
+            <if test="minDraftPick != null">
+                AND ms.Draft_Pick_Number &gt;= #{minDraftPick}
+            </if>
+            <if test="positions != null and !positions.isEmpty()">
+                AND ms.Position IN
+                <foreach close=")" collection="positions" item="pos" open="(" separator=",">
+                    #{pos}
+                </foreach>
+            </if>
+        </where>
+    </select>
+</mapper>

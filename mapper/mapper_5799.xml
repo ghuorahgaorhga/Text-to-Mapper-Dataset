@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cinema.mapper.FilmMapper">
+    <resultMap id="BaseFilmResultMap_8cdfa525-73f4-4c2a-bae9-6f9af4e9f6b1" type="com.cinema.entity.FilmEntity">
+        <id column="Film_ID" property="filmId"/>
+        <result column="Title" property="title"/>
+        <result column="Directed_by" property="directedBy"/>
+        <result column="Original_air_date" property="originalAirDate"/>
+    </resultMap>
+
+    <select id="findFilmsByPriority_edfdefc5-95e2-4961-948b-5bcc1ed2706e" parameterType="map" resultMap="BaseFilmResultMap_8cdfa525-73f4-4c2a-bae9-6f9af4e9f6b1">
+        SELECT
+            Film_ID,
+            Title,
+            Directed_by,
+            Original_air_date
+        FROM film
+        <where>
+            <choose>
+                <when test="director != null and director != ''">
+                    Directed_by = #{director}
+                </when>
+                <when test="titleKeyword != null and titleKeyword != ''">
+                    Title LIKE '%' || #{titleKeyword} || '%'
+                </when>
+                <otherwise>
+                    Directed_by = 'Bill Schreiner'
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

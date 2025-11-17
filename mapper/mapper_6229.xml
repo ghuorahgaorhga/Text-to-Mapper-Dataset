@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.voter1.mapper.AreaCodeStateMapper">
+    <resultMap id="StateWithContestantVotesMap_5c504fd8-2df9-436f-889c-13d365107812" type="com.voter1.entity.AreaCodeStateEntity">
+        <id column="area_code" property="areaCode"/>
+        <result column="state" property="state"/>
+        <collection ofType="com.voter1.entity.VotesEntity" property="votesList">
+            <id column="vote_id" property="voteId"/>
+            <result column="created" property="created"/>
+            <association javaType="com.voter1.entity.ContestantsEntity" property="contestantsEntity">
+                <id column="contestant_number" property="contestantNumber"/>
+                <result column="contestant_name" property="contestantName"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findStateVotesWithContestant_bbee0969-5f28-4bc9-b59b-46e99382aa79" parameterType="java.lang.String" resultMap="StateWithContestantVotesMap_5c504fd8-2df9-436f-889c-13d365107812">
+        SELECT 
+            acs.area_code, acs.state, 
+            v.vote_id, v.created, v.contestant_number, 
+            c.contestant_name
+        FROM AREA_CODE_STATE acs
+        LEFT JOIN VOTES v ON acs.state = v.state
+        LEFT JOIN CONTESTANTS c ON v.contestant_number = c.contestant_number
+        WHERE acs.state = #{state}
+    </select>
+</mapper>

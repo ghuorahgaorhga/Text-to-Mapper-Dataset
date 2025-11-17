@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.address1.mapper.CityMapper">
+	
+    
+	<select id="findNumberOfStudentsInEachCity_903d683e-7850-4659-8d3f-447c274fbe11" resultMap="findNumberOfStudentsInEachCityMap_badfb6d6-b98d-4b9f-8c93-1d6eb0c3bd86">
+        SELECT T1.city_name, count(*)
+        FROM City AS T1
+        JOIN Student AS T2
+        ON T1.city_code = T2.city_code
+        GROUP BY T1.city_code
+    </select>
+	
+
+	<resultMap id="findNumberOfStudentsInEachCityMap_badfb6d6-b98d-4b9f-8c93-1d6eb0c3bd86" type="java.util.Map">
+		<result column="city_name" property="cityName"/>
+		<result column="count(*)" property="studentCount"/>
+	</resultMap>
+</mapper>

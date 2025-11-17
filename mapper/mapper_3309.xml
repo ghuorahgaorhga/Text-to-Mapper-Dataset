@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackingsharetransactions.mapper.InvestorMapper">
+  <select id="selectInvestorIdsWithAtLeastTwoTransactions_0e28b13e-0f45-437a-8882-4e29e3f1b72e" resultType="java.lang.Integer">
+    SELECT T2.investor_id
+    FROM INVESTORS AS T1
+    JOIN TRANSACTIONS AS T2 ON T1.investor_id = T2.investor_id
+    GROUP BY T2.investor_id
+    HAVING COUNT(*) &gt;= 2
+  </select>
+</mapper>

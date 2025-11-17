@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.performanceattendance.mapper.PerformanceMapper">
+    <resultMap id="PerformanceWithMembersResultMap_4c401977-3c4a-417d-a93c-5f18545b848d" type="com.performanceattendance.entity.PerformanceEntity">
+        <id column="p_performance_id" property="performanceId"/>
+        <result column="p_date" property="date"/>
+        <result column="p_host" property="host"/>
+        <collection ofType="com.performanceattendance.entity.MemberAttendanceEntity" property="memberAttendanceList">
+            <association javaType="com.performanceattendance.entity.MemberEntity" property="memberEntity">
+                <id column="m_member_id" property="memberId"/>
+                <result column="m_name" property="name"/>
+            </association>
+        </collection>
+    </resultMap>
+    
+    <select id="findPerformancesByDate_d719bd6c-6606-4531-8d93-b66bb9d643e4" parameterType="map" resultMap="PerformanceWithMembersResultMap_4c401977-3c4a-417d-a93c-5f18545b848d">
+        SELECT
+            p.Performance_ID as p_performance_id,
+            p.Date as p_date,
+            p.Host as p_host,
+            m.Member_ID as m_member_id,
+            m.Name as m_name
+        FROM
+            performance p
+        LEFT JOIN
+            member_attendance ma ON p.Performance_ID = ma.Performance_ID
+        LEFT JOIN
+            member m ON ma.Member_ID = m.Member_ID
+        <where>
+            <choose>
+                <when test="date != null and date != ''">
+                    p.Date = #{date}
+                </when>
+                <when test="host != null and host != ''">
+                    p.Host = #{host}
+                </when>
+                <otherwise>
+                    p.Attendance &gt; 100
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.drivingschool.mapper.StaffMapper">
+	
+    
+	<select id="getCityWithMostStaffs_2e8a0977-0cbd-4b31-9c08-cb25e7a0aaad" resultMap="getCityWithMostStaffsMap_fc4e56cb-78bf-4435-b646-0a6e5a476340">
+        SELECT T1.city,  count(*)
+        FROM Addresses AS T1
+        JOIN Staff AS T2 ON T1.address_id = T2.staff_address_id
+        GROUP BY T1.city
+        ORDER BY count(*) DESC
+        LIMIT 1;
+    </select>
+	
+
+	<resultMap id="getCityWithMostStaffsMap_fc4e56cb-78bf-4435-b646-0a6e5a476340" type="java.util.Map">
+		<result column="city" property="city"/>
+		<result column="count(*)" property="staffCount"/>
+	</resultMap>
+</mapper>

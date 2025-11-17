@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.phone1.mapper.ChipModelMapper">
+    
+    
+    <select id="listAllModelNamesSortedByLaunchYear_6f6efd4e-664d-4463-a222-b26b8a9283f9" resultType="java.lang.String">
+        SELECT model_name
+        FROM chip_model
+        ORDER BY launch_year
+    </select>
+
+</mapper>

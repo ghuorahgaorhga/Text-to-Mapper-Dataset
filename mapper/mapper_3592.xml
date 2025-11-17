@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocsandepenses.mapper.DocumentsMapper">
+	
+
+    
+	<select id="selectProjectDocumentCount_36dd0910-9ba5-402b-afed-b8b2f5de3233" resultMap="selectProjectDocumentCountMap_3525855b-c3e5-4650-9d9b-71da2c92bf53">
+        SELECT project_id , count(*)
+        FROM Documents
+        GROUP BY project_id
+    </select>
+	
+
+
+	<resultMap id="selectProjectDocumentCountMap_3525855b-c3e5-4650-9d9b-71da2c92bf53" type="java.util.Map">
+		<result column="project_id" property="projectId"/>
+		<result column="count(*)" property="documentCount"/>
+	</resultMap>
+</mapper>

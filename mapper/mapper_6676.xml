@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocworkflow.mapper.DocumentMapper">
+    <resultMap id="DocumentBasicResultMap_4dde745b-7cb3-4606-bcfd-9a573dc8d37e" type="com.credocworkflow.entity.DocumentsEntity">
+        <id column="document_id" property="documentId"/>
+        <result column="document_name" property="documentName"/>
+        <result column="author_name" property="authorName"/>
+    </resultMap>
+    
+    <select id="findDocumentsByStaffIds_43b9fc4b-dd19-4b9f-8b35-7affdf37cc69" parameterType="java.util.List" resultMap="DocumentBasicResultMap_4dde745b-7cb3-4606-bcfd-9a573dc8d37e">
+        SELECT DISTINCT
+            d.document_id,
+            d.document_name,
+            d.author_name
+        FROM Documents d
+        JOIN Staff_in_Processes sip ON d.document_id = sip.document_id
+        WHERE sip.staff_id IN
+        <foreach close=")" collection="list" item="staffId" open="(" separator=",">
+            #{staffId}
+        </foreach>
+    </select>
+</mapper>

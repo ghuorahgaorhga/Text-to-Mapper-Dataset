@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ecommerce.mapper.CustomerMapper">
+    <resultMap id="listCustomerDetailsWithPaymentMethodsMap_c2f5e8d9-7a8d-468d-bb57-8b4506796204" type="com.ecommerce.entity.CustomersEntity">
+        <result column="customer_first_name" property="customerFirstName"/>
+        <result column="customer_middle_initial" property="customerMiddleInitial"/>
+        <result column="customer_last_name" property="customerLastName"/>
+        <collection ofType="com.ecommerce.entity.CustomerPaymentMethodsEntity" property="customerPaymentMethodsList">
+            <result column="payment_method_code" property="paymentMethodCode"/>
+        </collection>
+    </resultMap>
+    <select id="listCustomerDetailsWithPaymentMethods_5a35c1cb-ba48-4082-8e22-88a641784f1e" resultMap="listCustomerDetailsWithPaymentMethodsMap_c2f5e8d9-7a8d-468d-bb57-8b4506796204">
+        SELECT 
+            T1.customer_first_name,  
+            T1.customer_middle_initial,  
+            T1.customer_last_name,  
+            T2.payment_method_code 
+        FROM 
+            Customers AS T1 
+        JOIN 
+            Customer_Payment_Methods AS T2 
+        ON 
+            T1.customer_id = T2.customer_id
+    </select>
+</mapper>

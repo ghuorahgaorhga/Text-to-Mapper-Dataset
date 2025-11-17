@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoctemplatemgt.mapper.ParagraphsMapper">
+    <select id="getDocumentIdWithLeastParagraphs_1cb7746e-b255-4fa2-a462-69c7251fcafb" resultType="java.lang.Integer">
+        SELECT document_id
+        FROM Paragraphs
+        GROUP BY document_id
+        ORDER BY count(*) ASC
+        LIMIT 1
+    </select>
+</mapper>

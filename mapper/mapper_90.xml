@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bike1.mapper.TripMapper">
+    <resultMap id="selectTripWithInstallationDateMap_cda08795-c814-4ebf-baf2-f1cd0b92a542" type="com.bike1.entity.TripEntity">
+        <result column="id" property="id"/>
+        <association javaType="com.bike1.entity.StationEntity" property="endStationEntity">
+            <result column="installation_date" property="installationDate"/>
+        </association>
+    </resultMap>
+    <select id="selectTripWithInstallationDate_f11239e7-e20e-4321-bbd1-4254b103e524" parameterType="java.util.Map" resultMap="selectTripWithInstallationDateMap_cda08795-c814-4ebf-baf2-f1cd0b92a542">
+        SELECT T1.id ,  T2.installation_date 
+        FROM trip AS T1 
+        JOIN station AS T2 ON T1.end_station_id  =  T2.id
+        WHERE T1.id = #{tripId} and T2.id = #{stationId}
+    </select>
+</mapper>

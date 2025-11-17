@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.csu1.mapper.CampusesEntityMapper">
+    <resultMap id="CampusWithEnrollmentsMap_8bca0717-053e-4b44-aa52-da928a4d1fa4" type="com.csu1.entity.CampusesEntity">
+        <id column="c_id" property="id"/>
+        <result column="c_campus" property="campus"/>
+        <collection ofType="com.csu1.entity.EnrollmentsEntity" property="enrollmentsList">
+            <result column="e_year" property="year"/>
+            <result column="e_totalEnrollmentAy" property="totalEnrollmentAy"/>
+            <result column="e_fTEAy" property="fTEAy"/>
+        </collection>
+    </resultMap>
+
+    <select id="findCampusEnrollmentsForYears_0781f089-83ad-4bd9-8ec4-27c7594af432" parameterType="map" resultMap="CampusWithEnrollmentsMap_8bca0717-053e-4b44-aa52-da928a4d1fa4">
+        SELECT
+            c.Id as c_id,
+            c.Campus as c_campus,
+            e.Year as e_year,
+            e.TotalEnrollment_AY as e_totalEnrollmentAy,
+            e.FTE_AY as e_fTEAy
+        FROM
+            Campuses c
+        LEFT JOIN
+            enrollments e ON c.Id = e.Campus
+        WHERE
+            c.Id = #{campusId}
+            AND e.Year IN
+        <foreach close=")" collection="years" item="year" open="(" separator=",">
+            #{year}
+        </foreach>
+        ORDER BY e.Year
+    </select>
+</mapper>

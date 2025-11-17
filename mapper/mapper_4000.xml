@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.car1.mapper.CarsDataMapper">
+    <select id="getMaxMPG_3a263228-83f6-4ef7-8b13-d0837c6d3dcc" parameterType="com.car1.entity.CarsDataEntity" resultType="java.lang.String">
+        SELECT MAX(mpg)
+        FROM cars_data
+        WHERE cylinders = #{cylinders}
+           OR year &lt; #{year}
+    </select>
+</mapper>

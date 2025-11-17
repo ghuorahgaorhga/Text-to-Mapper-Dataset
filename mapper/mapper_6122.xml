@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight2.mapper.FlightsEntityMapper">
+    <resultMap id="FlightWithFullAirportDetailsResultMap_c52b97f5-9e4f-4bd0-8b2d-d1f1f07039e4" type="com.flight2.entity.FlightsEntity">
+        <id column="flight_no" property="flightNo"/>
+        <result column="airline_id" property="airline"/>
+        <association javaType="com.flight2.entity.AirportsEntity" property="sourceAirportEntity">
+            <id column="source_airport_code" property="airportCode"/>
+            <result column="source_airport_name" property="airportName"/>
+            <result column="source_city" property="city"/>
+            <result column="source_country" property="country"/>
+        </association>
+        <association javaType="com.flight2.entity.AirportsEntity" property="destAirportEntity">
+            <id column="dest_airport_code" property="airportCode"/>
+            <result column="dest_airport_name" property="airportName"/>
+            <result column="dest_city" property="city"/>
+            <result column="dest_country" property="country"/>
+        </association>
+    </resultMap>
+
+    <select id="findFlightWithSourceAndDestAirports_1a677c13-9148-4b97-bb6f-f2396cb6c84c" parameterType="map" resultMap="FlightWithFullAirportDetailsResultMap_c52b97f5-9e4f-4bd0-8b2d-d1f1f07039e4">
+        SELECT
+            fl.FlightNo as flight_no,
+            fl.Airline as airline_id,
+            src.AirportCode as source_airport_code,
+            src.AirportName as source_airport_name,
+            src.City as source_city,
+            src.Country as source_country,
+            dest.AirportCode as dest_airport_code,
+            dest.AirportName as dest_airport_name,
+            dest.City as dest_city,
+            dest.Country as dest_country
+        FROM
+            flights fl
+        JOIN
+            airports src ON fl.SourceAirport = src.AirportCode
+        JOIN
+            airports dest ON fl.DestAirport = dest.AirportCode
+        WHERE
+            fl.FlightNo = #{flightNo} AND fl.Airline = #{airlineId}
+    </select>
+</mapper>

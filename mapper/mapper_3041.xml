@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shopmembership.mapper.MembershipRegisterMapper">
+	
+  
+	<select id="selectBranchMemberCount_a4bc3412-5de7-4b7a-9405-bd8e1d35261c" parameterType="java.lang.Integer" resultMap="selectBranchMemberCountMap_f47d597f-9011-4668-92d2-bca43075bd5a">
+    SELECT T2.name , count(*)
+    FROM membership_register_branch AS T1 
+    JOIN branch AS T2 
+    ON T1.branch_id = T2.branch_id 
+    WHERE T1.register_year &gt; #{registerYear} 
+    GROUP BY T2.branch_id
+  </select>
+	
+
+	<resultMap id="selectBranchMemberCountMap_f47d597f-9011-4668-92d2-bca43075bd5a" type="java.util.Map">
+		<result column="name" property="name"/>
+		<result column="count(*)" property="branchMemberCount"/>
+	</resultMap>
+</mapper>

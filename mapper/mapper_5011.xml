@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.headphonestore.mapper.StoreMapper">
+  <select id="findStoresWithNoHeadphonesInStock_cb4596ef-277d-425b-871b-23ccd94b58af" resultType="java.lang.String">
+    SELECT name FROM store 
+    WHERE store_id NOT IN (
+      SELECT store_id FROM stock
+    )
+  </select>
+</mapper>

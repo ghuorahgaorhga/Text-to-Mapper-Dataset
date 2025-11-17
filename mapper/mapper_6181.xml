@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.employeehireevaluation.mapper.ShopMapper">
+    <resultMap id="shopWithHiresResultMap_4c93341b-0436-41c7-b39d-5e788407e365" type="com.employeehireevaluation.entity.ShopEntity">
+        <id column="s_shop_id" property="shopId"/>
+        <result column="s_name" property="name"/>
+        <result column="s_location" property="location"/>
+        <result column="s_manager_name" property="managerName"/>
+        <collection ofType="com.employeehireevaluation.entity.HiringEntity" property="hiringList">
+            <result column="h_start_from" property="startFrom"/>
+            <result column="h_is_full_time" property="isFullTime"/>
+            <association javaType="com.employeehireevaluation.entity.EmployeeEntity" property="employeeEntity">
+                <id column="e_employee_id" property="employeeId"/>
+                <result column="e_name" property="name"/>
+                <result column="e_age" property="age"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findShopsByCriteria_5e1bb6ff-fa81-4f51-b910-f7e24c544bfe" parameterType="map" resultMap="shopWithHiresResultMap_4c93341b-0436-41c7-b39d-5e788407e365">
+        SELECT
+            s.Shop_ID as s_shop_id, s.Name as s_name, s.Location as s_location, s.Manager_name as s_manager_name,
+            h.Start_from as h_start_from, h.Is_full_time as h_is_full_time,
+            e.Employee_ID as e_employee_id, e.Name as e_name, e.Age as e_age
+        FROM shop AS s
+        LEFT JOIN hiring AS h ON s.Shop_ID = h.Shop_ID
+        LEFT JOIN employee AS e ON h.Employee_ID = e.Employee_ID
+        <where>
+            <if test="location != null and location != ''">
+                s.Location = #{location}
+            </if>
+            <if test="startFrom != null and startFrom != ''">
+                AND h.Start_from &gt; #{startFrom}
+            </if>
+        </where>
+        ORDER BY s.Name
+    </select>
+</mapper>

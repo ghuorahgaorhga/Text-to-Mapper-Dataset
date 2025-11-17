@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.realestaterentals.mapper.UsersMapper">
+    
+    
+    <select id="selectSellerUsers_f99792f6-39e6-4d5f-b79e-229ba0c58f50" parameterType="java.lang.Integer" resultMap="selectSellerUsersMap_96c661c0-7eaf-4785-b42a-f5bf52f0a03a">
+        SELECT first_name, middle_name, last_name, login_name
+        FROM Users
+        WHERE is_seller = #{isSeller}
+    </select>
+    
+
+    <resultMap id="selectSellerUsersMap_96c661c0-7eaf-4785-b42a-f5bf52f0a03a" type="com.realestaterentals.entity.UsersEntity">
+        <result column="first_name" property="firstName"/>
+        <result column="middle_name" property="middleName"/>
+        <result column="last_name" property="lastName"/>
+        <result column="login_name" property="loginName"/>
+    </resultMap>
+</mapper>

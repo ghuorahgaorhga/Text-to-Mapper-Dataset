@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.phone1.mapper.PhoneEntityMapper">
+    <resultMap id="PhoneDetailsByModelNameMap_7f11c83e-4dc5-4390-87b1-62bf380decea" type="com.phone1.entity.PhoneEntity">
+        <id column="phone_hardware_model_name" property="hardwareModelName"/>
+        <result column="phone_company_name" property="companyName"/>
+        <association javaType="com.phone1.entity.ChipModelEntity" property="chipModelEntity">
+            <id column="chip_model_name" property="modelName"/>
+            <result column="chip_launch_year" property="launchYear"/>
+            <result column="chip_slots" property="slots"/>
+        </association>
+        <association javaType="com.phone1.entity.ScreenModeEntity" property="screenModeEntity">
+            <id column="screen_graphics_mode" property="graphicsMode"/>
+            <result column="screen_pixels" property="pixels"/>
+        </association>
+    </resultMap>
+
+    <select id="findPhoneByHardwareModelName_344803b7-2218-4b43-88a9-5eaeb18af154" parameterType="java.lang.String" resultMap="PhoneDetailsByModelNameMap_7f11c83e-4dc5-4390-87b1-62bf380decea">
+        SELECT
+            p.Hardware_Model_name as phone_hardware_model_name,
+            p.Company_name as phone_company_name,
+            cm.Model_name as chip_model_name,
+            cm.Launch_year as chip_launch_year,
+            cm.Slots as chip_slots,
+            sm.Graphics_mode as screen_graphics_mode,
+            sm.Pixels as screen_pixels
+        FROM
+            phone p
+        LEFT JOIN chip_model cm ON p.chip_model = cm.Model_name
+        LEFT JOIN screen_mode sm ON p.screen_mode = sm.Graphics_mode
+        WHERE
+            p.Hardware_Model_name = #{hwModelName}
+    </select>
+</mapper>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.warehouse1.mapper.BoxesMapper">
+    <select id="findContentsNotInNewYork_16546977-2193-4437-bc3f-272979ab3b08" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT CONTENTS 
+        FROM boxes 
+        EXCEPT 
+        SELECT T1.contents 
+        FROM boxes AS T1 
+        JOIN warehouses AS T2 
+        ON T1.warehouse = T2.code 
+        WHERE T2.location = #{location}
+    </select>
+</mapper>

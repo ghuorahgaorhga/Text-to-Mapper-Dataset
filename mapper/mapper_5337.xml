@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bakery1.mapper.GoodsMapper">
+	
+    
+	<select id="selectMinMaxPriceGroupedByFood_257ed361-6538-41d5-b471-c61ddc6dc0dc" resultMap="selectMinMaxPriceGroupedByFoodMap_9f2f9c73-c2b8-466f-a84e-8ae123039580">
+        SELECT min(price), max(price), food
+        FROM goods
+        GROUP BY food
+        ORDER BY food
+    </select>
+	
+
+	<resultMap id="selectMinMaxPriceGroupedByFoodMap_9f2f9c73-c2b8-466f-a84e-8ae123039580" type="java.util.Map">
+		<result column="min(price)" property="minPrice"/>
+		<result column="max(price)" property="maxPrice"/>
+		<result column="food" property="food"/>
+	</resultMap>
+</mapper>

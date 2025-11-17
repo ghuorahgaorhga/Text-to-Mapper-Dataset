@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sakila1.mapper.FilmCategoryMapper">
+	
+
+    
+	<select id="countFilmsInEachCategory_4cc2612a-ec9e-45f9-9397-22a50ba402ee" resultMap="countFilmsInEachCategoryMap_678af273-3605-49c0-85c2-6ddb69d8035e">
+        SELECT T2.name , T1.category_id, count(*)
+        FROM film_category AS T1 
+        JOIN category AS T2 
+        ON T1.category_id  =  T2.category_id 
+        GROUP BY T1.category_id
+    </select>
+	
+
+
+	<resultMap id="countFilmsInEachCategoryMap_678af273-3605-49c0-85c2-6ddb69d8035e" type="java.util.Map">
+		<result column="name" property="name"/>
+		<result column="category_id" property="categoryId"/>
+		<result column="count(*)" property="filmsCount"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gascompany.mapper.CompanyMapper">
+	
+    
+	<select id="selectMainIndustryAndTotalMarketValue_e4e6731d-775b-490c-9cb4-528a5e1c138c" resultMap="selectMainIndustryAndTotalMarketValueMap_a602bf18-b193-45c2-86ba-2b07de418738">
+        SELECT main_industry, sum(market_value) FROM company GROUP BY main_industry
+    </select>
+	
+
+	<resultMap id="selectMainIndustryAndTotalMarketValueMap_a602bf18-b193-45c2-86ba-2b07de418738" type="java.util.Map">
+		<result column="main_industry" property="mainIndustry"/>
+		<result column="sum(market_value)" property="totalMarketValue"/>
+	</resultMap>
+</mapper>

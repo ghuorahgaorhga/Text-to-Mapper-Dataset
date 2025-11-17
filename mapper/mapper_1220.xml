@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.partypeople.mapper.PartyMapper">
+
+    <select id="getPartiesWithoutMembers_3d404e9f-8b99-4f62-8f76-3c3637023e30" resultType="java.lang.String">
+        SELECT party_name 
+        FROM party 
+        WHERE party_id NOT IN (
+            SELECT party_id 
+            FROM Member
+        )
+    </select>
+
+</mapper>

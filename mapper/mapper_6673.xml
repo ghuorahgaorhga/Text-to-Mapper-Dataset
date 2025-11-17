@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocandcollections.mapper.CollectionsEntityMapper">
+    <select id="findCollectionsBySubsetChoice_9710e228-fb9e-43f3-b6a3-083df5dbe2aa" parameterType="map" resultType="com.credocandcollections.entity.CollectionsEntity">
+        SELECT
+            c.Collection_ID as collectionId,
+            c.Collection_Name as collectionName,
+            c.Collection_Description as collectionDescription
+        FROM Collections c
+        <choose>
+            <when test="subsetName != null and subsetName != ''">
+                JOIN Collection_Subset_Members csm ON c.Collection_ID = csm.Collection_ID
+                JOIN Collection_Subsets cs ON csm.Collection_Subset_ID = cs.Collection_Subset_ID
+                WHERE cs.Collection_Subset_Name = #{subsetName}
+            </when>
+            <when test="namePattern != null and namePattern != ''">
+                WHERE c.Collection_Name LIKE #{namePattern}
+            </when>
+            <otherwise>
+                WHERE 1=0
+            </otherwise>
+        </choose>
+    </select>
+</mapper>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.departmentstore.mapper.StaffMapper">
+    
+  
+    <select id="findStaffWithShortestAssignment_fbf05ea3-50b3-400f-a1e3-d62439401def" resultMap="findStaffWithShortestAssignmentMap_c250a8b6-904c-4262-a194-3ae7499f5fec">
+    SELECT 
+      T1.staff_id, 
+      T1.staff_name 
+    FROM 
+      staff AS T1 
+    JOIN 
+      Staff_Department_Assignments AS T2 
+    ON 
+      T1.staff_id = T2.staff_id 
+    ORDER BY 
+      date_assigned_to - date_assigned_from 
+    LIMIT 1
+  </select>
+    
+
+    <resultMap id="findStaffWithShortestAssignmentMap_c250a8b6-904c-4262-a194-3ae7499f5fec" type="com.departmentstore.entity.StaffEntity">
+        <result column="staff_id" property="staffId"/>
+        <result column="staff_name" property="staffName"/>
+    </resultMap>
+</mapper>

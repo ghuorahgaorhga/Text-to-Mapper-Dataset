@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer2.mapper.PlayerMapper">
+    <select id="selectPlayersByCard_53d45430-ad25-4f30-90e6-642b3026fe37" parameterType="java.lang.String" resultType="java.lang.String">
+      SELECT pName
+      FROM Player
+      WHERE yCard = #{yCard}
+      ORDER BY HS DESC
+    </select>
+  </mapper>

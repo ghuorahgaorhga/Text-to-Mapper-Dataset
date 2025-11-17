@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.perpetrator.mapper.PerpetratorMapper">
+  <select id="selectTallestPerpetratorDate_86f899b4-7ddd-4b6e-b1b2-44b2d4eacc5f" resultType="java.lang.String">
+    SELECT
+      T2.Date
+    FROM
+      people AS T1
+    JOIN
+      perpetrator AS T2
+    ON
+      T1.People_ID = T2.People_ID
+    ORDER BY
+      T1.Height DESC
+    LIMIT 1
+  </select>
+</mapper>

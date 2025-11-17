@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.universityrank.mapper.UniversityMapper">
+    <resultMap id="UniversityWithOverallRankingResultMap_dda8d7fa-1c5c-4d91-9d62-0d1b90b0c02d" type="com.universityrank.entity.UniversityEntity">
+        <id column="u_id" property="universityId"/>
+        <result column="u_name" property="universityName"/>
+        <result column="u_conference" property="homeConference"/>
+        <association javaType="com.universityrank.entity.OverallRankingEntity" property="overallRankingEntity">
+            <result column="or_rank" property="rank"/>
+            <result column="or_reputation" property="reputationPoint"/>
+            <result column="or_research" property="researchPoint"/>
+            <result column="or_total" property="total"/>
+        </association>
+    </resultMap>
+
+    <select id="findUniversitiesByConferenceWithDynamicSort_c3d5666d-cc74-46ff-9161-a32c740f6be5" parameterType="map" resultMap="UniversityWithOverallRankingResultMap_dda8d7fa-1c5c-4d91-9d62-0d1b90b0c02d">
+        SELECT
+            u.University_ID as u_id,
+            u.University_Name as u_name,
+            u.Home_Conference as u_conference,
+            o.Rank as or_rank,
+            o.Reputation_point as or_reputation,
+            o.Research_point as or_research,
+            o.Total as or_total
+        FROM
+            university u
+        JOIN
+            overall_ranking o ON u.University_ID = o.University_ID
+        WHERE
+            u.Home_Conference = #{homeConference}
+        <if test="orderBy != null">
+            ORDER BY
+            <choose>
+                <when test="orderBy == 'reputation'">
+                    o.Reputation_point DESC
+                </when>
+                <when test="orderBy == 'research'">
+                    o.Research_point DESC
+                </when>
+                <otherwise>
+                    o.Total DESC
+                </otherwise>
+            </choose>
+        </if>
+    </select>
+</mapper>

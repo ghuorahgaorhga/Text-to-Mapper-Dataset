@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.world1.mapper.CountryEntityMapper">
+    <resultMap id="CountryWithCapitalCityResultMap_59be6ca1-32a7-4e07-906e-5d9f1f524d1c" type="com.world1.entity.CountryEntity">
+        <id column="country_code" property="code"/>
+        <result column="country_name" property="name"/>
+        <result column="capital_id" property="capital"/>
+        <collection javaType="com.world1.entity.CityEntity" property="cityList">
+            <result column="capital_city_name" property="name"/>
+        </collection>
+    </resultMap>
+
+    <select id="findCountriesByRegionsWithCapitalName_6430ea34-0633-4a0e-8d5b-b1a1d7ca1fed" parameterType="map" resultType="map">
+        SELECT
+            co.Code as country_code,
+            co.Name as country_name,
+            co.Capital as capital_id,
+            ci.Name as capital_city_name
+        FROM
+            country co
+        LEFT JOIN
+            city ci ON co.Capital = ci.ID
+        WHERE co.Region IN
+        <foreach close=")" collection="regions" item="region" open="(" separator=",">
+            #{region}
+        </foreach>
+    </select>
+</mapper>

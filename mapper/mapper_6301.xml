@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trainstation.mapper.StationEntityMapper">
+    <resultMap id="StationWithTrainsResultMap_7794ec45-01e6-492c-abf7-607145e26d73" type="com.trainstation.entity.StationEntity">
+        <id column="station_id" property="stationId"/>
+        <result column="station_name" property="name"/>
+        <result column="station_location" property="location"/>
+        <collection ofType="com.trainstation.entity.TrainEntity" property="trainList">
+            <id column="train_id" property="trainId"/>
+            <result column="train_name" property="name"/>
+            <result column="train_time" property="time"/>
+        </collection>
+    </resultMap>
+
+    <select id="findStationsInLocationsWithTrains_89ca4f10-ef69-4008-980c-ac333157948f" parameterType="java.util.List" resultMap="StationWithTrainsResultMap_7794ec45-01e6-492c-abf7-607145e26d73">
+        SELECT
+            s.Station_ID AS station_id,
+            s.Name AS station_name,
+            s.Location AS station_location,
+            t.Train_ID AS train_id,
+            t.Name AS train_name,
+            t.Time AS train_time
+        FROM
+            station s
+        LEFT JOIN
+            train_station ts ON s.Station_ID = ts.Station_ID
+        LEFT JOIN
+            train t ON ts.Train_ID = t.Train_ID
+        WHERE
+            s.Location IN
+        <foreach close=")" collection="list" item="loc" open="(" separator=",">
+            #{loc}
+        </foreach>
+        ORDER BY s.Location, s.Name, t.Time
+    </select>
+</mapper>

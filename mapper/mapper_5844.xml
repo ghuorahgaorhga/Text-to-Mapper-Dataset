@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ship1.mapper.CaptainMapper">
+    <resultMap id="CaptainWithShipResultMap_2f0e8685-fad1-464b-867d-adb023a13906" type="com.ship1.entity.CaptainEntity">
+        <id column="captain_id" property="captainId"/>
+        <result column="captain_name" property="name"/>
+        <result column="captain_age" property="age"/>
+        <association javaType="com.ship1.entity.ShipEntity" property="shipEntity">
+            <id column="ship_id" property="shipId"/>
+            <result column="ship_name" property="name"/>
+        </association>
+    </resultMap>
+
+    <select id="findCaptainsByDynamicSearch_3bbb5a65-896f-4f67-969b-31b5fa2279bb" parameterType="map" resultMap="CaptainWithShipResultMap_2f0e8685-fad1-464b-867d-adb023a13906">
+        SELECT
+            c.Captain_ID as captain_id,
+            c.Name as captain_name,
+            c.age as captain_age,
+            s.Ship_ID as ship_id,
+            s.Name as ship_name
+        FROM
+            captain c JOIN Ship s ON c.Ship_ID = s.Ship_ID
+        <where>
+            <choose>
+                <when test="searchType == 'name'">
+                    c.Name LIKE #{searchValue}
+                </when>
+                <when test="searchType == 'rank'">
+                    c.Rank = #{searchValue}
+                </when>
+                <otherwise>
+                    AND 1=0
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

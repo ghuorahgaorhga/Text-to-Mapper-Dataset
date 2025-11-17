@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.videogame.mapper.PlatformMapper">
+    <resultMap id="PlatformWithGamesResultMap_8682e801-7247-48c2-b2e8-4dabb7f2124d" type="com.videogame.entity.PlatformEntity">
+        <id column="p_platform_id" property="platformId"/>
+        <result column="p_platform_name" property="platformName"/>
+        <result column="p_market_district" property="marketDistrict"/>
+        <collection ofType="com.videogame.entity.GameEntity" property="gameList">
+            <id column="g_game_id" property="gameId"/>
+            <result column="g_title" property="title"/>
+            <result column="g_release_date" property="releaseDate"/>
+            <result column="g_units_sold" property="unitsSoldMillions"/>
+        </collection>
+    </resultMap>
+
+    <select id="findPlatformsWithGamesByCriteria_135aaff4-84cc-460e-9ae9-3573578cda6f" parameterType="map" resultMap="PlatformWithGamesResultMap_8682e801-7247-48c2-b2e8-4dabb7f2124d">
+        SELECT
+            p.Platform_ID as p_platform_id,
+            p.Platform_name as p_platform_name,
+            p.Market_district as p_market_district,
+            g.Game_ID as g_game_id,
+            g.Title as g_title,
+            g.Release_Date as g_release_date,
+            g.Units_sold_Millions as g_units_sold
+        FROM
+            platform p
+        LEFT JOIN
+            game g ON p.Platform_ID = g.Platform_ID
+        <where>
+            <if test="marketDistrict != null and marketDistrict != ''">
+                p.Market_district = #{marketDistrict}
+            </if>
+            <if test="minUnitsSold != null">
+                AND g.Units_sold_Millions &gt;= #{minUnitsSold}
+            </if>
+        </where>
+        ORDER BY p.Platform_name, g.Units_sold_Millions DESC
+    </select>
+</mapper>

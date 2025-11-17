@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.world1.mapper.CountryMapper">
+	
+    
+	<select id="findGovernmentFormAndTotalPopulationByLifeExpectancy_86adbef8-1803-4b40-bf67-9cdb8e9b4051" parameterType="java.lang.Integer" resultMap="findGovernmentFormAndTotalPopulationByLifeExpectancyMap_b1584b03-38d5-4daa-9d0e-1dec263901d9">
+        SELECT sum(Population), GovernmentForm
+        FROM country
+        GROUP BY GovernmentForm
+        HAVING avg(LifeExpectancy) &gt; #{lifeExpectancyThreshold}
+    </select>
+	
+
+	<resultMap id="findGovernmentFormAndTotalPopulationByLifeExpectancyMap_b1584b03-38d5-4daa-9d0e-1dec263901d9" type="java.util.Map">
+		<result column="sum(Population)" property="totalPopulation"/>
+		<result column="GovernmentForm" property="governmentForm"/>
+	</resultMap>
+</mapper>

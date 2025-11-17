@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.network1.mapper.HighschoolerEntityMapper">
+    <resultMap id="HighschoolerWithFriendsInBatchResultMap_f1231f4e-3b93-4f4a-b927-9d65de9d57dd" type="com.network1.entity.HighschoolerEntity">
+        <id column="h_id" property="iD"/>
+        <result column="h_name" property="name"/>
+        <result column="h_grade" property="grade"/>
+    </resultMap>
+
+    <select id="findHighschoolersByNamesInBatch_f2a128a5-3d20-4b44-bf36-c309725ac9da" parameterType="map" resultMap="HighschoolerWithFriendsInBatchResultMap_f1231f4e-3b93-4f4a-b927-9d65de9d57dd">
+        SELECT
+            ID as h_id,
+            name as h_name,
+            grade as h_grade
+        FROM
+            Highschooler
+        <where>
+            <if test="namesList != null and !namesList.isEmpty()">
+                name IN
+                <foreach close=")" collection="namesList" item="nameItem" open="(" separator=",">
+                    #{nameItem}
+                </foreach>
+            </if>
+        </where>
+    </select>
+</mapper>

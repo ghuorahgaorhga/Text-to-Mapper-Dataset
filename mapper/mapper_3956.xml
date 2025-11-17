@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.car1.mapper.ContinentsMapper">
+	
+    
+	<select id="countCountriesPerContinent_aba9a35c-c660-4938-b56d-077d3d055ac7" resultMap="countCountriesPerContinentMap_3f045a9d-ff67-4c41-946e-35f38c1224a0">
+        SELECT T1.ContId, T1.Continent, count(*)
+        FROM CONTINENTS AS T1
+        JOIN COUNTRIES AS T2 ON T1.ContId = T2.Continent
+        GROUP BY T1.ContId
+    </select>
+	
+
+	<resultMap id="countCountriesPerContinentMap_3f045a9d-ff67-4c41-946e-35f38c1224a0" type="java.util.Map">
+		<result column="ContId" property="ContId"/>
+		<result column="Continent" property="Continent"/>
+		<result column="count(*)" property="contCount"/>
+	</resultMap>
+</mapper>

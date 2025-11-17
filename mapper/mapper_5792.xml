@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackinggrantsforresearch.mapper.OrganisationsMapper">
+    <resultMap id="organisationWithProjectsAndStaffMap_54b45291-3a35-4189-afa0-c9b652789bea" type="com.trackinggrantsforresearch.entity.OrganisationsEntity">
+        <id column="org_id" property="organisationId"/>
+        <result column="org_details" property="organisationDetails"/>
+        <collection ofType="com.trackinggrantsforresearch.entity.ProjectsEntity" property="projectsList">
+            <id column="proj_id" property="projectId"/>
+            <result column="proj_details" property="projectDetails"/>
+            <collection ofType="com.trackinggrantsforresearch.entity.ProjectStaffEntity" property="projectStaffList">
+                <result column="staff_id" property="staffId"/>
+                <result column="role_code" property="roleCode"/>
+                <result column="date_from" property="dateFrom"/>
+            </collection>
+        </collection>
+    </resultMap>
+
+    <select id="findOrgsWithProjectsAndStaffByRole_28103a33-37db-4eed-a839-b72518891466" parameterType="map" resultMap="organisationWithProjectsAndStaffMap_54b45291-3a35-4189-afa0-c9b652789bea">
+        SELECT
+            o.organisation_id AS org_id,
+            o.organisation_details AS org_details,
+            p.project_id AS proj_id,
+            p.project_details AS proj_details,
+            ps.staff_id,
+            ps.role_code,
+            ps.date_from
+        FROM
+            Organisations o
+        LEFT JOIN Projects p ON o.organisation_id = p.organisation_id
+        LEFT JOIN Project_Staff ps ON p.project_id = ps.project_id
+        <where>
+            <if test="organisationType != null and organisationType != ''">
+                o.organisation_type = #{organisationType}
+            </if>
+            <if test="roleCode != null and roleCode != ''">
+                AND ps.role_code = #{roleCode}
+            </if>
+        </where>
+        ORDER BY o.organisation_id, p.project_id
+    </select>
+</mapper>

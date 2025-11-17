@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.activity1.mapper.FacultyMapper">
+    <resultMap id="FacultyWithActivitiesResultMap_6f766a38-deff-482f-b38f-9239f4879165" type="com.activity1.entity.FacultyEntity">
+        <id column="f_fac_id" property="facID"/>
+        <result column="f_lname" property="lname"/>
+        <result column="f_fname" property="fname"/>
+        <result column="f_rank" property="rank"/>
+        <collection ofType="com.activity1.entity.ActivityEntity" property="activityList">
+            <id column="a_actid" property="actid"/>
+            <result column="a_name" property="activityName"/>
+        </collection>
+    </resultMap>
+
+    <select id="findFacultyInBatchWithActivities_0087547e-a874-4455-ac1f-ed1c1ba0546d" parameterType="java.util.List" resultMap="FacultyWithActivitiesResultMap_6f766a38-deff-482f-b38f-9239f4879165">
+        SELECT
+            f.FacID AS f_fac_id, f.Lname AS f_lname, f.Fname AS f_fname, f.Rank AS f_rank,
+            a.actid AS a_actid, a.activity_name AS a_name
+        FROM Faculty f
+        LEFT JOIN Faculty_Participates_in fpi ON f.FacID = fpi.FacID
+        LEFT JOIN Activity a ON fpi.actid = a.actid
+        WHERE f.FacID IN
+        <foreach close=")" collection="list" item="id" open="(" separator=",">
+            #{id}
+        </foreach>
+    </select>
+</mapper>

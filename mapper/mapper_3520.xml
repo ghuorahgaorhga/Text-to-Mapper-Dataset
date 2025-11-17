@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cityrecord.mapper.MatchMapper">
+	
+  
+	<select id="getMatchCountByCompetition_61d94e31-01d2-4f5a-9a52-0b2451ac5c10" resultMap="getMatchCountByCompetitionMap_aa4ef32f-461a-4732-ae4b-16c6f6a4c893">
+    SELECT count(*), Competition
+    FROM MATCH 
+    GROUP BY Competition
+  </select>
+	
+
+	<resultMap id="getMatchCountByCompetitionMap_aa4ef32f-461a-4732-ae4b-16c6f6a4c893" type="java.util.Map">
+		<result column="count(*)" property="matchCount"/>
+		<result column="Competition" property="competiton"/>
+	</resultMap>
+</mapper>

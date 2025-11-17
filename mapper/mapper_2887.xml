@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credramaworkshopgroups.mapper.InvoicesMapper">
+  <select id="getDistinctPaymentMethodCodes_a1083d17-713a-49c7-b6d9-55827243c73e" resultType="java.lang.String">
+    SELECT DISTINCT payment_method_code FROM INVOICES
+  </select>
+</mapper>

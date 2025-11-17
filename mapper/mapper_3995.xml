@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.car1.mapper.CountriesMapper">
+  <select id="countCountriesWithMoreThanTwoCarMakers_1455591f-6bb7-4528-99cc-e453e5f6a6f2" resultType="java.lang.Integer">
+    SELECT COUNT(*) 
+    FROM countries AS t1 
+    JOIN car_makers AS t2 ON t1.countryid = t2.country 
+    GROUP BY t1.countryid 
+    HAVING COUNT(*) &gt; 2
+  </select>
+</mapper>

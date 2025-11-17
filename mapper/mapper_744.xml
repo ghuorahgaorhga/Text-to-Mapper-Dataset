@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer1.mapper.PlayerMapper">
+    <select id="getPlayerIdsByHeightAndRating_ee19968b-3599-4d2c-9caf-cd63aa6aef6c" parameterType="java.util.Map" resultType="java.lang.Integer">
+        SELECT p.player_api_id
+        FROM Player p
+        WHERE p.height &gt;= #{height}
+        INTERSECT 
+        SELECT pa.player_api_id
+        FROM Player_Attributes pa
+        WHERE pa.overall_rating &gt; #{overallRating}
+    </select>
+</mapper>

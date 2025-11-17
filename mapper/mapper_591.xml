@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.matchseason.mapper.PlayerMapper">
+    
+    
+    <select id="selectPlayersAndYearsPlayed_2b398b6c-4992-44af-87a3-15bb1fda9ee7" resultMap="selectPlayersAndYearsPlayedMap_9c16a0de-4f73-4d70-9451-68b974555f44">
+        SELECT Player , Years_Played FROM player
+    </select>
+    
+
+    <resultMap id="selectPlayersAndYearsPlayedMap_9c16a0de-4f73-4d70-9451-68b974555f44" type="com.matchseason.entity.PlayerEntity">
+        <result column="Player" property="player"/>
+        <result column="Years_Played" property="yearsPlayed"/>
+    </resultMap>
+</mapper>

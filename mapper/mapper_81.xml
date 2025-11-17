@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mappers.StationMapper">
+    
+
+  
+    <select id="getStations_67235b28-eb16-47f2-9a59-568b4e9fd651" parameterType="java.util.Map" resultMap="getStationsMap_bfb978f0-5b62-46ce-b51b-58a55a09302e">
+    SELECT T1.name, T1.id
+    FROM station AS T1
+    JOIN status AS T2 ON T1.id = T2.station_id
+    GROUP BY T2.station_id
+    HAVING avg(T2.bikes_available) &gt; #{averageBikes}
+    UNION
+    SELECT name, id
+    FROM station
+    WHERE installation_date LIKE #{installationDate}
+  </select>
+    
+
+
+    <resultMap id="getStationsMap_bfb978f0-5b62-46ce-b51b-58a55a09302e" type="com.bike1.entity.StationEntity">
+        <result column="name" property="name"/>
+        <result column="id" property="id"/>
+    </resultMap>
+</mapper>

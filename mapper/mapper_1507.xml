@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.countypublicsafety.mapper.CountyPublicSafetyMapper">
+    <select id="getMostSharedLocation_941650d2-a3a1-4310-9470-363f59e434ed" resultType="java.lang.String">
+        SELECT LOCATION
+        FROM county_public_safety
+        GROUP BY LOCATION
+        ORDER BY COUNT(*) DESC
+        LIMIT 1
+    </select>
+</mapper>

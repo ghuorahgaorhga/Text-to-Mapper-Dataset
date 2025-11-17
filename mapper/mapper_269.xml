@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.allergy1.mapper.StudentMapper">
+    <select id="getAdvisor_b6ad8ad0-e4f1-4c0d-90c5-3d653ac9075f" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT Advisor 
+        FROM Student 
+        WHERE StuID = #{stuID}
+    </select>
+</mapper>

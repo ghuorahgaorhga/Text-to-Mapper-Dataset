@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.baseball1.mapper.TeamMapper">
+
+    <select id="selectTeamWithLeastAttendanceIn1980_a2982f93-cb15-4e57-bf2a-0b0aa8a7f5d9" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT T2.name 
+        FROM home_game AS T1 
+        JOIN team AS T2 ON T1.team_id = T2.team_id_br 
+        WHERE T1.year = #{year} 
+        ORDER BY T1.attendance ASC 
+        LIMIT 1
+    </select>
+
+</mapper>

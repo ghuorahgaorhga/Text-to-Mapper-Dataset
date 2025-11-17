@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.art1.mapper.PaintingsMapper">
+    <select id="findPaintingIdsOlderThanLocation_77966701-6ec6-42cc-812f-8d109b62043a" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT paintingID FROM paintings 
+        WHERE YEAR &lt; 
+        (SELECT max(YEAR) FROM paintings WHERE LOCATION = #{location})
+    </select>
+</mapper>

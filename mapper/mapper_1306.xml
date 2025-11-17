@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.formula1.mapper.DriversMapper">
+    
+    
+    <select id="getDriverWithLongestLaptime_d64cd6e1-b754-4a5c-b592-51df0000c8f5" resultMap="getDriverWithLongestLaptimeMap_04877846-3390-43a0-bcf2-c5b998237a57">
+        SELECT T1.driverid, T1.surname 
+        FROM drivers AS T1 
+        JOIN laptimes AS T2 ON T1.driverid = T2.driverid 
+        ORDER BY T2.milliseconds DESC 
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="getDriverWithLongestLaptimeMap_04877846-3390-43a0-bcf2-c5b998237a57" type="com.formula1.entity.DriversEntity">
+        <result column="driverid" property="driverId"/>
+        <result column="surname" property="surname"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shopmembership.mapper.BranchMapper">
+    <resultMap id="BranchWithFilteredPurchasesResult_ea47248f-a5c4-40f6-b5b6-d74bf0b7692e" type="com.shopmembership.entity.BranchEntity">
+        <id column="b_branch_id" property="branchId"/>
+        <result column="b_name" property="name"/>
+        <result column="b_open_year" property="openYear"/>
+        <collection ofType="com.shopmembership.entity.PurchaseEntity" property="purchaseList">
+            <result column="p_year" property="year"/>
+            <result column="p_total_pounds" property="totalPounds"/>
+            <result column="p_member_id" property="memberId"/>
+        </collection>
+    </resultMap>
+
+    <select id="findBranchesAndPurchasesByCriteria_7f5e1a3a-355f-4d3d-b503-95eebffa91f7" parameterType="map" resultMap="BranchWithFilteredPurchasesResult_ea47248f-a5c4-40f6-b5b6-d74bf0b7692e">
+        SELECT
+            b.Branch_ID as b_branch_id,
+            b.Name as b_name,
+            b.Open_year as b_open_year,
+            p.Year as p_year,
+            p.Total_pounds as p_total_pounds,
+            p.Member_ID as p_member_id
+        FROM
+            branch b
+        LEFT JOIN
+            purchase p ON b.Branch_ID = p.Branch_ID
+        <where>
+            <if test="openYear != null and openYear != ''">
+                b.Open_year &gt; #{openYear}
+            </if>
+            <if test="purchaseYears != null and !purchaseYears.isEmpty()">
+                AND p.Year IN
+                <foreach close=")" collection="purchaseYears" item="year" open="(" separator=",">
+                    #{year}
+                </foreach>
+            </if>
+        </where>
+    </select>
+</mapper>

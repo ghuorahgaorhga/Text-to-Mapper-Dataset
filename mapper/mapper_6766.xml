@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer3.mapper.PlayerMapper">
+    <resultMap id="PlayerWithClubResultMap_796f69f2-7523-4d76-a019-f49d2062f1a4" type="com.soccer3.entity.PlayerEntity">
+        <id column="player_id" property="playerId"/>
+        <result column="player_name" property="name"/>
+        <result column="country" property="country"/>
+        <result column="earnings" property="earnings"/>
+        <result column="wins_count" property="winsCount"/>
+        <association javaType="com.soccer3.entity.ClubEntity" property="clubEntity">
+            <id column="club_id" property="clubId"/>
+            <result column="club_name" property="name"/>
+            <result column="manager" property="manager"/>
+        </association>
+    </resultMap>
+
+    <select id="findPlayersByDynamicCriteria_e9612c3a-e5be-431f-b9a6-2e88a3e7f595" parameterType="map" resultMap="PlayerWithClubResultMap_796f69f2-7523-4d76-a019-f49d2062f1a4">
+        SELECT
+            p.Player_ID as player_id,
+            p.Name as player_name,
+            p.Country as country,
+            p.Earnings as earnings,
+            p.Wins_count as wins_count,
+            c.Club_ID as club_id,
+            c.Name as club_name,
+            c.Manager as manager
+        FROM
+            player p
+        JOIN
+            club c ON p.Club_ID = c.Club_ID
+        <where>
+            <if test="country != null and country != ''">
+                p.Country = #{country}
+            </if>
+            <if test="minEarnings != null">
+                AND p.Earnings &gt;= #{minEarnings}
+            </if>
+        </where>
+        ORDER BY p.Earnings DESC
+    </select>
+</mapper>

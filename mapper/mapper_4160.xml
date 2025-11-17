@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wta1.mapper.MatchesMapper">
+    
+    
+    <select id="findMatchWithGreatestMinutes_fdd36dbf-8564-4a71-93d1-51a8d3c33548" resultMap="findMatchWithGreatestMinutesMap_92d94315-04d7-4bf9-afa9-3992fd8ed1a9">
+        SELECT winner_name , loser_name FROM matches ORDER BY minutes DESC LIMIT 1
+    </select>
+    
+
+    <resultMap id="findMatchWithGreatestMinutesMap_92d94315-04d7-4bf9-afa9-3992fd8ed1a9" type="com.wta1.entity.MatchesEntity">
+        <result column="winner_name" property="winnerName"/>
+        <result column="loser_name" property="loserName"/>
+    </resultMap>
+</mapper>

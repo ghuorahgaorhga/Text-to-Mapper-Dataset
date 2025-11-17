@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.warehouse1.mapper.BoxesMapper">
+	
+    
+	<select id="findTotalValueAndCountByContents_f7c1561d-f0bb-4a7b-a08d-d6658631583a" resultMap="findTotalValueAndCountByContentsMap_0e8e1ffd-215d-4bee-a6c8-c7b11816f872">
+        SELECT sum(value), count(*), CONTENTS
+        FROM boxes
+        GROUP BY CONTENTS
+    </select>
+	
+
+	<resultMap id="findTotalValueAndCountByContentsMap_0e8e1ffd-215d-4bee-a6c8-c7b11816f872" type="java.util.Map">
+		<result column="sum(value)" property="totalValue"/>
+		<result column="count(*)" property="boxCount"/>
+		<result column="CONTENTS" property="contents"/>
+	</resultMap>
+</mapper>

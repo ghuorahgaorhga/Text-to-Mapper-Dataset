@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.behaviormonitoring.mapper.TeachersMapper">
+  <select id="findTeachersNotInDetention_41a0308a-c93e-4287-968a-2cbab6ec7f76" resultType="java.lang.String">
+    SELECT last_name 
+    FROM Teachers 
+    EXCEPT 
+    SELECT T1.last_name 
+    FROM Teachers AS T1 
+    JOIN Detention AS T2 
+    ON T1.teacher_id = T2.teacher_id
+  </select>
+</mapper>

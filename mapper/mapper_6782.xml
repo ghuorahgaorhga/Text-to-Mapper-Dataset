@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vehicledriver.mapper.DriverMapper">
+    <resultMap id="DriverWithVehiclesResultMap_e1fe312d-c601-47b5-9a4b-277485980e1a" type="com.vehicledriver.entity.DriverEntity">
+        <id column="d_driver_id" property="driverId"/>
+        <result column="d_name" property="name"/>
+        <result column="d_citizenship" property="citizenship"/>
+        <result column="d_racing_series" property="racingSeries"/>
+        <collection ofType="com.vehicledriver.entity.VehicleEntity" property="vehicleList">
+            <id column="v_vehicle_id" property="vehicleId"/>
+            <result column="v_model" property="model"/>
+            <result column="v_build_year" property="buildYear"/>
+            <result column="v_top_speed" property="topSpeed"/>
+            <result column="v_power" property="power"/>
+        </collection>
+    </resultMap>
+
+    <select id="findDriverWithVehiclesById_78cbd32a-e08e-41e8-bedd-828dcff275bd" parameterType="java.lang.Integer" resultMap="DriverWithVehiclesResultMap_e1fe312d-c601-47b5-9a4b-277485980e1a">
+        SELECT
+            d.Driver_ID as d_driver_id,
+            d.Name as d_name,
+            d.Citizenship as d_citizenship,
+            d.Racing_Series as d_racing_series,
+            v.Vehicle_ID as v_vehicle_id,
+            v.Model as v_model,
+            v.Build_Year as v_build_year,
+            v.Top_Speed as v_top_speed,
+            v.Power as v_power
+        FROM
+            driver d
+        LEFT JOIN vehicle_driver vd ON d.Driver_ID = vd.Driver_ID
+        LEFT JOIN vehicle v ON vd.Vehicle_ID = v.Vehicle_ID
+        WHERE
+            d.Driver_ID = #{driverId}
+    </select>
+</mapper>

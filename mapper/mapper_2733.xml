@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.aircraft.mapper.PilotMapper">
+  <select id="selectPilotsByAge_7782b8f6-a2fe-4546-a831-72619072faf4" parameterType="java.lang.Integer" resultType="java.lang.String">
+    SELECT Name FROM pilot WHERE Age &gt;= #{age}
+  </select>
+</mapper>

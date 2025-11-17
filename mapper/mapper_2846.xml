@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer2.mapper.CollegeMapper">
+    
+  
+    <select id="selectCollegesWithAcceptedStudents_e76afaf8-e0fa-433c-a580-0eab6d96f424" parameterType="java.lang.String" resultMap="selectCollegesWithAcceptedStudentsMap_9a1786aa-8037-43db-af0c-7de9f972ec7f">
+    SELECT DISTINCT T1.state, T1.enr 
+    FROM college AS T1 
+    JOIN tryout AS T2 
+    ON T1.cName = T2.cName
+    WHERE T2.decision = #{decision} 
+  </select>
+    
+
+    <resultMap id="selectCollegesWithAcceptedStudentsMap_9a1786aa-8037-43db-af0c-7de9f972ec7f" type="com.soccer2.entity.CollegeEntity">
+        <result column="state" property="state"/>
+        <result column="enr" property="enr"/>
+    </resultMap>
+</mapper>

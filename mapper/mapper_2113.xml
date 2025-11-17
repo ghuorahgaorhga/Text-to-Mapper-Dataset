@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.baseball1.mapper.CollegeMapper">
+    
+    
+    <select id="selectTopCollege_bd8c10ce-d516-42de-87f2-9e9401f2949c" resultMap="selectTopCollegeMap_2ae4e061-7ccd-4477-b224-63798b0d042f">
+        SELECT T1.name_full, T1.college_id
+        FROM college AS T1
+        JOIN player_college AS T2
+          ON T1.college_id = T2.college_id
+        GROUP BY T1.college_id
+        ORDER BY COUNT(*) DESC
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="selectTopCollegeMap_2ae4e061-7ccd-4477-b224-63798b0d042f" type="com.baseball1.entity.CollegeEntity">
+        <result column="name_full" property="nameFull"/>
+        <result column="college_id" property="collegeId"/>
+    </resultMap>
+</mapper>

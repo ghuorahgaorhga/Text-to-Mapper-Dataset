@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ridingclub.mapper.CoachMapper">
+    <resultMap id="CoachWithPlayerDetailsResultMap_33edbb89-8eec-4b6b-9d0a-fafe660cfce6" type="com.ridingclub.entity.CoachEntity">
+        <id column="coach_id" property="coachId"/>
+        <result column="coach_name" property="coachName"/>
+        <collection ofType="com.ridingclub.entity.PlayerCoachEntity" property="playerCoachList">
+            <result column="pc_starting_year" property="startingYear"/>
+            <association javaType="com.ridingclub.entity.PlayerEntity" property="playerEntity">
+                <id column="player_id" property="playerId"/>
+                <result column="player_name" property="playerName"/>
+                <result column="player_gender" property="gender"/>
+                <result column="player_residence" property="residence"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findCoachesAndPlayersByClub_141d0218-6c5a-4c73-ae5a-7cf178b34345" parameterType="map" resultMap="CoachWithPlayerDetailsResultMap_33edbb89-8eec-4b6b-9d0a-fafe660cfce6">
+        SELECT
+            co.Coach_ID as coach_id,
+            co.Coach_name as coach_name,
+            pc.Starting_year as pc_starting_year,
+            p.Player_ID as player_id,
+            p.Player_name as player_name,
+            p.Gender as player_gender,
+            p.Residence as player_residence
+        FROM coach co
+        JOIN club c ON co.Club_ID = c.Club_ID
+        LEFT JOIN player_coach pc ON co.Coach_ID = pc.Coach_ID
+        LEFT JOIN player p ON pc.Player_ID = p.Player_ID
+        WHERE c.Club_name = #{clubName}
+        <if test="minStartingYear != null">
+            AND pc.Starting_year &gt;= #{minStartingYear}
+        </if>
+    </select>
+</mapper>

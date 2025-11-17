@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.aan1.mapper.AuthorMapper">
+	
+    
+	<select id="findAuthorWithMostCitations_b0601828-2b38-4b54-8533-1abb3314c7aa" resultMap="findAuthorWithMostCitationsMap_017b208e-0d86-444f-90f3-9de281db6870">
+        SELECT T3.name, count(*)
+        FROM Citation AS T1
+        JOIN Author_list AS T2 ON T1.cited_paper_id = T2.paper_id
+        JOIN Author AS T3 ON T2.author_id = T3.author_id
+        GROUP BY T2.author_id
+        ORDER BY count(*) DESC
+        LIMIT 1
+    </select>
+	
+
+	<resultMap id="findAuthorWithMostCitationsMap_017b208e-0d86-444f-90f3-9de281db6870" type="java.util.Map">
+		<result column="name" property="name"/>
+		<result column="count(*)" property="citationCount"/>
+	</resultMap>
+</mapper>

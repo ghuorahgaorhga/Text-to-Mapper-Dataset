@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.departmentmanagement.mapper.HeadMapper">
+    <resultMap id="HeadWithManagementResultMap_c940d13d-61a0-42e0-b249-969d75032f21" type="com.departmentmanagement.entity.HeadEntity">
+        <id column="head_ID" property="headId"/>
+        <result column="name" property="name"/>
+        <association javaType="com.departmentmanagement.entity.ManagementEntity" property="managementEntity">
+            <result column="temporary_acting" property="temporaryActing"/>
+        </association>
+    </resultMap>
+
+    <select id="findHeadsByStatesInBatch_e4a6ef3f-4f17-4064-bbd3-9983b3d2e724" parameterType="java.util.List" resultMap="HeadWithManagementResultMap_c940d13d-61a0-42e0-b249-969d75032f21">
+        SELECT
+            h.head_ID, h.name, m.temporary_acting
+        FROM head h
+        LEFT JOIN management m ON h.head_ID = m.head_ID
+        WHERE h.born_state IN
+        <foreach close=")" collection="list" item="state" open="(" separator=",">
+            #{state}
+        </foreach>
+    </select>
+</mapper>

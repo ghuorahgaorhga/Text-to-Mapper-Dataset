@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer2.mapper.PlayerEntityMapper">
+    <resultMap id="PlayerWithBasicTryoutMap_e1d3acba-b974-44e8-b895-58949e2c66c2" type="com.soccer2.entity.PlayerEntity">
+        <id column="player_pID" property="pID"/>
+        <result column="player_pName" property="pName"/>
+        <result column="player_yCard" property="yCard"/>
+        <collection ofType="com.soccer2.entity.TryoutEntity" property="tryoutList">
+            <result column="tryout_cName" property="cName"/>
+            <result column="tryout_decision" property="decision"/>
+        </collection>
+    </resultMap>
+
+    <select id="findPlayersByContext_82dc05ba-d44f-454a-a055-2f9caa14993c" parameterType="map" resultMap="PlayerWithBasicTryoutMap_e1d3acba-b974-44e8-b895-58949e2c66c2">
+        SELECT
+            p.pID as player_pID,
+            p.pName as player_pName,
+            p.yCard as player_yCard,
+            t.cName as tryout_cName,
+            t.decision as tryout_decision
+        FROM Player p
+        LEFT JOIN Tryout t ON p.pID = t.pID
+        <where>
+            <choose>
+                <when test="searchMode == 'byCollege'">
+                    AND t.cName = #{cName}
+                </when>
+                <when test="searchMode == 'byDecision' and decision != null">
+                    AND t.decision = #{decision}
+                </when>
+                <otherwise>
+                    -- Return no results for invalid search mode
+                    AND 1 = 0
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

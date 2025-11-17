@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.insurancepolicies.mapper.CustomerMapper">
+    
+    
+    <select id="selectCustomersWithMultiplePolicies_64306656-51e3-4335-abf2-89f32e369790" resultMap="selectCustomersWithMultiplePoliciesMap_e5b700d4-bdcd-42f7-aac6-41a7817d3a57">
+        SELECT T1.customer_details ,  T1.customer_id 
+        FROM Customers AS T1 
+        JOIN Customer_Policies AS T2 
+        ON T1.Customer_id  =  T2.Customer_id 
+        GROUP BY T1.customer_id 
+        HAVING count(*)  &gt;  1
+    </select>
+    
+
+    <resultMap id="selectCustomersWithMultiplePoliciesMap_e5b700d4-bdcd-42f7-aac6-41a7817d3a57" type="com.insurancepolicies.entity.CustomersEntity">
+        <result column="customer_details" property="customerDetails"/>
+        <result column="customer_id" property="customerId"/>
+    </resultMap>
+</mapper>

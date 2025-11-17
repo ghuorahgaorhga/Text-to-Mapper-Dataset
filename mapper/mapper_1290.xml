@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.localgovtinalabama.mapper.EventsMapper">
+    
+	
+    <select id="listServiceIdAndDetailsForEvents_c2e3c33d-a06c-4efc-a816-afa22b4019e1" resultMap="listServiceIdAndDetailsForEventsMap_44447e72-4aee-40f8-8bf9-6e1471ed7384">
+		SELECT service_id, event_details FROM EVENTS
+	</select>
+    
+
+    <resultMap id="listServiceIdAndDetailsForEventsMap_44447e72-4aee-40f8-8bf9-6e1471ed7384" type="com.localgovtinalabama.entity.EventsEntity">
+        <result column="service_id" property="serviceId"/>
+        <result column="event_details" property="eventDetails"/>
+    </resultMap>
+</mapper>

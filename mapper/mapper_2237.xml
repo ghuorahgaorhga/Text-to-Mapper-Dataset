@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.insurancepolicies.mapper.ClaimsMapper">
+	
+    
+	<select id="getClaimSettlementCount_905858f7-a555-4aac-89d3-4ad356aa58d5" resultMap="getClaimSettlementCountMap_51d1107f-f267-412f-9cab-891737319b62">
+        SELECT T1.claim_id, COUNT(*)
+        FROM Claims AS T1
+        JOIN Settlements AS T2 ON T1.claim_id = T2.claim_id
+        GROUP BY T1.claim_id
+    </select>
+	
+
+	<resultMap id="getClaimSettlementCountMap_51d1107f-f267-412f-9cab-891737319b62" type="java.util.Map">
+		<result column="claim_id" property="claimId"/>
+		<result column="COUNT(*)" property="settlementCount"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customerscampaignsecommerce.mapper.PremisesMapper">
+  <select id="getPremisesCount_af9718b8-806d-470f-a39c-11ebff790b22" resultType="java.lang.Integer">
+    SELECT count(*) FROM premises
+  </select>
+</mapper>

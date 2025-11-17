@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.newsreport.mapper.EventEntityMapper">
+    <resultMap id="EventResultMap_30f95050-4765-4200-b8b5-a47ab0ff1ca5" type="com.newsreport.entity.EventEntity">
+        <id column="Event_ID" property="eventId"/>
+        <result column="Date" property="date"/>
+        <result column="Venue" property="venue"/>
+        <result column="Name" property="name"/>
+        <result column="Event_Attendance" property="eventAttendance"/>
+    </resultMap>
+
+    <select id="findEventsByDynamicFilter_23b52025-3c47-46f8-be4a-90629cf16e80" parameterType="map" resultMap="EventResultMap_30f95050-4765-4200-b8b5-a47ab0ff1ca5">
+        SELECT
+            Event_ID, Date, Venue, Name, Event_Attendance
+        FROM
+            event
+        <where>
+            <choose>
+                <when test="filterType == 'venue'">
+                    Venue = #{filterValue}
+                </when>
+                <when test="filterType == 'date'">
+                    Date = #{filterValue}
+                </when>
+                <otherwise>
+                    Name LIKE '%' || #{filterValue} || '%'
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

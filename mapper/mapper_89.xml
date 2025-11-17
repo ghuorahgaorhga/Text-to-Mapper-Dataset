@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bike1.mapper.WeatherMapper">
+    
+  
+    <select id="findMinDewPointLowerInZipCode_b7f7aea1-99a8-4863-b864-ed4edfc7499a" parameterType="java.lang.Integer" resultMap="findMinDewPointLowerInZipCodeMap_0bf65f3f-32a6-47c1-bfe3-7833ddfd9fe8">
+    SELECT date, zip_code
+    FROM weather
+    WHERE min_dew_point_f &lt;
+    (SELECT MIN(min_dew_point_f) FROM weather WHERE zip_code = #{zipCode})
+  </select>
+    
+
+    <resultMap id="findMinDewPointLowerInZipCodeMap_0bf65f3f-32a6-47c1-bfe3-7833ddfd9fe8" type="com.bike1.entity.WeatherEntity">
+        <result column="date" property="date"/>
+        <result column="zip_code" property="zipCode"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.activity1.mapper.FacultyMapper">
+    
+    
+    <select id="selectFacultyByName_f6557407-c12d-47db-8924-9f98232b5a7a" parameterType="com.activity1.entity.FacultyEntity" resultMap="selectFacultyByNameMap_a0d831e6-f1c3-4a23-a3d4-e031fa932ef8">
+        SELECT phone, room, building
+        FROM Faculty
+        WHERE Fname = #{fname} AND Lname = #{lname}
+    </select>
+    
+
+    <resultMap id="selectFacultyByNameMap_a0d831e6-f1c3-4a23-a3d4-e031fa932ef8" type="com.activity1.entity.FacultyEntity">
+        <result column="phone" property="phone"/>
+        <result column="room" property="room"/>
+        <result column="building" property="building"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.debate.mapper.PeopleMapper">
+    <resultMap id="PeopleWithDebatesResultMap_d3811107-b7e7-4ca6-9747-b069472e2319" type="com.debate.entity.PeopleEntity">
+        <id column="p_people_id" property="peopleId"/>
+        <result column="p_name" property="name"/>
+        <result column="p_district" property="district"/>
+        <result column="p_party" property="party"/>
+        <collection ofType="com.debate.entity.DebatePeopleEntity" property="debatePeopleList">
+            <result column="dp_if_affirmative_win" property="ifAffirmativeWin"/>
+            <association javaType="com.debate.entity.DebateEntity" property="debateEntity">
+                <id column="d_debate_id" property="debateId"/>
+                <result column="d_date" property="date"/>
+                <result column="d_venue" property="venue"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findPeopleWithDebates_e459c54b-2375-4c75-9a72-dd9f4c99f547" parameterType="map" resultMap="PeopleWithDebatesResultMap_d3811107-b7e7-4ca6-9747-b069472e2319">
+        SELECT
+            p.People_ID as p_people_id,
+            p.Name as p_name,
+            p.District as p_district,
+            p.Party as p_party,
+            dp.If_Affirmative_Win as dp_if_affirmative_win,
+            d.Debate_ID as d_debate_id,
+            d.Date as d_date,
+            d.Venue as d_venue
+        FROM
+            people p
+        LEFT JOIN
+            debate_people dp ON p.People_ID = dp.Affirmative OR p.People_ID = dp.Negative
+        LEFT JOIN
+            debate d ON dp.Debate_ID = d.Debate_ID
+        <where>
+            <if test="name != null and name != ''">
+                p.Name = #{name}
+            </if>
+            <if test="party != null and party != ''">
+                AND p.Party = #{party}
+            </if>
+        </where>
+        ORDER BY d.Date DESC
+    </select>
+</mapper>

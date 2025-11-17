@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.network1.mapper.HighschoolerEntityMapper">
+    <resultMap id="HighschoolerWithLikedPersonResultMap_781e546f-9f38-4010-ac0c-f6b1c50c2294" type="com.network1.entity.HighschoolerEntity">
+        <id column="student_id" property="iD"/>
+        <result column="student_name" property="name"/>
+        <result column="student_grade" property="grade"/>
+        <association javaType="com.network1.entity.HighschoolerEntity" property="likesEntity">
+            <id column="liked_person_id" property="iD"/>
+            <result column="liked_person_name" property="name"/>
+            <result column="liked_person_grade" property="grade"/>
+        </association>
+    </resultMap>
+
+    <select id="findStudentAndPersonTheyLike_1d820c81-734c-4212-b261-f6bf7d0f2477" parameterType="java.lang.String" resultMap="HighschoolerWithLikedPersonResultMap_781e546f-9f38-4010-ac0c-f6b1c50c2294">
+        SELECT
+            h1.ID as student_id,
+            h1.name as student_name,
+            h1.grade as student_grade,
+            h2.ID as liked_person_id,
+            h2.name as liked_person_name,
+            h2.grade as liked_person_grade
+        FROM
+            Highschooler h1
+        LEFT JOIN
+            Likes l ON h1.ID = l.student_id
+        LEFT JOIN
+            Highschooler h2 ON l.liked_id = h2.ID
+        WHERE
+            h1.name = #{name}
+    </select>
+</mapper>

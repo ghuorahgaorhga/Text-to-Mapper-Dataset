@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sportscompetition.mapper.CompetitionMapper">
+    <select id="listCompetitionTypesWithLimitedCount_2458b6bf-2544-4ef6-90be-94f453a14be5" resultType="java.lang.String">
+        SELECT Competition_type
+        FROM competition
+        GROUP BY Competition_type
+        HAVING COUNT(*)  &lt;=  5
+    </select>
+</mapper>

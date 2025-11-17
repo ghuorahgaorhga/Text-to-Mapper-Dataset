@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.entrepreneur.mapper.EntrepreneurMapper">
+    <select id="getCompaniesByMoneyRequestedDesc_bffd53f9-bfd3-4c14-b9c5-04be5d41b582" resultType="java.lang.String">
+        SELECT Company
+        FROM entrepreneur
+        ORDER BY Money_Requested DESC
+    </select>
+</mapper>

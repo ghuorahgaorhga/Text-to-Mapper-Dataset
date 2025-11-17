@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.inn1.mapper.RoomsMapper">
+    
+  
+    <select id="findExpensiveRooms_a035728c-1e63-4e04-8412-63e0b76417cf" resultType="java.lang.String">
+  SELECT roomName FROM Rooms 
+  WHERE basePrice &gt; (SELECT avg(basePrice) FROM Rooms)
+  </select>
+</mapper>

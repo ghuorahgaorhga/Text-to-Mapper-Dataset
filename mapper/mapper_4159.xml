@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wta1.mapper.MatchesMapper">
+    <select id="findHighestRankPointsWinnerName_94eaa668-0728-4da7-80cf-c1f20be363c7" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT winner_name 
+        FROM matches 
+        WHERE tourney_name = #{tourneyName} 
+        ORDER BY winner_rank_points DESC 
+        LIMIT 1
+    </select>
+</mapper>

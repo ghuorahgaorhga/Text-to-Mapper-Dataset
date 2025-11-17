@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.manufacturer.mapper.FurnitureManufacteMapper">
+  <resultMap id="getFurnitureNamesAndPricesMap_9c7aea7d-28f3-49b5-847b-e1ea306f6fd2" type="com.manufacturer.entity.FurnitureManufacteEntity">
+    <result column="price_in_dollar" property="priceInDollar"/>
+    <association javaType="com.manufacturer.entity.FurnitureEntity" property="furnitureEntity">
+      <result column="name" property="name"/>
+    </association>
+  </resultMap>
+  <select id="getFurnitureNamesAndPrices_0f53d1db-e2dd-4879-97f9-49a64921d6e2" resultMap="getFurnitureNamesAndPricesMap_9c7aea7d-28f3-49b5-847b-e1ea306f6fd2">
+    SELECT 
+      t1.name, 
+      t2.price_in_dollar 
+    FROM 
+      furniture AS t1 
+    JOIN 
+      furniture_manufacte AS t2 
+    ON 
+      t1.Furniture_ID = t2.Furniture_ID
+  </select>
+</mapper>

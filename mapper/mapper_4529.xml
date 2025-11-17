@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ecommerce.mapper.InvoiceMapper">
+    
+    
+    <select id="listInvoicesWithMultipleShipments_8f9b4e70-3ec7-4152-8c84-8f6fefb65d6b" resultMap="listInvoicesWithMultipleShipmentsMap_6422ff01-6f20-49a6-b3a9-17d7026a8ba4">
+        SELECT T1.invoice_date, T1.invoice_number
+        FROM Invoices AS T1
+        JOIN Shipments AS T2 ON T1.invoice_number = T2.invoice_number
+        GROUP BY T1.invoice_number
+        HAVING count(*) &gt;= 2
+    </select>
+    
+
+    <resultMap id="listInvoicesWithMultipleShipmentsMap_6422ff01-6f20-49a6-b3a9-17d7026a8ba4" type="com.ecommerce.entity.InvoicesEntity">
+        <result column="invoice_date" property="invoiceDate"/>
+        <result column="invoice_number" property="invoiceNumber"/>
+    </resultMap>
+</mapper>

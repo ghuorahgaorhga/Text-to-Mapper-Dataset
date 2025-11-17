@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackingsoftwareproblems.mapper.StaffEntityMapper">
+    <resultMap id="StaffWithReportedProblemsResultMap_8642bcd5-fbf2-4f85-b26d-6cc97a431f97" type="com.trackingsoftwareproblems.entity.StaffEntity">
+        <id column="staff_id" property="staffId"/>
+        <result column="staff_first_name" property="staffFirstName"/>
+        <result column="staff_last_name" property="staffLastName"/>
+        <collection ofType="com.trackingsoftwareproblems.entity.ProblemsEntity" property="problemsList">
+            <id column="problem_id" property="problemId"/>
+            <result column="date_problem_reported" property="dateProblemReported"/>
+            <result column="problem_description" property="problemDescription"/>
+        </collection>
+    </resultMap>
+
+    <select id="findStaffAndReportedProblemsInBatch_d98e3a05-a6d8-4fdc-bc76-c32c64b7195b" parameterType="java.util.List" resultMap="StaffWithReportedProblemsResultMap_8642bcd5-fbf2-4f85-b26d-6cc97a431f97">
+        SELECT 
+            s.staff_id, 
+            s.staff_first_name, 
+            s.staff_last_name, 
+            p.problem_id, 
+            p.date_problem_reported, 
+            p.problem_description
+        FROM Staff AS s
+        LEFT JOIN Problems AS p ON s.staff_id = p.reported_by_staff_id
+        WHERE s.staff_id IN
+        <foreach close=")" collection="list" item="id" open="(" separator=",">
+            #{id}
+        </foreach>
+    </select>
+</mapper>

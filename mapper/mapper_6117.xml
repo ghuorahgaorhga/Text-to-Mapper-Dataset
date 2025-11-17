@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music2.mapper.BandEntityMapper">
+    <resultMap id="BandResultMap_ee61c15a-4b1b-4b81-885e-e6af93d88da7" type="com.music2.entity.BandEntity">
+        <id column="Id" property="id"/>
+        <result column="Firstname" property="firstname"/>
+        <result column="Lastname" property="lastname"/>
+    </resultMap>
+
+    <select id="searchBandMembers_44aa34df-e481-4a7b-956d-a47b891d46d2" parameterType="map" resultMap="BandResultMap_ee61c15a-4b1b-4b81-885e-e6af93d88da7">
+        SELECT
+            Id, Firstname, Lastname
+        FROM
+            Band
+        <where>
+            <if test="firstname != null and firstname != ''">
+                Firstname LIKE #{firstname} || '%'
+            </if>
+            <if test="lastname != null and lastname != ''">
+                AND Lastname = #{lastname}
+            </if>
+        </where>
+    </select>
+</mapper>

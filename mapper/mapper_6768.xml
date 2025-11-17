@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer3.mapper.ClubMapper">
+    <resultMap id="ClubWithFilteredPlayersResultMap_94181065-2c4a-4757-bb05-7ca442b0d276" type="com.soccer3.entity.ClubEntity">
+        <id column="club_id" property="clubId"/>
+        <result column="club_name" property="name"/>
+        <result column="manager" property="manager"/>
+        <collection ofType="com.soccer3.entity.PlayerEntity" property="playerList">
+            <id column="player_id" property="playerId"/>
+            <result column="player_name" property="name"/>
+            <result column="player_country" property="country"/>
+        </collection>
+    </resultMap>
+
+    <select id="findClubsByManagerAndPlayerCountry_a26d3cbe-d6fd-4199-875e-46f5e4b012b9" parameterType="map" resultMap="ClubWithFilteredPlayersResultMap_94181065-2c4a-4757-bb05-7ca442b0d276">
+        SELECT
+            c.Club_ID as club_id,
+            c.Name as club_name,
+            c.Manager as manager,
+            p.Player_ID as player_id,
+            p.Name as player_name,
+            p.Country as player_country
+        FROM
+            club c
+        JOIN
+            player p ON c.Club_ID = p.Club_ID
+        <where>
+            <if test="manager != null and manager != ''">
+                c.Manager = #{manager}
+            </if>
+            <if test="playerCountry != null and playerCountry != ''">
+                AND p.Country = #{playerCountry}
+            </if>
+        </where>
+    </select>
+</mapper>

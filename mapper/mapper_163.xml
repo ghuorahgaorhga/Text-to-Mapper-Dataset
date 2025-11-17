@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.twitter1.mapper.UserProfilesMapper">
+    
+    
+    <select id="findUserByName_1b891c1e-ce02-4fc4-93a2-3489b28d2980" parameterType="java.lang.String" resultMap="findUserByNameMap_9526c4df-50cc-4ab3-8a6e-943df6d1c765">
+        SELECT name, email FROM user_profiles WHERE name LIKE '%${value}%'
+    </select>
+    
+
+    <resultMap id="findUserByNameMap_9526c4df-50cc-4ab3-8a6e-943df6d1c765" type="com.twitter1.entity.UserProfilesEntity">
+        <result column="name" property="name"/>
+        <result column="email" property="email"/>
+    </resultMap>
+</mapper>

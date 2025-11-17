@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoccontrolsystems.mapper.DocumentsMapper">
+    
+    
+    <select id="selectReceiptDateByDocumentId_7bc4372c-2be6-4ff2-be7c-2855b22eee7e" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT receipt_date 
+        FROM Documents 
+        WHERE document_id = #{documentId}
+    </select>
+
+</mapper>

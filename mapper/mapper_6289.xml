@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gameinjury.mapper.StadiumMapper">
+    <resultMap id="StadiumWithGamesAndInjuriesResultMap_d8773399-c714-4096-9c06-dd7126f823b2" type="com.gameinjury.entity.StadiumEntity">
+        <id column="stadium_id" property="id"/>
+        <result column="stadium_name" property="name"/>
+        <collection ofType="com.gameinjury.entity.GameEntity" property="gameList">
+            <id column="game_id" property="id"/>
+            <result column="game_season" property="season"/>
+            <result column="game_home_team" property="homeTeam"/>
+            <collection ofType="com.gameinjury.entity.InjuryAccidentEntity" property="injuryAccidentList">
+                <id column="injury_id" property="id"/>
+                <result column="injury_player" property="player"/>
+                <result column="injury_description" property="injury"/>
+            </collection>
+        </collection>
+    </resultMap>
+
+    <select id="findStadiumDetailsById_ce55b024-c0bf-433e-b085-026db6ccf4b7" parameterType="java.lang.Integer" resultMap="StadiumWithGamesAndInjuriesResultMap_d8773399-c714-4096-9c06-dd7126f823b2">
+        SELECT
+            s.id as stadium_id,
+            s.name as stadium_name,
+            g.id as game_id,
+            g.Season as game_season,
+            g.Home_team as game_home_team,
+            i.id as injury_id,
+            i.Player as injury_player,
+            i.Injury as injury_description
+        FROM
+            stadium s
+        LEFT JOIN
+            game g ON s.id = g.stadium_id
+        LEFT JOIN
+            injury_accident i ON g.id = i.game_id
+        WHERE
+            s.id = #{id}
+    </select>
+</mapper>

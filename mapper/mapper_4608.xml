@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandorders.mapper.AddressesMapper">
+    
+    
+    <select id="listAllAddresses_9c50618c-3d3a-42a2-9c19-537979ff4025" resultMap="listAllAddressesMap_a8349317-676d-4e4a-be2a-8fdfcfb08a66">
+        SELECT address_id, address_details FROM Addresses
+    </select>
+    
+
+    <resultMap id="listAllAddressesMap_a8349317-676d-4e4a-be2a-8fdfcfb08a66" type="com.customersandorders.entity.AddressesEntity">
+        <result column="address_id" property="addressId"/>
+        <result column="address_details" property="addressDetails"/>
+    </resultMap>
+</mapper>

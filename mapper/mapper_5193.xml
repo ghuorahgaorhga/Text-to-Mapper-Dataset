@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.art1.mapper.PaintingsMapper">
+	
+    
+	<select id="getAverageHeightAndWidthByPainter_cc317912-4212-4eae-b25d-1fc8b48e00ef" resultMap="getAverageHeightAndWidthByPainterMap_132f4fef-8d04-4bbc-a260-e7e303193802">
+        SELECT AVG(height_mm),
+               AVG(width_mm),
+               painterID
+        FROM paintings
+        GROUP BY painterID
+        ORDER BY title
+    </select>
+	
+
+	<resultMap id="getAverageHeightAndWidthByPainterMap_132f4fef-8d04-4bbc-a260-e7e303193802" type="java.util.Map">
+		<result column="AVG(height_mm)" property="avgHeight"/>
+		<result column="AVG(width_mm)" property="avgWidth"/>
+		<result column="painterID" property="painterId"/>
+	</resultMap>
+</mapper>

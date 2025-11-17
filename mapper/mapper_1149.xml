@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cinema.mapper.FilmMapper">
+    <select id="getDirectorWithLargestShowTimes_6c2d2125-6432-44bd-9be7-ab85686cd45b" resultType="java.lang.String">
+        SELECT T2.directed_by 
+        FROM schedule AS T1 
+        JOIN film AS T2 ON T1.film_id = T2.film_id 
+        GROUP BY T2.directed_by 
+        ORDER BY SUM(T1.show_times_per_day) DESC 
+        LIMIT 1
+    </select>
+</mapper>

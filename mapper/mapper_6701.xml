@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ecommerce.mapper.CustomersEntityMapper">
+    <resultMap id="CustomerResultMap_85a06a1c-867a-4477-b3de-8eafc3cc6433" type="com.ecommerce.entity.CustomersEntity">
+        <id column="customer_id" property="customerId"/>
+        <result column="customer_first_name" property="customerFirstName"/>
+        <result column="customer_last_name" property="customerLastName"/>
+        <result column="email_address" property="emailAddress"/>
+        <result column="phone_number" property="phoneNumber"/>
+    </resultMap>
+
+    <select id="findCustomersByAdvancedCriteria_c0a7a8fc-b4fc-4e1c-9c11-16e42f3617fb" parameterType="map" resultMap="CustomerResultMap_85a06a1c-867a-4477-b3de-8eafc3cc6433">
+        SELECT DISTINCT c.customer_id, c.customer_first_name, c.customer_last_name, c.email_address, c.phone_number
+        FROM Customers c
+        <if test="paymentMethod != null and paymentMethod != ''">
+            JOIN Customer_Payment_Methods cpm ON c.customer_id = cpm.customer_id
+        </if>
+        <if test="orderStatus != null and orderStatus != ''">
+            JOIN Orders o ON c.customer_id = o.customer_id
+        </if>
+        <where>
+            <if test="firstName != null and firstName != ''">
+                c.customer_first_name = #{firstName}
+            </if>
+            <if test="paymentMethod != null and paymentMethod != ''">
+                AND cpm.payment_method_code = #{paymentMethod}
+            </if>
+            <if test="orderStatus != null and orderStatus != ''">
+                AND o.order_status_code = #{orderStatus}
+            </if>
+        </where>
+    </select>
+</mapper>

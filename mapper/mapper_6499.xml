@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shopmembership.mapper.BranchMapper">
+    <resultMap id="BranchWithRegisteredMembersResult_20c8f90e-abc1-4fb0-b83f-dc3a615a973a" type="com.shopmembership.entity.BranchEntity">
+        <id column="b_branch_id" property="branchId"/>
+        <result column="b_name" property="name"/>
+        <result column="b_open_year" property="openYear"/>
+        <collection ofType="com.shopmembership.entity.MembershipRegisterBranchEntity" property="membershipRegisterBranchList">
+            <result column="mrb_register_year" property="registerYear"/>
+            <association javaType="com.shopmembership.entity.MemberEntity" property="memberEntity">
+                <id column="m_member_id" property="memberId"/>
+                <result column="m_name" property="name"/>
+                <result column="m_card_number" property="cardNumber"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findBranchesAndMembersByRegisterYear_aea925db-d37d-4923-9151-d23d38a013b6" parameterType="java.lang.String" resultMap="BranchWithRegisteredMembersResult_20c8f90e-abc1-4fb0-b83f-dc3a615a973a">
+        SELECT
+            b.Branch_ID as b_branch_id,
+            b.Name as b_name,
+            b.Open_year as b_open_year,
+            mrb.Register_Year as mrb_register_year,
+            m.Member_ID as m_member_id,
+            m.Name as m_name,
+            m.Card_Number as m_card_number
+        FROM
+            branch b
+        LEFT JOIN
+            membership_register_branch mrb ON b.Branch_ID = mrb.Branch_ID
+        LEFT JOIN
+            member m ON mrb.Member_ID = m.Member_ID
+        WHERE
+            mrb.Register_Year = #{registerYear}
+    </select>
+</mapper>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.partypeople.mapper.PartyMapper">
+	
+    
+	<select id="getPartyMemberCount_01fae55b-f14d-4c82-a49d-887e36029f14" resultMap="getPartyMemberCountMap_4ce0dc93-66dd-4bd6-90d7-a4069b4144d8">
+        SELECT T2.party_name, count(*)
+        FROM Member AS T1 
+        JOIN party AS T2 
+        ON T1.party_id = T2.party_id 
+        GROUP BY T1.party_id
+    </select>
+	
+
+	<resultMap id="getPartyMemberCountMap_4ce0dc93-66dd-4bd6-90d7-a4069b4144d8" type="java.util.Map">
+		<result column="party_name" property="partyName"/>
+		<result column="count(*)" property="memberCount"/>
+	</resultMap>
+</mapper>

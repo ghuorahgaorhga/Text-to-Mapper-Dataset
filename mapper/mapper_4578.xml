@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vehicledriver.mapper.VehicleMapper">
+    <select id="selectUndrivenModels_e714bffa-7809-4d48-b253-89a616a27f5f" resultType="java.lang.String">
+        SELECT model 
+        FROM vehicle 
+        EXCEPT 
+        SELECT T1.model 
+        FROM vehicle AS T1 
+        JOIN vehicle_driver AS T2 
+        ON T1.vehicle_id = T2.vehicle_id
+    </select>
+</mapper>

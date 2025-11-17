@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandinvoices.mapper.AccountsMapper">
+
+  <resultMap id="AccountsResultMap_10771092-a60d-4c71-a9d2-89b1110a00ca" type="com.customersandinvoices.entity.AccountsEntity">
+    <id column="account_id" property="accountId"/>
+    <result column="date_account_opened" property="dateAccountOpened"/>
+    <result column="account_name" property="accountName"/>
+    <result column="other_account_details" property="otherAccountDetails"/>
+  </resultMap>
+
+  <select id="selectAllAccounts_821e4311-a20c-4d82-9a59-92448baa220e" resultMap="AccountsResultMap_10771092-a60d-4c71-a9d2-89b1110a00ca">
+    SELECT 
+      account_id, 
+      date_account_opened, 
+      account_name, 
+      other_account_details 
+    FROM 
+      Accounts
+  </select>
+
+</mapper>

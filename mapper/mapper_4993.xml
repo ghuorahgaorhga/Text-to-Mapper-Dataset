@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.boat1.mapper.SailorsMapper">
+    
+    
+    <select id="listSailorsSortedByRating_e3fede49-f950-4d90-b1d7-41fec264717c" resultMap="listSailorsSortedByRatingMap_3bba5f7a-3ae1-42b9-b217-7b43182ff422">
+        SELECT name, age FROM Sailors ORDER BY rating DESC
+    </select>
+    
+
+    <resultMap id="listSailorsSortedByRatingMap_3bba5f7a-3ae1-42b9-b217-7b43182ff422" type="com.boat1.entity.SailorsEntity">
+        <result column="name" property="name"/>
+        <result column="age" property="age"/>
+    </resultMap>
+</mapper>

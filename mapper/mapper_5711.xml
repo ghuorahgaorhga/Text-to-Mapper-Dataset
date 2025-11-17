@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music1.mapper.ArtistEntityMapper">
+    <resultMap id="ArtistWithSongsResultMap_2cabd358-138f-4883-ade6-642c370fa6bb" type="com.music1.entity.ArtistEntity">
+        <id column="artist_name" property="artistName"/>
+        <result column="country" property="country"/>
+        <result column="gender" property="gender"/>
+        <result column="preferred_genre" property="preferredGenre"/>
+        <collection ofType="com.music1.entity.SongEntity" property="songEntity">
+            <id column="song_name" property="songName"/>
+            <result column="song_rating" property="rating"/>
+            <result column="releasedate" property="releasedate"/>
+            <result column="languages" property="languages"/>
+        </collection>
+    </resultMap>
+
+    <select id="findArtistWithSongs_f6c4790c-d8a5-4879-822a-c7a599fc5cb2" parameterType="map" resultMap="ArtistWithSongsResultMap_2cabd358-138f-4883-ade6-642c370fa6bb">
+        SELECT
+            a.artist_name, a.country, a.gender, a.preferred_genre,
+            s.song_name, s.rating as song_rating, s.releasedate, s.languages
+        FROM
+            artist a
+        LEFT JOIN
+            song s ON a.artist_name = s.artist_name
+        <where>
+            <if test="artistName != null and artistName != ''">
+                a.artist_name = #{artistName}
+            </if>
+            <if test="minSongRating != null">
+                AND s.rating &gt;= #{minSongRating}
+            </if>
+        </where>
+    </select>
+</mapper>

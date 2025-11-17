@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.singcontest.mapper.PerformanceScoreMapper">
+    
+    
+    <select id="selectVoiceSoundQualityBySongNameAndLanguage_74a8ead9-bdb9-4fad-bfb8-0573b682389a" parameterType="com.singcontest.entity.SongsEntity" resultType="java.lang.Double">
+        SELECT T1.voice_sound_quality 
+        FROM performance_score AS T1 
+        JOIN songs AS T2 ON T1.songs_id = T2.id 
+        WHERE T2.name = #{name} 
+        AND T2.language = #{language}
+    </select>
+</mapper>

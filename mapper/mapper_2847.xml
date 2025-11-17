@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer2.mapper.CollegesMapper">
+    <select id="selectCollegesByStateAndEnrollment_8d3d2714-b983-4f39-9f12-6e814479825a" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT cName FROM College 
+        WHERE (enr &lt; #{enrollment1} AND state = #{state1}) 
+        UNION 
+        SELECT cName FROM College 
+        WHERE (enr &gt; #{enrollment2} AND state = #{state2})
+    </select>
+</mapper>

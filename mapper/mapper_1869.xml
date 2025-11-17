@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.stationweather.mapper.TrainMapper">
+    <select id="countTrainsWithNameLike_477cfe1b-1311-4bfa-b9f6-5122c9eb8ff2" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT count(*) FROM train WHERE name LIKE '%' ||#{name} || '%'
+    </select>
+</mapper>

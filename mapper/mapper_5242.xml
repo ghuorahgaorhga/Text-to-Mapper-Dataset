@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.countrylanguage.mapper.LanguageMapper">
+    <select id="getTopThreeLanguages_716c95af-61b6-4d46-b5c6-3342f33c18da" resultType="java.lang.String">
+        SELECT T2.name 
+        FROM official_languages AS T1 
+        JOIN languages AS T2 ON T1.language_id = T2.id 
+        GROUP BY T2.id 
+        ORDER BY COUNT(*) DESC 
+        LIMIT 3
+    </select>
+</mapper>

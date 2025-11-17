@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bakery1.mapper.ItemsMapper">
+    <select id="selectDistinctItemsByCustomerId_6d5801db-490c-41b2-83b8-437a27d6241c" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT DISTINCT T1.item
+        FROM items AS T1
+        JOIN receipts AS T2 ON T1.receipt = T2.ReceiptNumber
+        WHERE T2.CustomerId = #{customerId}
+    </select>
+</mapper>

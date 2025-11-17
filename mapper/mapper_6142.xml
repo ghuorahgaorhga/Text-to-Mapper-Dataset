@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bike1.mapper.StationEntityMapper">
+    <resultMap id="StationWithLatestStatusResultMap_a8d41b73-b70a-4634-8869-9a31ce230741" type="com.bike1.entity.StationEntity">
+        <id column="s_id" property="id"/>
+        <result column="s_name" property="name"/>
+        <result column="s_city" property="city"/>
+        <collection ofType="com.bike1.entity.StatusEntity" property="statusList">
+            <result column="st_bikes_available" property="bikesAvailable"/>
+            <result column="st_docks_available" property="docksAvailable"/>
+            <result column="st_time" property="time"/>
+        </collection>
+    </resultMap>
+
+    <select id="findStationsWithLatestStatusByCity_1e46a3f1-d911-4a43-bfc9-b5fa93e0f443" parameterType="java.util.List" resultMap="StationWithLatestStatusResultMap_a8d41b73-b70a-4634-8869-9a31ce230741">
+        SELECT
+            s.id as s_id, s.name as s_name, s.city as s_city,
+            st.bikes_available as st_bikes_available,
+            st.docks_available as st_docks_available,
+            st.time as st_time
+        FROM station s
+        LEFT JOIN (
+            SELECT
+                station_id, bikes_available, docks_available, time,
+                ROW_NUMBER() OVER(PARTITION BY station_id ORDER BY time DESC) as rn
+            FROM status
+        ) st ON s.id = st.station_id AND st.rn = 1
+        WHERE s.city IN
+        <foreach close=")" collection="list" item="city" open="(" separator=",">
+            #{city}
+        </foreach>
+    </select>
+</mapper>

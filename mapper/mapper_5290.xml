@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bikeracing.mapper.BikeMapper">
+    
+    
+    <select id="selectDistinctBikesPurchasedAfterYear_ddd62414-2a66-471d-8e05-e13274cd4bd9" parameterType="java.lang.Integer" resultMap="selectDistinctBikesPurchasedAfterYearMap_5683f508-69fe-4600-9061-6134aa7e1274">
+        SELECT DISTINCT T1.id, T1.product_name 
+        FROM bike AS T1 
+        JOIN cyclists_own_bikes AS T2 
+        ON T1.id = T2.bike_id 
+        WHERE T2.purchase_year &gt; #{purchaseYear}
+    </select>
+    
+
+    <resultMap id="selectDistinctBikesPurchasedAfterYearMap_5683f508-69fe-4600-9061-6134aa7e1274" type="com.bikeracing.entity.BikeEntity">
+        <result column="id" property="id"/>
+        <result column="product_name" property="productName"/>
+    </resultMap>
+</mapper>

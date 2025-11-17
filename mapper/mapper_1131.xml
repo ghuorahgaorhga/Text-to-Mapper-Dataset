@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cinema.mapper.CinemaMapper">
+    <select id="selectLocationsByOpenningYears_ed765070-e778-4197-9352-49d75abd38a8" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT LOCATION
+        FROM cinema
+        WHERE openning_year = #{year1}
+        INTERSECT
+        SELECT LOCATION
+        FROM cinema
+        WHERE openning_year = #{year2}
+    </select>
+</mapper>

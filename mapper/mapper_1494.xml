@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.countypublicsafety.mapper.CountyPublicSafetyMapper">
+    <select id="listDistinctPoliceForces_00ff6d26-9787-452e-8b1a-04e71a930fe8" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT DISTINCT Police_force 
+        FROM county_public_safety 
+        WHERE LOCATION != #{location}
+    </select>
+</mapper>

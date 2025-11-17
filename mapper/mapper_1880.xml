@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.stationweather.mapper.WeeklyWeatherMapper">
+	
+    
+	<select id="getLowestLowTemperatureAndHighestWindSpeed_3e488975-7acc-4845-83ca-22f3ff0bb07f" resultMap="getLowestLowTemperatureAndHighestWindSpeedMap_266eb255-620a-4028-8589-4d579e041568">
+        SELECT min(low_temperature) ,  max(wind_speed_mph) 
+        FROM weekly_weather
+    </select>
+	
+
+	<resultMap id="getLowestLowTemperatureAndHighestWindSpeedMap_266eb255-620a-4028-8589-4d579e041568" type="java.util.Map">
+		<result column="min(low_temperature)" property="lowestLowTemperature"/>
+		<result column="max(wind_speed_mph)" property="highestWindSpeedMph"/>
+	</resultMap>
+</mapper>

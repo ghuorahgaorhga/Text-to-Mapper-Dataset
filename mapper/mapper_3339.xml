@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crethemepark.mapper.HotelsMapper">
+	
+  
+	<select id="selectAveragePriceByPetPolicy_4b41f896-4b36-490c-83c7-21f508a7422d" resultMap="selectAveragePriceByPetPolicyMap_b74818ce-2e97-4be1-943f-0b8f1cb3f62f">
+    SELECT pets_allowed_yn, avg(price_range)
+    FROM HOTELS 
+    GROUP BY pets_allowed_yn
+  </select>
+	
+
+	<resultMap id="selectAveragePriceByPetPolicyMap_b74818ce-2e97-4be1-943f-0b8f1cb3f62f" type="java.util.Map">
+		<result column="pets_allowed_yn" property="petsAllowedYn"/>
+		<result column="avg(price_range)" property="avgPriceRange"/>
+	</resultMap>
+</mapper>

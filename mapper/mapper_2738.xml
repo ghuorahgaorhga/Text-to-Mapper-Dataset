@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.aircraft.mapper.AircraftMapper">
+
+	<select id="getAverageTotalPassengers_31b46751-c0f2-4bdd-8c63-640624b69310" parameterType="java.lang.String" resultType="java.lang.Double">
+		SELECT avg(T3.Total_Passengers) 
+		FROM aircraft AS T1 
+		JOIN airport_aircraft AS T2 ON T1.Aircraft_ID = T2.Aircraft_ID 
+		JOIN airport AS T3 ON T2.Airport_ID = T3.Airport_ID 
+		WHERE T1.Aircraft = #{aircraftName}
+	</select>
+
+</mapper>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.scientist1.mapper.ProjectsMapper">
+    
+
+  
+    <select id="findProjectWithMostScientists_2c8257a2-7819-4db8-a385-a22b2949408f" resultMap="findProjectWithMostScientistsMap_2e341782-6db2-469d-a785-8c1c003cc6d2">
+    SELECT T1.name ,  T1.hours
+    FROM projects AS T1
+    JOIN assignedto AS T2 ON T1.code  =  T2.project
+    GROUP BY T2.project
+    ORDER BY count(*) DESC
+    LIMIT 1
+  </select>
+    
+
+
+    <resultMap id="findProjectWithMostScientistsMap_2e341782-6db2-469d-a785-8c1c003cc6d2" type="com.scientist1.entity.ProjectsEntity">
+        <result column="name" property="name"/>
+        <result column="hours" property="hours"/>
+    </resultMap>
+</mapper>

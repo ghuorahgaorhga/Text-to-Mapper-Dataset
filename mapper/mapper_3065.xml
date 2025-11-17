@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.voter2.mapper.VotingRecordMapper">
+	
+    
+	<select id="getDistinctVotes_2a4a13fa-6900-491f-89d9-e49c5a942c2c" resultMap="getDistinctVotesMap_87ad454e-7724-450d-b4c4-05fb7602cb1a">
+        SELECT DISTINCT President_Vote, VICE_President_Vote
+        FROM VOTING_RECORD
+    </select>
+	
+
+	<resultMap id="getDistinctVotesMap_87ad454e-7724-450d-b4c4-05fb7602cb1a" type="java.util.Map">
+		<result column="President_Vote" property="presidentVote"/>
+		<result column="VICE_President_Vote" property="vicePresidentVote"/>
+	</resultMap>
+</mapper>

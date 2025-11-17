@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.electionrepresentative.dao.RepresentativeMapper">
+    
+  
+    <select id="selectNamesAndParties_31800d88-b5c3-4c48-89ec-47c60794ea16" resultMap="selectNamesAndPartiesMap_b1bd12cd-fb15-4c99-a04d-8f7b117a776a">
+    SELECT Name, Party 
+    FROM representative
+  </select>
+    
+
+    <resultMap id="selectNamesAndPartiesMap_b1bd12cd-fb15-4c99-a04d-8f7b117a776a" type="com.electionrepresentative.entity.RepresentativeEntity">
+        <result column="Name" property="name"/>
+        <result column="Party" property="party"/>
+    </resultMap>
+</mapper>

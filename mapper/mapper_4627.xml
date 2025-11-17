@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandorders.mapper.CustomersMapper">
+    
+    
+    <select id="getCustomerDetailsByName_b429af55-f5dd-4d6d-80ba-a70369398913" parameterType="java.lang.String" resultMap="getCustomerDetailsByNameMap_fbc1f187-64ee-4368-84d3-2bc48281c735">
+        SELECT customer_address, customer_phone, customer_email
+        FROM Customers
+        WHERE customer_name = #{customerName}
+    </select>
+    
+
+    <resultMap id="getCustomerDetailsByNameMap_fbc1f187-64ee-4368-84d3-2bc48281c735" type="com.customersandorders.entity.CustomersEntity">
+        <result column="customer_address" property="customerAddress"/>
+        <result column="customer_phone" property="customerPhone"/>
+        <result column="customer_email" property="customerEmail"/>
+    </resultMap>
+</mapper>

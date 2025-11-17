@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dorm1.mapper.DormMapper">
+    <select id="findTotalCapacity_2ad81de0-be77-4019-9c63-b4bd98d3f819" resultType="java.lang.Integer">
+        SELECT sum(student_capacity) FROM dorm
+    </select>
+</mapper>

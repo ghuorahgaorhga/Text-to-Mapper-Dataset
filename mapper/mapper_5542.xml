@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.videogame.mapper.GameMapper">
+<select id="selectFranchisesWithAtLeastTwoGames_49befd30-bf93-4d2f-a2f3-570bed508b31" parameterType="java.lang.Integer" resultType="java.lang.String">
+    SELECT Franchise FROM game
+    GROUP BY Franchise
+    HAVING COUNT(*) &gt;= #{minimumGameCount}
+</select>
+</mapper>

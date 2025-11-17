@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.epinions1.mapper.ReviewMapper">
+	
+    
+	<select id="findAverageAndMaxRating_3bab23ad-82a1-40fd-9524-9eac13eadcd9" resultMap="findAverageAndMaxRatingMap_95b2e343-5a5f-4672-8346-d7546c3afea2">
+        SELECT avg(rating), max(rating) FROM review
+    </select>
+	
+
+	<resultMap id="findAverageAndMaxRatingMap_95b2e343-5a5f-4672-8346-d7546c3afea2" type="java.util.Map">
+		<result column="avg(rating)" property="avgRating"/>
+		<result column="max(rating)" property="maxRating"/>
+	</resultMap>
+</mapper>

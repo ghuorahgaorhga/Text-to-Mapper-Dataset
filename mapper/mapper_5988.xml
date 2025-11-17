@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smallbank1.mapper.AccountsEntityMapper">
+    <resultMap id="AccountDetailsResultMap_384cfc18-3484-41d8-b72b-e097f83fff34" type="com.smallbank1.entity.AccountsEntity">
+        <id column="acct_custid" property="custid"/>
+        <result column="acct_name" property="name"/>
+        <association javaType="com.smallbank1.entity.SavingsEntity" property="savingsEntity">
+            <result column="sav_balance" property="balance"/>
+        </association>
+        <association javaType="com.smallbank1.entity.CheckingEntity" property="checkingEntity">
+            <result column="chk_balance" property="balance"/>
+        </association>
+    </resultMap>
+
+    <select id="findAccountsWithTotalBalance_802ab00b-ef23-4944-8d8f-918afa4b58f3" parameterType="map" resultMap="AccountDetailsResultMap_384cfc18-3484-41d8-b72b-e097f83fff34">
+        SELECT
+            a.custid as acct_custid,
+            a.name as acct_name,
+            s.balance as sav_balance,
+            c.balance as chk_balance
+        FROM
+            ACCOUNTS a
+        LEFT JOIN SAVINGS s ON a.custid = s.custid
+        LEFT JOIN CHECKING c ON a.custid = c.custid
+        <where>
+            <if test="names != null and !names.isEmpty()">
+                a.name IN
+                <foreach close=")" collection="names" item="nameItem" open="(" separator=",">
+                    #{nameItem}
+                </foreach>
+            </if>
+            <if test="minTotalBalance != null">
+                AND (s.balance + c.balance) &gt;= #{minTotalBalance}
+            </if>
+        </where>
+    </select>
+</mapper>

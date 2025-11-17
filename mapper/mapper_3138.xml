@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swimming.mapper.StadiumMapper">
+
+    <select id="countStadiumsNotInCountry_d51b59e4-d378-4371-b823-8fbd581d18b2" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT count(*) FROM stadium WHERE country != #{country}
+    </select>
+
+</mapper>

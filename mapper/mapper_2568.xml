@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.documentmanagement.mapper.DocumentsMapper">
+    <select id="findDocumentNamesWithoutImages_bdcf3c3a-15f4-4c64-a02d-497611ea572a" resultType="java.lang.String">
+        SELECT document_name 
+        FROM documents 
+        EXCEPT 
+        SELECT t1.document_name 
+        FROM documents AS t1 
+        JOIN document_sections AS t2 ON t1.document_code = t2.document_code 
+        JOIN document_sections_images AS t3 ON t2.section_id = t3.section_id
+    </select>
+</mapper>

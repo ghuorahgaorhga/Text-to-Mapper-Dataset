@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.car1.mapper.CarsDataMapper">
+    <select id="selectAverageHorsepowerBeforeYear_139c9583-a73a-4d38-8f51-cd6bc5650921" parameterType="java.lang.Integer" resultType="java.lang.Double">
+        SELECT avg(horsepower) 
+        FROM CARS_DATA 
+        WHERE YEAR &lt; #{year}
+    </select>
+</mapper>

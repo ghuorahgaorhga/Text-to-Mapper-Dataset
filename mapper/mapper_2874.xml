@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.device.mapper.DeviceMapper">
+  <select id="selectSoftwarePlatforms_c1e96956-1168-470b-8dc8-341ddd81b156" resultType="java.lang.String">
+    SELECT Software_Platform 
+    FROM device 
+    GROUP BY Software_Platform 
+    ORDER BY COUNT(*) DESC
+  </select>
+</mapper>

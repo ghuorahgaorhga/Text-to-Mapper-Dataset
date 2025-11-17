@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.districtspokesman.mapper.SpokesmanMapper">
+    <resultMap id="SpokesmanResultMap_88e14783-d0ec-450e-a768-c568270a8dcf" type="com.districtspokesman.entity.SpokesmanEntity">
+        <id column="Spokesman_ID" property="spokesmanId"/>
+        <result column="Name" property="name"/>
+        <result column="Age" property="age"/>
+        <result column="Speach_title" property="speachTitle"/>
+        <result column="Rank_position" property="rankPosition"/>
+        <result column="Points" property="points"/>
+    </resultMap>
+
+    <select id="findSpokesmenByFilterType_447e1fba-2459-493d-9e2d-d345c17025fa" parameterType="map" resultMap="SpokesmanResultMap_88e14783-d0ec-450e-a768-c568270a8dcf">
+        SELECT * FROM spokesman
+        <where>
+            <choose>
+                <when test="filterType == 'byName' and searchTerm != null">
+                    Name LIKE #{searchTerm}
+                </when>
+                <when test="filterType == 'byTitle' and searchTerm != null">
+                    Speach_title LIKE #{searchTerm}
+                </when>
+                <when test="filterType == 'byAge' and minAge != null">
+                    Age &gt; #{minAge}
+                </when>
+                <otherwise>
+                    
+                    1=1
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

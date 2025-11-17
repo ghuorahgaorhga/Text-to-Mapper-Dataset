@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.aircraft.mapper.AircraftMapper">
+	
+    
+    
+    
+	<select id="listAircraftsWithWinCount_141ca7fa-0425-4785-b60f-6a62b1ca3176" resultMap="listAircraftsWithWinCountMap_6d17f9da-6549-4142-a2db-96cf017e0c95">
+        SELECT T1.Aircraft , COUNT(*)
+        FROM aircraft AS T1
+        JOIN MATCH AS T2 ON T1.Aircraft_ID = T2.Winning_Aircraft
+        GROUP BY T2.Winning_Aircraft
+    </select>
+	
+
+
+	<resultMap id="listAircraftsWithWinCountMap_6d17f9da-6549-4142-a2db-96cf017e0c95" type="java.util.Map">
+		<result column="Aircraft" property="aircraft"/>
+		<result column="COUNT(*)" property="winCount"/>
+	</resultMap>
+</mapper>

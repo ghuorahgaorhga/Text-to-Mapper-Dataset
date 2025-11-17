@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.inn1.mapper.ReservationsEntityMapper">
+    <resultMap id="ReservationWithRoomResultMap_b68622e8-36a7-423b-9d94-5a4c0bb29b5f" type="com.inn1.entity.ReservationsEntity">
+        <id column="res_Code" property="code"/>
+        <result column="res_CheckIn" property="checkIn"/>
+        <result column="res_LastName" property="lastName"/>
+        <association javaType="com.inn1.entity.RoomsEntity" property="roomsEntity">
+            <id column="r_RoomId" property="roomId"/>
+            <result column="r_roomName" property="roomName"/>
+        </association>
+    </resultMap>
+    <select id="findReservationsBySearchType_04570393-fe1a-4ee6-82a8-f13d9502ffc3" parameterType="map" resultMap="ReservationWithRoomResultMap_b68622e8-36a7-423b-9d94-5a4c0bb29b5f">
+        SELECT
+            res.Code as res_Code,
+            res.CheckIn as res_CheckIn,
+            res.LastName as res_LastName,
+            r.RoomId as r_RoomId,
+            r.roomName as r_roomName
+        FROM Reservations res
+        JOIN Rooms r ON res.Room = r.RoomId
+        <where>
+            <choose>
+                <when test="searchType == 'byGuest'">
+                    res.LastName = #{lastName} AND res.FirstName = #{firstName}
+                </when>
+                <when test="searchType == 'byRoomId'">
+                    res.Room = #{roomCode}
+                </when>
+                <otherwise>
+                    res.Code = #{reservationCode}
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

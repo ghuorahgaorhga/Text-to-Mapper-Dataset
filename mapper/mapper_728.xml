@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gameinjury.mapper.InjuryAccidentMapper">
+    <select id="countDistinctInjuriesAfterSeason_376e0ff1-a79d-4605-ae45-d7ecb37cf9be" parameterType="java.lang.Integer" resultType="java.lang.Integer">
+        SELECT count(DISTINCT T1.injury) 
+        FROM injury_accident AS T1 
+        JOIN game AS T2 
+        ON T1.game_id = T2.id 
+        WHERE T2.season &gt; #{season}
+    </select>
+</mapper>

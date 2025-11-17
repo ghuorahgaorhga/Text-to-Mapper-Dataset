@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music2.mapper.AlbumsMapper">
+  <select id="countDistinctStudioSongs_43998e2c-efd1-49c3-b8c3-54a00de88b58" parameterType="java.lang.String" resultType="java.lang.Integer">
+    SELECT count(DISTINCT T3.title)
+    FROM albums AS T1
+    JOIN tracklists AS T2 ON T1.aid = T2.albumid
+    JOIN songs AS T3 ON T2.songid = T3.songid
+    WHERE T1.type = #{type}
+  </select>
+</mapper>

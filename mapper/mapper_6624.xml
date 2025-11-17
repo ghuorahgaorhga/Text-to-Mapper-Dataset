@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.book1.mapper.ClientEntityMapper">
+    <resultMap id="ClientWithOrdersAndBooksResultMap_ccdaffce-7c0d-404e-94c5-79eb089ee879" type="com.book1.entity.ClientEntity">
+        <id column="client_id" property="idClient"/>
+        <result column="client_name" property="name"/>
+        <result column="client_address" property="address"/>
+        <collection ofType="com.book1.entity.OrdersEntity" property="ordersList">
+            <id column="order_id" property="idOrder"/>
+            <result column="order_date" property="dateOrder"/>
+            <collection ofType="com.book1.entity.BooksOrderEntity" property="booksOrderList">
+                <result column="order_amount" property="amount"/>
+                <association javaType="com.book1.entity.BookEntity" property="bookEntity">
+                    <id column="book_isbn" property="iSBN"/>
+                    <result column="book_title" property="title"/>
+                    <result column="book_saleprice" property="salePrice"/>
+                </association>
+            </collection>
+        </collection>
+    </resultMap>
+
+    <select id="findClientWithDetailsByName_21df262c-20e5-45a8-8c2c-a135c84d2a60" parameterType="java.lang.String" resultMap="ClientWithOrdersAndBooksResultMap_ccdaffce-7c0d-404e-94c5-79eb089ee879">
+        SELECT
+            c.IdClient as client_id,
+            c.Name as client_name,
+            c.Address as client_address,
+            o.IdOrder as order_id,
+            o.DateOrder as order_date,
+            bo.amount as order_amount,
+            b.ISBN as book_isbn,
+            b.Title as book_title,
+            b.SalePrice as book_saleprice
+        FROM
+            Client c
+        LEFT JOIN Orders o ON c.IdClient = o.IdClient
+        LEFT JOIN Books_Order bo ON o.IdOrder = bo.IdOrder
+        LEFT JOIN Book b ON bo.ISBN = b.ISBN
+        <where>
+            <if test="_parameter != null and _parameter != ''">
+                c.Name = #{name}
+            </if>
+        </where>
+    </select>
+</mapper>

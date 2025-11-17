@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.singcontest.mapper.ParticipantsMapper">
+    <select id="selectDistinctParticipantNamesByLanguage_4220b324-908a-419a-acc0-0eac4f314091" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT DISTINCT T1.name 
+        FROM participants AS T1 
+        JOIN performance_score AS T2 ON T2.participant_id = T1.id 
+        JOIN songs AS T3 ON T3.id = T2.songs_id 
+        WHERE T3.language = #{language}
+    </select>
+</mapper>

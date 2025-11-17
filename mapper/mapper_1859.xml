@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.assetsmaintenance.mapper.AssetsEntityMapper">
+
+  <select id="selectDistinctAssetModels_2b2422df-16b2-46e1-b42f-66ff94604e35" resultType="java.lang.String">
+    SELECT DISTINCT asset_model
+    FROM Assets
+  </select>
+
+</mapper>

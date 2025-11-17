@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gymnast.mapper.PeopleMapper">
+	<select id="selectNames_16e0e195-7f7a-4548-91de-f8d530fd24f8" resultType="java.lang.String">
+		SELECT Name FROM People ORDER BY Name ASC
+	</select>
+</mapper>

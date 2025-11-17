@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.realestaterentals.mapper.AddressesMapper">
+    
+    
+    <select id="selectSeniorCitizenAddresses_9955cb81-e0e4-4c59-a534-1af2c91e50e7" parameterType="java.lang.String" resultMap="selectSeniorCitizenAddressesMap_2c8543bd-e0c0-4392-bb20-8324dfa8a646">
+        SELECT T1.line_1_number_building, T1.line_2_number_street, T1.town_city
+        FROM Addresses AS T1
+        JOIN Users AS T2 ON T1.address_id = T2.user_address_id
+        WHERE T2.user_category_code = #{userCategoryCode}
+    </select>
+    
+
+    <resultMap id="selectSeniorCitizenAddressesMap_2c8543bd-e0c0-4392-bb20-8324dfa8a646" type="com.realestaterentals.entity.AddressesEntity">
+        <result column="line_1_number_building" property="line1NumberBuilding"/>
+        <result column="line_2_number_street" property="line2NumberStreet"/>
+        <result column="town_city" property="townCity"/>
+    </resultMap>
+</mapper>

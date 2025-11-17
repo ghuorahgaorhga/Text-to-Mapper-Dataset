@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.districtspokesman.mapper.DistrictMapper">
+  <select id="findDistrictWithGreatestNumberOfSpokesmen_69c8373e-1e01-4aa5-9f61-e422b9affb5a" resultType="java.lang.String">
+    SELECT t1.name 
+    FROM district AS t1 
+    JOIN spokesman_district AS t2 
+    ON t1.District_ID = t2.District_ID 
+    GROUP BY t2.District_ID 
+    ORDER BY count(*) DESC 
+    LIMIT 1
+  </select>
+</mapper>

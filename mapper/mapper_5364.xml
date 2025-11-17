@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.carracing.mapper.DriverMapper">
+    <resultMap id="selectDriversWithCountriesMap_9d3c4959-7828-4ded-b4df-3f92ed1e4742" type="com.carracing.entity.DriverEntity">
+        <result column="Driver" property="driver"/>
+        <association javaType="com.carracing.entity.CountryEntity" property="countryEntity">
+            <result column="Country" property="country"/>
+        </association>
+    </resultMap>
+    <select id="selectDriversWithCountries_9737787a-245e-4a4e-9d70-2bca3ace6af2" resultMap="selectDriversWithCountriesMap_9d3c4959-7828-4ded-b4df-3f92ed1e4742">
+        SELECT T2.Driver, T1.Country 
+        FROM country AS T1 
+        JOIN driver AS T2 ON T1.Country_ID = T2.Country
+    </select>
+</mapper>

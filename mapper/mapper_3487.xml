@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ship1.mapper.CaptainMapper">
+
+    <select id="getMostCommonRank_94118fbb-303f-425f-aab5-056dd864c5a4" resultType="java.lang.String">
+        SELECT rank
+        FROM captain
+        GROUP BY rank
+        ORDER BY count(*) DESC
+        LIMIT 1
+    </select>
+</mapper>

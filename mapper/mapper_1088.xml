@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.schoolfinance.mapper.SchoolMapper">
+    
+    
+    <select id="selectAllSchools_241fc84a-4303-4b20-a270-7821300e1f99" resultMap="selectAllSchoolsMap_a90f0f34-6645-4a29-9f8e-94c95ddd750c">
+        SELECT school_name, LOCATION, mascot FROM school
+    </select>
+    
+
+    <resultMap id="selectAllSchoolsMap_a90f0f34-6645-4a29-9f8e-94c95ddd750c" type="com.schoolfinance.entity.SchoolEntity">
+        <result column="school_name" property="schoolName"/>
+        <result column="LOCATION" property="location"/>
+        <result column="mascot" property="mascot"/>
+    </resultMap>
+</mapper>

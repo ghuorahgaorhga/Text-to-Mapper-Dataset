@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.art1.mapper.SculpturesEntityMapper">
+    <resultMap id="SculptureWithArtistResultMap_ef0301de-ad03-4e45-8841-d18cd41913d1" type="com.art1.entity.SculpturesEntity">
+        <id column="sculptureID" property="sculptureID"/>
+        <result column="sculpture_title" property="title"/>
+        <result column="sculpture_year" property="year"/>
+        <association javaType="com.art1.entity.ArtistsEntity" property="artistsEntity">
+            <id column="artistID" property="artistID"/>
+            <result column="artist_lname" property="lname"/>
+            <result column="artist_fname" property="fname"/>
+        </association>
+    </resultMap>
+
+    <select id="findSculpturesByArtistNames_c956f02d-38f2-4acd-bddf-3b0c230203c6" parameterType="java.util.List" resultMap="SculptureWithArtistResultMap_ef0301de-ad03-4e45-8841-d18cd41913d1">
+        SELECT
+            s.sculptureID, s.title as sculpture_title, s.year as sculpture_year,
+            a.artistID, a.lname as artist_lname, a.fname as artist_fname
+        FROM
+            Sculptures s
+        JOIN
+            Artists a ON s.sculptorID = a.artistID
+        WHERE
+            a.lname IN
+            <foreach close=")" collection="list" item="name" open="(" separator=",">
+                #{name}
+            </foreach>
+    </select>
+</mapper>

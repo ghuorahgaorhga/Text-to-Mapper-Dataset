@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer1.mapper.TeamEntityMapper">
+    <resultMap id="TeamWithAttributesResultMap_9f06a27f-612b-42cd-abf6-8aeb3da8a5b1" type="com.soccer1.entity.TeamEntity">
+        <id column="team_id" property="id"/>
+        <result column="team_api_id" property="teamApiId"/>
+        <result column="team_fifa_api_id" property="teamFifaApiId"/>
+        <result column="team_long_name" property="teamLongName"/>
+        <result column="team_short_name" property="teamShortName"/>
+        <collection ofType="com.soccer1.entity.TeamAttributesEntity" property="teamAttributesList">
+            <id column="attr_id" property="id"/>
+            <result column="attr_team_fifa_api_id" property="teamFifaApiId"/>
+            <result column="team_api_id" property="teamApiId"/>
+            <result column="attr_date" property="date"/>
+            <result column="buildUpPlaySpeed" property="buildUpPlaySpeed"/>
+            <result column="buildUpPlaySpeedClass" property="buildUpPlaySpeedClass"/>
+            <result column="defenceAggression" property="defenceAggression"/>
+            <result column="defenceAggressionClass" property="defenceAggressionClass"/>
+        </collection>
+    </resultMap>
+
+    <select id="findTeamsWithRecentAttributes_83bc84c9-d60f-4a06-8b80-7aaa4387914a" parameterType="map" resultMap="TeamWithAttributesResultMap_9f06a27f-612b-42cd-abf6-8aeb3da8a5b1">
+        SELECT
+            t.id as team_id, t.team_api_id, t.team_fifa_api_id, t.team_long_name, t.team_short_name,
+            ta.id as attr_id, ta.team_fifa_api_id as attr_team_fifa_api_id, ta.date as attr_date, ta.buildUpPlaySpeed, ta.buildUpPlaySpeedClass, ta.defenceAggression, ta.defenceAggressionClass
+        FROM
+            Team t
+        JOIN
+            Team_Attributes ta ON t.team_api_id = ta.team_api_id
+        <where>
+            <if test="teamLongName != null and teamLongName != ''">
+                t.team_long_name = #{teamLongName}
+            </if>
+            <if test="minDate != null">
+                AND ta.date &gt;= #{minDate}
+            </if>
+        </where>
+        ORDER BY t.team_long_name, ta.date DESC
+    </select>
+</mapper>

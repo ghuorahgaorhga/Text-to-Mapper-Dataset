@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.orchestra.mapper.OrchestraMapper">
+    <select id="findOrchestrasByRecordCompanies_b68e0a71-cd4e-4308-abd2-0e0944a73865" parameterType="map" resultType="com.orchestra.entity.OrchestraEntity">
+        SELECT
+            Orchestra_ID as orchestraId,
+            Orchestra as orchestra,
+            Conductor_ID as conductorId,
+            Record_Company as recordCompany,
+            Year_of_Founded as yearOfFounded
+        FROM
+            orchestra
+        <where>
+            <if test="companies != null and !companies.isEmpty()">
+                Record_Company IN
+                <foreach close=")" collection="companies" item="company" open="(" separator=",">
+                    #{company}
+                </foreach>
+            </if>
+        </where>
+    </select>
+</mapper>

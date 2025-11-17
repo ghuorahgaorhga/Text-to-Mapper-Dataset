@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vehicledriver.mapper.VehicleMapper">
+    
+    
+    <select id="getVehicleIdsAndModels_bb3044fe-d4ea-4275-ba13-923a95eccc81" parameterType="java.util.Map" resultMap="getVehicleIdsAndModelsMap_53f7bc31-35bd-408f-a360-65783ec050be">
+        SELECT T1.vehicle_id, T1.model 
+        FROM vehicle AS T1 
+        JOIN vehicle_driver AS T2 ON T1.vehicle_id = T2.vehicle_id 
+        JOIN driver AS T3 ON T2.driver_id = T3.driver_id 
+        WHERE T3.name = #{name} 
+        UNION 
+        SELECT T1.vehicle_id, T1.model 
+        FROM vehicle AS T1 
+        JOIN vehicle_driver AS T2 ON T1.vehicle_id = T2.vehicle_id 
+        GROUP BY T2.vehicle_id 
+        HAVING count(*) &gt; #{driverCount}
+    </select>
+    
+
+    <resultMap id="getVehicleIdsAndModelsMap_53f7bc31-35bd-408f-a360-65783ec050be" type="com.vehicledriver.entity.VehicleEntity">
+        <result column="vehicle_id" property="vehicleId"/>
+        <result column="model" property="model"/>
+    </resultMap>
+</mapper>

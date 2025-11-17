@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackingorders.mapper.OrdersMapper">
+    <select id="getMostRecentOrderId_ced52a78-42e1-4bbb-bea4-5a92678e12c1" resultType="java.lang.Integer">
+        SELECT order_id FROM orders ORDER BY date_order_placed DESC LIMIT 1
+    </select>
+</mapper>

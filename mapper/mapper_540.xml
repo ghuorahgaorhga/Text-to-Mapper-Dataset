@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.universitybasketball.mapper.BasketballMapper">
+  <resultMap id="selectOldestSchoolTeamInfoMap_f7fab996-99bc-4bfd-aa74-bdc098586490" type="com.universitybasketball.entity.BasketballMatchEntity">
+    <result column="team_name" property="teamName"/>
+    <result column="ACC_Regular_Season" property="aCCRegularSeason"/>
+  </resultMap>
+  <select id="selectOldestSchoolTeamInfo_16743bec-474c-40cd-a17c-459d36723721" resultMap="selectOldestSchoolTeamInfoMap_f7fab996-99bc-4bfd-aa74-bdc098586490">
+    SELECT t2.team_name, t2.ACC_Regular_Season
+    FROM university AS t1
+    JOIN basketball_match AS t2 ON t1.school_id = t2.school_id
+    ORDER BY t1.founded
+    LIMIT 1
+  </select>
+</mapper>

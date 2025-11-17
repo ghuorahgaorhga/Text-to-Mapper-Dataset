@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight2.mapper.AirlinesMapper">
+    <select id="findAirlinesWithFewerThan200Flights_84dd10e6-e8c7-4e59-be05-ab4a350ddb78" resultType="java.lang.String">
+        SELECT T1.Airline 
+        FROM AIRLINES AS T1 
+        JOIN FLIGHTS AS T2 ON T1.uid = T2.Airline 
+        GROUP BY T1.Airline 
+        HAVING count(*) &lt; 200
+    </select>
+</mapper>

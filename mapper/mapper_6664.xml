@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.countrylanguage.mapper.CountriesMapper">
+    <resultMap id="CountryWithLanguagesBasicResultMap_89241523-2eba-4946-b33a-cb07341e1fb2" type="com.countrylanguage.entity.CountriesEntity">
+        <id column="id" property="id"/>
+        <result column="name" property="name"/>
+        <result column="overall_score" property="overallScore"/>
+        <collection column="id" ofType="com.countrylanguage.entity.LanguagesEntity" property="languagesList" select="findLanguagesForCountry_31bc05c9-226c-4033-a965-73b62983e94b"/>
+    </resultMap>
+
+    <select id="findCountriesByMultipleScores_09f25a2e-cc68-4317-ac19-c3e88761ed00" parameterType="map" resultMap="CountryWithLanguagesBasicResultMap_89241523-2eba-4946-b33a-cb07341e1fb2">
+        SELECT id, name, overall_score FROM countries
+        <where>
+            <if test="minHealthScore != null">
+                health_score &gt;= #{minHealthScore}
+            </if>
+            <if test="minEducationScore != null">
+                AND education_score &gt;= #{minEducationScore}
+            </if>
+            <if test="minPoliticsScore != null">
+                AND politics_score &gt;= #{minPoliticsScore}
+            </if>
+        </where>
+    </select>
+
+    <select id="findLanguagesForCountry_31bc05c9-226c-4033-a965-73b62983e94b" resultType="com.countrylanguage.entity.LanguagesEntity">
+        SELECT l.id, l.name
+        FROM languages l
+        JOIN official_languages ol ON l.id = ol.language_id
+        WHERE ol.country_id = #{id}
+    </select>
+</mapper>

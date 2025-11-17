@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.governmentshift.mapper.ServicesMapper">
+    <select id="countServices_325a8f64-fc5f-4fcc-879c-f07ede80c1fd" resultType="java.lang.Integer">
+        SELECT count(*) FROM services
+    </select>
+</mapper>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bakery1.mapper.ReceiptsMapper">
+	
+    
+	<select id="selectMostFrequentCustomer_d530f967-9d03-40b0-955d-94f67d7f78ee" resultMap="selectMostFrequentCustomerMap_89cfb21e-e67f-4370-bc06-391719f9e58d">
+        SELECT CustomerId, count(*)
+        FROM receipts 
+        GROUP BY CustomerId 
+        ORDER BY count(*) DESC
+        LIMIT 1
+    </select>
+	
+
+	<resultMap id="selectMostFrequentCustomerMap_89cfb21e-e67f-4370-bc06-391719f9e58d" type="java.util.Map">
+		<result column="CustomerId" property="customerId"/>
+		<result column="count(*)" property="purchaseCount"/>
+	</resultMap>
+</mapper>

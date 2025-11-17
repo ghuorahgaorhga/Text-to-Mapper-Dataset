@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.loan1.mapper.CustomerMapper">
+    <select id="listCustomerNamesSortedByAccountBalance_c10bc7d7-4a5b-44b4-9e74-d83941482c0d" resultType="java.lang.String">
+        SELECT cust_name FROM customer ORDER BY acc_bal
+    </select>
+</mapper>

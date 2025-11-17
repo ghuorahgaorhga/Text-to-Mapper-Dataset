@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.realestaterentals.mapper.UserMapper">
+    
+    
+    <select id="selectUsersWithSingleSearch_0defde4e-5a2b-4e21-b46f-22e8b0bef6b9" resultMap="selectUsersWithSingleSearchMap_7a5ac5b0-c5d0-482e-a3d2-ca3de46967af">
+        SELECT T1.user_category_code, T1.user_id 
+        FROM Users AS T1 
+        JOIN User_Searches AS T2 ON T1.user_id = T2.user_id 
+        GROUP BY T1.user_id 
+        HAVING count(*) = 1
+    </select>
+    
+
+    <resultMap id="selectUsersWithSingleSearchMap_7a5ac5b0-c5d0-482e-a3d2-ca3de46967af" type="com.realestaterentals.entity.UsersEntity">
+        <result column="user_category_code" property="userCategoryCode"/>
+        <result column="user_id" property="userId"/>
+    </resultMap>
+</mapper>

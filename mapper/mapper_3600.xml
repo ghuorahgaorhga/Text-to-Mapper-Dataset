@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocsandepenses.mapper.RefDocumentTypesMapper">
+    <select id="getDocumentTypeDescription_81e96ea9-22d8-4825-ba84-2d4a98751e6c" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT document_type_description FROM Ref_document_types WHERE document_type_name = #{documentTypeName}
+    </select>
+</mapper>

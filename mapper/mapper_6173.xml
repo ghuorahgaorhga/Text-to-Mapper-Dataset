@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.formula1.mapper.DriversEntityMapper">
+    <resultMap id="DriversResultMap_97ac6b97-c773-4ebe-b07f-76a23a24b31f" type="com.formula1.entity.DriversEntity">
+        <id column="driverId" property="driverId"/>
+        <result column="driverRef" property="driverRef"/>
+        <result column="number" property="number"/>
+        <result column="code" property="code"/>
+        <result column="forename" property="forename"/>
+        <result column="surname" property="surname"/>
+        <result column="nationality" property="nationality"/>
+    </resultMap>
+
+    <select id="findDriversByRefs_d553f188-6644-47dd-89a0-b2fbbe241c18" parameterType="java.util.List" resultMap="DriversResultMap_97ac6b97-c773-4ebe-b07f-76a23a24b31f">
+        SELECT 
+            driverId, driverRef, number, code, forename, surname, nationality
+        FROM drivers
+        WHERE driverRef IN
+        <foreach close=")" collection="list" item="driverRef" open="(" separator=",">
+            #{driverRef}
+        </foreach>
+    </select>
+</mapper>

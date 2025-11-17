@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.manufactory1.mapper.ManufacturersMapper">
+    <select id="countManufacturersByHeadquarters_b77d715c-ecb4-408e-bffb-bed75dea3ac1" parameterType="java.util.Map" resultType="java.lang.Integer">
+        SELECT count(*) 
+        FROM manufacturers 
+        WHERE headquarter = #{headquarter1} OR headquarter = #{headquarter2}
+    </select>
+</mapper>

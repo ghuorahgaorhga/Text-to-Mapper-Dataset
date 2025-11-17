@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pilot1.mapper.PilotskillsMapper">
+    <select id="findPilotsByPlaneNames_aee55adc-137d-4c24-ab5f-05cbca37150a" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT pilot_name 
+        FROM pilotskills 
+        WHERE plane_name = #{planeName1} 
+        INTERSECT
+        SELECT pilot_name 
+        FROM pilotskills 
+        WHERE plane_name = #{planeName2}
+    </select>
+</mapper>

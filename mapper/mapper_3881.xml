@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.architecture.mapper.BridgeMapper">
+    <select id="selectLocationByName_16def3eb-9954-415e-b638-771939d5d3cf" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT LOCATION FROM bridge WHERE name = #{name1} OR name = #{name2}
+    </select>
+</mapper>

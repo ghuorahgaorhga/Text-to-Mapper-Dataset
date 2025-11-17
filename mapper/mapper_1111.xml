@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.proteininstitute.mapper.BuildingMapper">
+    
+    
+    <select id="selectAllBuildingsOrderedByFloors_29c5f673-2135-4abe-8fc2-49888158c524" resultMap="selectAllBuildingsOrderedByFloorsMap_b8988776-d5bd-4e3d-ad7e-965c0f9202c4">
+        SELECT name , street_address , floors 
+        FROM building 
+        ORDER BY floors
+    </select>
+    
+
+    <resultMap id="selectAllBuildingsOrderedByFloorsMap_b8988776-d5bd-4e3d-ad7e-965c0f9202c4" type="com.proteininstitute.entity.BuildingEntity">
+        <result column="name" property="name"/>
+        <result column="street_address" property="streetAddress"/>
+        <result column="floors" property="floors"/>
+    </resultMap>
+</mapper>

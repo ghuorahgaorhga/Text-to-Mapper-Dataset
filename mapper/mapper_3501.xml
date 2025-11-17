@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ship1.mapper.ShipMapper">
+  <resultMap id="getShipsWithoutCaptainMap_0e2d4fc8-ece3-4253-b8ad-7cc7ae2f80e7" type="com.ship1.entity.ShipEntity">
+    <result column="name" property="name"/>
+    <result column="class" property="clazz"/>
+  </resultMap>
+  <select id="getShipsWithoutCaptain_384802fc-50f9-42b2-8ea2-da2fbb34ecc6" resultMap="getShipsWithoutCaptainMap_0e2d4fc8-ece3-4253-b8ad-7cc7ae2f80e7">
+    SELECT name, class
+    FROM ship
+    WHERE ship_id NOT IN (SELECT ship_id FROM captain)
+  </select>
+</mapper>

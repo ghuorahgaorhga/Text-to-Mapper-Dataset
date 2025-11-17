@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flightcompany.mapper.OperateCompanyMapper">
+	
+  
+	<select id="getMostCommonCompanyType_e5462bb4-547c-487a-865c-9ca1edd5199a" resultMap="getMostCommonCompanyTypeMap_4f695bf8-5288-4e55-83c2-9f9dabeb8bab">
+    SELECT TYPE, count(*)
+    FROM operate_company 
+    GROUP BY TYPE 
+    ORDER BY count(*) DESC
+    LIMIT 1
+  </select>
+	
+
+	<resultMap id="getMostCommonCompanyTypeMap_4f695bf8-5288-4e55-83c2-9f9dabeb8bab" type="java.util.Map">
+		<result column="TYPE" property="type"/>
+		<result column="count(*)" property="typeCount"/>
+	</resultMap>
+</mapper>

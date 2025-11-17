@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.onlineexams.mapper.QuestionsMapper">
+    <resultMap id="QuestionWithValidAnswersResultMap_9f50d9db-6077-453f-ab45-e056f5e7af35" type="com.onlineexams.entity.QuestionsEntity">
+        <id column="Question_ID" property="questionId"/>
+        <result column="Type_of_Question_Code" property="typeOfQuestionCode"/>
+        <result column="Question_Text" property="questionText"/>
+        <collection ofType="com.onlineexams.entity.ValidAnswersEntity" property="validAnswersList">
+            <id column="Valid_Answer_ID" property="validAnswerId"/>
+            <result column="Valid_Answer_Text" property="validAnswerText"/>
+        </collection>
+    </resultMap>
+
+    <select id="findQuestionsByCriteria_a74403c4-0b19-4208-929c-cae98617e14e" parameterType="map" resultMap="QuestionWithValidAnswersResultMap_9f50d9db-6077-453f-ab45-e056f5e7af35">
+        SELECT 
+            q.Question_ID, 
+            q.Type_of_Question_Code, 
+            q.Question_Text, 
+            va.Valid_Answer_ID, 
+            va.Valid_Answer_Text
+        FROM Questions q
+        LEFT JOIN Valid_Answers va ON q.Question_ID = va.Question_ID
+        <where>
+            <if test="type != null and type != ''">
+                q.Type_of_Question_Code = #{type}
+            </if>
+            <if test="keyword != null and keyword != ''">
+                AND q.Question_Text LIKE '%' || #{keyword} || '%'
+            </if>
+        </where>
+    </select>
+</mapper>

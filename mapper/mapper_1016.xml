@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gymnast.mapper.GymnastMapper">
+	
+    
+	<select id="getHometownCountOfGymnasts_8c93aa6e-3ca7-4015-be81-8bb1f78c7ded" resultMap="getHometownCountOfGymnastsMap_8ee3ed96-799c-4898-9fd1-41959f90f766">
+        SELECT T2.Hometown,  COUNT(*)
+        FROM gymnast AS T1 
+        JOIN people AS T2 
+        ON T1.Gymnast_ID  =  T2.People_ID 
+        GROUP BY T2.Hometown
+    </select>
+	
+
+	<resultMap id="getHometownCountOfGymnastsMap_8ee3ed96-799c-4898-9fd1-41959f90f766" type="java.util.Map">
+		<result column="Hometown" property="hometown"/>
+		<result column="COUNT(*)" property="gymnastCount"/>
+	</resultMap>
+</mapper>

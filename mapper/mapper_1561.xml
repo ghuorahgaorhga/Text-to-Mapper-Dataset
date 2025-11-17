@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.localgovtmdm.mapper.CmiCrossReferencesMapper">
+    <select id="getDistinctSourceSystemCodes_270e6f20-304c-4495-8470-8adb6f64f72e" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT DISTINCT source_system_code 
+        FROM cmi_cross_references 
+        WHERE source_system_code LIKE #{substr}
+    </select>
+</mapper>

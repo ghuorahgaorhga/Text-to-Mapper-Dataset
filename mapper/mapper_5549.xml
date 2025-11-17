@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bookpress.mapper.PressMapper">
+	
+    
+	<select id="getAverageAndMaximumYearProfits_ec424911-165e-4236-bbb6-44ec101ab119" resultMap="getAverageAndMaximumYearProfitsMap_0edf9e85-a585-4b40-bf6b-56c4b39da244">
+        SELECT avg(Year_Profits_billion), max(Year_Profits_billion) FROM press
+    </select>
+	
+
+	<resultMap id="getAverageAndMaximumYearProfitsMap_0edf9e85-a585-4b40-bf6b-56c4b39da244" type="java.util.Map">
+		<result column="avg(Year_Profits_billion)" property="averageProfit"/>
+		<result column="max(Year_Profits_billion)" property="maximumProfit"/>
+	</resultMap>
+</mapper>

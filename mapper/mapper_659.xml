@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.electionrepresentative.mapper.ElectionMapper">
+	
+  
+	<select id="getMinAndMaxVotePercent_070ef160-30c2-4363-bae5-8c0aca5de23a" resultMap="getMinAndMaxVotePercentMap_79e0858d-0cad-4e11-8fe6-dacf37af027f">
+    SELECT min(Vote_Percent), max(Vote_Percent) FROM election
+  </select>
+	
+
+	<resultMap id="getMinAndMaxVotePercentMap_79e0858d-0cad-4e11-8fe6-dacf37af027f" type="java.util.Map">
+		<result column="min(Vote_Percent)" property="minVotePercent"/>
+		<result column="max(Vote_Percent)" property="maxVotePercent"/>
+	</resultMap>
+</mapper>

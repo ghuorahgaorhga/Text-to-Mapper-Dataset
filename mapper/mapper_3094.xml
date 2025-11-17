@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.productsgencharacteristics.mapper.ProductsMapper">
+    <select id="getCountByCategory_38b21092-23f3-4d3b-8d7f-035ecb4675db" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT count(*) FROM products WHERE product_category_code = #{productCategoryCode}
+    </select>
+</mapper>

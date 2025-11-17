@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocsandepenses.mapper.RefBudgetCodesMapper">
+    
+
+    
+    <select id="listAllBudgetTypeCodesAndDescriptions_44049d9c-7d86-4a8f-840d-a686eba8de8d" resultMap="listAllBudgetTypeCodesAndDescriptionsMap_73bab467-d47f-4f6f-8dab-2b1b75f92f5a">
+        SELECT budget_type_code ,  budget_type_description 
+        FROM Ref_budget_codes
+    </select>
+    
+
+
+    <resultMap id="listAllBudgetTypeCodesAndDescriptionsMap_73bab467-d47f-4f6f-8dab-2b1b75f92f5a" type="com.credocsandepenses.entity.RefBudgetCodesEntity">
+        <result column="budget_type_code" property="budgetTypeCode"/>
+        <result column="budget_type_description" property="budgetTypeDescription"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.scientist1.mapper.AssignedtoMapper">
+
+  <select id="findTotalHoursByScientistNames_41d378c2-aa8d-4f46-bca4-5fa2a7a12368" parameterType="java.util.ArrayList" resultType="java.lang.Integer">
+    SELECT sum(T2.hours) 
+    FROM assignedto AS T1 
+    JOIN projects AS T2 ON T1.project  =  T2.code 
+    JOIN scientists AS T3 ON T1.scientist  =  T3.SSN 
+    WHERE T3.name in 
+    <foreach close=")" collection="list" item="name" open="(" separator=", ">
+      #{name}
+    </foreach>
+  </select>
+
+</mapper>

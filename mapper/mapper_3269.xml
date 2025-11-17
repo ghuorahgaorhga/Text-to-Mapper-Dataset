@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.workshoppaper.mapper.AcceptanceMapper">
+    <resultMap id="getAuthorsAndAcceptanceResultsMap_93b5b787-ac41-41a9-adca-daa08c1db1ad" type="com.workshoppaper.entity.SubmissionEntity">
+        <result column="Author" property="author"/>
+        <collection ofType="com.workshoppaper.entity.AcceptanceEntity" property="acceptanceList">
+            <result column="Result" property="result"/>
+        </collection>
+    </resultMap>
+    <select id="getAuthorsAndAcceptanceResults_0889b060-5576-4804-8164-c609388dfeda" resultMap="getAuthorsAndAcceptanceResultsMap_93b5b787-ac41-41a9-adca-daa08c1db1ad">
+        SELECT T2.Author ,  T1.Result 
+        FROM acceptance AS T1 
+        JOIN submission AS T2 
+        ON T1.Submission_ID  =  T2.Submission_ID
+    </select>
+</mapper>

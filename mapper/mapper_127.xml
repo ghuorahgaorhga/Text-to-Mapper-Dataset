@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.book2.mapper.BookMapper">
+    
+
+  
+    <select id="selectWritersByBookPrice_7a648ca8-021e-4d9f-9528-174cb628e84d" parameterType="java.util.Map" resultType="java.lang.String">
+    SELECT T1.Writer 
+    FROM book AS T1 
+    JOIN publication AS T2 
+    ON T1.Book_ID = T2.Book_ID 
+    WHERE T2.Price &gt; #{price}
+  </select>
+</mapper>

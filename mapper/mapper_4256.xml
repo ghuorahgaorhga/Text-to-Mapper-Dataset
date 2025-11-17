@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tvshow.mapper.TvChannelMapper">
+    
+    
+    <select id="findTvChannelsExcludingEnglish_3c65a51a-ac45-499b-a0ed-924f6bba7a8b" parameterType="java.lang.String" resultMap="findTvChannelsExcludingEnglishMap_a61cb51f-ff86-425e-a395-990b17af034b">
+        SELECT Pixel_aspect_ratio_PAR, country 
+        FROM tv_channel 
+        WHERE LANGUAGE != #{language}
+    </select>
+    
+
+    <resultMap id="findTvChannelsExcludingEnglishMap_a61cb51f-ff86-425e-a395-990b17af034b" type="com.tvshow.entity.TvChannelEntity">
+        <result column="Pixel_aspect_ratio_PAR" property="pixelAspectRatioPar"/>
+        <result column="country" property="country"/>
+    </resultMap>
+</mapper>

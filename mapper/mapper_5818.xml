@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.productsforhire.mapper.CustomersEntityMapper">
+    <resultMap id="CustomerWithBookingsResultMap_45701c68-6270-4024-b6eb-b37af98ec574" type="com.productsforhire.entity.CustomersEntity">
+        <id column="c_customer_id" property="customerId"/>
+        <result column="c_good_or_bad_customer" property="goodOrBadCustomer"/>
+        <result column="c_first_name" property="firstName"/>
+        <result column="c_last_name" property="lastName"/>
+        <collection ofType="com.productsforhire.entity.BookingsEntity" property="bookingsList">
+            <id column="b_booking_id" property="bookingId"/>
+            <result column="c_customer_id" property="customerId"/>
+            <result column="b_booking_status_code" property="bookingStatusCode"/>
+            <result column="b_booking_start_date" property="bookingStartDate"/>
+            <result column="b_amount_payable" property="amountPayable"/>
+        </collection>
+    </resultMap>
+
+    <select id="findCustomersWithBookingsByStatus_f1179974-a352-4932-bdbe-2e53f4c880bd" parameterType="map" resultMap="CustomerWithBookingsResultMap_45701c68-6270-4024-b6eb-b37af98ec574">
+        SELECT
+            c.customer_id as c_customer_id,
+            c.good_or_bad_customer as c_good_or_bad_customer,
+            c.first_name as c_first_name,
+            c.last_name as c_last_name,
+            b.booking_id as b_booking_id,
+            b.booking_status_code as b_booking_status_code,
+            b.booking_start_date as b_booking_start_date,
+            b.amount_payable as b_amount_payable
+        FROM
+            Customers c
+        LEFT JOIN
+            Bookings b ON c.customer_id = b.customer_id
+        <where>
+            <if test="customerStatus != null and customerStatus != ''">
+                c.good_or_bad_customer = #{customerStatus}
+            </if>
+            <if test="lastName != null and lastName != ''">
+                AND c.last_name = #{lastName}
+            </if>
+        </where>
+        ORDER BY c.last_name, b.booking_start_date DESC
+    </select>
+</mapper>

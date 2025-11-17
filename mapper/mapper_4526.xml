@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ecommerce.mapper.OrdersMapper">
+
+    <select id="selectOrderDatesByCustomerWithMultiplePaymentMethods_3a408d73-f4ba-4a38-a4c7-0add2e0a8876" resultType="java.lang.String">
+        SELECT date_order_placed
+        FROM Orders
+        WHERE customer_id IN (
+            SELECT T1.customer_id
+            FROM Customers AS T1
+            JOIN Customer_Payment_Methods AS T2 ON T1.customer_id = T2.customer_id
+            GROUP BY T1.customer_id
+            HAVING count(*) &gt;= 2
+        )
+    </select>
+
+</mapper>

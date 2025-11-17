@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackingsharetransactions.mapper.InvestorsMapper">
+    <resultMap id="InvestorWithFilteredTransactionsResultMap_d1f82a00-289f-4d11-bc67-206ba91bb57b" type="com.trackingsharetransactions.entity.InvestorsEntity">
+        <id column="inv_investor_id" property="investorId"/>
+        <result column="inv_investor_details" property="investorDetails"/>
+        <collection ofType="com.trackingsharetransactions.entity.TransactionsEntity" property="transactionsList">
+            <id column="trans_id" property="transactionId"/>
+            <result column="trans_type_code" property="transactionTypeCode"/>
+            <result column="trans_share_count" property="shareCount"/>
+            <result column="trans_date" property="dateOfTransaction"/>
+        </collection>
+    </resultMap>
+
+    <select id="findInvestorsByComplexCriteria_34d59ea6-40bf-4a93-b0cc-b018ba04b9e8" parameterType="map" resultMap="InvestorWithFilteredTransactionsResultMap_d1f82a00-289f-4d11-bc67-206ba91bb57b">
+        SELECT
+            i.investor_id as inv_investor_id,
+            i.Investor_details as inv_investor_details,
+            t.transaction_id as trans_id,
+            t.transaction_type_code as trans_type_code,
+            t.share_count as trans_share_count,
+            t.date_of_transaction as trans_date
+        FROM
+            Investors i
+        LEFT JOIN
+            Transactions t ON i.investor_id = t.investor_id
+        <where>
+            <if test="investorDetails != null and investorDetails != ''">
+                i.Investor_details = #{investorDetails}
+            </if>
+            <if test="transactionTypeCode != null and transactionTypeCode != ''">
+                AND t.transaction_type_code = #{transactionTypeCode}
+            </if>
+            <if test="minShareCount != null">
+                AND CAST(t.share_count AS INTEGER) &gt;= #{minShareCount}
+            </if>
+        </where>
+    </select>
+</mapper>

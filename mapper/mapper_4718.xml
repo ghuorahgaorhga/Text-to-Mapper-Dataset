@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crestudentsinformationsystems.mapper.StudentsMapper">
+    <select id="selectStudentsWithoutDetentionOrLoan_338ce5df-2288-461c-9933-2d74ea1b0ebf" resultType="java.lang.String">
+        SELECT bio_data
+        FROM students
+        WHERE student_id NOT IN (
+            SELECT t1.student_id
+            FROM students as t1
+            JOIN detention as t2 ON t1.student_id = t2.student_id
+            UNION
+            SELECT t1.student_id
+            FROM students as t1
+            JOIN student_loans as t2 ON t1.student_id = t2.student_id
+        )
+    </select>
+</mapper>

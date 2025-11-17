@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crethemepark.mapper.VisitorsMapper">
+    
+  
+    <select id="selectAllVisitors_2906fc30-3541-46de-a0ca-59830089b021" resultType="java.lang.String">
+    SELECT Tourist_Details FROM VISITORS
+  </select>
+
+</mapper>

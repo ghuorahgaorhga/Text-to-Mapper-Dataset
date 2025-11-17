@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gascompany.mapper.GasStationMapper">
+    <resultMap id="GasStationBaseResultMap_41056759-4b9f-4f42-a914-767efcdabb96" type="com.gascompany.entity.GasStationEntity">
+        <id column="Station_ID" property="stationId"/>
+        <result column="Open_Year" property="openYear"/>
+        <result column="Location" property="location"/>
+        <result column="Manager_Name" property="managerName"/>
+        <result column="Vice_Manager_Name" property="viceManagerName"/>
+    </resultMap>
+    
+    <select id="findStationsByLocation_f95dfdbe-8882-4026-a44a-f8ca73e56fd6" parameterType="java.lang.String" resultMap="GasStationBaseResultMap_41056759-4b9f-4f42-a914-767efcdabb96">
+        SELECT * FROM gas_station
+        <if test="_parameter != null and _parameter != ''">
+            WHERE Location LIKE '%' || #{location} || '%'
+        </if>
+    </select>
+</mapper>

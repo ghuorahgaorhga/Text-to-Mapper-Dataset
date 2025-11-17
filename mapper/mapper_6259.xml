@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackingsoftwareproblems.mapper.ProblemLogEntityMapper">
+    <resultMap id="ProblemLogDiscriminatorMap_50d71a8e-b07b-4c01-a3b5-3b336d61f4ce" type="com.trackingsoftwareproblems.entity.ProblemLogEntity">
+        <id column="problem_log_id" property="problemLogId"/>
+        <result column="problem_id" property="problemId"/>
+        <result column="log_entry_date" property="logEntryDate"/>
+        <result column="log_entry_description" property="logEntryDescription"/>
+        <discriminator column="problem_status_code" javaType="java.lang.String">
+            <case resultMap="solvedProblemLogResult_ba36b45d-5343-4168-bc23-121be37d92c6" value="Solved"/>
+            <case resultMap="reportedProblemLogResult_71946c37-d8ff-432e-b6b3-3b67bc9883eb" value="Reported"/>
+        </discriminator>
+    </resultMap>
+
+    <resultMap extends="ProblemLogDiscriminatorMap_50d71a8e-b07b-4c01-a3b5-3b336d61f4ce" id="solvedProblemLogResult_ba36b45d-5343-4168-bc23-121be37d92c6" type="com.trackingsoftwareproblems.entity.ProblemLogEntity">
+        <result column="log_entry_fix" property="logEntryFix"/>
+    </resultMap>
+
+    <resultMap extends="ProblemLogDiscriminatorMap_50d71a8e-b07b-4c01-a3b5-3b336d61f4ce" id="reportedProblemLogResult_71946c37-d8ff-432e-b6b3-3b67bc9883eb" type="com.trackingsoftwareproblems.entity.ProblemLogEntity">
+        
+    </resultMap>
+
+    <select id="findProblemLogsByCategoryWithDiscriminator_ba62e68d-8542-41d2-8d92-49ef34cc01c3" parameterType="java.lang.String" resultMap="ProblemLogDiscriminatorMap_50d71a8e-b07b-4c01-a3b5-3b336d61f4ce">
+        SELECT
+            problem_log_id,
+            problem_id,
+            log_entry_date,
+            log_entry_description,
+            problem_status_code,
+            log_entry_fix
+        FROM Problem_Log
+        WHERE problem_category_code = #{categoryCode}
+    </select>
+</mapper>

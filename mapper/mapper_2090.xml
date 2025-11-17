@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music1.mapper.SongMapper">
+    <select id="listSongsByDurationOrLanguage_584aa825-ae66-4886-bca6-a16bfe90743a" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT T2.song_name 
+        FROM files AS T1 
+        JOIN song AS T2 ON T1.f_id = T2.f_id 
+        WHERE T1.duration LIKE #{durationPattern} 
+        UNION 
+        SELECT song_name 
+        FROM song 
+        WHERE languages = #{language}
+    </select>
+</mapper>

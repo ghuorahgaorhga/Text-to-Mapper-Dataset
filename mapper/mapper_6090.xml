@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.productcatalog.mapper.CatalogContentsMapper">
+    <resultMap id="catalogContentsBaseResultMap_3c6fc3db-d69d-4e20-b194-5bd1ee312856" type="com.productcatalog.entity.CatalogContentsEntity">
+        <id column="catalog_entry_id" property="catalogEntryId"/>
+        <result column="catalog_entry_name" property="catalogEntryName"/>
+        <result column="product_stock_number" property="productStockNumber"/>
+        <result column="price_in_dollars" property="priceInDollars"/>
+    </resultMap>
+
+    <select id="findProductsByAttributesInCatalogs_489f650a-ddd8-432d-9401-671d81aee0de" parameterType="map" resultMap="catalogContentsBaseResultMap_3c6fc3db-d69d-4e20-b194-5bd1ee312856">
+        SELECT 
+            cc.*
+        FROM 
+            Catalog_Contents cc
+        WHERE cc.catalog_entry_id IN (
+            SELECT 
+                ca.catalog_entry_id
+            FROM 
+                Catalog_Contents_Additional_Attributes ca
+            JOIN 
+                Attribute_Definitions ad ON ca.attribute_id = ad.attribute_id
+            JOIN 
+                Catalog_Structure cs ON ca.catalog_level_number = cs.catalog_level_number
+            <where>
+                <if test="catalogIds != null and !catalogIds.isEmpty()">
+                    cs.catalog_id IN
+                    <foreach close=")" collection="catalogIds" item="id" open="(" separator=",">
+                        #{id}
+                    </foreach>
+                </if>
+                <if test="attributeNames != null and !attributeNames.isEmpty()">
+                    AND ad.attribute_name IN
+                    <foreach close=")" collection="attributeNames" item="name" open="(" separator=",">
+                        #{name}
+                    </foreach>
+                </if>
+            </where>
+            GROUP BY 
+                ca.catalog_entry_id
+            <if test="attributeNames != null and !attributeNames.isEmpty()">
+            HAVING 
+                COUNT(DISTINCT ad.attribute_name) = #{attributeNamesSize}
+            </if>
+        )
+    </select>
+</mapper>

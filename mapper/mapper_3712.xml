@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.drivingschool.mapper.StaffMapper">
+    
+    
+    <select id="getAllStaffNames_c095095a-8be7-4624-9b83-3b23a3c5171d" resultMap="getAllStaffNamesMap_f9389f4d-5269-4aca-84da-1afee482bc2b">
+        SELECT first_name, middle_name, last_name
+        FROM Staff
+    </select>
+    
+
+    <resultMap id="getAllStaffNamesMap_f9389f4d-5269-4aca-84da-1afee482bc2b" type="com.drivingschool.entity.StaffEntity">
+        <result column="first_name" property="firstName"/>
+        <result column="middle_name" property="middleName"/>
+        <result column="last_name" property="lastName"/>
+    </resultMap>
+</mapper>

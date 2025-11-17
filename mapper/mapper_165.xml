@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.twitter1.mapper.TweetsMapper">
+  <select id="selectTweetsByText_8d1ad5f1-c6a4-44ae-b2e4-da8c9c8538fb" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT text FROM tweets WHERE text LIKE '%' || #{text} || '%'
+  </select>
+</mapper>

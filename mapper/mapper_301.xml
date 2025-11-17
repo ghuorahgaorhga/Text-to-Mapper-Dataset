@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.store1.mapper.CustomersMapper">
+    
+
+  
+    <select id="selectRecentCustomers_965ad59e-918a-4d78-be35-53b6e6471d54" resultMap="selectRecentCustomersMap_99d71f51-db01-4fd6-84b1-a9bb004a49c3">
+    SELECT T1.first_name , T1.last_name
+    FROM customers AS T1
+    JOIN invoices AS T2 ON T2.customer_id = T1.id
+    ORDER BY T2.invoice_date DESC
+    LIMIT 5;
+  </select>
+    
+
+
+    <resultMap id="selectRecentCustomersMap_99d71f51-db01-4fd6-84b1-a9bb004a49c3" type="com.store1.entity.CustomersEntity">
+        <result column="first_name" property="firstName"/>
+        <result column="last_name" property="lastName"/>
+    </resultMap>
+</mapper>

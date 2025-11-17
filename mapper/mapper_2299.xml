@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hospital1.mapper.PatientMapper">
+    <select id="findNonProcrastinXUsers_2c57aeb2-1380-425c-a182-5dec87828b6e" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT name FROM patient 
+        EXCEPT 
+        SELECT T1.name 
+        FROM patient AS T1 
+        JOIN Prescribes AS T2 ON T2.Patient = T1.SSN 
+        JOIN Medication AS T3 ON T2.Medication = T3.Code 
+        WHERE T3.name = #{medicationName}
+    </select>
+</mapper>

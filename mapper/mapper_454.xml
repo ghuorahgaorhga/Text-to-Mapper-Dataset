@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chinook1.mapper.ArtistMapper">
+    <select id="findArtistsByNamePattern_ebe12725-5c9d-46ad-a66e-d057c875ad3f" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT Name FROM ARTIST WHERE Name LIKE #{pattern}
+    </select>
+</mapper>

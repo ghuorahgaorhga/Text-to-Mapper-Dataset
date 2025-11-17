@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.insurancepolicies.mapper.CustomersMapper">
+    <resultMap id="CustomerDeepDiveMap_87729104-9120-4eeb-b88e-77e09f6cb0f1" type="com.insurancepolicies.entity.CustomersEntity">
+        <id column="cust_id" property="customerId"/>
+        <result column="cust_details" property="customerDetails"/>
+        <collection ofType="com.insurancepolicies.entity.CustomerPoliciesEntity" property="customerPoliciesList">
+            <id column="pol_id" property="policyId"/>
+            <result column="pol_type_code" property="policyTypeCode"/>
+            <collection ofType="com.insurancepolicies.entity.ClaimsEntity" property="claimsList">
+                <id column="claim_id" property="claimId"/>
+                <result column="claim_amount" property="amountClaimed"/>
+                <collection ofType="com.insurancepolicies.entity.SettlementsEntity" property="settlementsList">
+                    <id column="settle_id" property="settlementId"/>
+                    <result column="settle_amount" property="amountSettled"/>
+                    <result column="settle_date" property="dateClaimSettled"/>
+                </collection>
+            </collection>
+        </collection>
+    </resultMap>
+
+    <select id="findCustomerDeepDive_75831be1-e657-48c7-8a62-146da63e929a" parameterType="java.lang.String" resultMap="CustomerDeepDiveMap_87729104-9120-4eeb-b88e-77e09f6cb0f1">
+        SELECT
+            c.Customer_ID AS cust_id,
+            c.Customer_Details AS cust_details,
+            cp.Policy_ID AS pol_id,
+            cp.Policy_Type_Code AS pol_type_code,
+            cl.Claim_ID AS claim_id,
+            cl.Amount_Claimed AS claim_amount,
+            s.Settlement_ID AS settle_id,
+            s.Amount_Settled AS settle_amount,
+            s.Date_Claim_Settled AS settle_date
+        FROM
+            Customers c
+        LEFT JOIN Customer_Policies cp ON c.Customer_ID = cp.Customer_ID
+        LEFT JOIN Claims cl ON cp.Policy_ID = cl.Policy_ID
+        LEFT JOIN Settlements s ON cl.Claim_ID = s.Claim_ID
+        WHERE
+            c.Customer_Details = #{customerName}
+    </select>
+</mapper>

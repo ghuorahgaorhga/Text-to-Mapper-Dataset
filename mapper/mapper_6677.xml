@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocworkflow.mapper.DocumentMapper">
+    <resultMap id="DocumentWithStatusResultMap_2777cd40-3d73-4a94-a083-b96f85773440" type="com.credocworkflow.entity.DocumentsEntity">
+        <id column="document_id" property="documentId"/>
+        <result column="document_name" property="documentName"/>
+        <result column="document_description" property="documentDescription"/>
+        <association javaType="com.credocworkflow.entity.AuthorsEntity" property="authorsEntity">
+            <result column="author_name" property="authorName"/>
+        </association>
+        <association javaType="com.credocworkflow.entity.DocumentsProcessesEntity" property="documentsProcessesEntity">
+            <association javaType="com.credocworkflow.entity.ProcessOutcomesEntity" property="processOutcomesEntity">
+            <id column="process_outcome_code" property="processOutcomeCode"/>
+            <result column="process_outcome_description" property="processOutcomeDescription"/>
+            </association>
+            </association>
+    </resultMap>
+
+    <select id="findDocumentsByAuthorAndOutcome_e96801fa-3d8b-489c-a3bf-2cb82e7630fc" parameterType="map" resultMap="DocumentWithStatusResultMap_2777cd40-3d73-4a94-a083-b96f85773440">
+        SELECT
+            d.document_id, d.document_name, d.document_description, d.author_name,
+            po.process_outcome_code, po.process_outcome_description
+        FROM Documents d
+        JOIN Documents_Processes dp ON d.document_id = dp.document_id
+        JOIN Process_Outcomes po ON dp.process_outcome_code = po.process_outcome_code
+        <where>
+            <if test="authorName != null and authorName != ''">
+                d.author_name = #{authorName}
+            </if>
+            <if test="outcomeCode != null and outcomeCode != ''">
+                AND dp.process_outcome_code = #{outcomeCode}
+            </if>
+        </where>
+        ORDER BY d.document_id
+    </select>
+</mapper>

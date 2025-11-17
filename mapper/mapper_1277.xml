@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.company1.mapper.DepartmentMapper">
+    <select id="listAllDepartmentNamesOrderedByStartDate_209fb749-abad-4c60-b913-81035c7a6e57" resultType="java.lang.String">
+        SELECT dname FROM department ORDER BY mgr_start_date
+    </select>
+</mapper>

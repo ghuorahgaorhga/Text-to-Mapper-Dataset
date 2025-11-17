@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wedding.mapper.WeddingMapper">
+    
+    <select id="selectNamesByYearAndCountry_76605216-0aa8-4b0a-b696-38adf46badb8" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT T2.name 
+        FROM wedding AS T1 
+        JOIN people AS T2 ON T1.female_id = T2.people_id 
+        WHERE T1.year = #{year} 
+        AND T2.is_male = #{isMale}
+        AND T2.country = #{country}
+    </select>
+
+</mapper>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.countypublicsafety.mapper.CountyPublicSafetyMapper">
+	
+  
+	<select id="getPoliceForceCounts_a4304df2-ea60-4d81-a10f-ea8810eddb1a" resultMap="getPoliceForceCountsMap_f6b3eb52-450e-4e78-b4b8-adf4f220d588">
+    SELECT
+      Police_force,
+      COUNT(*)
+    FROM
+      county_public_safety
+    GROUP BY
+      Police_force
+  </select>
+	
+
+	<resultMap id="getPoliceForceCountsMap_f6b3eb52-450e-4e78-b4b8-adf4f220d588" type="java.util.Map">
+		<result column="Police_force" property="policeForce"/>
+		<result column="COUNT(*)" property="countyCount"/>
+	</resultMap>
+</mapper>

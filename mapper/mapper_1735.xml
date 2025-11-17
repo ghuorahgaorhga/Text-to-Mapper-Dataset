@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sakila1.mapper.CustomerMapper">
+    
+
+    
+    <select id="findCustomerWithLeastSpending_f5d1424d-240f-472f-b3d7-2f61f141416b" parameterType="java.util.Map" resultMap="findCustomerWithLeastSpendingMap_d77c7bb2-407f-4a24-a8fe-c1af1bce7900">
+        SELECT T1.first_name, T1.last_name, T1.customer_id
+        FROM customer AS T1
+        JOIN payment AS T2 ON T1.customer_id = T2.customer_id
+        GROUP BY T1.customer_id
+        ORDER BY sum(amount) ASC
+        LIMIT 1
+    </select>
+    
+
+
+    <resultMap id="findCustomerWithLeastSpendingMap_d77c7bb2-407f-4a24-a8fe-c1af1bce7900" type="com.sakila1.entity.CustomerEntity">
+        <result column="first_name" property="firstName"/>
+        <result column="last_name" property="lastName"/>
+        <result column="customer_id" property="customerId"/>
+    </resultMap>
+</mapper>

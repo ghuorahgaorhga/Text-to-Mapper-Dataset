@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.company1.mapper.EmployeeMapper">
+    <resultMap id="EmployeeWithDependentsMap_480effbe-e7e3-4f1c-aed9-1ce5edbae796" type="com.company1.entity.EmployeeEntity">
+        <id column="emp_ssn" property="ssn"/>
+        <result column="fname" property="fname"/>
+        <result column="lname" property="lname"/>
+        <collection ofType="com.company1.entity.DependentEntity" property="dependentsList">
+            <result column="dependent_name" property="dependentName"/>
+            <result column="dep_sex" property="sex"/>
+            <result column="relationship" property="relationship"/>
+        </collection>
+    </resultMap>
+
+    <select id="findEmployeesBySsnList_024ac51d-83cb-4668-93d6-5d7d8daed085" parameterType="java.util.List" resultMap="EmployeeWithDependentsMap_480effbe-e7e3-4f1c-aed9-1ce5edbae796">
+        SELECT
+            e.Ssn as emp_ssn, e.Fname, e.Lname,
+            d.Dependent_name, d.Sex as dep_sex, d.Relationship
+        FROM
+            employee e
+        LEFT JOIN
+            dependent d ON e.Ssn = d.Essn
+        WHERE e.Ssn IN
+        <foreach close=")" collection="list" item="ssn" open="(" separator=",">
+            #{ssn}
+        </foreach>
+    </select>
+</mapper>

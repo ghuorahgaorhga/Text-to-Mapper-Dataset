@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pilotrecord.mapper.PilotMapper">
+    <select id="getHighestRankPilotJoinYear_203edb88-c674-4b88-bf56-e82ed7f7109c" resultType="java.lang.Integer">
+        SELECT Join_Year
+        FROM pilot
+        ORDER BY Rank ASC
+        LIMIT 1
+    </select>
+</mapper>

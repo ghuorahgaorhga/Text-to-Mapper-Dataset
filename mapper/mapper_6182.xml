@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.storeproduct.mapper.ProductMapper">
+    <resultMap id="ProductWithStoresResultMap_2430f9d0-9620-4272-9c4e-81eb9815db4b" type="com.storeproduct.entity.ProductEntity">
+        <id column="product_id" property="productId"/>
+        <result column="product_name" property="product"/>
+        <result column="product_dimensions" property="dimensions"/>
+        <result column="product_interface" property="interface_"/>
+        <collection ofType="com.storeproduct.entity.StoreEntity" property="storeList">
+            <id column="store_id" property="storeId"/>
+            <result column="store_name" property="storeName"/>
+            <result column="store_type" property="type"/>
+        </collection>
+    </resultMap>
+
+    <select id="findProductsInNameListWithStores_16c95715-44d7-4e96-a710-bb239c946095" parameterType="java.util.List" resultMap="ProductWithStoresResultMap_2430f9d0-9620-4272-9c4e-81eb9815db4b">
+        SELECT
+            p.product_id as product_id,
+            p.product as product_name,
+            p.dimensions as product_dimensions,
+            p.interface as product_interface,
+            s.Store_ID as store_id,
+            s.Store_Name as store_name,
+            s.Type as store_type
+        FROM product p
+        LEFT JOIN store_product sp ON p.product_id = sp.Product_ID
+        LEFT JOIN store s ON sp.Store_ID = s.Store_ID
+        WHERE p.product IN
+        <foreach close=")" collection="list" item="productName" open="(" separator=",">
+            #{productName}
+        </foreach>
+    </select>
+</mapper>

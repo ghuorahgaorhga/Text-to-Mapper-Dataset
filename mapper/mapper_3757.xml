@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.activity1.mapper.FacultyMapper">
+  <select id="selectDistinctRanks_9bb63817-d94a-4a8d-8dcb-5cf5e2efd001" resultType="java.lang.String">
+    SELECT DISTINCT rank FROM Faculty
+  </select>
+</mapper>

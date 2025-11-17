@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.apartmentrentals.mapper.ApartmentsMapper">
+    
+
+  
+    <select id="getApartmentsInfo_97cd4b11-1526-43df-9192-4d4bbd76b2c5" resultMap="getApartmentsInfoMap_59639aef-bf08-44ac-9220-73adc89ff25a">
+    SELECT apt_number, room_count
+    FROM Apartments
+  </select>
+    
+
+
+    <resultMap id="getApartmentsInfoMap_59639aef-bf08-44ac-9220-73adc89ff25a" type="com.apartmentrentals.entity.ApartmentsEntity">
+        <result column="apt_number" property="aptNumber"/>
+        <result column="room_count" property="roomCount"/>
+    </resultMap>
+</mapper>

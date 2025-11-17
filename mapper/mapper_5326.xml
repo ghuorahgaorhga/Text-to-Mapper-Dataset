@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bakery1.mapper.GoodsMapper">
+    
+    
+    <select id="selectGoodsByLikeId_8f11b546-9bb7-4582-94e6-e3b650ef7a48" parameterType="java.lang.String" resultMap="selectGoodsByLikeIdMap_b8e17b82-add4-44f3-9f29-1227d5c9f40c">
+        SELECT id, price 
+        FROM goods 
+        WHERE id LIKE '%' || #{searchPattern} || '%'
+    </select>
+    
+
+    <resultMap id="selectGoodsByLikeIdMap_b8e17b82-add4-44f3-9f29-1227d5c9f40c" type="com.bakery1.entity.GoodsEntity">
+        <result column="id" property="id"/>
+        <result column="price" property="price"/>
+    </resultMap>
+</mapper>

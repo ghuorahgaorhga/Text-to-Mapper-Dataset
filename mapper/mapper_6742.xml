@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.planet1.mapper.PackageEntityMapper">
+    <resultMap id="PackageWithFullDetails_185ca0f9-3690-459e-8db8-91542195d62e" type="com.planet1.entity.PackageEntity">
+        <id column="pkg_num" property="packageNumber"/>
+        <id column="shipment_id" property="shipment"/>
+        <result column="pkg_contents" property="contents"/>
+        <result column="pkg_weight" property="weight"/>
+        <association javaType="com.planet1.entity.ShipmentEntity" property="shipmentEntity">
+            <id column="shipment_id" property="shipmentID"/>
+            <result column="shipment_date" property="date"/>
+        </association>
+        <association javaType="com.planet1.entity.ClientEntity" property="senderClientEntity">
+            <id column="sender_id" property="accountNumber"/>
+            <result column="name" property="sender_name"/>
+        </association>
+        <association javaType="com.planet1.entity.ClientEntity" property="recipientClientEntity">
+            <id column="recipient_id" property="accountNumber"/>
+            <result column="recipient_name" property="name"/>
+        </association>
+    </resultMap>
+
+    <select id="findPackagesByClientAccountNumbers_e93280d9-5fa2-4db6-9e82-face1bff0472" parameterType="java.util.List" resultMap="PackageWithFullDetails_185ca0f9-3690-459e-8db8-91542195d62e">
+        SELECT 
+            p.PackageNumber AS pkg_num,
+            p.Contents AS pkg_contents,
+            p.Weight AS pkg_weight,
+            p.Shipment AS shipment_id,
+            s.Date AS shipment_date,
+            sender.AccountNumber AS sender_id,
+            sender.Name AS sender_name,
+            recipient.AccountNumber AS recipient_id,
+            recipient.Name AS recipient_name
+        FROM Package p
+        LEFT JOIN Shipment s ON p.Shipment = s.ShipmentID
+        LEFT JOIN Client sender ON p.Sender = sender.AccountNumber
+        LEFT JOIN Client recipient ON p.Recipient = recipient.AccountNumber
+        WHERE p.Sender IN
+        <foreach close=")" collection="list" item="accountNum" open="(" separator=",">
+            #{accountNum}
+        </foreach>
+        OR p.Recipient IN
+        <foreach close=")" collection="list" item="accountNum" open="(" separator=",">
+            #{accountNum}
+        </foreach>
+    </select>
+</mapper>

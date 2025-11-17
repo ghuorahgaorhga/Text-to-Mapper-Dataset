@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocandcollections.mapper.DocumentMapper">
+    <resultMap id="listDocumentSubsetsByDocumentIdMap_f6177ce6-1ade-4f80-bad5-0394c8595a04" type="com.credocandcollections.entity.DocumentSubsetsEntity">
+        <result column="Document_Subset_Name" property="documentSubsetName"/>
+        <collection ofType="com.credocandcollections.entity.DocumentSubsetMembersEntity" property="documentSubsetMembersEntityList">
+            <result column="Document_Object_ID" property="documentObjectId"/>
+        </collection>
+    </resultMap>
+    <select id="listDocumentSubsetsByDocumentId_0d07f8ce-1df8-41ba-9b77-b1f18335f978" resultMap="listDocumentSubsetsByDocumentIdMap_f6177ce6-1ade-4f80-bad5-0394c8595a04">
+        SELECT DISTINCT T3.Document_Subset_Name, T1.Document_Object_ID 
+        FROM Document_Subset_Members AS T1 
+        JOIN Document_Subset_Members AS T2 ON T1.Related_Document_Object_ID = T2.Document_Object_ID 
+        JOIN Document_Subsets AS T3 ON T2.Document_Subset_ID = T3.Document_Subset_ID
+    </select>
+</mapper>

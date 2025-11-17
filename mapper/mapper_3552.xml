@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.schoolbus.mapper.DriverMapper">
+
+    <select id="selectDriversWithoutSchoolBus_ee56c03d-bd62-4bf6-baea-2ba133931220" resultType="java.lang.String">
+        SELECT name FROM driver WHERE driver_id NOT IN (SELECT driver_id FROM school_bus)
+    </select>
+
+</mapper>

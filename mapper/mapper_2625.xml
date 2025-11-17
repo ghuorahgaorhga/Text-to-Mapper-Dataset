@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.entertainmentawards.mapper.ArtworkMapper">
+	
+
+    
+	<select id="selectArtworkTypesAndCounts_88dba026-2f56-47a2-96fd-c7b7976bcf86" resultMap="selectArtworkTypesAndCountsMap_68a8157a-2806-4771-8c7d-ef09e7733e4b">
+        SELECT TYPE, COUNT(*)
+        FROM artwork
+        GROUP BY TYPE
+    </select>
+	
+
+
+	<resultMap id="selectArtworkTypesAndCountsMap_68a8157a-2806-4771-8c7d-ef09e7733e4b" type="java.util.Map">
+		<result column="TYPE" property="type"/>
+		<result column="COUNT(*)" property="artworkCount"/>
+	</resultMap>
+</mapper>

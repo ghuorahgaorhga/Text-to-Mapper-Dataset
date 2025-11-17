@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hospital1.mapper.ProceduresMapper">
+  <select id="findTop3ExpensiveProcedures_ab33eca0-bf18-4962-9339-8d98a7ef5acb" resultType="java.lang.String">
+    SELECT name FROM procedures
+    ORDER BY cost DESC
+    LIMIT 3
+  </select>
+</mapper>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.candidatepoll.mapper.PeopleMapper">
+    <select id="findPeopleWithHeightLowerThanAverage_dd49c696-27e4-4e35-9523-7e9ff8c40f68" resultType="java.lang.String">
+        SELECT name
+        FROM people
+        WHERE height &lt; (SELECT avg(height) FROM people)
+    </select>
+</mapper>

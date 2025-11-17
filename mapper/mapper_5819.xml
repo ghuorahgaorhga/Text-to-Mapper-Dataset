@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.elearning.mapper.StudentsEntityMapper">
+    <resultMap id="StudentWithEnrolmentsAndTestsMap_c995ae8e-d701-4c3c-9c3b-65e48445e595" type="com.elearning.entity.StudentsEntity">
+        <id column="s_student_id" property="studentId"/>
+        <result column="s_login_name" property="loginName"/>
+        <result column="s_personal_name" property="personalName"/>
+        <result column="s_family_name" property="familyName"/>
+        <collection ofType="com.elearning.entity.StudentCourseEnrolmentEntity" property="studentCourseEnrolmentList">
+            <id column="sce_registration_id" property="registrationId"/>
+            <result column="sce_date_of_enrolment" property="dateOfEnrolment"/>
+            <association javaType="com.elearning.entity.CoursesEntity" property="coursesEntity">
+                <id column="c_course_id" property="courseId"/>
+                <result column="c_course_name" property="courseName"/>
+            </association>
+            <collection ofType="com.elearning.entity.StudentTestsTakenEntity" property="studentTestsTakenList">
+                <result column="stt_date_test_taken" property="dateTestTaken"/>
+                <result column="stt_test_result" property="testResult"/>
+            </collection>
+        </collection>
+    </resultMap>
+
+    <select id="findStudentWithEnrolmentsAndTestsByLogin_d98eeb75-1b30-49f6-9728-a564fb2f5592" parameterType="java.lang.String" resultMap="StudentWithEnrolmentsAndTestsMap_c995ae8e-d701-4c3c-9c3b-65e48445e595">
+        SELECT
+            s.student_id as s_student_id,
+            s.login_name as s_login_name,
+            s.personal_name as s_personal_name,
+            s.family_name as s_family_name,
+            sce.registration_id as sce_registration_id,
+            sce.date_of_enrolment as sce_date_of_enrolment,
+            c.course_id as c_course_id,
+            c.course_name as c_course_name,
+            stt.date_test_taken as stt_date_test_taken,
+            stt.test_result as stt_test_result
+        FROM Students s
+        LEFT JOIN Student_Course_Enrolment sce ON s.student_id = sce.student_id
+        LEFT JOIN Courses c ON sce.course_id = c.course_id
+        LEFT JOIN Student_Tests_Taken stt ON sce.registration_id = stt.registration_id
+        WHERE s.login_name = #{loginName}
+    </select>
+</mapper>

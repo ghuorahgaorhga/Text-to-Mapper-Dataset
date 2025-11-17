@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college3.mapper.FacultyMapper">
+    
+    
+    <select id="selectFacultiesBySexAndBuilding_990a83cc-720e-43d1-b3fa-56f526de0339" parameterType="com.college3.entity.FacultyEntity" resultMap="selectFacultiesBySexAndBuildingMap_f8c0a349-3adf-4a0d-9130-540d342458f8">
+        SELECT Fname, Lname
+        FROM FACULTY
+        WHERE sex = #{sex} AND Building = #{building}
+    </select>
+    
+
+    <resultMap id="selectFacultiesBySexAndBuildingMap_f8c0a349-3adf-4a0d-9130-540d342458f8" type="com.college3.entity.FacultyEntity">
+        <result column="Fname" property="fname"/>
+        <result column="Lname" property="lname"/>
+    </resultMap>
+</mapper>

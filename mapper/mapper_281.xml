@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.allergy1.mapper.HasAllergyMapper">
+  <select id="countStudentsWithAllergy_8a109e50-1101-4f8f-a57b-584da94b607e" parameterType="java.lang.String" resultType="java.lang.Integer">
+    SELECT count(*) FROM Has_allergy WHERE Allergy = #{allergy}
+  </select>
+</mapper>

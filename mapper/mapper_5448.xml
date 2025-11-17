@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.universityrank.mapper.MajorMapper">
+    
+  
+    <select id="listAllMajorsOrderedByCode_7ae302c8-29bf-40c5-8611-42be87c15446" resultMap="listAllMajorsOrderedByCodeMap_5b9fe7a3-f76c-4cab-b266-0891639c63b3">
+    SELECT major_name, major_code
+    FROM Major
+    ORDER BY major_code
+  </select>
+    
+
+    <resultMap id="listAllMajorsOrderedByCodeMap_5b9fe7a3-f76c-4cab-b266-0891639c63b3" type="com.universityrank.entity.MajorEntity">
+        <result column="major_name" property="majorName"/>
+        <result column="major_code" property="majorCode"/>
+    </resultMap>
+</mapper>

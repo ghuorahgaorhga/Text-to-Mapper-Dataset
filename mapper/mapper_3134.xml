@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swimming.mapper.StadiumMapper">
+
+    <select id="findCountriesWithStadiumsBothHighAndLowCapacity_db506af2-ca62-4ab6-b271-e04febda3c27" resultType="java.lang.String">
+        SELECT country
+        FROM stadium
+        WHERE capacity &gt; 60000
+        INTERSECT
+        SELECT country
+        FROM stadium
+        WHERE capacity &lt; 50000
+    </select>
+
+</mapper>

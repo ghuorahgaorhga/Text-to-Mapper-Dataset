@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.museumvisit.mapper.VisitorMapper">
+    
+  
+    <select id="findFrequentVisitors_a5504c9f-2382-4831-b8b8-6d2fd67d1efd" resultMap="findFrequentVisitorsMap_89477d02-a3ee-4d4e-bdca-edb6ad0cfedf">
+    SELECT t1.id, t1.name, t1.age
+    FROM visitor AS t1
+    JOIN visit AS t2 ON t1.id = t2.visitor_id
+    GROUP BY t1.id
+    HAVING count(*) &gt; 1
+  </select>
+    
+
+    <resultMap id="findFrequentVisitorsMap_89477d02-a3ee-4d4e-bdca-edb6ad0cfedf" type="com.museumvisit.entity.VisitorEntity">
+        <result column="id" property="iD"/>
+        <result column="name" property="name"/>
+        <result column="age" property="age"/>
+    </resultMap>
+</mapper>

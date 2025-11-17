@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sportscompetition.mapper.ClubPlayerMapper">
+    <resultMap id="selectClubPlayersMap_aa994818-6ba8-433c-b4dd-9bb999dcf305" type="com.sportscompetition.entity.ClubEntity">
+        <result column="name" property="name"/>
+        <collection ofType="com.sportscompetition.entity.PlayerEntity" property="playerList">
+            <result column="Player_id" property="playerId"/>
+        </collection>
+    </resultMap>
+    <select id="selectClubPlayers_5ab58299-463a-4925-b1e3-a01df1a54647" resultMap="selectClubPlayersMap_aa994818-6ba8-433c-b4dd-9bb999dcf305">
+        SELECT T1.name, T2.Player_id 
+        FROM club AS T1 
+        JOIN player AS T2 
+        ON T1.Club_ID = T2.Club_ID
+    </select>
+</mapper>

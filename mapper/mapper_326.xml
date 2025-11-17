@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.store1.mapper.EmployeesMapper">
+
+  <select id="countEmployeesByCountry_15c37756-7830-4f60-9186-99b22a739f88" parameterType="java.lang.String" resultType="java.lang.Integer">
+    SELECT count(*) FROM employees
+    WHERE country = #{country}
+  </select>
+
+</mapper>

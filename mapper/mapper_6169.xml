@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.behaviormonitoring.mapper.TeachersEntityMapper">
+    <resultMap id="TeacherWithNotesResultMap_783747da-9750-4dd3-a9f0-d7d04d158b5f" type="com.behaviormonitoring.entity.TeachersEntity">
+        <id column="teacher_id" property="teacherId"/>
+        <result column="t_first_name" property="firstName"/>
+        <result column="t_last_name" property="lastName"/>
+        <collection ofType="com.behaviormonitoring.entity.AssessmentNotesEntity" property="assessmentNotesList">
+            <id column="notes_id" property="notesId"/>
+            <result column="date_of_notes" property="dateOfNotes"/>
+            <result column="text_of_notes" property="textOfNotes"/>
+            <result column="student_id" property="studentId"/>
+        </collection>
+    </resultMap>
+
+    <select id="findTeacherWithNotesById_f47f92c1-3ea5-4f76-b2d7-208fe70de374" parameterType="java.lang.Integer" resultMap="TeacherWithNotesResultMap_783747da-9750-4dd3-a9f0-d7d04d158b5f">
+        SELECT
+            t.teacher_id, t.first_name as t_first_name, t.last_name as t_last_name,
+            an.notes_id, an.date_of_notes, an.text_of_notes, an.student_id
+        FROM
+            Teachers t
+        LEFT JOIN
+            Assessment_Notes an ON t.teacher_id = an.teacher_id
+        WHERE
+            t.teacher_id = #{teacherId}
+    </select>
+</mapper>

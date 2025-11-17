@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.studenttranscriptstracking.mapper.StudentMapper">
+    
+    
+    <select id="selectStudentsInBachelorProgram_6740ca2c-b8e9-4939-9b37-7317901377ea" parameterType="java.lang.String" resultMap="selectStudentsInBachelorProgramMap_de0d6c01-e76d-4923-88a8-994b989fb118">
+        SELECT DISTINCT T1.first_name, T1.middle_name, T1.last_name
+        FROM Students AS T1
+        JOIN Student_Enrolment AS T2 ON T1.student_id = T2.student_id
+        JOIN Degree_Programs AS T3 ON T2.degree_program_id = T3.degree_program_id
+        WHERE T3.degree_summary_name = #{degreeSummaryName}
+    </select>
+    
+
+    <resultMap id="selectStudentsInBachelorProgramMap_de0d6c01-e76d-4923-88a8-994b989fb118" type="com.studenttranscriptstracking.entity.StudentsEntity">
+        <result column="first_name" property="firstName"/>
+        <result column="middle_name" property="middleName"/>
+        <result column="last_name" property="lastName"/>
+    </resultMap>
+</mapper>

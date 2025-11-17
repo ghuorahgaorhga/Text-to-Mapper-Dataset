@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.store1.mapper.TracksMapper">
+  <select id="selectUnitPriceByName_93804b59-aca1-4f73-a3e5-2ef767013c12" parameterType="java.lang.String" resultType="java.lang.Double">
+    SELECT unit_price
+    FROM tracks
+    WHERE name = #{name}
+  </select>
+</mapper>

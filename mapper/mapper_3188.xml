@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandproductscontacts.mapper.CustomerAddressHistoryMapper">
+  <resultMap id="selectCustomerAddressHistoryMap_abb6479a-ae73-46cd-9a42-655857029f08" type="com.customersandproductscontacts.entity.CustomersEntity">
+    <result column="customer_name" property="customerName"/>
+    <collection ofType="com.customersandproductscontacts.entity.CustomerAddressHistoryEntity" property="customerAddressHistoryList">
+      <result column="date_from" property="dateFrom"/>
+      <result column="date_to" property="dateTo"/>
+      <association javaType="com.customersandproductscontacts.entity.AddressesEntity" property="addressesEntity">
+        <result column="city" property="city"/>
+      </association>
+    </collection>
+  </resultMap>
+
+  <select id="selectCustomerAddressHistory_6c34a09c-cf64-4bc0-a4d9-55d2572befb4" resultMap="selectCustomerAddressHistoryMap_abb6479a-ae73-46cd-9a42-655857029f08">
+    SELECT T2.customer_name, T3.city, T1.date_from, T1.date_to
+    FROM customer_address_history AS T1
+    JOIN customers AS T2 ON T1.customer_id = T2.customer_id
+    JOIN addresses AS T3 ON T1.address_id = T3.address_id
+  </select>
+
+</mapper>

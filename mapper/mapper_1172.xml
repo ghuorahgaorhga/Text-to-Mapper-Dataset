@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.phonemarket.mapper.PhoneMapper">
+    
+  
+    <select id="selectMemoryAndCarrier_ce6e96ee-3fff-41a8-99e7-4726f34e08dc" resultMap="selectMemoryAndCarrierMap_765be385-5a4c-48d9-9605-95d1e201d3c3">
+    SELECT Memory_in_G, Carrier
+    FROM phone
+  </select>
+    
+
+    <resultMap id="selectMemoryAndCarrierMap_765be385-5a4c-48d9-9605-95d1e201d3c3" type="com.phonemarket.entity.PhoneEntity">
+        <result column="Memory_in_g" property="memoryInG"/>
+        <result column="Carrier" property="carrier"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.musical.mapper.MusicalMapper">
+    <select id="listNomineesWithMoreThanTwoNominations_13046559-2efb-4ada-be7b-aac669eb934f" resultType="java.lang.String">
+        SELECT Nominee 
+        FROM musical 
+        GROUP BY Nominee 
+        HAVING COUNT(*) &gt; 2
+    </select>
+</mapper>

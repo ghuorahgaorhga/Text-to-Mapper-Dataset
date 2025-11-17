@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.advertisingagencies.mapper.PaymentsMapper">
+    
+    
+    <select id="listPayments_e70cb7e7-dd1a-415c-9900-18e989189e2d" resultMap="listPaymentsMap_8f322467-3621-4b37-860b-463fd2a6b99b">
+        SELECT payment_id, invoice_id, payment_details
+        FROM Payments
+    </select>
+    
+
+    <resultMap id="listPaymentsMap_8f322467-3621-4b37-860b-463fd2a6b99b" type="com.advertisingagencies.entity.PaymentsEntity">
+        <result column="payment_id" property="paymentId"/>
+        <result column="invoice_id" property="invoiceId"/>
+        <result column="payment_details" property="paymentDetails"/>
+    </resultMap>
+</mapper>

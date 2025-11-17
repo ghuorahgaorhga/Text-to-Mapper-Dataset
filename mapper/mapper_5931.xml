@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.assetsmaintenance.mapper.ThirdPartyCompaniesMapper">
+    <resultMap id="CompanyWithEngineersAndSkillsResultMap_846f0124-040e-41ca-9cda-bf9bae494abb" type="com.assetsmaintenance.entity.ThirdPartyCompaniesEntity">
+        <id column="tpc_company_id" property="companyId"/>
+        <result column="tpc_company_name" property="companyName"/>
+        <result column="tpc_company_type" property="companyType"/>
+        <collection ofType="com.assetsmaintenance.entity.MaintenanceEngineersEntity" property="maintenanceEngineersList">
+            <id column="me_engineer_id" property="engineerId"/>
+            <result column="me_first_name" property="firstName"/>
+            <result column="me_last_name" property="lastName"/>
+            <collection ofType="com.assetsmaintenance.entity.SkillsEntity" property="skillsList">
+                <id column="s_skill_id" property="skillId"/>
+                <result column="s_skill_code" property="skillCode"/>
+                <result column="s_skill_description" property="skillDescription"/>
+            </collection>
+        </collection>
+    </resultMap>
+
+    <select id="findCompanyWithSkilledEngineers_7e604d33-e15a-437e-a624-f7be0959e9e7" parameterType="map" resultMap="CompanyWithEngineersAndSkillsResultMap_846f0124-040e-41ca-9cda-bf9bae494abb">
+        SELECT
+            tpc.company_id as tpc_company_id,
+            tpc.company_name as tpc_company_name,
+            tpc.company_type as tpc_company_type,
+            me.engineer_id as me_engineer_id,
+            me.first_name as me_first_name,
+            me.last_name as me_last_name,
+            s.skill_id as s_skill_id,
+            s.skill_code as s_skill_code,
+            s.skill_description as s_skill_description
+        FROM
+            Third_Party_Companies tpc
+        LEFT JOIN
+            Maintenance_Engineers me ON tpc.company_id = me.company_id
+        LEFT JOIN
+            Engineer_Skills es ON me.engineer_id = es.engineer_id
+        LEFT JOIN
+            Skills s ON es.skill_id = s.skill_id
+        <where>
+            <if test="companyName != null and companyName != ''">
+                tpc.company_name = #{companyName}
+            </if>
+            <if test="skillCode != null and skillCode != ''">
+                AND s.skill_code = #{skillCode}
+            </if>
+        </where>
+        ORDER BY me.first_name
+    </select>
+</mapper>

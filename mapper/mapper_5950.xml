@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ridingclub.mapper.ClubMapper">
+    <resultMap id="ClubResultMap_3fa4e558-7333-4496-a34c-09915a0bf5fc" type="com.ridingclub.entity.ClubEntity">
+        <id column="Club_ID" property="clubId"/>
+        <result column="Club_name" property="clubName"/>
+        <result column="Region" property="region"/>
+        <result column="Start_year" property="startYear"/>
+    </resultMap>
+
+    <select id="findClubsByRegionAndSort_0388dc41-de40-476f-81b1-f6783c00e332" parameterType="map" resultMap="ClubResultMap_3fa4e558-7333-4496-a34c-09915a0bf5fc">
+        SELECT
+            c.Club_ID, c.Club_name, c.Region, c.Start_year
+        FROM
+            club c
+        JOIN
+            match_result mr ON c.Club_ID = mr.Club_ID
+        WHERE
+            c.Region = #{region}
+        ORDER BY
+        <choose>
+            <when test="sortBy == 'points'">
+                mr.Points DESC
+            </when>
+            <when test="sortBy == 'startYear'">
+                c.Start_year ASC
+            </when>
+            <otherwise>
+                c.Club_name ASC
+            </otherwise>
+        </choose>
+    </select>
+</mapper>

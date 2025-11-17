@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.book2.mapper.PublicationDateMapper">
+    <select id="countDistinctPublicationDates_b49f3da7-2879-4493-84c3-6578a49fa865" resultType="java.lang.Integer">
+        SELECT COUNT(DISTINCT Publication_Date) FROM publication
+    </select>
+</mapper>

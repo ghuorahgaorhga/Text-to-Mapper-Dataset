@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cityrecord.mapper.HostCityMapper">
+    <select id="selectVenueByCityAndCompetition_1bd88950-d2e4-4fdc-9756-04a882fe3aec" parameterType="java.util.Map" resultType="java.lang.String">
+    SELECT T3.venue FROM city AS T1
+    JOIN hosting_city AS T2 ON T1.city_id = T2.host_city
+    JOIN MATCH AS T3 ON T2.match_id = T3.match_id
+                WHERE T1.city = #{city}
+                  AND T3.competition = #{competition}
+    </select>
+</mapper>

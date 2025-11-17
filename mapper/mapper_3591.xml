@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocsandepenses.mapper.DocumentsMapper">
+    <resultMap id="DocumentsMap_adc0e80a-ba77-495a-888e-92e544f9b4e8" type="com.credocsandepenses.entity.DocumentsEntity">
+        <result column="document_name" property="documentName"/>
+        <result column="document_date" property="documentDate"/>
+    </resultMap>
+
+    <select id="getDocumentsByProjectDetails_d63122e8-fb22-4128-9618-8797b36054b6" parameterType="java.lang.String" resultMap="DocumentsMap_adc0e80a-ba77-495a-888e-92e544f9b4e8">
+        SELECT document_name , document_date
+        FROM Documents AS T1
+        JOIN projects AS T2 ON T1.project_id = T2.project_id
+        WHERE T2.project_details = #{projectDetails}
+    </select>
+</mapper>

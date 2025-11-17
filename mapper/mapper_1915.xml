@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college1.mapper.DepartmentMapper">
+  <select id="findDepartmentWithLargestCredits_3d0d0e42-b766-4d07-8f7f-7bb42bca8e5d" resultType="java.lang.String">
+    SELECT T3.dept_name 
+    FROM course AS T1 
+    JOIN CLASS AS T2 ON T1.crs_code  =  T2.crs_code 
+    JOIN department AS T3 ON T1.dept_code  =  T3.dept_code 
+    GROUP BY T1.dept_code 
+    ORDER BY sum(T1.crs_credit) DESC 
+    LIMIT 1
+  </select>
+</mapper>

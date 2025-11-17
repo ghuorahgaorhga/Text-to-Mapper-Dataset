@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.realestateproperties.mapper.RefPropertyTypesEntityMapper">
+    <resultMap id="PropertyTypeWithPropertiesMap_11c7874a-496f-496d-97ca-379bbb226d39" type="com.realestateproperties.entity.RefPropertyTypesEntity">
+        <id column="rpt_property_type_code" property="propertyTypeCode"/>
+        <result column="rpt_property_type_description" property="propertyTypeDescription"/>
+        <collection ofType="com.realestateproperties.entity.PropertiesEntity" property="propertiesList">
+            <id column="p_property_id" property="propertyId"/>
+            <result column="p_property_name" property="propertyName"/>
+            <result column="p_property_address" property="propertyAddress"/>
+            <result column="p_room_count" property="roomCount"/>
+            <result column="p_vendor_requested_price" property="vendorRequestedPrice"/>
+            <result column="p_date_on_market" property="dateOnMarket"/>
+        </collection>
+    </resultMap>
+
+    <select id="findPropertyTypesWithFilteredProperties_4ac9d4ca-1f14-43f5-bd4e-da7f578cc23e" parameterType="map" resultMap="PropertyTypeWithPropertiesMap_11c7874a-496f-496d-97ca-379bbb226d39">
+        SELECT
+            rpt.property_type_code AS rpt_property_type_code,
+            rpt.property_type_description AS rpt_property_type_description,
+            p.property_id AS p_property_id,
+            p.property_name AS p_property_name,
+            p.property_address AS p_property_address,
+            p.room_count AS p_room_count,
+            p.vendor_requested_price AS p_vendor_requested_price,
+            p.date_on_market AS p_date_on_market
+        FROM
+            Ref_Property_Types rpt
+        LEFT JOIN
+            Properties p ON rpt.property_type_code = p.property_type_code
+        <where>
+            <if test="propertyTypeCode != null and propertyTypeCode != ''">
+                rpt.property_type_code = #{propertyTypeCode}
+            </if>
+            <if test="minPrice != null">
+                AND p.vendor_requested_price &gt;= #{minPrice}
+            </if>
+            <if test="maxRooms != null">
+                AND p.room_count &lt;= #{maxRooms}
+            </if>
+        </where>
+        ORDER BY rpt.property_type_description, p.vendor_requested_price DESC
+    </select>
+</mapper>

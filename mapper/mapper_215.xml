@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight1.mapper.EmployeeMapper">
+	
+    
+	<select id="getAverageAndMaxSalary_6dc7d6b4-3376-4ff4-a9e8-deae2e26f9e4" resultMap="getAverageAndMaxSalaryMap_b54a75ad-987e-48ba-82df-c84f2860942c">
+        SELECT avg(salary) ,  max(salary) FROM Employee
+    </select>
+	
+
+	<resultMap id="getAverageAndMaxSalaryMap_b54a75ad-987e-48ba-82df-c84f2860942c" type="java.util.Map">
+		<result column="avg(salary)" property="averageSalary"/>
+		<result column="max(salary)" property="maxSalary"/>
+	</resultMap>
+</mapper>

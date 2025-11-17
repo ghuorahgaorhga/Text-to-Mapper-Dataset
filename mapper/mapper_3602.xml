@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocsandepenses.mapper.ProjectsMapper">
+
+    <select id="countProjects_6c371402-1533-4e63-ad9f-9701ad767487" resultType="java.lang.Integer">
+        SELECT count(*) FROM Projects
+    </select>
+
+</mapper>

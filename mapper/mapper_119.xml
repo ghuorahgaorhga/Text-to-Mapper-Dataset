@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.book2.mapper.BookMapper">
+  <select id="listBookTitlesByIssues_498f8658-2573-4861-b93f-fe732ba32bc9" resultType="java.lang.String">
+    SELECT Title 
+    FROM book 
+    ORDER BY Issues ASC
+  </select>
+</mapper>

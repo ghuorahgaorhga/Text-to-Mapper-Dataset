@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.student1.mapper.ListMapper">
+
+    <select id="findFirstNamesByClassroom_7b005c1e-393c-4526-808c-e154df37d7cb" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT firstname
+        FROM list
+        WHERE classroom = #{classroom}
+    </select>
+
+</mapper>

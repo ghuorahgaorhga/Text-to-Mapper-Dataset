@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer1.mapper.PlayerMapper">
+    <select id="selectTopPlayers_863bf92d-5c56-44a1-8ab6-72a4c9b9206d" resultType="java.lang.String">
+        SELECT DISTINCT T1.player_name 
+        FROM Player AS T1 
+        JOIN Player_Attributes AS T2 
+        ON T1.player_api_id = T2.player_api_id 
+        ORDER BY T2.overall_rating DESC 
+        LIMIT 3
+    </select>
+</mapper>

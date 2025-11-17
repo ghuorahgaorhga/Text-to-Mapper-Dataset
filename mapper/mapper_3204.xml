@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dorm1.mapper.DormMapper">
+    
+  
+    <select id="selectDormsByCapacityRange_e6fe8b86-0f15-420f-b883-d5ce5ecc884b" parameterType="java.util.Map" resultMap="selectDormsByCapacityRangeMap_9c626364-99f4-4bd2-bac9-addccccbadd3">
+    SELECT dorm_name, gender 
+    FROM dorm 
+    WHERE student_capacity &gt; #{minCapacity} OR student_capacity &lt; #{maxCapacity}
+  </select>
+    
+
+    <resultMap id="selectDormsByCapacityRangeMap_9c626364-99f4-4bd2-bac9-addccccbadd3" type="com.dorm1.entity.DormEntity">
+        <result column="dorm_name" property="dormName"/>
+        <result column="gender" property="gender"/>
+    </resultMap>
+</mapper>

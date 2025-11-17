@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="DocumentsMapper">
+    
+    
+    <select id="getAllDocuments_9e8125e0-8107-4679-ac84-f26c26ba86a4" resultMap="getAllDocumentsMap_362d31e5-04d8-48f0-b687-b20fc601a98b">
+        SELECT document_id, document_name FROM Documents
+    </select>
+    
+
+    <resultMap id="getAllDocumentsMap_362d31e5-04d8-48f0-b687-b20fc601a98b" type="com.credocsandepenses.entity.DocumentsEntity">
+        <result column="document_id" property="documentId"/>
+        <result column="document_name" property="documentName"/>
+    </resultMap>
+</mapper>

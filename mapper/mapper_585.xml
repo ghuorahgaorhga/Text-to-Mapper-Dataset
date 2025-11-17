@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.matchseason.mapper.CountryMapper">
+    <select id="selectOfficialNativeLanguages_5781adba-3fad-4d5e-8e4c-19de24f94fbf" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT Official_native_language
+        FROM country
+        WHERE Official_native_language LIKE '%' || #{nativeLanguage} || '%'
+    </select>
+</mapper>

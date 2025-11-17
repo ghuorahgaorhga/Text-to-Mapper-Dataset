@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.insurancefnol.mapper.AvailablePoliciesMapper">
+    <select id="findAllPhoneNumbers_e5631942-1272-4600-99e2-5765fc53da82" resultType="java.lang.String">
+        SELECT customer_phone
+        FROM available_policies
+    </select>
+</mapper>

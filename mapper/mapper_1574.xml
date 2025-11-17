@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.partyhost.mapper.PartyHostMapper">
+  <select id="getHostNamesForPartyWithMoreThan20Hosts_16c7a375-bd45-44c1-8f59-1820b2c2551f" parameterType="java.lang.Integer" resultType="java.lang.String">
+    SELECT T2.Name 
+    FROM party_host AS T1 
+    JOIN HOST AS T2 ON T1.Host_ID = T2.Host_ID 
+    JOIN party AS T3 ON T1.Party_ID = T3.Party_ID 
+    WHERE T3.Number_of_hosts &gt; #{numberOfHosts}
+  </select>
+</mapper>

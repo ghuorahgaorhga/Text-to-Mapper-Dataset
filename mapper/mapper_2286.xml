@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hospital1.mapper.OnCallMapper">
+  <select id="getOnCallNurses_03024839-7c69-488e-8ad8-705f5808ec8e" parameterType="com.hospital1.entity.OnCallEntity" resultType="java.lang.String">
+    SELECT nurse FROM on_call WHERE blockfloor = #{blockFloor} AND blockcode = #{blockCode}
+  </select>
+</mapper>

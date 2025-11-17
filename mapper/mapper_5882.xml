@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.geo.mapper.StateEntityMapper">
+    <resultMap id="StateWithCitiesAndMountainsResultMap_32ff6c9c-ba9c-4a70-b940-21b1ed673794" type="com.geo.entity.StateEntity">
+        <id column="state_name" property="stateName"/>
+        <result column="state_population" property="population"/>
+        <result column="state_area" property="area"/>
+        <result column="capital" property="capital"/>
+        <collection ofType="com.geo.entity.CityEntity" property="cityList">
+            <id column="city_name" property="cityName"/>
+            <result column="city_population" property="population"/>
+        </collection>
+        <collection ofType="com.geo.entity.MountainEntity" property="mountainList">
+            <id column="mountain_name" property="mountainName"/>
+            <result column="mountain_altitude" property="mountainAltitude"/>
+        </collection>
+    </resultMap>
+
+    <select id="findStateWithCitiesAndMountains_5253b792-78ed-4008-b6ec-49172b4a5e4e" parameterType="java.lang.String" resultMap="StateWithCitiesAndMountainsResultMap_32ff6c9c-ba9c-4a70-b940-21b1ed673794">
+        SELECT
+            s.state_name,
+            s.population as state_population,
+            s.area as state_area,
+            s.capital,
+            c.city_name,
+            c.population as city_population,
+            m.mountain_name,
+            m.mountain_altitude
+        FROM
+            state s
+        LEFT JOIN
+            city c ON s.state_name = c.state_name
+        LEFT JOIN
+            mountain m ON s.state_name = m.state_name
+        WHERE
+            s.state_name = #{stateName}
+    </select>
+</mapper>

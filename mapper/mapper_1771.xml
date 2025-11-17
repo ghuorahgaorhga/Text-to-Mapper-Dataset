@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.loan1.mapper.CustomerMapper">
+    
+  
+    <select id="findCustomerByNamePattern_6189ad9c-0a33-43ea-b082-b740eed2a1e4" parameterType="java.lang.String" resultMap="findCustomerByNamePatternMap_12dad286-844a-4828-b055-4757b4add610">
+    SELECT cust_name, acc_bal FROM customer WHERE cust_name LIKE '%' ||#{pattern} || '%'
+  </select>
+    
+
+    <resultMap id="findCustomerByNamePatternMap_12dad286-844a-4828-b055-4757b4add610" type="com.loan1.entity.CustomerEntity">
+        <result column="cust_name" property="custName"/>
+        <result column="acc_bal" property="accBal"/>
+    </resultMap>
+</mapper>

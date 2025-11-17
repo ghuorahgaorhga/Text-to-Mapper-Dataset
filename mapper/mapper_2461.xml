@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackinggrantsforresearch.mapper.ProjectsMapper">
+    
+    
+    <select id="getProjectDetailsByOutcomes_da72371d-b14e-4a5c-9154-cf8bca80426d" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT T1.project_details 
+        FROM Projects AS T1 
+        JOIN Project_outcomes AS T2 
+        ON T1.project_id = T2.project_id 
+        WHERE T2.outcome_code = #{outcomeCode1} 
+        INTERSECT 
+        SELECT T1.project_details 
+        FROM Projects AS T1 
+        JOIN Project_outcomes AS T2 
+        ON T1.project_id = T2.project_id 
+        WHERE T2.outcome_code = #{outcomeCode2}
+    </select>
+</mapper>

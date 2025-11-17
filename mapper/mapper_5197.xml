@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.art1.mapper.ArtistMapper">
+    <select id="findArtistWithLeastSculpturesDeathYear_3b80f5e3-42e7-479a-9994-e2080100059a" resultType="java.lang.Integer">
+        SELECT T1.deathYear 
+        FROM artists AS T1 
+        JOIN sculptures AS T2 ON T1.artistID = T2.sculptorID 
+        GROUP BY T2.sculptorID 
+        ORDER BY COUNT(*) 
+        LIMIT 1
+    </select>
+</mapper>

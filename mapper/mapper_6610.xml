@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bbcchannels.mapper.DirectorMapper">
+    <resultMap id="DirectorWithAdminChannelResultMap_af396fef-8c86-4ef8-9cc4-4842e98bdcb1" type="com.bbcchannels.entity.DirectorEntity">
+        <id column="dir_id" property="directorId"/>
+        <result column="dir_name" property="name"/>
+        <result column="dir_age" property="age"/>
+        <collection ofType="com.bbcchannels.entity.DirectorAdminEntity" property="directorAdminsList">
+            <result column="is_first" property="isFirstDirector"/>
+            <association javaType="com.bbcchannels.entity.ChannelEntity" property="channelEntity">
+                <id column="chan_id" property="channelId"/>
+                <result column="chan_name" property="name"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findDirectorsByDynamicCriteria_8e4815b3-964c-4e99-9d3c-004fc50316f6" parameterType="map" resultMap="DirectorWithAdminChannelResultMap_af396fef-8c86-4ef8-9cc4-4842e98bdcb1">
+        SELECT
+            d.Director_ID as dir_id,
+            d.Name as dir_name,
+            d.Age as dir_age,
+            da.Is_first_director as is_first,
+            c.Channel_ID as chan_id,
+            c.Name as chan_name
+        FROM
+            director d
+        LEFT JOIN
+            director_admin da ON d.Director_ID = da.Director_ID
+        LEFT JOIN
+            channel c ON da.Channel_ID = c.Channel_ID
+        <where>
+            <choose>
+                <when test="filterType == 'BY_AGE'">
+                    d.Age &gt; #{minAge}
+                </when>
+                <when test="filterType == 'BY_NAME'">
+                    d.Name = #{directorName}
+                </when>
+                <otherwise>
+                    AND 1=0
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

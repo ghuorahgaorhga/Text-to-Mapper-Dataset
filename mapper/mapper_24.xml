@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.farm.mapper.CityMapper">
+    <select id="listCityOfficialNames_e7536b5c-e48b-4944-8c66-6f4d69b07487" resultType="java.lang.String">
+        SELECT Official_Name
+        FROM city
+        ORDER BY Population DESC
+    </select>
+</mapper>

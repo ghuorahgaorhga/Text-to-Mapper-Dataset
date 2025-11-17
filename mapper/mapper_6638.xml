@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bookreview.mapper.ReviewEntityMapper">
+    <resultMap id="ReviewWithBookResultMap_b582a859-f132-4f36-a2c5-982286f90367" type="com.bookreview.entity.ReviewEntity">
+        <id column="review_id" property="reviewId"/>
+        <result column="rating" property="rating"/>
+        <result column="rank" property="rank"/>
+        <association javaType="com.bookreview.entity.BookEntity" property="bookEntity">
+            <id column="book_id" property="bookId"/>
+            <result column="title" property="title"/>
+            <result column="type" property="type"/>
+        </association>
+    </resultMap>
+
+    <select id="findTopRankedReviews_1d71fda2-9cd3-4a96-a4b2-7ea0ee5cdc7b" parameterType="map" resultMap="ReviewWithBookResultMap_b582a859-f132-4f36-a2c5-982286f90367">
+        SELECT 
+            r.Review_ID, r.Rating, r.Rank,
+            b.Book_ID, b.Title, b.Type
+        FROM 
+            review r
+        JOIN 
+            book b ON r.Book_ID = b.Book_ID
+        <where>
+            <if test="maxRank != null">
+                r.Rank &lt;= #{maxRank}
+            </if>
+            <if test="bookType != null and bookType != ''">
+                AND b.Type = #{bookType}
+            </if>
+        </where>
+        ORDER BY r.Rank ASC
+    </select>
+</mapper>

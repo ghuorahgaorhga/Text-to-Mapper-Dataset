@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight2.mapper.FlightsMapper">
+    <select id="countFlightsFromCity_704f1554-84cb-4d8e-b354-c2be39b73bbf" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT count(*) 
+        FROM FLIGHTS AS T1 
+        JOIN AIRPORTS AS T2 ON T1.SourceAirport = T2.AirportCode 
+        WHERE T2.City = #{city}
+    </select>
+</mapper>

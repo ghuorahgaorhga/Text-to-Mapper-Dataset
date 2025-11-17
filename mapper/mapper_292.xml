@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.allergy1.mapper.StudentMapper">
+
+    <select id="findAverageAgeByAllergyTypes_e805caab-c248-423a-8345-e9be90c2a693" parameterType="java.util.Map" resultType="java.lang.Double">
+        SELECT avg(age) 
+        FROM Student 
+        WHERE StuID IN (
+            SELECT T1.StuID 
+            FROM Has_allergy AS T1 
+            JOIN Allergy_Type AS T2 
+            ON T1.Allergy = T2.Allergy 
+            WHERE T2.allergytype = #{allergyType1}
+            INTERSECT 
+            SELECT T1.StuID 
+            FROM Has_allergy AS T1 
+            JOIN Allergy_Type AS T2 
+            ON T1.Allergy = T2.Allergy 
+            WHERE T2.allergytype = #{allergyType2}
+        )
+    </select>
+
+</mapper>

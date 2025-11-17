@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.institutionsports.mapper.ChampionshipMapper">
+    <select id="selectNicknameWithSmallestEnrollment_42545bc8-ed74-4607-8c78-ec6983c0db40" resultType="java.lang.String">
+        SELECT T1.Nickname
+        FROM championship AS T1
+        JOIN institution AS T2
+        ON T1.Institution_ID = T2.Institution_ID
+        ORDER BY T2.Enrollment ASC
+        LIMIT 1
+    </select>
+</mapper>

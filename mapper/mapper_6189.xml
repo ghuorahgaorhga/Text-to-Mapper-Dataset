@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.insurancefnol.mapper.FirstNotificationOfLossEntityMapper">
+    <resultMap id="FnolWithDetailsResultMap_cd6b0b19-c459-4f6f-b683-6329b0b9539a" type="com.insurancefnol.entity.FirstNotificationOfLossEntity">
+        <id column="fnol_id" property="fNOLId"/>
+        <association javaType="com.insurancefnol.entity.CustomersPoliciesEntity" property="customersPoliciesEntity">
+            <association javaType="com.insurancefnol.entity.CustomersEntity" property="customersEntity">
+                <id column="customer_id" property="customerId"/>
+                <result column="customer_name" property="customerName"/>
+            </association>
+            <association javaType="com.insurancefnol.entity.AvailablePoliciesEntity" property="availablePoliciesEntity">
+                <id column="policy_id" property="policyId"/>
+                <result column="policy_type_code" property="policyTypeCode"/>
+            </association>
+        </association>
+        <association javaType="com.insurancefnol.entity.ServicesEntity" property="servicesEntity">
+            <id column="service_id" property="serviceId"/>
+            <result column="service_name" property="serviceName"/>
+        </association>
+    </resultMap>
+
+    <select id="findFnolByCriteria_648c7b51-73ec-4a3a-82e6-fc3949b5f6e8" parameterType="map" resultMap="FnolWithDetailsResultMap_cd6b0b19-c459-4f6f-b683-6329b0b9539a">
+        SELECT
+            fnol.FNOL_ID as fnol_id,
+            c.Customer_ID as customer_id,
+            c.Customer_name as customer_name,
+            ap.Policy_ID as policy_id,
+            ap.policy_type_code as policy_type_code,
+            s.Service_ID as service_id,
+            s.Service_name as service_name
+        FROM First_Notification_of_Loss fnol
+        JOIN Customers c ON fnol.Customer_ID = c.Customer_ID
+        JOIN Available_Policies ap ON fnol.Policy_ID = ap.Policy_ID
+        JOIN Services s ON fnol.Service_ID = s.Service_ID
+        <where>
+            <if test="customerId != null">
+                fnol.Customer_ID = #{customerId}
+            </if>
+            <if test="policyTypeCode != null and policyTypeCode != ''">
+                AND ap.policy_type_code = #{policyTypeCode}
+            </if>
+        </where>
+    </select>
+</mapper>

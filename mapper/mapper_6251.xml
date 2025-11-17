@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.activity1.mapper.StudentMapper">
+    <resultMap id="StudentBatchWithActivitiesResultMap_a161333e-ec87-4bfa-a55b-31c4b5a7f8fd" type="com.activity1.entity.StudentEntity">
+        <id column="s_stu_id" property="stuID"/>
+        <result column="s_lname" property="lname"/>
+        <result column="s_fname" property="fname"/>
+        <collection ofType="com.activity1.entity.ActivityEntity" property="activityList">
+            <id column="a_actid" property="actid"/>
+            <result column="a_activity_name" property="activityName"/>
+        </collection>
+    </resultMap>
+
+    <select id="findStudentsByLNamesWithActivities_d1b5f9a1-81db-4eda-a7b6-5684b6d3c71c" parameterType="java.util.List" resultMap="StudentBatchWithActivitiesResultMap_a161333e-ec87-4bfa-a55b-31c4b5a7f8fd">
+        SELECT
+            s.StuID as s_stu_id, s.LName as s_lname, s.Fname as s_fname,
+            a.actid as a_actid, a.activity_name as a_activity_name
+        FROM Student s
+        LEFT JOIN Participates_in pi ON s.StuID = pi.stuid
+        LEFT JOIN Activity a ON pi.actid = a.actid
+        WHERE s.LName IN
+        <foreach close=")" collection="list" item="name" open="(" separator=",">
+            #{name}
+        </foreach>
+        ORDER BY s.LName, s.Fname
+    </select>
+</mapper>

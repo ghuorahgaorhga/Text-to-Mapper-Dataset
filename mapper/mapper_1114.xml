@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.proteininstitute.mapper.BuildingMapper">
+  <select id="selectBuildingCountAboveAverage_7237bdef-8df7-42e7-8f6f-06fe184fa9ce" resultType="java.lang.Integer">
+    SELECT count(*)
+    FROM building
+    WHERE height_feet &gt; (SELECT avg(height_feet) FROM building)
+    OR floors &gt; (SELECT avg(floors) FROM building)
+  </select>
+</mapper>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bbcchannels.mapper.ChannelMapper">
+    <select id="countChannelsWithoutProgram_7c5104a8-7877-4e9d-95e2-c2944252abff" resultType="java.lang.Integer">
+        SELECT count(*) 
+        FROM channel 
+        WHERE channel_id NOT IN (SELECT channel_id FROM program)
+    </select>
+</mapper>

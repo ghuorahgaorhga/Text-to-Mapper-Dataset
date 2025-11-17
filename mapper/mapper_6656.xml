@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.clubleader.mapper.MemberEntityMapper">
+    <resultMap id="MemberWithClubLeaderResultMap_c8f497f1-6ead-497b-ab45-93ec49aaa168" type="com.clubleader.entity.MemberEntity">
+        <id column="m_member_id" property="memberId"/>
+        <result column="m_name" property="name"/>
+        <result column="m_age" property="age"/>
+        <collection ofType="com.clubleader.entity.ClubLeaderEntity" property="clubLeadersList">
+            <result column="cl_year_join" property="yearJoin"/>
+            <result column="cl_club_id" property="clubId"/>
+        </collection>
+    </resultMap>
+
+    <select id="findMembersByClubAndNationality_bbbb509f-d9f5-4da0-bc9d-d24c30d81e3d" parameterType="map" resultMap="MemberWithClubLeaderResultMap_c8f497f1-6ead-497b-ab45-93ec49aaa168">
+        SELECT
+            m.Member_ID AS m_member_id,
+            m.Name AS m_name,
+            m.Age AS m_age,
+            cl.Year_Join AS cl_year_join,
+            cl.Club_ID AS cl_club_id
+        FROM
+            member m
+        INNER JOIN
+            club_leader cl ON m.Member_ID = cl.Member_ID
+        WHERE
+            m.Nationality = #{nationality}
+            AND cl.Club_ID = #{clubId}
+    </select>
+</mapper>

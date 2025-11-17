@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoctrackingdb.mapper.RefCalendarMapper">
+    
+    
+    <select id="getAllCalendarDatesAndDayNumbers_3f68b341-f5e6-4aac-941a-1a0da5cd8757" resultMap="getAllCalendarDatesAndDayNumbersMap_6507057b-0aa5-4b93-86ba-974de3719fdb">
+        SELECT calendar_date, day_Number 
+        FROM Ref_calendar
+    </select>
+    
+
+    <resultMap id="getAllCalendarDatesAndDayNumbersMap_6507057b-0aa5-4b93-86ba-974de3719fdb" type="com.credoctrackingdb.entity.RefCalendarEntity">
+        <result column="calendar_date" property="calendarDate"/>
+        <result column="day_Number" property="dayNumber"/>
+    </resultMap>
+</mapper>

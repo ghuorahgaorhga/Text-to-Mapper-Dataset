@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crestudentsinformationsystems.mapper.StudentMapper">
+    <resultMap id="selectStudentsWithEventsMap_779ad32a-aace-4c2a-b869-8bac7d8cd879" type="com.crestudentsinformationsystems.entity.StudentsEntity">
+        <result column="bio_data" property="bioData"/>
+        <association javaType="com.crestudentsinformationsystems.entity.StudentEventsEntity" property="studentEventsEntity">
+            <result column="event_date" property="eventDate"/>
+        </association>
+    </resultMap>
+    <select id="selectStudentsWithEvents_402dee3c-3080-4d61-b981-9a62815a4140" resultMap="selectStudentsWithEventsMap_779ad32a-aace-4c2a-b869-8bac7d8cd879">
+        SELECT T1.bio_data , T2.event_date
+        FROM Students AS T1
+        JOIN Student_Events AS T2 ON T1.student_id = T2.student_id
+    </select>
+</mapper>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.railway.mapper.RailwayMapper">
+    <select id="getObjectNumberOfRailwaysWithoutTrains_8ad94d6e-3502-4be4-9b0e-d2365c423ba0" resultType="java.lang.String">
+        SELECT ObjectNumber FROM railway WHERE Railway_ID NOT IN (
+            SELECT Railway_ID FROM train
+        )
+    </select>
+</mapper>

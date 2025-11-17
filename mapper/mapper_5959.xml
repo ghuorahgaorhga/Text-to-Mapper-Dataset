@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wedding.mapper.PeopleMapper">
+    <resultMap id="PeopleResultMap_bcf64cc5-1a5f-4c9c-b33a-b9f1442afca7" type="com.wedding.entity.PeopleEntity">
+        <id column="People_ID" property="peopleId"/>
+        <result column="Name" property="name"/>
+        <result column="Country" property="country"/>
+        <result column="Is_Male" property="isMale"/>
+        <result column="Age" property="age"/>
+    </resultMap>
+
+    <select id="findPeopleByCountriesAndGender_db7d975a-9987-4524-a0fa-cc4a353b542f" parameterType="map" resultMap="PeopleResultMap_bcf64cc5-1a5f-4c9c-b33a-b9f1442afca7">
+        SELECT
+            People_ID, Name, Country, Is_Male, Age
+        FROM
+            people
+        <where>
+            <if test="countries != null and !countries.isEmpty()">
+                Country IN
+                <foreach close=")" collection="countries" item="country" open="(" separator=",">
+                    #{country}
+                </foreach>
+            </if>
+            <if test="isMale != null and isMale != ''">
+                AND Is_Male = #{isMale}
+            </if>
+        </where>
+    </select>
+</mapper>

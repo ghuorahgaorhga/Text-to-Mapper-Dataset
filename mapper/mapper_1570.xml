@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.partyhost.mapper.HostMapper">
+    <select id="findCommonNationalities_7237ecd8-354f-4cb3-9dfc-9acc66161211" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT Nationality
+        FROM HOST
+        WHERE Age &gt; #{ageLower}
+        INTERSECT
+        SELECT Nationality
+        FROM HOST
+        WHERE Age &lt; #{ageUpper}
+    </select>
+</mapper>

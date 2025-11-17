@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.medicineenzymeinteraction.mapper.MedicineMapper">
+	
+    
+	<select id="countMedicinesByTradeName_46319509-b595-4d5d-829c-db3fa881e435" resultMap="countMedicinesByTradeNameMap_7b3a1ca6-f993-4b2c-bb27-1c6071c5424a">
+        SELECT trade_name, count(*) FROM medicine GROUP BY trade_name
+    </select>
+	
+
+	<resultMap id="countMedicinesByTradeNameMap_7b3a1ca6-f993-4b2c-bb27-1c6071c5424a" type="java.util.Map">
+		<result column="trade_name" property="tradeName"/>
+		<result column="count(*)" property="medicineCount"/>
+	</resultMap>
+</mapper>

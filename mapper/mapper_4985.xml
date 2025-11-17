@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.boat1.mapper.SailorsMapper">
+	
+    
+	<select id="getRatingAndAverageAgeByBoatColor_9ab730be-2787-4cf8-8005-f4e5e5bc20ac" parameterType="java.lang.String" resultMap="getRatingAndAverageAgeByBoatColorMap_ecd1ad8f-57aa-45ee-9cb8-837920d679e2">
+        SELECT T1.rating, AVG(T1.age)
+        FROM Sailors AS T1
+        JOIN Reserves AS T2 ON T1.sid = T2.sid
+        JOIN Boats AS T3 ON T3.bid = T2.bid
+        WHERE T3.color = #{color}
+        GROUP BY T1.rating
+    </select>
+	
+
+	<resultMap id="getRatingAndAverageAgeByBoatColorMap_ecd1ad8f-57aa-45ee-9cb8-837920d679e2" type="java.util.Map">
+		<result column="rating" property="rating"/>
+		<result column="AVG(T1.age)" property="averageAge"/>
+	</resultMap>
+</mapper>

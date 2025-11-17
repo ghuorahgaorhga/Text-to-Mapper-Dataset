@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.behaviormonitoring.mapper.TeachersEntityMapper">
+    <resultMap id="TeacherWithAddressResultMap_1a32e0e5-b022-403e-a2ec-122b2ecad523" type="com.behaviormonitoring.entity.TeachersEntity">
+        <id column="teacher_id" property="teacherId"/>
+        <result column="first_name" property="firstName"/>
+        <result column="last_name" property="lastName"/>
+        <result column="email_address" property="emailAddress"/>
+        <association javaType="com.behaviormonitoring.entity.AddressesEntity" property="addressesEntity">
+            <id column="address_id" property="addressId"/>
+            <result column="line_1" property="line1"/>
+            <result column="city" property="city"/>
+        </association>
+    </resultMap>
+
+    <select id="findAllTeachersWithDynamicSort_7e35db01-e600-4c9c-97f7-8c10b1960c9c" parameterType="map" resultMap="TeacherWithAddressResultMap_1a32e0e5-b022-403e-a2ec-122b2ecad523">
+        SELECT
+            t.teacher_id, t.first_name, t.last_name, t.email_address,
+            a.address_id, a.line_1, a.city
+        FROM
+            Teachers t
+        LEFT JOIN
+            Addresses a ON t.address_id = a.address_id
+        ORDER BY
+        <choose>
+            <when test="sortBy != null and sortBy == 'lastName'">
+                t.last_name
+            </when>
+            <when test="sortBy != null and sortBy == 'email'">
+                t.email_address
+            </when>
+            <otherwise>
+                t.teacher_id
+            </otherwise>
+        </choose>
+         ASC
+    </select>
+</mapper>

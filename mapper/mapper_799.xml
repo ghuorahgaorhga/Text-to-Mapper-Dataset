@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college2.mapper.ClassroomMapper">
+	
+
+  
+	<select id="findMaxAndAvgCapacityByBuilding_8d59d36a-2212-49b3-8647-cbcb9c124220" resultMap="findMaxAndAvgCapacityByBuildingMap_0a788b1a-75e8-429a-86c5-f31a12379d21">
+    SELECT max(capacity), avg(capacity), building 
+    FROM classroom 
+    GROUP BY building
+  </select>
+	
+
+
+	<resultMap id="findMaxAndAvgCapacityByBuildingMap_0a788b1a-75e8-429a-86c5-f31a12379d21" type="java.util.Map">
+		<result column="max(capacity)" property="maxCapacity"/>
+		<result column="avg(capacity)" property="avgCapacity"/>
+		<result column="building" property="building"/>
+	</resultMap>
+</mapper>

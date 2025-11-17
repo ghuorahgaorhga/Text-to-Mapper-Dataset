@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.onlineexams.mapper.StudentMapper">
+    <select id="getStudentsWithMultipleAnswers_e33bd9f1-cad0-44d2-8d59-830f9cd45483" resultType="java.lang.String">
+        SELECT T2.First_Name 
+        FROM Student_Answers AS T1 
+        JOIN Students AS T2 ON T1.Student_ID = T2.Student_ID 
+        GROUP BY T1.Student_ID 
+        HAVING COUNT(*) &gt;= 2
+    </select>
+</mapper>

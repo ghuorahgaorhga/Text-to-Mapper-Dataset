@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.departmentmanagement.mapper.HeadMapper">
+    <select id="selectStatesWithAtLeastThreeHeads_8b99e63c-3f33-41bd-8bc6-ab042bc0d270" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT born_state FROM head 
+        GROUP BY born_state 
+        HAVING count(*) &gt;= #{count}
+    </select>
+</mapper>

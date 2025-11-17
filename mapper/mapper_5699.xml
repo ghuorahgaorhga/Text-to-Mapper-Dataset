@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.restaurant1.mapper.StudentMapper">
+    <resultMap id="studentWithVisitsResultMap_b68b5212-f2b6-4d4e-97cd-a4b65967f49f" type="com.restaurant1.entity.StudentEntity">
+        <id column="s_stu_id" property="stuID"/>
+        <result column="s_lname" property="lname"/>
+        <result column="s_fname" property="fname"/>
+        <result column="s_age" property="age"/>
+        <result column="s_sex" property="sex"/>
+        <result column="s_major" property="major"/>
+        <result column="s_advisor" property="advisor"/>
+        <result column="s_city_code" property="cityCode"/>
+        <collection ofType="com.restaurant1.entity.VisitsRestaurantEntity" property="visitsRestaurantEntity">
+            <result column="v_time" property="time"/>
+            <result column="v_spent" property="spent"/>
+            <association javaType="com.restaurant1.entity.RestaurantEntity" property="restaurantEntity">
+                <id column="r_res_id" property="resID"/>
+                <result column="r_res_name" property="resName"/>
+                <result column="r_address" property="address"/>
+                <result column="r_rating" property="rating"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findStudentWithVisitsById_c540edd2-d162-4c09-a590-e5b22085606d" parameterType="java.lang.Integer" resultMap="studentWithVisitsResultMap_b68b5212-f2b6-4d4e-97cd-a4b65967f49f">
+        SELECT 
+            s.StuID as s_stu_id, 
+            s.LName as s_lname, 
+            s.Fname as s_fname, 
+            s.Age as s_age, 
+            s.Sex as s_sex, 
+            s.Major as s_major, 
+            s.Advisor as s_advisor, 
+            s.city_code as s_city_code,
+            v.Time as v_time, 
+            v.Spent as v_spent,
+            r.ResID as r_res_id, 
+            r.ResName as r_res_name, 
+            r.Address as r_address, 
+            r.Rating as r_rating
+        FROM Student s
+        LEFT JOIN Visits_Restaurant v ON s.StuID = v.StuID
+        LEFT JOIN Restaurant r ON v.ResID = r.ResID
+        WHERE s.StuID = #{stuID}
+    </select>
+</mapper>

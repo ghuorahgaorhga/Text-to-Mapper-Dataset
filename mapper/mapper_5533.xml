@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.videogame.mapper.PlayerMapper">
+    <select id="listAllPlayerNames_602168da-6937-482e-884e-dff07cb34c09" resultType="java.lang.String">
+        SELECT Player_name FROM player ORDER BY Player_name ASC
+    </select>
+</mapper>

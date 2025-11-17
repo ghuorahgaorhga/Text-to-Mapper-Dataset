@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bike1.mapper.StationMapper">
+	
+  
+	<select id="selectMaxLatByCity_b6115379-97d7-42ab-922e-2e7c0759dd67" resultMap="selectMaxLatByCityMap_7a5d076b-1b22-44ce-92cd-142813d0cf17">
+    SELECT city, MAX(lat) 
+    FROM station 
+    GROUP BY city
+  </select>
+	
+
+	<resultMap id="selectMaxLatByCityMap_7a5d076b-1b22-44ce-92cd-142813d0cf17" type="java.util.Map">
+		<result column="city" property="city"/>
+		<result column="MAX(lat)" property="maxLat"/>
+	</resultMap>
+</mapper>

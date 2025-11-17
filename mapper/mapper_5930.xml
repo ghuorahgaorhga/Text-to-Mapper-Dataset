@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.world1.mapper.CountrylanguageEntityMapper">
+    <resultMap id="LanguageWithCountryResultMap_81fe2afc-2ab9-4736-bdf8-9cb0252ff290" type="com.world1.entity.CountrylanguageEntity">
+        <result column="language" property="language"/>
+        <result column="percentage" property="percentage"/>
+        <association javaType="com.world1.entity.CountryEntity" property="countryEntity">
+            <id column="country_code" property="code"/>
+            <result column="country_name" property="name"/>
+        </association>
+    </resultMap>
+
+    <select id="findOfficialLanguagesInCountries_f7ad1682-0495-47ef-9cdd-f50881edd567" parameterType="java.util.List" resultMap="LanguageWithCountryResultMap_81fe2afc-2ab9-4736-bdf8-9cb0252ff290">
+        SELECT
+            cl.Language as language,
+            cl.Percentage as percentage,
+            c.Code as country_code,
+            c.Name as country_name
+        FROM
+            countrylanguage cl
+        JOIN
+            country c ON cl.CountryCode = c.Code
+        WHERE
+            cl.IsOfficial = 'T'
+            AND cl.CountryCode IN
+            <foreach close=")" collection="list" item="code" open="(" separator=",">
+                #{code}
+            </foreach>
+    </select>
+</mapper>

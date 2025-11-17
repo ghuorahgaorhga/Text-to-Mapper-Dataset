@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vehicledriver.mapper.VehicleMapper">
+    <select id="selectAverageTopSpeed_75360e53-6363-4dfd-a569-11227f3c99a6" resultType="java.lang.Double">
+        SELECT avg(top_speed) FROM vehicle
+    </select>
+</mapper>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bookpress.mapper.AuthorMapper">
+	
+    
+	<select id="findAverageAgeByGender_e6b25837-6849-4ee1-9f78-008dc18f86a4" resultMap="findAverageAgeByGenderMap_8ade792c-33d3-47ef-a27b-84fe8003eaef">
+        SELECT avg(age), gender 
+        FROM author 
+        GROUP BY gender
+    </select>
+	
+
+	<resultMap id="findAverageAgeByGenderMap_8ade792c-33d3-47ef-a27b-84fe8003eaef" type="java.util.Map">
+		<result column="avg(age)" property="averageAge"/>
+		<result column="gender" property="gender"/>
+	</resultMap>
+</mapper>

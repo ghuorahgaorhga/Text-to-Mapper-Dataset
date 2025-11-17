@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bookpress.mapper.PressMapper">
+    
+    
+    <select id="findPressWithMoreThanTwoBooks_b66289b1-7aab-4fac-a601-d7a7f0d98428" resultMap="findPressWithMoreThanTwoBooksMap_be8618cd-18e1-4315-99dc-638478af3ec6">
+        SELECT t2.name, t2.Year_Profits_billion
+        FROM book AS t1
+        JOIN press AS t2 ON t1.press_id = t2.press_id
+        GROUP BY t2.press_id
+        HAVING count(*) &gt; 2
+    </select>
+    
+
+    <resultMap id="findPressWithMoreThanTwoBooksMap_be8618cd-18e1-4315-99dc-638478af3ec6" type="com.bookpress.entity.PressEntity">
+        <result column="name" property="name"/>
+        <result column="Year_Profits_billion" property="yearProfitsBillion"/>
+    </resultMap>
+</mapper>

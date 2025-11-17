@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college2.mapper.InstructorMapper">
+    <select id="findDeptNameByNameLike_e83ae0c3-9217-4c6c-a37f-9b6a2ec1ba5d" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT dept_name 
+        FROM instructor 
+        WHERE name LIKE '%' || #{namePattern} || '%'
+    </select>
+</mapper>

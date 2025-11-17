@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.warehouse1.mapper.WarehousesMapper">
+    <select id="selectWarehousesAboveCapacity_6c24648c-5c67-41ca-98dc-168a43edaf5d" resultType="java.lang.Integer">
+        SELECT T2.code 
+        FROM boxes AS T1 
+        JOIN Warehouses AS T2 ON T1.warehouse = T2.code 
+        GROUP BY T2.code 
+        HAVING count(*) &gt; T2.capacity
+    </select>
+</mapper>

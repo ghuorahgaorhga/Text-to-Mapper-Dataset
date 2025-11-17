@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crethemepark.mapper.LocationsMapper">
+    <select id="getDistinctLocationNames_2dd11a79-1cd4-443f-809f-fb862ba1eea7" resultType="java.lang.String">
+        SELECT DISTINCT Location_Name 
+        FROM LOCATIONS
+    </select>
+</mapper>

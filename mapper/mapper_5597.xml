@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocworkflow.mapper.RefStaffRolesMapper">
+    
+    
+    <select id="listStaffRoles_c1398cf0-c0a2-48d0-9137-6702c181fc8d" resultMap="listStaffRolesMap_e3269334-5f1d-4f4f-9c86-1b1f001a124f">
+        SELECT staff_role_code, staff_role_description
+        FROM Ref_staff_roles
+    </select>
+    
+
+    <resultMap id="listStaffRolesMap_e3269334-5f1d-4f4f-9c86-1b1f001a124f" type="com.credocworkflow.entity.RefStaffRolesEntity">
+        <result column="staff_role_code" property="staffRoleCode"/>
+        <result column="staff_role_description" property="staffRoleDescription"/>
+    </resultMap>
+</mapper>

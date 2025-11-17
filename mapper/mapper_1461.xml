@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.movie1.mapper.MovieMapper">
+    
+    
+    <select id="getMoviesWithStarsGreaterThanAvgByDirector_a38c8ce0-c61d-4ee0-afb0-cb07fab58f32" parameterType="java.lang.String" resultMap="getMoviesWithStarsGreaterThanAvgByDirectorMap_a7f60a5c-1ef9-4ad6-82dd-c87278d58b7f">
+        SELECT T2.title, T2.director
+        FROM Rating AS T1
+        JOIN Movie AS T2 ON T1.mID = T2.mID
+        WHERE T1.stars &gt; (
+            SELECT avg(T1.stars)
+            FROM Rating AS T1
+            JOIN Movie AS T2 ON T1.mID = T2.mID
+            WHERE T2.director = #{directorName}
+        )
+    </select>
+    
+
+    <resultMap id="getMoviesWithStarsGreaterThanAvgByDirectorMap_a7f60a5c-1ef9-4ad6-82dd-c87278d58b7f" type="com.movie1.entity.MovieEntity">
+        <result column="title" property="title"/>
+        <result column="director" property="director"/>
+    </resultMap>
+</mapper>

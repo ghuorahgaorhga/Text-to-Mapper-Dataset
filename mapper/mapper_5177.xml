@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.art1.mapper.PaintingsMapper">
+    <select id="findOldestPaintingId_195f688a-506d-4f1f-8ab7-3d147bbb4af5" resultType="java.lang.Integer">
+        SELECT paintingID FROM paintings ORDER BY year LIMIT 1
+    </select>
+</mapper>

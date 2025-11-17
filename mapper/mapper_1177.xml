@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.phonemarket.mapper.PhoneMapper">
+    <select id="getMostFrequentCarrier_df66a70a-135e-49d0-8fd4-aabae2e7a5b4" resultType="java.lang.String">
+        SELECT Carrier FROM phone 
+        GROUP BY Carrier 
+        ORDER BY COUNT(*) DESC 
+        LIMIT 1
+    </select>
+</mapper>

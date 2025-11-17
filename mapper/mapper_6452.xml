@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.workshoppaper.mapper.SubmissionMapper">
+    <resultMap id="SubmissionWithAcceptancesResultMap_3a3af6da-1812-4893-9caf-0bb6d35bcf9a" type="com.workshoppaper.entity.SubmissionEntity">
+        <id column="s_submission_id" property="submissionId"/>
+        <result column="s_scores" property="scores"/>
+        <result column="s_author" property="author"/>
+        <result column="s_college" property="college"/>
+        <collection ofType="com.workshoppaper.entity.AcceptanceEntity" property="acceptanceList">
+            <result column="a_result" property="result"/>
+            <association javaType="com.workshoppaper.entity.WorkshopEntity" property="workshopEntity">
+                <id column="w_workshop_id" property="workshopId"/>
+                <result column="w_name" property="name"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findSubmissionsByIds_3d3d304b-a004-440a-99d2-e66fcbe26662" parameterType="java.util.List" resultMap="SubmissionWithAcceptancesResultMap_3a3af6da-1812-4893-9caf-0bb6d35bcf9a">
+        SELECT
+            s.Submission_ID as s_submission_id, s.Scores as s_scores, s.Author as s_author, s.College as s_college,
+            a.Result as a_result,
+            w.Workshop_ID as w_workshop_id, w.Name as w_name
+        FROM
+            submission s
+        LEFT JOIN Acceptance a ON s.Submission_ID = a.Submission_ID
+        LEFT JOIN workshop w ON a.Workshop_ID = w.Workshop_ID
+        WHERE s.Submission_ID IN
+        <foreach close=")" collection="list" item="id" open="(" separator=",">
+            #{id}
+        </foreach>
+    </select>
+</mapper>

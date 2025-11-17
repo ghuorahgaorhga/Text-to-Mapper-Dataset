@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight1.mapper.FlightMapper">
+    <select id="getFlightsByOrigin_78a80ed5-08eb-4cfe-b18d-b7eb9b690790" parameterType="java.lang.String" resultType="java.lang.Double">
+        SELECT flno FROM Flight WHERE origin = #{origin}
+    </select>
+</mapper>

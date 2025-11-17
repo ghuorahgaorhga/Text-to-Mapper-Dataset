@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wine1.mapper.WineMapper">
+	
+    
+	<select id="getMaxPriceAndScoreByYear_8ab0e061-b720-4a68-939e-f403ab0590e0" resultMap="getMaxPriceAndScoreByYearMap_e9cf0237-b48b-4f18-9a63-1a43f84fefa2">
+        SELECT max(Price), max(Score), YEAR
+        FROM WINE
+        GROUP BY YEAR
+    </select>
+	
+
+	<resultMap id="getMaxPriceAndScoreByYearMap_e9cf0237-b48b-4f18-9a63-1a43f84fefa2" type="java.util.Map">
+		<result column="max(Price)" property="maxPrice"/>
+		<result column="max(Score)" property="maxScore"/>
+		<result column="YEAR" property="year"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smallbank1.mapper.AccountsEntityMapper">
+    <resultMap id="AccountDetailsResultMap_f2016fc7-3c89-43d7-b9f7-c75100596a09" type="com.smallbank1.entity.AccountsEntity">
+        <id column="acct_custid" property="custid"/>
+        <result column="acct_name" property="name"/>
+        <association javaType="com.smallbank1.entity.SavingsEntity" property="savingsEntity">
+            <id column="sav_custid" property="custid"/>
+            <result column="sav_balance" property="balance"/>
+        </association>
+        <association javaType="com.smallbank1.entity.CheckingEntity" property="checkingEntity">
+            <id column="chk_custid" property="custid"/>
+            <result column="chk_balance" property="balance"/>
+        </association>
+    </resultMap>
+
+    <select id="findAccountsByNames_7930c11e-8f45-4c55-9dbf-b89a54d42c6f" parameterType="java.util.List" resultMap="AccountDetailsResultMap_f2016fc7-3c89-43d7-b9f7-c75100596a09">
+        SELECT
+            a.custid as acct_custid,
+            a.name as acct_name,
+            s.balance as sav_balance,
+            c.balance as chk_balance
+        FROM
+            ACCOUNTS a
+        LEFT JOIN SAVINGS s ON a.custid = s.custid
+        LEFT JOIN CHECKING c ON a.custid = c.custid
+        WHERE a.name IN
+        <foreach close=")" collection="list" item="nameItem" open="(" separator=",">
+            #{nameItem}
+        </foreach>
+    </select>
+</mapper>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.baseball1.mapper.PlayerMapper">
+	
+    
+    
+    
+	<select id="selectTopPlayer_61a3bc11-05e2-40d3-8e6b-aa6c2b3bfa84" resultMap="selectTopPlayerMap_28fe849b-af62-4a2c-a4e5-bdb6e81dc019">
+        SELECT T1.name_first, T1.name_last, T1.player_id, COUNT(*)
+        FROM player AS T1 
+        JOIN all_star AS T2 ON T1.player_id = T2.player_id 
+        GROUP BY T1.player_id 
+        ORDER BY COUNT(*) DESC 
+        LIMIT 1
+    </select>
+	
+
+	<resultMap id="selectTopPlayerMap_28fe849b-af62-4a2c-a4e5-bdb6e81dc019" type="java.util.Map">
+		<result column="name_first" property="nameFirst"/>
+		<result column="name_last" property="nameLast"/>
+		<result column="player_id" property="playerId"/>
+		<result column="COUNT(*)" property="starCount"/>
+	</resultMap>
+</mapper>

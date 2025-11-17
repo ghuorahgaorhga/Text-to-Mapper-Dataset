@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dogkennels.mapper.ProfessionalsMapper">
+    <resultMap id="listProfessionalsWithTreatmentsMap_5aeb7b1c-6df9-4edd-86a7-6816e7580bd7" type="com.dogkennels.entity.ProfessionalsEntity">
+        <result column="first_name" property="firstName"/>
+        <collection ofType="com.dogkennels.entity.TreatmentsEntity" property="treatmentsList">
+            <association javaType="com.dogkennels.entity.TreatmentTypesEntity" property="treatmentTypesEntity">
+                <result column="treatment_type_description" property="treatmentTypeDescription"/>
+            </association>
+        </collection>
+    </resultMap>
+    <select id="listProfessionalsWithTreatments_3f4e6f6b-cff0-4743-9f56-1ab76d8ed3f1" resultMap="listProfessionalsWithTreatmentsMap_5aeb7b1c-6df9-4edd-86a7-6816e7580bd7">
+        SELECT DISTINCT 
+            T1.first_name,
+            T3.treatment_type_description
+        FROM professionals AS T1 
+        JOIN Treatments AS T2 ON T1.professional_id = T2.professional_id 
+        JOIN Treatment_types AS T3 ON T2.treatment_type_code = T3.treatment_type_code
+    </select>
+</mapper>

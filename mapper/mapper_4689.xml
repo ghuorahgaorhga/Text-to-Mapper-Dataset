@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.governmentshift.mapper.ServicesMapper">
+    <select id="getUnusedServices_d8beb0d3-e3da-4254-b326-3a511b417d8e" resultType="java.lang.String">
+        SELECT service_details
+        FROM services
+        EXCEPT
+        SELECT t2.service_details
+        FROM customers_and_services AS t1
+        JOIN services AS t2 ON t1.service_id = t2.service_id
+    </select>
+</mapper>

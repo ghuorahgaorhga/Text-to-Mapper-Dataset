@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.baseball1.mapper.PlayerMapper">
+    
+
+  
+    <select id="getManagerWithMostAwards_701c33bf-fa4d-4448-9539-19391b0b0395" resultMap="getManagerWithMostAwardsMap_4706ab85-b6a6-45c7-9b3d-b781a38204e1">
+    SELECT T1.name_first, T1.name_last, T2.player_id
+    FROM player AS T1
+    JOIN manager_award AS T2 ON T1.player_id = T2.player_id
+    GROUP BY T2.player_id
+    ORDER BY count(*) DESC
+    LIMIT 1
+  </select>
+    
+
+
+    <resultMap id="getManagerWithMostAwardsMap_4706ab85-b6a6-45c7-9b3d-b781a38204e1" type="com.baseball1.entity.PlayerEntity">
+        <result column="name_first" property="nameFirst"/>
+        <result column="name_last" property="nameLast"/>
+        <result column="player_id" property="playerId"/>
+    </resultMap>
+</mapper>

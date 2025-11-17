@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.companyoffice.entity.BuildingsMapper">
+  <select id="selectBuildingsByStatus_ed017639-9d5a-4f72-b153-3071e07e5cb8" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT name FROM buildings
+    WHERE Status = #{status}
+    ORDER BY Stories ASC
+  </select>
+</mapper>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.book1.mapper.BooksOrderMapper">
+	
+    
+	<select id="selectIsbnAndTotalAmount_ccc7d52d-baed-412b-a6d5-9c712a04027f" resultMap="selectIsbnAndTotalAmountMap_e1d752e3-7541-4d85-a6a0-f59b11583d14">
+        SELECT isbn, SUM(amount)
+        FROM Books_Order 
+        GROUP BY isbn
+    </select>
+	
+
+	<resultMap id="selectIsbnAndTotalAmountMap_e1d752e3-7541-4d85-a6a0-f59b11583d14" type="java.util.Map">
+		<result column="isbn" property="isbn"/>
+		<result column="SUM(amount)" property="totalAmount"/>
+	</resultMap>
+</mapper>

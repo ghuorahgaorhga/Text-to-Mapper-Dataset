@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.museumvisit.mapper.VisitorMapper">
+  <select id="countVisitorsNotVisitedNewMuseums_5c043eb1-d04e-4c7c-a1c6-ae6e859389f1" parameterType="java.lang.Integer" resultType="java.lang.Integer">
+    SELECT count(*)
+    FROM visitor
+    WHERE id NOT IN (
+      SELECT t2.visitor_id
+      FROM museum AS t1
+      JOIN visit AS t2 ON t1.Museum_ID = t2.Museum_ID
+      WHERE t1.open_year &gt; #{openYear}
+    )
+  </select>
+</mapper>

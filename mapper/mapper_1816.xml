@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.behaviormonitoring.mapper.BehaviorIncidentMapper">
+    <resultMap id="getStudentWithMostIncidentsMap_a63def90-cc9e-4bb8-9713-fb2833240dfc" type="com.behaviormonitoring.entity.BehaviorIncidentEntity">
+        <result column="student_id" property="studentId"/>
+        <association javaType="com.behaviormonitoring.entity.StudentsEntity" property="studentsEntity">
+            <result column="last_name" property="lastName"/>
+        </association>
+    </resultMap>
+    <select id="getStudentWithMostIncidents_61bb12b9-23f7-4589-8938-7358ef6d54be" parameterType="java.util.Map" resultMap="getStudentWithMostIncidentsMap_a63def90-cc9e-4bb8-9713-fb2833240dfc">
+        SELECT 
+            T1.student_id, 
+            T2.last_name 
+        FROM 
+            Behavior_Incident AS T1 
+            JOIN Students AS T2 ON T1.student_id = T2.student_id 
+        GROUP BY 
+            T1.student_id 
+        ORDER BY 
+            count(*) DESC 
+        LIMIT 1
+    </select>
+
+</mapper>

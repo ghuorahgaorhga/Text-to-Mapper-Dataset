@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customerscampaignsecommerce.mapper.PremisesMapper">
+	
+    
+	<select id="selectPremisesTypeCount_b63b20fb-5990-4424-b7fe-57876202148c" resultMap="selectPremisesTypeCountMap_2b4ee165-4251-4607-a37f-e8c9670e0f6e">
+        SELECT premises_type, count(*)
+        FROM premises
+        GROUP BY premises_type
+    </select>
+	
+
+	<resultMap id="selectPremisesTypeCountMap_2b4ee165-4251-4607-a37f-e8c9670e0f6e" type="java.util.Map">
+		<result column="premises_type" property="premisesType"/>
+		<result column="count(*)" property="premissCount"/>
+	</resultMap>
+</mapper>

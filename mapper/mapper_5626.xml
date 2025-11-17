@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.advertisingagencies.mapper.ClientsMapper">
+    <resultMap id="selectClientWithMostInvoicesMap_281fd8a9-df82-49b3-a62c-77bc6a04dd35" type="com.advertisingagencies.entity.ClientsEntity">
+        <result column="client_id" property="clientId"/>
+        <result column="client_details" property="clientDetails"/>
+    </resultMap>
+    <select id="selectClientWithMostInvoices_da06bfe6-7d0d-4ac5-a576-87c5d0de3f57" resultMap="selectClientWithMostInvoicesMap_281fd8a9-df82-49b3-a62c-77bc6a04dd35">
+        SELECT T1.client_id, T2.client_details
+        FROM Invoices AS T1
+        JOIN Clients AS T2 ON T1.client_id = T2.client_id
+        GROUP BY T1.client_id
+        ORDER BY COUNT(*) DESC
+        LIMIT 1
+    </select>
+</mapper>

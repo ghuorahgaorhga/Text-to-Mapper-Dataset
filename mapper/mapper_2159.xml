@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mountainphotos.mapper.MountainMapper">
+    
+  
+    <select id="selectMountainsOutsideAberdareRange_893fcc30-eab5-42d1-8297-b02898cf3b86" parameterType="java.lang.String" resultMap="selectMountainsOutsideAberdareRangeMap_9f007b66-199c-4729-a9e3-a5b2366035f1">
+    SELECT name, height, prominence
+    FROM mountain
+    WHERE range != #{range}
+  </select>
+    
+
+    <resultMap id="selectMountainsOutsideAberdareRangeMap_9f007b66-199c-4729-a9e3-a5b2366035f1" type="com.mountainphotos.entity.MountainEntity">
+        <result column="name" property="name"/>
+        <result column="height" property="height"/>
+        <result column="prominence" property="prominence"/>
+    </resultMap>
+</mapper>

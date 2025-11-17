@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wedding.mapper.ChurchMapper">
+
+    <select id="selectAllChurchNamesOrderedByOpenDate_b8615650-f32a-4223-b234-e5eb5a06c986" resultType="java.lang.String">
+        SELECT name FROM church ORDER BY open_date DESC
+    </select>
+
+</mapper>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cityrecord.mapper.CityMapper">
+    
+    
+    <select id="getGdpAndPopulationForHostingCitiesMoreThanOnce_cf11be83-44e5-4cfb-86f2-288abc762e4e" resultMap="getGdpAndPopulationForHostingCitiesMoreThanOnceMap_ab8f0578-83d8-4d67-bc73-51569ea6b79b">
+        SELECT t1.gdp ,  t1.Regional_Population
+        FROM city AS t1
+        JOIN hosting_city AS t2
+        ON t1.city_id = t2.host_city
+        GROUP BY t2.Host_City
+        HAVING count(*) &gt; 1
+    </select>
+    
+
+    <resultMap id="getGdpAndPopulationForHostingCitiesMoreThanOnceMap_ab8f0578-83d8-4d67-bc73-51569ea6b79b" type="com.cityrecord.entity.CityEntity">
+        <result column="gdp" property="gDP"/>
+        <result column="Regional_Population" property="regionalPopulation"/>
+    </resultMap>
+</mapper>

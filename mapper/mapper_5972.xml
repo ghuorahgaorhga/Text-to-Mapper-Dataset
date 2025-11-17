@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bike1.mapper.TripEntityMapper">
+    <resultMap id="TripWithStationsResultMap_b60e8a07-75bf-4a0c-8fd9-34d12506a73d" type="com.bike1.entity.TripEntity">
+        <id column="t_id" property="id"/>
+        <result column="t_duration" property="duration"/>
+        <result column="t_start_date" property="startDate"/>
+        <result column="t_end_date" property="endDate"/>
+        <result column="t_subscription_type" property="subscriptionType"/>
+        <association javaType="com.bike1.entity.StationEntity" property="startStationEntity">
+            <id column="ss_id" property="id"/>
+            <result column="ss_name" property="name"/>
+            <result column="ss_city" property="city"/>
+        </association>
+        <association javaType="com.bike1.entity.StationEntity" property="endStationEntity">
+            <id column="es_id" property="id"/>
+            <result column="es_name" property="name"/>
+            <result column="es_city" property="city"/>
+        </association>
+    </resultMap>
+
+    <select id="findTripsByStations_214c8479-40c9-4f49-992e-e16bd2cdc605" parameterType="map" resultMap="TripWithStationsResultMap_b60e8a07-75bf-4a0c-8fd9-34d12506a73d">
+        SELECT
+            t.id as t_id, t.duration as t_duration, t.start_date as t_start_date, t.end_date as t_end_date, t.subscription_type as t_subscription_type,
+            ss.id as ss_id, ss.name as ss_name, ss.city as ss_city,
+            es.id as es_id, es.name as es_name, es.city as es_city
+        FROM trip t
+        LEFT JOIN station ss ON t.start_station_id = ss.id
+        LEFT JOIN station es ON t.end_station_id = es.id
+        <where>
+            <if test="startStationIds != null and !startStationIds.isEmpty()">
+                t.start_station_id IN
+                <foreach close=")" collection="startStationIds" item="id" open="(" separator=",">
+                    #{id}
+                </foreach>
+            </if>
+            <if test="subscriptionType != null and subscriptionType != ''">
+                AND t.subscription_type = #{subscriptionType}
+            </if>
+        </where>
+    </select>
+</mapper>

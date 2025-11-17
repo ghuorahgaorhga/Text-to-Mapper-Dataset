@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college2.mapper.StudentMapper">
+
+  <select id="selectStudentWithHighestCreditsInDept_64fee70e-4a53-4f7e-b8a2-b5992f8c8d36" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT name 
+    FROM student 
+    WHERE dept_name = #{deptName} 
+    ORDER BY tot_cred DESC 
+    LIMIT 1
+  </select>
+
+</mapper>

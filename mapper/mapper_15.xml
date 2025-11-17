@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.departmentmanagement.mapper.ManagementMapper">
+    <resultMap id="departmentMap_5f76067b-94d7-4087-a089-bbe0ae46ce23" type="com.departmentmanagement.entity.DepartmentEntity">
+        <id column="department_id" property="departmentId"/>
+        <result column="name" property="name"/>
+    </resultMap>
+
+    <select id="getDepartmentsWithMultipleHeads_6bee85a7-b80c-48cf-b775-f21a8973f8b8" resultMap="departmentMap_5f76067b-94d7-4087-a089-bbe0ae46ce23">
+        SELECT 
+          T1.department_id ,
+          T1.name ,
+          count(*) AS head_count
+        FROM 
+          management AS T2 
+          JOIN department AS T1 ON T1.department_id  =  T2.department_id 
+        GROUP BY 
+          T1.department_id 
+        HAVING 
+          count(*)  &gt;  1
+    </select>
+</mapper>

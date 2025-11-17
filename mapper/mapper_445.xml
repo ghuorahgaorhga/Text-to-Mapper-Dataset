@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.coffeeshop.mapper.ShopMapper">
+    
+    
+    <select id="selectShopsWithHappyHourInMay_3b10d7e5-47f7-4036-8850-ee79697efcf3" parameterType="java.lang.String" resultMap="selectShopsWithHappyHourInMayMap_fb7899ce-c6ad-4a33-8422-afe68b362759">
+        SELECT t1.address, t1.shop_id
+        FROM shop AS t1
+        JOIN happy_hour AS t2
+        ON t1.shop_id = t2.shop_id
+        WHERE t2.month = #{month}
+    </select>
+    
+
+    <resultMap id="selectShopsWithHappyHourInMayMap_fb7899ce-c6ad-4a33-8422-afe68b362759" type="com.coffeeshop.entity.ShopEntity">
+        <result column="address" property="address"/>
+        <result column="shop_id" property="shopId"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.universitybasketball.mapper.BasketballMatchMapper">
+    <select id="listAllTeamsOrderedByAllHomeDesc_3a7371ff-ae5a-49e8-873e-46a339d76057" resultType="java.lang.String">
+        SELECT team_name
+        FROM basketball_match
+        ORDER BY All_Home DESC
+    </select>
+</mapper>

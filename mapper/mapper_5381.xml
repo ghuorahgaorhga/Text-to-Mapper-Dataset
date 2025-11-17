@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.institutionsports.mapper.InstitutionMapper">
+    
+    
+    <select id="selectCitiesAndProvinces_4e9e0e66-c65e-4c31-916f-b1c4e31dd54c" resultMap="selectCitiesAndProvincesMap_6022f1db-bdf3-4d23-947b-6197f0a300c7">
+        SELECT City, Province FROM institution
+    </select>
+    
+
+    <resultMap id="selectCitiesAndProvincesMap_6022f1db-bdf3-4d23-947b-6197f0a300c7" type="com.institutionsports.entity.InstitutionEntity">
+        <result column="City" property="city"/>
+        <result column="Province" property="province"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.movie1.mapper.MovieMapper">
+    <select id="getMostRecentMovieTitle_9a4306f3-05d5-4500-93ca-8e4bd75eb928" resultType="java.lang.String">
+        SELECT title FROM Movie WHERE YEAR = (SELECT max(YEAR) FROM Movie)
+    </select>
+</mapper>

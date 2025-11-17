@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.world1.mapper.CityMapper">
+    <select id="selectDistinctCities_6cc10909-3dfd-4a9d-9bac-d33dc6f922a3" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT DISTINCT T3.Name
+        FROM country AS T1
+        JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode
+        JOIN city AS T3 ON T1.Code = T3.CountryCode
+        WHERE T2.IsOfficial = #{isOfficial}
+        AND T2.Language = #{language}
+        AND T1.Continent = #{continent}
+    </select>
+</mapper>

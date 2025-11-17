@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.orchestra.mapper.OrchestraMapper">
+    <select id="getTopRecordCompany_3e0e4059-5e40-40c4-a685-0127f63d9373" resultType="java.lang.String">
+        SELECT Record_Company
+        FROM orchestra
+        GROUP BY Record_Company
+        ORDER BY COUNT(*) DESC
+        LIMIT 1
+    </select>
+</mapper>

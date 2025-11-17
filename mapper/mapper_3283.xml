@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackingsharetransactions.mapper.RefTransactionTypesMapper">
+    <select id="selectTransactionTypeDescriptionByCode_559299d3-f97c-4dd2-8cb4-8459ce2b99a2" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT transaction_type_description
+        FROM Ref_Transaction_Types
+        WHERE transaction_type_code = #{transactionTypeCode}
+    </select>
+</mapper>

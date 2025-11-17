@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vehiclerent.mapper.RentingHistoryMapper">
+	
+    
+	<select id="selectVehicleRentingHours_3844cb57-9570-4bc4-be3f-f793bd28a8bf" resultMap="selectVehicleRentingHoursMap_b0469dbd-f5af-41fb-8d47-296c6de447fd">
+        SELECT T2.name , sum(T1.total_hours)
+        FROM renting_history AS T1 
+        JOIN vehicles AS T2 ON T1.vehicles_id = T2.id 
+        GROUP BY T2.id
+    </select>
+	
+
+	<resultMap id="selectVehicleRentingHoursMap_b0469dbd-f5af-41fb-8d47-296c6de447fd" type="java.util.Map">
+		<result column="name" property="name"/>
+		<result column="sum(T1.total_hours)" property="sumTotalHours"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.schoolfinance.mapper.SchoolMapper">
+    <select id="getMascotsForAboveAverageEnrollment_c57006eb-c0e0-4b7c-b3f0-629f6cc0f028" resultType="java.lang.String">
+        SELECT mascot 
+        FROM school 
+        WHERE enrollment &gt; (SELECT avg(enrollment) FROM school)
+    </select>
+</mapper>

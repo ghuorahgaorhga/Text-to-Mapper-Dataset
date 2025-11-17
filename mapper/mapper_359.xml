@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.journalcommittee.mapper.EditorMapper">
+	
+
+  
+	<select id="selectEditorsGroupByAge_40a585d0-100b-4708-9850-5825a6f2f6af" resultMap="selectEditorsGroupByAgeMap_0377c250-0663-4a66-ba50-72d2c62a5abe">
+    SELECT Age, COUNT(*) 
+    FROM editor 
+    GROUP BY Age
+  </select>
+	
+
+
+	<resultMap id="selectEditorsGroupByAgeMap_0377c250-0663-4a66-ba50-72d2c62a5abe" type="java.util.Map">
+		<result column="Age" property="Age"/>
+		<result column="COUNT(*)" property="editorCount"/>
+	</resultMap>
+</mapper>

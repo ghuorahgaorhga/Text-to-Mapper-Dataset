@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cinema.mapper.FilmMapper">
+    
+
+  
+    <select id="getFilmsWithoutSchedule_55801778-10e3-4b7a-80ee-398114f74817" resultMap="getFilmsWithoutScheduleMap_d5a9ba7a-4b84-444c-9e4e-2c79e6933aef">
+    SELECT title , directed_by
+    FROM film
+    WHERE film_id NOT IN (
+      SELECT film_id
+      FROM schedule
+    )
+  </select>
+    
+
+
+    <resultMap id="getFilmsWithoutScheduleMap_d5a9ba7a-4b84-444c-9e4e-2c79e6933aef" type="com.cinema.entity.FilmEntity">
+        <result column="title" property="title"/>
+        <result column="directed_by" property="directedBy"/>
+    </resultMap>
+</mapper>

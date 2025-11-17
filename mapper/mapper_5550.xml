@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bookpress.mapper.PressMapper">
+    <select id="findTopProfitPress_c63c7fe4-42db-4b4b-b7ef-7c756b0a3b9e" resultType="java.lang.String">
+        SELECT name 
+        FROM press 
+        ORDER BY Month_Profits_billion DESC 
+        LIMIT 1
+    </select>
+</mapper>

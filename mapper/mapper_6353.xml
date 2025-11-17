@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.filmrank.mapper.FilmEntityMapper">
+    <resultMap id="FilmWithMarketEstimationsResultMap_a2f45449-d422-4591-890c-97ca265f0275" type="com.filmrank.entity.FilmEntity">
+        <id column="film_id" property="filmId"/>
+        <result column="film_title" property="title"/>
+        <result column="film_studio" property="studio"/>
+        <result column="film_director" property="director"/>
+        <result column="film_gross" property="grossInDollar"/>
+        <collection ofType="com.filmrank.entity.FilmMarketEstimationEntity" property="filmMarketEstimationList">
+            <id column="est_id" property="estimationId"/>
+            <result column="est_low" property="lowEstimate"/>
+            <result column="est_high" property="highEstimate"/>
+            <result column="est_type" property="type"/>
+            <result column="est_year" property="year"/>
+            <association javaType="com.filmrank.entity.MarketEntity" property="marketEntity">
+                <id column="market_id" property="marketId"/>
+                <result column="market_country" property="country"/>
+                <result column="market_num_cities" property="numberCities"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findFilmsByDynamicCriteria_d4fa0d2d-49b4-4d5d-8722-080d118a92c0" parameterType="map" resultMap="FilmWithMarketEstimationsResultMap_a2f45449-d422-4591-890c-97ca265f0275">
+        SELECT 
+            f.Film_ID as film_id,
+            f.Title as film_title,
+            f.Studio as film_studio,
+            f.Director as film_director,
+            f.Gross_in_dollar as film_gross,
+            fme.Estimation_ID as est_id,
+            fme.Low_Estimate as est_low,
+            fme.High_Estimate as est_high,
+            fme.Type as est_type,
+            fme.Year as est_year,
+            m.Market_ID as market_id,
+            m.Country as market_country,
+            m.Number_cities as market_num_cities
+        FROM 
+            film f
+        LEFT JOIN 
+            film_market_estimation fme ON f.Film_ID = fme.Film_ID
+        LEFT JOIN
+            market m ON fme.Market_ID = m.Market_ID
+        <where>
+            <if test="studio != null and studio != ''">
+                f.Studio = #{studio}
+            </if>
+            <if test="minGross != null">
+                AND f.Gross_in_dollar &gt;= #{minGross}
+            </if>
+        </where>
+        ORDER BY f.Title, m.Country
+    </select>
+</mapper>

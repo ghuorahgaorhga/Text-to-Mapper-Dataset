@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.schoolfinance.mapper.EndowmentMapper">
+  <select id="getCommonDonators_e5ad57dd-eae9-40e5-b60d-7b37600623b9" parameterType="java.util.Map" resultType="java.lang.String">
+    SELECT T1.donator_name
+    FROM endowment AS T1
+    JOIN school AS T2 ON T1.school_id = T2.school_id
+    WHERE T2.school_name = #{schoolName1}
+    INTERSECT
+    SELECT T1.donator_name
+    FROM endowment AS T1
+    JOIN school AS T2 ON T1.school_id = T2.school_id
+    WHERE T2.school_name = #{schoolName2}
+  </select>
+</mapper>

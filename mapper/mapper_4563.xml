@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tvshows.mapper.RadioMapper">
+    <select id="selectDistinctTransmitters_fa533201-0cf1-4915-9270-b6653f7047e8" resultType="java.lang.String">
+        SELECT DISTINCT Transmitter
+        FROM radio
+        WHERE Radio_ID NOT IN (SELECT Radio_ID FROM city_channel_radio)
+    </select>
+</mapper>

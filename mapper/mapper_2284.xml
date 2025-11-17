@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hospital1.mapper.AffiliatedWithMapper">
+    
+
+    
+    <select id="selectPhysiciansWithPrimaryAffiliation_26df21b4-0e6c-40a7-809b-7504eb724236" parameterType="java.lang.Integer" resultMap="selectPhysiciansWithPrimaryAffiliationMap_0dad9a46-2f00-439f-9fc9-35624db4ab91">
+      SELECT physician, department
+      FROM affiliated_with
+      WHERE primaryAffiliation = #{primaryAffiliation}
+    </select>
+    
+  
+    <resultMap id="selectPhysiciansWithPrimaryAffiliationMap_0dad9a46-2f00-439f-9fc9-35624db4ab91" type="com.hospital1.entity.AffiliatedWithEntity">
+        <result column="physician" property="physician"/>
+        <result column="department" property="department"/>
+    </resultMap>
+</mapper>

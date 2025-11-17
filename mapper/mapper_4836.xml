@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.clubleader.mapper.MemberMapper">
+    <select id="getOldestMemberName_b33d01df-8e72-4f90-b101-04c0cf7f7b32" resultType="java.lang.String">
+        SELECT Name FROM member ORDER BY Age DESC LIMIT 1
+    </select>
+</mapper>

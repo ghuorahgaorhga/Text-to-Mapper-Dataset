@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.videogame.mapper.GameMapper">
+    <select id="getTopFranchise_3c13e1a1-32aa-4f62-a078-752ab1749ede" resultType="java.lang.String">
+        SELECT Franchise
+        FROM game
+        GROUP BY Franchise
+        ORDER BY COUNT(*) DESC
+        LIMIT 1
+    </select>
+</mapper>

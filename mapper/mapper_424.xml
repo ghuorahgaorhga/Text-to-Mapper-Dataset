@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.racetrack.mapper.TrackMapper">
+
+  <select id="getTracksWithNoRaces_f7814fa1-1ef1-472a-a1b6-41fb998c89b1" resultType="java.lang.String">
+    SELECT name
+    FROM track
+    WHERE track_id NOT IN (
+      SELECT track_id
+      FROM race
+    )
+  </select>
+
+</mapper>

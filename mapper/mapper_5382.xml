@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.institutionsports.mapper.InstitutionMapper">
+	
+    
+	<select id="selectMaxMinEnrollment_cc7e5adb-6a01-4ae1-ace8-8d48a86f2579" resultMap="selectMaxMinEnrollmentMap_06045849-a1e3-4299-ab93-b19133796a87">
+        SELECT max(Enrollment), min(Enrollment)
+        FROM institution
+    </select>
+	
+
+	<resultMap id="selectMaxMinEnrollmentMap_06045849-a1e3-4299-ab93-b19133796a87" type="java.util.Map">
+		<result column="max(Enrollment)" property="maxEnrollment"/>
+		<result column="min(Enrollment)" property="minEnrollment"/>
+	</resultMap>
+</mapper>

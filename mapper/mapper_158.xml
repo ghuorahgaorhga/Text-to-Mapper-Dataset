@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.twitter1.mapper.UserProfilesMapper">
+    <select id="countUsers_c0768d95-4397-4a45-8085-2c53fe609faf" resultType="java.lang.Integer">
+        SELECT count(*) FROM user_profiles
+    </select>
+</mapper>

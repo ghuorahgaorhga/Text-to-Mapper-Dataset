@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.productcatalog.mapper.CatalogContentsMapper">
+	
+    
+	<select id="selectAvgAndMinPrices_39cc370b-8ad6-42e2-8733-8072b4c1bd6c" resultMap="selectAvgAndMinPricesMap_350c8c2c-8445-42ef-a0fe-b99334ead901">
+        SELECT avg(price_in_euros), min(price_in_euros)
+        FROM catalog_contents
+    </select>
+	
+
+	<resultMap id="selectAvgAndMinPricesMap_350c8c2c-8445-42ef-a0fe-b99334ead901" type="java.util.Map">
+		<result column="avg(price_in_euros)" property="avgPrice"/>
+		<result column="min(price_in_euros)" property="minPrice"/>
+	</resultMap>
+</mapper>

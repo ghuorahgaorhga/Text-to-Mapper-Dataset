@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.movie2.mapper.MoviesMapper">
+	
+    
+	<select id="countMoviesByRating_6be4d744-a2d3-4ccd-b579-f061e0d5d5b9" resultMap="countMoviesByRatingMap_a6ef60f3-e072-4404-8665-f9994dc19939">
+        SELECT count(*), rating
+        FROM movies 
+        GROUP BY rating
+    </select>
+	
+
+	<resultMap id="countMoviesByRatingMap_a6ef60f3-e072-4404-8665-f9994dc19939" type="java.util.Map">
+		<result column="count(*)" property="movieCount"/>
+		<result column="rating" property="rating"/>
+	</resultMap>
+</mapper>

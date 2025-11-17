@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.voter1.mapper.VoteMapper">
+    
+    
+    <select id="selectDistinctStatesAndCreated_503b558d-de9c-4496-8ef1-bae8aebaf269" resultMap="selectDistinctStatesAndCreatedMap_44ef17ba-3501-4d35-89e4-e4662b4b1e03">
+        SELECT DISTINCT state, created FROM votes
+    </select>
+    
+
+    <resultMap id="selectDistinctStatesAndCreatedMap_44ef17ba-3501-4d35-89e4-e4662b4b1e03" type="com.voter1.entity.VotesEntity">
+        <result column="state" property="state"/>
+        <result column="created" property="created"/>
+    </resultMap>
+</mapper>

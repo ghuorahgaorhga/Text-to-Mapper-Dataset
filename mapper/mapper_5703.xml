@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customerdeliveries.mapper.CustomersEntityMapper">
+    <resultMap id="CustomerWithAddressesResultMap_dc537173-a4cc-4d6f-96d2-5170089fb19b" type="com.customerdeliveries.entity.CustomersEntity">
+        <id column="customer_id" property="customerId"/>
+        <result column="customer_name" property="customerName"/>
+        <result column="customer_phone" property="customerPhone"/>
+        <result column="customer_email" property="customerEmail"/>
+        <collection ofType="com.customerdeliveries.entity.CustomerAddressesEntity" property="customerAddressesList">
+            <result column="ca_date_from" property="dateFrom"/>
+            <result column="ca_date_to" property="dateTo"/>
+            <result column="ca_address_type" property="addressType"/>
+            <association javaType="com.customerdeliveries.entity.AddressesEntity" property="addressesEntity">
+                <id column="address_id" property="addressId"/>
+                <result column="address_details" property="addressDetails"/>
+                <result column="city" property="city"/>
+                <result column="country" property="country"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findCustomerWithAddresses_27970c30-4f63-48cf-967e-0a1e83955b94" parameterType="java.lang.Integer" resultMap="CustomerWithAddressesResultMap_dc537173-a4cc-4d6f-96d2-5170089fb19b">
+        SELECT
+            c.customer_id,
+            c.customer_name,
+            c.customer_phone,
+            c.customer_email,
+            ca.date_from as ca_date_from,
+            ca.date_to as ca_date_to,
+            ca.address_type as ca_address_type,
+            a.address_id,
+            a.address_details,
+            a.city,
+            a.country
+        FROM
+            Customers c
+        LEFT JOIN
+            Customer_Addresses ca ON c.customer_id = ca.customer_id
+        LEFT JOIN
+            Addresses a ON ca.address_id = a.address_id
+        WHERE
+            c.customer_id = #{customerId}
+    </select>
+</mapper>

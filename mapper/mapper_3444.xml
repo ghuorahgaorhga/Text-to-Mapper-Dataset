@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music4.mapper.VolumeMapper">
+  <select id="getSongsByWeeksOnTop_208d5471-7a56-4ce1-9c11-af123bb0c41d" parameterType="java.lang.Integer" resultType="java.lang.String">
+    SELECT Song
+    FROM volume
+    WHERE Weeks_on_Top &gt; #{weeksOnTop}
+  </select>
+</mapper>

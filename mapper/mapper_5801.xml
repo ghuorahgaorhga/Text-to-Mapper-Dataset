@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.aircraft.mapper.AircraftEntityMapper">
+    <resultMap id="AircraftBasicResultMap_82414986-3db8-440a-964a-8ef04b29b0b4" type="com.aircraft.entity.AircraftEntity">
+        <id column="Aircraft_ID" property="aircraftId"/>
+        <result column="Aircraft" property="aircraft"/>
+        <result column="Description" property="description"/>
+    </resultMap>
+
+    <select id="findAircraftByCriteria_44d67754-f137-4f8d-860f-1b8b2ee442d3" parameterType="map" resultMap="AircraftBasicResultMap_82414986-3db8-440a-964a-8ef04b29b0b4">
+        SELECT
+            Aircraft_ID, Aircraft, Description
+        FROM `aircraft`
+        <choose>
+            <when test="description != null">
+                WHERE Description = #{description}
+            </when>
+            <when test="maxDiskLoading != null">
+                WHERE Max_disk_Loading = #{maxDiskLoading}
+            </when>
+            <otherwise>
+                WHERE Max_Gross_Weight IS NOT NULL
+            </otherwise>
+        </choose>
+        ORDER BY Aircraft ASC
+    </select>
+</mapper>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credramaworkshopgroups.mapper.DramaWorkshopGroupsEntityMapper">
+    <resultMap id="WorkshopGroupResultMap_6f99ceb7-a2fe-442f-9d6e-21a460b98993" type="com.credramaworkshopgroups.entity.DramaWorkshopGroupsEntity">
+        <id column="dwg_workshop_group_id" property="workshopGroupId"/>
+        <result column="dwg_store_name" property="storeName"/>
+        <result column="dwg_store_phone" property="storePhone"/>
+        <association javaType="com.credramaworkshopgroups.entity.AddressesEntity" property="addressesEntity">
+            <id column="addr_address_id" property="addressId"/>
+            <result column="addr_line_1" property="line1"/>
+            <result column="addr_city_town" property="cityTown"/>
+            <result column="addr_state_county" property="stateCounty"/>
+        </association>
+        <collection ofType="com.credramaworkshopgroups.entity.ServicesEntity" property="servicesList">
+            <id column="svc_service_id" property="serviceId"/>
+            <result column="svc_product_name" property="productName"/>
+            <result column="svc_product_price" property="productPrice"/>
+        </collection>
+    </resultMap>
+
+    <select id="findWorkshopGroupsWithDetails_3674595d-b3f5-4b89-a5ae-51b475e81cf3" parameterType="map" resultMap="WorkshopGroupResultMap_6f99ceb7-a2fe-442f-9d6e-21a460b98993">
+        SELECT
+            dwg.Workshop_Group_ID as dwg_workshop_group_id,
+            dwg.Store_Name as dwg_store_name,
+            dwg.Store_Phone as dwg_store_phone,
+            a.Address_ID as addr_address_id,
+            a.Line_1 as addr_line_1,
+            a.City_Town as addr_city_town,
+            a.State_County as addr_state_county,
+            s.Service_ID as svc_service_id,
+            s.Product_Name as svc_product_name,
+            s.Product_Price as svc_product_price
+        FROM
+            Drama_Workshop_Groups dwg
+        LEFT JOIN Addresses a ON dwg.Address_ID = a.Address_ID
+        LEFT JOIN Services s ON dwg.Workshop_Group_ID = s.Workshop_Group_ID
+        <where>
+            <if test="storeName != null and storeName != ''">
+                dwg.Store_Name LIKE '%' || #{storeName} || '%'
+            </if>
+            <if test="marketingRegionCode != null and marketingRegionCode != ''">
+                AND dwg.Marketing_Region_Code = #{marketingRegionCode}
+            </if>
+        </where>
+    </select>
+</mapper>

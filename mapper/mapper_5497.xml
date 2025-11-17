@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.planet1.mapper.PackageMapper">
+    <select id="countPackagesSentByAndReceivedBy_ceefb227-4823-4da9-8ee8-a6d1cb821ddd" parameterType="java.util.Map" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM (
+            SELECT T1.PackageNumber FROM PACKAGE AS T1 
+            JOIN Client AS T2 ON T1.Sender = T2.AccountNumber 
+            WHERE T2.Name = #{senderName}
+            INTERSECT 
+            SELECT T1.PackageNumber FROM PACKAGE AS T1 
+            JOIN Client AS T2 ON T1.Recipient = T2.AccountNumber 
+            WHERE T2.Name = #{recipientName}
+        ) AS IntersectResult
+    </select>
+</mapper>

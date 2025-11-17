@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crethemepark.mapper.MuseumsMapper">
+    <resultMap id="museumsResultMap_192be057-0636-40fa-98f9-645d5162d391" type="com.crethemepark.entity.MuseumsEntity">
+        <result column="Museum_Details" property="museumDetails"/>
+        <association javaType="com.crethemepark.entity.TouristAttractionsEntity" property="touristAttractionsEntity">
+            <result column="Opening_Hours" property="openingHours"/>
+        </association>
+    </resultMap>
+
+    <select id="getMuseumDetailsAndOpeningHours_2a783fc8-7a93-4c4b-9f81-ef4e7385ae07" resultMap="museumsResultMap_192be057-0636-40fa-98f9-645d5162d391">
+        SELECT T1.Museum_Details, T2.Opening_Hours
+        FROM MUSEUMS AS T1
+        JOIN TOURIST_ATTRACTIONS AS T2 ON T1.Museum_ID = T2.Tourist_Attraction_ID
+    </select>
+</mapper>

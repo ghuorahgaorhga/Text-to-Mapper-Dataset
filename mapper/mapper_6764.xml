@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.singcontest.mapper.ParticipantsMapper">
+    <resultMap id="ParticipantResultMap_2d6c6535-262a-49c6-969c-111ece02aebb" type="com.singcontest.entity.ParticipantsEntity">
+        <id column="id" property="id"/>
+        <result column="name" property="name"/>
+        <result column="popularity" property="popularity"/>
+    </resultMap>
+
+    <select id="findTopParticipants_2cb1704f-4f89-4d9e-9125-829b8ed84d79" parameterType="map" resultMap="ParticipantResultMap_2d6c6535-262a-49c6-969c-111ece02aebb">
+        SELECT
+            p.id, p.name, p.popularity
+        FROM
+            participants p
+        <if test="minAverageScore != null">
+            JOIN
+                performance_score ps ON p.id = ps.participant_id
+        </if>
+        <where>
+            <if test="minPopularity != null">
+                p.popularity &gt; #{minPopularity}
+            </if>
+        </where>
+        <if test="minAverageScore != null">
+            GROUP BY
+                p.id, p.name, p.popularity
+            HAVING
+                (AVG(ps.voice_sound_quality) + AVG(ps.rhythm_tempo) + AVG(ps.stage_presence)) / 3 &gt;= #{minAverageScore}
+        </if>
+        ORDER BY
+            p.popularity DESC
+    </select>
+</mapper>

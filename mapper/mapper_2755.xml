@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.localgovtandlot.mapper.CustomersMapper">
+    
+  
+    <select id="selectCustomersWithMinimumEvents_1721c9aa-4aa5-43fe-ab10-118631c47957" parameterType="java.lang.Integer" resultMap="selectCustomersWithMinimumEventsMap_e9ba7819-5e27-4996-a261-c5001980b4be">
+    SELECT T1.customer_id , T1.customer_details
+    FROM Customers AS T1
+    JOIN Customer_Events AS T2 ON T1.customer_id = T2.customer_id
+    GROUP BY T1.customer_id
+    HAVING count(*) &gt;= #{minEvents}
+  </select>
+    
+
+    <resultMap id="selectCustomersWithMinimumEventsMap_e9ba7819-5e27-4996-a261-c5001980b4be" type="com.localgovtandlot.entity.CustomersEntity">
+        <result column="customer_id" property="customerId"/>
+        <result column="customer_details" property="customerDetails"/>
+    </resultMap>
+</mapper>

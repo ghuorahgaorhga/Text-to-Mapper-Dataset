@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.election.mapper.ElectionMapper">
+    <resultMap id="selectAllElectionsMap_8ddf285f-c95d-461b-9a92-a5407c61ba86" type="com.election.entity.ElectionEntity">
+        <result column="Election_ID" property="electionId"/>
+        <result column="Counties_Represented" property="countiesRepresented"/>
+        <result column="District" property="district"/>
+        <result column="Delegate" property="delegate"/>
+        <result column="First_Elected" property="firstElected"/>
+        <result column="Committee" property="committee"/>
+    </resultMap>
+    
+    <select id="selectAllElections_55744c70-9389-4f48-a894-c060ab3f1242" resultMap="selectAllElectionsMap_8ddf285f-c95d-461b-9a92-a5407c61ba86">
+        SELECT * FROM election
+    </select>
+    
+
+</mapper>

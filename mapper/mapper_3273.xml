@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.workshoppaper.mapper.SubmissionMapper">
+  <select id="selectAuthorsWithoutSubmissions_7d1554c6-29d3-4efc-87d3-23a25c7d14f0" resultType="java.lang.String">
+    SELECT Author 
+    FROM submission 
+    WHERE Submission_ID NOT IN (
+      SELECT Submission_ID 
+      FROM acceptance
+    )
+  </select>
+</mapper>

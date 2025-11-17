@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bookpress.mapper.BooksMapper">
+    <resultMap id="selectTop3BestSellingBooksMap_253b1187-8d41-44d1-8ced-2f169a836b12" type="com.bookpress.entity.BookEntity">
+        <result column="Title" property="title"/>
+        <association javaType="com.bookpress.entity.AuthorEntity" property="authorEntity">
+            <result column="authorName" property="name"/>
+        </association>
+        <association javaType="com.bookpress.entity.PressEntity" property="pressEntity">
+            <result column="pressName" property="name"/>
+        </association>
+    </resultMap>
+    <select id="selectTop3BestSellingBooks_8395ff81-7a02-44bd-9fb2-041716653887" resultMap="selectTop3BestSellingBooksMap_253b1187-8d41-44d1-8ced-2f169a836b12">
+        SELECT t1.name as authorName, t2.title, t3.name as pressName
+        FROM author AS t1 
+        JOIN book AS t2 ON t1.author_id = t2.author_id 
+        JOIN press AS t3 ON t2.press_id = t3.press_id 
+        ORDER BY t2.sale_amount DESC 
+        LIMIT 3
+    </select>
+</mapper>

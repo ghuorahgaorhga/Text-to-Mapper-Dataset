@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.medicineenzymeinteraction.mapper.EnzymeMapper">
+    
+    
+    <select id="selectEnzymeByLocation_55b2fdfe-3c0c-4da2-b9eb-cc2f971ac306" parameterType="java.lang.String" resultMap="selectEnzymeByLocationMap_c720becd-fa1c-464f-8d8c-0dc5508a3236">
+        SELECT product, chromosome, porphyria
+        FROM enzyme
+        WHERE location = #{location}
+    </select>
+    
+
+    <resultMap id="selectEnzymeByLocationMap_c720becd-fa1c-464f-8d8c-0dc5508a3236" type="com.medicineenzymeinteraction.entity.EnzymeEntity">
+        <result column="product" property="product"/>
+        <result column="chromosome" property="chromosome"/>
+        <result column="porphyria" property="porphyria"/>
+    </resultMap>
+</mapper>

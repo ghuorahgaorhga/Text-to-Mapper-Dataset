@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackinggrantsforresearch.mapper.CustomMapper">
+  <resultMap id="selectStaffRoleWithMostProjectOutcomesMap_14eaea18-0cb6-4649-ba5c-ac2de06a25ea" type="com.trackinggrantsforresearch.entity.ProjectStaffEntity">
+    <result column="staff_id" property="staffId"/>
+    <association javaType="com.trackinggrantsforresearch.entity.StaffRolesEntity" property="staffRolesEntity">
+      <result column="role_description" property="roleDescription"/>
+    </association>
+  </resultMap>
+  <select id="selectStaffRoleWithMostProjectOutcomes_e337bbdd-f65d-45f6-853f-2c2627fb9a68" resultMap="selectStaffRoleWithMostProjectOutcomesMap_14eaea18-0cb6-4649-ba5c-ac2de06a25ea">
+    SELECT T1.role_description, T2.staff_id 
+    FROM Staff_Roles AS T1 
+    JOIN Project_Staff AS T2 ON T1.role_code = T2.role_code 
+    JOIN Project_outcomes AS T3 ON T2.project_id = T3.project_id 
+    GROUP BY T2.staff_id 
+    ORDER BY count(*) DESC 
+    LIMIT 1
+  </select>
+</mapper>

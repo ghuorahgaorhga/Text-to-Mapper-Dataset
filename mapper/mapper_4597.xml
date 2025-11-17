@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.onlineexams.mapper.StudentAssessmentMapper">
+    <select id="getLeastCommonAssessment_4661807b-a78b-4304-81f2-b888bf422974" resultType="java.lang.String">
+        SELECT Assessment
+        FROM Student_Assessments
+        GROUP BY Assessment
+        ORDER BY COUNT(*) ASC
+        LIMIT 1
+    </select>
+</mapper>

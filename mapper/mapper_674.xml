@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.electionrepresentative.mapper.RepresentativeMapper">
+
+    <select id="getPartiesWithRepresentativesInStates_57327c29-0e7c-4cae-94bf-9efd8205531f" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT Party FROM representative WHERE State = #{state1}
+        INTERSECT
+        SELECT Party FROM representative WHERE State = #{state2}
+    </select>
+
+</mapper>

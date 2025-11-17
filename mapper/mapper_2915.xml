@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credramaworkshopgroups.mapper.BookingsMapper">
+  <select id="getWorkshopGroupsWithStopBookings_61c817b8-3d54-42c8-9fc0-a09cf4960c59" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT T2.Store_Name
+    FROM Bookings AS T1
+    JOIN Drama_Workshop_Groups AS T2 ON T1.Workshop_Group_ID  =  T2.Workshop_Group_ID
+    WHERE T1.Status_Code  =  #{statusCode}
+  </select>
+</mapper>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.localgovtandlot.mapper.OrganizationsMapper">
+    <select id="selectNonParentOrganizations_b045b0d7-29fa-4f7a-bbc7-f8ab50906d31" resultType="java.lang.Integer">
+        SELECT organization_id 
+        FROM organizations 
+        EXCEPT 
+        SELECT parent_organization_id 
+        FROM organizations
+    </select>
+</mapper>

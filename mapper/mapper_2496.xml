@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackinggrantsforresearch.mapper.ProjectStaffMapper">
+
+  <select id="selectStaffRoles_a4544960-71f2-4c47-8d7c-857003f82865" parameterType="com.trackinggrantsforresearch.entity.ProjectStaffEntity" resultType="java.lang.String">
+    SELECT role_code
+    FROM Project_Staff
+    WHERE date_from &gt; #{dateFrom}
+      AND date_to &lt; #{dateTo}
+  </select>
+
+</mapper>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.apartmentrentals.mapper.ApartmentBookingsMapper">
+    
+  
+    <select id="selectBookingDatesByBedroomCount_5933ec85-1296-4429-9c1d-6a33dc1dcb3e" parameterType="java.lang.Integer" resultMap="selectBookingDatesByBedroomCountMap_6c1a0843-7c87-479d-b4ba-c3fe7c43b0f0">
+    SELECT T1.booking_start_date , T1.booking_end_date
+    FROM Apartment_Bookings AS T1
+    JOIN Apartments AS T2
+    ON T1.apt_id = T2.apt_id
+    WHERE T2.bedroom_count &gt; #{bedroomCount}
+  </select>
+    
+
+    <resultMap id="selectBookingDatesByBedroomCountMap_6c1a0843-7c87-479d-b4ba-c3fe7c43b0f0" type="com.apartmentrentals.entity.ApartmentBookingsEntity">
+        <result column="booking_start_date" property="bookingStartDate"/>
+        <result column="booking_end_date" property="bookingEndDate"/>
+    </resultMap>
+</mapper>

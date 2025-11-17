@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.entertainmentawards.mapper.ArtworkMapper">
+
+  <select id="selectArtworkByType_6d99e098-7deb-4214-b23f-370e66a17676" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT Name
+    FROM artwork
+    WHERE TYPE != #{type}
+  </select>
+
+</mapper>

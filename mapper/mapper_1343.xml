@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.machinerepair.mapper.TechnicianMapper">
+    <select id="selectTechniciansByAges_697aac0a-3747-4012-8ec2-65bab2854101" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT Name FROM technician WHERE Age  =  #{age1} OR Age  =  #{age2}
+    </select>
+</mapper>

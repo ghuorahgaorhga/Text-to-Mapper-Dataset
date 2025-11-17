@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bikeracing.mapper.CyclistMapper">
+    <select id="countCyclistsWithoutBikeAfterYear_c9dd0d19-5475-470c-8ffe-1237af5cecd5" parameterType="java.lang.Integer" resultType="java.lang.Integer">
+        SELECT count(*) 
+        FROM cyclist 
+        WHERE id NOT IN (
+            SELECT cyclist_id 
+            FROM cyclists_own_bikes 
+            WHERE purchase_year &gt; #{year}
+        )
+    </select>
+</mapper>

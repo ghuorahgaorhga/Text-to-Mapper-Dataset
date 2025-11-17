@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocandcollections.mapper.DocumentObjectsEntityMapper">
+    <resultMap id="DocumentWithCollectionsResultMap_e776afa4-672a-4689-958a-19e29ae5fb9e" type="com.credocandcollections.entity.DocumentObjectsEntity">
+        <id column="doc_obj_id" property="documentObjectId"/>
+        <result column="doc_owner" property="owner"/>
+        <result column="doc_description" property="description"/>
+        <collection ofType="com.credocandcollections.entity.CollectionsEntity" property="collectionsList">
+            <id column="coll_id" property="collectionId"/>
+            <result column="coll_name" property="collectionName"/>
+            <result column="coll_description" property="collectionDescription"/>
+        </collection>
+    </resultMap>
+
+    <select id="findDocumentsByOwnerWithCollections_bc1ae244-902b-49c8-baef-55df563b0a3e" parameterType="java.lang.String" resultMap="DocumentWithCollectionsResultMap_e776afa4-672a-4689-958a-19e29ae5fb9e">
+        SELECT
+            do.Document_Object_ID as doc_obj_id,
+            do.Owner as doc_owner,
+            do.Description as doc_description,
+            c.Collection_ID as coll_id,
+            c.Collection_Name as coll_name,
+            c.Collection_Description as coll_description
+        FROM
+            Document_Objects do
+        LEFT JOIN
+            Documents_in_Collections dic ON do.Document_Object_ID = dic.Document_Object_ID
+        LEFT JOIN
+            Collections c ON dic.Collection_ID = c.Collection_ID
+        <where>
+            <if test="_parameter != null and _parameter != ''">
+                do.Owner = #{owner}
+            </if>
+        </where>
+    </select>
+</mapper>

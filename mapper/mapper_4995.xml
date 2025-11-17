@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.headphonestore.mapper.HeadphoneMapper">
+    <select id="listDistinctModels_9e7898b2-7d6d-4242-a0f9-e871058ce3f5" resultType="java.lang.String">
+        SELECT DISTINCT model FROM headphone ORDER BY model
+    </select>
+</mapper>

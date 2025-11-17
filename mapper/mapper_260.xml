@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.allergy1.mapper.StudentMapper">
+    
+    
+    <select id="selectAllStudents_650e5ddc-4040-40d9-af8d-e88a145bfbcf" resultMap="selectAllStudentsMap_b203e885-428c-4037-a6ae-24248d796482">
+        SELECT Fname, Lname FROM Student
+    </select>
+    
+
+    <resultMap id="selectAllStudentsMap_b203e885-428c-4037-a6ae-24248d796482" type="com.allergy1.entity.StudentEntity">
+        <result column="Fname" property="fname"/>
+        <result column="Fname" property="lName"/>
+    </resultMap>
+</mapper>

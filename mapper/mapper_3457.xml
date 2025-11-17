@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music4.mapper.MusicFestivalMapper">
+    <select id="getCategoriesWithCountMoreThan1_4fed05b1-513a-4ef5-b88a-86cae94fcac3" resultType="java.lang.String">
+        SELECT Category 
+        FROM music_festival 
+        GROUP BY Category 
+        HAVING COUNT(*) &gt; 1
+    </select>
+</mapper>

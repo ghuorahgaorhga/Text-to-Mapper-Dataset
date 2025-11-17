@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bikeracing.mapper.CyclistMapper">
+    
+    
+    <select id="getCyclistsWithoutBikes_8c56b017-3f64-4b96-a7ae-a695cdc04971" resultMap="getCyclistsWithoutBikesMap_8f20a959-044c-4e78-8fb2-fb64791f9dd7">
+        SELECT name, nation, RESULT FROM cyclist 
+        EXCEPT
+        SELECT T1.name, T1.nation, T1.result 
+        FROM cyclist AS T1 
+        JOIN cyclists_own_bikes AS T2 ON T1.id = T2.cyclist_id
+    </select>
+    
+
+    <resultMap id="getCyclistsWithoutBikesMap_8f20a959-044c-4e78-8fb2-fb64791f9dd7" type="com.bikeracing.entity.CyclistEntity">
+        <result column="name" property="name"/>
+        <result column="nation" property="nation"/>
+        <result column="RESULT" property="result"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.singcontest.mapper.SongsMapper">
+    
+    
+    <select id="selectSongsByDifferentName_ba9d9d47-0983-4c99-b77b-160561e1b975" parameterType="java.lang.String" resultMap="selectSongsByDifferentNameMap_be7b9146-ac06-4b44-872a-53ea5ae20e13">
+        SELECT id, language, original_artist
+        FROM songs
+        WHERE name != #{name}
+    </select>
+    
+
+    <resultMap id="selectSongsByDifferentNameMap_be7b9146-ac06-4b44-872a-53ea5ae20e13" type="com.singcontest.entity.SongsEntity">
+        <result column="id" property="id"/>
+        <result column="language" property="language"/>
+        <result column="original_artist" property="originalArtist"/>
+    </resultMap>
+</mapper>

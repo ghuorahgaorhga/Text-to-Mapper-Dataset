@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.proteininstitute.mapper.BuildingMapper">
+    
+    
+    <select id="selectBuildingsWithInstitutions_b4d745be-1ea0-41f2-aa16-13bf2de120a1" parameterType="java.util.Map" resultMap="selectBuildingsWithInstitutionsMap_e96d4296-0378-4347-866e-05b06281c040">
+        SELECT T1.name, T1.height_feet 
+        FROM building AS T1 
+        JOIN institution AS T2 ON T1.building_id = T2.building_id 
+        WHERE T2.founded &gt; #{foundedYear} 
+        GROUP BY T1.building_id 
+        HAVING count(*) &gt;= #{institutionCount}
+    </select>
+    
+
+    <resultMap id="selectBuildingsWithInstitutionsMap_e96d4296-0378-4347-866e-05b06281c040" type="com.proteininstitute.entity.BuildingEntity">
+        <result column="name" property="name"/>
+        <result column="height_feet" property="heightFeet"/>
+    </resultMap>
+</mapper>

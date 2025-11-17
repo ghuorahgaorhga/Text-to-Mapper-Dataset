@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.storeproduct.mapper.StoreMapper">
+    <resultMap id="StoreWithDistrictsResultMap_fcb17fde-6f46-403a-8940-dc53f9439448" type="com.storeproduct.entity.StoreEntity">
+        <id column="store_id" property="storeId"/>
+        <result column="store_name" property="storeName"/>
+        <result column="store_type" property="type"/>
+        <result column="store_ranking" property="ranking"/>
+        <result column="store_area_size" property="areaSize"/>
+        <collection ofType="com.storeproduct.entity.DistrictEntity" property="districtList">
+            <id column="district_id" property="districtId"/>
+            <result column="district_name" property="districtName"/>
+            <result column="headquartered_city" property="headquarteredCity"/>
+        </collection>
+    </resultMap>
+
+    <select id="findStoresByDynamicCriteria_16900e27-7b55-47b9-9623-fd76e5f69e22" parameterType="map" resultMap="StoreWithDistrictsResultMap_fcb17fde-6f46-403a-8940-dc53f9439448">
+        SELECT
+            s.Store_ID as store_id,
+            s.Store_Name as store_name,
+            s.Type as store_type,
+            s.Ranking as store_ranking,
+            s.Area_size as store_area_size,
+            d.District_ID as district_id,
+            d.District_name as district_name,
+            d.Headquartered_City as headquartered_city
+        FROM store s
+        LEFT JOIN store_district sd ON s.Store_ID = sd.Store_ID
+        LEFT JOIN district d ON sd.District_ID = d.District_ID
+        <where>
+            <if test="storeType != null and storeType != ''">
+                s.Type = #{storeType}
+            </if>
+            <if test="minRanking != null">
+                AND s.Ranking &lt;= #{minRanking}
+            </if>
+            <if test="storeName != null and storeName != ''">
+                AND s.Store_Name LIKE '%' || #{storeName} || '%'
+            </if>
+        </where>
+        ORDER BY s.Ranking ASC, s.Store_Name ASC
+    </select>
+</mapper>

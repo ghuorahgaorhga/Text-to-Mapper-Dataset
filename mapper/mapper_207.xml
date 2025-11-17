@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight1.mapper.AircraftMapper">
+    
+    
+    <select id="getAircraftNameAndDistance_67b1f6eb-520d-48a5-b715-ac79da49b0e3" parameterType="java.lang.Integer" resultMap="getAircraftNameAndDistanceMap_93c4f1f7-caf5-4921-b32f-95332f65f9a9">
+        SELECT name, distance 
+        FROM Aircraft 
+        WHERE aid = #{aid}
+    </select>
+    
+
+    <resultMap id="getAircraftNameAndDistanceMap_93c4f1f7-caf5-4921-b32f-95332f65f9a9" type="com.flight1.entity.AircraftEntity">
+        <result column="name" property="name"/>
+        <result column="distance" property="distance"/>
+    </resultMap>
+</mapper>

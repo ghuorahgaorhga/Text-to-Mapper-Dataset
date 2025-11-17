@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.aan1.mapper.PaperMapper">
+    <resultMap id="PaperBaseResultMap_83ec4e5b-7b41-4419-8851-b43f35becdbb" type="com.aan1.entity.PaperEntity">
+        <id column="paper_id" property="paperId"/>
+        <result column="title" property="title"/>
+        <result column="venue" property="venue"/>
+        <result column="year" property="year"/>
+    </resultMap>
+
+    <select id="findPapersByCriteria_c0860043-0350-479f-8ddc-8762ff297db6" parameterType="map" resultMap="PaperBaseResultMap_83ec4e5b-7b41-4419-8851-b43f35becdbb">
+        SELECT paper_id, title, venue, year
+        FROM Paper
+        <where>
+            <if test="title != null and title != ''">
+                title LIKE '%' || #{title} || '%'
+            </if>
+            <if test="venue != null and venue != ''">
+                AND venue = #{venue}
+            </if>
+            <if test="startYear != null">
+                AND year &gt;= #{startYear}
+            </if>
+            <if test="endYear != null">
+                AND year &lt;= #{endYear}
+            </if>
+        </where>
+        ORDER BY year DESC
+    </select>
+</mapper>

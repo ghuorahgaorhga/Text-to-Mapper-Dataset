@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.boat1.mapper.SailorsMapper">
+    
+    
+    <select id="getSailorsWithMultipleReservations_62d3fa84-42bb-45d4-bf5b-790665cc08b7" parameterType="java.util.Map" resultMap="getSailorsWithMultipleReservationsMap_1b3b8050-23b5-463c-a39e-7da530b0edcb">
+        SELECT DISTINCT t1.name, t1.sid
+        FROM sailors AS t1
+        JOIN reserves AS t2 ON t1.sid = t2.sid
+        GROUP BY t2.sid
+        HAVING COUNT(*) &gt;= #{minimumReservations}
+    </select>
+    
+
+    <resultMap id="getSailorsWithMultipleReservationsMap_1b3b8050-23b5-463c-a39e-7da530b0edcb" type="com.boat1.entity.SailorsEntity">
+        <result column="name" property="name"/>
+        <result column="sid" property="sid"/>
+    </resultMap>
+</mapper>

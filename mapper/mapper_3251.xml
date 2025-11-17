@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customercomplaints.mapper.StaffMapper">
+
+  <select id="findLastNameOfStaffWithCheapestProductComplaint_1b5c4d6e-23e6-40cb-8b04-6b7ba02c792e" resultType="java.lang.String">
+    SELECT t1.last_name 
+    FROM staff AS t1 
+    JOIN complaints AS t2 ON t1.staff_id = t2.staff_id 
+    JOIN products AS t3 ON t2.product_id = t3.product_id 
+    ORDER BY t3.product_price 
+    LIMIT 1
+  </select>
+
+</mapper>

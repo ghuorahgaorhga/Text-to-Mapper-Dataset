@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.insurancefnol.mapper.CustomersMapper">
+    
+  
+    <select id="getPoliciesByCustomerName_0d65002f-471b-4985-ae18-4e7453fdc856" parameterType="java.lang.String" resultMap="getPoliciesByCustomerNameMap_3eb4fd14-2130-4eb9-a9c3-53b8e131965e">
+    SELECT t2.date_opened, t2.date_closed
+    FROM customers AS t1
+    JOIN customers_policies AS t2 ON t1.customer_id = t2.customer_id
+    WHERE t1.customer_name LIKE #{customerName}
+  </select>
+    
+
+    <resultMap id="getPoliciesByCustomerNameMap_3eb4fd14-2130-4eb9-a9c3-53b8e131965e" type="com.insurancefnol.entity.CustomersPoliciesEntity">
+        <result column="date_opened" property="dateOpened"/>
+        <result column="date_closed" property="dateClosed"/>
+    </resultMap>
+</mapper>

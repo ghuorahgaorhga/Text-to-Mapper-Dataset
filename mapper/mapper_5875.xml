@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.localgovtmdm.mapper.CmiCrossReferencesMapper">
+    <resultMap id="ElectoralCrossRefResultMap_a6903e7b-7ab5-4240-ac6d-20555e8ca00a" type="com.localgovtmdm.entity.CmiCrossReferencesEntity">
+        <id column="ccr_id" property="cmiCrossRefId"/>
+        <result column="ccr_source_code" property="sourceSystemCode"/>
+        <association javaType="com.localgovtmdm.entity.CustomerMasterIndexEntity" property="customerMasterIndexEntity">
+            <id column="cmi_id" property="masterCustomerId"/>
+            <result column="cmi_details" property="cmiDetails"/>
+        </association>
+        <collection ofType="com.localgovtmdm.entity.ElectoralRegisterEntity" property="electoralRegisterList">
+            <id column="er_id" property="electoralRegisterId"/>
+        </collection>
+    </resultMap>
+
+    <select id="findElectoralRegisterEntries_eecaaffe-e496-48ae-a7d2-248509b32fda" resultMap="ElectoralCrossRefResultMap_a6903e7b-7ab5-4240-ac6d-20555e8ca00a">
+        SELECT
+            ccr.cmi_cross_ref_id as ccr_id,
+            ccr.source_system_code as ccr_source_code,
+            cmi.master_customer_id as cmi_id,
+            cmi.cmi_details as cmi_details,
+            er.electoral_register_id as er_id
+        FROM
+            CMI_Cross_References ccr
+        JOIN
+            Electoral_Register er ON ccr.cmi_cross_ref_id = er.cmi_cross_ref_id
+        JOIN
+            Customer_Master_Index cmi ON ccr.master_customer_id = cmi.master_customer_id
+        WHERE
+            ccr.source_system_code = 'Electoral'
+    </select>
+</mapper>

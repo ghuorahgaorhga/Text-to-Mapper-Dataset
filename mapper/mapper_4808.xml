@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bookreview.mapper.BookMapper">
+    <select id="selectBookTypesWithMinimumCount_4c61826f-b3b9-4702-9e1d-ecc73a1ab98c" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT TYPE FROM book
+        GROUP BY TYPE
+        HAVING COUNT(*) &gt;= #{minimumCount}
+    </select>
+</mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music2.mapper.AlbumsMapper">
+    <select id="getAllLabels_e3c78387-74f5-463e-b43e-051de6f6460d" resultType="java.lang.String">
+        SELECT DISTINCT label FROM Albums
+    </select>
+</mapper>

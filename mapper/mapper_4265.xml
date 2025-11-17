@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pokerplayer.mapper.PokerPlayerMapper">
+    <select id="getMaxFinalTableMade_d6ba390f-16c7-4d1f-a966-b217662d26b5" parameterType="java.lang.Double" resultType="java.lang.Double">
+        SELECT max(Final_Table_Made)
+        FROM poker_player
+        WHERE Earnings &lt; #{earnings}
+    </select>
+</mapper>

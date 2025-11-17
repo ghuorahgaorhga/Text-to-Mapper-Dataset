@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.voter2.mapper.StudentMapper">
+
+    <select id="selectAdvisorsByStudentCount_9078c330-2a61-4cd7-a9bd-bdcf6876d479" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT Advisor 
+        FROM STUDENT 
+        GROUP BY Advisor 
+        HAVING COUNT(*) &gt; #{studentCount}
+    </select>
+
+</mapper>

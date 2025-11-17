@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.courseteach.mapper.TeacherMapper">
+    <resultMap id="TeacherWithCoursesResultMap_041b50af-3adf-4be3-8982-e5238e6abb07" type="com.courseteach.entity.TeacherEntity">
+        <id column="t_id" property="teacherId"/>
+        <result column="t_name" property="name"/>
+        <result column="t_age" property="age"/>
+        <result column="t_hometown" property="hometown"/>
+        <collection ofType="com.courseteach.entity.CourseArrangeEntity" property="courseArrangeList">
+            <result column="ca_grade" property="grade"/>
+            <association javaType="com.courseteach.entity.CourseEntity" property="courseEntity">
+                <id column="c_id" property="courseId"/>
+                <result column="c_staring_date" property="staringDate"/>
+                <result column="c_course_name" property="course"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findTeacherWithCoursesById_bff11704-b5f4-4ee0-88ce-e44416e6022c" parameterType="java.lang.Integer" resultMap="TeacherWithCoursesResultMap_041b50af-3adf-4be3-8982-e5238e6abb07">
+        SELECT
+            t.Teacher_ID as t_id,
+            t.Name as t_name,
+            t.Age as t_age,
+            t.Hometown as t_hometown,
+            ca.Grade as ca_grade,
+            c.Course_ID as c_id,
+            c.Staring_Date as c_staring_date,
+            c.Course as c_course_name
+        FROM
+            teacher t
+        LEFT JOIN course_arrange ca ON t.Teacher_ID = ca.Teacher_ID
+        LEFT JOIN course c ON ca.Course_ID = c.Course_ID
+        WHERE
+            t.Teacher_ID = #{teacherId}
+    </select>
+</mapper>

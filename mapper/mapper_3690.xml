@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trainstation.mapper.StationMapper">
+    
+
+    
+    <select id="selectTopTrainStations_0eb55a5d-d450-4566-b287-bb91842d2e90" resultMap="selectTopTrainStationsMap_18973f9e-e7a2-4270-929a-f5e18ddc12e2">
+        SELECT name , main_services 
+        FROM station 
+        ORDER BY total_passengers DESC 
+        LIMIT 3 
+    </select>
+    
+
+
+    <resultMap id="selectTopTrainStationsMap_18973f9e-e7a2-4270-929a-f5e18ddc12e2" type="com.trainstation.entity.StationEntity">
+        <result column="name" property="name"/>
+        <result column="main_services" property="mainServices"/>
+    </resultMap>
+</mapper>

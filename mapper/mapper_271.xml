@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.allergy1.mapper.StudentEntityMapper">
+	
+  
+	<select id="getStudentAgeStats_ece4fdec-ea9b-41fb-8485-6fab5373395d" resultMap="getStudentAgeStatsMap_0e5b2d4b-eb72-4e98-9a3a-f1ec0cfcfa03">
+    SELECT min(age) ,  avg(age) ,  max(age)
+    FROM Student
+  </select>
+	
+
+	<resultMap id="getStudentAgeStatsMap_0e5b2d4b-eb72-4e98-9a3a-f1ec0cfcfa03" type="java.util.Map">
+		<result column="min(age)" property="minAge"/>
+		<result column="avg(age)" property="avgAge"/>
+		<result column="max(age)" property="maxAge"/>
+	</resultMap>
+</mapper>

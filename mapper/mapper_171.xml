@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.twitter1.mapper.UserMapper">
+    <select id="findUserFollowers_666cfa64-52db-4597-b799-311e09a56b4f" parameterType="java.util.Map" resultType="java.lang.Integer">
+        SELECT T2.f1
+        FROM user_profiles AS T1
+        JOIN follows AS T2 ON T1.uid = T2.f2
+        WHERE T1.name = #{name1} OR T1.name = #{name2}
+    </select>
+</mapper>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.student1.mapper.TeachersMapper">
+    <select id="findTeachersWithGrade_61cb3d60-ceff-4e6c-a765-b8574c79b4d7" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT DISTINCT T2.lastname 
+        FROM list AS T1 
+        JOIN teachers AS T2 
+        ON T1.classroom = T2.classroom 
+        WHERE grade = #{grade}
+    </select>
+</mapper>

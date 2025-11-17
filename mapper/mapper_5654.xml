@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.loan1.mapper.CustomerEntityMapper">
+    <resultMap id="CustomerWithBankResultMap_9a9839e9-5528-4896-aad2-502f85d37028" type="com.loan1.entity.CustomerEntity">
+        <id column="c_cust_id" property="custId"/>
+        <result column="c_cust_name" property="custName"/>
+        <result column="c_acc_bal" property="accBal"/>
+        <association javaType="com.loan1.entity.BankEntity" property="bankEntity">
+            <id column="b_branch_id" property="branchId"/>
+            <result column="b_bname" property="bname"/>
+            <result column="b_city" property="city"/>
+        </association>
+    </resultMap>
+
+    <select id="findCustomersInBatchWithBank_312cd28e-b497-4199-93c5-89bc42a429eb" parameterType="map" resultMap="CustomerWithBankResultMap_9a9839e9-5528-4896-aad2-502f85d37028">
+        SELECT
+            c.cust_ID as c_cust_id, c.cust_name as c_cust_name, c.acc_bal as c_acc_bal,
+            b.branch_ID as b_branch_id, b.bname as b_bname, b.city as b_city
+        FROM
+            customer c
+        JOIN
+            bank b ON c.branch_ID = b.branch_ID
+        WHERE
+            c.cust_ID IN
+        <foreach close=")" collection="customerIds" item="item" open="(" separator=",">
+            #{item}
+        </foreach>
+    </select>
+</mapper>

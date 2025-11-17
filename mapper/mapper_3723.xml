@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.drivingschool.mapper.AddressesMapper">
+    <select id="countStaffInState_52a2eedc-0550-4ce5-b5d0-9b7059ad7963" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT count(*) FROM Addresses WHERE state_province_county = #{stateProvinceCounty}
+    </select>
+</mapper>

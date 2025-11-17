@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.conference.mapper.ConferenceMapper">
+	
+    
+	<select id="getConferenceYearsAndCounts_c8ac48df-d265-4e26-9921-a8ef33251130" resultMap="getConferenceYearsAndCountsMap_cca115cb-39b5-4d37-9cd3-5d4ea6e00d9e">
+        SELECT YEAR, count(*) FROM conference GROUP BY YEAR
+    </select>
+	
+
+	<resultMap id="getConferenceYearsAndCountsMap_cca115cb-39b5-4d37-9cd3-5d4ea6e00d9e" type="java.util.Map">
+		<result column="YEAR" property="year"/>
+		<result column="count(*)" property="conferenceCount"/>
+	</resultMap>
+</mapper>

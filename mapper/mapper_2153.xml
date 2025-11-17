@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.baseball1.mapper.HomeGameMapper">
+  <select id="findParkWithMostAttendanceIn2008_1ec624a1-b433-48fe-ba2b-64baf771e048" parameterType="java.lang.Integer" resultType="java.lang.String">
+    SELECT T2.park_name 
+    FROM home_game AS T1 
+    JOIN park AS T2 
+    ON T1.park_id = T2.park_id 
+    WHERE T1.year = #{year} 
+    ORDER BY T1.attendance DESC 
+    LIMIT 1
+  </select>
+</mapper>

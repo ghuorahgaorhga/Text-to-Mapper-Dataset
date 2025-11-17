@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.battledeath.mapper.ShipMapper">
+    <resultMap id="ShipWithBattleResultMap_91cc4c41-804a-418c-b473-f58a3fd07dd7" type="com.battledeath.entity.ShipEntity">
+        <id column="s_id" property="id"/>
+        <result column="s_name" property="name"/>
+        <result column="s_tonnage" property="tonnage"/>
+        <result column="s_ship_type" property="shipType"/>
+        <result column="s_disposition_of_ship" property="dispositionOfShip"/>
+        <association javaType="com.battledeath.entity.BattleEntity" property="battleEntity">
+            <id column="b_id" property="id"/>
+            <result column="b_name" property="name"/>
+            <result column="b_date" property="date"/>
+            <result column="b_result" property="result"/>
+        </association>
+    </resultMap>
+
+    <select id="findShipsByDynamicCriteria_dc13e01e-4f64-4649-9d4d-a22379e73fad" parameterType="map" resultMap="ShipWithBattleResultMap_91cc4c41-804a-418c-b473-f58a3fd07dd7">
+        SELECT
+            s.id as s_id, s.name as s_name, s.tonnage as s_tonnage, s.ship_type as s_ship_type, s.disposition_of_ship as s_disposition_of_ship,
+            b.id as b_id, b.name as b_name, b.date as b_date, b.result as b_result
+        FROM
+            ship s
+        JOIN
+            battle b ON s.lost_in_battle = b.id
+        <where>
+            <if test="shipType != null and shipType != ''">
+                s.ship_type = #{shipType}
+            </if>
+            <if test="disposition != null and disposition != ''">
+                AND s.disposition_of_ship = #{disposition}
+            </if>
+            <if test="battleName != null and battleName != ''">
+                AND b.name LIKE #{battleName}
+            </if>
+        </where>
+    </select>
+</mapper>

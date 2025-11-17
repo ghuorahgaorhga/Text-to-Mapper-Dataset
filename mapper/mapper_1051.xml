@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.browserweb.mapper.BrowserMapper">
+    
+
+    
+    <select id="selectAllBrowsers_f7af07ea-9075-4097-bbf0-2fef18d91989" resultMap="selectAllBrowsersMap_317a0bc3-0b3c-483c-8a9a-4deaa9f0e87f">
+        SELECT id, name, market_share 
+        FROM browser
+    </select>
+    
+
+
+    <resultMap id="selectAllBrowsersMap_317a0bc3-0b3c-483c-8a9a-4deaa9f0e87f" type="com.browserweb.entity.BrowserEntity">
+        <result column="id" property="id"/>
+        <result column="name" property="name"/>
+        <result column="market_share" property="marketShare"/>
+    </resultMap>
+</mapper>

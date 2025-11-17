@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.companyoffice.mapper.CompaniesMapper">
+    
+
+    
+    <select id="getCompaniesSortedByName_7b1b1bfd-e985-4da2-b0fc-b22b1c79864e" resultMap="getCompaniesSortedByNameMap_4d94f695-a386-4a82-9f40-2dcc1bd8664e">
+        SELECT name, Assets_billion
+        FROM Companies
+        ORDER BY name ASC
+    </select>
+    
+
+
+    <resultMap id="getCompaniesSortedByNameMap_4d94f695-a386-4a82-9f40-2dcc1bd8664e" type="com.companyoffice.entity.CompaniesEntity">
+        <result column="name" property="name"/>
+        <result column="assets_billion" property="assetsBillion"/>
+    </resultMap>
+</mapper>

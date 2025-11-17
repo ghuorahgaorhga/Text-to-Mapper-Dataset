@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.localgovtmdm.mapper.CmiCrossReferencesMapper">
+  <resultMap id="getTaxDetailsMap_455864ec-6dfc-44f4-b2e2-3563b958d0ed" type="com.localgovtmdm.entity.CmiCrossReferencesEntity">
+    <result column="source_system_code" property="sourceSystemCode"/>
+    <result column="master_customer_id" property="masterCustomerId"/>
+    <association javaType="com.localgovtmdm.entity.BenefitsOverpaymentsEntity" property="benefitsOverpaymentsEntity">
+      <result column="council_tex_id" property="councilTexId"/>
+    </association>
+  </resultMap>
+  <select id="getTaxDetails_6aa71fb7-c67d-4b84-8830-91789bc5bace" resultMap="getTaxDetailsMap_455864ec-6dfc-44f4-b2e2-3563b958d0ed">
+    SELECT T1.source_system_code, T1.master_customer_id, T2.council_tax_id 
+    FROM CMI_Cross_References AS T1 
+    JOIN Parking_Fines AS T2 
+    ON T1.cmi_cross_ref_id = T2.cmi_cross_ref_id
+  </select>
+
+</mapper>

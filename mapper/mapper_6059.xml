@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.schoolplayer.mapper.SchoolEntityMapper">
+    <resultMap id="SchoolWithDetailsResultMap_47bda75c-fa0e-4572-b2cc-bda445f8d440" type="com.schoolplayer.entity.SchoolEntity">
+        <id column="s_id" property="schoolId"/>
+        <result column="s_name" property="school"/>
+        <result column="s_location" property="location"/>
+        <association javaType="com.schoolplayer.entity.SchoolDetailsEntity" property="schoolDetailsEntity">
+            <id column="sd_sid" property="schoolId"/>
+            <result column="sd_nickname" property="nickname"/>
+            <result column="sd_colors" property="colors"/>
+        </association>
+    </resultMap>
+
+    <select id="findSchoolsByNicknames_e3967c01-01b6-43a6-9dfd-c0337eb0f86c" parameterType="java.util.List" resultMap="SchoolWithDetailsResultMap_47bda75c-fa0e-4572-b2cc-bda445f8d440">
+        SELECT
+            s.School_ID as s_id, s.School as s_name, s.Location as s_location,
+            sd.School_ID as sd_sid, sd.Nickname as sd_nickname, sd.Colors as sd_colors
+        FROM
+            school s
+        LEFT JOIN school_details sd ON s.School_ID = sd.School_ID
+        <where>
+            <if test="list != null and !list.isEmpty()">
+                sd.Nickname IN
+                <foreach close=")" collection="list" item="nickname" open="(" separator=",">
+                    #{nickname}
+                </foreach>
+            </if>
+        </where>
+    </select>
+</mapper>

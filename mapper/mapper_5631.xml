@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.advertisingagencies.mapper.MeetingsMapper">
+    
+    
+    <select id="listMeetingTypesAndDetails_965f6fde-2603-49b5-801f-4b5f5adcf8d8" resultMap="listMeetingTypesAndDetailsMap_696b0fc8-98ce-471b-af3c-3370b03f84cc">
+        SELECT meeting_type, other_details FROM meetings
+    </select>
+    
+
+    <resultMap id="listMeetingTypesAndDetailsMap_696b0fc8-98ce-471b-af3c-3370b03f84cc" type="com.advertisingagencies.entity.MeetingsEntity">
+        <result column="meeting_type" property="meetingType"/>
+        <result column="other_details" property="otherDetails"/>
+    </resultMap>
+</mapper>

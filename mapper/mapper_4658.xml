@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.regionbuilding.mapper.RegionMapper">
+    <select id="getRegionsWithMultipleBuildings_624f0004-ced2-432e-9d54-a4d8bed4153a" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT T2.Name
+        FROM building AS T1
+        JOIN region AS T2
+        ON T1.Region_ID = T2.Region_ID
+        GROUP BY T1.Region_ID
+        HAVING COUNT(*) &gt; #{count}
+    </select>
+</mapper>

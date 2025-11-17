@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.filmrank.mapper.FilmMapper">
+  <select id="getAverageGrossInDollar_eb60f7cf-6f90-489d-b112-f0aa916984e5" resultType="java.lang.Double">
+    SELECT avg(Gross_in_dollar) FROM film
+  </select>
+</mapper>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.departmentstore.mapper.CustomersEntityMapper">
+    <resultMap id="BaseCustomerResultMap_66bf917d-5279-4c54-b95d-426b1cea6a6f" type="com.departmentstore.entity.CustomersEntity">
+        <id column="customer_id" property="customerId"/>
+        <result column="customer_code" property="customerCode"/>
+        <result column="customer_name" property="customerName"/>
+        <result column="customer_email" property="customerEmail"/>
+    </resultMap>
+
+    <select id="findCustomersByCodesWithDynamicSort_5dbc3355-ef0d-46f1-b1be-9f03b59f80dc" parameterType="map" resultMap="BaseCustomerResultMap_66bf917d-5279-4c54-b95d-426b1cea6a6f">
+        SELECT
+            customer_id, customer_code, customer_name, customer_email
+        FROM
+            Customers
+        <where>
+            <if test="codes != null and !codes.isEmpty()">
+                customer_code IN
+                <foreach close=")" collection="codes" item="code" open="(" separator=",">
+                    #{code}
+                </foreach>
+            </if>
+        </where>
+        <choose>
+            <when test="sortBy == 'name'">
+                ORDER BY customer_name ASC
+            </when>
+            <when test="sortBy == 'email'">
+                ORDER BY customer_email ASC
+            </when>
+            <otherwise>
+                ORDER BY customer_id ASC
+            </otherwise>
+        </choose>
+    </select>
+</mapper>

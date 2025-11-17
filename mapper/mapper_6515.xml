@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.orchestra.mapper.PerformanceMapper">
+    <resultMap id="PerformanceWithOrchestraResultMap_58b2c8bd-2485-4894-b24a-b703c372d38e" type="com.orchestra.entity.PerformanceEntity">
+        <id column="p_performance_id" property="performanceId"/>
+        <result column="p_type" property="type"/>
+        <result column="p_official_ratings" property="officialRatings"/>
+        <result column="p_weekly_rank" property="weeklyRank"/>
+        <association javaType="com.orchestra.entity.OrchestraEntity" property="orchestraEntity">
+            <id column="o_orchestra_id" property="orchestraId"/>
+            <result column="o_orchestra_name" property="orchestra"/>
+        </association>
+    </resultMap>
+
+    <select id="findPerformancesByCriteria_113895f2-05a4-4564-9322-03bd02bcb6ab" parameterType="map" resultMap="PerformanceWithOrchestraResultMap_58b2c8bd-2485-4894-b24a-b703c372d38e">
+        SELECT
+            p.Performance_ID as p_performance_id,
+            p.Type as p_type,
+            p."Official_ratings_(millions)" as p_official_ratings,
+            p.Weekly_rank as p_weekly_rank,
+            o.Orchestra_ID as o_orchestra_id,
+            o.Orchestra as o_orchestra_name
+        FROM
+            performance p
+        JOIN
+            orchestra o ON p.Orchestra_ID = o.Orchestra_ID
+        <where>
+            <choose>
+                <when test="filterType == 'high_ratings'">
+                    p."Official_ratings_(millions)" &gt; 6.0
+                </when>
+                <when test="filterType == 'top_rank'">
+                    CAST(p.Weekly_rank AS INTEGER) &lt;= 10
+                </when>
+                <otherwise>
+                    p."Official_ratings_(millions)" &gt; 0
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gascompany.mapper.CompanyMapper">
+    <resultMap id="CompanyBaseResultMap_f70dd0e2-4ca1-432b-a823-29b22704e036" type="com.gascompany.entity.CompanyEntity">
+        <id column="Company_ID" property="companyId"/>
+        <result column="Rank" property="rank"/>
+        <result column="Company" property="company"/>
+        <result column="Headquarters" property="headquarters"/>
+        <result column="Profits_billion" property="profitsBillion"/>
+        <result column="Market_Value" property="marketValue"/>
+    </resultMap>
+
+    <select id="findCompanyByDynamicFilter_c48226d8-2765-4069-a841-65eb6aec0e1f" parameterType="map" resultMap="CompanyBaseResultMap_f70dd0e2-4ca1-432b-a823-29b22704e036">
+        SELECT Company_ID, Rank, Company, Headquarters, Profits_billion, Market_Value
+        FROM company
+        <where>
+            <choose>
+                <when test="filterType == 'RANK_RANGE'">
+                    Rank BETWEEN #{minRank} AND #{maxRank}
+                </when>
+                <when test="filterType == 'MIN_PROFIT'">
+                    Profits_billion &gt; #{minProfit}
+                </when>
+                <otherwise>
+                    Headquarters = #{hq} AND Main_Industry = #{industry}
+                </otherwise>
+            </choose>
+        </where>
+        LIMIT #{limit}
+    </select>
+</mapper>

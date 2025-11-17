@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.decorationcompetition.mapper.CollegeMapper">
+    <resultMap id="CollegeWithMembersResultMap_cccd626c-c41c-4f64-ae9c-ce2992bc99a5" type="com.decorationcompetition.entity.CollegeEntity">
+        <id column="c_college_id" property="collegeId"/>
+        <result column="c_name" property="name"/>
+        <result column="c_leader_name" property="leaderName"/>
+        <result column="c_college_location" property="collegeLocation"/>
+        <collection ofType="com.decorationcompetition.entity.MemberEntity" property="memberList">
+            <id column="m_member_id" property="memberId"/>
+            <result column="m_name" property="name"/>
+            <result column="m_country" property="country"/>
+            <result column="c_college_id" property="collegeId"/>
+        </collection>
+    </resultMap>
+
+    <select id="findCollegeWithMembersByCountry_da6b64c9-01a8-4b10-918d-d09b21632e1a" parameterType="map" resultMap="CollegeWithMembersResultMap_cccd626c-c41c-4f64-ae9c-ce2992bc99a5">
+        SELECT
+            c.College_ID as c_college_id,
+            c.Name as c_name,
+            c.Leader_Name as c_leader_name,
+            c.College_Location as c_college_location,
+            m.Member_ID as m_member_id,
+            m.Name as m_name,
+            m.Country as m_country
+        FROM
+            college c
+        LEFT JOIN
+            member m ON c.College_ID = m.College_ID
+        <where>
+            c.Name = #{collegeName}
+            <if test="country != null and country != ''">
+                AND m.Country = #{country}
+            </if>
+        </where>
+    </select>
+</mapper>

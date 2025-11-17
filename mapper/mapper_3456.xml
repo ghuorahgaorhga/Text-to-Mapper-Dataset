@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music4.mapper.MusicFestivalMapper">
+    <select id="getMostCommonResult_52f5122e-079a-44fa-9bf3-fef3363a0251" resultType="java.lang.String">
+        SELECT RESULT 
+        FROM music_festival 
+        GROUP BY RESULT 
+        ORDER BY COUNT(*) DESC 
+        LIMIT 1
+    </select>
+</mapper>

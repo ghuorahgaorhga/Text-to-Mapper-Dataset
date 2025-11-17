@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.battledeath.mapper.ShipMapper">
+    
+    
+    <select id="listShipsOrderByDescendingName_ec194dc2-9490-4c9a-80f6-812ed3273777" resultMap="listShipsOrderByDescendingNameMap_1e866397-68fd-40a7-9416-78d99ce28021">
+        SELECT name , tonnage FROM ship ORDER BY name DESC
+    </select>
+    
+
+    <resultMap id="listShipsOrderByDescendingNameMap_1e866397-68fd-40a7-9416-78d99ce28021" type="com.battledeath.entity.ShipEntity">
+        <result column="name" property="name"/>
+        <result column="tonnage" property="tonnage"/>
+    </resultMap>
+</mapper>

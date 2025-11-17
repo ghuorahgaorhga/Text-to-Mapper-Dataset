@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.activity1.mapper.ParticipatesInMapper">
+    <select id="findStudentIdsByActivities_6179868c-52c7-40a9-92d3-ed42a5d3e8d9" parameterType="java.util.Map" resultType="java.lang.Integer">
+        SELECT T1.stuid 
+        FROM participates_in AS T1 
+        JOIN activity AS T2 
+        ON T1.actid = T2.actid 
+        WHERE T2.activity_name = #{activityName1} 
+        INTERSECT 
+        SELECT T1.stuid 
+        FROM participates_in AS T1 
+        JOIN activity AS T2 
+        ON T1.actid = T2.actid 
+        WHERE T2.activity_name = #{activityName2}
+    </select>
+</mapper>

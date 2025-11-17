@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music2.mapper.InstrumentsMapper">
+    <select id="getMostUsedInstrument_c3917724-0e91-4bbc-a2c9-7da37b97d117" resultType="java.lang.String">
+        SELECT instrument FROM instruments GROUP BY instrument ORDER BY count(*) DESC LIMIT 1
+    </select>
+</mapper>

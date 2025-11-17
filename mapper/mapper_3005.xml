@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.manufactory1.mapper.ProductMapper">
+	
+    
+	<select id="selectManufacturerAndExpensiveProduct_ed30f2ba-d7ab-4098-9c7b-a670670ab66e" resultMap="selectManufacturerAndExpensiveProductMap_b226b771-422c-43b9-ba93-b9d59e4b9e35">
+        SELECT T1.Name, max(T1.Price), T2.name
+        FROM products AS T1
+        JOIN Manufacturers AS T2 ON T1.manufacturer = T2.code
+        GROUP BY T2.name
+    </select>
+	
+
+	<resultMap id="selectManufacturerAndExpensiveProductMap_b226b771-422c-43b9-ba93-b9d59e4b9e35" type="java.util.Map">
+		<result column="Name" property="name"/>
+		<result column="max(T1.Price)" property="price"/>
+		<result column="name" property="ManufacturerName"/>
+	</resultMap>
+</mapper>

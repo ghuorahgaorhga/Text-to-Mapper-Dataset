@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.behaviormonitoring.mapper.BehaviorIncidentMapper">
+    <select id="countDistinctIncidentTypeCodes_bd26dbc3-5c0c-4ced-b48a-b5c7d65bc9af" resultType="java.lang.Integer">
+        SELECT count(DISTINCT incident_type_code) FROM Behavior_Incident
+    </select>
+</mapper>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college1.mapper.StudentMapper">
+	
+    
+	<select id="getGpaStatsByDepartment_fe3a97a2-1185-4c1b-b682-66c5ccf9e4a6" resultMap="getGpaStatsByDepartmentMap_66f9efc2-9a5a-49e4-94cc-78ba4b4a21f9">
+        SELECT max(stu_gpa), 
+               avg(stu_gpa), 
+               min(stu_gpa), 
+               dept_code
+        FROM student 
+        GROUP BY dept_code
+    </select>
+	
+
+	<resultMap id="getGpaStatsByDepartmentMap_66f9efc2-9a5a-49e4-94cc-78ba4b4a21f9" type="java.util.Map">
+		<result column="max(stu_gpa)" property="maxGpa"/>
+		<result column="avg(stu_gpa)" property="avgGpa"/>
+		<result column="min(stu_gpa)" property="minGpa"/>
+		<result column="dept_code" property="dept_code"/>
+	</resultMap>
+</mapper>

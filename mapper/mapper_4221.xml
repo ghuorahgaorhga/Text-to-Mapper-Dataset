@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.studenttranscriptstracking.mapper.TranscriptsMapper">
+    <select id="getLastTranscriptReleaseDate_e5c6b8ba-03c4-4c2f-807f-f5ac7ce80f17" resultType="java.lang.String">
+        SELECT transcript_date 
+        FROM Transcripts 
+        ORDER BY transcript_date DESC 
+        LIMIT 1
+    </select>
+</mapper>

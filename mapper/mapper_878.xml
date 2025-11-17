@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.insuranceandeclaims.mapper.PoliciesMapper">
+  <select id="findMostInvolvedCustomer_8d2ecbc9-c5a2-4049-a2f1-b0a8d983b388" resultType="java.lang.String">
+    SELECT t2.customer_details 
+    FROM policies AS t1 
+    JOIN customers AS t2 
+    ON t1.customer_id = t2.customer_id 
+    GROUP BY t2.customer_details 
+    ORDER BY count(*) DESC 
+    LIMIT 1
+  </select>
+</mapper>

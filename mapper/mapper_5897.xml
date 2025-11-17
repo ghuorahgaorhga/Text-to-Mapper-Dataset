@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.concertsinger.mapper.StadiumEntityMapper">
+    <resultMap id="StadiumWithConcertsResultMap_c79ea73c-fb00-45d7-9405-ad77f751f63d" type="com.concertsinger.entity.StadiumEntity">
+        <id column="stadium_id" property="stadiumId"/>
+        <result column="stadium_name" property="name"/>
+        <result column="stadium_location" property="location"/>
+        <result column="stadium_capacity" property="capacity"/>
+        <collection ofType="com.concertsinger.entity.ConcertEntity" property="concertList">
+            <id column="concert_id" property="concertId"/>
+            <result column="concert_name" property="concertName"/>
+            <result column="concert_theme" property="theme"/>
+            <result column="concert_year" property="year"/>
+        </collection>
+    </resultMap>
+
+    <select id="findStadiumWithConcertsById_d4a5baee-af8d-44a2-be2d-b69906b3ce20" parameterType="java.lang.Integer" resultMap="StadiumWithConcertsResultMap_c79ea73c-fb00-45d7-9405-ad77f751f63d">
+        SELECT
+            s.Stadium_ID as stadium_id,
+            s.Name as stadium_name,
+            s.Location as stadium_location,
+            s.Capacity as stadium_capacity,
+            c.concert_ID as concert_id,
+            c.concert_Name as concert_name,
+            c.Theme as concert_theme,
+            c.Year as concert_year
+        FROM stadium s
+        LEFT JOIN concert c ON s.Stadium_ID = c.Stadium_ID
+        WHERE s.Stadium_ID = #{stadiumId}
+    </select>
+</mapper>

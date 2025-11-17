@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.departmentstore.mapper.ProductsMapper">
+	
+	
+	<select id="getMaxMinPriceByProductType_09532cc6-3d9f-4a56-bd37-5473b9c33d87" resultMap="getMaxMinPriceByProductTypeMap_c74ead96-d6fe-47a1-a756-1ae8cd43161d">
+		SELECT product_type_code, max(product_price), min(product_price)
+		FROM products
+		GROUP BY product_type_code
+	</select>
+	
+
+	<resultMap id="getMaxMinPriceByProductTypeMap_c74ead96-d6fe-47a1-a756-1ae8cd43161d" type="java.util.Map">
+		<result column="product_type_code" property="productTypeCode"/>
+		<result column="max(product_price)" property="maxPrice"/>
+		<result column="min(product_price)" property="minPrice"/>
+	</resultMap>
+</mapper>

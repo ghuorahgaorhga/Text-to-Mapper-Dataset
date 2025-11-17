@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.singcontest.mapper.SongsMapper">
+	
+    
+	<select id="getAverageRhythmScoresByLanguage_6a0eea90-991d-4daa-9900-e4d54a9f7d1d" resultMap="getAverageRhythmScoresByLanguageMap_4d75c94e-d2b0-4665-bff8-b27878b4573b">
+        SELECT avg(T2.rhythm_tempo), T1.language 
+        FROM songs AS T1 
+        JOIN performance_score AS T2 ON T2.songs_id = T1.id 
+        GROUP BY T1.language
+    </select>
+	
+
+	<resultMap id="getAverageRhythmScoresByLanguageMap_4d75c94e-d2b0-4665-bff8-b27878b4573b" type="java.util.Map">
+		<result column="avg(T2.rhythm_tempo)" property="avgRhythmTempo"/>
+		<result column="language" property="language"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.conference.mapper.InstitutionMapper">
+    <select id="selectInstitutionsWithoutStaff_b21ef3b6-24e6-4953-bc5c-de1f0912b987" resultType="java.lang.String">
+        SELECT institution_name
+        FROM institution
+        WHERE institution_id NOT IN (
+            SELECT institution_id FROM staff
+        )
+    </select>
+</mapper>

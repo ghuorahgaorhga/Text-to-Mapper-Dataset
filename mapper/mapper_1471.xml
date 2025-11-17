@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.movie1.mapper.MovieMapper">
+    <select id="getDirectorsWithExactOneMovie_d73fc523-0a59-4080-b4ca-4ccd7796197f" resultType="java.lang.String">
+        SELECT director FROM Movie GROUP BY director HAVING count(*) = 1
+    </select>
+</mapper>

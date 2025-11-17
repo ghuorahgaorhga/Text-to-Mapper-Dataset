@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.carroadrace.mapper.DriverMapper">
+    <resultMap id="DriverResultMap_a6cfb22c-edbb-4467-94c8-2fd8ff71c69f" type="com.carroadrace.entity.DriverEntity">
+        <id column="Driver_ID" property="driverId"/>
+        <result column="Driver_Name" property="driverName"/>
+        <result column="Entrant" property="entrant"/>
+        <result column="Constructor" property="constructor"/>
+        <result column="Chassis" property="chassis"/>
+        <result column="Engine" property="engine"/>
+        <result column="Age" property="age"/>
+    </resultMap>
+
+    <select id="findDriversByRaceNames_f807fea1-eb36-42d9-9a18-70537f2ae48f" parameterType="map" resultMap="DriverResultMap_a6cfb22c-edbb-4467-94c8-2fd8ff71c69f">
+        SELECT DISTINCT
+            d.Driver_ID, d.Driver_Name, d.Entrant, d.Constructor, d.Chassis, d.Engine, d.Age
+        FROM
+            driver d
+        JOIN
+            race r ON d.Driver_ID = r.Driver_ID
+        WHERE
+            r.Race_Name IN
+            <foreach close=")" collection="raceNames" item="name" open="(" separator=",">
+                #{name}
+            </foreach>
+    </select>
+</mapper>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cityrecord.mapper.CityMapper">
+    <resultMap id="CityDetailsResultMap_c3770086-722d-470a-a3fd-de04f9b8c71f" type="com.cityrecord.entity.CityEntity">
+        <id column="c_city_id" property="cityId"/>
+        <result column="c_city" property="city"/>
+        <result column="c_hanzi" property="hanzi"/>
+        <result column="c_hanyu_pinyin" property="hanyuPinyin"/>
+        <result column="c_regional_population" property="regionalPopulation"/>
+        <result column="c_gdp" property="gDP"/>
+        <association javaType="com.cityrecord.entity.TemperatureEntity" property="temperatureEntity">
+            <result column="t_jan" property="jan"/>
+            <result column="t_feb" property="feb"/>
+            <result column="t_mar" property="mar"/>
+            <result column="t_apr" property="apr"/>
+            <result column="t_jun" property="jun"/>
+            <result column="t_jul" property="jul"/>
+            <result column="t_aug" property="aug"/>
+            <result column="t_sep" property="sep"/>
+            <result column="t_oct" property="oct"/>
+            <result column="t_nov" property="nov"/>
+            <result column="t_dec" property="dec"/>
+        </association>
+        <collection ofType="com.cityrecord.entity.HostingCityEntity" property="hostingCityList">
+            <result column="hc_year" property="year"/>
+            <association javaType="com.cityrecord.entity.MatchEntity" property="matchEntity">
+                <id column="m_match_id" property="matchId"/>
+                <result column="m_date" property="date"/>
+                <result column="m_venue" property="venue"/>
+                <result column="m_competition" property="competition"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findCitiesByCriteria_3210e465-7546-4a2e-ba6e-e3541f8a72ce" parameterType="map" resultMap="CityDetailsResultMap_c3770086-722d-470a-a3fd-de04f9b8c71f">
+        SELECT
+            c.City_ID as c_city_id, c.City as c_city, c.Hanzi as c_hanzi, c.Hanyu_Pinyin as c_hanyu_pinyin,
+            c.Regional_Population as c_regional_population, c.GDP as c_gdp,
+            t.Jan as t_jan, t.Feb as t_feb, t.Mar as t_mar, t.Apr as t_apr, t.Jun as t_jun, t.Jul as t_jul, 
+            t.Aug as t_aug, t.Sep as t_sep, t.Oct as t_oct, t.Nov as t_nov, t.Dec as t_dec,
+            hc.Year as hc_year,
+            m.Match_ID as m_match_id, m.Date as m_date, m.Venue as m_venue, m.Competition as m_competition
+        FROM city c
+        LEFT JOIN temperature t ON c.City_ID = t.City_ID
+        LEFT JOIN hosting_city hc ON c.City_ID = hc.Host_City
+        LEFT JOIN match m ON hc.Match_ID = m.Match_ID
+        <where>
+            <if test="minPopulation != null">
+                c.Regional_Population &gt;= #{minPopulation}
+            </if>
+            <if test="minGDP != null">
+                AND c.GDP &gt;= #{minGDP}
+            </if>
+        </where>
+        ORDER BY c.Regional_Population DESC
+    </select>
+</mapper>

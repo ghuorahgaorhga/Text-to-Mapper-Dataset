@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoctrackingdb.mapper.EmployeesMapper">
+	
+	
+	<select id="selectRoleCodesWithCount_05b43aaa-ca37-438a-b448-d8f03a17ae53" resultMap="selectRoleCodesWithCountMap_573911b9-e822-4877-ac0f-498b62c07815">
+		SELECT role_code, count(*) FROM Employees GROUP BY role_code
+	</select>
+	
+
+	<resultMap id="selectRoleCodesWithCountMap_573911b9-e822-4877-ac0f-498b62c07815" type="java.util.Map">
+		<result column="role_code" property="roleCode"/>
+		<result column="count(*)" property="roleCount"/>
+	</resultMap>
+</mapper>

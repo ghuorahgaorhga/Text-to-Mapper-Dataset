@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.movie2.mapper.MoviesMapper">
+    <select id="findMoviesWithNullRating_018f07f8-9d14-4fb5-be64-9c9f13617d10" resultType="java.lang.String">
+        SELECT title 
+        FROM movies 
+        WHERE rating IS NULL
+    </select>
+</mapper>

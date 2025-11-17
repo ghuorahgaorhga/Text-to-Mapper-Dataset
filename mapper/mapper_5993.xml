@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customercomplaints.mapper.ComplaintsEntityMapper">
+    <resultMap id="ComplaintDetailsResultMap_c44f6844-d485-452c-a5cc-c4ceb3c57bef" type="com.customercomplaints.entity.ComplaintsEntity">
+        <id column="complaint_id" property="complaintId"/>
+        <result column="complaint_status_code" property="complaintStatusCode"/>
+        <result column="date_complaint_raised" property="dateComplaintRaised"/>
+        <association javaType="com.customercomplaints.entity.CustomersEntity" property="customersEntity">
+            <id column="customer_id" property="customerId"/>
+            <result column="customer_type_code" property="customerTypeCode"/>
+            <result column="cust_email" property="emailAddress"/>
+        </association>
+        <association javaType="com.customercomplaints.entity.ProductsEntity" property="productsEntity">
+            <id column="product_id" property="productId"/>
+            <result column="product_name" property="productName"/>
+            <result column="product_category_code" property="productCategoryCode"/>
+        </association>
+        <association javaType="com.customercomplaints.entity.StaffEntity" property="staffEntity">
+            <id column="staff_id" property="staffId"/>
+            <result column="staff_first_name" property="firstName"/>
+            <result column="staff_last_name" property="lastName"/>
+        </association>
+    </resultMap>
+
+    <select id="findComplaintsByCriteria_6d0d0927-fdbc-44e7-843f-968e61f2a2e9" parameterType="map" resultMap="ComplaintDetailsResultMap_c44f6844-d485-452c-a5cc-c4ceb3c57bef">
+        SELECT
+            comp.complaint_id, comp.complaint_status_code, comp.date_complaint_raised,
+            cust.customer_id, cust.customer_type_code, cust.email_address as cust_email,
+            prod.product_id, prod.product_name, prod.product_category_code,
+            st.staff_id, st.first_name as staff_first_name, st.last_name as staff_last_name
+        FROM
+            Complaints comp
+        JOIN Customers cust ON comp.customer_id = cust.customer_id
+        JOIN Products prod ON comp.product_id = prod.product_id
+        JOIN Staff st ON comp.staff_id = st.staff_id
+        <where>
+            <if test="complaintStatusCode != null and complaintStatusCode != ''">
+                comp.complaint_status_code = #{complaintStatusCode}
+            </if>
+            <if test="productCategoryCode != null and productCategoryCode != ''">
+                AND prod.product_category_code = #{productCategoryCode}
+            </if>
+            <if test="customerTypeCode != null and customerTypeCode != ''">
+                AND cust.customer_type_code = #{customerTypeCode}
+            </if>
+        </where>
+        ORDER BY comp.date_complaint_raised DESC
+    </select>
+</mapper>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swimming.mapper.EventMapper">
+
+
+    <select id="selectEventsOrderedByYear_1c84f134-d3b2-4c84-810b-4520ba85993e" resultType="java.lang.String">
+        SELECT name 
+        FROM event 
+        ORDER BY YEAR DESC
+    </select>
+</mapper>

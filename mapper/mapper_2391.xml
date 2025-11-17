@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoctrackingdb.mapper.AllDocumentsMapper">
+    <select id="countDocumentsByTypeCode_70aa7761-b79a-415e-b95f-4125bb3b7e58" parameterType="java.util.Map" resultType="java.lang.Integer">
+        SELECT count(*) FROM All_documents 
+        WHERE document_type_code = #{documentTypeCode1}
+        OR document_type_code = #{documentTypeCode2}
+    </select>
+</mapper>

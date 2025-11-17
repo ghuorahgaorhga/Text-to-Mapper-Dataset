@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.railway.mapper.RailwayMapper">
+    <resultMap id="getTrainNamesAndRailwayLocationsMap_e5117835-cc0b-4fce-bacf-620c854435cb" type="com.railway.entity.TrainEntity">
+        <result column="Name" property="name"/>
+        <association javaType="com.railway.entity.RailwayEntity" property="railwayEntity">
+            <result column="Location" property="location"/>
+        </association>
+    </resultMap>
+    <select id="getTrainNamesAndRailwayLocations_5823db6f-78fe-4aa4-93db-e95e9321aa3e" resultMap="getTrainNamesAndRailwayLocationsMap_e5117835-cc0b-4fce-bacf-620c854435cb">
+        SELECT T2.Name , T1.Location 
+        FROM railway AS T1 
+        JOIN train AS T2 
+        ON T1.Railway_ID = T2.Railway_ID
+    </select>
+</mapper>

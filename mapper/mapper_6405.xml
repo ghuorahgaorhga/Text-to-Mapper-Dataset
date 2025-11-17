@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.activity1.mapper.StudentMapper">
+    <resultMap id="StudentWithAdvisorResultMap_0fb84760-eca4-4987-9826-cf43368ee55d" type="com.activity1.entity.StudentEntity">
+        <id column="s_id" property="stuID"/>
+        <result column="s_lname" property="lname"/>
+        <result column="s_fname" property="fname"/>
+        <result column="s_age" property="age"/>
+   </resultMap>
+
+    <select id="findStudentsWithAdvisorByFilter_3b980d67-282e-4a14-8567-dd026c3cfe81" parameterType="map" resultMap="StudentWithAdvisorResultMap_0fb84760-eca4-4987-9826-cf43368ee55d">
+        SELECT
+            s.StuID AS s_id, s.LName AS s_lname, s.Fname AS s_fname, s.Age AS s_agen
+FROM Student s
+        <where>
+            <if test="minAge != null">
+                s.Age &gt;= #{minAge}
+            </if>
+            <if test="maxAge != null">
+                AND s.Age &lt;= #{maxAge}
+            </if>
+            <if test="sex != null and sex != ''">
+                AND s.Sex = #{sex}
+            </if>
+        </where>
+    </select>
+</mapper>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.coffeeshop.mapper.MemberMapper">
+    <select id="selectAddressesWithoutBlackCard_936bac2a-0d42-4afd-8d98-5573387d7f60" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT address FROM member
+        EXCEPT
+        SELECT address FROM member WHERE Membership_card = #{membershipCard}
+    </select>
+</mapper>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dorm1.mapper.AmenityMapper">
+    <select id="getAmenitiesByStudentLastName_1718e396-01cf-4570-b6fd-788fcc63c262" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT T3.amenity_name 
+        FROM dorm AS T1 
+        JOIN has_amenity AS T2 ON T1.dormid = T2.dormid 
+        JOIN dorm_amenity AS T3 ON T2.amenid = T3.amenid 
+        JOIN lives_in AS T4 ON T4.dormid = T1.dormid 
+        JOIN student AS T5 ON T5.stuid = T4.stuid 
+        WHERE T5.lname = #{lname}
+    </select>
+</mapper>

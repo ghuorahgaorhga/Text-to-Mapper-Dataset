@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.candidatepoll.mapper.CandidateMapper">
+
+    <select id="selectTopPollSource_940ee5ed-11f5-48a6-b9b4-901d9de50077" resultType="java.lang.String">
+        SELECT poll_source 
+        FROM candidate 
+        GROUP BY poll_source 
+        ORDER BY count(*) DESC 
+        LIMIT 1
+    </select>
+</mapper>

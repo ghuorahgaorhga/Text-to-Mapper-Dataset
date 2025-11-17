@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.egovernment.mapper.OrganizationsMapper">
+  <select id="listOrganizationNamesOrderedByDateFormed_01b17b21-c5a8-436e-9ea0-a1db3782d6bc" resultType="java.lang.String">
+    SELECT organization_name 
+    FROM organizations 
+    ORDER BY date_formed ASC
+  </select>
+</mapper>

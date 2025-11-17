@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandinvoices.mapper.AccountMapper">
+	
+    
+	<select id="getAccountTransactionCount_da25f956-ae03-433a-bf14-e98893f80cc6" resultMap="getAccountTransactionCountMap_adeebd2b-1310-48be-8306-e70bb74768a3">
+        SELECT T2.account_name, T1.account_id, count(*)
+        FROM Financial_transactions AS T1 
+        JOIN Accounts AS T2 ON T1.account_id = T2.account_id 
+        GROUP BY T1.account_id
+    </select>
+	
+
+	<resultMap id="getAccountTransactionCountMap_adeebd2b-1310-48be-8306-e70bb74768a3" type="java.util.Map">
+		<result column="account_name" property="accountName"/>
+		<result column="account_id" property="accountId"/>
+		<result column="count(*)" property="transcationCount"/>
+	</resultMap>
+</mapper>

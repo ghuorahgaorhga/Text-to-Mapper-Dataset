@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ridingclub.mapper.PlayerMapper">
+
+    <select id="getPlayerNamesByCoachRank_e4a89341-0efa-423a-b367-040f5d0731fc" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT T3.Player_name 
+        FROM player_coach AS T1 
+        JOIN coach AS T2 ON T1.Coach_ID  =  T2.Coach_ID 
+        JOIN player AS T3 ON T1.Player_ID  =  T3.Player_ID 
+        WHERE T2.Rank = #{rank}
+    </select>
+
+</mapper>

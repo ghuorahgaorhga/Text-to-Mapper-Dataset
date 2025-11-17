@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.matchseason.mapper.CountryMapper">
+    
+  
+    <select id="getAllCountries_a5da4567-b2df-4b42-a3d4-5416011946a5" resultMap="getAllCountriesMap_efdadacd-3e21-497c-ac81-926917d0d88f">
+    SELECT Country_name, Capital FROM country
+  </select>
+    
+
+    <resultMap id="getAllCountriesMap_efdadacd-3e21-497c-ac81-926917d0d88f" type="com.matchseason.entity.CountryEntity">
+        <result column="Country_name" property="countryName"/>
+        <result column="Capital" property="capital"/>
+    </resultMap>
+</mapper>

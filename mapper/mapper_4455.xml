@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.singer.mapper.SingerMapper">
+	
+    
+	<select id="getSingerCitizenshipCount_c87f3cab-0ccb-4e90-a97f-62f17df30bb0" resultMap="getSingerCitizenshipCountMap_f894ce7b-425a-4bf1-9346-d75b5395b7be">
+        SELECT Citizenship, COUNT(*)
+        FROM singer
+        GROUP BY Citizenship
+    </select>
+	
+
+	<resultMap id="getSingerCitizenshipCountMap_f894ce7b-425a-4bf1-9346-d75b5395b7be" type="java.util.Map">
+		<result column="Citizenship" property="citizenship"/>
+		<result column="COUNT(*)" property="singerCount"/>
+	</resultMap>
+</mapper>

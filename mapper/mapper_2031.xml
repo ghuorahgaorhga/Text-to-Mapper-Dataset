@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hr1.mapper.JobHistoryMapper">
+    <select id="getEmployeesWithMultipleJobs_84775fbd-c800-494c-8a2d-5baf07cd31bb" resultType="java.lang.Integer">
+        SELECT employee_id 
+        FROM job_history 
+        GROUP BY employee_id 
+        HAVING COUNT(*)  &gt;= 2
+    </select>
+</mapper>

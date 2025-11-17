@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.stormrecord.mapper.StormMapper">
+    
+    
+    <select id="listStormsWithDeaths_fdb7ac6e-020c-4459-a36d-b8d59406af00" parameterType="java.lang.Integer" resultMap="listStormsWithDeathsMap_5b80abad-7daa-42a9-b45f-9a0a71008ef8">
+        SELECT name, dates_active, number_deaths
+        FROM storm
+        WHERE number_deaths &gt;= #{number_deaths}
+    </select>
+    
+
+    <resultMap id="listStormsWithDeathsMap_5b80abad-7daa-42a9-b45f-9a0a71008ef8" type="com.stormrecord.entity.StormEntity">
+        <result column="name" property="name"/>
+        <result column="dates_active" property="datesActive"/>
+        <result column="number_deaths" property="numberDeaths"/>
+    </resultMap>
+</mapper>

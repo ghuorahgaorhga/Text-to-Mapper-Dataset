@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credramaworkshopgroups.mapper.ClientsMapper">
+  <select id="selectClientsWithNoBooking_4933fcd2-df5c-45d3-b764-a28f66fa803b" resultType="java.lang.String">
+    SELECT Customer_Name FROM Clients 
+    EXCEPT 
+    SELECT T2.Customer_Name 
+    FROM Bookings AS T1 
+    JOIN Clients AS T2 
+    ON T1.Customer_ID = T2.Client_ID
+  </select>
+</mapper>

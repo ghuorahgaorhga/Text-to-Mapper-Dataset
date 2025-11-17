@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.studentassessment.mapper.CoursesEntityMapper">
+    <resultMap id="CourseWithAttendanceResultMap_9d9d8051-0aab-45e8-bf8f-41a87b600822" type="com.studentassessment.entity.CoursesEntity">
+        <id column="course_id" property="courseId"/>
+        <result column="course_name" property="courseName"/>
+        <collection ofType="com.studentassessment.entity.StudentCourseRegistrationsEntity" property="studentCourseRegistrationsList">
+            <association javaType="com.studentassessment.entity.StudentsEntity" property="studentsEntity">
+                <id column="student_id" property="studentId"/>
+                 <association javaType="com.studentassessment.entity.PeopleEntity" property="peopleEntity">
+                    <result column="first_name" property="firstName"/>
+                    <result column="last_name" property="lastName"/>
+                 </association>
+            </association>
+             <collection ofType="com.studentassessment.entity.StudentCourseAttendanceEntity" property="studentCourseAttendanceEntity">
+                 <result column="date_of_attendance" property="dateOfAttendance"/>
+             </collection>
+        </collection>
+    </resultMap>
+    <select id="getCourseWithStudentAttendance_79230a17-1e75-4d81-b0ef-0b5f87099896" parameterType="int" resultMap="CourseWithAttendanceResultMap_9d9d8051-0aab-45e8-bf8f-41a87b600822">
+        SELECT
+            c.course_id, c.course_name,
+            s.student_id, p.first_name, p.last_name,
+            sca.date_of_attendance
+        FROM Courses c
+        JOIN Student_Course_Registrations scr ON c.course_id = scr.course_id
+        JOIN Students s ON scr.student_id = s.student_id
+        JOIN People p ON s.student_id = p.person_id
+        LEFT JOIN Student_Course_Attendance sca ON s.student_id = sca.student_id AND c.course_id = sca.course_id
+        WHERE c.course_id = #{courseId}
+        ORDER BY p.last_name, sca.date_of_attendance
+    </select>
+</mapper>

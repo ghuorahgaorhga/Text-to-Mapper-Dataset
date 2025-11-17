@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smallbank1.mapper.AccountsMapper">
+  <select id="findCheckingBalance_b241680a-5302-4db1-868d-37f9211b9487" resultType="java.lang.Float">
+    SELECT T2.balance 
+    FROM accounts AS T1 
+    JOIN checking AS T2 
+    ON T1.custid = T2.custid 
+    WHERE T1.name IN (
+      SELECT T1.name 
+      FROM accounts AS T1 
+      JOIN savings AS T2 
+      ON T1.custid = T2.custid 
+      WHERE T2.balance &gt; (
+        SELECT avg(balance) 
+        FROM savings
+      )
+    )
+  </select>
+</mapper>

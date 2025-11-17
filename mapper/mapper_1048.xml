@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smallbank1.mapper.AccountsMapper">
+    <resultMap id="findTop3AccountsByBalanceMap_f81d1c8e-2d29-4389-9dd0-f06345043f60" type="com.smallbank1.entity.AccountsEntity">
+        <result column="name" property="name"/>
+        <association javaType="com.smallbank1.entity.SavingsEntity" property="savingsEntity">
+            <result column="balance" property="balance"/>
+        </association>
+    </resultMap>
+    <select id="findTop3AccountsByBalance_df9215ff-c965-43b2-9efc-ab1765f1e48d" resultMap="findTop3AccountsByBalanceMap_f81d1c8e-2d29-4389-9dd0-f06345043f60">
+        SELECT T1.name, T2.balance 
+        FROM accounts AS T1 
+        JOIN savings AS T2 ON T1.custid = T2.custid 
+        ORDER BY T2.balance DESC 
+        LIMIT 3
+    </select>
+
+</mapper>

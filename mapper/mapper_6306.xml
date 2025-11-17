@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.car1.mapper.CarNamesEntityMapper">
+    <resultMap id="CarDetailsMap_7c62efe5-3463-4182-b6a0-30cdc3d8aa48" type="com.car1.entity.CarNamesEntity">
+        <id column="make_id" property="makeId"/>
+        <result column="model_name" property="model"/>
+        <result column="make_name" property="make"/>
+        <association javaType="com.car1.entity.CarsDataEntity" property="carsDataEntity">
+            <id column="data_id" property="id"/>
+            <result column="mpg" property="mPG"/>
+            <result column="cylinders" property="cylinders"/>
+            <result column="horsepower" property="horsepower"/>
+            <result column="weight" property="weight"/>
+            <result column="year" property="year"/>
+        </association>
+    </resultMap>
+
+    <select id="findCarsByModelNamesAndYear_1624c71f-e219-4795-90eb-d10b47ac2cc2" parameterType="map" resultMap="CarDetailsMap_7c62efe5-3463-4182-b6a0-30cdc3d8aa48">
+        SELECT
+            cn.MakeId as make_id,
+            cn.Model as model_name,
+            cn.Make as make_name,
+            cd.Id as data_id,
+            cd.MPG as mpg,
+            cd.Cylinders as cylinders,
+            cd.Horsepower as horsepower,
+            cd.Weight as weight,
+            cd.Year as year
+        FROM
+            car_names cn
+        JOIN
+            cars_data cd ON cn.MakeId = cd.Id
+        WHERE
+            cd.Year &gt; #{minYear}
+            AND cn.Model IN
+            <foreach close=")" collection="modelNames" item="modelName" open="(" separator=",">
+                #{modelName}
+            </foreach>
+    </select>
+</mapper>

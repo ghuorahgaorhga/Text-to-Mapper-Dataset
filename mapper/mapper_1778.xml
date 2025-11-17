@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.loan1.mapper.BankMapper">
+    <select id="getBranchWithMostCustomers_c8d1ce79-f418-411c-964c-f4c80c22401f" resultType="java.lang.String">
+        SELECT bname 
+        FROM bank 
+        ORDER BY no_of_customers DESC 
+        LIMIT 1
+    </select>
+</mapper>

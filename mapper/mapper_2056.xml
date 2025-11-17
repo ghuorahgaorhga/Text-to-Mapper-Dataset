@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hr1.mapper.EmployeesMapper">
+	
+    
+   
+    
+	<select id="selectHighestSalaryEmployeesByDepartment_a33f9fb8-d819-4559-b0cb-c957966d4d31" resultMap="selectHighestSalaryEmployeesByDepartmentMap_25e69346-730d-4589-98ef-b7afff82af8b">
+      SELECT first_name, last_name, salary, department_id, MAX(salary)
+      FROM employees
+      GROUP BY department_id
+   </select>
+	
+
+
+	<resultMap id="selectHighestSalaryEmployeesByDepartmentMap_25e69346-730d-4589-98ef-b7afff82af8b" type="java.util.Map">
+		<result column="first_name" property="firstName"/>
+		<result column="last_name" property="lastName"/>
+		<result column="salary" property="salary"/>
+		<result column="department_id" property="departmentId"/>
+		<result column="MAX(salary)" property="maxSalary"/>
+	</resultMap>
+</mapper>

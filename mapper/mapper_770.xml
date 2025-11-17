@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college2.mapper.AdvisorMapper">
+    <select id="countStudentsWithAdvisors_34fa58fb-a1d3-48b7-8cbe-62339e60c054" resultType="java.lang.Integer">
+        SELECT count(DISTINCT s_id) 
+        FROM advisor
+    </select>
+</mapper>

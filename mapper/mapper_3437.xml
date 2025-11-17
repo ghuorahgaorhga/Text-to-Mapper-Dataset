@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music4.mapper.ArtistMapper">
+
+  <select id="listAllArtistAges_b699580c-8c12-4274-a35c-34836b8d4912" resultType="java.lang.Integer">
+    SELECT Age FROM artist
+  </select>
+
+</mapper>

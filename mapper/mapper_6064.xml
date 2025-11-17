@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight2.mapper.AirportsEntityMapper">
+    <resultMap id="AirportWithFlightCountResultMap_4614fa9e-bc3b-42d3-8186-bea6d7f77e9d" type="com.flight2.entity.AirportsEntity">
+        <id column="AirportCode" property="airportCode"/>
+        <result column="AirportName" property="airportName"/>
+        <result column="City" property="city"/>
+        <result column="outgoing_flight_count" property="outgoingFlightCount"/>
+    </resultMap>
+
+    <select id="findAirportsByCountryWithFlightCount_80e5d162-7aa0-4178-a7f1-248655f48475" parameterType="java.lang.String" resultMap="AirportWithFlightCountResultMap_4614fa9e-bc3b-42d3-8186-bea6d7f77e9d">
+        SELECT
+            ap.AirportCode,
+            ap.AirportName,
+            ap.City,
+            (SELECT COUNT(*) FROM flights fl WHERE fl.SourceAirport = ap.AirportCode) as outgoing_flight_count
+        FROM
+            airports ap
+        WHERE
+            ap.Country = #{country}
+            AND outgoing_flight_count &gt; 0
+        ORDER BY
+            outgoing_flight_count DESC
+    </select>
+</mapper>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandinvoices.mapper.AccountMapper">
+    
+    
+    <select id="getAccountsWithAtLeast4Transactions_235c5add-4da6-40f6-815f-b2aabf5b64c5" parameterType="java.lang.Integer" resultMap="getAccountsWithAtLeast4TransactionsMap_b07b6ad5-08c3-4ca4-8a3c-52a64c3c9912">
+        SELECT T1.account_id, T2.account_name
+        FROM Financial_transactions AS T1
+        JOIN Accounts AS T2 ON T1.account_id = T2.account_id
+        GROUP BY T1.account_id
+        HAVING count(*) &gt;= #{minTransactionCount}
+    </select>
+    
+
+    <resultMap id="getAccountsWithAtLeast4TransactionsMap_b07b6ad5-08c3-4ca4-8a3c-52a64c3c9912" type="com.customersandinvoices.entity.AccountsEntity">
+        <result column="account_id" property="accountId"/>
+        <result column="account_name" property="accountName"/>
+    </resultMap>
+</mapper>

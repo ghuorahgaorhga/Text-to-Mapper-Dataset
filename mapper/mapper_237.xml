@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight1.mapper.FlightMapper">
+	
+  
+	<select id="getAircraftFlightCount_c0c4da0d-7625-4147-931c-dabb941f001d" resultMap="getAircraftFlightCountMap_8a9fe06a-2744-4d02-898a-b3fd5f0707ce">
+    SELECT T2.name, count(*)
+    FROM Flight AS T1
+    JOIN Aircraft AS T2 ON T1.aid = T2.aid
+    GROUP BY T1.aid
+  </select>
+	
+
+	<resultMap id="getAircraftFlightCountMap_8a9fe06a-2744-4d02-898a-b3fd5f0707ce" type="java.util.Map">
+		<result column="name" property="name"/>
+		<result column="count(*)" property="flightCount"/>
+	</resultMap>
+</mapper>

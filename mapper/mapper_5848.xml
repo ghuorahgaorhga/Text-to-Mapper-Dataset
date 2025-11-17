@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.performanceattendance.mapper.MemberMapper">
+    <resultMap id="MemberWithPerformancesResultMap_8b8c9c17-1c00-41f4-a51a-6cad682eb006" type="com.performanceattendance.entity.MemberEntity">
+        <id column="m_member_id" property="memberId"/>
+        <result column="m_name" property="name"/>
+        <result column="m_nationality" property="nationality"/>
+        <result column="m_role" property="role"/>
+        <collection ofType="com.performanceattendance.entity.MemberAttendanceEntity" property="memberAttendanceList">
+            <result column="ma_num_of_pieces" property="numOfPieces"/>
+            <association javaType="com.performanceattendance.entity.PerformanceEntity" property="performanceEntity">
+                <id column="p_performance_id" property="performanceId"/>
+                <result column="p_date" property="date"/>
+                <result column="p_host" property="host"/>
+                <result column="p_location" property="location"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findMemberWithPerformancesById_3e8a02c4-0895-4c9c-b90f-93b57ab1a305" parameterType="java.lang.String" resultMap="MemberWithPerformancesResultMap_8b8c9c17-1c00-41f4-a51a-6cad682eb006">
+        SELECT
+            m.Member_ID as m_member_id,
+            m.Name as m_name,
+            m.Nationality as m_nationality,
+            m.Role as m_role,
+            ma.Num_of_Pieces as ma_num_of_pieces,
+            p.Performance_ID as p_performance_id,
+            p.Date as p_date,
+            p.Host as p_host,
+            p.Location as p_location
+        FROM
+            member m
+        LEFT JOIN
+            member_attendance ma ON m.Member_ID = ma.Member_ID
+        LEFT JOIN
+            performance p ON ma.Performance_ID = p.Performance_ID
+        WHERE
+            m.Member_ID = #{memberId}
+    </select>
+</mapper>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trainstation.mapper.TrainStationMapper">
+  <select id="getCommonStations_92338477-b3fe-4ba9-87d3-0d515085cc97" parameterType="java.util.Map" resultType="java.lang.String">
+    SELECT T2.name 
+    FROM train_station AS T1 
+    JOIN station AS T2 ON T1.station_id = T2.station_id 
+    JOIN train AS T3 ON T3.train_id = T1.train_id 
+    WHERE T3.Name = #{trainName1} 
+    INTERSECT
+    SELECT T2.name 
+    FROM train_station AS T1 
+    JOIN station AS T2 ON T1.station_id = T2.station_id 
+    JOIN train AS T3 ON T3.train_id = T1.train_id 
+    WHERE T3.Name = #{trainName2}
+  </select>
+</mapper>

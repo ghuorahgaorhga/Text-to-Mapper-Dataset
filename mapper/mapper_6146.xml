@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.club1.mapper.StudentMapper">
+    <resultMap id="StudentWithClubInfoResultMap_47e69134-dc69-46d7-9f18-1fee8af66860" type="com.club1.entity.StudentEntity">
+        <id column="student_id" property="stuID"/>
+        <result column="student_fname" property="fname"/>
+        <result column="student_lname" property="lname"/>
+        <result column="student_major" property="major"/>
+        <association javaType="com.club1.entity.MemberOfClubEntity" property="memberOfClubEntity">
+            <result column="member_position" property="position"/>
+            <association javaType="com.club1.entity.ClubEntity" property="clubEntity">
+                <id column="club_id" property="clubID"/>
+                <result column="club_name" property="clubName"/>
+            </association>
+        </association>
+    </resultMap>
+
+    <select id="findStudentsDynamically_03f89ec1-5909-44bd-b0d3-5498e4ae9239" parameterType="map" resultMap="StudentWithClubInfoResultMap_47e69134-dc69-46d7-9f18-1fee8af66860">
+        SELECT
+            s.StuID as student_id,
+            s.Fname as student_fname,
+            s.LName as student_lname,
+            s.Major as student_major,
+            mc.Position as member_position,
+            c.ClubID as club_id,
+            c.ClubName as club_name
+        FROM
+            Student s
+        LEFT JOIN
+            Member_of_club mc ON s.StuID = mc.StuID
+        LEFT JOIN
+            Club c ON mc.ClubID = c.ClubID
+        <where>
+            <if test="lname != null and lname != ''">
+                s.LName = #{lname}
+            </if>
+            <if test="major != null">
+                AND s.Major = #{major}
+            </if>
+        </where>
+    </select>
+</mapper>

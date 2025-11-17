@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.inn1.mapper.ReservationsMapper">
+    <resultMap id="getRoomWithHighestRateMap_c64836c9-d959-41ea-82a3-7b0305844156" type="com.inn1.entity.ReservationsEntity">
+        <result column="Rate" property="rate"/>
+        <result column="CheckIn" property="checkIn"/>
+        <result column="CheckOut" property="checkOut"/>
+        <association javaType="com.inn1.entity.RoomsEntity" property="roomsEntity">
+            <result column="roomName" property="roomName"/>
+        </association>
+    </resultMap>
+    <select id="getRoomWithHighestRate_7cd1f3de-a2fe-4e8c-810b-513a24c31f2a" resultMap="getRoomWithHighestRateMap_c64836c9-d959-41ea-82a3-7b0305844156">
+        SELECT T2.roomName , T1.Rate , T1.CheckIn , T1.CheckOut 
+        FROM Reservations AS T1 
+        JOIN Rooms AS T2 ON T1.Room = T2.RoomId 
+        GROUP BY T1.Room 
+        ORDER BY T1.Rate DESC 
+        LIMIT 1
+    </select>
+</mapper>

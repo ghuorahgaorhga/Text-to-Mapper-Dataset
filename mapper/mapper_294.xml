@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.allergy1.mapper.StudentMapper">
+    <select id="countMaleStudentsWithFoodAllergy_2de85bcf-a605-43a7-a56c-b1bd0619e9b0" parameterType="java.util.Map" resultType="java.lang.Integer">
+        SELECT count(*) 
+        FROM Student 
+        WHERE sex = #{sex} 
+        AND StuID IN (
+            SELECT StuID 
+            FROM Has_allergy AS T1 
+            JOIN Allergy_Type AS T2 
+            ON T1.Allergy = T2.Allergy 
+            WHERE T2.allergytype = #{allergyType}
+        )
+    </select>
+</mapper>

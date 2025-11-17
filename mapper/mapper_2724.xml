@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.departmentstore.mapper.CustomersMapper">
+    
+	
+    <select id="findCustomerByAddressAndPaymentMethod_b639abc0-e283-4110-af47-fbb7ab643511" parameterType="com.departmentstore.entity.CustomersEntity" resultMap="findCustomerByAddressAndPaymentMethodMap_1e4be7e9-d04f-4641-924c-0c6b721cc3d3">
+		SELECT customer_id, customer_name
+		FROM customers
+		WHERE customer_address LIKE '%'|| #{customerAddress} || '%'
+		AND payment_method_code != #{paymentMethodCode}
+	</select>
+    
+
+    <resultMap id="findCustomerByAddressAndPaymentMethodMap_1e4be7e9-d04f-4641-924c-0c6b721cc3d3" type="com.departmentstore.entity.CustomersEntity">
+        <result column="customer_id" property="customerId"/>
+        <result column="customer_name" property="customerName"/>
+    </resultMap>
+</mapper>

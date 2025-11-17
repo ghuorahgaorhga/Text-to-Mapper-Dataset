@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.planet1.mapper.EmployeeEntityMapper">
+    <resultMap id="EmployeeWithShipmentsMap_733b6281-faa0-4520-a2b4-47221a8de6c9" type="com.planet1.entity.EmployeeEntity">
+        <id column="emp_id" property="employeeID"/>
+        <result column="emp_name" property="name"/>
+        <result column="emp_position" property="position"/>
+        <result column="emp_salary" property="salary"/>
+        <collection ofType="com.planet1.entity.ShipmentEntity" property="shipmentList">
+            <id column="ship_id" property="shipmentID"/>
+            <result column="ship_date" property="date"/>
+            <association javaType="com.planet1.entity.PlanetEntity" property="planetEntity">
+                <id column="planet_id" property="planetID"/>
+                <result column="planet_name" property="name"/>
+            </association>
+            <collection ofType="com.planet1.entity.PackageEntity" property="packageList">
+                <id column="pkg_num" property="packageNumber"/>
+                <result column="pkg_contents" property="contents"/>
+                <result column="pkg_weight" property="weight"/>
+            </collection>
+        </collection>
+    </resultMap>
+
+    <select id="findEmployeeWithShipmentsByPosition_3703da19-6320-4f61-afeb-5823a2eb38f8" parameterType="java.lang.String" resultMap="EmployeeWithShipmentsMap_733b6281-faa0-4520-a2b4-47221a8de6c9">
+        SELECT
+            e.EmployeeID AS emp_id,
+            e.Name AS emp_name,
+            e.Position AS emp_position,
+            e.Salary AS emp_salary,
+            s.ShipmentID AS ship_id,
+            s.Date AS ship_date,
+            p.PlanetID AS planet_id,
+            p.Name AS planet_name,
+            pkg.PackageNumber AS pkg_num,
+            pkg.Contents AS pkg_contents,
+            pkg.Weight AS pkg_weight
+        FROM
+            Employee e
+        LEFT JOIN Shipment s ON e.EmployeeID = s.Manager
+        LEFT JOIN Planet p ON s.Planet = p.PlanetID
+        LEFT JOIN Package pkg ON s.ShipmentID = pkg.Shipment
+        <where>
+            <if test="_parameter != null and _parameter != ''">
+                e.Position = #{_parameter}
+            </if>
+        </where>
+    </select>
+</mapper>

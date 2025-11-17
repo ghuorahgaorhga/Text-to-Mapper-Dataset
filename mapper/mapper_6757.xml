@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.restaurantbills.mapper.DataMapper">
+    <resultMap id="BranchWithOrdersAndCustomersResultMap_a048728a-7bc2-40af-a3a4-abca5669527d" type="com.restaurantbills.entity.BranchEntity">
+        <id column="b_branch_id" property="branchId"/>
+        <result column="b_manager" property="manager"/>
+        <result column="b_location" property="locationOfOffice"/>
+        <collection ofType="com.restaurantbills.entity.CustomerOrderEntity" property="customerOrderList">
+            <result column="co_dish_name" property="dishName"/>
+            <result column="co_quantity" property="quantity"/>
+            <association javaType="com.restaurantbills.entity.CustomerEntity" property="customerEntity">
+                <id column="c_customer_id" property="customerId"/>
+                <result column="c_name" property="name"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findBranchesByDish_bd5c4cc0-67dd-45c1-a245-d933c88b3307" parameterType="java.lang.String" resultMap="BranchWithOrdersAndCustomersResultMap_a048728a-7bc2-40af-a3a4-abca5669527d">
+        SELECT
+            b.Branch_ID as b_branch_id,
+            b.Manager as b_manager,
+            b.Location_of_office as b_location,
+            co.Dish_Name as co_dish_name,
+            co.Quantity as co_quantity,
+            c.Customer_ID as c_customer_id,
+            c.Name as c_name
+        FROM
+            branch b
+        JOIN
+            customer_order co ON b.Branch_ID = co.Branch_ID
+        JOIN
+            customer c ON co.Customer_ID = c.Customer_ID
+        WHERE
+            co.Dish_Name = #{dishName}
+        ORDER BY
+            b.Branch_ID, c.Name
+    </select>
+</mapper>

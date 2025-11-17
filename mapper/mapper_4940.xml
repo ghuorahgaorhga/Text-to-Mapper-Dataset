@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.address1.mapper.DirectDistanceMapper">
+    <select id="selectDistanceBetweenCities_d02e94fa-3a57-4858-8b8e-762e57e4f778" parameterType="java.util.Map" resultType="java.lang.Integer">
+        SELECT T1.distance 
+        FROM Direct_distance AS T1 
+        JOIN City AS T2 ON T1.city1_code = T2.city_code 
+        JOIN City AS T3 ON T1.city2_code = T3.city_code 
+        WHERE T2.city_name = #{cityName1} 
+          AND T3.city_name = #{cityName2}
+    </select>
+</mapper>

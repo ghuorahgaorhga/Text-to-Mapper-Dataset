@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.restaurantbills.mapper.CustomerMapper">
+    <select id="selectCustomerAndDishNames_e4e4efcd-a955-435b-9b02-061f4439e1ce" resultMap="CustomerOrderResultMap_acbba0d5-b4b0-413d-8cc5-080a70023103">
+        SELECT T1.Name, T2.Dish_Name 
+        FROM customer AS T1 
+        JOIN customer_order AS T2 ON T1.Customer_ID = T2.Customer_ID 
+        ORDER BY T2.Quantity DESC
+    </select>
+
+    <resultMap id="CustomerOrderResultMap_acbba0d5-b4b0-413d-8cc5-080a70023103" type="com.restaurantbills.entity.CustomerOrderEntity">
+        <result column="Name" property="customerEntity.name"/>
+        <result column="Dish_Name" property="dishName"/>
+    </resultMap>
+</mapper>

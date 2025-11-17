@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.departmentstore.mapper.StaffMapper">
+    <resultMap id="StaffResultMap_d4071f5e-5654-4647-91d4-88ae170407fb" type="com.departmentstore.entity.StaffEntity">
+        <id column="staff_id" property="staffId"/>
+        <result column="staff_gender" property="staffGender"/>
+    </resultMap>
+
+    <select id="getStaffsByJobTitle_b6832c35-ac0f-4322-a923-a82ab7175794" parameterType="java.lang.String" resultMap="StaffResultMap_d4071f5e-5654-4647-91d4-88ae170407fb">
+        SELECT T1.staff_id, T1.staff_gender 
+        FROM staff AS T1 
+        JOIN staff_department_assignments AS T2 
+        ON T1.staff_id = T2.staff_id 
+        WHERE T2.job_title_code = #{jobTitleCode}
+    </select>
+</mapper>

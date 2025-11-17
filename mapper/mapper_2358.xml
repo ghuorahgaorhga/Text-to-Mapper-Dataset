@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.companyemployee.mapper">
+  <select id="selectEmployeesBySales_03c81f33-6d15-404f-8b5b-842bc2b655ea" parameterType="java.lang.Double" resultType="java.lang.String">
+    SELECT T2.Name 
+    FROM employment AS T1 
+    JOIN people AS T2 ON T1.People_ID = T2.People_ID 
+    JOIN company AS T3 ON T1.Company_ID = T3.Company_ID 
+    WHERE T3.Sales_in_Billion &gt; #{salesInBillion}
+  </select>
+</mapper>

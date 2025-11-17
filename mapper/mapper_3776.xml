@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.activity1.mapper.FacultyMapper">
+	
+    
+	<select id="selectFacultyAdvisorsCount_ba96c3ac-ba1d-40ea-b0f6-1d656f088145" resultMap="selectFacultyAdvisorsCountMap_d2c86b2e-4702-4dfd-b54b-16b648631e8e">
+        SELECT T1.FacID, COUNT(*)
+        FROM Faculty AS T1
+        JOIN Student AS T2 ON T1.FacID = T2.advisor
+        GROUP BY T1.FacID
+    </select>
+	
+
+	<resultMap id="selectFacultyAdvisorsCountMap_d2c86b2e-4702-4dfd-b54b-16b648631e8e" type="java.util.Map">
+		<result column="FacID" property="facId"/>
+		<result column="COUNT(*)" property="studentCount"/>
+	</resultMap>
+</mapper>

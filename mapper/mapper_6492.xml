@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trainstation.mapper.TrainEntityMapper">
+    <resultMap id="TrainWithStationsResultMap_36ad7174-6d6c-4c1c-bc2b-fa4e7660de16" type="com.trainstation.entity.TrainEntity">
+        <id column="train_id" property="trainId"/>
+        <result column="train_name" property="name"/>
+        <result column="train_time" property="time"/>
+        <collection ofType="com.trainstation.entity.StationEntity" property="stationList">
+            <id column="station_id" property="stationId"/>
+            <result column="station_name" property="name"/>
+            <result column="station_location" property="location"/>
+        </collection>
+    </resultMap>
+
+    <select id="findTrainWithStations_424dbb6b-71af-455c-858c-5455b7ffb42e" parameterType="java.lang.Integer" resultMap="TrainWithStationsResultMap_36ad7174-6d6c-4c1c-bc2b-fa4e7660de16">
+        SELECT
+            t.Train_ID AS train_id,
+            t.Name AS train_name,
+            t.Time AS train_time,
+            s.Station_ID AS station_id,
+            s.Name AS station_name,
+            s.Location AS station_location
+        FROM
+            train t
+        LEFT JOIN
+            train_station ts ON t.Train_ID = ts.Train_ID
+        LEFT JOIN
+            station s ON ts.Station_ID = s.Station_ID
+        WHERE
+            t.Train_ID = #{trainId}
+    </select>
+</mapper>

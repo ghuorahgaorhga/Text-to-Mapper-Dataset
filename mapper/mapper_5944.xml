@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.newsreport.mapper.JournalistEntityMapper">
+    <resultMap id="JournalistWithEventsMap_700bfcce-bd99-4ba1-91ed-e19566dec66b" type="com.newsreport.entity.JournalistEntity">
+        <id column="j_id" property="journalistId"/>
+        <result column="j_name" property="name"/>
+        <result column="j_nationality" property="nationality"/>
+        <collection ofType="com.newsreport.entity.NewsReportEntity" property="newsReportList">
+             <result column="work_type" property="workType"/>
+            <association javaType="com.newsreport.entity.EventEntity" property="eventEntity">
+                <id column="e_id" property="eventId"/>
+                <result column="e_name" property="name"/>
+                <result column="e_date" property="date"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findJournalistsWithEventsByIds_d26b5867-c128-4983-bbb8-b8dcb476d5ec" parameterType="java.util.List" resultMap="JournalistWithEventsMap_700bfcce-bd99-4ba1-91ed-e19566dec66b">
+        SELECT
+            j.journalist_ID AS j_id,
+            j.Name AS j_name,
+            j.Nationality AS j_nationality,
+            nr.Work_Type as work_type,
+            e.Event_ID AS e_id,
+            e.Name AS e_name,
+            e.Date AS e_date
+        FROM
+            journalist j
+        LEFT JOIN
+            news_report nr ON j.journalist_ID = nr.journalist_ID
+        LEFT JOIN
+            event e ON nr.Event_ID = e.Event_ID
+        WHERE
+            j.journalist_ID IN
+            <foreach close=")" collection="list" item="id" open="(" separator=",">
+                #{id}
+            </foreach>
+    </select>
+</mapper>

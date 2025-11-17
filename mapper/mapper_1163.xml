@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.productsforhire.mapper.ProductsBookedMapper">
+	
+  
+	<select id="getBookedCountStats_4fcedeed-de87-4a33-9195-7714b4d799c5" resultMap="getBookedCountStatsMap_a4f87d6c-5b4d-4756-8dc6-d3bf5a13992c">
+    SELECT max(booked_count), min(booked_count), avg(booked_count)
+    FROM products_booked
+  </select>
+	
+
+	<resultMap id="getBookedCountStatsMap_a4f87d6c-5b4d-4756-8dc6-d3bf5a13992c" type="java.util.Map">
+		<result column="max(booked_count)" property="maxBookedCount"/>
+		<result column="min(booked_count)" property="minBookedCount"/>
+		<result column="avg(booked_count)" property="avgBookedCount"/>
+	</resultMap>
+</mapper>

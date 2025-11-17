@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.manufacturer.mapper.ManufacturerMapper">
+  <select id="findCompanies_5550510f-1d7c-4f2c-9b62-706c6513e5e8" parameterType="java.util.Map" resultType="java.lang.String">
+    SELECT t3.name
+    FROM furniture AS t1
+    JOIN furniture_manufacte AS t2 ON t1.Furniture_ID = t2.Furniture_ID
+    JOIN manufacturer AS t3 ON t2.manufacturer_id = t3.manufacturer_id
+    WHERE t1.num_of_component &lt; #{numOfComponent1}
+    INTERSECT
+    SELECT t3.name
+    FROM furniture AS t1
+    JOIN furniture_manufacte AS t2 ON t1.Furniture_ID = t2.Furniture_ID
+    JOIN manufacturer AS t3 ON t2.manufacturer_id = t3.manufacturer_id
+    WHERE t1.num_of_component &gt; #{numOfComponent2}
+  </select>
+</mapper>

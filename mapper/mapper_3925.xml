@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.concertsinger.mapper.ConcertMapper">
+	
+
+	<select id="getConcertsAndSingersCount_187ce3c0-6655-4788-bbe8-f1c7edea6cc7" resultMap="getConcertsAndSingersCountMap_a7fbc206-bd7d-4c26-8958-56444f2b979e">
+    SELECT 
+        T2.concert_name, 
+        T2.theme, 
+        COUNT(*) 
+    FROM 
+        singer_in_concert AS T1 
+    JOIN 
+        concert AS T2 
+    ON 
+        T1.concert_id = T2.concert_id 
+    GROUP BY 
+        T2.concert_id
+</select>
+	
+
+	<resultMap id="getConcertsAndSingersCountMap_a7fbc206-bd7d-4c26-8958-56444f2b979e" type="java.util.Map">
+		<result column="concert_name" property="concertName"/>
+		<result column="theme" property="theme"/>
+		<result column="COUNT(*)" property="numberOfSingers"/>
+	</resultMap>
+</mapper>

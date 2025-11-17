@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.studentassessment.mapper.CandidatesMapper">
+    
+    <select id="getAllCandidatesNames_8bc865ee-179e-4325-9f26-d21b0ec3d1b6" resultMap="getAllCandidatesNamesMap_b6770a3a-c946-4186-ae8f-73d25c9b3b4a">
+    SELECT T2.first_name, T2.last_name
+    FROM candidates AS T1
+    JOIN people AS T2 ON T1.candidate_id = T2.person_id
+  </select>
+    
+
+
+    <resultMap id="getAllCandidatesNamesMap_b6770a3a-c946-4186-ae8f-73d25c9b3b4a" type="com.studentassessment.entity.PeopleEntity">
+        <result column="first_name" property="firstName"/>
+        <result column="last_name" property="lastName"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.realestaterentals.mapper.UserMapper">
+    <select id="selectAgeCategoryCodeByDescription_4bacf63a-2bf2-45b2-a43a-f5ec4829cd10" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT T2.age_category_code 
+        FROM Ref_User_Categories AS T1 
+        JOIN Users AS T2 ON T1.user_category_code = T2.user_category_code 
+        WHERE T1.user_category_description LIKE '%' || #{description} || '%'
+    </select>
+</mapper>

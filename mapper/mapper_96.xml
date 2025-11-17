@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bike1.mapper.StationMapper">
+
+    <select id="getStationNames_0e34a0bc-07c8-47c4-aea7-6e770177c8f7" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT T1.name 
+        FROM station AS T1 
+        JOIN status AS T2 ON T1.id = T2.station_id 
+        GROUP BY T2.station_id 
+        HAVING avg(bikes_available) &gt; 10
+        EXCEPT 
+        SELECT name 
+        FROM station 
+        WHERE city = #{city}
+    </select>
+
+</mapper>

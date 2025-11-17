@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.studenttranscriptstracking.mapper.StudentsEntityMapper">
+    <resultMap id="StudentWithFullTranscriptMap_06b1282a-c3ac-4ba5-81a4-79abe874ae02" type="com.studenttranscriptstracking.entity.StudentsEntity">
+        <id column="s_student_id" property="studentId"/>
+        <result column="s_first_name" property="firstName"/>
+        <result column="s_last_name" property="lastName"/>
+        <collection ofType="com.studenttranscriptstracking.entity.StudentEnrolmentEntity" property="studentEnrolmentList">
+            <id column="se_student_enrolment_id" property="studentEnrolmentId"/>
+            <association javaType="com.studenttranscriptstracking.entity.SemestersEntity" property="semestersEntity">
+                <id column="sem_semester_id" property="semesterId"/>
+                <result column="sem_semester_name" property="semesterName"/>
+            </association>
+            <collection ofType="com.studenttranscriptstracking.entity.StudentEnrolmentCoursesEntity" property="studentEnrolmentCoursesList">
+                <id column="sec_student_course_id" property="studentCourseId"/>
+                <association javaType="com.studenttranscriptstracking.entity.CoursesEntity" property="coursesEntity">
+                    <id column="c_course_id" property="courseId"/>
+                    <result column="c_course_name" property="courseName"/>
+                </association>
+            </collection>
+        </collection>
+    </resultMap>
+
+    <select id="getStudentTranscriptById_72f11404-1802-4f83-b3d6-c7c1bfa68f18" parameterType="java.lang.Integer" resultMap="StudentWithFullTranscriptMap_06b1282a-c3ac-4ba5-81a4-79abe874ae02">
+        SELECT
+            s.student_id as s_student_id, s.first_name as s_first_name, s.last_name as s_last_name,
+            se.student_enrolment_id as se_student_enrolment_id,
+            sem.semester_id as sem_semester_id, sem.semester_name as sem_semester_name,
+            sec.student_course_id as sec_student_course_id,
+            c.course_id as c_course_id, c.course_name as c_course_name
+        FROM
+            Students s
+        LEFT JOIN Student_Enrolment se ON s.student_id = se.student_id
+        LEFT JOIN Semesters sem ON se.semester_id = sem.semester_id
+        LEFT JOIN Student_Enrolment_Courses sec ON se.student_enrolment_id = sec.student_enrolment_id
+        LEFT JOIN Courses c ON sec.course_id = c.course_id
+        WHERE s.student_id = #{studentId}
+        ORDER BY sem.semester_name, c.course_name
+    </select>
+</mapper>

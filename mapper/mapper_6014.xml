@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.newsreport.mapper.EventEntityMapper">
+    <resultMap id="EventWithReportsMap_47c63982-1599-4844-800f-e52c84bc4ff4" type="com.newsreport.entity.EventEntity">
+        <id column="event_id" property="eventId"/>
+        <result column="event_date" property="date"/>
+        <result column="event_venue" property="venue"/>
+        <result column="event_name" property="name"/>
+        <collection ofType="com.newsreport.entity.NewsReportEntity" property="newsReportList">
+            <result column="report_work_type" property="workType"/>
+            <association javaType="com.newsreport.entity.JournalistEntity" property="journalistEntity">
+                <id column="j_id" property="journalistId"/>
+                <result column="j_name" property="name"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findEventsWithJournalists_8abf9b59-d9f5-495f-b06a-d546df5f1be5" parameterType="map" resultMap="EventWithReportsMap_47c63982-1599-4844-800f-e52c84bc4ff4">
+        SELECT
+            e.Event_ID AS event_id,
+            e.Date AS event_date,
+            e.Venue AS event_venue,
+            e.Name AS event_name,
+            nr.Work_Type AS report_work_type,
+            j.journalist_ID AS j_id,
+            j.Name AS j_name
+        FROM
+            event e
+        LEFT JOIN
+            news_report nr ON e.Event_ID = nr.Event_ID
+        LEFT JOIN
+            journalist j ON nr.journalist_ID = j.journalist_ID
+        <where>
+            <if test="venue != null and venue != ''">
+                e.Venue = #{venue}
+            </if>
+        </where>
+        ORDER BY e.Event_ID
+    </select>
+</mapper>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.clubleader.mapper.ClubLeaderMapper">
+    <select id="selectClubLeaderByClubName_b207aaad-ee95-4a1f-b56b-1b404fd01989" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT T3.Name
+        FROM club_leader AS T1
+        JOIN club AS T2 ON T1.Club_ID = T2.Club_ID
+        JOIN member AS T3 ON T1.Member_ID = T3.Member_ID
+        WHERE T2.Club_Name = #{clubName}
+    </select>
+</mapper>

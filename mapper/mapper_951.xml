@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.themegallery.mapper.ExhibitionMapper">
+
+  <resultMap id="selectThemesAndArtistsWithHigherTicketPriceMap_b7d321c4-1f43-41c3-a90b-afc85288c5bf" type="com.themegallery.entity.ExhibitionEntity">
+    <result column="theme" property="theme"/>
+    <association javaType="com.themegallery.entity.ArtistEntity" property="artistEntity">
+      <result column="name" property="name"/>
+    </association>
+  </resultMap>
+  <select id="selectThemesAndArtistsWithHigherTicketPrice_19fb7984-8fde-4e98-b330-16a407ae37c6" resultMap="selectThemesAndArtistsWithHigherTicketPriceMap_b7d321c4-1f43-41c3-a90b-afc85288c5bf">
+    SELECT T1.theme ,  T2.name 
+    FROM exhibition AS T1 
+    JOIN artist AS T2 
+    ON T1.artist_id = T2.artist_id 
+    WHERE T1.ticket_price &gt;  (SELECT avg(ticket_price) FROM exhibition)
+  </select>
+</mapper>

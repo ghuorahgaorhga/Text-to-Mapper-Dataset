@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chinook1.mapper.TrackMapper">
+	
+    
+	<select id="selectTrackDurations_aab31c17-d1a6-4bb7-b5b2-b316ad41b352" resultMap="selectTrackDurationsMap_19de80af-9d30-4507-8bcf-901011429e61">
+        SELECT max(Milliseconds), min(Milliseconds)
+        FROM TRACK
+    </select>
+	
+
+	<resultMap id="selectTrackDurationsMap_19de80af-9d30-4507-8bcf-901011429e61" type="java.util.Map">
+		<result column="max(Milliseconds)" property="maxDuration"/>
+		<result column="min(Milliseconds)" property="minDuration"/>
+	</resultMap>
+</mapper>

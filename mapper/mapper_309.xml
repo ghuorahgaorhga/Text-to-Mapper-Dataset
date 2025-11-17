@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.store1.mapper.InvoicesMapper">
+  <select id="countInvoicesByCityAndState_25214293-4d62-4136-a713-dc133faea44a" parameterType="java.util.Map" resultType="java.lang.Integer">
+    SELECT COUNT(*) 
+    FROM invoices 
+    WHERE billing_city = #{billingCity} 
+      AND billing_state = #{billingState}
+  </select>
+</mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tvshows.mapper.RadioMapper">
+    <select id="getAverageERPKw_3a223e7b-0653-4fbb-b5dd-14633c0a2213" resultType="java.lang.Float">
+        SELECT avg(ERP_kW) FROM radio
+    </select>
+</mapper>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.browserweb.mapper.WebClientAcceleratorMapper">
+    <resultMap id="AcceleratorWithBrowsersResultMap_393bec86-530a-44a8-8734-c966b101f676" type="com.browserweb.entity.WebClientAcceleratorEntity">
+        <id column="accelerator_id" property="id"/>
+        <result column="accelerator_name" property="name"/>
+        <result column="accelerator_os" property="operatingSystem"/>
+        <result column="accelerator_client" property="client"/>
+        <result column="accelerator_connection" property="connection"/>
+        <collection ofType="com.browserweb.entity.AcceleratorCompatibleBrowserEntity" property="acceleratorCompatibleBrowserList">
+            <result column="compatible_since_year" property="compatibleSinceYear"/>
+            <association javaType="com.browserweb.entity.BrowserEntity" property="browserEntity">
+                <id column="browser_id" property="id"/>
+                <result column="browser_name" property="name"/>
+                <result column="browser_market_share" property="marketShare"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findAcceleratorsByCriteria_73c97c93-ed05-414c-b35f-63468ee7a92e" parameterType="map" resultMap="AcceleratorWithBrowsersResultMap_393bec86-530a-44a8-8734-c966b101f676">
+        SELECT
+            wca.id as accelerator_id,
+            wca.name as accelerator_name,
+            wca.Operating_system as accelerator_os,
+            wca.Client as accelerator_client,
+            wca.Connection as accelerator_connection,
+            acb.compatible_since_year,
+            b.id as browser_id,
+            b.name as browser_name,
+            b.market_share as browser_market_share
+        FROM
+            Web_client_accelerator wca
+        LEFT JOIN
+            accelerator_compatible_browser acb ON wca.id = acb.accelerator_id
+        LEFT JOIN
+            browser b ON acb.browser_id = b.id
+        <where>
+            <if test="os != null and os != ''">
+                wca.Operating_system = #{os}
+            </if>
+            <if test="minMarketShare != null">
+                AND b.market_share &gt;= #{minMarketShare}
+            </if>
+        </where>
+        ORDER BY wca.name ASC, b.market_share DESC
+    </select>
+</mapper>

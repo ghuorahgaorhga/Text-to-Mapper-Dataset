@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crestudentsinformationsystems.mapper.StudentsEntityMapper">
+    <resultMap id="StudentStatusResultMap_866d22f1-46fe-4087-953d-393a5c0ecb67" type="com.crestudentsinformationsystems.entity.StudentsEntity">
+        <id column="student_id" property="studentId"/>
+        <result column="bio_data" property="bioData"/>
+        <collection ofType="com.crestudentsinformationsystems.entity.AchievementsEntity" property="achievementsList">
+            <id column="ach_id" property="achievementId"/>
+            <result column="ach_details" property="achievementDetails"/>
+        </collection>
+        <collection ofType="com.crestudentsinformationsystems.entity.DetentionEntity" property="detentionList">
+            <id column="det_id" property="detentionId"/>
+            <result column="det_type" property="detentionTypeCode"/>
+        </collection>
+    </resultMap>
+    
+    <select id="findStudentsByStatus_84285e0a-fcb4-4b0d-ad39-5057c0dda39e" parameterType="map" resultMap="StudentStatusResultMap_866d22f1-46fe-4087-953d-393a5c0ecb67">
+        SELECT
+            s.student_id,
+            s.bio_data,
+            ach.achievement_id as ach_id,
+            ach.achievement_details as ach_details,
+            det.detention_id as det_id,
+            det.detention_type_code as det_type
+        FROM Students s
+        <choose>
+            <when test="statusType == 'SCHOLASTIC'">
+                LEFT JOIN Achievements ach ON s.student_id = ach.student_id
+                LEFT JOIN Detention det ON s.student_id = det.student_id AND 1=0
+                WHERE ach.achievement_type_code = 'Scholastic'
+            </when>
+            <when test="statusType == 'DISCIPLINARY'">
+                LEFT JOIN Achievements ach ON s.student_id = ach.student_id AND 1=0
+                LEFT JOIN Detention det ON s.student_id = det.student_id
+                WHERE det.detention_type_code = 'After School'
+            </when>
+            <otherwise>
+                LEFT JOIN Achievements ach ON s.student_id = ach.student_id
+                LEFT JOIN Detention det ON s.student_id = det.student_id
+            </otherwise>
+        </choose>
+    </select>
+</mapper>

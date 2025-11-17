@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.employeehireevaluation.mapper.EmployeeHireMapper">
+	
+    
+	<select id="countEmployeesPerShop_5f823222-2ae4-4bf2-af45-19795464c2d2" resultMap="countEmployeesPerShopMap_db6e8670-190f-41c8-9b31-bf562d297941">
+        SELECT count(*), t2.name
+        FROM hiring AS t1
+        JOIN shop AS t2 ON t1.shop_id = t2.shop_id
+        GROUP BY t2.name
+    </select>
+	
+
+	<resultMap id="countEmployeesPerShopMap_db6e8670-190f-41c8-9b31-bf562d297941" type="java.util.Map">
+		<result column="count(*)" property="employeeCount"/>
+		<result column="name" property="name"/>
+	</resultMap>
+</mapper>

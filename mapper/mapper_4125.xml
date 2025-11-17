@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.museumvisit.mapper.VisitorMapper">
+    <select id="getAverageAge_66ad5181-7994-460a-abda-f090be24f5a2" parameterType="java.lang.Integer" resultType="java.lang.Double">
+        SELECT avg(age) FROM visitor WHERE Level_of_membership &lt;= #{levelOfMembership}
+    </select>
+</mapper>

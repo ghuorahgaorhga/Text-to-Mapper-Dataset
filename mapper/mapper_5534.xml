@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.videogame.mapper.PlayerMapper">
+    
+    
+    <select id="listAllPlayers_24ecb5b6-7554-4e8c-87c1-78f72935c424" resultMap="listAllPlayersMap_aa3f5556-15cc-4cd6-ac8c-ff875611f298">
+        SELECT Player_name, College FROM player ORDER BY Rank_of_the_year DESC
+    </select>
+    
+
+    <resultMap id="listAllPlayersMap_aa3f5556-15cc-4cd6-ac8c-ff875611f298" type="com.videogame.entity.PlayerEntity">
+        <result column="Player_name" property="playerName"/>
+        <result column="College" property="college"/>
+    </resultMap>
+</mapper>

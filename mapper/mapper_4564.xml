@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vehicledriver.mapper.VehicleMapper">
+    <select id="getVehicleModelWithMaxSpeed_731c0c57-4f05-4d9a-8003-ee6231800355" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT model
+        FROM vehicle
+        WHERE power &gt; #{power}
+        ORDER BY top_speed DESC
+        LIMIT 1
+    </select>
+</mapper>

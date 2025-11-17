@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bike1.mapper.TripMapper">
+    <select id="getShortestTripId_1bc3a09c-c0ca-4533-b09b-feccec99a778" parameterType="java.util.Map" resultType="java.lang.Integer">
+        SELECT id
+        FROM trip
+        ORDER BY duration
+        LIMIT 1
+    </select>
+</mapper>

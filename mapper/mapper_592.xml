@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.matchseason.mapper.TeamMapper">
+    <select id="selectAllTeamNames_cd7c75fc-3fa1-405b-ae06-6b80183e1f5c" resultType="java.lang.String">
+        SELECT Name FROM Team
+    </select>
+</mapper>

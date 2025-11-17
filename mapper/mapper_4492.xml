@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ecommerce.mapper.CustomersMapper">
+    
+    
+    <select id="selectCustomersWithoutOrders_269acb77-0e10-47b3-afcd-ff46c8721fd5" resultMap="selectCustomersWithoutOrdersMap_1abfced3-4dd6-47bf-947e-84c96997b2d5">
+        SELECT customer_first_name,
+               customer_middle_initial,
+               customer_last_name
+        FROM Customers
+        EXCEPT
+        SELECT T1.customer_first_name, 
+               T1.customer_middle_initial, 
+               T1.customer_last_name 
+        FROM Customers AS T1 
+        JOIN Orders AS T2 ON T1.customer_id = T2.customer_id
+    </select>
+    
+
+    <resultMap id="selectCustomersWithoutOrdersMap_1abfced3-4dd6-47bf-947e-84c96997b2d5" type="com.ecommerce.entity.CustomersEntity">
+        <result column="customer_first_name" property="customerFirstName"/>
+        <result column="customer_middle_initial" property="customerMiddleInitial"/>
+        <result column="customer_last_name" property="customerLastName"/>
+    </resultMap>
+</mapper>

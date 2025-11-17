@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.farm.mapper.CityMapper">
+    <resultMap id="CityWithCompetitionsResultMap_10a939b9-be66-4419-8554-b71f3ea48ac9" type="com.farm.entity.CityEntity">
+        <id column="c_city_id" property="cityId"/>
+        <result column="c_official_name" property="officialName"/>
+        <result column="c_status" property="status"/>
+        <collection ofType="com.farm.entity.FarmCompetitionEntity" property="farmCompetitionList">
+            <id column="fc_competition_id" property="competitionId"/>
+            <result column="fc_year" property="year"/>
+            <result column="fc_theme" property="theme"/>
+        </collection>
+    </resultMap>
+
+    <select id="findCitiesWithCompetitions_7166100f-b5b1-49a1-bd18-ae15ed2267d0" parameterType="map" resultMap="CityWithCompetitionsResultMap_10a939b9-be66-4419-8554-b71f3ea48ac9">
+        SELECT
+            c.City_ID AS c_city_id,
+            c.Official_Name AS c_official_name,
+            c.Status AS c_status,
+            fc.Competition_ID AS fc_competition_id,
+            fc.Year AS fc_year,
+            fc.Theme AS fc_theme
+        FROM
+            city c
+        LEFT JOIN
+            farm_competition fc ON c.City_ID = fc.Host_city_ID
+        <where>
+            <if test="status != null and status != ''">
+                c.Status = #{status}
+            </if>
+            <if test="minCompetitionYear != null">
+                AND fc.Year &gt;= #{minCompetitionYear}
+            </if>
+        </where>
+        ORDER BY c.Official_Name, fc.Year DESC
+    </select>
+</mapper>

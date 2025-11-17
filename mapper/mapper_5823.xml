@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.company1.mapper.EmployeeMapper">
+    <resultMap id="EmployeeWithProjectsMap_e885e7ca-973d-4670-aef3-13ddbee5523d" type="com.company1.entity.EmployeeEntity">
+        <id column="emp_ssn" property="ssn"/>
+        <result column="fname" property="fname"/>
+        <result column="lname" property="lname"/>
+        <collection ofType="com.company1.entity.WorksOnEntity" property="worksOnsList">
+            <association javaType="com.company1.entity.ProjectEntity" property="projectEntity">
+            <id column="pnumber" property="pnumber"/>
+            <result column="pname" property="pname"/>
+            <result column="plocation" property="plocation"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findEmployeeWithProjects_e5c7a96e-1456-47d4-8f85-2cac40a33561" parameterType="map" resultMap="EmployeeWithProjectsMap_e885e7ca-973d-4670-aef3-13ddbee5523d">
+        SELECT
+            e.Ssn as emp_ssn, e.Fname, e.Lname,
+            p.Pnumber, p.Pname, p.Plocation
+        FROM
+            employee e
+        JOIN
+            works_on wo ON e.Ssn = wo.Essn
+        JOIN
+            project p ON wo.Pno = p.Pnumber
+        <where>
+            <if test="fname != null and fname != ''">
+                e.Fname = #{fname}
+            </if>
+            <if test="lname != null and lname != ''">
+                AND e.Lname = #{lname}
+            </if>
+        </where>
+    </select>
+</mapper>

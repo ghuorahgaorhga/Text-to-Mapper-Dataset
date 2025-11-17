@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pilot1.mapper.PilotSkillsMapper">
+    <select id="selectPlaneByPilotNameAndAge_73455126-b6d7-4e8f-82aa-6e69db2b834b" parameterType="com.pilot1.entity.PilotskillsEntity" resultType="java.lang.String">
+        SELECT plane_name
+        FROM pilotskills
+        WHERE pilot_name = #{pilotName} AND age = #{age}
+    </select>
+</mapper>

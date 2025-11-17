@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dogkennels.mappers.ProfessionalsMapper">
+    
+    
+    <select id="findProfessionalNamesByTreatmentCostBelowAverage_c9b5de88-013b-468b-8863-2b6778281446" resultMap="findProfessionalNamesByTreatmentCostBelowAverageMap_79ab183e-7aca-4f71-8d63-ad451a8976fe">
+        SELECT DISTINCT T1.first_name, T1.last_name 
+        FROM Professionals AS T1 
+        JOIN Treatments AS T2 
+        WHERE T2.cost_of_treatment &lt; ( 
+            SELECT AVG(cost_of_treatment)
+            FROM Treatments 
+        )
+    </select>
+    
+
+    <resultMap id="findProfessionalNamesByTreatmentCostBelowAverageMap_79ab183e-7aca-4f71-8d63-ad451a8976fe" type="com.dogkennels.entity.ProfessionalsEntity">
+        <result column="first_name" property="firstName"/>
+        <result column="last_name" property="lastName"/>
+    </resultMap>
+</mapper>

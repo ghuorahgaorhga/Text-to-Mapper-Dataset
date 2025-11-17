@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sakila1.mapper.AddressMapper">
+    
+    
+    <select id="getPhoneAndPostalCodeByAddress_135f7f84-dc92-4156-beee-39113af7af7f" parameterType="java.lang.String" resultMap="getPhoneAndPostalCodeByAddressMap_00022c2d-3577-4ebd-8be9-09cf148fd819">
+        SELECT phone, postal_code
+        FROM address
+        WHERE address = #{address} 
+    </select>
+    
+
+    <resultMap id="getPhoneAndPostalCodeByAddressMap_00022c2d-3577-4ebd-8be9-09cf148fd819" type="com.sakila1.entity.AddressEntity">
+        <result column="phone" property="phone"/>
+        <result column="postal_code" property="postalCode"/>
+    </resultMap>
+</mapper>

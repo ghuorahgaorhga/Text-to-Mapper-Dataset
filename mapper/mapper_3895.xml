@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.culturecompany.mapper.BookClubMapper">
+    <select id="selectPublishersByYears_030457f1-ebc3-4cfa-938a-4b0bf4722ca4" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT publisher FROM book_club WHERE YEAR = #{year1} 
+        INTERSECT 
+        SELECT publisher FROM book_club WHERE YEAR = #{year2}
+    </select>
+</mapper>

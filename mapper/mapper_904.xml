@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandinvoices.mapper.FinancialTransactionsMapper">
+	
+
+  
+	<select id="getInvoiceTransactionCounts_0c415ca9-69fa-4350-90e9-2187bfe6aa7a" parameterType="java.util.Map" resultMap="getInvoiceTransactionCountsMap_103befdf-245c-4515-8997-9e10639efd0a">
+    SELECT invoice_number ,  count(*) 
+    FROM Financial_transactions 
+    GROUP BY invoice_number
+  </select>
+	
+
+
+	<resultMap id="getInvoiceTransactionCountsMap_103befdf-245c-4515-8997-9e10639efd0a" type="java.util.Map">
+		<result column="invoice_number" property="invoice_number"/>
+		<result column="count(*)" property="transaction_count"/>
+	</resultMap>
+</mapper>

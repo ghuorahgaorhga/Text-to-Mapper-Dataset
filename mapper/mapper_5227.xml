@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.carroadrace.mapper.DriverMapper">
+
+    <select id="findDriversNotInPolePosition_7da2648e-1db7-44b0-8839-640250e0f6f6" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT Driver_Name
+        FROM driver
+        EXCEPT
+        SELECT T1.Driver_Name
+        FROM driver AS T1
+        JOIN race AS T2 ON T1.Driver_ID = T2.Driver_ID
+        WHERE Pole_Position = #{polePosition}
+    </select>
+
+</mapper>

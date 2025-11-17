@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.baseball1.mapper.TeamMapper">
+    
+    
+    <select id="getTeamIdAndRankByYear_95e98cb9-e9b8-4416-a6ad-0a85ccec186d" parameterType="java.lang.Integer" resultMap="getTeamIdAndRankByYearMap_9e9b24ef-9ccc-4324-a8d1-a50e78182390">
+        SELECT T2.team_id, T2.rank 
+        FROM home_game AS T1 
+        JOIN team AS T2 ON T1.team_id = T2.team_id 
+        WHERE T1.year = #{year} 
+        GROUP BY T1.team_id 
+        ORDER BY avg(T1.attendance) DESC 
+        LIMIT 1;
+    </select>
+    
+
+    <resultMap id="getTeamIdAndRankByYearMap_9e9b24ef-9ccc-4324-a8d1-a50e78182390" type="com.baseball1.entity.TeamEntity">
+        <result column="team_id" property="teamId"/>
+        <result column="rank" property="rank"/>
+    </resultMap>
+</mapper>

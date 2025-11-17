@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crethemepark.mapper.LocationsMapper">
+    <select id="selectOtherDetails_5e8eaab8-c3b7-47fa-b17d-5129c452b589" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT Other_Details
+        FROM LOCATIONS
+        WHERE Location_Name = #{locationName}
+    </select>
+</mapper>

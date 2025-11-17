@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.headphonestore.mapper.StoreMapper">
+	
+    
+	<select id="findNumberOfStoresByNeighborhood_92855dad-c8b5-488b-9cf8-cdafa2c25a1d" resultMap="findNumberOfStoresByNeighborhoodMap_75da5964-499a-40f1-aba6-b2465852cb10">
+        SELECT count(*), neighborhood
+        FROM store
+        GROUP BY neighborhood
+    </select>
+	
+
+	<resultMap id="findNumberOfStoresByNeighborhoodMap_75da5964-499a-40f1-aba6-b2465852cb10" type="java.util.Map">
+		<result column="count(*)" property="storeCount"/>
+		<result column="neighborhood" property="neighborhood"/>
+	</resultMap>
+</mapper>

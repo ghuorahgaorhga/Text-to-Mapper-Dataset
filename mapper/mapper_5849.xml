@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.railway.mapper.RailwayMapper">
+    <resultMap id="RailwayWithDetailsResultMap_ac87300f-18ec-461a-83e8-e4af05be3039" type="com.railway.entity.RailwayEntity">
+        <id column="r_railway_id" property="railwayId"/>
+        <result column="r_railway" property="railway"/>
+        <result column="r_builder" property="builder"/>
+        <result column="r_built" property="built"/>
+        <result column="r_location" property="location"/>
+<association javaType="com.railway.entity.RailwayManageEntity" property="railwayManageEntity">
+            <result column="rm_from_year" property="fromYear"/>
+            <association javaType="com.railway.entity.ManagerEntity" property="managerEntity">
+                <id column="m_manager_id" property="managerId"/>
+                <result column="m_name" property="name"/>
+                <result column="m_country" property="country"/>
+            </association>
+        </association>
+        <collection ofType="com.railway.entity.TrainEntity" property="trainList">
+            <id column="t_train_id" property="trainId"/>
+            <result column="t_train_num" property="trainNum"/>
+            <result column="t_name" property="name"/>
+            <result column="t_from" property="from"/>
+            <result column="t_arrival" property="arrival"/>
+        </collection>
+            </resultMap>
+
+    <select id="findRailwayDetailsById_935f1155-7b02-4937-92c4-ca888667598d" parameterType="java.lang.Integer" resultMap="RailwayWithDetailsResultMap_ac87300f-18ec-461a-83e8-e4af05be3039">
+        SELECT
+            r.Railway_ID as r_railway_id, r.Railway as r_railway, r.Builder as r_builder,
+            r.Built as r_built, r.Location as r_location,
+            t.Train_ID as t_train_id, t.Train_Num as t_train_num, t.Name as t_name,
+            t."From" as t_from, t.Arrival as t_arrival,
+            rm.From_Year as rm_from_year,
+            m.Manager_ID as m_manager_id, m.Name as m_name, m.Country as m_country
+        FROM railway r
+        LEFT JOIN train t ON r.Railway_ID = t.Railway_ID
+        LEFT JOIN railway_manage rm ON r.Railway_ID = rm.Railway_ID
+        LEFT JOIN manager m ON rm.Manager_ID = m.Manager_ID
+        WHERE r.Railway_ID = #{railwayId}
+    </select>
+</mapper>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music2.mapper.VocalsMapper">
+  <select id="getVocalType_5a33ce03-6d7f-425c-929a-f2d00e09ac68" parameterType="java.util.Map" resultType="java.lang.String">
+    SELECT TYPE 
+    FROM vocals AS T1 
+    JOIN songs AS T2 ON T1.songid = T2.songid 
+    JOIN band AS T3 ON T1.bandmate = T3.id 
+    WHERE T3.firstname = #{firstname} 
+      AND T2.title = #{title}
+  </select>
+</mapper>

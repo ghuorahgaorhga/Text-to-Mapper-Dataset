@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bike1.mapper.TripMapper">
+    
+
+  
+    <select id="getTop3Durations_0f38eeaf-7003-40cb-8624-3539e42f4ed8" resultMap="getTop3DurationsMap_f0141832-9c50-4099-bf68-fb1875bf37c2">
+    SELECT id, duration 
+    FROM trip 
+    ORDER BY duration DESC
+    LIMIT 3
+  </select>
+    
+
+
+    <resultMap id="getTop3DurationsMap_f0141832-9c50-4099-bf68-fb1875bf37c2" type="com.bike1.entity.TripEntity">
+        <result column="id" property="id"/>
+        <result column="duration" property="duration"/>
+    </resultMap>
+</mapper>

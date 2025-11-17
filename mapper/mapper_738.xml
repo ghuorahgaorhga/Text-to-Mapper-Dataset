@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer1.mapper.PlayerMapper">
+
+  <select id="selectPlayerNamesWithHigherThanAverageRating_176ebed3-202b-49a6-99c6-3dd3beafa775" resultType="java.lang.String">
+    SELECT DISTINCT T1.player_name
+    FROM Player AS T1
+    JOIN Player_Attributes AS T2 ON T1.player_api_id = T2.player_api_id
+    WHERE T2.overall_rating  &gt;
+    ( SELECT avg(overall_rating) FROM Player_Attributes )
+  </select>
+
+</mapper>

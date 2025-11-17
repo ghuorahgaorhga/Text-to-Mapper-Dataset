@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.productsforhire.mapper.CustomersMapper">
+	
+    
+	<select id="getCustomerBookingCount_29393896-43e4-47b1-a00a-e42d057a7301" resultMap="getCustomerBookingCountMap_85ead1ac-b15b-41e6-845c-cf24cba3256f">
+        SELECT T1.customer_id, T1.first_name, count(*)
+        FROM Customers AS T1
+        JOIN bookings AS T2 ON T1.customer_id = T2.customer_id
+        GROUP BY T1.customer_id
+    </select>
+	
+
+	<resultMap id="getCustomerBookingCountMap_85ead1ac-b15b-41e6-845c-cf24cba3256f" type="java.util.Map">
+		<result column="customer_id" property="customerId"/>
+		<result column="first_name" property="firstName"/>
+		<result column="count(*)" property="bookingCount"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customersandaddresses.mapper.CustomerMapper">
+  <resultMap id="findCustomerNameAndActiveDateByChannelCodeMap_fc7fdaa9-9a7d-410c-8b44-4420e59206cb" type="com.customersandaddresses.entity.CustomersEntity">
+    <result column="customer_name" property="customerName"/>
+    <collection ofType="com.customersandaddresses.entity.CustomerContactChannelsEntity" property="customerContactChannelsList">
+      <result column="active_from_date" property="activeFromDate"/>
+    </collection>
+  </resultMap>
+  <select id="findCustomerNameAndActiveDateByChannelCode_201fbc2f-2cdf-4f15-bd41-959b2090444b" parameterType="java.lang.String" resultMap="findCustomerNameAndActiveDateByChannelCodeMap_fc7fdaa9-9a7d-410c-8b44-4420e59206cb">
+    SELECT t1.customer_name, t2.active_from_date
+    FROM customers AS t1
+    JOIN customer_contact_channels AS t2
+    ON t1.customer_id = t2.customer_id
+    WHERE t2.channel_code = #{channelCode}
+  </select>
+</mapper>

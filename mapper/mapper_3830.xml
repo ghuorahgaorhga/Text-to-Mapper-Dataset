@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight4.mapper.AirportsMapper">
+    <select id="findCitiesWithTwoAirports_6b095751-4d9b-4746-9ed6-24cb7d3acfc5" resultType="java.lang.String">
+        SELECT city FROM airports GROUP BY city HAVING count(*) = 2
+    </select>
+</mapper>

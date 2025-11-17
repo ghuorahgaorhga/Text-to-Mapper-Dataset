@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customerdeliveries.mapper.ActualOrdersMapper">
+  <select id="findOrdersByStatus_bc45c893-bd25-4f87-9acd-dd07a98e4dc9" parameterType="java.lang.String" resultType="java.lang.Integer">
+    SELECT actual_order_id
+    FROM actual_orders
+    WHERE order_status_code = #{orderStatusCode}
+  </select>
+</mapper>

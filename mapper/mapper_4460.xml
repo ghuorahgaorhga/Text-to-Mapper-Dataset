@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.singer.mapper.SingerMapper">
+    <select id="selectDistinctSingerNamesBySales_a4c3728d-e68f-4046-a183-ea25a9590e10" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT DISTINCT T1.Name
+        FROM singer AS T1
+        JOIN song AS T2 ON T1.Singer_ID = T2.Singer_ID
+        WHERE T2.Sales &gt; #{sales}
+    </select>
+</mapper>

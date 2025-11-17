@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.racetrack.mapper.TrackMapper">
+    
+    
+    <select id="selectTracksWithHigherThanAverageSeating_1975c018-1b93-413f-a401-c42aa37c7968" resultMap="selectTracksWithHigherThanAverageSeatingMap_ea737ccb-d6b1-431e-a82a-034838653ffb">
+        SELECT name, LOCATION, year_opened
+        FROM track
+        WHERE seating &gt; (SELECT avg(seating) FROM track)
+    </select>
+    
+
+    <resultMap id="selectTracksWithHigherThanAverageSeatingMap_ea737ccb-d6b1-431e-a82a-034838653ffb" type="com.racetrack.entity.TrackEntity">
+        <result column="name" property="name"/>
+        <result column="LOCATION" property="location"/>
+        <result column="year_opened" property="yearOpened"/>
+    </resultMap>
+</mapper>

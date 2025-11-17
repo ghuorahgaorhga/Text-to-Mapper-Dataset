@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cinema.mapper.CinemaMapper">
+    
+    
+    <select id="selectLargestCapacityCinema_50ca942c-fea9-4166-8ee2-1bb008a7dc9e" resultMap="selectLargestCapacityCinemaMap_0e285cdb-e469-4dca-a617-f72fd8a242bb">
+        SELECT name, location 
+        FROM cinema 
+        ORDER BY capacity DESC 
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="selectLargestCapacityCinemaMap_0e285cdb-e469-4dca-a617-f72fd8a242bb" type="com.cinema.entity.CinemaEntity">
+        <result column="name" property="name"/>
+        <result column="location" property="location"/>
+    </resultMap>
+</mapper>

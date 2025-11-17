@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.art1.mapper.PaintingsMapper">
+    
+    
+    <select id="selectLongestWidthPaintingByLocation_7cb30b99-1974-4509-8932-9fe3fd2eeff7" parameterType="java.lang.String" resultMap="selectLongestWidthPaintingByLocationMap_a9d33067-7b97-4974-85ea-c36e56a86afd">
+        SELECT paintingID, height_mm
+        FROM paintings
+        WHERE location = #{location}
+        ORDER BY width_mm DESC
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="selectLongestWidthPaintingByLocationMap_a9d33067-7b97-4974-85ea-c36e56a86afd" type="com.art1.entity.PaintingsEntity">
+        <result column="paintingID" property="paintingID"/>
+        <result column="height_mm" property="heightMm"/>
+    </resultMap>
+</mapper>

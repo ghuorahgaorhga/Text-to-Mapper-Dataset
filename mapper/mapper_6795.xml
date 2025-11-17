@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.videogame.mapper.PlatformMapper">
+    <resultMap id="PlatformWithGamesAndPlayersMap_b8dc01be-759d-4e5d-84dd-d77d2518093b" type="com.videogame.entity.PlatformEntity">
+        <id column="p_id" property="platformId"/>
+        <result column="p_name" property="platformName"/>
+        <collection ofType="com.videogame.entity.GameEntity" property="gameList">
+            <id column="g_id" property="gameId"/>
+            <result column="g_title" property="title"/>
+            <collection ofType="com.videogame.entity.GamePlayerEntity" property="gamePlayerList">
+                <association javaType="com.videogame.entity.PlayerEntity" property="playerEntity">
+                    <id column="pl_id" property="playerId"/>
+                    <result column="pl_name" property="playerName"/>
+                </association>
+            </collection>
+        </collection>
+    </resultMap>
+
+    <select id="findPlatformWithGamesAndPlayers_2a20b451-dbd0-49f0-b6a5-d982e4f7b29e" parameterType="java.lang.Integer" resultMap="PlatformWithGamesAndPlayersMap_b8dc01be-759d-4e5d-84dd-d77d2518093b">
+        SELECT
+            plat.Platform_ID as p_id,
+            plat.Platform_name as p_name,
+            g.Game_ID as g_id,
+            g.Title as g_title,
+            p.Player_ID as pl_id,
+            p.Player_name as pl_name
+        FROM
+            platform plat
+        LEFT JOIN game g ON plat.Platform_ID = g.Platform_ID
+        LEFT JOIN game_player gp ON g.Game_ID = gp.Game_ID
+        LEFT JOIN player p ON gp.Player_ID = p.Player_ID
+        WHERE
+            plat.Platform_ID = #{platformId}
+    </select>
+</mapper>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.insuranceandeclaims.mapper.ClaimHeadersEntityMapper">
+    <resultMap id="ClaimHeaderWithPolicyAndCustomerMap_c2a6da35-a66c-4e47-bfd8-f4574d0e1de7" type="com.insuranceandeclaims.entity.ClaimHeadersEntity">
+        <id column="claim_header_id" property="claimHeaderId"/>
+        <result column="claim_status_code" property="claimStatusCode"/>
+        <result column="claim_type_code" property="claimTypeCode"/>
+        <result column="date_of_claim" property="dateOfClaim"/>
+        <result column="amount_claimed" property="amountClaimed"/>
+        <association javaType="com.insuranceandeclaims.entity.PoliciesEntity" property="policiesEntity">
+            <id column="policy_id" property="policyId"/>
+            <result column="policy_type_code" property="policyTypeCode"/>
+            <association javaType="com.insuranceandeclaims.entity.CustomersEntity" property="customersEntity">
+                <id column="customer_id" property="customerId"/>
+                <result column="customer_details" property="customerDetails"/>
+            </association>
+        </association>
+    </resultMap>
+
+    <select id="findClaimsByDynamicCriteria_d0ae7286-7587-43a8-b6f0-47a06f9610d0" parameterType="map" resultMap="ClaimHeaderWithPolicyAndCustomerMap_c2a6da35-a66c-4e47-bfd8-f4574d0e1de7">
+        SELECT
+            ch.Claim_Header_ID AS claim_header_id,
+            ch.Claim_Status_Code AS claim_status_code,
+            ch.Claim_Type_Code AS claim_type_code,
+            ch.Date_of_Claim AS date_of_claim,
+            ch.Amount_Claimed AS amount_claimed,
+            p.Policy_ID AS policy_id,
+            p.Policy_Type_Code AS policy_type_code,
+            c.Customer_ID AS customer_id,
+            c.Customer_Details AS customer_details
+        FROM Claim_Headers ch
+        JOIN Policies p ON ch.Policy_ID = p.Policy_ID
+        JOIN Customers c ON p.Customer_ID = c.Customer_ID
+        <where>
+            <if test="claimStatusCode != null and claimStatusCode != ''">
+                AND ch.Claim_Status_Code = #{claimStatusCode}
+            </if>
+            <if test="claimTypeCode != null and claimTypeCode != ''">
+                AND ch.Claim_Type_Code = #{claimTypeCode}
+            </if>
+            <if test="minAmountClaimed != null">
+                AND ch.Amount_Claimed &gt;= #{minAmountClaimed}
+            </if>
+            <if test="customerDetails != null and customerDetails != ''">
+                AND c.Customer_Details LIKE #{customerDetails}
+            </if>
+        </where>
+    </select>
+</mapper>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.electionrepresentative.mapper.RepresentativeMapper">
+    <resultMap id="RepresentativeWithElectionsResultMap_68b42e6d-130b-469f-b4e4-405d9e21d76b" type="com.electionrepresentative.entity.RepresentativeEntity">
+        <id column="rep_id" property="representativeId"/>
+        <result column="rep_name" property="name"/>
+        <result column="rep_state" property="state"/>
+        <result column="rep_party" property="party"/>
+        <result column="rep_lifespan" property="lifespan"/>
+        <association javaType="com.electionrepresentative.entity.ElectionEntity" property="electionEntity">
+            <id column="election_id" property="electionId"/>
+            <result column="rep_id" property="representativeId"/>
+            <result column="election_date" property="date"/>
+            <result column="election_votes" property="votes"/>
+            <result column="election_vote_percent" property="votePercent"/>
+        </association>
+    </resultMap>
+
+    <select id="findRepresentativesWithElectionsByStates_7b3ba324-bf08-4267-9d73-4db85458de2b" parameterType="java.util.List" resultMap="RepresentativeWithElectionsResultMap_68b42e6d-130b-469f-b4e4-405d9e21d76b">
+        SELECT
+            r.Representative_ID as rep_id, 
+            r.Name as rep_name, 
+            r.State as rep_state, 
+            r.Party as rep_party, 
+            r.Lifespan as rep_lifespan,
+            e.Election_ID as election_id,
+            e.Date as election_date,
+            e.Votes as election_votes,
+            e.Vote_Percent as election_vote_percent
+        FROM 
+            representative r
+        LEFT JOIN 
+            election e ON r.Representative_ID = e.Representative_ID
+        WHERE
+            r.State IN
+            <foreach close=")" collection="list" item="state" open="(" separator=",">
+                #{state}
+            </foreach>
+        ORDER BY r.Name, e.Date DESC
+    </select>
+</mapper>

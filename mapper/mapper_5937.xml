@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.themegallery.mapper.ExhibitionEntityMapper">
+    <resultMap id="ExhibitionWithRecordsResultMap_318dea2f-01d7-42d4-b4ae-111e15344953" type="com.themegallery.entity.ExhibitionEntity">
+        <id column="exhibition_id" property="exhibitionId"/>
+        <result column="theme" property="theme"/>
+        <collection ofType="com.themegallery.entity.ExhibitionRecordEntity" property="exhibitionRecordList">
+            <result column="record_date" property="date"/>
+            <result column="attendance" property="attendance"/>
+        </collection>
+    </resultMap>
+
+    <select id="findPopularExhibitions_8c3f4501-8ecc-4d1a-93ed-a33f61f7834c" parameterType="java.lang.Integer" resultMap="ExhibitionWithRecordsResultMap_318dea2f-01d7-42d4-b4ae-111e15344953">
+        SELECT 
+            e.Exhibition_ID as exhibition_id,
+            e.Theme as theme,
+            er.Date as record_date,
+            er.Attendance as attendance
+        FROM 
+            exhibition e
+        JOIN 
+            exhibition_record er ON e.Exhibition_ID = er.Exhibition_ID
+        WHERE e.Exhibition_ID IN (
+            SELECT Exhibition_ID 
+            FROM exhibition_record
+            GROUP BY Exhibition_ID
+            HAVING AVG(Attendance) &gt;= #{minAverageAttendance}
+        )
+    </select>
+</mapper>

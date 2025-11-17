@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.performanceattendance.mapper.MemberAttendanceMapper">
+    <resultMap id="FullAttendanceDetailsResultMap_550df879-fc2d-482e-9286-b9b7ebba2d0d" type="com.performanceattendance.entity.MemberAttendanceEntity">
+        <result column="ma_num_of_pieces" property="numOfPieces"/>
+        <association javaType="com.performanceattendance.entity.MemberEntity" property="memberEntity">
+            <id column="m_member_id" property="memberId"/>
+            <result column="m_name" property="name"/>
+            <result column="m_nationality" property="nationality"/>
+        </association>
+        <association javaType="com.performanceattendance.entity.PerformanceEntity" property="performanceEntity">
+            <id column="p_performance_id" property="performanceId"/>
+            <result column="p_host" property="host"/>
+            <result column="p_date" property="date"/>
+        </association>
+    </resultMap>
+
+    <select id="searchAttendanceRecords_fae40fd5-a478-4cf3-9b85-c5cf9af973e1" parameterType="map" resultMap="FullAttendanceDetailsResultMap_550df879-fc2d-482e-9286-b9b7ebba2d0d">
+        SELECT 
+            ma.Num_of_Pieces as ma_num_of_pieces,
+            m.Member_ID as m_member_id,
+            m.Name as m_name,
+            m.Nationality as m_nationality,
+            p.Performance_ID as p_performance_id,
+            p.Host as p_host,
+            p.Date as p_date
+        FROM member_attendance ma
+        JOIN member m ON ma.Member_ID = m.Member_ID
+        JOIN performance p ON ma.Performance_ID = p.Performance_ID
+        <where>
+            <if test="memberIdList != null and !memberIdList.isEmpty()">
+                m.Member_ID IN
+                <foreach close=")" collection="memberIdList" item="id" open="(" separator=",">
+                    #{id}
+                </foreach>
+            </if>
+            <if test="minPieces != null">
+                AND ma.Num_of_Pieces &gt;= #{minPieces}
+            </if>
+        </where>
+    </select>
+</mapper>

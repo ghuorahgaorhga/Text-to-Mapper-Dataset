@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bbcchannels.mapper.ChannelMapper">
+    
+    
+    <select id="findChannelsNotDirectedBy_9d479fc6-604b-4e9f-a5a4-1ab8bd69f44b" parameterType="java.lang.String" resultMap="findChannelsNotDirectedByMap_34248e4a-a632-4a05-a430-437a2e3f73df">
+        SELECT t1.name, t1.channel_id
+        FROM channel AS t1
+        JOIN director_admin AS t2 ON t1.channel_id = t2.channel_id
+        JOIN director AS t3 ON t2.director_id = t3.director_id
+        WHERE t3.name != #{directorName}
+    </select>
+    
+
+    <resultMap id="findChannelsNotDirectedByMap_34248e4a-a632-4a05-a430-437a2e3f73df" type="com.bbcchannels.entity.ChannelEntity">
+        <result column="name" property="name"/>
+        <result column="channel_id" property="channelId"/>
+    </resultMap>
+</mapper>

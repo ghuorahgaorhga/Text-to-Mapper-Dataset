@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.regionbuilding.mapper.BuildingMapper">
+    <select id="selectNumberOfStoriesByRegionName_b8196aff-2492-48f3-900c-f18bf14a26c9" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT T1.Number_of_Stories
+        FROM building AS T1
+        JOIN region AS T2 ON T1.Region_ID = T2.Region_ID
+        WHERE T2.Name = #{name}
+    </select>
+</mapper>

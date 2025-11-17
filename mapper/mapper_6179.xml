@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gascompany.mapper.CompanyMapper">
+    <resultMap id="CompanyWithStationsResultMap_a9fe4534-19a1-4bba-be5c-e704164acdb8" type="com.gascompany.entity.CompanyEntity">
+        <id column="c_company_id" property="companyId"/>
+        <result column="c_company" property="company"/>
+        <collection ofType="com.gascompany.entity.StationCompanyEntity" property="stationCompanyList">
+            <result column="sc_station_id" property="stationId"/>
+            <association javaType="com.gascompany.entity.GasStationEntity" property="gasStationEntity">
+                <id column="gs_station_id" property="stationId"/>
+                <result column="gs_location" property="location"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="getCompaniesAndStationsByIds_37f7bb8e-c631-4015-bb70-c0c0d8243ae6" parameterType="java.util.List" resultMap="CompanyWithStationsResultMap_a9fe4534-19a1-4bba-be5c-e704164acdb8">
+        SELECT
+            c.Company_ID as c_company_id, c.Company as c_company,
+            sc.Station_ID as sc_station_id,
+            gs.Station_ID as gs_station_id, gs.Location as gs_location
+        FROM
+            company c
+        LEFT JOIN station_company sc ON c.Company_ID = sc.Company_ID
+        LEFT JOIN gas_station gs ON sc.Station_ID = gs.Station_ID
+        WHERE c.Company_ID IN
+        <foreach close=")" collection="list" item="id" open="(" separator=",">
+            #{id}
+        </foreach>
+        ORDER BY c.Company_ID, gs.Location
+    </select>
+</mapper>

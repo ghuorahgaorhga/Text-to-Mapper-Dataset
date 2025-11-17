@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bikeracing.mapper.CyclistsOwnBikesMapper">
+	
+    
+	<select id="countBikesPerCyclist_6ad777d5-42b0-464e-827a-2750a2717050" resultMap="countBikesPerCyclistMap_ffcd8348-6aad-4f65-8775-d59b88d92425">
+        SELECT cyclist_id, COUNT(*)
+        FROM cyclists_own_bikes
+        GROUP BY cyclist_id
+        ORDER BY cyclist_id
+    </select>
+	
+
+	<resultMap id="countBikesPerCyclistMap_ffcd8348-6aad-4f65-8775-d59b88d92425" type="java.util.Map">
+		<result column="cyclist_id" property="cyclistId"/>
+		<result column="COUNT(*)" property="bikeCount"/>
+	</resultMap>
+</mapper>

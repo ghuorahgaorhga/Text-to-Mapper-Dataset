@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.productsgencharacteristics.mapper.ProductsMapper">
+    <select id="findProductsByColorAndUnitOfMeasure_8630f065-f0a9-4f31-aad4-c0b3374c0cb5" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT t1.product_name 
+        FROM products AS t1 
+        JOIN ref_product_categories AS t2 ON t1.product_category_code = t2.product_category_code 
+        JOIN ref_colors AS t3 ON t1.color_code = t3.color_code 
+        WHERE t3.color_description = #{colorDescription} 
+        AND t2.unit_of_measure != #{unitOfMeasure}
+    </select>
+</mapper>

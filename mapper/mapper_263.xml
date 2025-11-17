@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.allergy1.mapper.StudentMapper">
+    <select id="selectDistinctCityCode_da83b8a3-6029-482e-a5d6-66f0df08bc3b" resultType="java.lang.String">
+        SELECT DISTINCT city_code FROM Student
+    </select>
+</mapper>

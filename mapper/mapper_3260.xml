@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customercomplaints.mapper.CustomersMapper">
+  <select id="getStateWithMostCustomers_217fc0b1-f389-4f60-89e8-820cd4720b48" resultType="java.lang.String">
+    SELECT state FROM customers
+    GROUP BY state
+    ORDER BY count(*) DESC
+    LIMIT 1
+  </select>
+</mapper>

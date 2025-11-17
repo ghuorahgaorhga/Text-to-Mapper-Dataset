@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customercomplaints.mapper.CustomersMapper">
+    
+
+    
+    <select id="selectCustomersWithoutComplaints_45793331-f021-4700-85cc-08f729132ea3" resultMap="selectCustomersWithoutComplaintsMap_34f3c820-372f-4666-ac11-86fea97cd3ab">
+        SELECT email_address, phone_number
+        FROM customers
+        WHERE customer_id NOT IN (SELECT customer_id FROM complaints)
+    </select>
+    
+
+
+    <resultMap id="selectCustomersWithoutComplaintsMap_34f3c820-372f-4666-ac11-86fea97cd3ab" type="com.customercomplaints.entity.CustomersEntity">
+        <result column="email_address" property="emailAddress"/>
+        <result column="phone_number" property="phoneNumber"/>
+    </resultMap>
+</mapper>

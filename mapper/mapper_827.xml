@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.college2.mapper.StudentMapper">
+  <select id="findStudentsNotInBiology_a7ac5e88-15a5-4249-a979-bf94fdddaf36" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT name 
+    FROM student 
+    WHERE id NOT IN (
+      SELECT T1.id 
+      FROM takes AS T1 
+      JOIN course AS T2 ON T1.course_id = T2.course_id 
+      WHERE T2.dept_name = #{deptName}
+    )
+  </select>
+</mapper>

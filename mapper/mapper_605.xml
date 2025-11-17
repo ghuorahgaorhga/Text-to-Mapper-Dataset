@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.matchseason.mapper.MatchSeasonMapper">
+    <select id="getMostCommonPosition_3eead45a-a757-452f-909d-74130ed88ff9" resultType="java.lang.String">
+        SELECT POSITION 
+        FROM match_season 
+        GROUP BY POSITION 
+        ORDER BY count(*) DESC 
+        LIMIT 1
+    </select>
+</mapper>

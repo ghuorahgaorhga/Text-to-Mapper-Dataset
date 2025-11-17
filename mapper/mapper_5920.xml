@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pokerplayer.mapper.PokerPlayerMapper">
+    <resultMap id="PokerPlayerWithPeopleResultMap_26d61222-136b-4df9-8ae6-e3be33bf6f03" type="com.pokerplayer.entity.PokerPlayerEntity">
+        <id column="pp_poker_player_id" property="pokerPlayerId"/>
+        <result column="pp_earnings" property="earnings"/>
+        <association javaType="com.pokerplayer.entity.PeopleEntity" property="peopleEntity">
+            <id column="p_people_id" property="peopleId"/>
+            <result column="p_name" property="name"/>
+        </association>
+    </resultMap>
+
+    <select id="searchPlayersByNameSubstring_07bbb6cf-7c2c-4001-8fa4-15a7035e519c" parameterType="java.lang.String" resultMap="PokerPlayerWithPeopleResultMap_26d61222-136b-4df9-8ae6-e3be33bf6f03">
+        SELECT
+            T1.Poker_Player_ID as pp_poker_player_id,
+            T1.Earnings as pp_earnings,
+            T2.People_ID as p_people_id,
+            T2.Name as p_name
+        FROM
+            poker_player T1
+        JOIN
+            people T2 ON T1.People_ID = T2.People_ID
+        <if test="_parameter != null and _parameter != ''">
+           WHERE T2.Name LIKE '%' || #{value} || '%'
+        </if>
+    </select>
+</mapper>

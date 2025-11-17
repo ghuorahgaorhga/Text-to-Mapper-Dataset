@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bike1.mapper.BikeMapper">
+	
+        
+	<select id="selectStationWithAvgDuration_65227c81-26f1-4260-8622-22f0885fee5a" resultMap="selectStationWithAvgDurationMap_b6dba002-bf40-4a8f-8240-94464a73044d">
+            SELECT 
+                T1.name,
+                T1.long,
+                AVG(T2.duration) 
+            FROM 
+                station AS T1 
+            JOIN 
+                trip AS T2 
+            ON 
+                T1.id = T2.start_station_id 
+            GROUP BY 
+                T2.start_station_id
+        </select>
+	
+    
+	<resultMap id="selectStationWithAvgDurationMap_b6dba002-bf40-4a8f-8240-94464a73044d" type="java.util.Map">
+		<result column="name" property="name"/>
+		<result column="long" property="lng"/>
+		<result column="AVG(T2.duration)" property="avgDuration"/>
+	</resultMap>
+</mapper>

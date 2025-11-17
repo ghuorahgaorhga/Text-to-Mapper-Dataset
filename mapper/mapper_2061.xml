@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hr1.mapper.EmployeeMapper">
+	
+
+  
+	<select id="getDepartmentEmployeeCount_e74bf892-f68a-449f-849b-8d66cb867273" resultMap="getDepartmentEmployeeCountMap_17e16490-e223-4b0c-a1aa-e13bd95371c8">
+    SELECT department_name, COUNT(*)
+    FROM employees AS T1
+    JOIN departments AS T2 ON T1.department_id = T2.department_id
+    GROUP BY department_name
+  </select>
+	
+
+
+	<resultMap id="getDepartmentEmployeeCountMap_17e16490-e223-4b0c-a1aa-e13bd95371c8" type="java.util.Map">
+		<result column="department_name" property="department_name"/>
+		<result column="COUNT(*)" property="employee_count"/>
+	</resultMap>
+</mapper>

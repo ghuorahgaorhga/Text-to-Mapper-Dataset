@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music4.mapper.VolumeMapper">
+    <resultMap id="VolumeResultMap_6cbf6e41-b6e5-4beb-8d20-1ed727255fa8" type="com.music4.entity.VolumeEntity">
+        <id column="Volume_ID" property="volumeId"/>
+        <result column="Volume_Issue" property="volumeIssue"/>
+        <result column="Issue_Date" property="issueDate"/>
+        <result column="Weeks_on_Top" property="weeksOnTop"/>
+        <result column="Song" property="song"/>
+    </resultMap>
+
+    <select id="findVolumesBySearchMode_60545be9-4b44-43f1-8940-6c884348969d" parameterType="map" resultMap="VolumeResultMap_6cbf6e41-b6e5-4beb-8d20-1ed727255fa8">
+        SELECT Volume_ID, Volume_Issue, Issue_Date, Weeks_on_Top, Song FROM volume
+        <where>
+            <choose>
+                <when test="searchMode == 'bySong' and songTitle != null">
+                    Song LIKE '%' || #{songTitle} || '%'
+                </when>
+                <when test="searchMode == 'byDate' and issueDate != null">
+                    Issue_Date = #{issueDate}
+                </when>
+                <otherwise>
+                    <if test="minWeeks != null">
+                        Weeks_on_Top &gt;= #{minWeeks}
+                    </if>
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

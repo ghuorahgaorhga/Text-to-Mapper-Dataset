@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.assetsmaintenance.mapper.ThirdPartyCompaniesMapper">
+	
+    
+	<select id="countAssetsByCompany_daf27bf2-aa78-4ec1-ba1e-b8d3990ddc40" resultMap="countAssetsByCompanyMap_d6d5d974-dbf8-46d8-b984-b3b58daf8942">
+        SELECT count(*), T1.company_id
+        FROM Third_Party_Companies AS T1 
+        JOIN Assets AS T2 ON T1.company_id = T2.supplier_company_id 
+        GROUP BY T1.company_id
+    </select>
+	
+
+	<resultMap id="countAssetsByCompanyMap_d6d5d974-dbf8-46d8-b984-b3b58daf8942" type="java.util.Map">
+		<result column="count(*)" property="assetCount"/>
+		<result column="company_id" property="companyId"/>
+	</resultMap>
+</mapper>

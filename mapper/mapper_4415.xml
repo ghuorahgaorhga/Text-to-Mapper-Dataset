@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dogkennels.mapper.ProfessionalsMapper">
+    
+    
+    <select id="selectProfessionalsWithAtLeastTwoTreatments_30f184cb-52de-42d7-8ab8-f2645ff2f22b" resultMap="selectProfessionalsWithAtLeastTwoTreatmentsMap_4cc40c1d-76d1-4ef8-8cb9-ff1f68d363d6">
+        SELECT T1.professional_id, T1.role_code, T1.first_name
+        FROM Professionals AS T1
+        JOIN Treatments AS T2 ON T1.professional_id = T2.professional_id
+        GROUP BY T1.professional_id
+        HAVING count(*) &gt;= 2
+    </select>
+    
+
+    <resultMap id="selectProfessionalsWithAtLeastTwoTreatmentsMap_4cc40c1d-76d1-4ef8-8cb9-ff1f68d363d6" type="com.dogkennels.entity.ProfessionalsEntity">
+        <result column="professional_id" property="professionalId"/>
+        <result column="role_code" property="roleCode"/>
+        <result column="first_name" property="firstName"/>
+    </resultMap>
+</mapper>

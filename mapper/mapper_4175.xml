@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.battledeath.mapper.DeathMapper">
+	
+  
+	<select id="getMaxAndMinDeathToll_a23d5ffd-2d25-48c8-ae0c-2cbfc046139f" resultMap="getMaxAndMinDeathTollMap_39d7afc2-90ac-42e3-b7d7-58b41f44bea1">
+    SELECT max(killed), min(killed) FROM death
+  </select>
+	
+
+	<resultMap id="getMaxAndMinDeathTollMap_39d7afc2-90ac-42e3-b7d7-58b41f44bea1" type="java.util.Map">
+		<result column="max(killed)" property="maxKilled"/>
+		<result column="min(killed)" property="minKilled"/>
+	</resultMap>
+</mapper>

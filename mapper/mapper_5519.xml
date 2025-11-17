@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.planet1.mapper.PackageMapper">
+    
+  
+    <select id="selectPackagesByWeightRange_db96e9b4-0ef2-4980-8dae-9cb676745145" parameterType="java.util.Map" resultMap="selectPackagesByWeightRangeMap_47156d12-7b8f-469d-bb01-e469171f2910">
+    SELECT PackageNumber, Weight FROM PACKAGE WHERE Weight BETWEEN #{minWeight} AND #{maxWeight}
+  </select>
+    
+
+    <resultMap id="selectPackagesByWeightRangeMap_47156d12-7b8f-469d-bb01-e469171f2910" type="com.planet1.entity.PackageEntity">
+        <result column="PackageNumber" property="packageNumber"/>
+        <result column="Weight" property="weight"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.network1.mapper.HighSchoolerMapper">
+	
+    
+	<select id="selectHighschoolersWithLikes_181e6341-6947-4d37-ad9a-f94d5ef2da41" resultMap="selectHighschoolersWithLikesMap_466ac5a5-2f7e-4f12-b4b6-f604af1556b7">
+        SELECT T2.name, count(*)
+        FROM Likes AS T1
+        JOIN Highschooler AS T2 ON T1.student_id = T2.id
+        GROUP BY T1.student_id
+    </select>
+	
+
+	<resultMap id="selectHighschoolersWithLikesMap_466ac5a5-2f7e-4f12-b4b6-f604af1556b7" type="java.util.Map">
+		<result column="name" property="name"/>
+		<result column="count(*)" property="likeCount"/>
+	</resultMap>
+</mapper>

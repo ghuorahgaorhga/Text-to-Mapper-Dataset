@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.companyoffice.mapper.BuildingsEntityMapper">
+    <resultMap id="BuildingWithCompaniesResultMap_16e22c56-57f8-4930-98b1-187037079540" type="com.companyoffice.entity.BuildingsEntity">
+        <id column="b_id" property="id"/>
+        <result column="b_name" property="name"/>
+        <result column="b_city" property="city"/>
+        <result column="b_height" property="height"/>
+        <result column="b_stories" property="stories"/>
+        <collection ofType="com.companyoffice.entity.OfficeLocationsEntity" property="officeLocationsList">
+            <association javaType="com.companyoffice.entity.CompaniesEntity" property="companiesEntity">
+                 <id column="c_id" property="id"/>
+                 <result column="c_name" property="name"/>
+                 <result column="c_industry" property="industry"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findBuildingsWithDynamicSorting_134d3ec2-0868-4b40-ae1c-26d490ce74b6" parameterType="map" resultMap="BuildingWithCompaniesResultMap_16e22c56-57f8-4930-98b1-187037079540">
+        SELECT
+            b.id as b_id, b.name as b_name, b.City as b_city, b.Height as b_height, b.Stories as b_stories,
+            c.id as c_id, c.name as c_name, c.Industry as c_industry
+        FROM buildings b
+        LEFT JOIN Office_locations ol ON b.id = ol.building_id
+        LEFT JOIN Companies c ON ol.company_id = c.id
+        <where>
+            <if test="city != null and city != ''">
+                b.City = #{city}
+            </if>
+        </where>
+        ORDER BY
+        <choose>
+            <when test="'height'.equalsIgnoreCase(sortBy)">
+                b.Height
+            </when>
+            <when test="'stories'.equalsIgnoreCase(sortBy)">
+                b.Stories
+            </when>
+            <otherwise>
+                b.name
+            </otherwise>
+        </choose>
+        <if test="'DESC'.equalsIgnoreCase(sortOrder)">
+            DESC
+        </if>
+    </select>
+</mapper>

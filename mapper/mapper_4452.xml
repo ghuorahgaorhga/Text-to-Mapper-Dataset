@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.singer.mapper.SingerMapper">
+    <select id="getSingersNotFromCountry_1d7c7033-c284-4f6d-8863-1249086ae4ae" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT Name 
+        FROM singer 
+        WHERE Citizenship != #{citizenship}
+    </select>
+</mapper>

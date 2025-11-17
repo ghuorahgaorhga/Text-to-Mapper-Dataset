@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoctrackingdb.mapper.RefLocationsMapper">
+    <select id="getLocationCodeByCountry_c959e691-8d5d-428f-ab5b-64e09f93f704" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT location_code 
+        FROM Ref_locations 
+        WHERE location_name = #{locationName}
+    </select>
+</mapper>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.culturecompany.mapper.MovieMapper">
+    <resultMap id="MovieWithCompanyResultMap_831c1dcc-64aa-47c9-8c12-88018f6220f0" type="com.culturecompany.entity.MovieEntity">
+        <id column="m_movie_id" property="movieId"/>
+        <result column="m_title" property="title"/>
+        <result column="m_year" property="year"/>
+        <result column="m_director" property="director"/>
+        <result column="m_budget_million" property="budgetMillion"/>
+        <association javaType="com.culturecompany.entity.CultureCompanyEntity" property="cultureCompanyEntity">
+            <result column="cc_company_name" property="companyName"/>
+            <result column="cc_type" property="type"/>
+            <result column="cc_incorporated_in" property="incorporatedIn"/>
+        </association>
+    </resultMap>
+
+    <select id="findMoviesByDirectorAndBudget_7668b595-ed82-42a1-8731-102574dd75a3" parameterType="map" resultMap="MovieWithCompanyResultMap_831c1dcc-64aa-47c9-8c12-88018f6220f0">
+        SELECT
+            m.movie_id as m_movie_id,
+            m.Title as m_title,
+            m.Year as m_year,
+            m.Director as m_director,
+            m.Budget_million as m_budget_million,
+            cc.Company_name as cc_company_name,
+            cc.Type as cc_type,
+            cc.Incorporated_in as cc_incorporated_in
+        FROM
+            movie m
+        JOIN
+            culture_company cc ON m.movie_id = cc.movie_id
+        <where>
+            <if test="director != null and director != ''">
+                m.Director = #{director}
+            </if>
+            <if test="minBudget != null">
+                AND m.Budget_million &gt;= #{minBudget}
+            </if>
+        </where>
+    </select>
+</mapper>

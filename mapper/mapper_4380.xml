@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.network1.dao.HighschoolerMapper">
+    <select id="countHighschoolers_851d75d4-0038-4987-b6ad-2aaa1fd1880a" resultType="java.lang.Integer">
+        SELECT count(*) FROM Highschooler
+    </select>
+</mapper>

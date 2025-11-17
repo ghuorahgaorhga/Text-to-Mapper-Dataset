@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.elearning.mapper.CoursesMapper">
+	
+    
+	<select id="getCoursesAndEnrolmentCount_343efab1-1b99-4a2f-a91a-1e04375e1124" resultMap="getCoursesAndEnrolmentCountMap_6671aafb-efed-43bf-b55c-6ea3e896a339">
+        SELECT T1.course_name, COUNT(*)
+        FROM Courses AS T1
+        JOIN Student_Course_Enrolment AS T2
+        ON T1.course_id = T2.course_id
+        GROUP BY T1.course_name
+    </select>
+	
+
+	<resultMap id="getCoursesAndEnrolmentCountMap_6671aafb-efed-43bf-b55c-6ea3e896a339" type="java.util.Map">
+		<result column="course_name" property="courseName"/>
+		<result column="COUNT(*)" property="enrolmentCount"/>
+	</resultMap>
+</mapper>

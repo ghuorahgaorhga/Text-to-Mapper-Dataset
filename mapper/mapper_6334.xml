@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.loan1.mapper.BankEntityMapper">
+    <resultMap id="BankWithCustomersResultMap_be6d1bde-306b-411a-a873-8f984b9b296a" type="com.loan1.entity.BankEntity">
+        <id column="b_branch_id" property="branchId"/>
+        <result column="b_bname" property="bname"/>
+        <result column="b_city" property="city"/>
+        <collection ofType="com.loan1.entity.CustomerEntity" property="customerEntity">
+            <id column="c_cust_id" property="custId"/>
+            <result column="c_cust_name" property="custName"/>
+            <result column="c_acc_bal" property="accBal"/>
+        </collection>
+    </resultMap>
+
+    <select id="findBankWithCustomers_3a385aa8-7c25-45da-8193-94fd55573423" parameterType="map" resultMap="BankWithCustomersResultMap_be6d1bde-306b-411a-a873-8f984b9b296a">
+        SELECT
+            b.branch_ID as b_branch_id, b.bname as b_bname, b.city as b_city,
+            c.cust_ID as c_cust_id, c.cust_name as c_cust_name, c.acc_bal as c_acc_bal
+        FROM
+            bank b
+        LEFT JOIN
+            customer c ON b.branch_ID = c.branch_ID
+        <where>
+            <if test="bname != null and bname != ''">
+                b.bname = #{bname}
+            </if>
+            <if test="city != null and city != ''">
+                AND b.city = #{city}
+            </if>
+        </where>
+    </select>
+</mapper>

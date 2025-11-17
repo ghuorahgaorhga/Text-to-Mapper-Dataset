@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.courseteach.mapper.TeacherMapper">
+    <select id="findTeachersWithDynamicSort_bf15dc80-12d2-4860-adab-3edd0d3e48da" parameterType="map" resultType="com.courseteach.entity.TeacherEntity">
+        SELECT Teacher_ID, Name, Age, Hometown FROM teacher
+        <where>
+            <if test="hometown != null and hometown != ''">
+                Hometown = #{hometown}
+            </if>
+        </where>
+        <choose>
+            <when test="sortField == 'name'">
+                ORDER BY Name
+            </when>
+            <when test="sortField == 'age'">
+                ORDER BY Age DESC
+            </when>
+            <otherwise>
+                ORDER BY Teacher_ID ASC
+            </otherwise>
+        </choose>
+    </select>
+</mapper>

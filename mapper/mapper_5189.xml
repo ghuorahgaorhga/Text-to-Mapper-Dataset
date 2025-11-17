@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.art1.mapper.PaintingsMapper">
+    <select id="findLocationsWithPaintingsOutsideYears_5ed35797-3253-4696-a1d8-df97eff73705" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT DISTINCT LOCATION
+        FROM paintings
+        WHERE YEAR &lt; #{yearBefore}
+        INTERSECT
+        SELECT DISTINCT LOCATION
+        FROM paintings
+        WHERE YEAR &gt; #{yearAfter}
+    </select>
+</mapper>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoccontrolsystems.mapper.DraftCopiesMapper">
+	
+
+  
+	<select id="getDocumentWithMostDraftCopies_272e51bf-a790-4079-beec-f859bf22c976" resultMap="getDocumentWithMostDraftCopiesMap_64e8002e-f5db-4f1c-a0a4-18939e531ed9">
+    SELECT document_id, COUNT(copy_number)
+    FROM Draft_Copies 
+    GROUP BY document_id 
+    ORDER BY COUNT(copy_number) DESC
+    LIMIT 1
+  </select>
+	
+
+
+	<resultMap id="getDocumentWithMostDraftCopiesMap_64e8002e-f5db-4f1c-a0a4-18939e531ed9" type="java.util.Map">
+		<result column="document_id" property="documentId"/>
+		<result column="COUNT(copy_number)" property="draftCopiesCount"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hospital1.mapper.DepartmentMapper">
+    <select id="selectHeadWithLeastEmployees_f805248c-7555-4ddb-994e-7937f8e3c781" resultType="java.lang.Integer">
+        SELECT head
+        FROM department
+        GROUP BY departmentID
+        ORDER BY count(departmentID)
+        LIMIT 1;
+    </select>
+</mapper>

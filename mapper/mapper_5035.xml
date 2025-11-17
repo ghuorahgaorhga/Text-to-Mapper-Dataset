@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.aan1.mapper.CitationMapper">
+    <select id="countCitationsForPaper_2d348be5-726f-496b-8d7f-26f182a0310f" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT count(*) FROM Citation WHERE paper_id = #{paperId}
+    </select>
+</mapper>

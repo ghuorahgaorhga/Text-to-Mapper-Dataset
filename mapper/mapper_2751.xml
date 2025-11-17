@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.localgovtandlot.mapper.ServicesMapper">
+  <select id="getDistinctServiceTypesByOrganizationDetail_d6f61457-ab77-46fc-9789-5134acb9a22c" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT DISTINCT T1.service_type_code
+    FROM services AS T1
+    JOIN organizations AS T2 ON T1.organization_id  =  T2.organization_id
+    WHERE T2.organization_details  =  #{organizationDetails}
+  </select>
+</mapper>

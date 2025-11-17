@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.schoolbus.mapper.DriverEntityMapper">
+    <resultMap id="DriverWithSchoolInfoResultMap_b8fa2144-6de4-417f-bf02-e0226481e6e7" type="com.schoolbus.entity.DriverEntity">
+        <id column="driver_id" property="driverId"/>
+        <result column="driver_name" property="name"/>
+        <result column="driver_age" property="age"/>
+        <result column="driver_party" property="party"/>
+        <association javaType="com.schoolbus.entity.SchoolBusEntity" property="schoolBusEntity">
+            <result column="years_working" property="yearsWorking"/>
+            <result column="if_full_time" property="ifFullTime"/>
+            <association javaType="com.schoolbus.entity.SchoolEntity" property="schoolEntity">
+                <id column="school_id" property="schoolId"/>
+                <result column="school_name" property="school"/>
+                <result column="school_location" property="location"/>
+            </association>
+        </association>
+    </resultMap>
+
+    <select id="findDriversByCriteria_b1e474e5-313f-49e9-a672-093b5cd27835" parameterType="map" resultMap="DriverWithSchoolInfoResultMap_b8fa2144-6de4-417f-bf02-e0226481e6e7">
+        SELECT
+            d.Driver_ID as driver_id,
+            d.Name as driver_name,
+            d.Age as driver_age,
+            d.Party as driver_party,
+            sb.Years_Working as years_working,
+            sb.If_full_time as if_full_time,
+            s.School_ID as school_id,
+            s.School as school_name,
+            s.Location as school_location
+        FROM
+            driver d
+        JOIN school_bus sb ON d.Driver_ID = sb.Driver_ID
+        JOIN school s ON sb.School_ID = s.School_ID
+        <where>
+            <if test="party != null and party != ''">
+                d.Party = #{party}
+            </if>
+            <if test="minYearsWorking != null">
+                AND sb.Years_Working &gt;= #{minYearsWorking}
+            </if>
+            <if test="isFullTime != null">
+                AND sb.If_full_time = #{isFullTime}
+            </if>
+        </where>
+        ORDER BY d.Age DESC
+    </select>
+</mapper>

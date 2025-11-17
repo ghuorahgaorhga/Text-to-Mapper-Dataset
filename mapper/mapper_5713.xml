@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.scholar.mapper.PaperMapper">
+    <resultMap id="PaperWithDetailsResultMap_fde02422-e16a-4c20-8bac-d88466383fdd" type="com.scholar.entity.PaperEntity">
+        <id column="p_paperId" property="paperId"/>
+        <result column="p_title" property="title"/>
+        <result column="p_year" property="year"/>
+        <association javaType="com.scholar.entity.VenueEntity" property="venueEntity">
+            <id column="v_venueId" property="venueId"/>
+            <result column="v_venueName" property="venueName"/>
+        </association>
+        <collection ofType="com.scholar.entity.AuthorEntity" property="authorList">
+            <id column="a_authorId" property="authorId"/>
+            <result column="a_authorName" property="authorName"/>
+        </collection>
+        <collection ofType="com.scholar.entity.KeyphraseEntity" property="keyphraseList">
+            <id column="k_keyphraseId" property="keyphraseId"/>
+            <result column="k_keyphraseName" property="keyphraseName"/>
+        </collection>
+    </resultMap>
+
+    <select id="findPapersByCriteria_58f4dedf-3a37-45ff-8d8c-fa61507ff6ff" parameterType="map" resultMap="PaperWithDetailsResultMap_fde02422-e16a-4c20-8bac-d88466383fdd">
+        SELECT
+            p.paperId as p_paperId, p.title as p_title, p.year as p_year,
+            v.venueId as v_venueId, v.venueName as v_venueName,
+            a.authorId as a_authorId, a.authorName as a_authorName,
+            k.keyphraseId as k_keyphraseId, k.keyphraseName as k_keyphraseName
+        FROM
+            paper p
+        LEFT JOIN venue v ON p.venueId = v.venueId
+        LEFT JOIN writes w ON p.paperId = w.paperId
+        LEFT JOIN author a ON w.authorId = a.authorId
+        LEFT JOIN paperKeyphrase pk ON p.paperId = pk.paperId
+        LEFT JOIN keyphrase k ON pk.keyphraseId = k.keyphraseId
+        <where>
+            p.paperId IN (
+                SELECT p_inner.paperId FROM paper p_inner
+                JOIN paperKeyphrase pk_inner ON p_inner.paperId = pk_inner.paperId
+                <if test="title != null and title != ''">
+                    AND p_inner.title LIKE #{title}
+                </if>
+                <if test="minYear != null">
+                    AND p_inner.year &gt;= #{minYear}
+                </if>
+                <if test="keyphraseIds != null and !keyphraseIds.isEmpty()">
+                    AND pk_inner.keyphraseId IN
+                    <foreach close=")" collection="keyphraseIds" index="index" item="item" open="(" separator=",">
+                        #{item}
+                    </foreach>
+                </if>
+            )
+        </where>
+        ORDER BY p.year DESC, p.title ASC
+    </select>
+</mapper>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.schoolfinance.mapper.SchoolMapper">
+  <resultMap id="getSchoolDetailsMap_3954a45a-8145-4beb-a27b-6b2c2971bdd8" type="com.schoolfinance.entity.SchoolEntity">
+    <result column="School_name" property="schoolName"/>
+    <result column="Mascot" property="mascot"/>
+    <result column="IHSAA_Football_Class" property="iHSAAFootballClass"/>
+  </resultMap>
+  <select id="getSchoolDetails_5aeccc95-73b1-4ceb-be22-cc47572c9d24" parameterType="java.util.Map" resultMap="getSchoolDetailsMap_3954a45a-8145-4beb-a27b-6b2c2971bdd8">
+    SELECT T1.School_name, T1.Mascot, T1.IHSAA_Football_Class
+    FROM school AS T1
+    JOIN budget AS T2 ON T1.school_id = T2.school_id
+    WHERE T2.Budgeted &gt; #{budgeted} OR T2.YEAR &lt; #{year}
+    ORDER BY T2.total_budget_percent_invested, T2.total_budget_percent_budgeted
+  </select>
+</mapper>

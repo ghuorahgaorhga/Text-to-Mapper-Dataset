@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.districtspokesman.mapper.DistrictMapper">
+    
+    
+    <select id="selectDistrictsByAreaOrPopulation_c1e4bc6d-b332-48e6-b1e2-85399eca1120" parameterType="com.districtspokesman.entity.DistrictEntity" resultMap="selectDistrictsByAreaOrPopulationMap_6ecd79dc-9cd6-4017-9345-9407dcdda5de">
+        SELECT district_id, name
+        FROM district
+        WHERE area_km &gt; #{areaKm} OR population &gt; #{population}
+    </select>
+    
+
+    <resultMap id="selectDistrictsByAreaOrPopulationMap_6ecd79dc-9cd6-4017-9345-9407dcdda5de" type="com.districtspokesman.entity.DistrictEntity">
+        <result column="district_id" property="districtId"/>
+        <result column="name" property="name"/>
+    </resultMap>
+</mapper>

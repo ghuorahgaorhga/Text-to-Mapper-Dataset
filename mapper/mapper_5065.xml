@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.conference.mapper.ConferenceMapper">
+    <select id="findYearWithLeastConferences_cff53d3d-bd24-4461-bdd1-4fee333ffbb1" resultType="java.lang.Integer">
+        SELECT YEAR 
+        FROM conference 
+        GROUP BY YEAR 
+        ORDER BY COUNT(*) 
+        LIMIT 1
+    </select>
+</mapper>

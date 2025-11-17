@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.partypeople.mapper.PartyMapper">
+    
+    
+    <select id="selectLatestLeftOfficeMinister_cd48fb57-e43a-4bd4-9ea7-cbc5adca5cf7" resultType="java.lang.String">
+        SELECT minister 
+        FROM party 
+        ORDER BY left_office DESC 
+        LIMIT 1
+    </select>
+</mapper>

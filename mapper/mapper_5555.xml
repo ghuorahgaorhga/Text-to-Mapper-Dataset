@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bookpress.mapper.BookMapper">
+    <select id="selectAllBookTitlesOrderedByReleaseDate_70dee29b-4caa-4d1e-be78-0ae9e120dfaa" resultType="java.lang.String">
+        SELECT title FROM book ORDER BY release_date DESC
+    </select>
+</mapper>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.flight4.mapper.AirportsMapper">
+	
+
+  
+	<select id="findNumberOfRoutesForAirports_19b4b696-c305-4a7f-8b79-e77f349a3608" resultMap="findNumberOfRoutesForAirportsMap_b4f2c3a1-a350-4d9e-b901-f84529f47775">
+    SELECT count(*), T1.name
+    FROM airports AS T1
+    JOIN routes AS T2 ON T1.apid = T2.src_apid
+    GROUP BY T1.name
+    ORDER BY count(*) DESC
+  </select>
+	
+
+
+	<resultMap id="findNumberOfRoutesForAirportsMap_b4f2c3a1-a350-4d9e-b901-f84529f47775" type="java.util.Map">
+		<result column="count(*)" property="routeCount"/>
+		<result column="name" property="name"/>
+	</resultMap>
+</mapper>

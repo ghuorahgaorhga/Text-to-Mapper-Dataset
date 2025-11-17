@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.headphonestore.mapper.StoreMapper">
+    <select id="countDistinctNeighborhoods_8ee56d84-046a-4ace-9943-950fafe6a437" resultType="java.lang.Integer">
+        SELECT count(DISTINCT neighborhood) FROM store
+    </select>
+</mapper>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.formula1.mapper.DriversMapper">
+    
+    
+    <select id="findDriversWithLapTimeMoreThan_90384115-329e-4412-8864-e553c1b058ee" parameterType="java.util.Map" resultMap="findDriversWithLapTimeMoreThanMap_72d63411-7b38-49d4-8a98-a68852ff6449">
+        SELECT DISTINCT T1.driverid , T1.nationality 
+        FROM drivers AS T1 
+        JOIN laptimes AS T2 ON T1.driverid = T2.driverid 
+        WHERE T2.milliseconds &gt; #{milliseconds}
+    </select>
+    
+
+    <resultMap id="findDriversWithLapTimeMoreThanMap_72d63411-7b38-49d4-8a98-a68852ff6449" type="com.formula1.entity.DriversEntity">
+        <result column="driverid" property="driverId"/>
+        <result column="nationality" property="nationality"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.museumvisit.mapper.VisitorMapper">
+    <select id="countVisitorsBelowAge_d9747ee1-9077-48f3-921c-6fb2a84cdb61" parameterType="java.lang.Integer" resultType="java.lang.Integer">
+        SELECT count(*) FROM visitor WHERE age &lt; #{age}
+    </select>
+</mapper>

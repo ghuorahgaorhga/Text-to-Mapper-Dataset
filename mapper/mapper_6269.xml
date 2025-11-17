@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pilotrecord.mapper.PilotEntityMapper">
+    <resultMap id="BasePilotResultMap_519fcd36-4333-41fd-b73b-8fa88b9b75e0" type="com.pilotrecord.entity.PilotEntity">
+        <id column="Pilot_ID" property="pilotId"/>
+        <result column="Pilot_name" property="pilotName"/>
+        <result column="Rank" property="rank"/>
+        <result column="Age" property="age"/>
+        <result column="Nationality" property="nationality"/>
+        <result column="Position" property="position"/>
+        <result column="Join_Year" property="joinYear"/>
+        <result column="Team" property="team"/>
+    </resultMap>
+
+    <select id="findPilotsByCriteria_c412d8f7-b296-418c-b996-ce6aecf70eca" parameterType="map" resultMap="BasePilotResultMap_519fcd36-4333-41fd-b73b-8fa88b9b75e0">
+        SELECT
+            Pilot_ID, Pilot_name, Rank, Age, Nationality, Position, Join_Year, Team
+        FROM
+            pilot
+        <where>
+            <if test="nationality != null and nationality != ''">
+                Nationality = #{nationality}
+            </if>
+            <if test="minAge != null">
+                AND Age &gt;= #{minAge}
+            </if>
+            <if test="team != null and team != ''">
+                AND Team = #{team}
+            </if>
+        </where>
+        ORDER BY Join_Year DESC
+    </select>
+</mapper>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customercomplaints.mapper.CustomersEntityMapper">
+    <resultMap id="CustomerWithComplaintsResultMap_ed0c1bb0-8967-4f28-aa54-21e967b1446e" type="com.customercomplaints.entity.CustomersEntity">
+        <id column="c_customer_id" property="customerId"/>
+        <result column="c_address_line_1" property="addressLine1"/>
+        <result column="c_email_address" property="emailAddress"/>
+        <collection ofType="com.customercomplaints.entity.ComplaintsEntity" property="complaintsList">
+            <id column="co_complaint_id" property="complaintId"/>
+            <result column="co_complaint_status_code" property="complaintStatusCode"/>
+            <result column="co_date_complaint_raised" property="dateComplaintRaised"/>
+        </collection>
+    </resultMap>
+
+    <select id="findCustomersWithComplaintsByIds_f6159784-d213-439b-b5c1-de31a4dfcb97" parameterType="list" resultMap="CustomerWithComplaintsResultMap_ed0c1bb0-8967-4f28-aa54-21e967b1446e">
+        SELECT
+            c.customer_id as c_customer_id,
+            c.address_line_1 as c_address_line_1,
+            c.email_address as c_email_address,
+            co.complaint_id as co_complaint_id,
+            co.complaint_status_code as co_complaint_status_code,
+            co.date_complaint_raised as co_date_complaint_raised
+        FROM
+            Customers c
+        LEFT JOIN
+            Complaints co ON c.customer_id = co.customer_id
+        WHERE c.customer_id IN
+        <foreach close=")" collection="list" item="id" open="(" separator=",">
+            #{id}
+        </foreach>
+    </select>
+</mapper>

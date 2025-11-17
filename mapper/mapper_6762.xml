@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.singcontest.mapper.SongsMapper">
+    <resultMap id="SongResultMap_8c731ed4-56f6-4fcf-92f7-5e14f8165606" type="com.singcontest.entity.SongsEntity">
+        <id column="id" property="id"/>
+        <result column="name" property="name"/>
+        <result column="language" property="language"/>
+        <result column="original_artist" property="originalArtist"/>
+        <result column="english_translation" property="englishTranslation"/>
+    </resultMap>
+
+    <select id="findSongsByDynamicCriteria_ee5709f4-40fe-40c5-a711-aac27502b723" parameterType="map" resultMap="SongResultMap_8c731ed4-56f6-4fcf-92f7-5e14f8165606">
+        SELECT id, name, language, original_artist, english_translation
+        FROM songs
+        <where>
+            <choose>
+                <when test="searchMode == 'strict' and artist != null and language != null">
+                    original_artist = #{artist} AND language = #{language}
+                </when>
+                <when test="searchMode == 'lenient' and (artist != null or language != null)">
+                    <if test="artist != null">
+                        original_artist = #{artist}
+                    </if>
+                    <if test="language != null">
+                        OR language = #{language}
+                    </if>
+                </when>
+                <otherwise>
+                    <if test="artist != null">
+                         original_artist = #{artist}
+                    </if>
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

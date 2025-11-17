@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sakila1.mapper.FilmMapper">
+    
+    
+    <select id="findFilmByRentalRateAndInventoryCount_aa152b8f-c804-4d98-abbf-21324a544d98" parameterType="java.util.Map" resultMap="findFilmByRentalRateAndInventoryCountMap_73ef9420-110a-4eac-8ffa-60a6e616f398">
+        SELECT title, film_id
+        FROM film
+        WHERE rental_rate = #{rentalRate}
+        INTERSECT
+        SELECT T1.title, T1.film_id
+        FROM film AS T1
+        JOIN inventory AS T2 ON T1.film_id = T2.film_id
+        GROUP BY T1.film_id
+        HAVING count(*) &lt; #{inventoryCount}
+    </select>
+    
+
+    <resultMap id="findFilmByRentalRateAndInventoryCountMap_73ef9420-110a-4eac-8ffa-60a6e616f398" type="com.sakila1.entity.FilmEntity">
+        <result column="title" property="title"/>
+        <result column="film_id" property="filmId"/>
+    </resultMap>
+</mapper>

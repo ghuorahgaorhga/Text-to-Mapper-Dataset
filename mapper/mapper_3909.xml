@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.concertsinger.mapper.SingerMapper">
+    
+    
+    <select id="selectYoungestSingerSong_e4dfb354-2f4c-4b7e-baed-f802ecdeb89f" resultMap="selectYoungestSingerSongMap_5d17491c-1ead-410f-98d6-ace309912620">
+        SELECT song_name, song_release_year
+        FROM singer
+        ORDER BY age
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="selectYoungestSingerSongMap_5d17491c-1ead-410f-98d6-ace309912620" type="com.concertsinger.entity.SingerEntity">
+        <result column="song_name" property="songName"/>
+        <result column="song_release_year" property="songReleaseYear"/>
+    </resultMap>
+</mapper>

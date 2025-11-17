@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.carracing.mapper.DriverMapper">
+	
+    
+	<select id="listMakeWithDriverCount_982c8a63-4a9e-4fce-93f4-1fa755923b5c" resultMap="listMakeWithDriverCountMap_2714f53c-145b-4edf-ad27-62903b576ba7">
+        SELECT Make, COUNT(*) FROM driver GROUP BY Make
+    </select>
+	
+
+	<resultMap id="listMakeWithDriverCountMap_2714f53c-145b-4edf-ad27-62903b576ba7" type="java.util.Map">
+		<result column="Make" property="Make"/>
+		<result column="COUNT(*)" property="driverCount"/>
+	</resultMap>
+</mapper>

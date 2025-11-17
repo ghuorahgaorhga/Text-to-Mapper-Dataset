@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vehiclerent.mapper.VehicleMapper">
+	
+  
+	<select id="selectPowertrainCounts_c03a1a58-8781-4b83-b35f-34471d43992a" resultMap="selectPowertrainCountsMap_29af03aa-b15c-4c4a-863e-922488382242">
+    SELECT type_of_powertrain, count(*)
+    FROM vehicles
+    GROUP BY type_of_powertrain
+  </select>
+	
+
+	<resultMap id="selectPowertrainCountsMap_29af03aa-b15c-4c4a-863e-922488382242" type="java.util.Map">
+		<result column="type_of_powertrain" property="typeOfPowerTrain"/>
+		<result column="count(*)" property="vehiclesCount"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credramaworkshopgroups.mapper.CustomerOrdersEntityMapper">
+    <resultMap id="OrderItemWithProductResultMap_572fff82-7f95-4d7d-89be-a29911fd5c99" type="com.credramaworkshopgroups.entity.OrderItemsEntity">
+        <id column="order_item_id" property="orderItemId"/>
+        <result column="order_quantity" property="orderQuantity"/>
+        <association javaType="com.credramaworkshopgroups.entity.ProductsEntity" property="productsEntity">
+            <id column="product_id" property="productId"/>
+            <result column="product_name" property="productName"/>
+            <result column="product_price" property="productPrice"/>
+        </association>
+    </resultMap>
+
+    <resultMap id="CustomerOrderResultMap_45b7e711-3686-45f7-abd7-262caffbfbdb" type="com.credramaworkshopgroups.entity.CustomerOrdersEntity">
+        <id column="order_id" property="orderId"/>
+        <result column="order_date" property="orderDate"/>
+        <association javaType="com.credramaworkshopgroups.entity.CustomersEntity" property="customersEntity">
+            <id column="customer_id" property="customerId"/>
+            <result column="customer_name" property="customerName"/>
+            <result column="customer_email" property="customerEmailAddress"/>
+        </association>
+        <collection ofType="com.credramaworkshopgroups.entity.OrderItemsEntity" property="orderItemsList" resultMap="OrderItemWithProductResultMap_572fff82-7f95-4d7d-89be-a29911fd5c99"/>
+    </resultMap>
+
+    <select id="findOrdersByCustomerAndRegion_8ca29817-35e3-4bf5-a676-0e79d7b67f1c" parameterType="map" resultMap="CustomerOrderResultMap_45b7e711-3686-45f7-abd7-262caffbfbdb">
+        SELECT
+            co.Order_ID as order_id,
+            co.Order_Date as order_date,
+            c.Customer_ID as customer_id,
+            c.Customer_Name as customer_name,
+            c.Customer_Email_Address as customer_email,
+            oi.Order_Item_ID as order_item_id,
+            oi.Order_Quantity as order_quantity,
+            p.Product_ID as product_id,
+            p.Product_Name as product_name,
+            p.Product_Price as product_price
+        FROM
+            Customer_Orders co
+        LEFT JOIN Customers c ON co.Customer_ID = c.Customer_ID
+        LEFT JOIN Stores s ON co.Store_ID = s.Store_ID
+        LEFT JOIN Order_Items oi ON co.Order_ID = oi.Order_ID
+        LEFT JOIN Products p ON oi.Product_ID = p.Product_ID
+        <where>
+            <if test="customerName != null and customerName != ''">
+                c.Customer_Name = #{customerName}
+            </if>
+            <if test="marketingRegionCode != null and marketingRegionCode != ''">
+                AND s.Marketing_Region_Code = #{marketingRegionCode}
+            </if>
+        </where>
+        ORDER BY co.Order_Date DESC
+    </select>
+</mapper>

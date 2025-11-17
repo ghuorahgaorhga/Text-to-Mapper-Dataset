@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.newsreport.mapper.JournalistMapper">
+	
+    
+	<select id="selectAvgAgeAndExperienceByWorkType_e0d7f93e-ad9f-4c15-9cd9-d6aa7ae2432a" resultMap="selectAvgAgeAndExperienceByWorkTypeMap_605a09d8-704a-4870-865e-b399e901657e">
+        SELECT avg(t1.Age), avg(t1.Years_working), t2.Work_Type
+        FROM journalist AS t1 
+        JOIN news_report AS t2 
+        ON t1.journalist_ID = t2.journalist_ID
+        GROUP BY t2.Work_Type
+    </select>
+	
+
+	<resultMap id="selectAvgAgeAndExperienceByWorkTypeMap_605a09d8-704a-4870-865e-b399e901657e" type="java.util.Map">
+		<result column="avg(t1.Age)" property="avgAge"/>
+		<result column="avg(t1.Years_working)" property="avgExperience"/>
+		<result column="Work_Type" property="workType"/>
+	</resultMap>
+</mapper>

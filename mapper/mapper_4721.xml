@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.crestudentsinformationsystems.mapper.RefDetentionTypeMapper">
+    <select id="selectDistinctDetentionDescriptions_1cec55ce-7c6b-4688-a774-4bf4df07f097" resultType="java.lang.String">
+        SELECT distinct(T1.detention_type_description) 
+        FROM Ref_Detention_Type AS T1 
+        JOIN Detention AS T2 
+        ON T1.detention_type_code = T2.detention_type_code
+    </select>
+</mapper>

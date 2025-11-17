@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.trackinggrantsforresearch.mapper.DocumentsMapper">
+    
+    
+    <select id="getSentDatesByGrantAmountAndOrgType_e753ff91-ec1a-4d27-96fb-d5b22c5ec249" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT T1.sent_date 
+        FROM documents AS T1 
+        JOIN Grants AS T2 ON T1.grant_id = T2.grant_id 
+        JOIN Organisations AS T3 ON T2.organisation_id = T3.organisation_id 
+        JOIN organisation_Types AS T4 ON T3.organisation_type = T4.organisation_type 
+        WHERE T2.grant_amount &gt; #{grantAmount} 
+        AND T4.organisation_type_description = #{orgTypeDescription}
+    </select>
+
+</mapper>

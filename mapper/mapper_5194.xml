@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.art1.mapper.ArtistsMapper">
+    
+    
+    <select id="findArtistsWithAtLeastTwoPaintings_8940dea6-bb55-47e9-9e6b-c7e13a7dedac" parameterType="java.lang.Integer" resultMap="findArtistsWithAtLeastTwoPaintingsMap_0c0472bd-3123-4bc3-adf8-915c1553d522">
+        SELECT T1.fname, count(*) as paintingCount
+        FROM artists AS T1
+        JOIN paintings AS T2
+        ON T1.artistID = T2.painterID
+        GROUP BY T2.painterID
+        HAVING count(*) &gt;= #{minPaintingCount}
+    </select>
+    
+
+    <resultMap id="findArtistsWithAtLeastTwoPaintingsMap_0c0472bd-3123-4bc3-adf8-915c1553d522" type="java.util.Map">
+        <result column="fname" property="fname"/>
+        <result column="count(*)" property="paintingCount"/>
+    </resultMap>
+</mapper>

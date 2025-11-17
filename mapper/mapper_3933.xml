@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pets1.mapper.PetsMapper">
+    <select id="findYoungestPetsWeight_55a857d6-08f8-42e4-9d5e-260d234a5bf9" resultType="java.lang.Double">
+        SELECT weight 
+        FROM pets
+        ORDER BY pet_age 
+        LIMIT 1
+    </select>
+</mapper>

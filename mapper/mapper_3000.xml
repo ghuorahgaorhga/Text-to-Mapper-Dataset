@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.manufactory1.mapper.ProductsMapper">
+    <resultMap id="getAllProductsAndManufacturersMap_9dd7c242-53cc-4df6-a893-fbb466597afd" type="com.manufactory1.entity.ProductsEntity">
+        <id column="code" property="code"/>
+        <result column="name" property="name"/>
+        <result column="price" property="price"/>
+        <result column="manufacturer" property="manufacturer"/>
+        <association javaType="com.manufactory1.entity.ManufacturersEntity" property="manufacturersEntity" resultMap="ManufacturersResult_3958ef63-3e6b-4b0c-98e5-29e5b883a7cf"/>
+    </resultMap>
+
+    <resultMap id="ManufacturersResult_3958ef63-3e6b-4b0c-98e5-29e5b883a7cf" type="com.manufactory1.entity.ManufacturersEntity">
+        <id column="code" property="code"/>
+        <result column="name" property="name"/>
+        <result column="headquarter" property="headquarter"/>
+        <result column="founder" property="founder"/>
+        <result column="revenue" property="revenue"/>
+    </resultMap>
+
+    <select id="getAllProductsAndManufacturers_229dd86b-55b9-4111-a4c7-68d290cec837" resultMap="getAllProductsAndManufacturersMap_9dd7c242-53cc-4df6-a893-fbb466597afd">
+        SELECT * FROM products AS T1 JOIN Manufacturers AS T2 ON T1.manufacturer = T2.code
+    </select>
+</mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.studenttranscriptstracking.mapper.StudentsMapper">
+    <select id="countDistinctCurrentAddresses_24dc0135-4055-4acd-abd8-61684b3cf7f7" resultType="java.lang.Integer">
+        SELECT count(DISTINCT current_address_id) FROM Students
+    </select>
+</mapper>

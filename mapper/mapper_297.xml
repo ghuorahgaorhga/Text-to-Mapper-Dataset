@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.allergy1.mapper.StudentMapper">
+    
+    
+    <select id="selectStudentsWithoutAllergy_de9e1f05-ce63-4747-8d93-a4995ac933df" parameterType="java.lang.String" resultMap="selectStudentsWithoutAllergyMap_d3c1d33e-cdac-4bc5-a878-b125f4ade41a">
+        SELECT fname, major
+        FROM Student
+        WHERE StuID NOT IN (
+            SELECT StuID
+            FROM Has_allergy
+            WHERE Allergy = #{allergy}
+        )
+    </select>
+    
+
+    <resultMap id="selectStudentsWithoutAllergyMap_d3c1d33e-cdac-4bc5-a878-b125f4ade41a" type="com.allergy1.entity.StudentEntity">
+        <result column="fname" property="fname"/>
+        <result column="major" property="major"/>
+    </resultMap>
+</mapper>

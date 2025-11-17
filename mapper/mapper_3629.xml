@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.scientist1.mapper.AssignedtoMapper">
+    <select id="getProjectNamesByScientistName_ff6f629d-ffb2-423d-a50f-3775b1928c5d" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT T2.name 
+        FROM assignedto AS T1 
+        JOIN projects AS T2 ON T1.project = T2.code 
+        JOIN scientists AS T3 ON T1.scientist = T3.SSN 
+        WHERE T3.name LIKE #{scientistName} 
+    </select>
+</mapper>

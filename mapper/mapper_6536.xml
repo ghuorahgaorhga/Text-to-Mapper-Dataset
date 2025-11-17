@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.partypeople.mapper.RegionMapper">
+    <resultMap id="RegionWithPartiesResultMap_b60dc882-8b28-4118-b5eb-073ba57a952f" type="com.partypeople.entity.RegionEntity">
+        <id column="region_id" property="regionId"/>
+        <result column="region_name" property="regionName"/>
+        <association javaType="com.partypeople.entity.PartyEntity" property="partyEntity">
+            <id column="party_id" property="partyId"/>
+            <result column="party_name" property="partyName"/>
+            <result column="minister" property="minister"/>
+        </association>
+    </resultMap>
+
+    <select id="findRegionsWithPartiesByDateRange_40b3cb19-5259-4c0a-aa0f-e526980c0961" parameterType="map" resultMap="RegionWithPartiesResultMap_b60dc882-8b28-4118-b5eb-073ba57a952f">
+        SELECT
+            r.Region_ID as region_id,
+            r.Region_name as region_name,
+            p.Party_ID as party_id,
+            p.Party_name as party_name,
+            p.Minister as minister
+        FROM
+            region r
+        LEFT JOIN
+            party p ON r.Region_ID = p.Region_ID
+        WHERE
+            <choose>
+                <when test="startDate != null and startDate != ''">
+                    r.Date &gt;= #{startDate}
+                </when>
+                <otherwise>
+                    r.Date = '1 July 2002'
+                </otherwise>
+            </choose>
+    </select>
+</mapper>

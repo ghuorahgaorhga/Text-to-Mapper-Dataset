@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.inn1.mapper.RoomsEntityMapper">
+    <resultMap id="RoomResultMap_17f4a5cb-da5b-4d6c-b023-3dab5a4beef0" type="com.inn1.entity.RoomsEntity">
+        <id column="RoomId" property="roomId"/>
+        <result column="roomName" property="roomName"/>
+        <result column="beds" property="beds"/>
+        <result column="bedType" property="bedType"/>
+        <result column="maxOccupancy" property="maxOccupancy"/>
+        <result column="basePrice" property="basePrice"/>
+        <result column="decor" property="decor"/>
+    </resultMap>
+
+    <select id="findAvailableRoomsByCriteria_535b920e-1e52-4e89-94ba-efb6db8311e1" parameterType="map" resultMap="RoomResultMap_17f4a5cb-da5b-4d6c-b023-3dab5a4beef0">
+        SELECT * FROM Rooms r
+        WHERE
+        <if test="bedType != null and bedType != ''">
+            r.bedType = #{bedType} AND
+        </if>
+        r.maxOccupancy &gt;= #{minOccupancy}
+        AND r.RoomId NOT IN (
+            SELECT DISTINCT res.Room FROM Reservations res
+            WHERE res.CheckIn &lt; #{checkOutDate} AND res.CheckOut &gt; #{checkInDate}
+        )
+    </select>
+</mapper>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bakery1.mapper.CustomerMapper">
+    
+  
+  
+    <select id="getCustomersByFlavorAndFood_0d740462-7fa1-4e82-bbcc-0a2fba28d9e7" parameterType="com.bakery1.entity.GoodsEntity" resultMap="getCustomersByFlavorAndFoodMap_d057b865-088c-4daf-8208-d36fc59e969a">
+    SELECT DISTINCT T4.FirstName, T4.LastName
+    FROM goods AS T1
+    JOIN items AS T2 ON T1.id = T2.item
+    JOIN receipts AS T3 ON T2.receipt = T3.ReceiptNumber
+    JOIN customers AS T4 ON T3.CustomerId = T4.id
+    WHERE T1.flavor = #{flavor}
+    AND T1.food = #{food}
+  </select>
+    
+
+
+    <resultMap id="getCustomersByFlavorAndFoodMap_d057b865-088c-4daf-8208-d36fc59e969a" type="com.bakery1.entity.CustomersEntity">
+        <result column="firstname" property="firstName"/>
+        <result column="lastname" property="lastName"/>
+    </resultMap>
+</mapper>

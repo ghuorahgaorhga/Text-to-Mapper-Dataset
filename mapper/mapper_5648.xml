@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.advertisingagencies.mapper.StaffInMeetingsMapper">
+    <select id="countDistinctStaff_01d1e4be-54bb-431a-9755-6a4d5e48749c" resultType="java.lang.Integer">
+        SELECT count(DISTINCT staff_id) FROM Staff_in_meetings
+    </select>
+</mapper>

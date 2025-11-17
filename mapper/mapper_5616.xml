@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.advertisingagencies.mapper.AgenciesMapper">
+    
+  
+    <select id="selectAgenciesWithAtLeastTwoClients_2a63bef3-de35-4197-8b23-0243a945c76a" resultMap="selectAgenciesWithAtLeastTwoClientsMap_05f6c06f-88aa-4792-959d-0eb9c0ca050d">
+    SELECT T1.agency_id, T1.agency_details
+    FROM Agencies AS T1
+    JOIN Clients AS T2 ON T1.agency_id = T2.agency_id
+    GROUP BY T1.agency_id
+    HAVING COUNT(*) &gt;= 2
+  </select>
+    
+
+    <resultMap id="selectAgenciesWithAtLeastTwoClientsMap_05f6c06f-88aa-4792-959d-0eb9c0ca050d" type="com.advertisingagencies.entity.AgenciesEntity">
+        <result column="agency_id" property="agencyId"/>
+        <result column="agency_details" property="agencyDetails"/>
+    </resultMap>
+</mapper>

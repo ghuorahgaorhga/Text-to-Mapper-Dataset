@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.universityrank.mapper.UniversityMapper">
+    <select id="getTotalEnrollmentForTopRanked_0e42ff77-2417-4e77-be12-cfc01238c22b" parameterType="java.lang.Integer" resultType="java.lang.Integer">
+        SELECT sum(enrollment) 
+        FROM University AS T1 
+        JOIN Overall_ranking AS T2 
+        ON T1.university_id = T2.university_id 
+        WHERE T2.rank &gt;= #{rank}
+    </select>
+</mapper>

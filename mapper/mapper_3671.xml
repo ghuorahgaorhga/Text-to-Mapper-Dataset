@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wine1.mapper.WineMapper">
+
+  <select id="findDistinctWineriesByPriceRange_dfd76728-2eb2-48e1-a3f2-99964adbd725" parameterType="java.util.Map" resultType="java.lang.String">
+    SELECT DISTINCT Winery FROM WINE WHERE Price BETWEEN #{minPrice} AND #{maxPrice}
+  </select>
+
+</mapper>

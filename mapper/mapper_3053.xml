@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.voter2.mapper.VotingRecordMapper">
+
+    <select id="countVotingRecords_98b5b52c-efc0-488c-8135-ae7932402bcc" resultType="java.lang.Integer">
+        SELECT count(*) FROM VOTING_RECORD
+    </select>
+
+</mapper>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.music4.mapper.MusicFestivalMapper">
+  <select id="getNominatedSongs_626e46d1-529a-4320-b818-146d275dc620" parameterType="java.lang.String" resultType="java.lang.String">
+      SELECT T2.Song 
+      FROM music_festival AS T1 
+      JOIN volume AS T2 ON T1.Volume = T2.Volume_ID 
+      WHERE T1.Result = #{result}
+  </select>
+</mapper>

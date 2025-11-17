@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocworkflow.mapper.StaffMapper">
+    <resultMap id="StaffWithProcessesResultMap_8062279f-b5dd-4af9-8bbf-4fe95a450c9c" type="com.credocworkflow.entity.StaffEntity">
+        <id column="staff_id" property="staffId"/>
+        <result column="staff_details" property="staffDetails"/>
+        <collection ofType="com.credocworkflow.entity.StaffInProcessesEntity" property="staffInProcessesList">
+            <result column="document_id" property="documentId"/>
+            <result column="process_id" property="processId"/>
+            <result column="staff_role_code" property="staffRoleCode"/>
+            <result column="date_from" property="dateFrom"/>
+            <association javaType="com.credocworkflow.entity.RefStaffRolesEntity" property="refStaffRolesEntity">
+                <id column="staff_role_code" property="staffRoleCode"/>
+                <result column="staff_role_description" property="staffRoleDescription"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findStaffByRolesAndStatus_e37eac92-12cb-4071-8375-948c62af574e" parameterType="map" resultMap="StaffWithProcessesResultMap_8062279f-b5dd-4af9-8bbf-4fe95a450c9c">
+        SELECT DISTINCT
+            s.staff_id,
+            s.staff_details,
+            sip.document_id,
+            sip.process_id,
+            sip.staff_role_code,
+            sip.date_from,
+            rsr.staff_role_description
+        FROM Staff s
+        JOIN Staff_in_Processes sip ON s.staff_id = sip.staff_id
+        JOIN Ref_Staff_Roles rsr ON sip.staff_role_code = rsr.staff_role_code
+        <where>
+            <if test="roleCodes != null and !roleCodes.isEmpty()">
+                sip.staff_role_code IN
+                <foreach close=")" collection="roleCodes" item="role" open="(" separator=",">
+                    #{role}
+                </foreach>
+            </if>
+            <if test="processStatusCode != null and processStatusCode != ''">
+                AND EXISTS (
+                    SELECT 1 FROM Documents_Processes dp
+                    WHERE dp.document_id = sip.document_id
+                    AND dp.process_id = sip.process_id
+                    AND dp.process_status_code = #{processStatusCode}
+                )
+            </if>
+        </where>
+    </select>
+</mapper>

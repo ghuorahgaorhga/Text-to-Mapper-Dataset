@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.egovernment.mapper.OrganizationsMapper">
+    <resultMap id="OrganizationWithContactsResultMap_77f6f78b-ba71-4eed-b8aa-4a63b482ffbf" type="com.egovernment.entity.OrganizationsEntity">
+        <id column="org_id" property="organizationId"/>
+        <result column="org_name" property="organizationName"/>
+        <result column="date_formed" property="dateFormed"/>
+        <result column="uk_vat_number" property="ukVatNumber"/>
+        <collection ofType="com.egovernment.entity.OrganizationContactIndividualsEntity" property="organizationContactIndividualsList">
+            <association javaType="com.egovernment.entity.IndividualsEntity" property="individualsEntity">
+                <id column="ind_id" property="individualId"/>
+                <result column="ind_first_name" property="individualFirstName"/>
+                <result column="ind_last_name" property="individualLastName"/>
+                <result column="ind_email" property="individualEmail"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findOrganizationWithContactsByName_e7ae78c2-c059-45ab-bf68-6b382e6fb068" parameterType="java.lang.String" resultMap="OrganizationWithContactsResultMap_77f6f78b-ba71-4eed-b8aa-4a63b482ffbf">
+        SELECT
+            o.organization_id as org_id,
+            o.organization_name as org_name,
+            o.date_formed,
+            o.uk_vat_number,
+            i.individual_id as ind_id,
+            i.individual_first_name as ind_first_name,
+            i.individual_last_name as ind_last_name,
+            i.individual_email as ind_email
+        FROM
+            Organizations o
+        LEFT JOIN
+            Organization_Contact_Individuals oci ON o.organization_id = oci.organization_id
+        LEFT JOIN
+            Individuals i ON oci.individual_id = i.individual_id
+        WHERE
+            o.organization_name = #{organizationName}
+    </select>
+</mapper>

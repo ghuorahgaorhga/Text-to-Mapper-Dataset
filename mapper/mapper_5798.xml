@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.movie1.mapper.ReviewerMapper">
+    <resultMap id="ReviewerWithRatingsResultMap_0c5eaead-45e8-46e3-9aba-2d120583a6d7" type="com.movie1.entity.ReviewerEntity">
+        <id column="rev_id" property="rID"/>
+        <result column="rev_name" property="name"/>
+        <collection ofType="com.movie1.entity.RatingEntity" property="ratingList">
+            <result column="rat_mid" property="mID"/>
+            <result column="rat_stars" property="stars"/>
+            <result column="rat_date" property="ratingDate"/>
+            <association javaType="com.movie1.entity.MovieEntity" property="movieEntity">
+                <id column="mov_mid" property="mID"/>
+                <result column="mov_title" property="title"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findReviewerWithRatingsAndMovies_6d3a45d3-bb0a-4ae4-9bcc-afb7af0c4ba0" parameterType="java.lang.String" resultMap="ReviewerWithRatingsResultMap_0c5eaead-45e8-46e3-9aba-2d120583a6d7">
+        SELECT
+            rev.rID as rev_id,
+            rev.name as rev_name,
+            rat.mID as rat_mid,
+            rat.stars as rat_stars,
+            rat.ratingDate as rat_date,
+            mov.mID as mov_mid,
+            mov.title as mov_title
+        FROM
+            Reviewer rev
+        LEFT JOIN Rating rat ON rev.rID = rat.rID
+        LEFT JOIN Movie mov ON rat.mID = mov.mID
+        WHERE rev.name = #{name}
+    </select>
+</mapper>

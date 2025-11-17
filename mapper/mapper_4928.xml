@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.address1.mapper.CityMapper">
+    <select id="countStudentsInCountry_a84d0732-1f8f-47bc-b60f-2e3d4dcdb058" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT count(*)
+        FROM City AS T1
+        JOIN Student AS T2 ON T1.city_code = T2.city_code
+        WHERE T1.country = #{country}
+    </select>
+</mapper>

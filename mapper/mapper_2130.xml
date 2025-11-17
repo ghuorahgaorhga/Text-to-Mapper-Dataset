@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.baseball1.mapper.PlayerMapper">
+    
+    
+    <select id="selectPlayersByWeightOrHeight_b1bab337-809c-45a8-932a-85d61f175ddf" parameterType="com.baseball1.entity.PlayerEntity" resultMap="selectPlayersByWeightOrHeightMap_dc6ca432-226c-499a-a228-559c17897a0a">
+        SELECT name_first, name_last FROM player
+        WHERE weight &gt; #{weight} OR height &lt; #{height}
+    </select>
+    
+
+    <resultMap id="selectPlayersByWeightOrHeightMap_dc6ca432-226c-499a-a228-559c17897a0a" type="com.baseball1.entity.PlayerEntity">
+        <result column="name_first" property="nameFirst"/>
+        <result column="name_last" property="nameLast"/>
+    </resultMap>
+</mapper>

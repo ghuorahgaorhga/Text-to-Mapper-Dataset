@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gymnast.mapper.GymnastMapper">
+    <select id="getYoungestGymnastTotalPoints_429bbd41-8088-4cdd-a6ef-edc4bd52192e" resultType="java.lang.Double">
+        SELECT T1.Total_Points 
+        FROM gymnast AS T1 
+        JOIN people AS T2 ON T1.Gymnast_ID = T2.People_ID 
+        ORDER BY T2.Age ASC 
+        LIMIT 1
+    </select>
+</mapper>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.performanceattendance.mapper.PerformanceMapper">
+    <select id="getAverageAttendance_a69babf4-4db6-41ad-90f8-2d88ec7b3156" resultType="java.lang.Double">
+        SELECT avg(Attendance) FROM performance
+    </select>
+</mapper>

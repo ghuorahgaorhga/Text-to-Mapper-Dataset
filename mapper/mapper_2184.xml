@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.programshare.mapper.ProgramMapper">
+
+    <select id="findProgramOwners_4e52d30c-450d-48e3-843a-bbfa01c0e8db" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT t1.owner 
+        FROM program AS t1 
+        JOIN broadcast AS t2 ON t1.program_id = t2.program_id 
+        WHERE t2.Time_of_day = #{timeOfDay1}
+        INTERSECT
+        SELECT t1.owner 
+        FROM program AS t1 
+        JOIN broadcast AS t2 ON t1.program_id = t2.program_id 
+        WHERE t2.Time_of_day = #{timeOfDay2}
+    </select>
+
+</mapper>

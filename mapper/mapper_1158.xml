@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.productsforhire.mapper.ProductsForHireMapper">
+    
+
+  
+    <select id="getBookingDates_607fb3ca-1026-444c-ad4c-0aa0fd3b91c5" parameterType="java.lang.String" resultMap="getBookingDatesMap_f6344d3c-e768-49a0-a5df-6a75ff467df6">
+    SELECT T3.booking_start_date, T3.booking_end_date
+    FROM Products_for_hire AS T1
+    JOIN products_booked AS T2 ON T1.product_id = T2.product_id
+    JOIN bookings AS T3 ON T2.booking_id = T3.booking_id
+    WHERE T1.product_name = #{productName}
+  </select>
+    
+
+
+    <resultMap id="getBookingDatesMap_f6344d3c-e768-49a0-a5df-6a75ff467df6" type="com.productsforhire.entity.BookingsEntity">
+        <result column="booking_start_date" property="bookingStartDate"/>
+        <result column="booking_end_date" property="bookingEndDate"/>
+    </resultMap>
+</mapper>

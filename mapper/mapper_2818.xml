@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.soccer2.mapper.PlayerMapper">
+	
+    
+	<select id="findPlayerHSStats_78b446ff-6fbf-4e25-b12e-9b10a1908ae8" resultMap="findPlayerHSStatsMap_a38a8c01-5c55-4b1e-9677-544f88195b13">
+        SELECT avg(HS), max(HS), min(HS)
+        FROM Player
+    </select>
+	
+
+	<resultMap id="findPlayerHSStatsMap_a38a8c01-5c55-4b1e-9677-544f88195b13" type="java.util.Map">
+		<result column="avg(HS)" property="avgHS"/>
+		<result column="max(HS)" property="maxHS"/>
+		<result column="min(HS)" property="minHS"/>
+	</resultMap>
+</mapper>

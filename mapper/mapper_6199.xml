@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.entertainmentawards.mapper.ArtworkMapper">
+    <resultMap id="ArtworkResultMap_cffdc04b-eba6-4b69-a6dc-9dc9ebb690b8" type="com.entertainmentawards.entity.ArtworkEntity">
+        <id column="Artwork_ID" property="artworkId"/>
+        <result column="Type" property="type"/>
+        <result column="Name" property="name"/>
+    </resultMap>
+
+    <select id="findArtworksByCriteria_7dc1a4a3-c645-4c95-9c8f-6c4c91f5f459" parameterType="map" resultMap="ArtworkResultMap_cffdc04b-eba6-4b69-a6dc-9dc9ebb690b8">
+        SELECT
+            Artwork_ID, Type, Name
+        FROM
+            artwork
+        <where>
+            <choose>
+                <when test="searchType == 'byName' and artworkName != null and artworkName != ''">
+                    Name = #{artworkName}
+                </when>
+                <when test="searchType == 'byType' and artworkType != null and artworkType != ''">
+                    Type = #{artworkType}
+                </when>
+                <otherwise>
+                    -- Return no results if criteria are invalid
+                    1 = 2
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

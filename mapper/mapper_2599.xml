@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.solvencyii.mapper.ProductsMapper">
+    
+    
+    <select id="selectProductNamesAndTypeCodes_dfa46340-fa97-4893-bee9-2196eca34473" resultMap="selectProductNamesAndTypeCodesMap_e05281e0-5a89-4ef0-ab23-7a46ec88e454">
+        SELECT Product_Name, Product_Type_Code
+        FROM Products
+    </select>
+    
+
+    <resultMap id="selectProductNamesAndTypeCodesMap_e05281e0-5a89-4ef0-ab23-7a46ec88e454" type="com.solvencyii.entity.ProductsEntity">
+        <result column="product_name" property="productName"/>
+        <result column="product_type_code" property="productTypeCode"/>
+    </resultMap>
+</mapper>

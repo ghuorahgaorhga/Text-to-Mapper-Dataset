@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.museumvisit.mapper.VisitMapper">
+	
+    
+	<select id="selectAvgAndMaxTickets_b2a1d778-6637-44e6-9004-ef39b0f0a120" resultMap="selectAvgAndMaxTicketsMap_12912af7-4bb7-4e33-9978-9dc1eb4b366f">
+        SELECT avg(num_of_ticket), max(num_of_ticket) FROM visit
+    </select>
+	
+
+	<resultMap id="selectAvgAndMaxTicketsMap_12912af7-4bb7-4e33-9978-9dc1eb4b366f" type="java.util.Map">
+		<result column="avg(num_of_ticket)" property="avgTickets"/>
+		<result column="max(num_of_ticket)" property="maxTickets"/>
+	</resultMap>
+</mapper>

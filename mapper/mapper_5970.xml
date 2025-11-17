@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.filmrank.mapper.FilmEntityMapper">
+    <resultMap id="FilmWithEstimationsResultMap_4f6d7f42-d7b0-4c22-b798-7ba64d5c9d22" type="com.filmrank.entity.FilmEntity">
+        <id column="film_id" property="filmId"/>
+        <result column="film_title" property="title"/>
+        <result column="film_studio" property="studio"/>
+        <collection ofType="com.filmrank.entity.FilmMarketEstimationEntity" property="filmMarketEstimationList">
+            <id column="est_id" property="estimationId"/>
+            <result column="est_type" property="type"/>
+            <result column="est_year" property="year"/>
+            <association javaType="com.filmrank.entity.MarketEntity" property="marketEntity">
+                <id column="market_id" property="marketId"/>
+                <result column="market_country" property="country"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findFilmsByTitlesInBatch_c3fa9e3b-bef5-406b-8f1a-e70c5c4d9919" parameterType="map" resultMap="FilmWithEstimationsResultMap_4f6d7f42-d7b0-4c22-b798-7ba64d5c9d22">
+        SELECT 
+            f.Film_ID as film_id,
+            f.Title as film_title,
+            f.Studio as film_studio,
+            fme.Estimation_ID as est_id,
+            fme.Type as est_type,
+            fme.Year as est_year,
+            m.Market_ID as market_id,
+            m.Country as market_country
+        FROM
+            film f
+        LEFT JOIN
+            film_market_estimation fme ON f.Film_ID = fme.Film_ID
+        LEFT JOIN
+            market m ON fme.Market_ID = m.Market_ID
+        WHERE f.Title IN
+        <foreach close=")" collection="titles" item="title" open="(" separator=",">
+            #{title}
+        </foreach>
+    </select>
+</mapper>

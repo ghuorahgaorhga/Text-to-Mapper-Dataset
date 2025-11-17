@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoctrackingdb.mapper.RefDocumentTypesMapper">
+    <select id="getDocumentTypeCodeByName_5f2470d2-7515-4e38-b42f-a3fd5610b3e2" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT document_type_code
+        FROM Ref_document_types
+        WHERE document_type_name = #{documentTypeName}
+    </select>
+</mapper>

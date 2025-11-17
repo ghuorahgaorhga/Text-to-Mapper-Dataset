@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.stationweather.mapper.TrainMapper">
+	
+    
+	<select id="selectTrainCountByOrigin_2da222e2-0d1d-48d0-84a8-5ae4b48e188d" resultMap="selectTrainCountByOriginMap_f46cac11-d2ed-4a79-8e0a-f43387beb206">
+        SELECT origin, count(*) FROM train GROUP BY origin
+    </select>
+	
+
+	<resultMap id="selectTrainCountByOriginMap_f46cac11-d2ed-4a79-8e0a-f43387beb206" type="java.util.Map">
+		<result column="origin" property="origin"/>
+		<result column="count(*)" property="trainCount"/>
+	</resultMap>
+</mapper>

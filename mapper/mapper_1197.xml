@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gascompany.mapper.GasStationMapper">
+	
+
+  
+	<select id="getLocationAndCount_bfc17021-0da6-4dab-b265-a942cc80d531" resultMap="getLocationAndCountMap_e360f060-e47c-4b60-a6fd-5a229b9b338a">
+    SELECT Location, count(*)
+    FROM gas_station 
+    GROUP BY Location
+    ORDER BY count(*)
+  </select>
+	
+
+
+	<resultMap id="getLocationAndCountMap_e360f060-e47c-4b60-a6fd-5a229b9b338a" type="java.util.Map">
+		<result column="Location" property="location"/>
+		<result column="count(*)" property="gasStationCount"/>
+	</resultMap>
+</mapper>

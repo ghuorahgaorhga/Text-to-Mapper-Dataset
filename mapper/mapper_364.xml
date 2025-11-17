@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.journalcommittee.mapper.JournalMapper">
+
+    <select id="getEditorsBySales_d78d0040-8ab8-492c-81d9-74c099484445" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT T2.Name
+        FROM journal_committee AS T1
+        JOIN editor AS T2 ON T1.Editor_ID = T2.Editor_ID
+        JOIN journal AS T3 ON T1.Journal_ID = T3.Journal_ID
+        WHERE T3.Sales &gt; #{sales}
+    </select>
+
+</mapper>

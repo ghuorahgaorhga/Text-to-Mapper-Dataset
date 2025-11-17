@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.restaurantbills.mapper.CustomerMapper">
+    <select id="selectHighestMembershipCardCredit_926718da-119d-4aaa-8a35-27d7bbee6961" resultType="java.lang.Double">
+        SELECT Card_Credit FROM customer ORDER BY Level_of_Membership DESC LIMIT 1
+    </select>
+</mapper>

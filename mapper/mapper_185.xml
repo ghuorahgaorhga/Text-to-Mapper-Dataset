@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.productcatalog.mapper.AttributeDefinitionsMapper">
+  <select id="getAttributeDataTypeByAttributeName_a15a8c1c-daa1-4299-bf56-20de53dfd868" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT attribute_data_type 
+    FROM Attribute_Definitions 
+    WHERE attribute_name = #{attributeName}
+  </select>
+</mapper>

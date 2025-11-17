@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.localgovtinalabama.mapper.DataMapper">
+    <resultMap id="EventWithParticipantsMap_ed36d916-456e-436b-9fdc-17abdd924ecc" type="com.localgovtinalabama.entity.EventsEntity">
+        <id column="event_id" property="eventId"/>
+        <result column="event_details" property="eventDetails"/>
+        <collection ofType="com.localgovtinalabama.entity.ParticipantsEntity" property="participantsList">
+            <id column="p_id" property="participantId"/>
+            <result column="p_type_code" property="participantTypeCode"/>
+            <result column="p_details" property="participantDetails"/>
+        </collection>
+    </resultMap>
+
+    <select id="findEventsByCategorizedSearch_709533be-e518-4207-bed4-943ffa5bc159" parameterType="map" resultMap="EventWithParticipantsMap_ed36d916-456e-436b-9fdc-17abdd924ecc">
+        SELECT
+            e.Event_ID as event_id,
+            e.Event_Details as event_details,
+            p.Participant_ID as p_id,
+            p.Participant_Type_Code as p_type_code,
+            p.Participant_Details as p_details
+        FROM Events e
+        JOIN Participants_in_Events pie ON e.Event_ID = pie.Event_ID
+        JOIN Participants p ON pie.Participant_ID = p.Participant_ID
+        <where>
+            <choose>
+                <when test="searchType == 'organizer'">
+                    EXISTS (SELECT 1 FROM Participants p_sub JOIN Participants_in_Events pie_sub ON p_sub.Participant_ID = pie_sub.Participant_ID
+                            WHERE pie_sub.Event_ID = e.Event_ID AND p_sub.Participant_Details = #{searchValue} AND p_sub.Participant_Type_Code = 'Organizer')
+                </when>
+                <when test="searchType == 'service'">
+                    e.Service_ID IN (SELECT Service_ID FROM Services WHERE Service_Type_Code = #{searchValue})
+                </when>
+            </choose>
+        </where>
+    </select>
+</mapper>

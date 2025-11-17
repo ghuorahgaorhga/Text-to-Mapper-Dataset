@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.debate.mapper.DebateMapper">
+    <select id="listVenuesByAudience_bdfe0a15-3aca-493f-a039-8968792ad100" resultType="java.lang.String">
+        SELECT Venue FROM debate ORDER BY Num_of_Audience ASC
+    </select>
+</mapper>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.workshoppaper.mapper.SubmissionMapper">
+    <select id="getTopAuthor_89c10267-d4e0-4ded-8d82-9114a47d99bb" resultType="java.lang.String">
+        SELECT Author 
+        FROM submission 
+        ORDER BY Scores DESC 
+        LIMIT 1
+    </select>
+</mapper>

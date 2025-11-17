@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bike1.mapper.WeatherMapper">
+    <select id="selectDatesByPressureRange_d87ec90f-aa9e-4f10-aeed-6ac4bad07803" parameterType="java.util.Map" resultType="java.lang.String">
+        SELECT date FROM weather 
+        WHERE mean_sea_level_pressure_inches BETWEEN #{pressureLow} AND #{pressureHigh}
+    </select>
+</mapper>

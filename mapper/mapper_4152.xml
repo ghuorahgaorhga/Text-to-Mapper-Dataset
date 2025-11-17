@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wta1.mapper.PlayersMapper">
+    
+    
+    <select id="getPlayersWhoWonBothTournaments_13d1f0e9-d7c2-4c0f-bbf0-313db1085dd9" parameterType="java.util.Map" resultMap="getPlayersWhoWonBothTournamentsMap_74e15ae8-793a-4679-a3b3-a86be879607c">
+        SELECT T1.country_code, T1.first_name
+        FROM players AS T1
+        JOIN matches AS T2 ON T1.player_id = T2.winner_id
+        WHERE T2.tourney_name = #{country1}
+        INTERSECT
+        SELECT T1.country_code, T1.first_name
+        FROM players AS T1
+        JOIN matches AS T2 ON T1.player_id = T2.winner_id
+        WHERE T2.tourney_name = #{country2}
+    </select>
+    
+
+    <resultMap id="getPlayersWhoWonBothTournamentsMap_74e15ae8-793a-4679-a3b3-a86be879607c" type="com.wta1.entity.PlayersEntity">
+        <result column="country_code" property="countryCode"/>
+        <result column="first_name" property="firstName"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pets1.mapper.PetsMapper">
+	
+    
+  
+    
+	<select id="selectMaxWeightByPetType_ee3675b6-e6a0-4c35-ae90-83db9bb9396d" resultMap="selectMaxWeightByPetTypeMap_4fbc605b-434d-483e-b3e4-d0cb9183337c">
+    SELECT max(weight), petType
+    FROM pets
+    GROUP BY petType
+  </select>
+	
+
+
+	<resultMap id="selectMaxWeightByPetTypeMap_4fbc605b-434d-483e-b3e4-d0cb9183337c" type="java.util.Map">
+		<result column="max(weight)" property="maxWeight"/>
+		<result column="petType" property="petType"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.localgovtmdm.mapper.CustomerMasterIndexMapper">
+
+    <resultMap id="listAllCustomerMasterIndexMap_8ddf2e98-a523-44ba-9534-842f63198bfb" type="com.localgovtmdm.entity.CustomerMasterIndexEntity">
+        <result column="master_customer_id" property="masterCustomerId"/>
+        <result column="cmi_details" property="cmiDetails"/>
+    </resultMap>
+    <select id="listAllCustomerMasterIndex_180251c3-09f3-473c-832a-3af5b027236d" resultMap="listAllCustomerMasterIndexMap_8ddf2e98-a523-44ba-9534-842f63198bfb">
+        SELECT * FROM customer_master_index
+        ORDER BY cmi_details DESC
+    </select>
+    
+
+</mapper>

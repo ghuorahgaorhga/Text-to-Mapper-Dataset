@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dorm1.mapper.DormEntityMapper">
+    <resultMap id="dormWithDetailsResultMap_9354755f-ff60-4a10-a16e-813949e0e7d7" type="com.dorm1.entity.DormEntity">
+        <id column="dorm_id" property="dormid"/>
+        <result column="dorm_name" property="dormName"/>
+        <result column="student_capacity" property="studentCapacity"/>
+        <result column="dorm_gender" property="gender"/>
+        <collection ofType="com.dorm1.entity.LivesInEntity" property="livesInList">
+            <id column="student_id" property="stuid"/>
+            <result column="room_number" property="roomNumber"/>
+            <association javaType="com.dorm1.entity.StudentEntity" property="studentEntity">
+                <id column="student_id" property="stuID"/>
+                <result column="student_lname" property="lname"/>
+                <result column="student_fname" property="fname"/>
+                <result column="student_age" property="age"/>
+            </association>
+        </collection>
+        <collection ofType="com.dorm1.entity.DormAmenityEntity" property="dormAmenityList">
+            <id column="amenity_id" property="amenid"/>
+            <result column="amenity_name" property="amenityName"/>
+        </collection>
+    </resultMap>
+
+    <select id="findDormsWithDetails_5e924a29-c542-4503-ac0a-d0b9e005a393" parameterType="map" resultMap="dormWithDetailsResultMap_9354755f-ff60-4a10-a16e-813949e0e7d7">
+        SELECT
+            d.dormid AS dorm_id, d.dorm_name, d.student_capacity, d.gender AS dorm_gender,
+            s.StuID AS student_id, s.LName AS student_lname, s.Fname AS student_fname, s.Age AS student_age,
+            li.room_number,
+            da.amenid AS amenity_id, da.amenity_name
+        FROM Dorm d
+        LEFT JOIN Lives_in li ON d.dormid = li.dormid
+        LEFT JOIN Student s ON li.stuid = s.StuID
+        LEFT JOIN Has_amenity ha ON d.dormid = ha.dormid
+        LEFT JOIN Dorm_amenity da ON ha.amenid = da.amenid
+        <where>
+            <if test="dormName != null and dormName != ''">
+                d.dorm_name LIKE #{dormName}
+            </if>
+            <if test="gender != null and gender != ''">
+                AND d.gender = #{gender}
+            </if>
+        </where>
+        ORDER BY d.dormid, s.StuID
+    </select>
+</mapper>

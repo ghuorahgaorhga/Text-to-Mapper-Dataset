@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hospital1.mapper.ProcedureMapper">
+	
+  
+	<select id="getProcedureCostStats_b170710a-e074-4d85-8f74-c425cc227d03" resultMap="getProcedureCostStatsMap_f92de74a-4ea0-4f1f-9f4d-0338c512016f">
+    SELECT MAX(cost), MIN(cost), AVG(cost) FROM procedures
+  </select>
+	
+
+	<resultMap id="getProcedureCostStatsMap_f92de74a-4ea0-4f1f-9f4d-0338c512016f" type="java.util.Map">
+		<result column="MAX(cost)" property="maxCost"/>
+		<result column="MIN(cost)" property="minCost"/>
+		<result column="AVG(cost)" property="avgCost"/>
+	</resultMap>
+</mapper>

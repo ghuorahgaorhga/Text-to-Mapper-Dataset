@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.boat1.mapper.SailorsMapper">
+    <select id="selectSailorsByRating_00b9ab71-9421-49d4-8c8b-e84f5802a027" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT name FROM Sailors WHERE rating &gt; (SELECT min(rating) FROM Sailors WHERE name = #{name})
+    </select>
+</mapper>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bbcchannels.mapper.ProgramMapper">
+    <resultMap id="ProgramWithDirectorResultMap_9c5dabfa-73f0-4928-a88c-26708c02614d" type="com.bbcchannels.entity.ProgramEntity">
+        <id column="pg_program_id" property="programId"/>
+        <result column="pg_start_year" property="startYear"/>
+        <result column="pg_title" property="title"/>
+        <association javaType="com.bbcchannels.entity.DirectorEntity" property="directorEntity">
+            <id column="dir_director_id" property="directorId"/>
+            <result column="dir_name" property="name"/>
+            <result column="dir_age" property="age"/>
+        </association>
+    </resultMap>
+
+    <select id="findProgramsByTitlesInBatch_916bb0df-a33a-4ea7-a542-9107fd259246" parameterType="java.util.List" resultMap="ProgramWithDirectorResultMap_9c5dabfa-73f0-4928-a88c-26708c02614d">
+        SELECT
+            p.Program_ID as pg_program_id,
+            p.Start_Year as pg_start_year,
+            p.Title as pg_title,
+            d.Director_ID as dir_director_id,
+            d.Name as dir_name,
+            d.Age as dir_age
+        FROM
+            program p
+        JOIN
+            director d ON p.Director_ID = d.Director_ID
+        WHERE
+            p.Title IN
+        <foreach close=")" collection="list" item="title" open="(" separator=",">
+            #{title}
+        </foreach>
+    </select>
+</mapper>

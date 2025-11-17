@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.stationweather.mapper.TrainMapper">
+    
+    
+    <select id="getAllTrainOrderedByTime_7da2d449-e987-4e26-b2fa-6be1a8a5e02d" resultMap="getAllTrainOrderedByTimeMap_521cd50c-7a29-451b-ba94-2598a8cfdf11">
+        SELECT train_number ,  name FROM train ORDER BY TIME
+    </select>
+    
+
+    <resultMap id="getAllTrainOrderedByTimeMap_521cd50c-7a29-451b-ba94-2598a8cfdf11" type="com.stationweather.entity.TrainEntity">
+        <result column="train_number" property="trainNumber"/>
+        <result column="name" property="name"/>
+    </resultMap>
+</mapper>

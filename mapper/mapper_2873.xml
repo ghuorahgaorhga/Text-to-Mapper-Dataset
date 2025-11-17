@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.device.mapper.DeviceMapper">
+	
+
+  
+	<select id="getSoftwarePlatformCounts_73ba19e4-3f84-4ad6-8f79-1e03e6fad16c" resultMap="getSoftwarePlatformCountsMap_597a09d2-736d-4140-9290-0a4f1ecfb2c7">
+    SELECT Software_Platform, COUNT(*) FROM device GROUP BY Software_Platform
+  </select>
+	
+
+
+	<resultMap id="getSoftwarePlatformCountsMap_597a09d2-736d-4140-9290-0a4f1ecfb2c7" type="java.util.Map">
+		<result column="Software_Platform" property="softwarePlatform"/>
+		<result column="COUNT(*)" property="deviceCount"/>
+	</resultMap>
+</mapper>

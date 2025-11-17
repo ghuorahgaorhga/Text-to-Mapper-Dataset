@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tvshow.mapper.TvChannelMapper">
+	
+    
+	<select id="listLeastUsedLanguage_53af1b34-df5f-4fce-bf29-d72d1d7a9d98" resultMap="listLeastUsedLanguageMap_f1bb158b-c380-4df4-978a-8c115c18ffee">
+        SELECT LANGUAGE, count(*)
+        FROM TV_Channel
+        GROUP BY LANGUAGE
+        ORDER BY count(*) ASC
+        LIMIT 1;
+    </select>
+	
+
+	<resultMap id="listLeastUsedLanguageMap_f1bb158b-c380-4df4-978a-8c115c18ffee" type="java.util.Map">
+		<result column="LANGUAGE" property="language"/>
+		<result column="count(*)" property="tvChannelCount"/>
+	</resultMap>
+</mapper>

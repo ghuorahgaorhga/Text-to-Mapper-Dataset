@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sportscompetition.mapper.CompetitionMapper">
+    <select id="findCountryWithMostParticipationByCompetitionType_132a3fc8-e9ce-441e-bebe-1e9c4865ee7d" resultType="java.lang.String">
+        SELECT country
+        FROM competition
+        WHERE competition_type  =  #{competitionType}
+        GROUP BY country
+        ORDER BY count(*) DESC
+        LIMIT 1
+    </select>
+</mapper>

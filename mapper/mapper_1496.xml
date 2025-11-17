@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.countypublicsafety.mapper.CountyPublicSafetyMapper">
+    <select id="getCrimeRatesOrderedByPoliceOfficers_64e8b943-4e56-43dd-9325-44c462e3d432" resultType="java.lang.Double">
+        SELECT Crime_rate 
+        FROM county_public_safety
+        ORDER BY Police_officers ASC
+    </select>
+</mapper>

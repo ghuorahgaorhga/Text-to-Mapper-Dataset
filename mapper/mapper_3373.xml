@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.game1.mapper.SportsinfoMapper">
+    <select id="sumGamesPlayed_424907c8-4b62-42a9-a0b6-a26d60b81d47" resultType="java.lang.Integer">
+        SELECT sum(gamesPlayed) FROM Sportsinfo
+    </select>
+</mapper>

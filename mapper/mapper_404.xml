@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.customerscardtransactions.mapper.FinancialTransactionsMapper">
+    <select id="countDistinctTransactionTypes_5fa7ac9c-9025-4df4-a72d-083f7f151a9d" resultType="java.lang.Integer">
+        SELECT count(DISTINCT transaction_type) FROM Financial_Transactions
+    </select>
+</mapper>

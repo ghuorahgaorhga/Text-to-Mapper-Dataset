@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ship1.mapper.ShipMapper">
+    <select id="getMostCommonFlag_e708648e-7e69-4e2c-9012-c3184c031c32" resultType="java.lang.String">
+        SELECT flag
+        FROM ship
+        GROUP BY flag
+        ORDER BY count(*) DESC
+        LIMIT 1
+    </select>
+</mapper>

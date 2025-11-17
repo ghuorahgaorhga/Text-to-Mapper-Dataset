@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.voter1.mapper.ContestantsMapper">
+    <resultMap id="ContestantWithFilteredVotesMap_664a0845-052e-4931-b44e-fb36d1d75403" type="com.voter1.entity.ContestantsEntity">
+        <id column="c_contestant_number" property="contestantNumber"/>
+        <result column="c_contestant_name" property="contestantName"/>
+        <collection ofType="com.voter1.entity.VotesEntity" property="votesList">
+            <id column="v_vote_id" property="voteId"/>
+            <result column="v_state" property="state"/>
+            <result column="v_created" property="created"/>
+        </collection>
+    </resultMap>
+
+    <select id="findContestantsByVoteStates_70fad311-607b-4341-926a-791b2a513c4c" parameterType="map" resultMap="ContestantWithFilteredVotesMap_664a0845-052e-4931-b44e-fb36d1d75403">
+        SELECT
+            c.contestant_number as c_contestant_number,
+            c.contestant_name as c_contestant_name,
+            v.vote_id as v_vote_id,
+            v.state as v_state,
+            v.created as v_created
+        FROM
+            CONTESTANTS c
+        JOIN
+            VOTES v ON c.contestant_number = v.contestant_number
+        WHERE c.contestant_number IN (
+            SELECT DISTINCT contestant_number FROM VOTES WHERE state IN
+            <foreach close=")" collection="states" item="state" open="(" separator=",">
+                #{state}
+            </foreach>
+        )
+        AND v.state IN
+        <foreach close=")" collection="states" item="state" open="(" separator=",">
+            #{state}
+        </foreach>
+    </select>
+</mapper>

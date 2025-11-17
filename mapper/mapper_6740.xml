@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.planet1.mapper.EmployeeEntityMapper">
+    <resultMap id="EmployeeWithClearanceMap_ec1308da-7575-4121-bce3-fcbe655ea7ac" type="com.planet1.entity.EmployeeEntity">
+        <id column="emp_id" property="employeeID"/>
+        <result column="emp_name" property="name"/>
+        <result column="emp_position" property="position"/>
+        <collection ofType="com.planet1.entity.HasClearanceEntity" property="hasClearanceList">
+            <result column="clearance_level" property="level"/>
+            <association javaType="com.planet1.entity.PlanetEntity" property="planetEntity">
+                <id column="planet_id" property="planetID"/>
+                <result column="planet_name" property="name"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findEmployeesWithClearance_7f94fd8c-849f-4010-b205-6cae347e8ea2" parameterType="map" resultMap="EmployeeWithClearanceMap_ec1308da-7575-4121-bce3-fcbe655ea7ac">
+        SELECT
+            e.EmployeeID as emp_id,
+            e.Name as emp_name,
+            e.Position as emp_position,
+            hc.Level as clearance_level,
+            p.PlanetID as planet_id,
+            p.Name as planet_name
+        FROM
+            Employee e
+        JOIN Has_Clearance hc ON e.EmployeeID = hc.Employee
+        JOIN Planet p ON hc.Planet = p.PlanetID
+        <where>
+            <if test="minLevel != null">
+                hc.Level &gt;= #{minLevel}
+            </if>
+            <if test="employeeName != null and employeeName != ''">
+                AND e.Name = #{employeeName}
+            </if>
+        </where>
+        ORDER BY e.Name, hc.Level DESC
+    </select>
+</mapper>

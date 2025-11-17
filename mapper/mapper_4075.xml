@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credoctemplatemgt.mapper.TemplatesMapper">
+    <select id="selectUnusedTemplateIds_0dcb1f3c-2ef9-436a-b51e-92697fcdbdc3" resultType="java.lang.Integer">
+        SELECT template_id FROM Templates
+        EXCEPT
+        SELECT template_id FROM Documents
+    </select>
+</mapper>

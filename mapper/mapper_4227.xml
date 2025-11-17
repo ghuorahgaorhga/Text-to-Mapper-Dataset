@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.studenttranscriptstracking.mapper.SectionsMapper">
+    <select id="selectSectionDescription_4a019fdc-4550-44cf-8c11-a4dfc8431ae0" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT section_description FROM Sections WHERE section_name = #{sectionName}
+    </select>
+</mapper>

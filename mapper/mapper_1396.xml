@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.csu1.mapper.CampusesMapper">
+    
+  
+    <select id="selectCampusesByYearRange_cf47ecee-ca9b-4a46-b2a0-2e15fd54c632" parameterType="java.util.Map" resultType="java.lang.String">
+    SELECT campus 
+    FROM campuses 
+    WHERE YEAR &gt;= #{startYear} 
+    AND YEAR &lt;= #{endYear}
+  </select>
+
+</mapper>

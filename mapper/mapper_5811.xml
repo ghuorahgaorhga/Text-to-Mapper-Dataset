@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.device.mapper.DeviceEntityMapper">
+    <resultMap id="DeviceWithShopsResultMap_ce576c21-fd1a-427e-9473-13a25974b861" type="com.device.entity.DeviceEntity">
+        <id column="device_id" property="deviceId"/>
+        <result column="device_name" property="device"/>
+        <result column="carrier" property="carrier"/>
+        <result column="software_platform" property="softwarePlatform"/>
+        <collection ofType="com.device.entity.StockEntity" property="stockList">
+            <result column="quantity" property="quantity"/>
+            <association javaType="com.device.entity.ShopEntity" property="shopEntity">
+                <id column="shop_id" property="shopId"/>
+                <result column="shop_name" property="shopName"/>
+                <result column="location" property="location"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findDeviceWithStockInfo_57e90a22-a8c6-4f43-b6e2-7b2c03e51290" parameterType="map" resultMap="DeviceWithShopsResultMap_ce576c21-fd1a-427e-9473-13a25974b861">
+        SELECT
+            d.Device_ID as device_id,
+            d.Device as device_name,
+            d.Carrier as carrier,
+            d.Software_Platform as software_platform,
+            s.Shop_ID as shop_id,
+            sh.Shop_Name as shop_name,
+            sh.Location as location,
+            s.Quantity as quantity
+        FROM
+            device d
+        LEFT JOIN stock s ON d.Device_ID = s.Device_ID
+        LEFT JOIN shop sh ON s.Shop_ID = sh.Shop_ID
+        <where>
+            <if test="deviceName != null and deviceName != ''">
+                d.Device = #{deviceName}
+            </if>
+            <if test="carrier != null and carrier != ''">
+                AND d.Carrier = #{carrier}
+            </if>
+        </where>
+    </select>
+</mapper>

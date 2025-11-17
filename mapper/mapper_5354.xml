@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.carracing.mapper.DriverMapper">
+	
+    
+	<select id="findDriversByPoints_2d9686b9-7798-4668-a81e-54e7774de134" parameterType="java.lang.Integer" resultMap="findDriversByPointsMap_c66d4332-4f82-4500-83b3-9c4cb7d52b6d">
+        SELECT make, count(*)
+        FROM driver
+        WHERE points &gt; #{points}
+        GROUP BY make
+    </select>
+	
+
+	<resultMap id="findDriversByPointsMap_c66d4332-4f82-4500-83b3-9c4cb7d52b6d" type="java.util.Map">
+		<result column="make" property="make"/>
+		<result column="count(*)" property="count(*)"/>
+	</resultMap>
+</mapper>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.proteininstitute.mapper.BuildingMapper">
+	
+  
+	<select id="selectBuildingFloorsStats_d08d273e-aa43-43ba-8a4d-caec053dca8d" resultMap="selectBuildingFloorsStatsMap_b1bc4733-7a98-4a35-a152-ce61cfc0f142">
+    SELECT avg(floors), max(floors), min(floors)
+    FROM building
+  </select>
+	
+
+	<resultMap id="selectBuildingFloorsStatsMap_b1bc4733-7a98-4a35-a152-ce61cfc0f142" type="java.util.Map">
+		<result column="avg(floors)" property="avgFloors"/>
+		<result column="max(floors)" property="maxFloors"/>
+		<result column="min(floors)" property="minFloors"/>
+	</resultMap>
+</mapper>

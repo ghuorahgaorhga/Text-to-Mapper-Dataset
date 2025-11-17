@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.railway.mapper.RailwayMapper">
+    
+    
+    <select id="getRailwayWithMostTrains_4f0d1026-9f43-4892-8fd2-561df3956b1c" resultMap="getRailwayWithMostTrainsMap_3f6ee9d1-1176-49b7-8dab-3116d6e7672a">
+        SELECT T2.Railway_ID ,  T1.Builder 
+        FROM railway AS T1 
+        JOIN train AS T2 
+        ON T1.Railway_ID  =  T2.Railway_ID 
+        GROUP BY T2.Railway_ID 
+        ORDER BY COUNT(*) DESC 
+        LIMIT 1
+    </select>
+    
+
+    <resultMap id="getRailwayWithMostTrainsMap_3f6ee9d1-1176-49b7-8dab-3116d6e7672a" type="com.railway.entity.RailwayEntity">
+        <result column="Railway_ID" property="railwayId"/>
+        <result column="Builder" property="builder"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cityrecord.mapper.CityMapper">
+    <select id="findCityById_bc5e567e-f71d-4ad7-acca-b5dc8514617a" parameterType="java.lang.Integer" resultType="com.cityrecord.entity.CityEntity">
+        SELECT
+            City_ID as cityId,
+            City as city,
+            Hanzi as hanzi,
+            Hanyu_Pinyin as hanyuPinyin,
+            Regional_Population as regionalPopulation,
+            GDP as gDP
+        FROM city
+        WHERE City_ID = #{cityId}
+    </select>
+</mapper>

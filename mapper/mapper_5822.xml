@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.battledeath.mapper.DeathMapper">
+    <resultMap id="DeathWithShipAndBattleResultMap_19dedefc-8f30-4ebc-bdff-d8ff1cc217f6" type="com.battledeath.entity.DeathEntity">
+        <id column="d_id" property="id"/>
+        <result column="d_note" property="note"/>
+        <result column="d_killed" property="killed"/>
+        <result column="d_injured" property="injured"/>
+        <association javaType="com.battledeath.entity.ShipEntity" property="shipEntity">
+            <id column="s_id" property="id"/>
+            <result column="s_name" property="name"/>
+            <result column="s_ship_type" property="shipType"/>
+            <association javaType="com.battledeath.entity.BattleEntity" property="battleEntity">
+                <id column="b_id" property="id"/>
+                <result column="b_name" property="name"/>
+            </association>
+        </association>
+    </resultMap>
+
+    <select id="findDeathsByComplexCriteria_3ef1f886-33b5-481d-b12d-35d9ba7811a1" parameterType="map" resultMap="DeathWithShipAndBattleResultMap_19dedefc-8f30-4ebc-bdff-d8ff1cc217f6">
+        SELECT
+            d.id AS d_id, d.note AS d_note, d.killed AS d_killed, d.injured AS d_injured,
+            s.id AS s_id, s.name AS s_name, s.ship_type AS s_ship_type,
+            b.id AS b_id, b.name AS b_name
+        FROM
+            death d
+        JOIN
+            ship s ON d.caused_by_ship_id = s.id
+        JOIN
+            battle b ON s.lost_in_battle = b.id
+        <where>
+            <choose>
+                <when test="note != null and note != ''">
+                    d.note = #{note}
+                </when>
+                <when test="minKilled != null">
+                    AND d.killed &gt;= #{minKilled}
+                </when>
+                <otherwise>
+                    AND d.injured &gt; 0
+                </otherwise>
+            </choose>
+            <if test="commander != null and commander != ''">
+                AND (b.bulgarian_commander = #{commander} OR b.latin_commander = #{commander})
+            </if>
+        </where>
+    </select>
+</mapper>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credocworkflow.mapper.BusinessProcessesMapper">
+    <select id="getNextProcessName_7062ab40-31aa-48a9-a465-234f211b6ace" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT process_name 
+        FROM Business_processes 
+        WHERE process_id = 
+        (SELECT next_process_id FROM Business_processes WHERE process_id = #{processId})
+    </select>
+</mapper>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.credramaworkshopgroups.mapper.DramaWorkshopGroupsMapper">
+    
+
+    
+    <select id="getStoreContactDetailsByProductName_655e2925-5a46-4847-a375-31bc7a78e4a9" parameterType="java.lang.String" resultMap="getStoreContactDetailsByProductNameMap_dfce8a06-d326-4a9c-bf46-cb25273aa86d">
+        SELECT T1.Store_Phone, T1.Store_Email_Address 
+        FROM Drama_Workshop_Groups AS T1 
+        JOIN Services AS T2 
+        ON T1.Workshop_Group_ID = T2.Workshop_Group_ID 
+        WHERE T2.Product_Name = #{productName}
+    </select>
+    
+
+
+    <resultMap id="getStoreContactDetailsByProductNameMap_dfce8a06-d326-4a9c-bf46-cb25273aa86d" type="com.credramaworkshopgroups.entity.DramaWorkshopGroupsEntity">
+        <result column="Store_Phone" property="storePhone"/>
+        <result column="Store_Email_Address" property="storeEmailAddress"/>
+    </resultMap>
+</mapper>

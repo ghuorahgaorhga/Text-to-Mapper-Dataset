@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.restaurants.mapper.RestaurantMapper">
+    <resultMap id="RestaurantWithGeographicResultMap_d986010f-15c6-4be5-b62a-b9c795010192" type="com.restaurants.entity.RestaurantEntity">
+        <id column="rest_id" property="iD"/>
+        <result column="rest_name" property="nAME"/>
+        <result column="rest_food_type" property="fOODType"/>
+        <result column="rest_city_name" property="cITYName"/>
+        <result column="rest_rating" property="rATING"/>
+        <association javaType="com.restaurants.entity.GeographicEntity" property="geographicEntity">
+            <id column="geo_city_name" property="cITYName"/>
+            <result column="geo_county" property="cOUNTY"/>
+            <result column="geo_region" property="rEGION"/>
+        </association>
+    </resultMap>
+
+    <select id="findRestaurantsByCriteria_477a0c72-2760-47a1-b5ff-c7e5c4f777f6" parameterType="map" resultMap="RestaurantWithGeographicResultMap_d986010f-15c6-4be5-b62a-b9c795010192">
+        SELECT
+            r.ID as rest_id,
+            r.NAME as rest_name,
+            r.FOOD_TYPE as rest_food_type,
+            r.CITY_NAME as rest_city_name,
+            r.RATING as rest_rating,
+            g.CITY_NAME as geo_city_name,
+            g.COUNTY as geo_county,
+            g.REGION as geo_region
+        FROM
+            RESTAURANT r
+        JOIN
+            GEOGRAPHIC g ON r.CITY_NAME = g.CITY_NAME
+        <where>
+            <if test="foodType != null and foodType != ''">
+                r.FOOD_TYPE = #{foodType}
+            </if>
+            <if test="minRating != null">
+                AND r.RATING &gt;= #{minRating}
+            </if>
+            <if test="region != null and region != ''">
+                AND g.REGION = #{region}
+            </if>
+        </where>
+        ORDER BY r.RATING DESC
+    </select>
+</mapper>

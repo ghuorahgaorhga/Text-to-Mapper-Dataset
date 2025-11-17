@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.phone1.mapper.PhoneEntityMapper">
+    <resultMap id="PhoneWithDetailsResultMap_e78ba65a-1c2a-40db-b4de-6b6d1ff91fbd" type="com.phone1.entity.PhoneEntity">
+        <id column="phone_hardware_model_name" property="hardwareModelName"/>
+        <result column="phone_company_name" property="companyName"/>
+        <result column="phone_accreditation_type" property="accreditationType"/>
+        <result column="phone_accreditation_level" property="accreditationLevel"/>
+        <association javaType="com.phone1.entity.ChipModelEntity" property="chipModelEntity">
+            <id column="chip_model_name" property="modelName"/>
+            <result column="chip_launch_year" property="launchYear"/>
+            <result column="chip_ram_mib" property="rAMMib"/>
+            <result column="chip_rom_mib" property="rOMMib"/>
+        </association>
+        <association javaType="com.phone1.entity.ScreenModeEntity" property="screenModeEntity">
+            <id column="screen_graphics_mode" property="graphicsMode"/>
+            <result column="screen_pixels" property="pixels"/>
+            <result column="screen_char_cells" property="charCells"/>
+            <result column="screen_type" property="type"/>
+        </association>
+    </resultMap>
+
+    <select id="findPhonesByCompanyWithDetails_a9633298-6dea-4880-9d02-65f15692d224" parameterType="map" resultMap="PhoneWithDetailsResultMap_e78ba65a-1c2a-40db-b4de-6b6d1ff91fbd">
+        SELECT
+            p.Company_name as phone_company_name,
+            p.Hardware_Model_name as phone_hardware_model_name,
+            p.Accreditation_type as phone_accreditation_type,
+            p.Accreditation_level as phone_accreditation_level,
+            cm.Model_name as chip_model_name,
+            cm.Launch_year as chip_launch_year,
+            cm.RAM_MiB as chip_ram_mib,
+            cm.ROM_MiB as chip_rom_mib,
+            sm.Graphics_mode as screen_graphics_mode,
+            sm.Pixels as screen_pixels,
+            sm.Char_cells as screen_char_cells,
+            sm.Type as screen_type
+        FROM
+            phone p
+        LEFT JOIN chip_model cm ON p.chip_model = cm.Model_name
+        LEFT JOIN screen_mode sm ON p.screen_mode = sm.Graphics_mode
+        <where>
+            <if test="companyName != null and companyName != ''">
+                p.Company_name = #{companyName}
+            </if>
+            <if test="accreditationType != null and accreditationType != ''">
+                AND p.Accreditation_type = #{accreditationType}
+            </if>
+        </where>
+    </select>
+</mapper>

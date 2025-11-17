@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.insuranceandeclaims.mapper.CustomerMapper">
+    
+
+  
+    <select id="findCustomerByDetails_37e082eb-30a7-4b18-b23d-b0f85d9428f5" parameterType="java.lang.String" resultType="java.lang.String">
+    SELECT customer_details FROM customers WHERE customer_details LIKE "%${details}%"
+  </select>
+</mapper>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ecommerce.mapper.CustomersMapper">
+    
+    
+    <select id="selectCustomersByCountry_b1a73632-67c6-4959-b98e-a978478a7625" parameterType="java.lang.String" resultMap="selectCustomersByCountryMap_577c4313-bcc7-4431-acc9-151dd35c285b">
+        SELECT address_line_1, town_city, county
+        FROM Customers
+        WHERE Country = #{country}
+    </select>
+    
+
+    <resultMap id="selectCustomersByCountryMap_577c4313-bcc7-4431-acc9-151dd35c285b" type="com.ecommerce.entity.CustomersEntity">
+        <result column="address_line_1" property="addressLine1"/>
+        <result column="town_city" property="townCity"/>
+        <result column="county" property="county"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.farm.mapper.FarmMapper">
+    <resultMap id="FarmWithCompetitionHistoryResultMap_f2a280ac-6f9a-43cf-8a0b-e71ae9388809" type="com.farm.entity.FarmEntity">
+        <id column="f_farm_id" property="farmId"/>
+        <result column="f_year" property="year"/>
+        <result column="f_total_cattle" property="totalCattle"/>
+        <collection ofType="com.farm.entity.CompetitionRecordEntity" property="competitionRecordList">
+            <result column="cr_rank" property="rank"/>
+            <association javaType="com.farm.entity.FarmCompetitionEntity" property="farmCompetitionEntity">
+                <id column="fc_competition_id" property="competitionId"/>
+                <result column="fc_year" property="year"/>
+                <result column="fc_theme" property="theme"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findFarmWithHistoryById_0afdd35b-2722-4830-8eba-b40a56ba33c5" parameterType="java.lang.Integer" resultMap="FarmWithCompetitionHistoryResultMap_f2a280ac-6f9a-43cf-8a0b-e71ae9388809">
+        SELECT
+            f.Farm_ID AS f_farm_id,
+            f.Year AS f_year,
+            f.Total_Cattle AS f_total_cattle,
+            cr.Rank AS cr_rank,
+            fc.Competition_ID AS fc_competition_id,
+            fc.Year AS fc_year,
+            fc.Theme AS fc_theme
+        FROM
+            farm f
+        LEFT JOIN
+            competition_record cr ON f.Farm_ID = cr.Farm_ID
+        LEFT JOIN
+            farm_competition fc ON cr.Competition_ID = fc.Competition_ID
+        WHERE
+            f.Farm_ID = #{farmId}
+    </select>
+</mapper>
